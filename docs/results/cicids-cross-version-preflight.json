@@ -1,0 +1,254 @@
+{
+  "2017-prefix-1": {
+    "rows_parsed": 350,
+    "source_header_columns": 79,
+    "summary": {
+      "Bwd Packet Length Mean vs Avg Bwd Segment Size": {
+        "pairs": 350,
+        "nontrivial": 286,
+        "equal": 350
+      },
+      "Subflow Bwd Bytes vs Total Length of Bwd Packets": {
+        "pairs": 350,
+        "nontrivial": 286,
+        "equal": 350
+      },
+      "Subflow Fwd Bytes vs Total Length of Fwd Packets": {
+        "pairs": 350,
+        "nontrivial": 332,
+        "equal": 350
+      },
+      "Average Packet Size vs Packet Length Mean": {
+        "pairs": 350,
+        "nontrivial": 334,
+        "equal": 16
+      },
+      "std_squared_vs_var": {
+        "pairs": 350,
+        "nontrivial": 290,
+        "equal": 350
+      }
+    },
+    "formula_checks": {
+      "avg_x_count_matches_mean_x_count_plus_one": {
+        "pairs": 350,
+        "matches": 350
+      },
+      "mean_not_above_max": {
+        "pairs": 350,
+        "matches": 350
+      },
+      "backward_mean_x_count_matches_backward_bytes": {
+        "pairs": 350,
+        "matches": 350
+      },
+      "port_integer_range": {
+        "pairs": 350,
+        "matches": 350
+      }
+    },
+    "window_checks": {
+      "Init_Win_bytes_forward": {
+        "numeric": 350,
+        "negative": 16,
+        "minus_one": 16,
+        "zero": 17
+      },
+      "Init_Win_bytes_backward": {
+        "numeric": 350,
+        "negative": 65,
+        "minus_one": 65,
+        "zero": 3
+      }
+    }
+  },
+  "2017-prefix-2": {
+    "rows_parsed": 358,
+    "source_header_columns": 79,
+    "summary": {
+      "Bwd Packet Length Mean vs Avg Bwd Segment Size": {
+        "pairs": 358,
+        "nontrivial": 293,
+        "equal": 358
+      },
+      "Subflow Bwd Bytes vs Total Length of Bwd Packets": {
+        "pairs": 358,
+        "nontrivial": 293,
+        "equal": 357
+      },
+      "Subflow Fwd Bytes vs Total Length of Fwd Packets": {
+        "pairs": 358,
+        "nontrivial": 346,
+        "equal": 358
+      },
+      "Average Packet Size vs Packet Length Mean": {
+        "pairs": 358,
+        "nontrivial": 346,
+        "equal": 12
+      },
+      "std_squared_vs_var": {
+        "pairs": 358,
+        "nontrivial": 219,
+        "equal": 353
+      }
+    },
+    "formula_checks": {
+      "avg_x_count_matches_mean_x_count_plus_one": {
+        "pairs": 358,
+        "matches": 358
+      },
+      "mean_not_above_max": {
+        "pairs": 358,
+        "matches": 358
+      },
+      "backward_mean_x_count_matches_backward_bytes": {
+        "pairs": 358,
+        "matches": 357
+      },
+      "port_integer_range": {
+        "pairs": 358,
+        "matches": 358
+      }
+    },
+    "window_checks": {
+      "Init_Win_bytes_forward": {
+        "numeric": 358,
+        "negative": 102,
+        "minus_one": 102,
+        "zero": 1
+      },
+      "Init_Win_bytes_backward": {
+        "numeric": 358,
+        "negative": 138,
+        "minus_one": 138,
+        "zero": 13
+      }
+    }
+  },
+  "2018-prefix-1": {
+    "rows_parsed": 318,
+    "source_header_columns": 80,
+    "summary": {
+      "Bwd Pkt Len Mean vs Bwd Seg Size Avg": {
+        "pairs": 318,
+        "nontrivial": 160,
+        "equal": 318
+      },
+      "Subflow Bwd Byts vs TotLen Bwd Pkts": {
+        "pairs": 318,
+        "nontrivial": 160,
+        "equal": 318
+      },
+      "Subflow Fwd Byts vs TotLen Fwd Pkts": {
+        "pairs": 318,
+        "nontrivial": 215,
+        "equal": 318
+      },
+      "Pkt Size Avg vs Pkt Len Mean": {
+        "pairs": 318,
+        "nontrivial": 215,
+        "equal": 103
+      },
+      "std_squared_vs_var": {
+        "pairs": 318,
+        "nontrivial": 208,
+        "equal": 318
+      }
+    },
+    "formula_checks": {
+      "avg_x_count_matches_mean_x_count_plus_one": {
+        "pairs": 318,
+        "matches": 318
+      },
+      "mean_not_above_max": {
+        "pairs": 318,
+        "matches": 318
+      },
+      "backward_mean_x_count_matches_backward_bytes": {
+        "pairs": 318,
+        "matches": 318
+      },
+      "port_integer_range": {
+        "pairs": 318,
+        "matches": 318
+      }
+    },
+    "window_checks": {
+      "Init_Win_bytes_forward": {
+        "numeric": 318,
+        "negative": 13,
+        "minus_one": 13,
+        "zero": 0
+      },
+      "Init_Win_bytes_backward": {
+        "numeric": 318,
+        "negative": 121,
+        "minus_one": 121,
+        "zero": 6
+      }
+    }
+  },
+  "2018-prefix-2": {
+    "rows_parsed": 352,
+    "source_header_columns": 80,
+    "summary": {
+      "Bwd Pkt Len Mean vs Bwd Seg Size Avg": {
+        "pairs": 352,
+        "nontrivial": 168,
+        "equal": 352
+      },
+      "Subflow Bwd Byts vs TotLen Bwd Pkts": {
+        "pairs": 352,
+        "nontrivial": 168,
+        "equal": 352
+      },
+      "Subflow Fwd Byts vs TotLen Fwd Pkts": {
+        "pairs": 352,
+        "nontrivial": 257,
+        "equal": 352
+      },
+      "Pkt Size Avg vs Pkt Len Mean": {
+        "pairs": 352,
+        "nontrivial": 257,
+        "equal": 95
+      },
+      "std_squared_vs_var": {
+        "pairs": 352,
+        "nontrivial": 249,
+        "equal": 352
+      }
+    },
+    "formula_checks": {
+      "avg_x_count_matches_mean_x_count_plus_one": {
+        "pairs": 352,
+        "matches": 352
+      },
+      "mean_not_above_max": {
+        "pairs": 352,
+        "matches": 352
+      },
+      "backward_mean_x_count_matches_backward_bytes": {
+        "pairs": 352,
+        "matches": 352
+      },
+      "port_integer_range": {
+        "pairs": 352,
+        "matches": 352
+      }
+    },
+    "window_checks": {
+      "Init_Win_bytes_forward": {
+        "numeric": 352,
+        "negative": 26,
+        "minus_one": 26,
+        "zero": 0
+      },
+      "Init_Win_bytes_backward": {
+        "numeric": 352,
+        "negative": 134,
+        "minus_one": 134,
+        "zero": 23
+      }
+    }
+  }
+}

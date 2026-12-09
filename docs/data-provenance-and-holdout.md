@@ -59,3 +59,5 @@ chỉ ra cần ghi phiên bản và kiểm chất lượng nhãn; dị bản ch�
    FN/Attack và coverage theo nhóm, không dùng các bảng test đã xem hoặc
    kết quả 2018 để chọn lại ngưỡng. Chỉ gọi là đánh giá chuyển nguồn
    benchmark, không gọi là chứng nhận production.
+
+[Kiểm ngữ nghĩa và định lượng trên các prefix](cicids-cross-version-preflight.md): chưa nạp checkpoint vì chưa xác nhận tương thích chính xác.
