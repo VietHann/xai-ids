@@ -1,0 +1,44 @@
+{
+  "models": [
+    "ada",
+    "knn",
+    "mlp",
+    "rf",
+    "dnn",
+    "lgbm",
+    "svm"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "options": {
+    "max_fpr": 0.01,
+    "max_epochs": 30,
+    "patience": 5,
+    "sample_seed": 42,
+    "max_train_rows": null,
+    "max_validation_rows": null,
+    "max_test_rows": null
+  },
+  "input_sha256": {
+    "nsl-kdd": {
+      "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed",
+      "X_train.pkl": "0aaa6273a1a55ed7b2cc554a90e572f2e2e60c5dc57bc978b845ce183758d144",
+      "Y_train.pkl": "34ae81f22cb9121c175dda2659b1200fab532089432c520d364c81dedd785d52",
+      "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+      "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+      "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+      "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd"
+    }
+  },
+  "code_sha256": {
+    "e1_stage1_bench.py": "e0ef15522f8c59abffbc9191ad1e24de10fd157c48b0e9c7a2e37dcaaa6c447c",
+    "e1_matrix.py": "dc906326af626a61f7faed1609f02c9ba24fd46db96e7f9c940503643da8725b",
+    "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  }
+}
