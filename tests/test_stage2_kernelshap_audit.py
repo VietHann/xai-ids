@@ -1,0 +1,42 @@
+from pathlib import Path
+import sys
+
+import numpy as np
+import pytest
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Framework"))
+from stage2_kernelshap_audit import choose_rows, group_predictor, kernel_values
+
+
+def test_sampler_never_reintroduces_gate_rejections():
+    y = [0, 0, 1, 1, 2]
+    p = [.3, .6, .8, .1, .3]
+    picks, status = choose_rows(y, p, .5, ["normal", "A", "B"], 0, np.random.default_rng(101))
+    assert picks == [1, 2] and status["B"] == {"routed":0, "sampled":0}
+    with pytest.raises(ValueError, match="Invalid routed"):
+        choose_rows(y, [1, 0, 1, 0, np.nan], .5, ["normal", "A", "B"], 0, np.random.default_rng(101))
+
+
+def test_predictor_expands_whole_onehot_group_and_fixes_target_column():
+    class Model:
+        def predict_proba(self, frame):
+            assert list(frame.columns) == ["tcp", "udp", "number"]
+            assert frame[["tcp","udp"]].to_numpy().tolist() == [[0,0],[1,0],[0,1]]
+            return [[.3,.7],[.4,.6],[.2,.8]]
+    p = group_predictor(Model(), [(0,1),(2,)], ["tcp","udp","number"], 2, target=1)
+    np.testing.assert_array_equal(p(np.array([[0,2],[1,3],[2,4]])), [.7,.6,.8])
+    with pytest.raises(ValueError, match="class column"):
+        group_predictor(Model(), [(0,1),(2,)], ["tcp","udp","number"], 2, target=2)
+
+
+def test_kernel_reconstruction_checked_on_selected_probability():
+    class Explainer:
+        expected_value = .2
+        def shap_values(self, row, nsamples, l1_reg, silent):
+            assert row.shape == (1, 2)
+            assert nsamples == 128 and silent
+            return [[.3,.1]]
+    values, error, ms = kernel_values(Explainer(), np.array([1,2]), .6, 128, 42)
+    np.testing.assert_array_equal(values, [.3,.1])
+    assert error < 1e-12 and ms >= 0
+    with pytest.raises(ValueError, match="reconstruct"):
+        kernel_values(Explainer(), np.array([1,2]), .8, 128, 42)

@@ -11,7 +11,7 @@ Các nhánh mốc cũ được giữ để truy vết; không cần đổi sang 
 | E2 | [40 lượt attack-only](e2-matched-results.md), hai bộ đầy đủ sau tiền xử lý; CICIDS chia theo dòng. |
 | E3 | [40 đánh giá end-to-end](e3-matched-results.md) và [giao thức](e3-matched-fpr.md). Không gộp kết quả oracle Stage 2 với kết quả end-to-end. |
 | E4 | [Ngưỡng FPR](p4-threshold-audit.md) và [giữ riêng ngày thu thập CICIDS](cicids-day-holdout.md) và [cờ xem lại với 5 seed](e4-review-flag.md). |
-| E5–E6 | [Prototype E5](e5-alert-explanations.md) và [pilot E6](e6-explanation-quality.md) đã kiểm trên NSL; [demo E5 và pilot E6 CICIDS](e6-cicids-pilot.md) với split theo dòng. [Pilot TreeSHAP tầng 1 trên SIMARGL](simargl-stage1-xai.md) giữ riêng ngày. [LIME tầng 1 tùy chọn trên NSL](nsl-stage1-lime.md) đã kiểm; chưa kiểm định đầy đủ cả ba bộ. |
+| E5–E6 | [Prototype E5](e5-alert-explanations.md) và [pilot E6](e6-explanation-quality.md) đã kiểm trên NSL; [demo E5 và pilot E6 CICIDS](e6-cicids-pilot.md) với split theo dòng. [Pilot TreeSHAP tầng 1 trên SIMARGL](simargl-stage1-xai.md) giữ riêng ngày. [LIME tầng 1 tùy chọn trên NSL](nsl-stage1-lime.md) đã kiểm. [KernelSHAP tầng 2 offline trên NSL](nsl-stage2-kernelshap.md) là pilot 8 cảnh báo; chưa kiểm định đầy đủ cả ba bộ. |
 | Core | [CSV đặc trưng thô NSL](core-nsl-raw-csv.md) khớp chính xác trên 22.544 dòng test và đã demo detect-and-explain. [CLI tự train và demo lại NSL](core-nsl-reproduce.md) không cần checkpoint cũ; chưa có pipeline raw cho CICIDS/SIMARGL. |
 
 [Ma trận đầy đủ và tiêu chí](experiment-plan.md). Không đồng nhất chạy thử với nghiệm thu.

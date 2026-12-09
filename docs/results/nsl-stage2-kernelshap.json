@@ -1,0 +1,112 @@
+{
+  "dataset": "NSL-KDD",
+  "scope": "selected routed KDDTest+; offline Stage 2 only",
+  "model_seed": 42,
+  "sample_seed": 101,
+  "gate_threshold": 0.004701691526202992,
+  "alerts": 8,
+  "by_true_label": {
+    "Normal": {
+      "routed": 820,
+      "sampled": 4
+    },
+    "DoS": {
+      "routed": 7008,
+      "sampled": 1
+    },
+    "Probe": {
+      "routed": 2396,
+      "sampled": 1
+    },
+    "R2L": {
+      "routed": 1120,
+      "sampled": 1
+    },
+    "U2R": {
+      "routed": 48,
+      "sampled": 1
+    }
+  },
+  "by_predicted_attack_class": {
+    "DoS": 3,
+    "Probe": 4,
+    "U2R": 1
+  },
+  "target": "TabNet conditional probability for the predicted attack type; identity link",
+  "background_rows": 12,
+  "lime_background_rows": 512,
+  "lime_samples": 500,
+  "groups": 41,
+  "top_k": 5,
+  "requested_kernel_masks": [
+    128,
+    256
+  ],
+  "kernel_seeds": [
+    42,
+    43
+  ],
+  "kernel_l1_reg": "num_features(12)",
+  "tabnet_artifacts_sha256": {
+    "model.zip": "05fdee789c7947aa52e751a0767d88e985fb7b4552e02c958219c0e3ad5a81a1",
+    "model.json": "73bb64e74d00ee93bdbb17a93b2c2d2e04a135157ecdd0f3be94042b6d503968",
+    "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+  },
+  "shap_version": "0.46.0",
+  "conditional_probability_baseline_by_predicted_class": {
+    "DoS": 0.8324228169752436,
+    "Probe": 0.1659940980502391,
+    "U2R": 0.001148764917479154
+  },
+  "max_additivity_error": 4.76837158203125e-07,
+  "kernel_ms_by_requested_budget": {
+    "128": {
+      "n": 8,
+      "mean": 45.767199874994446,
+      "p50": 43.28538199999343,
+      "p95": 58.19685589997902
+    },
+    "256": {
+      "n": 16,
+      "mean": 74.9253514374928,
+      "p50": 73.19816800000467,
+      "p95": 89.86481574999061
+    }
+  },
+  "top_k_jaccard_128_vs_256": {
+    "n": 8,
+    "mean": 0.6190476190476191,
+    "p50": 0.6666666666666666,
+    "p95": 0.8833333333333331
+  },
+  "top_k_jaccard_seed_42_vs_43_at_256": {
+    "n": 8,
+    "mean": 0.6309523809523809,
+    "p50": 0.5476190476190476,
+    "p95": 1.0
+  },
+  "top_k_jaccard_vs_masks": {
+    "n": 8,
+    "mean": 0.3601190476190476,
+    "p50": 0.2857142857142857,
+    "p95": 0.5833333333333331
+  },
+  "top_k_jaccard_vs_lime": {
+    "n": 8,
+    "mean": 0.3204365079365079,
+    "p50": 0.3392857142857143,
+    "p95": 0.5833333333333331
+  },
+  "lime_r2": {
+    "n": 8,
+    "mean": 0.2625297206324715,
+    "p50": 0.20162904864019615,
+    "p95": 0.5647565298627164
+  },
+  "limitations": [
+    "Only one model seed and one small sampled train background.",
+    "Coalitions preserve one-hot exclusivity, not other feature relationships or real flows.",
+    "Additivity is a bookkeeping check, not evidence of causal validity or stable feature rankings.",
+    "No changes to model, gate, or online alert path."
+  ]
+}
