@@ -1,0 +1,256 @@
+"""Offline detect-and-explain prototype for already-transformed CSV feature rows."""
+import argparse
+import csv
+import html
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+import pandas as pd
+
+from All_models import load_dataset_meta
+from e3_matched_fpr import load_second, validated_probs
+from threshold_audit import NO_ALERT_THRESHOLD, file_sha256, verify_score_manifest
+
+
+def read_features(path, features, id_column=None):
+    with Path(path).open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.reader(f, strict=True)
+        header = next(reader, None)
+        if header and any(len(row) != len(header) for row in reader if row):
+            raise ValueError("CSV has a row with the wrong number of fields")
+    if not header or len(header) != len(set(header)):
+        raise ValueError("CSV needs a header with unique column names")
+    if id_column is not None and (id_column in features or id_column not in header):
+        raise ValueError("ID column must be present and must not be a model feature")
+    cols = [c for c in header if c != id_column]
+    if cols != features:
+        raise ValueError("CSV columns must exactly match the transformed feature list and order")
+    df = pd.read_csv(path, dtype={id_column: "string"} if id_column else None, index_col=False,
+                     on_bad_lines="error")
+    if not len(df):
+        raise ValueError("Input CSV has no feature rows")
+    values = df[features].apply(pd.to_numeric, errors="raise").to_numpy(dtype=np.float64)
+    if not np.isfinite(values).all():
+        raise ValueError("CSV feature values must be finite")
+    ids = df[id_column].tolist() if id_column else [f"row-{i}" for i in range(len(df))]
+    if any(not isinstance(i, str) or not i.strip() for i in ids) or len(set(ids)) != len(ids):
+        raise ValueError("Input row IDs must be nonempty and unique")
+    return pd.DataFrame(values, columns=features), ids
+
+
+def detect_rows(x, ids, stage1, load_stage2, attack_names, threshold, review_cutoff=None):
+    if len(ids) != len(x) or len(set(ids)) != len(ids):
+        raise ValueError("Input IDs and rows are not aligned")
+    if not (0 <= threshold <= 1 or threshold == NO_ALERT_THRESHOLD):
+        raise ValueError("Invalid Stage 1 threshold")
+    if review_cutoff is not None and not 0 <= review_cutoff <= 1:
+        raise ValueError("Review cutoff must be in [0, 1]")
+    if not attack_names:
+        raise ValueError("Stage 2 needs an attack label map")
+    if list(getattr(stage1, "classes_", ())) != [0, 1]:
+        raise ValueError("Stage 1 output order must be Normal=0, Attack=1")
+    t = perf_counter()
+    p = validated_probs(stage1.predict_proba(x), len(x), 2)[:, 1]
+    stage1_ms = (perf_counter() - t) * 1000
+    idx = np.flatnonzero(p >= threshold)
+    flagged = x.iloc[idx]
+    if not len(idx):
+        return [], flagged, None, {"stage1_ms": stage1_ms, "stage2_ms": 0.0}
+    stage2 = load_stage2()
+    t = perf_counter()
+    q = validated_probs(stage2.predict_proba(flagged), len(idx), len(attack_names))
+    stage2_ms = (perf_counter() - t) * 1000
+    chosen = q.argmax(axis=1)
+    alerts = []
+    for j, i in enumerate(idx):
+        score = float(q[j, chosen[j]])
+        alerts.append({
+            "alert_id": ids[i], "input_row_index": int(i), "stage1_attack_score": float(p[i]),
+            "stage1_threshold": threshold, "predicted_attack_class": attack_names[chosen[j]],
+            "stage2_class_index": int(chosen[j]), "stage2_top_score": score,
+            "low_stage2_confidence": None if review_cutoff is None else score <= review_cutoff,
+        })
+    return alerts, flagged, stage2, {"stage1_ms": stage1_ms, "stage2_ms": stage2_ms}
+
+
+def shap_margin_parts(shap_values, base, raw_margin, n_features):
+    a = np.asarray(shap_values, dtype=np.float64)
+    r = np.asarray(raw_margin, dtype=np.float64).reshape(-1)
+    b = np.asarray(base, dtype=np.float64).reshape(-1)
+    if a.shape != (len(r), n_features) or len(b) != 1 or not (
+        np.isfinite(a).all() and np.isfinite(b).all() and np.isfinite(r).all()
+    ):
+        raise ValueError("Expected single-output LightGBM raw-margin SHAP values")
+    err = np.abs(float(b[0]) + a.sum(axis=1) - r)
+    if not np.allclose(a.sum(axis=1) + float(b[0]), r, rtol=1e-6, atol=1e-6):
+        raise ValueError("TreeSHAP attributions do not reconstruct the Stage 1 raw margin")
+    return a, float(b[0]), r, err
+
+
+def top_weights(names, row, k):
+    ind = np.argsort(-np.abs(row), kind="stable")[:k]
+    return [{"feature": names[j], "weight": float(row[j])} for j in ind], ind
+
+
+def explain_rows(alerts, x, stage1, stage2, attack_names, background, count, top_k, lime_samples, seed):
+    from lime.lime_tabular import LimeTabularExplainer
+    import shap
+
+    stage_times = {}
+    x = x.iloc[:count]
+    features = list(x.columns)
+    t = perf_counter()
+    tree = shap.TreeExplainer(stage1.booster_, model_output="raw", feature_perturbation="tree_path_dependent")
+    values = tree.shap_values(x, check_additivity=True)
+    a, base, raw, err = shap_margin_parts(values, tree.expected_value,
+                                          stage1.booster_.predict(x, raw_score=True), len(features))
+    stage_times["tree_shap_ms"] = (perf_counter() - t) * 1000
+
+    t = perf_counter()
+    masks = np.asarray(stage2.explain_masks(x), dtype=np.float64)
+    if masks.shape != x.shape or not np.isfinite(masks).all() or (masks < 0).any():
+        raise ValueError("Invalid TabNet masks")
+    if not np.all(np.isclose(masks.sum(axis=1), 1.0) | np.isclose(masks.sum(axis=1), 0.0)):
+        raise ValueError("Expected normalized masks or a zero-importance row")
+    stage_times["tabnet_masks_ms"] = (perf_counter() - t) * 1000
+
+    t = perf_counter()
+    explainer = LimeTabularExplainer(background.to_numpy(dtype=np.float64), feature_names=features,
+                                     class_names=attack_names, mode="classification", random_state=seed)
+    for i in range(count):
+        row = alerts[i]
+        label = row["stage2_class_index"]
+        exp = explainer.explain_instance(x.iloc[i].to_numpy(dtype=np.float64), stage2.predict_proba,
+                                         labels=(label,), num_features=min(top_k, len(features)),
+                                         num_samples=lime_samples)
+        weights, selected = top_weights(features, a[i], top_k)
+        mask, _ = top_weights(features, masks[i], top_k)
+        score = float(exp.score)
+        row["explanation"] = {
+            "status": "explained",
+            "stage1_tree_shap": {
+                "target": "binary Attack raw margin", "base_margin": base, "raw_margin": float(raw[i]),
+                "top_features": weights, "remaining_sum": float(a[i].sum() - a[i, selected].sum()),
+                "additivity_error": float(err[i]),
+            },
+            "stage2_masks": {"kind": "unsigned selection importance", "top_features": mask},
+            "stage2_lime": {"target_class": attack_names[label], "surrogate_r2": score if np.isfinite(score) else None,
+                            "terms": [{"term": str(term), "weight": float(val)} for term, val in exp.as_list(label=label)]},
+        }
+    stage_times["lime_ms"] = (perf_counter() - t) * 1000
+    return stage_times
+
+
+def render_html(report, limit):
+    def e(s):
+        return html.escape(str(s), quote=True)
+    parts = ['<!doctype html><meta charset="utf-8"><title>XAI-IDS alert explanations</title>',
+             '<h1>XAI-IDS alert explanations</h1>',
+             f'<p>Alerts: {e(report["counts"]["alerts"])}. See JSON for the full report.</p>',
+             '<p>Raw margin is not probability. Masks are unsigned, not causal explanations.</p>']
+    for row in report["alerts"][:limit]:
+        parts += [f'<section><h2>{e(row["alert_id"])}</h2>',
+                  f'<p>Class: {e(row["predicted_attack_class"])}. Gate score '
+                  f'{e(row["stage1_attack_score"])}; threshold {e(row["stage1_threshold"])}.</p>']
+        x = row["explanation"]
+        if x["status"] == "explained":
+            for label, records, key in [
+                ("Stage 1 TreeSHAP (raw margin)", x["stage1_tree_shap"]["top_features"], "feature"),
+                ("Stage 2 selection importance", x["stage2_masks"]["top_features"], "feature"),
+                ("Stage 2 LIME for predicted class", x["stage2_lime"]["terms"], "term"),
+            ]:
+                parts.append(f"<h3>{e(label)}</h3><ul>")
+                parts.extend(f"<li>{e(item[key])}: {e(format(item['weight'], '.5g'))}</li>" for item in records)
+                parts.append("</ul>")
+        else:
+            parts.append(f'<p>Explanation status: {e(x["status"])}.</p>')
+        parts.append("</section>")
+    return "\n".join(parts) + "\n"
+
+
+def atomic_write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(content, encoding="utf-8")
+    tmp.replace(path)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--input-csv", type=Path, required=True)
+    p.add_argument("--id-column")
+    p.add_argument("--prepared-dir", type=Path, required=True)
+    p.add_argument("--stage1-dir", type=Path, required=True)
+    p.add_argument("--e2-root", type=Path, required=True)
+    p.add_argument("--dataset", choices=("nsl-kdd", "cicids-2017"), required=True)
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--out-json", type=Path, required=True)
+    p.add_argument("--out-html", type=Path, required=True)
+    p.add_argument("--review-cutoff", type=float)
+    p.add_argument("--max-explained", type=int, help="Default: explain every alert; set a cap only for a demo")
+    p.add_argument("--html-alert-limit", type=int, default=20)
+    p.add_argument("--top-k", type=int, default=8)
+    p.add_argument("--lime-samples", type=int, default=500)
+    p.add_argument("--background-rows", type=int, default=512)
+    a = p.parse_args()
+    if (a.max_explained is not None and a.max_explained < 0) or a.html_alert_limit < 0 or min(
+        a.top_k, a.lime_samples, a.background_rows
+    ) < 1 or a.out_json.resolve() == a.out_html.resolve():
+        p.error("Invalid explanation limits or output paths")
+    if a.input_csv.resolve() in {a.out_json.resolve(), a.out_html.resolve()}:
+        p.error("Output must not overwrite the input CSV")
+    m = json.loads((a.e2_root / "manifest.json").read_text())["datasets"][a.dataset]["data_sha256"]
+    if m != {f: file_sha256(a.prepared_dir / f) for f in m}:
+        raise ValueError("Prepared data does not match the trusted E2 manifest")
+    verify_score_manifest(a.prepared_dir, a.stage1_dir)
+    threshold = float(json.loads((a.stage1_dir / "threshold.json").read_text())["threshold"])
+    meta = json.loads((a.prepared_dir / "meta.json").read_text())
+    features = meta["feature_names"]
+    classes, normal = load_dataset_meta(a.prepared_dir)
+    class_ids = [j for j in range(len(classes)) if j != normal]
+    attack_names = [classes[j] for j in class_ids]
+    x, ids = read_features(a.input_csv, features, a.id_column)
+
+    import joblib
+    # Only load the trusted model files produced by this project's training runs.
+    stage1_path = a.stage1_dir / "model.joblib"
+    stage1 = joblib.load(stage1_path)
+    if list(stage1.feature_name_) != features:
+        raise ValueError("Stage 1 feature list differs from prepared metadata")
+    model_files = {"stage1_model_sha256": file_sha256(stage1_path)}
+    def get_second():
+        stage2, fingerprints = load_second(a.e2_root / a.dataset, a.seed, "tabnet", "kmeans_smote", classes, class_ids)
+        model_files["stage2_artifacts_sha256"] = fingerprints
+        return stage2
+
+    alerts, flagged, stage2, times = detect_rows(x, ids, stage1, get_second, attack_names, threshold, a.review_cutoff)
+    count = len(alerts) if a.max_explained is None else min(a.max_explained, len(alerts))
+    for row in alerts:
+        row["explanation"] = {"status": "not_explained_limit"}
+    if count:
+        # This file is from the same validated prepared artifact set; never load outside pickles.
+        train = pd.read_pickle(a.prepared_dir / "X_train.pkl")
+        if list(train.columns) != features or meta.get("oversample") != "none":
+            raise ValueError("Expected genuine, non-resampled train background and matching feature order")
+        bg = train.sample(n=min(a.background_rows,len(train)), random_state=a.seed)
+        times.update(explain_rows(alerts, flagged, stage1, stage2, attack_names, bg, count,
+                                  a.top_k, a.lime_samples, a.seed))
+    report = {
+        "schema_version":1, "input_mode":"transformed_features_only", "seed":a.seed, "dataset":a.dataset,
+        "input_sha256":file_sha256(a.input_csv), "model_files":model_files,
+        "stage1_threshold":threshold, "review_cutoff":a.review_cutoff,
+        "counts":{"rows":len(x),"alerts":len(alerts),"non_alerts":len(x)-len(alerts),"explained":count},
+        "timings_ms":times, "alerts":alerts,
+        "notes":["Stage 2 was run only on routed alerts.", "Masks are unsigned and non-causal.",
+                 "LIME is a local surrogate in transformed feature space; perturbations can be unrealistic.",
+                 "Timings exclude model loading and file I/O."],
+    }
+    atomic_write(a.out_json, json.dumps(report, allow_nan=False, ensure_ascii=False, indent=2) + "\n")
+    atomic_write(a.out_html, render_html(report,a.html_alert_limit))
+    print(json.dumps({"counts":report["counts"],"timings_ms":times},allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()

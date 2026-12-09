@@ -11,6 +11,6 @@ Các nhánh mốc cũ được giữ để truy vết; không cần đổi sang 
 | E2 | [40 lượt attack-only](e2-matched-results.md), hai bộ đầy đủ sau tiền xử lý; CICIDS chia theo dòng. |
 | E3 | [40 đánh giá end-to-end](e3-matched-results.md) và [giao thức](e3-matched-fpr.md). Không gộp kết quả oracle Stage 2 với kết quả end-to-end. |
 | E4 | [Ngưỡng FPR](p4-threshold-audit.md) và [giữ riêng ngày thu thập CICIDS](cicids-day-holdout.md) và [cờ xem lại với 5 seed](e4-review-flag.md). |
-| E5–E6 và Core | Giải thích cảnh báo, đo chất lượng XAI và demo inference trên CSV mới chưa nghiệm thu. |
+| E5–E6 và Core | [Prototype E5](e5-alert-explanations.md) đã kiểm trên NSL, chỉ nhận feature đã xử lý. E6 và inference từ CSV thô chưa nghiệm thu. |
 
 [Ma trận đầy đủ và tiêu chí](experiment-plan.md). Không đồng nhất chạy thử với nghiệm thu.
