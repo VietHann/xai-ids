@@ -1,4 +1,4 @@
-"""Offline detect-and-explain prototype for already-transformed CSV feature rows."""
+"""Offline detect-and-explain prototype for transformed CSV or raw NSL-KDD feature rows."""
 import argparse
 import csv
 import html
@@ -181,6 +181,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input-csv", type=Path, required=True)
     p.add_argument("--id-column")
+    p.add_argument("--nsl-transform-spec", type=Path, help="Accept raw NSL-KDD CSV using this trusted train-only JSON")
     p.add_argument("--prepared-dir", type=Path, required=True)
     p.add_argument("--stage1-dir", type=Path, required=True)
     p.add_argument("--e2-root", type=Path, required=True)
@@ -201,6 +202,10 @@ def main():
         p.error("Invalid explanation limits or output paths")
     if a.input_csv.resolve() in {a.out_json.resolve(), a.out_html.resolve()}:
         p.error("Output must not overwrite the input CSV")
+    if a.nsl_transform_spec is not None and (
+        a.dataset != "nsl-kdd" or a.nsl_transform_spec.resolve() in {a.out_json.resolve(), a.out_html.resolve()}
+    ):
+        p.error("The NSL transform requires --dataset nsl-kdd and a separate output path")
     m = json.loads((a.e2_root / "manifest.json").read_text())["datasets"][a.dataset]["data_sha256"]
     if m != {f: file_sha256(a.prepared_dir / f) for f in m}:
         raise ValueError("Prepared data does not match the trusted E2 manifest")
@@ -211,7 +216,18 @@ def main():
     classes, normal = load_dataset_meta(a.prepared_dir)
     class_ids = [j for j in range(len(classes)) if j != normal]
     attack_names = [classes[j] for j in class_ids]
-    x, ids = read_features(a.input_csv, features, a.id_column)
+    input_mode = "transformed_features_only"
+    transform_metadata = {}
+    if a.nsl_transform_spec is None:
+        x, ids = read_features(a.input_csv, features, a.id_column)
+    else:
+        from nsl_csv_transform import load_bound_spec, read_raw_csv
+        spec = load_bound_spec(a.nsl_transform_spec, m, meta)
+        x, ids, unknown = read_raw_csv(a.input_csv, spec, a.id_column)
+        input_mode = "raw_nsl_kdd_features"
+        transform_metadata = {
+            "nsl_transform": {"sha256": file_sha256(a.nsl_transform_spec), "unknown_category_counts": unknown}
+        }
 
     import joblib
     # Only load the trusted model files produced by this project's training runs.
@@ -238,11 +254,12 @@ def main():
         times.update(explain_rows(alerts, flagged, stage1, stage2, attack_names, bg, count,
                                   a.top_k, a.lime_samples, a.seed))
     report = {
-        "schema_version":1, "input_mode":"transformed_features_only", "seed":a.seed, "dataset":a.dataset,
+        "schema_version":1, "input_mode":input_mode, "seed":a.seed, "dataset":a.dataset,
         "input_sha256":file_sha256(a.input_csv), "model_files":model_files,
         "stage1_threshold":threshold, "review_cutoff":a.review_cutoff,
         "counts":{"rows":len(x),"alerts":len(alerts),"non_alerts":len(x)-len(alerts),"explained":count},
         "timings_ms":times, "alerts":alerts,
+        **transform_metadata,
         "notes":["Stage 2 was run only on routed alerts.", "Masks are unsigned and non-causal.",
                  "LIME is a local surrogate in transformed feature space; perturbations can be unrealistic.",
                  "Timings exclude model loading and file I/O."],
