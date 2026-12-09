@@ -6,6 +6,7 @@ trained in the same process on macOS, because their separate OpenMP runtimes can
 
 Subcommands:
   stage1   train LightGBM on binary labels, choose the alert threshold on validation, save P(attack)
+  audit-thresholds  freeze thresholds on validation and report hold-out FPR/FNR (no retraining)
   combine  join the saved Stage 1 and Stage 2 outputs (no training) and evaluate them
   run      for each seed: stage1, Framework/stage2.py (TabNet, attack rows only), combine, each as a
            separate process; then a mean ± std summary
@@ -33,6 +34,7 @@ if BASE_DIR not in sys.path:
 
 from All_models import append_results_csv, evaluate_predictions, load_artifacts, load_dataset_meta  # noqa: E402
 from prep_utils import RESAMPLE_METHODS  # noqa: E402
+from threshold_audit import DEFAULT_BUDGETS, audit_thresholds, score_manifest, select_threshold, verify_score_manifest  # noqa: E402
 
 STAGE1_CLASS_NAMES = ["normal", "attack"]
 
@@ -48,36 +50,6 @@ def binary_rates(y_bin, p_attack, threshold):
     fnr = float((~flagged & y_bin).sum() / n_attack) if n_attack else float("nan")
     fpr = float((flagged & ~y_bin).sum() / n_normal) if n_normal else float("nan")
     return fnr, fpr
-
-
-def select_threshold(y_bin, p_attack, max_fpr):
-    """Choose the alert threshold on validation data.
-
-    Rule: the smallest finite threshold whose false-alarm rate is <= max_fpr (the most sensitive threshold
-    inside the false-alarm budget). If none qualifies: the finite threshold with the lowest false-alarm rate
-    (smallest such threshold), rule "fallback_min_fpr". Rows with p_attack >= threshold are flagged.
-    """
-    from sklearn.metrics import roc_curve
-
-    y_bin = np.asarray(y_bin).astype(int)
-    if len(np.unique(y_bin)) != 2:
-        raise ValueError("Threshold selection needs both normal and attack rows")
-    fpr, tpr, thresholds = roc_curve(y_bin, p_attack, drop_intermediate=False)
-    finite = np.isfinite(thresholds)
-    fpr, tpr, thresholds = fpr[finite], tpr[finite], thresholds[finite]
-    within = np.flatnonzero(fpr <= max_fpr)
-    if len(within):
-        candidates, rule = within, "min_threshold_within_max_fpr"
-    else:
-        candidates, rule = np.flatnonzero(fpr == fpr.min()), "fallback_min_fpr"
-    i = candidates[np.argmin(thresholds[candidates])]
-    return {
-        "threshold": float(thresholds[i]),
-        "rule": rule,
-        "max_fpr": float(max_fpr),
-        "val_fpr": float(fpr[i]),
-        "val_fnr": float(1.0 - tpr[i]),
-    }
 
 
 def compose(p_attack, q, original_ids, n_classes, normal_index, threshold):
@@ -211,7 +183,9 @@ def cmd_stage1(args):
     np.save(os.path.join(args.out, "p_attack_val.npy"), p_val)
     np.save(os.path.join(args.out, "p_attack_test.npy"), p_test)
     with open(os.path.join(args.out, "threshold.json"), "w") as f:
-        json.dump(thr, f, indent=2)
+        json.dump(thr, f, indent=2, allow_nan=False)
+    with open(os.path.join(args.out, "score_manifest.json"), "w") as f:
+        json.dump(score_manifest(args.data_dir, args.out), f, indent=2)
     metrics = {"training_info": info, "train_time_s": train_time, "seed": args.seed}
     for split, yb, p in (("val", yb_val, p_val), ("test", yb_test, p_test)):
         proba = np.column_stack([1.0 - p, p])
@@ -221,6 +195,27 @@ def cmd_stage1(args):
             )
     with open(os.path.join(args.out, "metrics.json"), "w") as f:
         json.dump(metrics, f, indent=2)
+
+
+def cmd_audit_thresholds(args):
+    try:
+        manifest = verify_score_manifest(args.data_dir, args.stage1_dir)
+        class_names, normal_index = load_dataset_meta(args.data_dir)
+        _, _, _, _, y_val, y_test = load_artifacts(args.data_dir)
+        yb_val, yb_test = (y_val != normal_index).astype(int), (y_test != normal_index).astype(int)
+        p_val, p_test = (
+            np.load(os.path.join(args.stage1_dir, f"p_attack_{split}.npy"), allow_pickle=False)
+            for split in ("val", "test")
+        )
+        report = audit_thresholds(yb_val, p_val, yb_test, p_test, args.budgets)
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"Threshold audit: {exc}") from exc
+    report.update({"class_names": class_names, "normal_class": class_names[normal_index], "manifest": manifest})
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2, allow_nan=False)
+        f.write("\n")
+    print(f"Saved threshold audit to {args.out}")
 
 
 # ---------------------------------------------------------------- combine
@@ -382,6 +377,12 @@ def main():
     p1.add_argument("--out", required=True)
     p1.add_argument("--max-fpr", type=float, default=0.01)
 
+    pa = sub.add_parser("audit-thresholds", help="Select thresholds on validation and evaluate unchanged on test.")
+    pa.add_argument("--data-dir", required=True, help="The exact preprocessed dataset used by Stage 1.")
+    pa.add_argument("--stage1-dir", required=True, help="A Stage 1 output directory from this revision.")
+    pa.add_argument("--out", required=True, help="Output JSON filename.")
+    pa.add_argument("--budgets", type=float, nargs="+", default=DEFAULT_BUDGETS)
+
     pc = sub.add_parser("combine", help="Combine saved Stage 1 and Stage 2 outputs and evaluate.")
     pc.add_argument("--data-dir", required=True)
     pc.add_argument("--seed-dir", required=True)
@@ -402,7 +403,7 @@ def main():
     pr.add_argument("--output-dir", default=None, help="Default: <data-dir>/outputs/two_stage")
 
     args = parser.parse_args()
-    {"stage1": cmd_stage1, "combine": cmd_combine, "run": cmd_run}[args.command](args)
+    {"stage1": cmd_stage1, "audit-thresholds": cmd_audit_thresholds, "combine": cmd_combine, "run": cmd_run}[args.command](args)
 
 
 if __name__ == "__main__":

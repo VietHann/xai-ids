@@ -28,12 +28,12 @@ def test_threshold_smallest_within_budget():
     assert binary_rates(Y_MIXED, P_MIXED, r["threshold"]) == pytest.approx((0.0, 1 / 3))
 
 
-def test_threshold_fallback_when_budget_cannot_be_met():
+def test_threshold_disables_alerts_when_no_observed_score_meets_budget():
     r = select_threshold(Y_MIXED, P_MIXED, max_fpr=0.0)
-    assert r["rule"] == "fallback_min_fpr"
-    assert math.isfinite(r["threshold"])
-    assert r["threshold"] == pytest.approx(0.7)
-    assert r["val_fpr"] == pytest.approx(1 / 3)
+    assert r["rule"] == "no_alert_within_budget"
+    assert math.isfinite(r["threshold"]) and r["threshold"] > 1
+    assert binary_rates([0, 1], np.array([1.0, 1.0], dtype=np.float32), r["threshold"]) == (1.0, 0.0)
+    assert r["val_fpr"] == 0.0 and r["val_fnr"] == 1.0
 
 
 def test_threshold_full_budget_flags_everything():

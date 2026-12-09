@@ -116,3 +116,25 @@ one process on macOS.
 (threshold, probabilities, models, metrics and an error breakdown: attacks missed by Stage 1, false alarms and the
 attack type they received, detected attacks given the wrong type) and a `results.csv` with three views per seed and
 split: `stage1`, `stage2_oracle` (true attack rows only) and `end_to_end`.
+
+### Stage 1 validation-budget audit
+
+Choose thresholds on validation, keep them fixed for held-out test diagnostics, and report false alarms,
+misses, support, precision and a descriptive row-level Wilson FPR interval. The audit also reports a fixed
+0.5 reference. Neither an empirical validation budget nor a row-level interval guarantees deployment FPR.
+
+```bash
+.venv/bin/python Framework/two_stage.py stage1 --data-dir Framework/data/nsl_none \
+    --seed 42 --max-fpr 0.01 --out /tmp/xai-stage1
+.venv/bin/python Framework/two_stage.py audit-thresholds --data-dir Framework/data/nsl_none \
+    --stage1-dir /tmp/xai-stage1 --out /tmp/xai-threshold-audit.json
+```
+
+The default budget points are 0%, 0.1%, 0.5%, 1%, 2%, 5%; override with `--budgets` as fractions in [0, 1].
+If no observed threshold meets the validation budget, the runner explicitly selects no alerts and reports
+100% validation FNR rather than exceeding the budget. The audit checks the new score manifest (SHA-256
+of validation/test features, labels, scores, and dataset metadata where present). Re-run Stage 1 if the
+manifest is missing. Only use trusted preprocessing artifacts. This tool audits Stage 1, not Stage 2
+classification or the P4 low-confidence flag. Do not choose a budget or threshold by optimizing the test table.
+
+See [the Stage 1 threshold audit notes](docs/p4-threshold-audit.md) for the smoke-run results and limitations.
