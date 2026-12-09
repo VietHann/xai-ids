@@ -145,6 +145,8 @@ def detect(args):
     seed = verify_bundle(root)
     p = paths(root, seed)
     extra = ["--id-column", "alert_id"] if args.use_alert_id else []
+    if args.stage1_lime:
+        extra.append("--stage1-lime")
     run("e5_explain_alerts.py", "--input-csv", args.input_csv, "--nsl-transform-spec", p["transform"],
         "--prepared-dir", p["prepared"], "--stage1-dir", p["stage1"], "--e2-root", p["experiment"],
         "--dataset", DATASET, "--seed", seed, "--out-json", args.out_json, "--out-html", args.out_html,
@@ -164,6 +166,7 @@ def main():
     d.add_argument("--input-csv", type=Path, required=True)
     d.add_argument("--out-json", type=Path, required=True)
     d.add_argument("--out-html", type=Path, required=True)
+    d.add_argument("--stage1-lime", action="store_true")
     d.add_argument("--use-alert-id", action="store_true")
     d.add_argument("--max-explained", type=int, default=20)
     for cmd in (t, d):

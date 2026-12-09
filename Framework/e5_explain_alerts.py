@@ -166,6 +166,11 @@ def render_html(report, limit):
                   f'{e(row["stage1_attack_score"])}; threshold {e(row["stage1_threshold"])}.</p>']
         x = row["explanation"]
         if x["status"] == "explained":
+            if "stage1_lime" in x:
+                local = x["stage1_lime"]
+                parts.append(f"<h3>Stage 1 LIME for Attack probability</h3><p>R²: {e(format(local['surrogate_r2'], '.4g'))}</p><ul>")
+                parts.extend(f"<li>{e(g['group'])}: {e(format(g['weight'], '.5g'))}</li>" for g in local["top_groups"])
+                parts.append("</ul>")
             for label, records, key in [
                 ("Stage 1 TreeSHAP (raw margin)", x["stage1_tree_shap"]["top_features"], "feature"),
                 ("Stage 2 selection importance", x["stage2_masks"]["top_features"], "feature"),
@@ -200,6 +205,7 @@ def main():
     p.add_argument("--out-json", type=Path, required=True)
     p.add_argument("--out-html", type=Path, required=True)
     p.add_argument("--review-cutoff", type=float)
+    p.add_argument("--stage1-lime", action="store_true", help="Optional grouped Stage 1 LIME (NSL-KDD only)")
     p.add_argument("--max-explained", type=int, help="Default: explain every alert; set a cap only for a demo")
     p.add_argument("--html-alert-limit", type=int, default=20)
     p.add_argument("--top-k", type=int, default=8)
@@ -216,6 +222,8 @@ def main():
         a.dataset != "nsl-kdd" or a.nsl_transform_spec.resolve() in {a.out_json.resolve(), a.out_html.resolve()}
     ):
         p.error("The NSL transform requires --dataset nsl-kdd and a separate output path")
+    if a.stage1_lime and a.dataset != "nsl-kdd":
+        p.error("--stage1-lime currently supports NSL-KDD only")
     m = json.loads((a.e2_root / "manifest.json").read_text())["datasets"][a.dataset]["data_sha256"]
     if m != {f: file_sha256(a.prepared_dir / f) for f in m}:
         raise ValueError("Prepared data does not match the trusted E2 manifest")
@@ -262,6 +270,10 @@ def main():
         bg = train.sample(n=min(a.background_rows,len(train)), random_state=a.seed)
         times.update(explain_rows(alerts, flagged, stage1, stage2, attack_names, bg, count,
                                   a.top_k, a.lime_samples, a.seed))
+        if a.stage1_lime:
+            from stage1_lime import add_stage1_lime
+            times["stage1_lime_ms"] = add_stage1_lime(alerts, flagged, stage1, bg, count,
+                                                      a.top_k, a.lime_samples, a.seed)
     report = {
         "schema_version":1, "input_mode":input_mode, "seed":a.seed, "dataset":a.dataset,
         "input_sha256":file_sha256(a.input_csv), "model_files":model_files,

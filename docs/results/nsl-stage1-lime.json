@@ -1,0 +1,100 @@
+{
+  "dataset": "NSL-KDD",
+  "scope": "selected routed KDDTest+; Stage 1 probability surrogate",
+  "background_rows": 512,
+  "sample_seed": 101,
+  "lime_seeds": [
+    42,
+    43,
+    44
+  ],
+  "top_k": 5,
+  "lime_samples": 500,
+  "gate_threshold": 0.004701691526202992,
+  "model_sha256": "3dfd0a58d0b3b465afb77d53c6f913a5af924e7c82d6d2fa4412935faeefce81",
+  "alert_sample": {
+    "Normal": {
+      "sampled": 4,
+      "routed": 820
+    },
+    "DoS": {
+      "sampled": 2,
+      "routed": 7008
+    },
+    "Probe": {
+      "sampled": 2,
+      "routed": 2396
+    },
+    "R2L": {
+      "sampled": 2,
+      "routed": 1120
+    },
+    "U2R": {
+      "sampled": 2,
+      "routed": 48
+    }
+  },
+  "alerts": 12,
+  "tree_margin_max_additivity_error": 1.554312234475219e-14,
+  "surrogate_r2": {
+    "n": 36,
+    "mean": 0.35448513951763083,
+    "p50": 0.26351559265255975,
+    "p95": 0.646086745070394
+  },
+  "surrogate_r2_by_true_class": {
+    "Normal": {
+      "n": 12,
+      "mean": 0.32077096628717466,
+      "p50": 0.26028427114658503,
+      "p95": 0.6128915676962886
+    },
+    "DoS": {
+      "n": 6,
+      "mean": 0.2571639274949644,
+      "p50": 0.26006229308271744,
+      "p95": 0.2752495982187751
+    },
+    "Probe": {
+      "n": 6,
+      "mean": 0.25179015880095984,
+      "p50": 0.2514668450999069,
+      "p95": 0.2624817025948388
+    },
+    "R2L": {
+      "n": 6,
+      "mean": 0.6234567020107841,
+      "p50": 0.6261038291242542,
+      "p95": 0.6500822019470386
+    },
+    "U2R": {
+      "n": 6,
+      "mean": 0.3529581162247271,
+      "p50": 0.34751976882642643,
+      "p95": 0.5834345884757722
+    }
+  },
+  "top_group_jaccard_vs_treeshap": {
+    "n": 36,
+    "mean": 0.2775573192239859,
+    "p50": 0.25,
+    "p95": 0.42857142857142855
+  },
+  "top_group_jaccard_across_lime_seeds": {
+    "n": 36,
+    "mean": 0.40542328042328046,
+    "p50": 0.42857142857142855,
+    "p95": 0.6666666666666666
+  },
+  "lime_per_alert_ms": {
+    "n": 36,
+    "mean": 173.73710572222163,
+    "p50": 171.91210750000607,
+    "p95": 196.09002850000223
+  },
+  "limitations": [
+    "One-hot structure is preserved; numeric/cross-feature relationships are not guaranteed.",
+    "LIME explains probabilities; TreeSHAP explains raw margins. Top-group overlap is descriptive.",
+    "Selected alerts; not representative and not causal. No threshold or gate change."
+  ]
+}

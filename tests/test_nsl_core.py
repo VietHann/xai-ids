@@ -73,12 +73,13 @@ def test_detect_routes_to_existing_cli_with_bundle_seed(tmp_path, monkeypatch):
     fake_bundle(root)
     outputs = SimpleNamespace(bundle=root, input_csv=tmp_path / "raw.csv",
                               out_json=tmp_path / "alerts.json", out_html=tmp_path / "alerts.html",
-                              max_explained=20, use_alert_id=True)
+                              max_explained=20, use_alert_id=True, stage1_lime=True)
     calls = []
     monkeypatch.setattr(nsl_core, "run", lambda *args: calls.append(args))
     detect(outputs)
     (invoked,) = calls
     assert invoked[0] == "e5_explain_alerts.py"
+    assert "--stage1-lime" in invoked
     assert invoked[invoked.index("--seed") + 1] == 42
     assert invoked[invoked.index("--id-column") + 1] == "alert_id"
     outputs.out_json = root / "bundle.json"
