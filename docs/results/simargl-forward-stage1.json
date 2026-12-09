@@ -1,0 +1,147 @@
+{
+  "provenance": {
+    "archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40",
+    "code_sha256": "a89ea86c749dfb5e10b315e923048fb5482d1eb1399add079e4058f9e1b4c0cf",
+    "chunk_rows": 250000,
+    "versions": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.5.2",
+      "lightgbm": "4.7.0"
+    }
+  },
+  "seed": 42,
+  "training": {
+    "best_iteration": 109
+  },
+  "train_seconds": 6.7874109745025635,
+  "selection_split": "strict_validation_part3",
+  "train_days": [
+    "dataset-part1.csv",
+    "dataset-part2.csv"
+  ],
+  "validation_member": "dataset-part3.csv",
+  "test_member": "dataset-part4.csv",
+  "derived_features": [
+    "FLOW_DURATION_MILLISECONDS",
+    "TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT",
+    "TCP_WIN_MIN_IN",
+    "TCP_WIN_MIN_OUT",
+    "TCP_WIN_MSS_IN",
+    "TCP_WIN_SCALE_IN",
+    "TCP_WIN_SCALE_OUT",
+    "SRC_TOS",
+    "DST_TOS",
+    "PROTOCOL_MAP_gre",
+    "PROTOCOL_MAP_icmp",
+    "PROTOCOL_MAP_ipv6-icmp",
+    "PROTOCOL_MAP_tcp",
+    "PROTOCOL_MAP_udp"
+  ],
+  "support": {
+    "train": {
+      "distinct_pairs_by_class": {
+        "Normal": 803287,
+        "Denial of Service": 118938,
+        "Port Scanning": 1224
+      },
+      "binary_conflict_vectors": 2520,
+      "source_rows": 12207873
+    },
+    "validation_strict": {
+      "distinct_pairs_by_class": {
+        "Normal": 172786,
+        "Denial of Service": 0,
+        "Port Scanning": 75
+      },
+      "binary_conflict_vectors": 30,
+      "source_rows": 277115
+    },
+    "test_strict": {
+      "distinct_pairs_by_class": {
+        "Normal": 173450,
+        "Denial of Service": 0,
+        "Port Scanning": 39
+      },
+      "binary_conflict_vectors": 13,
+      "source_rows": 849262
+    },
+    "test_all": {
+      "distinct_pairs_by_class": {
+        "Normal": 249228,
+        "Denial of Service": 0,
+        "Port Scanning": 65
+      },
+      "binary_conflict_vectors": 32,
+      "source_rows": 26725246
+    }
+  },
+  "threshold": {
+    "threshold": 0.003195979440720362,
+    "rule": "min_threshold_within_max_fpr",
+    "max_fpr": 0.01,
+    "val_fpr": 0.009995022744898314,
+    "val_fnr": 0.2666666666666667
+  },
+  "validation_strict": {
+    "n_normal": 172786,
+    "n_attack": 75,
+    "tn": 171059,
+    "fp": 1727,
+    "fn": 20,
+    "tp": 55,
+    "alerts": 1782,
+    "fpr": 0.009995022744898314,
+    "fnr": 0.26666666666666666,
+    "recall": 0.7333333333333333,
+    "precision": 0.030864197530864196,
+    "fpr_wilson_95_row_level": [
+      0.009536761163515655,
+      0.01047507187960203
+    ]
+  },
+  "test_strict": {
+    "fp": 2077,
+    "fn": 30,
+    "tn": 171373,
+    "tp": 9,
+    "alerts": 2086,
+    "fpr": 0.01197463245892188,
+    "fnr": 0.7692307692307693,
+    "precision": 0.004314477468839885,
+    "recall": 0.23076923076923078,
+    "f1": 0.008470588235294117,
+    "roc_auc": 0.973283958282517,
+    "average_precision": 0.008209598524325606
+  },
+  "test_all_distinct": {
+    "fp": 6415,
+    "fn": 39,
+    "tn": 242813,
+    "tp": 26,
+    "alerts": 6441,
+    "fpr": 0.02573948352512559,
+    "fnr": 0.6,
+    "precision": 0.004036640273249495,
+    "recall": 0.4,
+    "f1": 0.007992622194897018,
+    "roc_auc": 0.9635797496515394,
+    "average_precision": 0.06489914881205558
+  },
+  "test_weighted_source": {
+    "fp": 24805940,
+    "fn": 89,
+    "tn": 1220135,
+    "tp": 699082,
+    "alerts": 25505022,
+    "fpr": 0.9531187472563574,
+    "fnr": 0.00012729360914568824,
+    "precision": 0.02740958231676883,
+    "recall": 0.9998727063908543,
+    "f1": 0.05335649909157668,
+    "roc_auc": 0.9925744405456742,
+    "average_precision": 0.6865701289097489
+  }
+}

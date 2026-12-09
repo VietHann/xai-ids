@@ -7,7 +7,7 @@ Các nhánh mốc cũ được giữ để truy vết; không cần đổi sang 
 | Mốc | Bằng chứng và phần còn lại |
 |---|---|
 | P0–P3 | Mốc bàn giao gộp tới P3. Chưa kiểm chứng độc lập log P0 từng seed của bên bàn giao. |
-| E1 | [105 lượt pilot](e1-stage1-pilot.md) và [35 lượt NSL đầy đủ](e1-nsl-full.md). [12 lượt CICIDS tách ngày](cicids-day-baselines.md) (3 mô hình × 4 fold × 1 seed). Đã [kiểm 40.263.811 dòng SIMARGL public](simargl-public-archive.md) và chốt split theo phần; chưa train baseline trên split đó. Chưa có bảng đầy đủ của CICIDS/SIMARGL tương đương NSL. |
+| E1 | [105 lượt pilot](e1-stage1-pilot.md) và [35 lượt NSL đầy đủ](e1-nsl-full.md). [12 lượt CICIDS tách ngày](cicids-day-baselines.md) (3 mô hình × 4 fold × 1 seed). Đã [kiểm 40.263.811 dòng SIMARGL public](simargl-public-archive.md) và chạy [LightGBM giữ riêng theo thời gian](simargl-forward-stage1.md): FPR test strict 1,20%, bỏ sót 30/39 vector mới. Chưa có bảng đầy đủ của CICIDS/SIMARGL tương đương NSL. |
 | E2 | [40 lượt attack-only](e2-matched-results.md), hai bộ đầy đủ sau tiền xử lý; CICIDS chia theo dòng. |
 | E3 | [40 đánh giá end-to-end](e3-matched-results.md) và [giao thức](e3-matched-fpr.md). Không gộp kết quả oracle Stage 2 với kết quả end-to-end. |
 | E4 | [Ngưỡng FPR](p4-threshold-audit.md) và [giữ riêng ngày thu thập CICIDS](cicids-day-holdout.md) và [cờ xem lại với 5 seed](e4-review-flag.md). |
