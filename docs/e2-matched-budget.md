@@ -27,3 +27,5 @@ per-run logs, mô hình và kết quả; không commit dữ liệu hay model lê
 Đọc kết quả pilot cũ ở [E2 oracle pilot](e2-oracle-pilot.md). Điều kiện đúng ở
 đây là đối chiếu một giao thức huấn luyện rõ ràng, không tự động chọn mô hình
 hoặc khẳng định tốt hơn trên lưu lượng chưa từng thấy.
+
+[Kết quả đầy đủ 40/40 lượt](e2-matched-results.md).
