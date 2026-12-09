@@ -1,0 +1,16 @@
+# XAI-IDS: một chỗ theo dõi công việc
+
+Dùng nhánh làm việc hiện có `e2-matched-budget` cho các mốc tiếp theo.
+Các nhánh mốc cũ được giữ để truy vết; không cần đổi sang từng nhánh để đọc.
+`main` chưa thay đổi.
+
+| Mốc | Bằng chứng và phần còn lại |
+|---|---|
+| P0–P3 | Mốc bàn giao gộp tới P3. Chưa kiểm chứng độc lập log P0 từng seed của bên bàn giao. |
+| E1 | [105 lượt pilot](e1-stage1-pilot.md) và [35 lượt NSL đầy đủ](e1-nsl-full.md). Chưa có bảng đầy đủ của CICIDS/SIMARGL tương đương NSL. |
+| E2 | [40 lượt attack-only](e2-matched-results.md), hai bộ đầy đủ sau tiền xử lý; CICIDS chia theo dòng. |
+| E3 | [Giao thức đối chứng một tầng/hai tầng](e3-matched-fpr.md). Không gộp kết quả oracle Stage 2 với kết quả end-to-end. |
+| E4 | [Ngưỡng FPR](p4-threshold-audit.md) và [giữ riêng ngày thu thập CICIDS](cicids-day-holdout.md); chưa hoàn tất thử cờ thiếu tự tin. |
+| E5–E6 và Core | Giải thích cảnh báo, đo chất lượng XAI và demo inference trên CSV mới chưa nghiệm thu. |
+
+[Ma trận đầy đủ và tiêu chí](experiment-plan.md). Không đồng nhất chạy thử với nghiệm thu.
