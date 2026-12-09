@@ -1,0 +1,582 @@
+{
+  "provenance": {
+    "archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40",
+    "chunk_rows": 250000,
+    "pandas": "2.2.3",
+    "numpy": "1.26.4",
+    "audit_sha256": "d1b5a44bbdc1eba60f05b5fe84cde809cc3b3cf39963080b0ab95111a6ba81ef"
+  },
+  "raw_rows": 40263811,
+  "top_features": [
+    "PROTOCOL_MAP",
+    "FLOW_DURATION_MILLISECONDS",
+    "TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT",
+    "TCP_WIN_MIN_IN",
+    "TCP_WIN_MIN_OUT",
+    "TCP_WIN_MSS_IN",
+    "TCP_WIN_SCALE_IN",
+    "TCP_WIN_SCALE_OUT",
+    "SRC_TOS",
+    "DST_TOS"
+  ],
+  "mapping": {
+    "Normal flow": "Normal",
+    "Denial of Service R-U-Dead-Yet": "Denial of Service",
+    "Denial of Service Slowloris": "Denial of Service",
+    "SYN Scan - aggressive": "Port Scanning",
+    "XMAS Scan": "Port Scanning",
+    "NULL Scan": "Port Scanning",
+    "FIN Scan": "Port Scanning",
+    "UDP Scan": "Port Scanning"
+  },
+  "parts": {
+    "dataset-part1.csv": {
+      "header": [
+        "BIFLOW_DIRECTION",
+        "DIRECTION",
+        "DST_TO_SRC_SECOND_BYTES",
+        "FIREWALL_EVENT",
+        "FIRST_SWITCHED",
+        "FLOW_ACTIVE_TIMEOUT",
+        "FLOW_DURATION_MICROSECONDS",
+        "FLOW_DURATION_MILLISECONDS",
+        "FLOW_END_MILLISECONDS",
+        "FLOW_END_SEC",
+        "FLOW_ID",
+        "FLOW_INACTIVE_TIMEOUT",
+        "FLOW_START_MILLISECONDS",
+        "FLOW_START_SEC",
+        "FRAME_LENGTH",
+        "IN_BYTES",
+        "IN_PKTS",
+        "IPV4_DST_ADDR",
+        "IPV4_SRC_ADDR",
+        "L4_DST_PORT",
+        "L4_SRC_PORT",
+        "LAST_SWITCHED",
+        "MAX_IP_PKT_LEN",
+        "MIN_IP_PKT_LEN",
+        "OOORDER_IN_PKTS",
+        "OOORDER_OUT_PKTS",
+        "OUT_BYTES",
+        "OUT_PKTS",
+        "PROTOCOL",
+        "PROTOCOL_MAP",
+        "RETRANSMITTED_IN_BYTES",
+        "RETRANSMITTED_IN_PKTS",
+        "RETRANSMITTED_OUT_BYTES",
+        "RETRANSMITTED_OUT_PKTS",
+        "SRC_TO_DST_SECOND_BYTES",
+        "TCP_FLAGS",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT",
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MSS_IN",
+        "TCP_WIN_MSS_OUT",
+        "TCP_WIN_SCALE_IN",
+        "TCP_WIN_SCALE_OUT",
+        "SRC_TOS",
+        "DST_TOS",
+        "L7_PROTO_NAME",
+        "SAMPLING_INTERVAL",
+        "TOTAL_FLOWS_EXP",
+        "LABEL"
+      ],
+      "raw_rows": 3570666,
+      "raw_label_counts": {
+        "SYN Scan - aggressive": 2496814,
+        "Normal flow": 1073852
+      },
+      "n_top_usable": 3570666,
+      "top_usable_by_class": {
+        "Port Scanning": 2496814,
+        "Normal": 1073852
+      },
+      "numeric_missing_or_non_numeric": {
+        "FLOW_DURATION_MILLISECONDS": 0,
+        "TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_OUT": 0,
+        "TCP_WIN_MIN_IN": 0,
+        "TCP_WIN_MIN_OUT": 0,
+        "TCP_WIN_MSS_IN": 0,
+        "TCP_WIN_SCALE_IN": 0,
+        "TCP_WIN_SCALE_OUT": 0,
+        "SRC_TOS": 0,
+        "DST_TOS": 0
+      },
+      "numeric_nonfinite_float32": {
+        "FLOW_DURATION_MILLISECONDS": 0,
+        "TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_OUT": 0,
+        "TCP_WIN_MIN_IN": 0,
+        "TCP_WIN_MIN_OUT": 0,
+        "TCP_WIN_MSS_IN": 0,
+        "TCP_WIN_SCALE_IN": 0,
+        "TCP_WIN_SCALE_OUT": 0,
+        "SRC_TOS": 0,
+        "DST_TOS": 0
+      },
+      "protocol_missing": 0,
+      "protocol_counts": {
+        "tcp": 2999986,
+        "udp": 508254,
+        "icmp": 62421,
+        "ipv6-icmp": 4,
+        "gre": 1
+      },
+      "flow_start_invalid": 0,
+      "flow_start_utc_range": [
+        "2021-03-25",
+        "2021-03-25"
+      ],
+      "flow_start_utc_days": {
+        "2021-03-25": 3570666
+      },
+      "identifier_time_aliases": {
+        "flow_id_total": {
+          "joint_valid": 3570666,
+          "equal": 3570666
+        },
+        "start_first": {
+          "joint_valid": 3570666,
+          "equal": 3570666
+        }
+      },
+      "unique_top_by_class": {
+        "Normal": 227138,
+        "Denial of Service": 0,
+        "Port Scanning": 1224
+      }
+    },
+    "dataset-part2.csv": {
+      "header": [
+        "BIFLOW_DIRECTION",
+        "DIRECTION",
+        "DST_TO_SRC_SECOND_BYTES",
+        "FIREWALL_EVENT",
+        "FIRST_SWITCHED",
+        "FLOW_ACTIVE_TIMEOUT",
+        "FLOW_DURATION_MICROSECONDS",
+        "FLOW_DURATION_MILLISECONDS",
+        "FLOW_END_MILLISECONDS",
+        "FLOW_END_SEC",
+        "FLOW_ID",
+        "FLOW_INACTIVE_TIMEOUT",
+        "FLOW_START_MILLISECONDS",
+        "FLOW_START_SEC",
+        "FRAME_LENGTH",
+        "IN_BYTES",
+        "IN_PKTS",
+        "IPV4_DST_ADDR",
+        "IPV4_SRC_ADDR",
+        "L4_DST_PORT",
+        "L4_SRC_PORT",
+        "LAST_SWITCHED",
+        "MAX_IP_PKT_LEN",
+        "MIN_IP_PKT_LEN",
+        "OOORDER_IN_PKTS",
+        "OOORDER_OUT_PKTS",
+        "OUT_BYTES",
+        "OUT_PKTS",
+        "PROTOCOL",
+        "PROTOCOL_MAP",
+        "RETRANSMITTED_IN_BYTES",
+        "RETRANSMITTED_IN_PKTS",
+        "RETRANSMITTED_OUT_BYTES",
+        "RETRANSMITTED_OUT_PKTS",
+        "SRC_TO_DST_SECOND_BYTES",
+        "TCP_FLAGS",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT",
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MSS_IN",
+        "TCP_WIN_MSS_OUT",
+        "TCP_WIN_SCALE_IN",
+        "TCP_WIN_SCALE_OUT",
+        "SRC_TOS",
+        "DST_TOS",
+        "L7_PROTO_NAME",
+        "SAMPLING_INTERVAL",
+        "TOTAL_FLOWS_EXP",
+        "LABEL"
+      ],
+      "raw_rows": 8637207,
+      "raw_label_counts": {
+        "Normal flow": 5496206,
+        "Denial of Service R-U-Dead-Yet": 2276947,
+        "Denial of Service Slowloris": 864054
+      },
+      "n_top_usable": 8637207,
+      "top_usable_by_class": {
+        "Normal": 5496206,
+        "Denial of Service": 3141001
+      },
+      "numeric_missing_or_non_numeric": {
+        "FLOW_DURATION_MILLISECONDS": 0,
+        "TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_OUT": 0,
+        "TCP_WIN_MIN_IN": 0,
+        "TCP_WIN_MIN_OUT": 0,
+        "TCP_WIN_MSS_IN": 0,
+        "TCP_WIN_SCALE_IN": 0,
+        "TCP_WIN_SCALE_OUT": 0,
+        "SRC_TOS": 0,
+        "DST_TOS": 0
+      },
+      "numeric_nonfinite_float32": {
+        "FLOW_DURATION_MILLISECONDS": 0,
+        "TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_OUT": 0,
+        "TCP_WIN_MIN_IN": 0,
+        "TCP_WIN_MIN_OUT": 0,
+        "TCP_WIN_MSS_IN": 0,
+        "TCP_WIN_SCALE_IN": 0,
+        "TCP_WIN_SCALE_OUT": 0,
+        "SRC_TOS": 0,
+        "DST_TOS": 0
+      },
+      "protocol_missing": 0,
+      "protocol_counts": {
+        "udp": 2282834,
+        "tcp": 5950072,
+        "icmp": 404276,
+        "ipv6-icmp": 24,
+        "gre": 1
+      },
+      "flow_start_invalid": 0,
+      "flow_start_utc_range": [
+        "2021-04-11",
+        "2021-04-12"
+      ],
+      "flow_start_utc_days": {
+        "2021-04-11": 339372,
+        "2021-04-12": 8297835
+      },
+      "identifier_time_aliases": {
+        "flow_id_total": {
+          "joint_valid": 8637207,
+          "equal": 8637207
+        },
+        "start_first": {
+          "joint_valid": 8637207,
+          "equal": 8637207
+        }
+      },
+      "unique_top_by_class": {
+        "Normal": 636641,
+        "Denial of Service": 118938,
+        "Port Scanning": 0
+      }
+    },
+    "dataset-part3.csv": {
+      "header": [
+        "BIFLOW_DIRECTION",
+        "DIRECTION",
+        "DST_TO_SRC_SECOND_BYTES",
+        "FIREWALL_EVENT",
+        "FIRST_SWITCHED",
+        "FLOW_ACTIVE_TIMEOUT",
+        "FLOW_DURATION_MICROSECONDS",
+        "FLOW_DURATION_MILLISECONDS",
+        "FLOW_END_MILLISECONDS",
+        "FLOW_END_SEC",
+        "FLOW_ID",
+        "FLOW_INACTIVE_TIMEOUT",
+        "FLOW_START_MILLISECONDS",
+        "FLOW_START_SEC",
+        "FRAME_LENGTH",
+        "IN_BYTES",
+        "IN_PKTS",
+        "IPV4_DST_ADDR",
+        "IPV4_SRC_ADDR",
+        "L4_DST_PORT",
+        "L4_SRC_PORT",
+        "LAST_SWITCHED",
+        "MAX_IP_PKT_LEN",
+        "MIN_IP_PKT_LEN",
+        "OOORDER_IN_PKTS",
+        "OOORDER_OUT_PKTS",
+        "OUT_BYTES",
+        "OUT_PKTS",
+        "PROTOCOL",
+        "PROTOCOL_MAP",
+        "RETRANSMITTED_IN_BYTES",
+        "RETRANSMITTED_IN_PKTS",
+        "RETRANSMITTED_OUT_BYTES",
+        "RETRANSMITTED_OUT_PKTS",
+        "SRC_TO_DST_SECOND_BYTES",
+        "TCP_FLAGS",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT",
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MSS_IN",
+        "TCP_WIN_MSS_OUT",
+        "TCP_WIN_SCALE_IN",
+        "TCP_WIN_SCALE_OUT",
+        "SRC_TOS",
+        "DST_TOS",
+        "L7_PROTO_NAME",
+        "SAMPLING_INTERVAL",
+        "TOTAL_FLOWS_EXP",
+        "LABEL"
+      ],
+      "raw_rows": 1330692,
+      "raw_label_counts": {
+        "Normal flow": 1315037,
+        "XMAS Scan": 7158,
+        "NULL Scan": 8497
+      },
+      "n_top_usable": 1330692,
+      "top_usable_by_class": {
+        "Normal": 1315037,
+        "Port Scanning": 15655
+      },
+      "numeric_missing_or_non_numeric": {
+        "FLOW_DURATION_MILLISECONDS": 0,
+        "TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_OUT": 0,
+        "TCP_WIN_MIN_IN": 0,
+        "TCP_WIN_MIN_OUT": 0,
+        "TCP_WIN_MSS_IN": 0,
+        "TCP_WIN_SCALE_IN": 0,
+        "TCP_WIN_SCALE_OUT": 0,
+        "SRC_TOS": 0,
+        "DST_TOS": 0
+      },
+      "numeric_nonfinite_float32": {
+        "FLOW_DURATION_MILLISECONDS": 0,
+        "TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_OUT": 0,
+        "TCP_WIN_MIN_IN": 0,
+        "TCP_WIN_MIN_OUT": 0,
+        "TCP_WIN_MSS_IN": 0,
+        "TCP_WIN_SCALE_IN": 0,
+        "TCP_WIN_SCALE_OUT": 0,
+        "SRC_TOS": 0,
+        "DST_TOS": 0
+      },
+      "protocol_missing": 0,
+      "protocol_counts": {
+        "udp": 602737,
+        "tcp": 625025,
+        "icmp": 102785,
+        "ipv6-icmp": 7,
+        "gre": 138
+      },
+      "flow_start_invalid": 0,
+      "flow_start_utc_range": [
+        "2021-05-28",
+        "2021-05-28"
+      ],
+      "flow_start_utc_days": {
+        "2021-05-28": 1330692
+      },
+      "identifier_time_aliases": {
+        "flow_id_total": {
+          "joint_valid": 1330692,
+          "equal": 1330692
+        },
+        "start_first": {
+          "joint_valid": 1330692,
+          "equal": 1330692
+        }
+      },
+      "unique_top_by_class": {
+        "Normal": 229899,
+        "Denial of Service": 0,
+        "Port Scanning": 110
+      }
+    },
+    "dataset-part4.csv": {
+      "header": [
+        "BIFLOW_DIRECTION",
+        "DIRECTION",
+        "DST_TO_SRC_SECOND_BYTES",
+        "FIREWALL_EVENT",
+        "FIRST_SWITCHED",
+        "FLOW_ACTIVE_TIMEOUT",
+        "FLOW_DURATION_MICROSECONDS",
+        "FLOW_DURATION_MILLISECONDS",
+        "FLOW_END_MILLISECONDS",
+        "FLOW_END_SEC",
+        "FLOW_ID",
+        "FLOW_INACTIVE_TIMEOUT",
+        "FLOW_START_MILLISECONDS",
+        "FLOW_START_SEC",
+        "FRAME_LENGTH",
+        "IN_BYTES",
+        "IN_PKTS",
+        "IPV4_DST_ADDR",
+        "IPV4_SRC_ADDR",
+        "L4_DST_PORT",
+        "L4_SRC_PORT",
+        "LAST_SWITCHED",
+        "MAX_IP_PKT_LEN",
+        "MIN_IP_PKT_LEN",
+        "OOORDER_IN_PKTS",
+        "OOORDER_OUT_PKTS",
+        "OUT_BYTES",
+        "OUT_PKTS",
+        "PROTOCOL",
+        "PROTOCOL_MAP",
+        "RETRANSMITTED_IN_BYTES",
+        "RETRANSMITTED_IN_PKTS",
+        "RETRANSMITTED_OUT_BYTES",
+        "RETRANSMITTED_OUT_PKTS",
+        "SRC_TO_DST_SECOND_BYTES",
+        "TCP_FLAGS",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT",
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MSS_IN",
+        "TCP_WIN_MSS_OUT",
+        "TCP_WIN_SCALE_IN",
+        "TCP_WIN_SCALE_OUT",
+        "SRC_TOS",
+        "DST_TOS",
+        "L7_PROTO_NAME",
+        "SAMPLING_INTERVAL",
+        "TOTAL_FLOWS_EXP",
+        "LABEL"
+      ],
+      "raw_rows": 26725246,
+      "raw_label_counts": {
+        "Normal flow": 26026075,
+        "FIN Scan": 6976,
+        "UDP Scan": 692195
+      },
+      "n_top_usable": 26725246,
+      "top_usable_by_class": {
+        "Normal": 26026075,
+        "Port Scanning": 699171
+      },
+      "numeric_missing_or_non_numeric": {
+        "FLOW_DURATION_MILLISECONDS": 0,
+        "TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_OUT": 0,
+        "TCP_WIN_MIN_IN": 0,
+        "TCP_WIN_MIN_OUT": 0,
+        "TCP_WIN_MSS_IN": 0,
+        "TCP_WIN_SCALE_IN": 0,
+        "TCP_WIN_SCALE_OUT": 0,
+        "SRC_TOS": 0,
+        "DST_TOS": 0
+      },
+      "numeric_nonfinite_float32": {
+        "FLOW_DURATION_MILLISECONDS": 0,
+        "TCP_FLAGS": 0,
+        "TCP_WIN_MAX_IN": 0,
+        "TCP_WIN_MAX_OUT": 0,
+        "TCP_WIN_MIN_IN": 0,
+        "TCP_WIN_MIN_OUT": 0,
+        "TCP_WIN_MSS_IN": 0,
+        "TCP_WIN_SCALE_IN": 0,
+        "TCP_WIN_SCALE_OUT": 0,
+        "SRC_TOS": 0,
+        "DST_TOS": 0
+      },
+      "protocol_missing": 0,
+      "protocol_counts": {
+        "tcp": 25210671,
+        "udp": 1404919,
+        "icmp": 108619,
+        "gre": 1030,
+        "ipv6-icmp": 7
+      },
+      "flow_start_invalid": 0,
+      "flow_start_utc_range": [
+        "2021-05-31",
+        "2021-05-31"
+      ],
+      "flow_start_utc_days": {
+        "2021-05-31": 26725246
+      },
+      "identifier_time_aliases": {
+        "flow_id_total": {
+          "joint_valid": 26725246,
+          "equal": 26725246
+        },
+        "start_first": {
+          "joint_valid": 26725246,
+          "equal": 26725246
+        }
+      },
+      "unique_top_by_class": {
+        "Normal": 249228,
+        "Denial of Service": 0,
+        "Port Scanning": 65
+      }
+    }
+  },
+  "forward_file_split": {
+    "train_members": [
+      "dataset-part1.csv",
+      "dataset-part2.csv"
+    ],
+    "validation": {
+      "member": "dataset-part3.csv",
+      "by_class": {
+        "Normal": {
+          "unique_same_label_vectors": 229899,
+          "raw_rows": 1315037,
+          "unique_vectors_seen_in_earlier_splits": 57113,
+          "raw_rows_with_earlier_vector": 1038080,
+          "remaining_unique_same_label_vectors": 172786
+        },
+        "Denial of Service": {
+          "unique_same_label_vectors": 0,
+          "raw_rows": 0,
+          "unique_vectors_seen_in_earlier_splits": 0,
+          "raw_rows_with_earlier_vector": 0,
+          "remaining_unique_same_label_vectors": 0
+        },
+        "Port Scanning": {
+          "unique_same_label_vectors": 110,
+          "raw_rows": 15655,
+          "unique_vectors_seen_in_earlier_splits": 35,
+          "raw_rows_with_earlier_vector": 15497,
+          "remaining_unique_same_label_vectors": 75
+        }
+      }
+    },
+    "test": {
+      "member": "dataset-part4.csv",
+      "by_class": {
+        "Normal": {
+          "unique_same_label_vectors": 249228,
+          "raw_rows": 26026075,
+          "unique_vectors_seen_in_earlier_splits": 75778,
+          "raw_rows_with_earlier_vector": 25176915,
+          "remaining_unique_same_label_vectors": 173450
+        },
+        "Denial of Service": {
+          "unique_same_label_vectors": 0,
+          "raw_rows": 0,
+          "unique_vectors_seen_in_earlier_splits": 0,
+          "raw_rows_with_earlier_vector": 0,
+          "remaining_unique_same_label_vectors": 0
+        },
+        "Port Scanning": {
+          "unique_same_label_vectors": 65,
+          "raw_rows": 699171,
+          "unique_vectors_seen_in_earlier_splits": 26,
+          "raw_rows_with_earlier_vector": 699069,
+          "remaining_unique_same_label_vectors": 39
+        }
+      }
+    }
+  }
+}
