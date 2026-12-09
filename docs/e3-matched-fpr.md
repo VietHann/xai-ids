@@ -30,3 +30,5 @@ python Framework/e3_matched_fpr.py --data-dir DATA_NSL --e2-root E2_RUNS   --run
 Lặp với `two-lgbm` và `single`, cả 5 seed hai bộ. Chỉ dùng dữ liệu và
 checkpoint đáng tin cậy do pipeline tạo. Không đăng trọng số, dòng dữ liệu
 hay log có thông tin riêng. [Trạng thái dự án](project-status.md).
+
+[Kết quả đủ 40 đánh giá](e3-matched-results.md).
