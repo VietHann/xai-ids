@@ -1,0 +1,48 @@
+{
+  "scope": "Public SIMARGL; strict forward part4 test; Stage 1 only",
+  "model_seed": 42,
+  "sample_seed": 101,
+  "threshold": 0.003195979440720362,
+  "strict_test_counts": {
+    "tp": 9,
+    "fp": 2077,
+    "tn": 171373,
+    "fn": 30
+  },
+  "sample_counts": {
+    "true_positive": 9,
+    "false_positive": 9
+  },
+  "groups": 12,
+  "one_hot_group": "PROTOCOL_MAP",
+  "top_k": 5,
+  "train_donor_pool": 512,
+  "donors_per_alert": 8,
+  "max_additivity_error": 4.440892098500626e-15,
+  "donor_effects": {
+    "top_abs_change": {
+      "n": 18,
+      "mean": 0.08158719941117891,
+      "p50": 0.04233749420534617,
+      "p95": 0.19646789156404174
+    },
+    "random_abs_change": {
+      "n": 18,
+      "mean": 0.07202323518881248,
+      "p50": 0.037643369781408684,
+      "p95": 0.21562496345814247
+    },
+    "paired_abs_delta": {
+      "n": 18,
+      "mean": 0.009563964222366423,
+      "p50": 0.0016344329962373243,
+      "p95": 0.09345063581803068
+    }
+  },
+  "limitations": [
+    "Selected routed true and false positives, not a prevalence estimate.",
+    "False negatives were not routed; they are not covered by alert explanations.",
+    "Hybrid donor vectors can break dependencies even when one-hot encoding is valid.",
+    "No Stage 2, no traffic replay, no interpretation as causal evidence."
+  ]
+}

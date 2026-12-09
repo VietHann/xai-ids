@@ -129,7 +129,13 @@ def main():
     p.add_argument("--work", type=Path, required=True, help="Private vector checkpoints; never publish")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--chunk-rows", type=int, default=250_000)
+    p.add_argument("--reference-report", type=Path, help="Verified baseline report for XAI parity")
+    p.add_argument("--explain-dir", type=Path, help="Optional private Stage 1 explanation reports")
     a = p.parse_args()
+    if (a.reference_report is None) != (a.explain_dir is None):
+        p.error("--reference-report and --explain-dir must be given together")
+    if a.reference_report and a.reference_report.resolve() == a.out.resolve():
+        p.error("Output must not overwrite the verified baseline")
     if a.chunk_rows <= 0:
         p.error("Chunk size must be positive")
     with a.archive.open("rb") as f:
@@ -193,6 +199,11 @@ def main():
     }
     a.out.parent.mkdir(parents=True, exist_ok=True)
     write_json(a.out, report)
+    if a.explain_dir:
+        from public_forward_xai import check_parity, explain_routed
+        check_parity(report, json.loads(a.reference_report.read_text()))
+        explain_routed(model, xtr, xt.iloc[np.flatnonzero(te_new)], yt[te_new], pt[te_new],
+                       t, report, a.explain_dir)
     print(json.dumps({"validation":report["validation_strict"], "test":strict_metrics, "weighted":weighted}))
 
 
