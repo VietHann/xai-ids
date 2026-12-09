@@ -40,6 +40,16 @@ def read_features(path, features, id_column=None):
     return pd.DataFrame(values, columns=features), ids
 
 
+def validate_stage1_schema(model, features):
+    """LightGBM serializes ASCII spaces as underscores; CSV schema stays unchanged."""
+    saved = list(model.feature_name_)
+    canonical = [name.replace(" ", "_") for name in features]
+    if len(set(canonical)) != len(canonical) or (saved != features and saved != canonical):
+        raise ValueError("Stage 1 feature list differs from prepared metadata")
+    if list(model.classes_) != [0, 1]:
+        raise ValueError("Stage 1 output order must be Normal=0, Attack=1")
+
+
 def detect_rows(x, ids, stage1, load_stage2, attack_names, threshold, review_cutoff=None):
     if len(ids) != len(x) or len(set(ids)) != len(ids):
         raise ValueError("Input IDs and rows are not aligned")
@@ -233,8 +243,7 @@ def main():
     # Only load the trusted model files produced by this project's training runs.
     stage1_path = a.stage1_dir / "model.joblib"
     stage1 = joblib.load(stage1_path)
-    if list(stage1.feature_name_) != features:
-        raise ValueError("Stage 1 feature list differs from prepared metadata")
+    validate_stage1_schema(stage1, features)
     model_files = {"stage1_model_sha256": file_sha256(stage1_path)}
     def get_second():
         stage2, fingerprints = load_second(a.e2_root / a.dataset, a.seed, "tabnet", "kmeans_smote", classes, class_ids)

@@ -1,0 +1,268 @@
+{
+  "dataset": "CICIDS-2017",
+  "model_seed": 42,
+  "sample_seed": 101,
+  "lime_seeds": [
+    42,
+    43,
+    44
+  ],
+  "alerts": 28,
+  "by_true_class": {
+    "BENIGN": {
+      "routed": 2640,
+      "sampled": 4
+    },
+    "DoS/DDoS": {
+      "routed": 22018,
+      "sampled": 4
+    },
+    "PortScan": {
+      "routed": 671,
+      "sampled": 4
+    },
+    "Brute Force": {
+      "routed": 212,
+      "sampled": 4
+    },
+    "Web Attack": {
+      "routed": 40,
+      "sampled": 4
+    },
+    "Bot": {
+      "routed": 235,
+      "sampled": 4
+    },
+    "Infiltration": {
+      "routed": 11,
+      "sampled": 4
+    }
+  },
+  "sample_policy": "seeded sample of routed test rows per true label, enriched not prevalence-representative",
+  "split_scope": "CICIDS row split; not capture holdout",
+  "gate_threshold": 0.0017242140531065488,
+  "background_rows": 512,
+  "donors_per_alert": 8,
+  "top_k": 5,
+  "lime_samples": 500,
+  "group_count": 15,
+  "one_hot_families": [],
+  "model_fingerprints": {
+    "stage1_model": "d32a8fcc4b69e13fe04127995fe0af7811d360dc145c297c22d91fe6fa1693c9",
+    "stage1_split": {
+      "version": 1,
+      "data_sha256": {
+        "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+        "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+        "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+        "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+        "meta.json": "a8900a4695479c4ef6e8869082db0c0988fff97a8bedd2d84d010d2364336d57"
+      },
+      "scores_sha256": {
+        "p_attack_val.npy": "8200869d6555d63f943aa23cc283d119e22851ec53809833966c50204282325f",
+        "p_attack_test.npy": "acec8c7f90ce0dfa522fbac0af1f801ef26f63e476ca0347aed526eefa6e4898"
+      }
+    },
+    "stage2_artifacts": {
+      "model.zip": "b8df008aff1c63caaf35f6b18f1245b175777e24d798010f2d5b5bb7b10645e4",
+      "model.json": "c571b877aef5c89cedafef1d27a986652d0b0ea87d1f54b524b5c5d81170b4f1",
+      "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+    }
+  },
+  "stage1_raw_margin_max_additivity_error": 5.1514348342607263e-14,
+  "fidelity_r2": {
+    "standard_lime": {
+      "n": 84,
+      "mean": 0.1419228720486924,
+      "p50": 0.15190671801753075,
+      "p95": 0.24547057183682838
+    }
+  },
+  "fidelity_r2_by_true_class": {
+    "standard_lime": {
+      "BENIGN": {
+        "n": 12,
+        "mean": 0.1102855572332877,
+        "p50": 0.10831271017585314,
+        "p95": 0.21322530017729563
+      },
+      "DoS/DDoS": {
+        "n": 12,
+        "mean": 0.1814307223558588,
+        "p50": 0.179619390667973,
+        "p95": 0.2136398732015273
+      },
+      "PortScan": {
+        "n": 12,
+        "mean": 0.1742952485076977,
+        "p50": 0.19981861782965643,
+        "p95": 0.24424066185085763
+      },
+      "Brute Force": {
+        "n": 12,
+        "mean": 0.09585689813171389,
+        "p50": 0.09238207264689685,
+        "p95": 0.1269782024715071
+      },
+      "Web Attack": {
+        "n": 12,
+        "mean": 0.19348491292194347,
+        "p50": 0.1828601459548529,
+        "p95": 0.26265530670760784
+      },
+      "Bot": {
+        "n": 12,
+        "mean": 0.19110086630905299,
+        "p50": 0.2104627049359204,
+        "p95": 0.2666110459057221
+      },
+      "Infiltration": {
+        "n": 12,
+        "mean": 0.04700589888129215,
+        "p50": 0.04742579614034692,
+        "p95": 0.06677814444856381
+      }
+    }
+  },
+  "agreement_top_k_jaccard": {
+    "standard_lime": {
+      "n": 84,
+      "mean": 0.27033730158730157,
+      "p50": 0.25,
+      "p95": 0.42857142857142855
+    }
+  },
+  "stability_top_k_jaccard_seed_pairs": {
+    "standard_lime": {
+      "n": 84,
+      "mean": 0.4485071806500378,
+      "p50": 0.42857142857142855,
+      "p95": 0.6666666666666666
+    }
+  },
+  "donor_replacement": {
+    "TreeSHAP": {
+      "top_abs_change": {
+        "n": 28,
+        "mean": 0.767666292104346,
+        "p50": 0.9187426262697558,
+        "p95": 0.9997281696580471
+      },
+      "random_abs_change": {
+        "n": 28,
+        "mean": 0.5477868025581574,
+        "p50": 0.5956700918503355,
+        "p95": 0.8477484938694008
+      },
+      "paired_abs_delta": {
+        "n": 28,
+        "mean": 0.21987948954618863,
+        "p50": 0.16293656153409083,
+        "p95": 0.46962800721915127
+      },
+      "top_directed_drop": {
+        "n": 28,
+        "mean": 0.7620002541893085,
+        "p50": 0.9187426262697558,
+        "p95": 0.9997281696580471
+      },
+      "random_directed_drop": {
+        "n": 28,
+        "mean": 0.5345536645450195,
+        "p50": 0.584720675235139,
+        "p95": 0.8477394598423356
+      }
+    },
+    "masks": {
+      "top_abs_change": {
+        "n": 28,
+        "mean": 0.5181552428032867,
+        "p50": 0.5047140138867675,
+        "p95": 0.8065901123758299
+      },
+      "random_abs_change": {
+        "n": 28,
+        "mean": 0.34298784368060975,
+        "p50": 0.35692910592212,
+        "p95": 0.6225185468745379
+      },
+      "paired_abs_delta": {
+        "n": 28,
+        "mean": 0.17516739912267704,
+        "p50": 0.18410427139432683,
+        "p95": 0.3828162639043989
+      },
+      "top_directed_drop": {
+        "n": 28,
+        "mean": 0.4980661252592488,
+        "p50": 0.47816659783556437,
+        "p95": 0.8065901123758299
+      },
+      "random_directed_drop": {
+        "n": 28,
+        "mean": 0.30584857668516274,
+        "p50": 0.3162626020907737,
+        "p95": 0.6225185468745379
+      }
+    },
+    "standard_lime": {
+      "top_abs_change": {
+        "n": 84,
+        "mean": 0.6537693401728836,
+        "p50": 0.658121307404968,
+        "p95": 0.9595577752944419
+      },
+      "random_abs_change": {
+        "n": 84,
+        "mean": 0.38174108675295465,
+        "p50": 0.3659474976544814,
+        "p95": 0.7512619462905383
+      },
+      "paired_abs_delta": {
+        "n": 84,
+        "mean": 0.272028253419929,
+        "p50": 0.29580923758257893,
+        "p95": 0.5802986352942864
+      },
+      "top_directed_drop": {
+        "n": 84,
+        "mean": 0.6296168262246586,
+        "p50": 0.658121307404968,
+        "p95": 0.9595577752944419
+      },
+      "random_directed_drop": {
+        "n": 84,
+        "mean": 0.34463457357418037,
+        "p50": 0.3414155169314648,
+        "p95": 0.7512619462905383
+      }
+    }
+  },
+  "explainer_latency_ms": {
+    "TreeSHAP": {
+      "n": 28,
+      "mean": 2.497799857134656,
+      "p50": 2.4401885000315815,
+      "p95": 3.0552226000281735
+    },
+    "masks": {
+      "n": 28,
+      "mean": 3.633011392862175,
+      "p50": 3.4172170001056656,
+      "p95": 4.6970763001127125
+    },
+    "standard_lime": {
+      "n": 84,
+      "mean": 66.3501608690624,
+      "p50": 62.954140499982714,
+      "p95": 88.68835879984545
+    }
+  },
+  "limitations": [
+    "One model seed; selected routed alerts only.",
+    "Numeric features are replaced individually from genuine train donors; hybrid rows need not be valid flows.",
+    "No grouped LIME comparison for numeric CICIDS. LIME perturbations need not obey numeric flow constraints.",
+    "R2 is local surrogate fidelity on perturbations, not causal or end-to-end validation.",
+    "One CPU benchmark; no model load or file I/O in latency."
+  ]
+}

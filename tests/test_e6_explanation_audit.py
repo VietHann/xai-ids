@@ -31,3 +31,17 @@ def test_seeded_sampling_never_includes_rows_rejected_at_gate():
     assert a==[0,2] and s["normal"]=={"sampled":1,"routed":1}
     assert jaccard([1,2],[2,3])==pytest.approx(1/3)
     assert jaccard([],[]) is None
+
+
+def test_cic_audit_uses_numeric_singletons_and_checks_metadata():
+    import pandas as pd
+    from e6_explanation_audit import dataset_groups
+
+    frame = pd.DataFrame({f"f {j}": [1.] for j in range(15)})
+    meta = {"dataset": "CICIDS-2017", "oversample": "none", "feature_set": "top",
+            "categorical_columns": [], "feature_names": list(frame.columns)}
+    assert dataset_groups("cicids-2017", meta, frame) == [(j,) for j in range(15)]
+    with pytest.raises(ValueError, match="matching metadata"):
+        dataset_groups("cicids-2017", {**meta, "oversample": "yes"}, frame)
+    with pytest.raises(ValueError, match="numeric"):
+        dataset_groups("cicids-2017", meta, frame.astype(str))

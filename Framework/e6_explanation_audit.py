@@ -1,4 +1,4 @@
-"""Pilot E6 on reproducibly sampled, routed NSL-KDD alerts."""
+"""Pilot E6 on reproducibly sampled, routed NSL-KDD or CICIDS-2017 alerts."""
 import argparse
 from collections import Counter
 from itertools import combinations
@@ -11,7 +11,7 @@ import pandas as pd
 
 from All_models import load_artifacts, load_dataset_meta
 from e3_matched_fpr import load_second, validated_probs
-from e5_explain_alerts import atomic_write, shap_margin_parts
+from e5_explain_alerts import atomic_write, shap_margin_parts, validate_stage1_schema
 from threshold_audit import file_sha256, verify_score_manifest
 
 PREFIXES = ("Protocol_type_", "service_", "flag_")
@@ -28,6 +28,22 @@ def nsl_groups(columns):
         used.update(found)
     groups.extend((j,) for j in range(len(columns)) if j not in used)
     return groups
+
+
+def dataset_groups(dataset, meta, frame):
+    expected = {"nsl-kdd": "NSL-KDD", "cicids-2017": "CICIDS-2017"}[dataset]
+    cols = list(frame.columns)
+    if (meta.get("dataset") != expected or meta.get("oversample") != "none"
+        or cols != meta.get("feature_names") or len(set(cols)) != len(cols)):
+        raise ValueError("E6 needs matching metadata and a genuine unresampled train background")
+    if dataset == "nsl-kdd":
+        return nsl_groups(cols)
+    if len(cols) != 15 or meta.get("feature_set") != "top" or meta.get("categorical_columns") != [] or (
+        not all(pd.api.types.is_numeric_dtype(dtype) for dtype in frame.dtypes)
+    ):
+        raise ValueError("Expected 15 prepared numeric CICIDS top features")
+    # Singleton features: the donor test does not promise cross-feature coherence.
+    return [(j,) for j in range(len(cols))]
 
 
 def compact_rows(rows, groups):
@@ -123,6 +139,7 @@ def lime_weight(exp,label,ndim):
 
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
+    pa.add_argument("--dataset", choices=("nsl-kdd", "cicids-2017"), default="nsl-kdd")
     pa.add_argument("--prepared-dir",type=Path,required=True)
     pa.add_argument("--stage1-dir",type=Path,required=True)
     pa.add_argument("--e2-root",type=Path,required=True)
@@ -142,18 +159,20 @@ def main():
     import shap
     from lime.lime_tabular import LimeTabularExplainer
 
-    ds="nsl-kdd"
+    ds=a.dataset
     e2=json.loads((a.e2_root/"manifest.json").read_text())["datasets"][ds]["data_sha256"]
     if e2!={f:file_sha256(a.prepared_dir/f) for f in e2}:
         raise ValueError("Prepared split differs from E2 manifest")
     s1_manifest=verify_score_manifest(a.prepared_dir,a.stage1_dir)
     names,normal=load_dataset_meta(a.prepared_dir)
     meta=json.loads((a.prepared_dir/"meta.json").read_text())
-    if meta.get("dataset")!="NSL-KDD" or meta.get("oversample")!="none":
-        raise ValueError("E6 pilot expects NSL-KDD and a genuine train background")
     xtr,_,xte,_,_,yte=load_artifacts(a.prepared_dir)
     columns=list(xtr.columns)
-    groups=nsl_groups(columns)
+    groups=dataset_groups(ds,meta,xtr)
+    if a.top_k > len(groups):
+        pa.error("top-k must not exceed the number of feature groups")
+    if list(xte.columns) != columns:
+        raise ValueError("Test feature order does not match the validated training schema")
     rng=np.random.default_rng(a.sample_seed)
     base=xtr.iloc[rng.choice(len(xtr),min(a.background,len(xtr)),replace=False)].to_numpy()
     compact=compact_rows(base,groups)
@@ -161,6 +180,8 @@ def main():
     dim_names=[columns[g[0]] if len(g)==1 else PREFIXES[j].rstrip("_") for j,g in enumerate(groups)]
     cat_names={j:["unknown",*[columns[k] for k in groups[j]]] for j in cat}
     p=np.load(a.stage1_dir/"p_attack_test.npy",allow_pickle=False)
+    if p.shape != (len(xte),) or not np.isfinite(p).all() or np.any((p < 0) | (p > 1)):
+        raise ValueError("Test attack scores are not aligned and finite probabilities")
     threshold=float(json.loads((a.stage1_dir/"threshold.json").read_text())["threshold"])
     picked,strata=sample_routed(yte,p>=threshold,names,a.per_class,rng)
     if not picked or len(base)<a.donors:
@@ -168,6 +189,7 @@ def main():
     x=xte.iloc[picked]
     # Verify checkpoints only from the user-authorized/trusted experiment files.
     s1=joblib.load(a.stage1_dir/"model.joblib")
+    validate_stage1_schema(s1, columns)
     ids=[j for j in range(len(names)) if j!=normal]
     attacks=[names[j] for j in ids]
     s2,s2_hashes=load_second(a.e2_root/ds,a.model_seed,"tabnet","kmeans_smote",names,ids)
@@ -184,11 +206,12 @@ def main():
               for seed in a.lime_seeds}
     group_lime={seed:LimeTabularExplainer(compact,feature_names=dim_names,categorical_features=cat,
                                         categorical_names=cat_names,class_names=attacks,random_state=seed)
-                for seed in a.lime_seeds}
-    times={name:[] for name in ('TreeSHAP','masks','standard_lime','grouped_lime')}
+                for seed in a.lime_seeds} if cat else {}
+    lime_methods=["standard_lime", "grouped_lime"] if cat else ["standard_lime"]
+    times={name:[] for name in ("TreeSHAP","masks",*lime_methods)}
     ec={name:[] for name in times}
-    ag={name:[] for name in ('standard_lime','grouped_lime','standard_vs_grouped')}
-    stab={name:[] for name in ('standard_lime','grouped_lime')}
+    ag={name:[] for name in (*lime_methods, *(["standard_vs_grouped"] if cat else []))}
+    stab={name:[] for name in lime_methods}
     fidelity={name:[] for name in stab}
     strata_fidelity={name:{c:[] for c in names} for name in stab}
     additivity=[]
@@ -210,12 +233,12 @@ def main():
         direct=lambda ar:stage2_score(ar)[:,label]
         ec["masks"].append(effects(q[i,label],row,donors,groups,order2,random_order,direct))
         c=compact_rows(row.reshape(1,-1),groups)[0]
-        runs={"standard_lime":[],"grouped_lime":[]}
+        runs={name:[] for name in lime_methods}
         for seed in a.lime_seeds:
-            for name,expl,input_row,fn in (
-                ("standard_lime",raw_lime[seed],row,stage2_score),
-                ("grouped_lime",group_lime[seed],c,lambda ar:stage2_score(expand_rows(ar,groups))),
-            ):
+            variants=[("standard_lime",raw_lime[seed],row,stage2_score)]
+            if cat:
+                variants.append(("grouped_lime",group_lime[seed],c,lambda ar:stage2_score(expand_rows(ar,groups))))
+            for name,expl,input_row,fn in variants:
                 begin=perf_counter()
                 exp=expl.explain_instance(input_row,fn,labels=(label,),num_features=a.top_k,num_samples=a.lime_samples)
                 times[name].append((perf_counter()-begin)*1000)
@@ -228,13 +251,15 @@ def main():
                 ec[name].append(effects(q[i,label],row,donors,groups,top,random_order,direct))
         for name,rank in runs.items():
             stab[name].extend(jaccard(u,v) for u,v in combinations(rank,2))
-        ag["standard_vs_grouped"].extend(jaccard(u,v) for u,v in zip(runs["standard_lime"],runs["grouped_lime"]))
+        if cat:
+            ag["standard_vs_grouped"].extend(jaccard(u,v) for u,v in zip(runs["standard_lime"],runs["grouped_lime"]))
     summary={
-        "dataset":"NSL-KDD","model_seed":a.model_seed,"sample_seed":a.sample_seed,
+        "dataset":meta["dataset"],"model_seed":a.model_seed,"sample_seed":a.sample_seed,
         "lime_seeds":a.lime_seeds,"alerts":len(picked),"by_true_class":strata,
-        "sample_policy":"seeded sample of routed official-test rows per true label, enriched not prevalence-representative",
+        "sample_policy":"seeded sample of routed test rows per true label, enriched not prevalence-representative",
+        "split_scope":"official KDDTest+" if ds=="nsl-kdd" else "CICIDS row split; not capture holdout",
         "gate_threshold":threshold,"background_rows":len(base),"donors_per_alert":a.donors,"top_k":a.top_k,
-        "lime_samples":a.lime_samples,"group_count":len(groups),"one_hot_families":[x.rstrip("_") for x in PREFIXES],
+        "lime_samples":a.lime_samples,"group_count":len(groups),"one_hot_families":[x.rstrip("_") for x in PREFIXES] if cat else [],
         "model_fingerprints":{"stage1_model":file_sha256(a.stage1_dir/"model.joblib"),
                               "stage1_split":s1_manifest,"stage2_artifacts":s2_hashes},
         "stage1_raw_margin_max_additivity_error":max(additivity),
@@ -246,11 +271,15 @@ def main():
                     ("top_abs_change","random_abs_change","paired_abs_delta","top_directed_drop","random_directed_drop")}
                     for name,rows in ec.items()},
         "explainer_latency_ms":{n:stats(v) for n,v in times.items()},
-        "limitations":["One NSL model seed, selected routed alerts only.",
-                       "Donor replacement preserves one-hot groups, not all flow dependencies.",
-                       "Standard LIME may perturb invalid one-hot states; grouped LIME preserves one-hot exclusivity but not every cross-feature dependency.",
-                       "R2 is local surrogate fidelity on perturbations, not causal or end-to-end validation.",
-                       "One CPU benchmark; no model load or file I/O in latency."]
+        "limitations":[
+            "One model seed; selected routed alerts only.",
+            ("Donor replacement preserves one-hot groups, not all flow dependencies." if cat else
+             "Numeric features are replaced individually from genuine train donors; hybrid rows need not be valid flows."),
+            ("Standard LIME may perturb invalid one-hot states; grouped LIME preserves exclusivity but not cross-feature dependencies."
+             if cat else "No grouped LIME comparison for numeric CICIDS. LIME perturbations need not obey numeric flow constraints."),
+            "R2 is local surrogate fidelity on perturbations, not causal or end-to-end validation.",
+            "One CPU benchmark; no model load or file I/O in latency.",
+        ],
     }
     atomic_write(a.out,json.dumps(summary,indent=2,allow_nan=False,ensure_ascii=False)+"\n")
     print(json.dumps({"alerts":len(picked),"fidelity":summary["fidelity_r2"],"stability":summary["stability_top_k_jaccard_seed_pairs"]}))

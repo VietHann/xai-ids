@@ -72,3 +72,21 @@ def test_csv_rejects_extra_row_fields(tmp_path):
     p.write_text("a,b\n1,2,3\n")
     with pytest.raises(ValueError,match="number of fields"):
         read_features(p,["a","b"])
+
+
+def test_lightgbm_feature_spaces_are_canonicalized_without_reordering():
+    from types import SimpleNamespace
+    from e5_explain_alerts import validate_stage1_schema
+
+    expected = ["Packet Length Std", "Destination Port"]
+    model = SimpleNamespace(feature_name_=["Packet_Length_Std", "Destination_Port"], classes_=[0, 1])
+    validate_stage1_schema(model, expected)
+    model.feature_name_ = list(reversed(model.feature_name_))
+    with pytest.raises(ValueError, match="feature list"):
+        validate_stage1_schema(model, expected)
+    with pytest.raises(ValueError, match="feature list"):
+        validate_stage1_schema(model, ["Packet Length", "Packet_Length"])
+    model.feature_name_ = ["Packet_Length_Std", "Destination_Port"]
+    model.classes_ = [1, 0]
+    with pytest.raises(ValueError, match="output order"):
+        validate_stage1_schema(model, expected)
