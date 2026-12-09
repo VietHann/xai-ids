@@ -1,0 +1,100 @@
+# Chạy lại demo NSL-KDD từ dữ liệu gốc
+
+CLI này là đường chạy offline trên CPU cho một cấu hình: LightGBM nhị phân
+→ TabNet attack-only kèm k-Means SMOTE → TreeSHAP/TabNet Masks/LIME. Không cần
+checkpoint cũ, không cần chạy ma trận E2/E3, và không cần CICIDS/SIMARGL.
+Đầu vào là các file benchmark cục bộ, không phải PCAP hay nguồn mạng live.
+
+## 1. Chuẩn bị
+
+Dùng Python 3.12 trên Linux và hai file gốc `KDDTrain+.txt`, `KDDTest+.txt`.
+Cài PyTorch CPU trước rồi cài phụ thuộc CLI; không cần TensorFlow hay GPU.
+
+```sh
+python3.12 -m venv .venv-core
+. .venv-core/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1
+python -m pip install -r requirements-core.txt
+```
+
+`requirements-core.txt` ghi các phiên bản thư viện trực tiếp của môi trường
+kiểm chứng; không phải lockfile đầy đủ cho mọi nền tảng.
+
+## 2. Train từ đầu và đánh giá
+
+```sh
+python Framework/nsl_core.py train \
+  --train-file /path/to/KDDTrain+.txt \
+  --test-file /path/to/KDDTest+.txt \
+  --out ./nsl-bundle --seed 42 --threads 2
+```
+
+`--out` phải chưa tồn tại hoặc là thư mục rỗng. Nếu bị gián đoạn, kiểm log và
+chọn thư mục mới; CLI không ghi đè hoặc resume chạy dở. Dùng KDDTrain+ để
+chia train/validation (seed 42, tỷ lệ validation 0,1); scaler/one-hot fit
+chỉ trên train. Không oversample ở bước chuẩn bị. TabNet cân bằng **chỉ**
+các dòng attack trong train; dùng cùng quy hoạch ngân sách E2 (trần 1.600
+bước, đánh giá attack-only ở bước này). LightGBM chọn ngưỡng với ngân sách
+FPR validation 1%. `evaluation.json` đánh giá **hai giai đoạn** với ngưỡng
+đóng băng trên KDDTest+; không dùng test để chọn threshold hay trọng số.
+
+`bundle.json` là dấu hoàn tất và ghi hash, seed, phiên bản runtime, và ngân
+sách train. Giữ **cả thư mục**: ngoài checkpoint còn có split artifact kiểm
+chứng và dữ liệu nền train cho LIME. Mục tiêu là tự chạy lại từ nguồn, chưa
+phải gói production gọn để phân phối. Hash phát hiện file khác với manifest,
+không chứng thực checkpoint từ người khác. Chỉ tải bundle do mình tạo/tin cậy,
+không đăng dữ liệu hay checkpoint lên GitHub.
+
+## 3. Detect và giải thích
+
+Nếu chưa có file CSV thô riêng, tạo nhanh một CSV demo từ tối đa 64 dòng
+đầu của benchmark test, chỉ để kiểm tra pipeline (không suy ra chất lượng
+mô hình từ mẫu này):
+
+```sh
+python - /path/to/KDDTest+.txt ./raw-features.csv <<'PYCODE'
+import csv
+import sys
+from itertools import islice
+from pathlib import Path
+
+sys.path.insert(0, str(Path("Framework").resolve()))
+from nsl_csv_transform import RAW_COLUMNS
+
+with open(sys.argv[1], encoding="utf-8", newline="") as src, \
+     open(sys.argv[2], "x", encoding="utf-8", newline="") as dst:
+    out = csv.writer(dst)
+    out.writerow(RAW_COLUMNS)
+    for row in islice(csv.reader(src), 64):
+        if len(row) != len(RAW_COLUMNS) + 2:
+            raise ValueError("Expected an original NSL-KDD row")
+        out.writerow(row[:-2])
+PYCODE
+```
+
+```sh
+python Framework/nsl_core.py detect-and-explain \
+  --bundle ./nsl-bundle --input-csv ./raw-features.csv \
+  --out-json ./demo/alerts.json --out-html ./demo/alerts.html
+```
+
+CSV cần 41 cột đặc trưng có tên, không nhãn và không difficulty. Xem
+[schema](../Framework/NSL_preprossing.py) và [kiểm chứng CSV thô](core-nsl-raw-csv.md).
+Thêm `--use-alert-id` nếu có cột `alert_id` duy nhất. CLI chấm toàn bộ
+các dòng, mặc định giải thích tối đa 20 cảnh báo theo thứ tự CSV (điều
+chỉnh bằng `--max-explained`). Nhánh không có cảnh báo không khởi tạo TabNet.
+Đặt hai file báo cáo ngoài thư mục bundle.
+
+## Kết quả kiểm chứng lại từ đầu
+
+- Linux, Python 3.12.16, PyTorch CPU, 2 luồng, model seed 42. Tạo bundle từ
+  hai file gốc trong thư mục trống, không đọc checkpoint cũ. Toàn bộ lượt
+  train và đánh giá mất khoảng 75 giây trên máy kiểm chứng. Stage 2 chạy 9 epoch
+  (ước tính 1.449 bước tối ưu). Điểm validation/test Stage 1 khớp tuyệt đối
+  với E3 cùng seed.
+- Đánh giá trên **22.544 dòng KDDTest+**: Stage 1 FPR validation **0,995%**,
+  FPR test **8,44%**, FNR test **17,62%**; macro-F1 hai giai đoạn **0,6237**.
+  Chạy lại được không đồng nghĩa đạt ngân sách FPR trên dữ liệu khác phân phối.
+- Chuyển riêng 19 file được liệt kê cùng `bundle.json` sang thư mục mới và
+  chạy CLI: 4/4 cảnh báo mẫu có JSON/HTML; file 3 dòng không cảnh báo
+  không tải checkpoint TabNet vào bộ nhớ. **99 tests pass**.
