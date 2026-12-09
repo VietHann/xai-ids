@@ -1,0 +1,44 @@
+{
+  "models": [
+    "ada",
+    "knn",
+    "mlp",
+    "rf",
+    "dnn",
+    "lgbm",
+    "svm"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "options": {
+    "max_fpr": 0.01,
+    "max_epochs": 12,
+    "patience": 3,
+    "sample_seed": 42,
+    "max_train_rows": 16000,
+    "max_validation_rows": 4000,
+    "max_test_rows": 8000
+  },
+  "input_sha256": {
+    "cicids-2017": {
+      "meta.json": "a8900a4695479c4ef6e8869082db0c0988fff97a8bedd2d84d010d2364336d57",
+      "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+      "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+      "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+      "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+      "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+      "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198"
+    }
+  },
+  "code_sha256": {
+    "e1_stage1_bench.py": "e0ef15522f8c59abffbc9191ad1e24de10fd157c48b0e9c7a2e37dcaaa6c447c",
+    "e1_matrix.py": "dc906326af626a61f7faed1609f02c9ba24fd46db96e7f9c940503643da8725b",
+    "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  }
+}
