@@ -1,0 +1,69 @@
+# XAI-IDS: checklist nghiệm thu và thứ tự làm tiếp
+
+**Có thể demo học thuật ngay trên NSL-KDD, chưa đủ căn cứ nghiệm thu toàn
+bộ đề án hay triển khai như IDS thực tế.** Demo chứng minh một người khác có
+thể train và nhận báo cáo cảnh báo từ CSV đặc trưng. Nó không chứng minh mô
+hình đạt mục tiêu báo giả trên dữ liệu mới, giải thích đúng nguyên nhân, hoặc
+xử lý được lưu lượng live.
+
+Đối chiếu đề cương, tài liệu bàn giao và kế hoạch hai tầng với bằng chứng
+trong repo. “Đã kiểm” chỉ áp dụng cho phạm vi ghi trên hàng; “Một phần”
+không đồng nghĩa đã hoàn tất pha. Không coi số test phần mềm là metric
+nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng vào repo.
+
+## Tiến độ theo pha
+
+| Pha | Trạng thái | Có căn cứ | Điều kiện để chốt |
+|---|---|---|---|
+| P0: baseline một tầng | Bên bàn giao báo hoàn thành; chưa tái lập toàn bộ | Có số tổng hợp bàn giao; đã có đối chứng mới trong E1/E3 | Có log/CSV từng seed của P0 và manifests dữ liệu/phần mềm, hoặc chạy protocol thay thế có nhãn rõ. Không trộn số P0 với E1 nhị phân. |
+| P1: refactor runner | Đã kiểm trong luồng dựng lại NSL | [Core](core-nsl-reproduce.md): labels, validation riêng, không oversample ở chuẩn bị, FPR/FNR | Chạy hồi quy baseline P0 cùng artifact nếu cần chứng minh số cũ không đổi. |
+| P2: Stage 2 | Đã kiểm theo cấu hình E2 | [40 lượt E2](e2-matched-results.md), attack-only NSL/CICIDS; có đối chứng và ghi fallback | Tách kết luận oracle khỏi end-to-end; báo lớp hiếm, trường hợp k-Means SMOTE fallback và mã one-hot phân số. |
+| P3: runner hai tầng | Đã kiểm trên benchmark; demo chạy lại được | [40 lượt E3](e3-matched-results.md), [Core NSL](core-nsl-reproduce.md) | Chốt giao thức và cấu hình trước tập test mới. Không tuyên bố hai tầng thắng mặc định; LightGBM một tầng có macro-F1 cao hơn trong các split hiện có. |
+| P4 / E1: chọn Stage 1 | Một phần | [105 lượt pilot](e1-stage1-pilot.md) có cap; [35 lượt NSL đầy đủ](e1-nsl-full.md); [12 lượt CICIDS tách ngày](cicids-day-baselines.md); [SIMARGL public một baseline](simargl-forward-stage1.md) | E1 đầy đủ cho CICIDS/SIMARGL theo cùng giao thức hoặc chốt phạm vi khả thi với bên nghiệm thu; giữ seed, source, split, mức dừng và số mẫu từng lớp. |
+| P4 / E2–E4: đối sánh và review | Đã kiểm trong phạm vi NSL/CICIDS theo dòng; chuyển nguồn chưa đạt | [E2](e2-matched-results.md), [E3](e3-matched-results.md), [E4](e4-review-flag.md) và [quét ngưỡng](p4-threshold-audit.md) | Cờ review không hủy alert; kiểm tải review và recall trên nguồn mới. CICIDS chia dòng không thay cho split theo ngày/capture. |
+| P5 / E5: giải thích cảnh báo | Demo đã kiểm, chưa bao phủ yêu cầu đầy đủ | [NSL](e5-alert-explanations.md) và [CICIDS](e6-cicids-pilot.md): TreeSHAP, TabNet Masks, LIME; [SIMARGL](simargl-stage1-xai.md): TreeSHAP tầng 1 theo phạm vi | Chưa kiểm tất cả alert theo ma trận. Kế hoạch kỹ thuật còn LIME tầng 1, SHAP theo lớp tầng 2 và KernelSHAP offline trên mẫu; không đánh dấu đã có chỉ vì P5 bàn giao ghi phạm vi hẹp hơn. |
+| P6 / E6: chất lượng giải thích | Pilot, chưa nghiệm thu | [NSL 20](e6-explanation-quality.md), [CICIDS 28](e6-cicids-pilot.md), [SIMARGL 18](simargl-stage1-xai.md) cảnh báo chọn có chủ đích | Đánh giá nhiều seed mô hình, theo từng loại với support, kiểm nhiễu/đối chứng giữ cấu trúc, độ ổn định, top features đối chiếu tài liệu và thời gian; không suy ra nhân quả. |
+| Core: train và detect-and-explain | **Đã kiểm chạy lại trên NSL CPU**; chưa phải gói triển khai | [Lệnh train từ dữ liệu gốc và inference CSV raw](core-nsl-reproduce.md), [parity 22.544 dòng test](core-nsl-raw-csv.md) | Cần dữ liệu nền train và artifact tin cậy; chưa có pipeline raw tương ứng cho CICIDS/SIMARGL. Chưa chốt SLA độ trễ, giới hạn tài nguyên hay tích hợp live. |
+| P7 mở rộng | Tùy chọn | CICIDS 15 nhãn và UNSW-NB15 nằm ngoài đường găng hiện tại | Không mở rộng trước khi chốt kiểm chứng chính. |
+| P8 viết báo cáo | Có bằng chứng để viết; bản luận văn ngoài phạm vi checklist | Trang này và [ma trận đề án](experiment-plan.md) | Tách phương pháp, kết quả âm tính, giới hạn và những thứ chưa kiểm. |
+
+## Ba điểm phải nói rõ khi bảo vệ
+
+1. **Validation không phải test.** Ngân sách FPR chọn ngưỡng là **1% trên
+   validation**. LightGBM gate NSL đạt **0,995%** ở validation nhưng **8,44%**
+   trên test chuẩn (FNR **17,62%**, seed 42). Đây là mục tiêu nghiên cứu cần
+   kiểm khi chuyển nguồn, không phải SLA production đã thống nhất.
+2. **Không có kết quả đáng tin nếu chỉ báo một vế.** Với CICIDS giữ ngày,
+   LightGBM test FPR dưới 1% cả bốn fold nhưng bỏ sót **77,6% đến gần
+   100%**; thêm hai đối chứng vẫn không ổn định qua ngày. SIMARGL public
+   strict test có **39 vector Attack mới**, chỉ Port Scanning: **1,20%**
+   báo giả và **30/39** bỏ sót; không đo DoS trên ngày giữ riêng.
+   Không chọn lại ngưỡng/model từ các test đã xem rồi báo như test mới.
+3. **Giải thích cộng đúng điểm không đồng nghĩa ra quyết định tốt.**
+   Median R² LIME pilot E6 thường chỉ **0,243** trên NSL và **0,152** trên
+   CICIDS; đây là fit cục bộ trên perturbations, khác nhau về tập/thiết
+   lập và không phải kết luận nguyên nhân. Masks là trọng số vô hướng.
+   SIMARGL chỉ kiểm TreeSHAP cho cảnh báo đã qua gate; không cứu 30 mẫu
+   đã bị bỏ sót.
+
+## Thứ tự để hoàn thiện
+
+1. **Khóa gói demo.** Dùng [kịch bản CPU NSL](demo-nsl-runbook.md), ghi commit,
+   phiên bản runtime, seed, dữ liệu, số cảnh báo/bypass và tải xem lại.
+   Xong khi người nghiệm thu chạy lại từ thư mục trống, không phải xin
+   checkpoint cũ; diễn giải rõ đây là demo nghiên cứu offline.
+2. **Khóa một bài kiểm chuyển nguồn trước khi chỉnh model.** Cố định nguồn,
+   nhãn, session/capture grouping, xử lý trùng và chính sách FPR/FNR.
+   Chọn cấu hình và ngưỡng từ train/validation; giữ tập mới chưa xem.
+   Nếu chưa có capture độc lập đủ Normal và Attack, ghi là thiếu bằng
+   chứng, không gọi lại fold đã xem là độc lập. Chốt mức FNR chấp nhận
+   được với bên nghiệm thu trước lượt xác nhận.
+3. **Hoàn tất ma trận được duyệt và nhóm giải thích còn thiếu.** Ưu tiên E1
+   đầy đủ đúng scope, E5/E6 nhiều seed và lớp, LIME tầng 1/SHAP tầng 2
+   offline theo kế hoạch. Chỉ đánh dấu hoàn tất khi báo được coverage,
+   đối chứng, chỉ số theo lớp và thời gian, không chỉ ví dụ đẹp.
+4. **Chốt phần còn phụ thuộc nguồn bàn giao.** Log P0 từng seed và bộ
+   SIMARGL sensor có provenance là hai đầu vào chưa xác minh được. Bản
+   public 4 CSV không tự động thay được bộ sensor. Nếu chấp nhận bản
+   public hoặc đối chứng P0 chạy lại, ghi quyết định và giới hạn rõ ràng.
+   Không cần tài khoản GPU để chạy demo NSL; đó không phải nút thắt hiện tại.
