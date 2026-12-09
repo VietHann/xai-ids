@@ -64,6 +64,6 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    đối chứng, chỉ số theo lớp và thời gian, không chỉ ví dụ đẹp.
 4. **Chốt phần còn phụ thuộc nguồn bàn giao.** Log P0 từng seed và bộ
    SIMARGL sensor có provenance là hai đầu vào chưa xác minh được. Bản
-   public 4 CSV không tự động thay được bộ sensor. Nếu chấp nhận bản
+   public 4 CSV không tự động thay được bộ sensor. Xem [đối chiếu nguồn và ứng viên test độc lập](data-provenance-and-holdout.md). Nếu chấp nhận bản
    public hoặc đối chứng P0 chạy lại, ghi quyết định và giới hạn rõ ràng.
    Không cần tài khoản GPU để chạy demo NSL; đó không phải nút thắt hiện tại.

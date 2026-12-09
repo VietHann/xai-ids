@@ -17,3 +17,5 @@ Các nhánh mốc cũ được giữ để truy vết; không cần đổi sang 
 [Ma trận đầy đủ và tiêu chí](experiment-plan.md). Không đồng nhất chạy thử với nghiệm thu.
 
 [Checklist nghiệm thu](acceptance-checklist.md) · [Kịch bản demo NSL đã diễn tập](demo-nsl-runbook.md).
+
+[Đối chiếu nguồn SIMARGL và ứng viên test độc lập](data-provenance-and-holdout.md).
