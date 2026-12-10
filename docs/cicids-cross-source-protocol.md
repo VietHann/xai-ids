@@ -72,3 +72,44 @@ kiểm bổ sung Stage 1, không thay P4 chính, SIMARGL hoặc số CIC gốc.
   **91 cột**, gồm `Label` và `Attempted Category`. Đây là kết quả kiểm
   schema, chưa chứng minh công thức đặc trưng, chất lượng nhãn hoặc điểm
   mô hình. Kiểm tiếp bằng streaming; không giải nén toàn bộ 2018 xuống đĩa.
+
+### Kiểm số liệu và nhãn (10/12/2026)
+
+Đã đọc toàn bộ 5 CSV 2017 ở trên và các prefix đầu của đủ 10 CSV 2018
+(9 × 64 KiB và 1 × 256 KiB trước giải nén; chỉ giữ các dòng hoàn chỉnh).
+Đây là kiểm đầu vào offline, không chạy mô hình hay chọn đặc trưng từ điểm test.
+
+| Hạng mục | 2017 improved, toàn bộ | 2018 improved, prefix |
+|---|---:|---:|
+| Dòng đã đọc | 2.099.976 | 4.332 |
+| Benign gốc | 1.582.566 | 4.332 |
+| Attempted theo category | 11.979 | 0 |
+| Attack theo quy tắc chính | 505.431 | 0 trong prefix |
+| Nhãn trống, category sai kiểu, hoặc category lệch hậu tố Attempted | 0 | 0 |
+| Giá trị không hữu hạn trong 15 cột dự kiến | 0 | 0 |
+| Vi phạm std² ≈ variance, Bwd mean ≈ Bwd segment avg, Bwd mean × số gói Bwd ≈ tổng Bwd, hoặc packet mean > max | 0 | 0 |
+
+Dùng `rtol=atol=1e-5` cho các phép kiểm gần bằng. Ngày cuối 2017
+(`friday.csv`) có 547.557 dòng: 292.611 Normal sau gộp Attempted và
+254.946 Attack. Không loại ngày theo chỉ số. Các prefix 2018 **toàn
+Benign**; chưa xác minh Attempted/Attack thực tế trên 2018 và không dùng
+prefix để ước lượng phân bố hoặc độ tin cậy. Chưa tải full 2018.
+
+Có bằng chứng tốt hơn rằng hai bản improved dùng cùng **họ extractor
+đã sửa**: [tài liệu nhóm tác giả](https://intrusion-detection.distrinet-research.be/CNS2022/Tools_Documentation.html),
+91 cột cùng thứ tự và các kiểm định số trên. Không tìm được manifest
+gắn chính xác build với từng archive. Ở [mã công khai đã ghim commit](https://github.com/GintsEngelen/CICFlowMeter/blob/4dd5319ad36457010d7a406505790b17a5828108/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java),
+kích thước dùng payload, variance và std cùng thống kê; subflow bytes
+có mẫu số riêng. Không thay subflow bytes bằng tổng packet bytes: hai
+đại lượng khác nhau trên 1.793.585 dòng Fwd và 1.768.062 dòng Bwd trong
+2017. Công thức có `+1` từng thấy ở CSV gốc không khớp 1.797.675 dòng
+2017 improved; `Average Packet Size` bằng `Packet Length Mean` trong
+dung sai trên cả 2.099.976 dòng 2017 improved. Hai cột Init Window không
+có sentinel `-1` trong phạm vi đã đọc; không mang giả định từ bản gốc sang.
+
+**Chưa mở khóa scoring.** Trước khi train/chấm, cần đọc 2018 theo từng
+member để kiểm nhãn và thống kê feature ngoài prefix, xác minh các cột
+còn mơ hồ (hoặc khóa tập con có căn cứ), kiểm CRC theo member và lưu
+manifest. Archive giải nén khoảng 36 GB, lớn hơn chỗ trống đã kiểm (~11 GiB);
+đọc và tổng hợp theo luồng thay vì bung cả archive. Không có kết quả
+FPR/FNR 2018 ở bước này và không thay checkpoint demo.
