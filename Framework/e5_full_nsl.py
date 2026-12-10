@@ -1,4 +1,4 @@
-"""Census all routed alerts of the verified offline NSL-KDD test split."""
+"""Census all routed alerts of the verified offline benchmark test split."""
 import argparse
 from collections import Counter
 from importlib.metadata import version
@@ -12,10 +12,13 @@ from All_models import load_artifacts, load_dataset_meta
 from e3_matched_fpr import load_second, validated_probs
 from e5_explain_alerts import atomic_write, detect_rows, explain_rows, validate_stage1_schema
 from e6_explanation_audit import stats
-from nsl_core import paths, verify_bundle
+from nsl_core import CIC_DATASET, DATASET, cic_sources, paths, verify_bundle
 from threshold_audit import file_sha256, verify_score_manifest
 
-N_ROWS = 22544
+N_ROWS = {DATASET: 22544, CIC_DATASET: 277776}
+DISPLAY = {DATASET: "NSL-KDD", CIC_DATASET: "CICIDS-2017"}
+SCOPES = {DATASET: "all routed alerts from official KDDTest+ at one model seed",
+          CIC_DATASET: "all routed alerts from the full prepared CICIDS-2017 row split at one model seed"}
 BACKGROUND = 512
 TOP_K = 8
 LIME_SAMPLES = 500
@@ -61,7 +64,8 @@ def collect_summary(reports, manifest):
         elapsed += row["measured_seconds"]
     if n_rows != manifest["rows"] or n_alerts != manifest["routed"]:
         raise ValueError("Incomplete coverage; no full-run report will be created")
-    return {"dataset":"NSL-KDD", "scope":"all routed alerts from official KDDTest+ at one model seed",
+    dataset = manifest.get("dataset", DATASET)
+    return {"dataset":DISPLAY[dataset], "scope":SCOPES[dataset],
             "model_seed":manifest["seed"], "threshold":manifest["threshold"],
             "input_rows":n_rows, "not_alerted":n_rows - n_alerts, "routed":n_alerts, "explained":n_alerts,
             "predicted_attack_class_counts": dict(counts), "shards":len(reports), "shard_rows":manifest["shard_rows"],
@@ -71,23 +75,30 @@ def collect_summary(reports, manifest):
             "threads":manifest["threads"],"versions":manifest["versions"]}
 
 
-def run(args):
+def validate_sources(args, dataset, expected):
+    if dataset == DATASET:
+        if file_sha256(args.official_test) != expected["test"]:
+            raise ValueError("Official test source does not match the NSL bundle")
+    elif cic_sources(args.raw_dir) != expected:
+        raise ValueError("Eight CICIDS source CSVs do not match the bundle")
+
+
+def run(args, dataset=DATASET):
     import joblib
 
     bundle = args.bundle.resolve()
-    seed = verify_bundle(bundle)
+    seed = verify_bundle(bundle, dataset)
     source = json.loads((bundle / "bundle.json").read_text())
-    if file_sha256(args.official_test) != source["source_sha256"]["test"]:
-        raise ValueError("Official test source does not match the NSL bundle")
-    b = paths(bundle, seed)
+    validate_sources(args, dataset, source["source_sha256"])
+    b = paths(bundle, seed, dataset)
     verify_score_manifest(b["prepared"], b["stage1"])
     names, normal = load_dataset_meta(b["prepared"])
     train, _, test, _, _, _ = load_artifacts(b["prepared"])
-    if len(test) != N_ROWS or len(train) < BACKGROUND or list(train) != list(test):
-        raise ValueError("Expected full KDDTest+ and genuine training background")
+    if len(test) != N_ROWS[dataset] or len(train) < BACKGROUND or list(train) != list(test):
+        raise ValueError("Expected full benchmark test split and genuine training background")
     meta = json.loads((b["prepared"] / "meta.json").read_text())
-    if meta.get("dataset") != "NSL-KDD" or meta.get("oversample") != "none":
-        raise ValueError("Expected genuine NSL-KDD train data")
+    if meta.get("dataset") != DISPLAY[dataset] or meta.get("oversample") != "none":
+        raise ValueError("Expected genuine benchmark train data")
     threshold = float(json.loads((b["stage1"] / "threshold.json").read_text())["threshold"])
     scores = np.load(b["stage1"] / "p_attack_test.npy", allow_pickle=False)
     gate = joblib.load(b["stage1"] / "model.joblib")  # verified local model only
@@ -99,8 +110,8 @@ def run(args):
     attacks_ids = [i for i in range(len(names)) if i != normal]
     attacks = [names[i] for i in attacks_ids]
     manifest = {
-        "bundle_sha256":file_sha256(bundle/"bundle.json"), "seed":seed, "threshold":threshold,
-        "rows":len(test),"routed":int(expected_routing.sum()),"test_source_sha256":source["source_sha256"]["test"],
+        "dataset":dataset,"bundle_sha256":file_sha256(bundle/"bundle.json"), "seed":seed, "threshold":threshold,
+        "rows":len(test),"routed":int(expected_routing.sum()),"source_sha256":source["source_sha256"],
         "shard_rows":args.shard_rows,"threads":args.threads,"background":BACKGROUND,
         "top_k":TOP_K,"lime_samples":LIME_SAMPLES,
         "versions":{k:version(k) for k in ("lightgbm","numpy","pandas","torch","shap","lime","pytorch-tabnet","scikit-learn")},
@@ -118,10 +129,11 @@ def run(args):
     def get_stage2():
         nonlocal stage2
         if stage2 is None:
-            stage2, _ = load_second(b["experiment"]/"nsl-kdd", seed, "tabnet", "kmeans_smote", names, attacks_ids)
+            stage2, _ = load_second(b["experiment"]/dataset, seed, "tabnet", "kmeans_smote", names, attacks_ids)
         return stage2
 
     start_clock = perf_counter()
+    background = train.sample(n=BACKGROUND, random_state=seed)
     reports = []
     for start, stop in shard_ranges(len(test), args.shard_rows):
         checkpoint = args.work / f"shard-{start:05d}.json"
@@ -140,7 +152,6 @@ def run(args):
                 raise ValueError("Shard routing diverged from frozen decisions")
             ms = []
             if alerts:
-                background = train.sample(n=BACKGROUND, random_state=seed)
                 explain_rows(alerts, flagged, gate, model, attacks, background, len(alerts),
                              TOP_K, LIME_SAMPLES, seed + start, lime_elapsed_ms=ms)
             scores_r2, shap_errors = [], []
@@ -170,15 +181,19 @@ def run(args):
     write(args.work / "full-summary.json", collect_summary(reports, manifest))
 
 
-def main():
+def main(dataset=DATASET):
     import fcntl
     import os
+    from threadpoolctl import threadpool_limits
 
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--bundle", type=Path, required=True)
-    p.add_argument("--official-test", type=Path, required=True)
+    if dataset == DATASET:
+        p.add_argument("--official-test", type=Path, required=True)
+    else:
+        p.add_argument("--raw-dir", type=Path, required=True, help="Original eight CICIDS-2017 source CSVs")
     p.add_argument("--work", type=Path, required=True)
-    p.add_argument("--shard-rows", type=int, default=256)
+    p.add_argument("--shard-rows", type=int, default=256 if dataset == DATASET else 2048)
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--max-seconds", type=int, default=0, help="Pause between shards; 0 is unlimited")
     a = p.parse_args()
@@ -192,7 +207,8 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             p.error("Another census owns this work directory")
-        run(a)
+        with threadpool_limits(limits=a.threads):
+            run(a, dataset)
 
 
 if __name__ == "__main__":

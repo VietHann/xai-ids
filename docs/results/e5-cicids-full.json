@@ -1,0 +1,49 @@
+{
+  "dataset": "CICIDS-2017",
+  "scope": "all routed alerts from the full prepared CICIDS-2017 row split at one model seed",
+  "model_seed": 42,
+  "threshold": 0.0017242140531065443,
+  "input_rows": 277776,
+  "not_alerted": 251949,
+  "routed": 25827,
+  "explained": 25827,
+  "predicted_attack_class_counts": {
+    "DoS/DDoS": 22042,
+    "Bot": 1013,
+    "Brute Force": 302,
+    "PortScan": 1058,
+    "Web Attack": 1125,
+    "Infiltration": 287
+  },
+  "shards": 136,
+  "shard_rows": 2048,
+  "background_rows": 512,
+  "top_k": 8,
+  "lime_samples_per_alert": 500,
+  "lime_r2": {
+    "n": 25827,
+    "mean": 0.20107615786351565,
+    "p50": 0.2057409095973266,
+    "p95": 0.25879732103390546
+  },
+  "lime_r2_na": 0,
+  "lime_per_alert_ms": {
+    "n": 25827,
+    "mean": 10.471825764122954,
+    "p50": 9.925256000002491,
+    "p95": 13.04459540000948
+  },
+  "measured_shard_seconds": 311.3598798730011,
+  "max_treeshap_additivity_error": 8.526512829121202e-14,
+  "threads": 2,
+  "versions": {
+    "lightgbm": "4.7.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "torch": "2.14.1+cpu",
+    "shap": "0.46.0",
+    "lime": "0.2.0.1",
+    "pytorch-tabnet": "4.1.0",
+    "scikit-learn": "1.5.2"
+  }
+}
