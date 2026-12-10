@@ -7,6 +7,8 @@ Use only the two **improved** ZIPs from the
 [authors’ directory](https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/).
 Raw CSVs, model files and exact feature vectors do not belong in Git.
 
+**Đã chấm đủ 10 ngày.** Xem [kết quả và JSON tổng hợp](cicids-improved-transfer-full.md).
+
 ## Run
 
 Use Python with LightGBM, NumPy, pandas and scikit-learn (see

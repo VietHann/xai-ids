@@ -1,0 +1,441 @@
+{
+  "coverage": "full",
+  "days": [
+    {
+      "ambiguous_2017_label_rows": 542528,
+      "crc32": "af553b82",
+      "member": "Wednesday-14-02-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 94197,
+          "fn": 405,
+          "fnr": 0.004299499984075926,
+          "fp": 1566,
+          "fpr": 0.00026980680902105787,
+          "normal": 5804153,
+          "tn": 5802587,
+          "tp": 93792
+        },
+        "unseen_in_2017": {
+          "attack": 94197,
+          "fn": 405,
+          "fnr": 0.004299499984075926,
+          "fp": 1561,
+          "fpr": 0.0005143578665450572,
+          "normal": 3034852,
+          "tn": 3033291,
+          "tp": 93792
+        },
+        "without_attempted": {
+          "attack": 94197,
+          "fn": 405,
+          "fnr": 0.004299499984075926,
+          "fp": 1566,
+          "fpr": 0.0002791046337607175,
+          "normal": 5610799,
+          "tn": 5609233,
+          "tp": 93792
+        }
+      },
+      "opposite_2017_label_rows": 542548,
+      "rows_excluded_primary": 0,
+      "seconds": 36.465590561
+    },
+    {
+      "ambiguous_2017_label_rows": 335870,
+      "crc32": "8aec59d2",
+      "member": "Thursday-15-02-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 31050,
+          "fn": 22920,
+          "fnr": 0.7381642512077294,
+          "fp": 839,
+          "fpr": 0.0001559754395384168,
+          "normal": 5379052,
+          "tn": 5378213,
+          "tp": 8130
+        },
+        "unseen_in_2017": {
+          "attack": 27778,
+          "fn": 22892,
+          "fnr": 0.8241054071567427,
+          "fp": 826,
+          "fpr": 0.00029296732988653366,
+          "normal": 2819427,
+          "tn": 2818601,
+          "tp": 4886
+        },
+        "without_attempted": {
+          "attack": 31050,
+          "fn": 22920,
+          "fnr": 0.7381642512077294,
+          "fp": 786,
+          "fpr": 0.00014630139464689526,
+          "normal": 5372471,
+          "tn": 5371685,
+          "tp": 8130
+        }
+      },
+      "opposite_2017_label_rows": 335945,
+      "rows_excluded_primary": 0,
+      "seconds": 33.164274980999835
+    },
+    {
+      "ambiguous_2017_label_rows": 433109,
+      "crc32": "e9afc9aa",
+      "member": "Friday-16-02-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 1803160,
+          "fn": 1803022,
+          "fnr": 0.9999234676900552,
+          "fp": 866,
+          "fpr": 0.00015499974405354042,
+          "normal": 5587106,
+          "tn": 5586240,
+          "tp": 138
+        },
+        "unseen_in_2017": {
+          "attack": 1799219,
+          "fn": 1799082,
+          "fnr": 0.9999238558507886,
+          "fp": 859,
+          "fpr": 0.00028004766352550343,
+          "normal": 3067335,
+          "tn": 3066476,
+          "tp": 137
+        },
+        "without_attempted": {
+          "attack": 1803160,
+          "fn": 1803022,
+          "fnr": 0.9999234676900552,
+          "fp": 866,
+          "fpr": 0.00015798595275015964,
+          "normal": 5481500,
+          "tn": 5480634,
+          "tp": 138
+        }
+      },
+      "opposite_2017_label_rows": 437077,
+      "rows_excluded_primary": 0,
+      "seconds": 46.05817897899988
+    },
+    {
+      "ambiguous_2017_label_rows": 351969,
+      "crc32": "e0a48bbb",
+      "member": "Tuesday-20-02-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 290125,
+          "fn": 290125,
+          "fnr": 1.0,
+          "fp": 2099,
+          "fpr": 0.000364120385589437,
+          "normal": 5764577,
+          "tn": 5762478,
+          "tp": 0
+        },
+        "unseen_in_2017": {
+          "attack": 290125,
+          "fn": 290125,
+          "fnr": 1.0,
+          "fp": 2097,
+          "fpr": 0.0006463635960131973,
+          "normal": 3244304,
+          "tn": 3242207,
+          "tp": 0
+        },
+        "without_attempted": {
+          "attack": 290125,
+          "fn": 290125,
+          "fnr": 1.0,
+          "fp": 2099,
+          "fpr": 0.00036412543887176974,
+          "normal": 5764497,
+          "tn": 5762398,
+          "tp": 0
+        }
+      },
+      "opposite_2017_label_rows": 351989,
+      "rows_excluded_primary": 0,
+      "seconds": 45.17329548699996
+    },
+    {
+      "ambiguous_2017_label_rows": 348800,
+      "crc32": "d485a089",
+      "member": "Wednesday-21-02-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 1084023,
+          "fn": 1084023,
+          "fnr": 1.0,
+          "fp": 1348,
+          "fpr": 0.00022930746763243442,
+          "normal": 5878570,
+          "tn": 5877222,
+          "tp": 0
+        },
+        "unseen_in_2017": {
+          "attack": 1084023,
+          "fn": 1084023,
+          "fnr": 1.0,
+          "fp": 1344,
+          "fpr": 0.00040236665841375925,
+          "normal": 3340237,
+          "tn": 3338893,
+          "tp": 0
+        },
+        "without_attempted": {
+          "attack": 1084023,
+          "fn": 1084023,
+          "fnr": 1.0,
+          "fp": 1348,
+          "fpr": 0.00022931413808419606,
+          "normal": 5878399,
+          "tn": 5877051,
+          "tp": 0
+        }
+      },
+      "opposite_2017_label_rows": 348838,
+      "rows_excluded_primary": 0,
+      "seconds": 47.607399101000055
+    },
+    {
+      "ambiguous_2017_label_rows": 381536,
+      "crc32": "41f6b62e",
+      "member": "Thursday-22-02-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 125,
+          "fn": 60,
+          "fnr": 0.48,
+          "fp": 942,
+          "fpr": 0.00015516317829533977,
+          "normal": 6071028,
+          "tn": 6070086,
+          "tp": 65
+        },
+        "unseen_in_2017": {
+          "attack": 125,
+          "fn": 60,
+          "fnr": 0.48,
+          "fp": 932,
+          "fpr": 0.00026516987943305995,
+          "normal": 3514728,
+          "tn": 3513796,
+          "tp": 65
+        },
+        "without_attempted": {
+          "attack": 125,
+          "fn": 60,
+          "fnr": 0.48,
+          "fp": 942,
+          "fpr": 0.0001551652996362181,
+          "normal": 6070945,
+          "tn": 6070003,
+          "tp": 65
+        }
+      },
+      "opposite_2017_label_rows": 381581,
+      "rows_excluded_primary": 0,
+      "seconds": 36.48682090300002
+    },
+    {
+      "ambiguous_2017_label_rows": 387729,
+      "crc32": "04bf895f",
+      "member": "Friday-23-02-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 158,
+          "fn": 98,
+          "fnr": 0.620253164556962,
+          "fp": 3429,
+          "fpr": 0.000573764169038387,
+          "normal": 5976323,
+          "tn": 5972894,
+          "tp": 60
+        },
+        "unseen_in_2017": {
+          "attack": 158,
+          "fn": 98,
+          "fnr": 0.620253164556962,
+          "fp": 3429,
+          "fpr": 0.0010007450866743306,
+          "normal": 3426447,
+          "tn": 3423018,
+          "tp": 60
+        },
+        "without_attempted": {
+          "attack": 158,
+          "fn": 98,
+          "fnr": 0.620253164556962,
+          "fp": 3429,
+          "fpr": 0.0005737710815693651,
+          "normal": 5976251,
+          "tn": 5972822,
+          "tp": 60
+        }
+      },
+      "opposite_2017_label_rows": 387765,
+      "rows_excluded_primary": 0,
+      "seconds": 38.03616601999988
+    },
+    {
+      "ambiguous_2017_label_rows": 448997,
+      "crc32": "2d1fc1d0",
+      "member": "Wednesday-28-02-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 49829,
+          "fn": 49382,
+          "fnr": 0.9910293202753416,
+          "fp": 5989,
+          "fpr": 0.0009187137026401859,
+          "normal": 6518897,
+          "tn": 6512908,
+          "tp": 447
+        },
+        "unseen_in_2017": {
+          "attack": 2989,
+          "fn": 2802,
+          "fnr": 0.9374372699899632,
+          "fp": 5984,
+          "fpr": 0.0015392625121669647,
+          "normal": 3887576,
+          "tn": 3881592,
+          "tp": 187
+        },
+        "without_attempted": {
+          "attack": 49829,
+          "fn": 49382,
+          "fnr": 0.9910293202753416,
+          "fp": 5989,
+          "fpr": 0.0009187158166078171,
+          "normal": 6518882,
+          "tn": 6512893,
+          "tp": 447
+        }
+      },
+      "opposite_2017_label_rows": 449282,
+      "rows_excluded_primary": 0,
+      "seconds": 38.869320208999966
+    },
+    {
+      "ambiguous_2017_label_rows": 448599,
+      "crc32": "c7b771ed",
+      "member": "Thursday-01-03-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 39834,
+          "fn": 39564,
+          "fnr": 0.9932218707636692,
+          "fp": 1503,
+          "fpr": 0.0002308200161343652,
+          "normal": 6511567,
+          "tn": 6510064,
+          "tp": 270
+        },
+        "unseen_in_2017": {
+          "attack": 2345,
+          "fn": 2275,
+          "fnr": 0.9701492537313433,
+          "fp": 1500,
+          "fpr": 0.00037449050566704,
+          "normal": 4005442,
+          "tn": 4003942,
+          "tp": 70
+        },
+        "without_attempted": {
+          "attack": 39834,
+          "fn": 39564,
+          "fnr": 0.9932218707636692,
+          "fp": 1503,
+          "fpr": 0.0002308204769552706,
+          "normal": 6511554,
+          "tn": 6510051,
+          "tp": 270
+        }
+      },
+      "opposite_2017_label_rows": 448840,
+      "rows_excluded_primary": 0,
+      "seconds": 41.02238176599997
+    },
+    {
+      "ambiguous_2017_label_rows": 411947,
+      "crc32": "1ddc33bc",
+      "member": "Friday-02-03-2018.csv",
+      "metrics": {
+        "all": {
+          "attack": 142921,
+          "fn": 142921,
+          "fnr": 1.0,
+          "fp": 1983,
+          "fpr": 0.00032147460058847845,
+          "normal": 6168450,
+          "tn": 6166467,
+          "tp": 0
+        },
+        "unseen_in_2017": {
+          "attack": 142921,
+          "fn": 142921,
+          "fnr": 1.0,
+          "fp": 1983,
+          "fpr": 0.0005126233831230319,
+          "normal": 3868337,
+          "tn": 3866354,
+          "tp": 0
+        },
+        "without_attempted": {
+          "attack": 142921,
+          "fn": 142921,
+          "fnr": 1.0,
+          "fp": 1979,
+          "fpr": 0.0003208397668812948,
+          "normal": 6168188,
+          "tn": 6166209,
+          "tp": 0
+        }
+      },
+      "opposite_2017_label_rows": 411993,
+      "rows_excluded_primary": 0,
+      "seconds": 39.105984846999945
+    }
+  ],
+  "expected_days": 10,
+  "freeze_sha256": "1f20501ac94aa6e56b8cb4c77919af6d75719ce2cedf2163878dc803eb5924b0",
+  "micro": {
+    "all": {
+      "attack": 3535422,
+      "fn": 3432520,
+      "fnr": 0.9708939979442341,
+      "fp": 20564,
+      "fpr": 0.0003446881575363667,
+      "normal": 59659723,
+      "tn": 59639159,
+      "tp": 102902
+    },
+    "unseen_in_2017": {
+      "attack": 3443880,
+      "fn": 3344683,
+      "fnr": 0.9711961508531075,
+      "fp": 20515,
+      "fpr": 0.0005997015085496563,
+      "normal": 34208685,
+      "tn": 34188170,
+      "tp": 99197
+    },
+    "without_attempted": {
+      "attack": 3535422,
+      "fn": 3432520,
+      "fnr": 0.9708939979442341,
+      "fp": 20507,
+      "fpr": 0.000345506243727622,
+      "normal": 59353486,
+      "tn": 59332979,
+      "tp": 102902
+    }
+  },
+  "missing": [],
+  "scored_days": 10
+}

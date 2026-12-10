@@ -1,5 +1,7 @@
 # Bàn giao XAI-IDS cho người tiếp quản
 
+> **Cập nhật sau bàn giao:** Astra đã hoàn tất chấm **10/10 ngày, 63.195.145 dòng** CICIDS2018. FPR **0,0345%** (20.564/59.659.723), FNR **97,0894%** (3.432.520/3.535.422). [Kết quả và bằng chứng đủ 10 ngày](cicids-improved-transfer-full.md). Không còn ngày nào chờ chấm theo giao thức này. Mục 3 bên dưới giữ lại số liệu lịch sử lúc chuyển giao.
+
 **Chốt lúc 00:50 ngày 11/12/2026 (giờ Việt Nam).** Đây là điểm bắt đầu cho
 agent tiếp theo, không phải xác nhận nghiệm thu. Repo `VietHann/xai-ids`;
 tiếp tục trên **`e2-matched-budget`**. Mã và bằng chứng trước file bàn giao
@@ -91,10 +93,10 @@ báo phép kiểm độ nhạy bỏ Attempted và hàng có vector đã thấy �
 1. **Khóa demo trước.** Chạy lại [NSL runbook](demo-nsl-runbook.md) và
    luồng Core CICIDS; giữ ví dụ đầu vào, output, test và danh sách giới hạn.
    Khi demo, cho thấy Alert, thứ tự ưu tiên review và giải thích của từng tầng.
-2. **Chấm nốt 3 ngày 2018** với giao thức đóng băng, sau đó báo FPR/FNR theo
-   mẫu số gộp và theo ngày, kể cả kết quả âm tính. Nếu đổi đặc trưng, model
-   hoặc ngưỡng, đó là thử nghiệm mới: khóa lựa chọn từ train/validation và
-   kiếm capture ngoài chưa dùng để xác nhận.
+2. **Giữ kết quả đủ 10 ngày 2018 làm bằng chứng chuyển nguồn.** Không cần
+   chấm lại ba ngày cũ. Nếu đổi đặc trưng, model hoặc ngưỡng, đó là thử
+   nghiệm mới: khóa lựa chọn từ train/validation và kiếm capture ngoài
+   chưa dùng để xác nhận.
 3. **Chạy E1 CICIDS2017 đủ 7 mô hình × 5 seed, không dùng `--max-*-rows`.**
    Split gốc đã chuẩn bị và đối chiếu digest có **925.918 dòng sau lọc và
    bỏ trùng**: 555.550 train / 92.592 val / 277.776 test; đây là row split,
