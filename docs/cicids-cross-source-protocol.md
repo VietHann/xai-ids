@@ -113,3 +113,55 @@ còn mơ hồ (hoặc khóa tập con có căn cứ), kiểm CRC theo member và
 manifest. Archive giải nén khoảng 36 GB, lớn hơn chỗ trống đã kiểm (~11 GiB);
 đọc và tổng hợp theo luồng thay vì bung cả archive. Không có kết quả
 FPR/FNR 2018 ở bước này và không thay checkpoint demo.
+
+## Kết quả kiểm toàn bộ CICIDS2018 improved (10/12/2026)
+
+Mốc prefix phía trên là lịch sử. Đã đọc đến EOF **10/10 CSV** của [archive
+tác giả](https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/),
+kiểm CRC-32 ZIP từng member, đối chiếu `Content-Range` và `Last-Modified`
+(`Mon, 03 Apr 2023 14:53:27 GMT`). Tổng payload nén
+**10.426.849.559 byte**. Đã kiểm **63.195.145 dòng**; không giữ
+bản giải nén và không tính SHA-256 toàn ZIP. CRC xác minh tính toàn vẹn
+theo manifest ZIP, không xác minh độc lập nhãn gốc.
+
+| Ngày | Dòng | Benign gốc | Attempted | Attack theo quy tắc chính | CRC-32 |
+|---|---:|---:|---:|---:|---|
+| 2018-02-14 | 5.898.350 | 5.610.799 | 193.354 | 94.197 | `af553b82` |
+| 2018-02-15 | 5.410.102 | 5.372.471 | 6.581 | 31.050 | `8aec59d2` |
+| 2018-02-16 | 7.390.266 | 5.481.500 | 105.606 | 1.803.160 | `e9afc9aa` |
+| 2018-02-20 | 6.054.702 | 5.764.497 | 80 | 290.125 | `e0a48bbb` |
+| 2018-02-21 | 6.962.593 | 5.878.399 | 171 | 1.084.023 | `d485a089` |
+| 2018-02-22 | 6.071.153 | 6.070.945 | 83 | 125 | `41f6b62e` |
+| 2018-02-23 | 5.976.481 | 5.976.251 | 72 | 158 | `04bf895f` |
+| 2018-02-28 | 6.568.726 | 6.518.882 | 15 | 49.829 | `2d1fc1d0` |
+| 2018-03-01 | 6.551.401 | 6.511.554 | 13 | 39.834 | `c7b771ed` |
+| 2018-03-02 | 6.311.371 | 6.168.188 | 262 | 142.921 | `1ddc33bc` |
+| **Tổng** | **63.195.145** | **59.353.486** | **306.237** | **3.535.422** | |
+
+- Có 25 giá trị nhãn gốc phân biệt; không có nhãn trống,
+  category không hợp lệ hoặc lệch với hậu tố Attempted. Mỗi ngày có cả
+  hai lớp theo quy tắc chính, nhưng 22/02 và 23/02 chỉ có 125 và 158
+  Attack. Khi chấm cần báo số mẫu và FPR/FNR riêng từng ngày, không chỉ
+  số gộp. Theo quy tắc chính, Normal = Benign gốc + Attempted
+  (**59.659.723 dòng**); kiểm độ nhạy bằng cách bỏ Attempted.
+- 15 cột dự kiến không có giá trị không hữu hạn. Không thấy sentinel
+  `-1` hay giá trị ngoài 0–65.535 ở hai Init Window. Không có vi phạm
+  các kiểm std² ≈ variance, Bwd mean ≈ Bwd segment avg, Bwd mean × Bwd
+  count ≈ total Bwd, mean ≤ max. Công thức có `+1` của bản gốc không khớp
+  59.188.696 dòng. Subflow bytes khác tổng
+  packet bytes ở 59.060.262 dòng Fwd và
+  57.253.408 dòng Bwd; không quy đổi hai đại lượng.
+- **Có căn cứ khóa tập con bảo thủ cho một phép thử thăm dò, chưa đủ
+  xác nhận toàn bộ 15 đặc trưng tương đương.** Đề xuất chỉ khóa bảy cột
+  chung: `Packet Length Std`, `Total Length of Bwd Packet`,
+  `Bwd Packet Length Mean`, `Bwd Packet Length Max`,
+  `Total Length of Fwd Packet`, `Packet Length Mean`, `Packet Length Max`.
+  Bỏ cổng để tránh học dấu vết môi trường; bỏ Init Window và subflow để
+  giảm phụ thuộc vào xử lý của extractor; bỏ variance, average packet
+  size và Bwd segment avg để tránh tín hiệu dư hoặc khó đối chiếu. Các
+  kiểm tính nhất quán không chứng minh cùng build extractor hay cùng phân bố.
+- **Chưa train/chấm CICIDS2018, không có FPR/FNR.** Nếu chạy tiếp, đóng
+  băng danh sách cột, cách ánh xạ nhãn và ngưỡng chọn trên validation 2017
+  trước khi đọc điểm 2018; đo FPR/FNR và số mẫu theo từng ngày, giữ đây
+  là phép thử ngoài nguồn bổ sung, không thay kết quả bắt buộc của đề án.
+  Không dùng lại checkpoint demo; cần đọc lại các member 2018 để chấm.
