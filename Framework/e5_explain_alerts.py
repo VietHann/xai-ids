@@ -104,7 +104,8 @@ def top_weights(names, row, k):
     return [{"feature": names[j], "weight": float(row[j])} for j in ind], ind
 
 
-def explain_rows(alerts, x, stage1, stage2, attack_names, background, count, top_k, lime_samples, seed):
+def explain_rows(alerts, x, stage1, stage2, attack_names, background, count, top_k, lime_samples, seed,
+                 *, lime_elapsed_ms=None):
     from lime.lime_tabular import LimeTabularExplainer
     import shap
 
@@ -132,9 +133,12 @@ def explain_rows(alerts, x, stage1, stage2, attack_names, background, count, top
     for i in range(count):
         row = alerts[i]
         label = row["stage2_class_index"]
+        begin = perf_counter() if lime_elapsed_ms is not None else None
         exp = explainer.explain_instance(x.iloc[i].to_numpy(dtype=np.float64), stage2.predict_proba,
                                          labels=(label,), num_features=min(top_k, len(features)),
                                          num_samples=lime_samples)
+        if lime_elapsed_ms is not None:
+            lime_elapsed_ms.append((perf_counter() - begin) * 1000)
         weights, selected = top_weights(features, a[i], top_k)
         mask, _ = top_weights(features, masks[i], top_k)
         score = float(exp.score)

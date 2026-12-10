@@ -1,0 +1,47 @@
+{
+  "dataset": "NSL-KDD",
+  "scope": "all routed alerts from official KDDTest+ at one model seed",
+  "model_seed": 42,
+  "threshold": 0.004701691526202992,
+  "input_rows": 22544,
+  "not_alerted": 11152,
+  "routed": 11392,
+  "explained": 11392,
+  "predicted_attack_class_counts": {
+    "DoS": 7873,
+    "Probe": 2593,
+    "R2L": 889,
+    "U2R": 37
+  },
+  "shards": 89,
+  "shard_rows": 256,
+  "background_rows": 512,
+  "top_k": 8,
+  "lime_samples_per_alert": 500,
+  "lime_r2": {
+    "n": 11392,
+    "mean": 0.14910291105577092,
+    "p50": 0.1206073546289852,
+    "p95": 0.35145871101546466
+  },
+  "lime_r2_na": 0,
+  "lime_per_alert_ms": {
+    "n": 11392,
+    "mean": 29.38718934471575,
+    "p50": 28.30865549998407,
+    "p95": 36.60867559999019
+  },
+  "measured_shard_seconds": 359.55088752999956,
+  "max_treeshap_additivity_error": 4.1744385725905886e-14,
+  "threads": 2,
+  "versions": {
+    "lightgbm": "4.7.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "torch": "2.14.1+cpu",
+    "shap": "0.46.0",
+    "lime": "0.2.0.1",
+    "pytorch-tabnet": "4.1.0",
+    "scikit-learn": "1.5.2"
+  }
+}

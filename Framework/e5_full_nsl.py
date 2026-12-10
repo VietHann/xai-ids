@@ -1,0 +1,199 @@
+"""Census all routed alerts of the verified offline NSL-KDD test split."""
+import argparse
+from collections import Counter
+from importlib.metadata import version
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+
+from All_models import load_artifacts, load_dataset_meta
+from e3_matched_fpr import load_second, validated_probs
+from e5_explain_alerts import atomic_write, detect_rows, explain_rows, validate_stage1_schema
+from e6_explanation_audit import stats
+from nsl_core import paths, verify_bundle
+from threshold_audit import file_sha256, verify_score_manifest
+
+N_ROWS = 22544
+BACKGROUND = 512
+TOP_K = 8
+LIME_SAMPLES = 500
+
+
+def write(path, data):
+    atomic_write(path, json.dumps(data, indent=2, allow_nan=False) + "\n")
+
+
+def shard_ranges(n, size):
+    if n < 1 or size < 1:
+        raise ValueError("Positive row and shard lengths are required")
+    return [(i, min(i + size, n)) for i in range(0, n, size)]
+
+
+def validate_shard(report, start, stop, expected):
+    invalid = report["lime_r2_na"]
+    if (report["start"] != start or report["stop"] != stop or report["routed"] != expected
+        or report["explained"] != expected or len(report["lime_ms_sorted"]) != expected
+        or invalid < 0 or len(report["lime_r2_sorted"]) + invalid != expected
+        or sum(report["predicted_class_counts"].values()) != expected
+        or not np.isfinite(report["lime_r2_sorted"]).all() or not np.isfinite(report["lime_ms_sorted"]).all()
+        or any(v < 0 for v in report["lime_ms_sorted"])):
+        raise ValueError("Shard coverage or measurements do not reconcile")
+
+
+def collect_summary(reports, manifest):
+    counts = Counter()
+    times, r2, n_alerts, n_rows, n_na = [], [], 0, 0, 0
+    worst = 0.
+    elapsed = 0.
+    for row in reports:
+        if row["start"] != n_rows:
+            raise ValueError("Shard ranges are not contiguous")
+        validate_shard(row, n_rows, row["stop"], row["routed"])
+        n_rows = row["stop"]
+        n_alerts += row["routed"]
+        n_na += row["lime_r2_na"]
+        worst = max(worst, row["max_shap_error"])
+        times.extend(row["lime_ms_sorted"])
+        r2.extend(row["lime_r2_sorted"])
+        counts.update(row["predicted_class_counts"])
+        elapsed += row["measured_seconds"]
+    if n_rows != manifest["rows"] or n_alerts != manifest["routed"]:
+        raise ValueError("Incomplete coverage; no full-run report will be created")
+    return {"dataset":"NSL-KDD", "scope":"all routed alerts from official KDDTest+ at one model seed",
+            "model_seed":manifest["seed"], "threshold":manifest["threshold"],
+            "input_rows":n_rows, "not_alerted":n_rows - n_alerts, "routed":n_alerts, "explained":n_alerts,
+            "predicted_attack_class_counts": dict(counts), "shards":len(reports), "shard_rows":manifest["shard_rows"],
+            "background_rows":BACKGROUND,"top_k":TOP_K,"lime_samples_per_alert":LIME_SAMPLES,
+            "lime_r2":stats(r2), "lime_r2_na":n_na, "lime_per_alert_ms":stats(times),
+            "measured_shard_seconds":elapsed,"max_treeshap_additivity_error":worst,
+            "threads":manifest["threads"],"versions":manifest["versions"]}
+
+
+def run(args):
+    import joblib
+
+    bundle = args.bundle.resolve()
+    seed = verify_bundle(bundle)
+    source = json.loads((bundle / "bundle.json").read_text())
+    if file_sha256(args.official_test) != source["source_sha256"]["test"]:
+        raise ValueError("Official test source does not match the NSL bundle")
+    b = paths(bundle, seed)
+    verify_score_manifest(b["prepared"], b["stage1"])
+    names, normal = load_dataset_meta(b["prepared"])
+    train, _, test, _, _, _ = load_artifacts(b["prepared"])
+    if len(test) != N_ROWS or len(train) < BACKGROUND or list(train) != list(test):
+        raise ValueError("Expected full KDDTest+ and genuine training background")
+    meta = json.loads((b["prepared"] / "meta.json").read_text())
+    if meta.get("dataset") != "NSL-KDD" or meta.get("oversample") != "none":
+        raise ValueError("Expected genuine NSL-KDD train data")
+    threshold = float(json.loads((b["stage1"] / "threshold.json").read_text())["threshold"])
+    scores = np.load(b["stage1"] / "p_attack_test.npy", allow_pickle=False)
+    gate = joblib.load(b["stage1"] / "model.joblib")  # verified local model only
+    validate_stage1_schema(gate, list(test))
+    actual = validated_probs(gate.predict_proba(test), len(test), 2)[:, 1]
+    expected_routing = scores >= threshold
+    if not np.allclose(scores, actual, atol=1e-10, rtol=1e-7) or not np.array_equal(expected_routing, actual >= threshold):
+        raise ValueError("Bundle scores or gate decisions do not match the verified test split")
+    attacks_ids = [i for i in range(len(names)) if i != normal]
+    attacks = [names[i] for i in attacks_ids]
+    manifest = {
+        "bundle_sha256":file_sha256(bundle/"bundle.json"), "seed":seed, "threshold":threshold,
+        "rows":len(test),"routed":int(expected_routing.sum()),"test_source_sha256":source["source_sha256"]["test"],
+        "shard_rows":args.shard_rows,"threads":args.threads,"background":BACKGROUND,
+        "top_k":TOP_K,"lime_samples":LIME_SAMPLES,
+        "versions":{k:version(k) for k in ("lightgbm","numpy","pandas","torch","shap","lime","pytorch-tabnet","scikit-learn")},
+        "code_sha256":{n:file_sha256(Path(__file__).with_name(n)) for n in
+                       ("e5_full_nsl.py","e5_explain_alerts.py","e3_matched_fpr.py","tabnet_model.py")},
+    }
+    meta_path = args.work / "manifest.json"
+    if meta_path.exists():
+        if json.loads(meta_path.read_text()) != manifest:
+            raise ValueError("Resume refused: bundle, settings or runtime changed")
+    else:
+        write(meta_path, manifest)
+    stage2 = None
+
+    def get_stage2():
+        nonlocal stage2
+        if stage2 is None:
+            stage2, _ = load_second(b["experiment"]/"nsl-kdd", seed, "tabnet", "kmeans_smote", names, attacks_ids)
+        return stage2
+
+    start_clock = perf_counter()
+    reports = []
+    for start, stop in shard_ranges(len(test), args.shard_rows):
+        checkpoint = args.work / f"shard-{start:05d}.json"
+        expected = expected_routing[start:stop]
+        if checkpoint.exists():
+            result = json.loads(checkpoint.read_text())
+        else:
+            if args.max_seconds and perf_counter() - start_clock >= args.max_seconds:
+                print(f"Paused at {start}/{len(test)} rows; rerun the same command to resume", flush=True)
+                return
+            begin = perf_counter()
+            block = test.iloc[start:stop]
+            alerts, flagged, model, _ = detect_rows(block, [str(i) for i in range(len(block))],
+                                                    gate, get_stage2, attacks, threshold)
+            if [r["input_row_index"] for r in alerts] != np.flatnonzero(expected).tolist():
+                raise ValueError("Shard routing diverged from frozen decisions")
+            ms = []
+            if alerts:
+                background = train.sample(n=BACKGROUND, random_state=seed)
+                explain_rows(alerts, flagged, gate, model, attacks, background, len(alerts),
+                             TOP_K, LIME_SAMPLES, seed + start, lime_elapsed_ms=ms)
+            scores_r2, shap_errors = [], []
+            na = 0
+            for alert in alerts:
+                exp = alert["explanation"]
+                if exp["status"] != "explained" or exp["stage2_lime"]["target_class"] != alert["predicted_attack_class"]:
+                    raise ValueError("Missing explanation or wrong target")
+                err = exp["stage1_tree_shap"]["additivity_error"]
+                shap_errors.append(err)
+                r2 = exp["stage2_lime"]["surrogate_r2"]
+                if r2 is None:
+                    na += 1
+                else:
+                    scores_r2.append(r2)
+            # Discard alert payloads. Independent sorted metric values keep percentiles exact
+            # without retaining row IDs, row order, top features, or paired per-alert metrics.
+            result = {"start":start,"stop":stop,"routed":len(alerts),"explained":len(shap_errors),
+                      "predicted_class_counts":dict(Counter(a["predicted_attack_class"] for a in alerts)),
+                      "lime_r2_na":na,"lime_r2_sorted":sorted(scores_r2),"lime_ms_sorted":sorted(ms),
+                      "max_shap_error":max(shap_errors, default=0.),"measured_seconds":perf_counter()-begin}
+            validate_shard(result, start, stop, int(expected.sum()))
+            write(checkpoint, result)
+            print(f"Rows {stop}/{len(test)}; last shard {len(alerts)} alerts", flush=True)
+        validate_shard(result, start, stop, int(expected.sum()))
+        reports.append(result)
+    write(args.work / "full-summary.json", collect_summary(reports, manifest))
+
+
+def main():
+    import fcntl
+    import os
+
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--bundle", type=Path, required=True)
+    p.add_argument("--official-test", type=Path, required=True)
+    p.add_argument("--work", type=Path, required=True)
+    p.add_argument("--shard-rows", type=int, default=256)
+    p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--max-seconds", type=int, default=0, help="Pause between shards; 0 is unlimited")
+    a = p.parse_args()
+    if min(a.shard_rows, a.threads) < 1 or a.max_seconds < 0 or a.work.resolve().is_relative_to(a.bundle.resolve()):
+        p.error("Invalid limits or work directory inside model bundle")
+    for var in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","LOKY_MAX_CPU_COUNT"):
+        os.environ[var] = str(a.threads)
+    a.work.mkdir(parents=True,exist_ok=True)
+    with (a.work/"run.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            p.error("Another census owns this work directory")
+        run(a)
+
+
+if __name__ == "__main__":
+    main()
