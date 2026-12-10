@@ -1,4 +1,4 @@
-"""Train and use the offline NSL-KDD two-stage research baseline."""
+"""Train and use offline two-stage research bundles; NSL-KDD entrypoint by default."""
 import argparse
 import json
 import os
@@ -9,33 +9,36 @@ from importlib.metadata import version
 
 CODE = Path(__file__).resolve().parent
 DATASET = "nsl-kdd"
+CIC_DATASET = "cicids-2017"
 STEP_CAP = 1600
 MAX_FPR = 0.01
 SPLIT_SEED = 42
 VAL_SIZE = 0.1
 RECIPE = "nsl-kdd-e2-e3-cpu-v1"
+RECIPES = {DATASET: RECIPE, CIC_DATASET: "cicids-2017-e2-e3-cpu-v1"}
 
 
 def run(script, *args):
     subprocess.run([sys.executable, str(CODE / script), *map(str, args)], check=True)
 
 
-def paths(root, seed):
+def paths(root, seed, dataset=DATASET):
     experiment = root / "experiment"
-    base = experiment / DATASET
+    base = experiment / dataset
     stage1 = base / "stage1" / f"seed{seed}"
     job = base / "tabnet_kmeans_smote" / f"seed{seed}"
     return {
         "experiment": experiment, "prepared": root / "prepared", "stage1": stage1,
         "stage2_job": job, "stage2": job / "runs" / "tabnet_kmeans_smote" / f"seed{seed}",
-        "transform": root / "nsl-transform.json", "evaluation": root / "evaluation.json",
+        "transform": root / ("nsl-transform.json" if dataset == DATASET else "cic-transform.json"),
+        "evaluation": root / "evaluation.json",
     }
 
 
-def bundle_files(root, seed):
+def bundle_files(root, seed, dataset=DATASET):
     from e2_budget_matrix import ARTIFACTS
 
-    p = paths(root, seed)
+    p = paths(root, seed, dataset)
     return [
         *(p["prepared"] / file for file in ARTIFACTS),
         *(p["stage1"] / file for file in ("model.joblib", "threshold.json", "score_manifest.json",
@@ -57,6 +60,32 @@ def check_sources(train_file, test_file):
     return sources
 
 
+def cic_sources(raw_dir):
+    from threshold_audit import file_sha256
+
+    files = sorted(raw_dir.glob("*.pcap_ISCX.csv"))
+    if len(files) != 8 or any(not p.is_file() for p in files):
+        raise ValueError("Expected exactly eight CICIDS-2017 flow CSVs")
+    result = {file.name: file_sha256(file) for file in files}
+    if len(set(result.values())) != 8:
+        raise ValueError("CICIDS-2017 source CSVs must have distinct contents")
+    return result
+
+
+def prepare(args, p, dataset):
+    if dataset == DATASET:
+        run("NSL_preprossing.py", "--train-file", args.train_file, "--test-file", args.test_file,
+            "--output-dir", p["prepared"], "--oversample", "none", "--seed", SPLIT_SEED, "--val-size", VAL_SIZE)
+        run("nsl_csv_transform.py", "--train-file", args.train_file, "--prepared-dir", p["prepared"],
+            "--out", p["transform"])
+    else:
+        run("../CICIDS-2017/cicids_preprocessing.py", "--raw-dir", args.raw_dir,
+            "--output-dir", p["prepared"], "--features", "top", "--oversample", "none",
+            "--scaler", "maxabs", "--seed", SPLIT_SEED, "--val-size", VAL_SIZE, "--test-size", 0.3)
+        run("cic_csv_transform.py", "--raw-dir", args.raw_dir, "--prepared-dir", p["prepared"],
+            "--out", p["transform"])
+
+
 def create_output(root):
     root.mkdir(parents=True, exist_ok=True)
     if any(root.iterdir()):
@@ -66,21 +95,21 @@ def create_output(root):
         marker.write("Incomplete unless bundle.json exists. Do not resume in this directory.\n")
 
 
-def train(args):
+def train(args, dataset=DATASET):
     import numpy as np
     from All_models import load_dataset_meta
     from e2_budget_matrix import ARTIFACTS, epoch_plan, jsonify, launch_run
     from threshold_audit import file_sha256
 
     root = args.out.resolve()
-    p = paths(root, args.seed)
-    sources = check_sources(args.train_file, args.test_file)
+    p = paths(root, args.seed, dataset)
+    inputs = (lambda: check_sources(args.train_file, args.test_file)) if dataset == DATASET else (
+        lambda: cic_sources(args.raw_dir)
+    )
+    sources = inputs()
     create_output(root)
     p["experiment"].mkdir()
-    run("NSL_preprossing.py", "--train-file", args.train_file, "--test-file", args.test_file,
-        "--output-dir", p["prepared"], "--oversample", "none", "--seed", SPLIT_SEED, "--val-size", VAL_SIZE)
-    run("nsl_csv_transform.py", "--train-file", args.train_file, "--prepared-dir", p["prepared"],
-        "--out", p["transform"])
+    prepare(args, p, dataset)
     run("two_stage.py", "stage1", "--data-dir", p["prepared"], "--out", p["stage1"],
         "--seed", args.seed, "--max-fpr", MAX_FPR)
 
@@ -90,83 +119,88 @@ def train(args):
     with (p["prepared"] / "Y_train.pkl").open("rb") as f:
         y = np.asarray(pickle.load(f))
     if y.ndim != 1 or set(np.unique(y)) != set(range(len(names))):
-        raise ValueError("NSL-KDD training split is missing expected classes")
+        raise ValueError("Training split is missing expected classes")
     counts = [int((y == i).sum()) for i in range(len(names)) if i != normal]
     before, after = sum(counts), len(counts) * max(counts)
     plan = epoch_plan(before, after, STEP_CAP)
-    manifest = {"dataset": DATASET, "scope": "one two-stage configuration; not an E2/E3 matrix",
-                "datasets": {DATASET: {"seeds": [args.seed], "attack_rows": before, "balanced_rows": after,
+    manifest = {"dataset": dataset, "scope": "one two-stage configuration; not an E2/E3 matrix",
+                "datasets": {dataset: {"seeds": [args.seed], "attack_rows": before, "balanced_rows": after,
                                         "tabnet_budget": plan,
                                         "data_sha256": {f: file_sha256(p["prepared"] / f) for f in ARTIFACTS}}}}
     jsonify(p["experiment"] / "manifest.json", manifest)
     print("Training attack-only TabNet; see per-run log inside the output directory.", flush=True)
-    result = launch_run(CODE, p["experiment"], DATASET, p["prepared"], "tabnet", "kmeans_smote",
+    result = launch_run(CODE, p["experiment"], dataset, p["prepared"], "tabnet", "kmeans_smote",
                         args.seed, plan, after, args.threads)
     run("e3_matched_fpr.py", "--data-dir", p["prepared"], "--e2-root", p["experiment"],
-        "--run-root", p["experiment"], "--dataset", DATASET, "--kind", "two-tabnet", "--seed", args.seed,
+        "--run-root", p["experiment"], "--dataset", dataset, "--kind", "two-tabnet", "--seed", args.seed,
         "--out", p["evaluation"])
-    if check_sources(args.train_file, args.test_file) != sources:
-        raise ValueError("NSL-KDD source files changed during training")
+    if inputs() != sources:
+        raise ValueError("Source files changed during training")
     bundle = {
-        "schema_version": 1, "recipe": RECIPE, "seed": args.seed, "split_seed": SPLIT_SEED,
+        "schema_version": 1, "recipe": RECIPES[dataset], "seed": args.seed, "split_seed": SPLIT_SEED,
         "val_size": VAL_SIZE, "validation_max_fpr": MAX_FPR, "step_cap": STEP_CAP, "source_sha256": sources,
         "tabnet_budget": result["budget"], "estimated_tabnet_updates": result["estimated_updates_executed"],
         "python": sys.version.split()[0],
         "versions": {d: version(d) for d in ("numpy", "pandas", "scikit-learn", "scipy", "imbalanced-learn",
                                              "joblib", "lightgbm", "torch", "pytorch-tabnet", "shap", "lime")},
-        "files": {file.relative_to(root).as_posix(): file_sha256(file) for file in bundle_files(root, args.seed)},
+        "files": {file.relative_to(root).as_posix(): file_sha256(file) for file in bundle_files(root, args.seed, dataset)},
     }
     jsonify(root / "bundle.json", bundle)
     (root / "TRAINING_STARTED").unlink()
     print("Complete: bundle.json and evaluation.json", flush=True)
 
 
-def verify_bundle(root):
+def verify_bundle(root, dataset=DATASET):
     from threshold_audit import file_sha256
 
     data = json.loads((root / "bundle.json").read_text(encoding="utf-8"))
     seed = data.get("seed")
-    if data.get("schema_version") != 1 or data.get("recipe") != RECIPE or type(seed) is not int or not 0 <= seed < 2**32:
-        raise ValueError("Invalid NSL-KDD bundle metadata")
-    names = {file.relative_to(root).as_posix(): file for file in bundle_files(root, seed)}
+    if data.get("schema_version") != 1 or data.get("recipe") != RECIPES[dataset] or type(seed) is not int or not 0 <= seed < 2**32:
+        raise ValueError("Invalid two-stage bundle metadata for the requested dataset")
+    names = {file.relative_to(root).as_posix(): file for file in bundle_files(root, seed, dataset)}
     if not isinstance(data.get("files"), dict) or set(data["files"]) != set(names):
-        raise ValueError("Incomplete or unexpected NSL-KDD bundle inventory")
+        raise ValueError("Incomplete or unexpected two-stage bundle inventory")
     # Compare hashes before any model deserialization. This isn't authentication of external files.
     for key, file in names.items():
         if not file.resolve().is_relative_to(root) or data["files"][key] != file_sha256(file):
-            raise ValueError(f"NSL-KDD bundle hash mismatch: {key}")
+            raise ValueError(f"Two-stage bundle hash mismatch: {key}")
     return seed
 
 
-def detect(args):
+def detect(args, dataset=DATASET):
     root = args.bundle.resolve()
     if any(out.resolve().is_relative_to(root) for out in (args.out_json, args.out_html)):
         raise ValueError("Report outputs must be outside the model bundle")
-    seed = verify_bundle(root)
-    p = paths(root, seed)
+    seed = verify_bundle(root, dataset)
+    p = paths(root, seed, dataset)
     extra = ["--id-column", "alert_id"] if args.use_alert_id else []
-    if args.stage1_lime:
+    if getattr(args, "stage1_lime", False):
         extra.append("--stage1-lime")
-    run("e5_explain_alerts.py", "--input-csv", args.input_csv, "--nsl-transform-spec", p["transform"],
+    flag = "--nsl-transform-spec" if dataset == DATASET else "--cic-transform-spec"
+    run("e5_explain_alerts.py", "--input-csv", args.input_csv, flag, p["transform"],
         "--prepared-dir", p["prepared"], "--stage1-dir", p["stage1"], "--e2-root", p["experiment"],
-        "--dataset", DATASET, "--seed", seed, "--out-json", args.out_json, "--out-html", args.out_html,
+        "--dataset", dataset, "--seed", seed, "--out-json", args.out_json, "--out-html", args.out_html,
         "--max-explained", args.max_explained, *extra)
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
+def main(dataset=DATASET):
+    p = argparse.ArgumentParser(description=f"Train and use the offline two-stage {dataset} baseline")
     sub = p.add_subparsers(dest="command", required=True)
-    t = sub.add_parser("train", help="Build a fresh local bundle from labeled NSL-KDD train and test files")
-    t.add_argument("--train-file", type=Path, required=True)
-    t.add_argument("--test-file", type=Path, required=True)
+    t = sub.add_parser("train", help="Build a fresh local bundle from labeled benchmark files")
+    if dataset == DATASET:
+        t.add_argument("--train-file", type=Path, required=True)
+        t.add_argument("--test-file", type=Path, required=True)
+    else:
+        t.add_argument("--raw-dir", type=Path, required=True, help="Directory containing eight CICIDS-2017 flow CSVs")
     t.add_argument("--out", type=Path, required=True)
     t.add_argument("--seed", type=int, default=42, help="Model seed; prepared-data split seed stays 42")
-    d = sub.add_parser("detect-and-explain", help="Score a CSV with 41 named raw features, no labels")
+    d = sub.add_parser("detect-and-explain", help=f"Score a CSV with {41 if dataset == DATASET else 15} named raw features, no labels")
     d.add_argument("--bundle", type=Path, required=True, help="Trusted local directory produced by train")
     d.add_argument("--input-csv", type=Path, required=True)
     d.add_argument("--out-json", type=Path, required=True)
     d.add_argument("--out-html", type=Path, required=True)
-    d.add_argument("--stage1-lime", action="store_true")
+    if dataset == DATASET:
+        d.add_argument("--stage1-lime", action="store_true")
     d.add_argument("--use-alert-id", action="store_true")
     d.add_argument("--max-explained", type=int, default=20)
     for cmd in (t, d):
@@ -179,7 +213,7 @@ def main():
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "LOKY_MAX_CPU_COUNT"):
         os.environ[var] = str(a.threads)
     try:
-        (train if a.command == "train" else detect)(a)
+        (train if a.command == "train" else detect)(a, dataset)
     except (ValueError, OSError, subprocess.CalledProcessError) as e:
         p.exit(1, f"{e}\n")
 

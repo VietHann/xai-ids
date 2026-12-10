@@ -1,0 +1,62 @@
+{
+  "dataset": "CICIDS-2017",
+  "split": "full benchmark row split; not capture holdout",
+  "seed": 42,
+  "train_from_existing_weights": false,
+  "files_in_moved_bundle_excluding_manifest": 19,
+  "threshold": 0.0017242140531065443,
+  "stage1_best_iteration": 256,
+  "tabnet_budget": {
+    "epochs": 6,
+    "batches_per_epoch": 258,
+    "max_updates": 1548,
+    "patience_epochs": 3
+  },
+  "tabnet_estimated_updates": 1548,
+  "gate": {
+    "validation": {
+      "n_normal": 84862,
+      "n_attack": 7730,
+      "fp": 846,
+      "fn": 1,
+      "fpr": 0.00996912634630341,
+      "fnr": 0.000129366106080207
+    },
+    "test": {
+      "n_normal": 254587,
+      "n_attack": 23189,
+      "fp": 2640,
+      "fn": 2,
+      "fpr": 0.010369736082360843,
+      "fnr": 8.62477899003838e-05
+    }
+  },
+  "test_multiclass_macro_f1": 0.5496740282876661,
+  "prepared_values_exactly_match_e3": true,
+  "fresh_stage1_comparison_vs_e3": {
+    "val": {
+      "max_abs_stage1_score_delta": 1.1205480987541705e-12,
+      "decision_changes_with_each_validation_threshold": 0,
+      "decision_changes_if_old_threshold_is_reused": 1
+    },
+    "test": {
+      "max_abs_stage1_score_delta": 1.2333467580560864e-12,
+      "decision_changes_with_each_validation_threshold": 0,
+      "decision_changes_if_old_threshold_is_reused": 1
+    }
+  },
+  "mixed_demo": {
+    "rows": 4,
+    "alerts": 2,
+    "non_alerts": 2,
+    "explained": 2
+  },
+  "no_alert_demo": {
+    "rows": 2,
+    "alerts": 0,
+    "non_alerts": 2,
+    "explained": 0
+  },
+  "no_alert_stage2_loaded": false,
+  "software_tests_passed": 132
+}

@@ -50,5 +50,5 @@ ngày hay khả năng chạy trên 2018.
   riêng không tải TabNet. Demo dùng header đảo thứ tự để kiểm tên cột.
   **130 test đạt.** [Số liệu tổng hợp](results/core-cicids-raw-csv.json).
 
-Chưa gói lại quy trình train + detect CICIDS thành một CLI như NSL và chưa
-đo mô hình trên tập độc lập.
+Xem [CLI tự train và detect CICIDS](core-cicids-reproduce.md) để chạy
+từ đầu. Chưa đo mô hình trên tập độc lập.
