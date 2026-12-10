@@ -85,6 +85,16 @@ def detect_rows(x, ids, stage1, load_stage2, attack_names, threshold, review_cut
     return alerts, flagged, stage2, {"stage1_ms": stage1_ms, "stage2_ms": stage2_ms}
 
 
+def review_count(alerts, status):
+    """Distinguish disabled review (null) from a fitted policy with no eligible row (false)."""
+    if status == "not_configured":
+        return None
+    if status == "no_eligible_cutoff":
+        for row in alerts:
+            row["low_stage2_confidence"] = False
+    return sum(row["low_stage2_confidence"] is True for row in alerts)
+
+
 def shap_margin_parts(shap_values, base, raw_margin, n_features):
     a = np.asarray(shap_values, dtype=np.float64)
     r = np.asarray(raw_margin, dtype=np.float64).reshape(-1)
@@ -164,10 +174,21 @@ def render_html(report, limit):
              '<h1>XAI-IDS alert explanations</h1>',
              f'<p>Alerts: {e(report["counts"]["alerts"])}. See JSON for the full report.</p>',
              '<p>Raw margin is not probability. Masks are unsigned, not causal explanations.</p>']
+    if "review_policy" in report:
+        policy = report["review_policy"]
+        parts.append(f'<p>Review policy: {e(policy["status"])}; cutoff {e(policy["cutoff"])}; '
+                     f'flagged for review: {e(report["counts"]["flagged_for_review"])}. '
+                     'This flag never suppresses an alert.</p>')
+        if policy["status"] in ("fitted", "no_eligible_cutoff"):
+            parts.append(f'<p>Validation review target: {e(policy["target_fraction"])}; '
+                         f'flagged {e(policy["validation_flagged"])} of {e(policy["validation_routed"])} '
+                         'validation alerts.</p>')
     for row in report["alerts"][:limit]:
         parts += [f'<section><h2>{e(row["alert_id"])}</h2>',
                   f'<p>Class: {e(row["predicted_attack_class"])}. Gate score '
                   f'{e(row["stage1_attack_score"])}; threshold {e(row["stage1_threshold"])}.</p>']
+        if "review_policy" in report:
+            parts.append(f'<p>Low Stage 2 confidence: {e(row["low_stage2_confidence"])}.</p>')
         x = row["explanation"]
         if x["status"] == "explained":
             if "stage1_lime" in x:
@@ -210,7 +231,9 @@ def main():
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--out-json", type=Path, required=True)
     p.add_argument("--out-html", type=Path, required=True)
-    p.add_argument("--review-cutoff", type=float)
+    review = p.add_mutually_exclusive_group()
+    review.add_argument("--review-cutoff", type=float, help="Manual research cutoff; not a fitted Core policy")
+    review.add_argument("--review-policy", type=Path, help="Frozen, validation-fitted Core review policy")
     p.add_argument("--stage1-lime", action="store_true", help="Optional grouped Stage 1 LIME (NSL-KDD only)")
     p.add_argument("--max-explained", type=int, help="Default: explain every alert; set a cap only for a demo")
     p.add_argument("--html-alert-limit", type=int, default=20)
@@ -274,7 +297,20 @@ def main():
         model_files["stage2_artifacts_sha256"] = fingerprints
         return stage2
 
-    alerts, flagged, stage2, times = detect_rows(x, ids, stage1, get_second, attack_names, threshold, a.review_cutoff)
+    policy = {"status": "manual_cutoff" if a.review_cutoff is not None else "not_configured",
+              "cutoff": a.review_cutoff}
+    if a.review_policy is not None:
+        from core_review_policy import PUBLIC_FIELDS, bindings, read, validate
+        if a.review_policy.resolve() in {a.out_json.resolve(), a.out_html.resolve()}:
+            raise ValueError("Report must not overwrite review policy")
+        second = (a.e2_root / a.dataset / "tabnet_kmeans_smote" / f"seed{a.seed}" / "runs" /
+                  "tabnet_kmeans_smote" / f"seed{a.seed}")
+        bound = bindings(a.prepared_dir, a.stage1_dir, second, a.nsl_transform_spec or a.cic_transform_spec)
+        fitted = validate(read(a.review_policy), a.dataset, a.seed, threshold, bound)
+        policy = {k: fitted[k] for k in PUBLIC_FIELDS}
+        policy["policy_sha256"] = file_sha256(a.review_policy)
+    alerts, flagged, stage2, times = detect_rows(x, ids, stage1, get_second, attack_names, threshold, policy["cutoff"])
+    flagged_count = review_count(alerts, policy["status"])
     count = len(alerts) if a.max_explained is None else min(a.max_explained, len(alerts))
     for row in alerts:
         row["explanation"] = {"status": "not_explained_limit"}
@@ -293,8 +329,8 @@ def main():
     report = {
         "schema_version":1, "input_mode":input_mode, "seed":a.seed, "dataset":a.dataset,
         "input_sha256":file_sha256(a.input_csv), "model_files":model_files,
-        "stage1_threshold":threshold, "review_cutoff":a.review_cutoff,
-        "counts":{"rows":len(x),"alerts":len(alerts),"non_alerts":len(x)-len(alerts),"explained":count},
+        "stage1_threshold":threshold, "review_cutoff":policy["cutoff"], "review_policy":policy,
+        "counts":{"rows":len(x),"alerts":len(alerts),"non_alerts":len(x)-len(alerts),"explained":count,"flagged_for_review":flagged_count},
         "timings_ms":times, "alerts":alerts,
         **transform_metadata,
         "notes":["Stage 2 was run only on routed alerts.", "Masks are unsigned and non-causal.",

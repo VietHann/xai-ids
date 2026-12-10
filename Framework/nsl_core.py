@@ -35,7 +35,7 @@ def paths(root, seed, dataset=DATASET):
     }
 
 
-def bundle_files(root, seed, dataset=DATASET):
+def bundle_files(root, seed, dataset=DATASET, *, with_review=False):
     from e2_budget_matrix import ARTIFACTS
 
     p = paths(root, seed, dataset)
@@ -45,7 +45,7 @@ def bundle_files(root, seed, dataset=DATASET):
                                          "p_attack_val.npy", "p_attack_test.npy")),
         *(p["stage2"] / file for file in ("model.zip", "model.json", "label_map.json")),
         p["stage2_job"] / "complete.json", p["experiment"] / "manifest.json",
-        p["transform"], p["evaluation"],
+        p["transform"], p["evaluation"], *([root / "review_policy.json"] if with_review else []),
     ]
 
 
@@ -136,46 +136,59 @@ def train(args, dataset=DATASET):
         "--out", p["evaluation"])
     if inputs() != sources:
         raise ValueError("Source files changed during training")
+    review = getattr(args, "review_fraction", None)
+    if review is not None:
+        from core_review_policy import fit
+        jsonify(root / "review_policy.json", fit(p, dataset, args.seed, review))
     bundle = {
-        "schema_version": 1, "recipe": RECIPES[dataset], "seed": args.seed, "split_seed": SPLIT_SEED,
+        "schema_version": 2 if review is not None else 1, "recipe": RECIPES[dataset], "seed": args.seed, "split_seed": SPLIT_SEED,
         "val_size": VAL_SIZE, "validation_max_fpr": MAX_FPR, "step_cap": STEP_CAP, "source_sha256": sources,
         "tabnet_budget": result["budget"], "estimated_tabnet_updates": result["estimated_updates_executed"],
         "python": sys.version.split()[0],
         "versions": {d: version(d) for d in ("numpy", "pandas", "scikit-learn", "scipy", "imbalanced-learn",
                                              "joblib", "lightgbm", "torch", "pytorch-tabnet", "shap", "lime")},
-        "files": {file.relative_to(root).as_posix(): file_sha256(file) for file in bundle_files(root, args.seed, dataset)},
+        "files": {file.relative_to(root).as_posix(): file_sha256(file) for file in bundle_files(root, args.seed, dataset, with_review=review is not None)},
     }
     jsonify(root / "bundle.json", bundle)
     (root / "TRAINING_STARTED").unlink()
     print("Complete: bundle.json and evaluation.json", flush=True)
 
 
-def verify_bundle(root, dataset=DATASET):
+def _verified_bundle(root, dataset=DATASET):
     from threshold_audit import file_sha256
 
     data = json.loads((root / "bundle.json").read_text(encoding="utf-8"))
     seed = data.get("seed")
-    if data.get("schema_version") != 1 or data.get("recipe") != RECIPES[dataset] or type(seed) is not int or not 0 <= seed < 2**32:
+    schema = data.get("schema_version")
+    if type(schema) is not int or schema not in (1, 2) or data.get("recipe") != RECIPES[dataset] or type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("Invalid two-stage bundle metadata for the requested dataset")
-    names = {file.relative_to(root).as_posix(): file for file in bundle_files(root, seed, dataset)}
+    if schema == 1 and (root / "review_policy.json").exists():
+        raise ValueError("Unexpected review policy in legacy bundle")
+    names = {file.relative_to(root).as_posix(): file for file in bundle_files(root, seed, dataset, with_review=schema == 2)}
     if not isinstance(data.get("files"), dict) or set(data["files"]) != set(names):
         raise ValueError("Incomplete or unexpected two-stage bundle inventory")
     # Compare hashes before any model deserialization. This isn't authentication of external files.
     for key, file in names.items():
         if not file.resolve().is_relative_to(root) or data["files"][key] != file_sha256(file):
             raise ValueError(f"Two-stage bundle hash mismatch: {key}")
-    return seed
+    return seed, schema
+
+
+def verify_bundle(root, dataset=DATASET):
+    return _verified_bundle(root, dataset)[0]
 
 
 def detect(args, dataset=DATASET):
     root = args.bundle.resolve()
     if any(out.resolve().is_relative_to(root) for out in (args.out_json, args.out_html)):
         raise ValueError("Report outputs must be outside the model bundle")
-    seed = verify_bundle(root, dataset)
+    seed, schema = _verified_bundle(root, dataset)
     p = paths(root, seed, dataset)
     extra = ["--id-column", "alert_id"] if args.use_alert_id else []
     if getattr(args, "stage1_lime", False):
         extra.append("--stage1-lime")
+    if schema == 2:
+        extra.extend(["--review-policy", root / "review_policy.json"])
     flag = "--nsl-transform-spec" if dataset == DATASET else "--cic-transform-spec"
     run("e5_explain_alerts.py", "--input-csv", args.input_csv, flag, p["transform"],
         "--prepared-dir", p["prepared"], "--stage1-dir", p["stage1"], "--e2-root", p["experiment"],
@@ -192,6 +205,8 @@ def main(dataset=DATASET):
         t.add_argument("--test-file", type=Path, required=True)
     else:
         t.add_argument("--raw-dir", type=Path, required=True, help="Directory containing eight CICIDS-2017 flow CSVs")
+    t.add_argument("--review-fraction", type=float, choices=(0.10, 0.25, 0.50),
+                   help="Optional fraction of routed validation rows to prioritize; alerts are never suppressed")
     t.add_argument("--out", type=Path, required=True)
     t.add_argument("--seed", type=int, default=42, help="Model seed; prepared-data split seed stays 42")
     d = sub.add_parser("detect-and-explain", help=f"Score a CSV with {41 if dataset == DATASET else 15} named raw features, no labels")

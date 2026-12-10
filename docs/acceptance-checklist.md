@@ -23,7 +23,7 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 | P4 / E2–E4: đối sánh và review | Đã kiểm trong phạm vi NSL/CICIDS theo dòng; chuyển nguồn chưa đạt | [E2](e2-matched-results.md), [E3 theo ngân sách](e3-matched-results.md) và [E3 mặc định vs theo ngân sách](e3-native-vs-matched.md), [E4](e4-review-flag.md) và [quét ngưỡng](p4-threshold-audit.md) | Cờ review không hủy alert; kiểm tải review và recall trên nguồn mới. CICIDS chia dòng không thay cho split theo ngày/capture. |
 | P5 / E5: giải thích cảnh báo | Demo đã kiểm, chưa bao phủ yêu cầu đầy đủ | [NSL đủ 11.392 cảnh báo ở seed 42](e5-nsl-full.md) và [CICIDS đủ 25.827 cảnh báo ở seed 42 theo dòng](e5-cicids-full.md): TreeSHAP, TabNet Masks, LIME; [SIMARGL](simargl-stage1-xai.md): TreeSHAP tầng 1 theo phạm vi | Chưa kiểm tất cả alert theo ma trận. Đã kiểm [LIME tầng 1 tùy chọn trên NSL](nsl-stage1-lime.md) với fidelity còn thấp. Đã chạy [KernelSHAP tầng 2 offline](nsl-stage2-kernelshap.md) trên mẫu NSL; còn SHAP toàn cục theo lớp, phủ lớp dự đoán và xác nhận trên CICIDS. Không coi pilot là bao phủ đầy đủ P5 trong kế hoạch kỹ thuật. |
 | P6 / E6: chất lượng giải thích | Có thêm kiểm tra nhiều seed trên NSL/CICIDS; chưa nghiệm thu đầy đủ | [LIME trên hàng xóm thật, 5 seed mô hình](e6-real-neighbors.md); [NSL 20](e6-explanation-quality.md), [CICIDS 28](e6-cicids-pilot.md), [SIMARGL 18](simargl-stage1-xai.md) cảnh báo chọn có chủ đích | Đánh giá nhiều seed mô hình, theo từng loại với support, kiểm nhiễu/đối chứng giữ cấu trúc, độ ổn định, top features đối chiếu tài liệu và thời gian; không suy ra nhân quả. |
-| Core: train và detect-and-explain | **Đã kiểm chạy lại trên NSL và CICIDS CPU**; chưa phải gói triển khai | [Lệnh train từ dữ liệu gốc và inference CSV raw](core-nsl-reproduce.md), [parity 22.544 dòng test](core-nsl-raw-csv.md) | Cờ E4 chưa được đưa vào demo; hiện trường báo cáo có thể là `null`. Cần dữ liệu nền train và artifact tin cậy; đã kiểm [CLI CICIDS train và detect từ đầu](core-cicids-reproduce.md); chưa có raw SIMARGL. Chưa chốt SLA độ trễ, giới hạn tài nguyên hay tích hợp live. |
+| Core: train và detect-and-explain | **Đã kiểm chạy lại trên NSL và CICIDS CPU**; chưa phải gói triển khai | [Lệnh train từ dữ liệu gốc và inference CSV raw](core-nsl-reproduce.md), [parity 22.544 dòng test](core-nsl-raw-csv.md) | [Cờ E4 tùy chọn](core-review-policy.md) đã kiểm từ train đến JSON/HTML với NSL/CICIDS; mặc định và bundle cũ vẫn tắt. Cần dữ liệu nền train và artifact tin cậy; đã kiểm [CLI CICIDS train và detect từ đầu](core-cicids-reproduce.md); chưa có raw SIMARGL. Chưa chốt SLA độ trễ, giới hạn tài nguyên hay tích hợp live. |
 | P7 mở rộng | Tùy chọn | CICIDS 15 nhãn và UNSW-NB15 nằm ngoài đường găng hiện tại | Không mở rộng trước khi chốt kiểm chứng chính. |
 | P8 viết báo cáo | Có bằng chứng để viết; bản luận văn ngoài phạm vi checklist | Trang này và [ma trận đề án](experiment-plan.md) | Tách phương pháp, kết quả âm tính, giới hạn và những thứ chưa kiểm. |
 
@@ -76,12 +76,13 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
   cần ràng buộc marker hoàn thành với checkpoint và cấu hình trước khi
   resume. Đây là lỗ hổng kiểm dữ liệu của runner, không phải bằng chứng
   rằng các lượt đã công bố dùng nhầm dữ liệu.
-- **E4/Core:** tích hợp cờ xem lại bằng chính sách tùy chọn, khớp đúng
-  validation và không thay nhãn, ngưỡng phát hiện hoặc số lượng alert.
-  Phân biệt bundle cũ chưa có chính sách với bundle mới không có mốc phù
-  hợp; thêm test cho ties, chỉnh sửa artifact và chạy lại CLI.
+- **E4/Core:** đã tích hợp [cờ xem lại tùy chọn](core-review-policy.md).
+  Audit độc lập tái tính điểm cắt từ validation cho từng bundle; bật/tắt
+  trên cùng model không đổi nhãn, điểm hay ID cảnh báo. Giữ đánh giá hiệu
+  quả ưu tiên xem lại trên capture mới là một việc riêng.
 - **E6:** ở hai split đang đo, LIME chuẩn có MAE xác suất trên các mẫu
   validation lân cận cao hơn mốc giữ nguyên xác suất tại alert khi lấy
   trung bình từng seed mô hình (5/5 ở mỗi bộ). Không lấy độ khớp trên
   nhiễu tổng hợp làm bằng chứng đủ; diễn giải theo số mẫu từng nhóm và
   giới hạn tái sử dụng hàng xóm. Chưa có kết quả tương đương cho SIMARGL.
+  Để phát lại đúng mã băm trong kết quả, dùng [commit E6 gốc](https://github.com/VietHann/xai-ids/tree/da49c13cd230eae747f2b463d8d7734b3d4eeb83).
