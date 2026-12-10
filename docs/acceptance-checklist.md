@@ -59,8 +59,8 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    chứng, không gọi lại fold đã xem là độc lập. Chốt mức FNR chấp nhận
    được với bên nghiệm thu trước lượt xác nhận.
 3. **Hoàn tất ma trận được duyệt và nhóm giải thích còn thiếu.** Ưu tiên E1
-   đầy đủ đúng scope sau khi chặn nhập nhầm dataset và xác minh kết quả
-   khi resume; mở rộng E5/E6 theo lớp, LIME tầng 1/SHAP tầng 2
+   đầy đủ đúng scope; dùng [runner đã kiểm định danh và resume](e1-e2-run-identity.md).
+   Mở rộng E5/E6 theo lớp, LIME tầng 1/SHAP tầng 2
    offline theo kế hoạch. Chỉ đánh dấu hoàn tất khi báo được coverage,
    đối chứng, chỉ số theo lớp và thời gian, không chỉ ví dụ đẹp.
 4. **Chốt phần còn phụ thuộc nguồn bàn giao.** Log P0 từng seed và bộ
@@ -72,10 +72,11 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 ## Chốt thêm sau rà soát độc lập
 
 - **E1/E2:** đã tái xác nhận metadata của 105 lượt pilot E1 và 35 lượt
-  NSL đầy đủ. Nhưng E1/E2 cần chặn gán nhầm dataset ở đầu vào; E2 cũng
-  cần ràng buộc marker hoàn thành với checkpoint và cấu hình trước khi
-  resume. Đây là lỗ hổng kiểm dữ liệu của runner, không phải bằng chứng
-  rằng các lượt đã công bố dùng nhầm dữ liệu.
+  NSL đầy đủ. [Runner mới](e1-e2-run-identity.md) chặn nhập nhầm dataset;
+  E2 kiểm cấu hình và hàm băm artifact trước khi resume, không sửa kết quả
+  cũ. Chưa nâng hợp đồng kiểm receipt cho các lệnh downstream E3–E6.
+  E1 CICIDS2017 đủ 7 mô hình × 5 seed trên split chuẩn bị 925.918 dòng
+  vẫn chưa chạy; bộ SIMARGL public đã dùng không phải bộ sensor bàn giao.
 - **E4/Core:** đã tích hợp [cờ xem lại tùy chọn](core-review-policy.md).
   Audit độc lập tái tính điểm cắt từ validation cho từng bundle; bật/tắt
   trên cùng model không đổi nhãn, điểm hay ID cảnh báo. Giữ đánh giá hiệu

@@ -1,6 +1,7 @@
 """Run the E1 matrix with restartable, immutable experiment directories."""
 import argparse
 import csv
+import io
 import json
 from pathlib import Path
 import statistics
@@ -8,6 +9,7 @@ import subprocess
 import sys
 
 from All_models import PAPER_MODELS
+from experiment_identity import atomic_text, check_dataset, controlled
 from threshold_audit import file_sha256
 
 FIELDS = ("fpr", "fnr", "f1", "roc_auc", "average_precision")
@@ -52,20 +54,25 @@ def main():
     opts = ("max_fpr", "max_epochs", "patience", "sample_seed", *(f"max_{s}_rows" for s in ("train", "validation", "test")))
     options = {k: getattr(args, k) for k in opts}
     source = Path(__file__).resolve().parent
+    identities = {ds: check_dataset(ds, folder)["dataset"] for ds, folder in suites.items()}
     config = {"models": list(args.models), "seeds": args.seeds, "options": options,
               "input_sha256": {n: {f: file_sha256(d / f) for f in ARTIFACTS} for n, d in suites.items()},
               "code_sha256": {file: file_sha256(source / file) for file in
-                              ("e1_stage1_bench.py", "e1_matrix.py", "All_models.py", "threshold_audit.py")}}
+                              ("e1_stage1_bench.py", "e1_matrix.py", "experiment_identity.py", "All_models.py", "threshold_audit.py")}}
+    controlled(args.out,args.out)
     args.out.mkdir(parents=True, exist_ok=True)
-    manifest = args.out / "manifest.json"
+    manifest = controlled(args.out,args.out / "manifest.json")
     if manifest.exists() and json.loads(manifest.read_text()) != config:
         p.error("Resume refused: dataset, code, or options changed. Select a new --out.")
-    manifest.write_text(json.dumps(config, indent=2, allow_nan=False) + "\n")
+    if not manifest.exists():
+        if any(args.out.iterdir()):
+            p.error("Refusing to adopt a nonempty directory without its experiment manifest.")
+        atomic_text(manifest,json.dumps(config, indent=2, allow_nan=False) + "\n",args.out)
     data, failed = {}, []
     for ds, path in suites.items():
         for model in args.models:
             for seed in args.seeds:
-                target = args.out / ds / model / f"seed{seed}.json"
+                target = controlled(args.out,args.out / ds / model / f"seed{seed}.json")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 if not target.exists():
                     argv = [sys.executable, str(source / "e1_stage1_bench.py"), "--data-dir", str(path.resolve()),
@@ -73,25 +80,34 @@ def main():
                     for k, v in options.items():
                         if v is not None:
                             argv.extend(("--" + k.replace("_", "-"), str(v)))
-                    with target.with_suffix(".log").open("w") as log:
+                    controlled(args.out,target.with_suffix(".tmp"))  # child runner writes here
+                    with controlled(args.out,target.with_suffix(".log")).open("w") as log:
                         status = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT).returncode
                     if status != 0:
                         failed.append(f"{ds}/{model}/{seed}")
                         print(f"Failed: {ds}/{model}/{seed}", flush=True)
                         continue
                 result = json.loads(target.read_text())
-                if result["data_sha256"] != config["input_sha256"][ds] or result["seed"] != seed or result["model"] != model:
+                if (result.get("dataset") != identities[ds] or result.get("data_sha256") != config["input_sha256"][ds]
+                        or result.get("seed") != seed or result.get("model") != model
+                        or result.get("selection_split") != "validation"
+                        or result.get("max_epochs") != args.max_epochs or result.get("patience") != args.patience
+                        or result.get("threshold",{}).get("max_fpr") != args.max_fpr
+                        or any(result["splits"][s]["limit"] != options[f"max_{s}_rows"]
+                               or result["splits"][s]["sample_seed"] != args.sample_seed
+                               for s in ("train","validation","test"))):
                     raise ValueError(f"Mismatched run artifact: {target.name}")
                 data.setdefault((ds, model), []).append(result)
                 print(f"Ready: {ds}/{model}/{seed}", flush=True)
+    if failed:
+        raise SystemExit(f"{len(failed)} run(s) failed: {', '.join(failed)}. No summary written or replaced.")
     summaries = list(summary_rows(data))
     if summaries:
-        with (args.out / "summary.csv").open("w", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=summaries[0].keys())
-            writer.writeheader()
-            writer.writerows(summaries)
-    if failed:
-        raise SystemExit(f"{len(failed)} run(s) failed: {', '.join(failed)}. See the per-run logs.")
+        stream = io.StringIO(newline="")
+        writer = csv.DictWriter(stream, fieldnames=summaries[0].keys())
+        writer.writeheader()
+        writer.writerows(summaries)
+        atomic_text(args.out/"summary.csv",stream.getvalue(),args.out)
 
 
 if __name__ == "__main__":

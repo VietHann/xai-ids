@@ -135,6 +135,13 @@ def main():
     run_name = f"{args.model}_{args.resample}" + ("_all" if args.all_classes else "")
 
     class_names, normal_index = load_dataset_meta(args.data_dir)
+    # Matrices cross-check this self-reported source identity; direct legacy callers
+    # without metadata are not silently assigned a dataset name in the result.
+    meta_path = os.path.join(args.data_dir, "meta.json")
+    dataset = None
+    if os.path.isfile(meta_path):
+        with open(meta_path, encoding="utf-8") as f:
+            dataset = json.load(f).get("dataset")
     original_ids, attack_names, eval_normal_index = stage2_labels(class_names, normal_index, args.all_classes)
     X_train, X_val_all, X_test_all, y_train, y_val, y_test = load_artifacts(args.data_dir)
     if args.all_classes:
@@ -205,6 +212,7 @@ def main():
             json.dump({"method": args.resample, "seed": seed, "classes": resampling_log}, f, indent=2)
         record = {
             "invocation_id": invocation_id,
+            "dataset": dataset,
             "model": run_name,
             "estimator": args.model,
             "all_classes": bool(args.all_classes),

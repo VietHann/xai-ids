@@ -10,7 +10,7 @@ import sys
 
 import numpy as np
 
-from All_models import load_dataset_meta
+from experiment_identity import atomic_text, check_dataset, controlled
 from tabnet_model import DEFAULT_PARAMS
 from threshold_audit import file_sha256
 
@@ -43,45 +43,123 @@ def epoch_plan(plain_rows, balanced_rows, limit, tolerance=0.02, patience_update
     }
 
 
-def jsonify(p, value):
-    tmp = p.with_suffix(".tmp")
-    tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    tmp.replace(p)
+def jsonify(p, value, root=None):
+    atomic_text(p,json.dumps(value, indent=2, allow_nan=False) + "\n",root)
+
+
+SOURCES = ("e2_budget_matrix.py", "experiment_identity.py", "stage2.py", "All_models.py",
+           "prep_utils.py", "tabnet_model.py", "threshold_audit.py")
+
+
+def bound_inputs(code, out, ds, folder, model, sample, seed, plan, expected_rows, threads):
+    if (ds not in ("nsl-kdd","cicids-2017") or (model,sample) not in TASKS or type(seed) is not int
+            or not 0 <= seed < 2**32 or type(threads) is not int or threads < 1):
+        raise ValueError("Unsupported dataset, model, sampler, seed or thread setting")
+    meta = check_dataset(ds, folder)
+    manifest = json.loads(controlled(out,out/"manifest.json").read_text(encoding="utf-8"))
+    suite = manifest["datasets"][ds]
+    hashes = {f:file_sha256(folder/f) for f in ARTIFACTS}
+    code_hashes = {f:file_sha256(code/f) for f in SOURCES}
+    if (suite["data_sha256"] != hashes or suite["tabnet_budget"] != plan
+            or suite["attack_rows" if sample=="none" else "balanced_rows"] != expected_rows
+            or seed not in manifest.get("seeds", suite.get("seeds", []))
+            or manifest.get("cpu_threads_per_worker",threads) != threads
+            or manifest.get("code_sha256",code_hashes) != code_hashes):
+        raise ValueError("E2 inputs or requested job do not match the trusted experiment manifest")
+    return {"manifest_sha256":file_sha256(out/"manifest.json"), "data_sha256":hashes, "code_sha256":code_hashes,
+            "dataset":ds,"canonical_dataset":meta["dataset"],"classes":meta["class_names"],
+            "model":model,"sampler":sample,"seed":seed,"threads":threads,"device":"cpu","all_classes":False,
+            "expected_rows":expected_rows,"original_rows":suite["attack_rows"],
+            "budget":plan["none" if sample=="none" else "balanced"] if model=="tabnet" else None}
+
+
+def verified_record(raw, bound, root):
+    model, sample, seed = (bound[k] for k in ("model","sampler","seed"))
+    files = ("metrics.json","resampling_log.json","label_map.json","test_proba.npy",
+             *(("model.zip","model.json") if model=="tabnet" else ("model.joblib",)))
+    for f in files:
+        controlled(root,raw/f)
+    if any(not (raw/f).is_file() or (raw/f).stat().st_size == 0 for f in files):
+        raise ValueError("Missing or empty E2 checkpoint or required run artifact")
+    hashes = {f:file_sha256(raw/f) for f in files}
+    metrics = json.loads((raw/"metrics.json").read_text())
+    sampler = json.loads((raw/"resampling_log.json").read_text())
+    lm = json.loads((raw/"label_map.json").read_text())
+    metrics.pop("model_path",None)
+    names = bound["classes"]
+    expected_map = {"names":names[1:],"original_ids":list(range(1,len(names))),
+                    "normal_class":names[0],"all_classes":False}
+    if (lm != expected_map or metrics.get("dataset") != bound["canonical_dataset"]
+            or metrics.get("seed") != seed or metrics.get("estimator") != model
+            or metrics.get("model") != f"{model}_{sample}" or metrics.get("resample") != sample
+            or metrics.get("all_classes") is not False or sampler.get("method") != sample
+            or sampler.get("seed") != seed):
+        raise ValueError("E2 returned dataset/model/seed/taxonomy mismatch")
+    original, synthetic = (metrics[k] for k in ("n_train_original","n_train_synthetic"))
+    if any(type(v) is not int or v < 0 for v in (original,synthetic)):
+        raise ValueError("Invalid E2 train counts")
+    observed = original + synthetic
+    entries = sampler.get("classes",[])
+    if (original != bound["original_rows"] or observed != bound["expected_rows"]
+            or [e["class"] for e in entries] != list(range(len(names)-1))
+            or [e["class_name"] for e in entries] != names[1:]
+            or any(type(e[k]) is not int or e[k] < 0 for e in entries for k in ("n_before","n_after"))
+            or sum(e["n_before"] for e in entries) != original or sum(e["n_after"] for e in entries) != observed):
+        raise ValueError("E2 sampler/metric counts do not match bound experiment")
+    proba = np.load(raw/"test_proba.npy",allow_pickle=False,mmap_mode="r")
+    if (proba.shape != (metrics["n_test"],len(names)-1) or not len(proba)
+            or not np.isfinite(proba).all() or not ((0 <= proba) & (proba <= 1)).all()
+            or not np.allclose(proba.sum(axis=1),1.,atol=1e-5,rtol=1e-5)):
+        raise ValueError("Invalid dimensions or probabilities in E2 archive")
+    budget = bound["budget"]
+    record = {"marker_version":2,"binding":bound,"files_sha256":hashes,"dataset":bound["dataset"],
+              "model":model,"resampling_method":sample,"seed":seed,"budget":budget,"metrics":metrics,
+              "resampling":sampler}
+    if budget:
+        config = json.loads((raw/"model.json").read_text())
+        epochs = metrics["training_info"]["epochs_run"]
+        if (config.get("seed") != seed or config.get("n_classes") != len(names)-1
+                or type(epochs) is not int or not 1 <= epochs <= budget["epochs"]
+                or config["params"]["max_epochs"] != budget["epochs"]
+                or config["params"]["patience"] != budget["patience_epochs"]
+                or config["params"]["batch_size"] != BATCH):
+            raise ValueError("Wrong TabNet checkpoint configuration or epochs")
+        actual = epochs * (observed // BATCH)
+        if actual > budget["max_updates"]:
+            raise ValueError("TabNet exceeded the planned update cap")
+        record["estimated_updates_executed"] = actual
+    return record
 
 
 def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, threads):
+    bound = bound_inputs(code,out,ds,folder,model,sample,seed,plan,expected_rows,threads)
     run_name = f"{model}_{sample}"
     job = out / ds / run_name / f"seed{seed}"
-    job.mkdir(parents=True, exist_ok=True)
-    marker = job / "complete.json"
+    marker = controlled(out,job / "complete.json")
+    raw = job / "runs" / run_name / f"seed{seed}"
     if marker.exists():
-        return json.loads(marker.read_text())
+        stored = json.loads(marker.read_text())
+        if stored.get("marker_version") != 2:
+            raise ValueError("Unverifiable legacy E2 marker: preserve as historical, select a new output")
+        if stored.get("binding") != bound or verified_record(raw,bound,out) != stored:
+            raise ValueError("Resume refused: E2 marker, inputs, settings or run artifacts differ")
+        return stored
+    # An interrupted run or a concurrent writer does not become a valid receipt.
+    # Refuse to overwrite even an unmarked legacy job.
+    job.mkdir(parents=True, exist_ok=False)
     argv = [sys.executable, str(code / "stage2.py"), "--data-dir", str(folder.resolve()), "--output-dir",
             str(job.resolve()), "--model", model, "--resample", sample, "--seeds", str(seed), "--quiet", "--device", "cpu"]
-    budget = None
-    if model == "tabnet":
-        budget = plan["none" if sample=="none" else "balanced"]
+    budget = bound["budget"]
+    if budget:
         argv += ["--max-epochs", str(budget["epochs"]), "--patience", str(budget["patience_epochs"])]
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), OPENBLAS_NUM_THREADS=str(threads),
                MKL_NUM_THREADS=str(threads), LOKY_MAX_CPU_COUNT=str(threads))
     with (job / "run.log").open("w") as log:
         subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, env=env, check=True)
-    raw = job / "runs" / run_name / f"seed{seed}"
-    metrics = json.loads((raw / "metrics.json").read_text())
-    resampling = json.loads((raw / "resampling_log.json").read_text())
-    metrics.pop("model_path", None)
-    assert metrics["seed"] == seed and metrics["resample"] == sample
-    record = {"dataset": ds, "model": model, "resampling_method": sample, "seed": seed,
-              "budget": budget, "metrics": metrics, "resampling": resampling}
-    observed = metrics["n_train_original"] + metrics["n_train_synthetic"]
-    if observed != expected_rows:
-        raise ValueError(f"Unexpected train size: {observed} != {expected_rows}")
-    if budget:
-        actual = metrics["training_info"]["epochs_run"] * (observed // BATCH)
-        if actual > budget["max_updates"]:
-            raise ValueError("TabNet exceeded the planned update cap")
-        record["estimated_updates_executed"] = actual
-    jsonify(marker, record)
+    if bound_inputs(code,out,ds,folder,model,sample,seed,plan,expected_rows,threads) != bound:
+        raise ValueError("Experiment inputs changed during execution; no completion marker")
+    record = verified_record(raw,bound,out)
+    jsonify(marker, record,out)
     return record
 
 
@@ -98,18 +176,17 @@ def main():
     if args.workers < 1 or args.threads_per_worker < 1 or len(set(args.seeds)) != len(args.seeds):
         p.error("Workers/threads must be positive and seeds must be unique")
     src = Path(__file__).resolve().parent
-    out = args.out.resolve()
+    out = args.out.absolute()
+    controlled(out,out)
     datasets = {"nsl-kdd":args.nsl_kdd,"cicids-2017":args.cicids_2017}
     manifest = {"step_cap":args.step_cap,"seeds":args.seeds,"batch_size":BATCH,
                 "cpu_threads_per_worker":args.threads_per_worker,"datasets":{},
                 "code_sha256": {f: file_sha256(src/f) for f in
-                                ("e2_budget_matrix.py","stage2.py","All_models.py","prep_utils.py","tabnet_model.py")}}
+                                SOURCES}}
     queue = []
     for ds, folder in datasets.items():
-        meta=json.loads((folder/"meta.json").read_text())
-        if meta.get("oversample") != "none":
-            p.error("E2 requires untouched train rows before the experiment sampler")
-        names, normal = load_dataset_meta(folder)
+        meta=check_dataset(ds,folder)
+        names=meta["class_names"]; normal=names.index(meta["normal_class"])
         # Stage 2 consumes these trusted split artifacts from the same experiment.
         import pickle
         with (folder/"Y_train.pkl").open("rb") as f:
@@ -119,7 +196,7 @@ def main():
         counts=np.array([(y == i).sum() for i in range(len(names)) if i != normal])
         before, after=int(counts.sum()), int(len(counts)*counts.max())
         plan=epoch_plan(before,after,args.step_cap)
-        manifest["datasets"][ds]={"attack_rows":before,"balanced_rows":after,"tabnet_budget":plan,
+        manifest["datasets"][ds]={"canonical_dataset":meta["dataset"],"attack_rows":before,"balanced_rows":after,"tabnet_budget":plan,
                                    "data_sha256":{f:file_sha256(folder/f) for f in ARTIFACTS}}
         for seed in args.seeds:
             for model, sample in TASKS:
@@ -127,10 +204,13 @@ def main():
                               before if sample=="none" else after, args.threads_per_worker))
     manifest["planned_runs"]=len(queue)
     out.mkdir(parents=True,exist_ok=True)
-    target=out/"manifest.json"
+    target=controlled(out,out/"manifest.json")
     if target.exists() and json.loads(target.read_text())!=manifest:
         p.error("Resume refused: data, code or experiment settings differ")
-    jsonify(target,manifest)
+    if not target.exists():
+        if any(out.iterdir()):
+            p.error("Refusing a nonempty output without its experiment manifest.")
+        jsonify(target,manifest,out)
     print(json.dumps({d:x["tabnet_budget"] for d,x in manifest["datasets"].items()}),flush=True)
     result, failures=[],[]
     with ThreadPoolExecutor(max_workers=args.workers) as jobs:
@@ -138,15 +218,18 @@ def main():
         for j in as_completed(pending):
             q=pending[j]
             try:
-                result.append(j.result())
+                record=j.result()
+                if record.get("dataset")!=q[2] or record.get("metrics",{}).get("dataset")!=manifest["datasets"][q[2]]["canonical_dataset"]:
+                    raise ValueError("Mismatched returned E2 dataset")
+                result.append(record)
                 print(f"Ready {q[2]}/{q[4]}/{q[5]}/{q[6]}",flush=True)
             except (OSError, ValueError, AssertionError, subprocess.SubprocessError) as e:
                 failures.append({"dataset":q[2],"model":q[4],"resample":q[5],"seed":q[6],"error":type(e).__name__})
                 print(f"Failed {q[2]}/{q[4]}/{q[5]}/{q[6]}: {type(e).__name__}",flush=True)
     sorted_result=sorted(result,key=lambda x:(x["dataset"],x["model"],x["resampling_method"],x["seed"]))
-    jsonify(out/"summary.json",{"runs":sorted_result,"failures":failures,"planned_runs":len(queue)})
     if failures or len(result)!=len(queue):
-        raise SystemExit("E2 matrix incomplete; inspect local per-run logs")
+        raise SystemExit(f"E2 matrix incomplete: {len(failures)} failed. No summary written or replaced.")
+    jsonify(out/"summary.json",{"runs":sorted_result,"failures":failures,"planned_runs":len(queue)},out)
 
 
 if __name__ == "__main__":
