@@ -58,3 +58,17 @@ kiểm bổ sung Stage 1, không thay P4 chính, SIMARGL hoặc số CIC gốc.
 - Chỉ công bố số tổng hợp và manifest tái lập phù hợp quyền chia sẻ.
   Không đưa dữ liệu gốc, model hay alert từng dòng lên GitHub. Kết quả
   là kiểm chuyển đợt thu học thuật, không chứng nhận IDS thực tế.
+
+## Kiểm đầu vào đã thực hiện
+
+- 2017 improved: đã tải đủ archive **343.549.013 byte** từ tác giả;
+  SHA-256 `97fdb91d339e2d8cf5627f981b831e5e7e400b981c58181c451a38fd03c48883`.
+  Có đúng 5 CSV theo ngày. Chưa kiểm CRC toàn archive hoặc đọc toàn bộ dòng.
+- 2018 improved: HTTP Range trả 206. Đọc 128 KiB cuối để lấy danh mục ZIP,
+  rồi tối đa 64 KiB nén từ đầu mỗi member để đọc header. Có **10 CSV**;
+  archive 10.426.851.729 byte, tổng CSV giải nén 36.044.466.483 byte.
+  **Chưa tải full 2018** hoặc xác minh SHA-256 toàn archive.
+- Sau khi bỏ khoảng trắng ở tên cột, cả **15/15 file** có cùng thứ tự
+  **91 cột**, gồm `Label` và `Attempted Category`. Đây là kết quả kiểm
+  schema, chưa chứng minh công thức đặc trưng, chất lượng nhãn hoặc điểm
+  mô hình. Kiểm tiếp bằng streaming; không giải nén toàn bộ 2018 xuống đĩa.
