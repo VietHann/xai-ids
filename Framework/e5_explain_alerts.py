@@ -1,4 +1,4 @@
-"""Offline detect-and-explain prototype for transformed CSV or raw NSL-KDD feature rows."""
+"""Offline detect-and-explain prototype for transformed CSV or raw NSL-KDD/CICIDS-2017 feature rows."""
 import argparse
 import csv
 import html
@@ -196,7 +196,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input-csv", type=Path, required=True)
     p.add_argument("--id-column")
-    p.add_argument("--nsl-transform-spec", type=Path, help="Accept raw NSL-KDD CSV using this trusted train-only JSON")
+    raw = p.add_mutually_exclusive_group()
+    raw.add_argument("--nsl-transform-spec", type=Path, help="Accept raw NSL-KDD CSV using this trusted train-only JSON")
+    raw.add_argument("--cic-transform-spec", type=Path, help="Accept raw CICIDS-2017 top features using trusted train-only JSON")
     p.add_argument("--prepared-dir", type=Path, required=True)
     p.add_argument("--stage1-dir", type=Path, required=True)
     p.add_argument("--e2-root", type=Path, required=True)
@@ -222,6 +224,10 @@ def main():
         a.dataset != "nsl-kdd" or a.nsl_transform_spec.resolve() in {a.out_json.resolve(), a.out_html.resolve()}
     ):
         p.error("The NSL transform requires --dataset nsl-kdd and a separate output path")
+    if a.cic_transform_spec is not None and (
+        a.dataset != "cicids-2017" or a.cic_transform_spec.resolve() in {a.out_json.resolve(), a.out_html.resolve()}
+    ):
+        p.error("The CIC transform requires --dataset cicids-2017 and a separate output path")
     if a.stage1_lime and a.dataset != "nsl-kdd":
         p.error("--stage1-lime currently supports NSL-KDD only")
     m = json.loads((a.e2_root / "manifest.json").read_text())["datasets"][a.dataset]["data_sha256"]
@@ -236,9 +242,7 @@ def main():
     attack_names = [classes[j] for j in class_ids]
     input_mode = "transformed_features_only"
     transform_metadata = {}
-    if a.nsl_transform_spec is None:
-        x, ids = read_features(a.input_csv, features, a.id_column)
-    else:
+    if a.nsl_transform_spec is not None:
         from nsl_csv_transform import load_bound_spec, read_raw_csv
         spec = load_bound_spec(a.nsl_transform_spec, m, meta)
         x, ids, unknown = read_raw_csv(a.input_csv, spec, a.id_column)
@@ -246,6 +250,14 @@ def main():
         transform_metadata = {
             "nsl_transform": {"sha256": file_sha256(a.nsl_transform_spec), "unknown_category_counts": unknown}
         }
+    elif a.cic_transform_spec is not None:
+        from cic_csv_transform import load_cic_bound_spec, read_raw_cic_csv
+        spec = load_cic_bound_spec(a.cic_transform_spec, m, meta)
+        x, ids = read_raw_cic_csv(a.input_csv, spec, a.id_column)
+        input_mode = "raw_cicids_2017_top_features"
+        transform_metadata = {"cic_transform": {"sha256": file_sha256(a.cic_transform_spec)}}
+    else:
+        x, ids = read_features(a.input_csv, features, a.id_column)
 
     import joblib
     # Only load the trusted model files produced by this project's training runs.

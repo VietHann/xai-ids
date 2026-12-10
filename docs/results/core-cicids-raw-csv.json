@@ -1,0 +1,27 @@
+{
+  "dataset": "CICIDS-2017",
+  "split": "full prepared row split; not capture holdout",
+  "seed": 42,
+  "raw_test_rows": 277776,
+  "transformed_features": 15,
+  "max_absolute_feature_delta": 0.0,
+  "max_absolute_attack_score_delta": 0.0,
+  "gate_counts": {
+    "alerts": 25827,
+    "not_alerted": 251949
+  },
+  "mixed_demo": {
+    "rows": 4,
+    "alerts": 2,
+    "non_alerts": 2,
+    "explained": 2
+  },
+  "no_alert_demo": {
+    "rows": 2,
+    "alerts": 0,
+    "non_alerts": 2,
+    "explained": 0
+  },
+  "no_alert_stage2_loaded": false,
+  "full_software_tests_passed": 130
+}

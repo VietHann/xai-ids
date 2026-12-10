@@ -115,26 +115,8 @@ def load_cicids(raw_dir: str, features):
     return pd.concat(frames, ignore_index=True)
 
 
-def main():
-    p = argparse.ArgumentParser(description="Leak-free CICIDS-2017 preprocessing.")
-    p.add_argument("--features", choices=["top", "all"], default="top")
-    p.add_argument("--raw-dir", default=None, help="Directory with the 8 *.pcap_ISCX.csv files.")
-    p.add_argument("--output-dir", default=None, help="Default: CICIDS-2017/data/<features>")
-    p.add_argument("--test-size", type=float, default=0.3)
-    p.add_argument("--val-size", type=float, default=0.1)
-    p.add_argument("--oversample", choices=["none", "balance"], default="none",
-                   help="Training-split oversampling (default none: models use balanced class weights).")
-    p.add_argument("--max-rows", type=int, default=None,
-                   help="Stratified subsample of the deduplicated data before splitting (for slow models / quick runs).")
-    p.add_argument("--scaler", choices=["maxabs", "minmax", "standard"], default="maxabs",
-                   help="Scaler fit on the training split (default maxabs = the legacy divide-by-max scaling).")
-    p.add_argument("--seed", type=int, default=42)
-    args = p.parse_args()
-
-    features = TOP_FEATURES if args.features == "top" else ALL_FEATURES
-    output_dir = args.output_dir or os.path.join(SUITE_DIR, "data", args.features)
-    raw_dir = find_raw_dir(args.raw_dir)
-
+def clean_cicids_rows(raw_dir, features):
+    """Load and clean benchmark flows before splitting or scaling."""
     df = load_cicids(raw_dir, features)
     n0 = len(df)
     df["Label"] = df["Label"].map(map_label)
@@ -157,6 +139,30 @@ def main():
 
     y = data["Label"].map({c: i for i, c in enumerate(CLASS_NAMES)}).to_numpy()
     X = data[features].reset_index(drop=True)
+    return X, y
+
+
+def main():
+    p = argparse.ArgumentParser(description="Leak-free CICIDS-2017 preprocessing.")
+    p.add_argument("--features", choices=["top", "all"], default="top")
+    p.add_argument("--raw-dir", default=None, help="Directory with the 8 *.pcap_ISCX.csv files.")
+    p.add_argument("--output-dir", default=None, help="Default: CICIDS-2017/data/<features>")
+    p.add_argument("--test-size", type=float, default=0.3)
+    p.add_argument("--val-size", type=float, default=0.1)
+    p.add_argument("--oversample", choices=["none", "balance"], default="none",
+                   help="Training-split oversampling (default none: models use balanced class weights).")
+    p.add_argument("--max-rows", type=int, default=None,
+                   help="Stratified subsample of the deduplicated data before splitting (for slow models / quick runs).")
+    p.add_argument("--scaler", choices=["maxabs", "minmax", "standard"], default="maxabs",
+                   help="Scaler fit on the training split (default maxabs = the legacy divide-by-max scaling).")
+    p.add_argument("--seed", type=int, default=42)
+    args = p.parse_args()
+
+    features = TOP_FEATURES if args.features == "top" else ALL_FEATURES
+    output_dir = args.output_dir or os.path.join(SUITE_DIR, "data", args.features)
+    raw_dir = find_raw_dir(args.raw_dir)
+
+    X, y = clean_cicids_rows(raw_dir, features)
     X, y = stratified_cap(X, y, args.max_rows, args.seed)
 
     split_scale_save(

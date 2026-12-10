@@ -47,6 +47,18 @@ def stratified_cap(X: pd.DataFrame, y: np.ndarray, max_rows: Optional[int], seed
     return X.iloc[keep].reset_index(drop=True), y[keep]
 
 
+def split_raw_rows(X, y, test_size, val_size, seed):
+    """Replay the seeded row split before any model-feature transform."""
+    y = np.asarray(y, dtype=np.int64)
+    X_tmp, X_test, y_tmp, y_test = train_test_split(
+        X, y, test_size=test_size, stratify=y, random_state=seed,
+    )
+    X_train, X_val, y_train, y_val = train_test_split(
+        X_tmp, y_tmp, test_size=val_size / (1.0 - test_size), stratify=y_tmp, random_state=seed,
+    )
+    return {"train": (X_train, y_train), "val": (X_val, y_val), "test": (X_test, y_test)}
+
+
 def split_scale_save(
     X: pd.DataFrame,
     y: np.ndarray,
@@ -74,13 +86,11 @@ def split_scale_save(
         raise ValueError(f"normal_class {normal_class!r} is not one of {list(class_names)}")
     categorical_cols = list(categorical_cols or [])
     numeric_cols = [c for c in X.columns if c not in categorical_cols]
-    y = np.asarray(y, dtype=np.int64)
-
     # 1. Stratified, seeded train / val / test split
-    X_tmp, X_test_raw, y_tmp, y_test = train_test_split(X, y, test_size=test_size, stratify=y, random_state=seed)
-    X_train_raw, X_val_raw, y_train, y_val = train_test_split(
-        X_tmp, y_tmp, test_size=val_size / (1.0 - test_size), stratify=y_tmp, random_state=seed
-    )
+    split = split_raw_rows(X, y, test_size, val_size, seed)
+    X_train_raw, y_train = split["train"]
+    X_val_raw, y_val = split["val"]
+    X_test_raw, y_test = split["test"]
 
     # 2. Fit transforms on train only
     sc = SCALERS[scaler]()
