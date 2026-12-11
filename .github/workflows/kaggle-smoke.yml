@@ -1,14 +1,15 @@
 name: Kaggle execution smoke test
 on:
-  push:
-    paths:
-      - '.github/workflows/kaggle-smoke.yml'
   workflow_dispatch:
     inputs:
       username:
         description: Kaggle account username (not email)
         required: true
         default: vietz22
+        type: string
+      existing_slug:
+        description: Existing kernel slug to resume polling (blank creates a new kernel)
+        default: xai-ids-smoke-48709985315-1
         type: string
 permissions:
   contents: read
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 65
     steps:
       - uses: actions/setup-python@v6
         with:
@@ -30,6 +31,7 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           OWNER: ${{ inputs.username || 'vietz22' }}
+          EXISTING_SLUG: ${{ inputs.existing_slug }}
         shell: bash
         run: |
           set -euo pipefail
@@ -41,6 +43,7 @@ jobs:
           [[ "$OWNER" =~ ^[a-zA-Z0-9_-]+$ ]]
           export SLUG="xai-ids-smoke-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           mkdir -p kernel output
+          if [[ -z "$EXISTING_SLUG" ]]; then
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -60,16 +63,24 @@ jobs:
           )
           PY
           kaggle kernels push -p kernel
+          else
+            [[ "$EXISTING_SLUG" =~ ^[a-zA-Z0-9_-]+$ ]]
+            SLUG="$EXISTING_SLUG"
+          fi
           ref="$OWNER/$SLUG"
-          for attempt in $(seq 1 35); do
+          for attempt in $(seq 1 110); do
             status="$(kaggle kernels status "$ref")"
             printf '%s\n' "$status"
             case "${status,,}" in
               *complete*) kaggle kernels output "$ref" -p output; break ;;
               *error*|*cancel*) exit 1 ;;
             esac
-            sleep 25
+            sleep 30
           done
+          if [[ ! -f output/smoke.json ]]; then
+            echo "::error::Kaggle output not ready; resume polling existing kernel $ref without resubmitting."
+            exit 1
+          fi
           python -c 'import json; assert json.load(open("output/smoke.json"))["ok"] is True'
       - uses: actions/upload-artifact@v4
         with:
