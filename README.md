@@ -1,5 +1,7 @@
 # Explainable AI for Network Intrusion Detection Systems (XAI-NIDS)
 
+> **Tiếp quản dự án:** đọc [bàn giao và roadmap](docs/HANDOFF.md) trên `main` để biết bản demo hai tầng, kết quả đã kiểm chứng và việc còn thiếu. Bản này là mốc nghiên cứu offline, chưa phải gói production hay xác nhận nghiệm thu cả đề án.
+
 This repository implements and benchmarks **Explainable AI (SHAP, LIME, and Xplique)** methods across seven machine learning and deep learning classifiers on three network intrusion detection benchmarks:
 
 1. **NSL-KDD** (`Framework/` and `NSL-KDD/`)
