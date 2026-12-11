@@ -11,9 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      RUN: ${{ runner.temp }}/nsl-run
-      NSL_TRAIN: ${{ runner.temp }}/nsl-data/KDDTrain+.txt
-      NSL_TEST: ${{ runner.temp }}/nsl-data/KDDTest+.txt
       OMP_NUM_THREADS: '2'
       MKL_NUM_THREADS: '2'
     steps:
@@ -21,6 +18,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Initialize paths
+        run: |
+          echo "RUN=$RUNNER_TEMP/nsl-run" >> "$GITHUB_ENV"
+          echo "NSL_TRAIN=$RUNNER_TEMP/nsl-data/KDDTrain+.txt" >> "$GITHUB_ENV"
+          echo "NSL_TEST=$RUNNER_TEMP/nsl-data/KDDTest+.txt" >> "$GITHUB_ENV"
       - name: Obtain original benchmark files from upstream mirror
         run: |
           set -euo pipefail
