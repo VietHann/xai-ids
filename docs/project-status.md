@@ -20,4 +20,11 @@
 
 [Kiểm tương thích CICIDS 2017→2018](cicids-cross-version-preflight.md): không dùng checkpoint 15 cột để chấm 2018. [Phép chuyển nguồn improved 7 đặc trưng](cicids-improved-transfer-full.md) đã chấm đủ 10 ngày, 63.195.145 dòng, FPR 0,0345%, FNR 97,0894%; không cần chạy lại để đóng mốc này.
 
-Ưu tiên tiếp theo: tái lập Core trên máy sạch, xác minh nguồn SIMARGL, kiểm receipt E2 ở downstream và hoàn thiện phạm vi E5/E6. Chưa nghiệm thu toàn bộ.
+## Tiếp quản trên GitHub Actions — 11/12/2026
+
+- NSL-KDD: [tái lập CPU độc lập seed 42 thành công](results/core-nsl-hosted-cpu.md), 12 targeted tests, test macro-F1 0,62367; FPR test 8,44% vượt ngân sách validation. Chưa xác nhận hash nguồn gốc với bản bàn giao.
+- CICIDS-2017: [workflow CPU](../.github/workflows/cic-core-cpu.yml) lượt đầu lỗi SSL nguồn tải; đổi sang mirror HTTPS bencorn/CICIDS2017, lưu checksum ZIP và từng CSV. Chưa xác nhận lượt mới thành công hoặc đồng nhất byte với nguồn bàn giao.
+- SIMARGL: còn 35 lượt E1 chính; cần xác nhận nguồn và ý nghĩa nhãn ALERT/LABEL trước khi chạy, không thay thế âm thầm.
+- E2 downstream: kiểm receipt và hash dữ liệu/model trước replay; thêm regression tests nếu phát hiện thiếu.
+- E5/E6: hoàn thiện coverage theo tầng, lớp, seed; báo fidelity, stability, agreement, latency và lỗi, đối chiếu baseline. Không coi LIME hoặc attention là giải thích nhân quả.
+- Nghiệm thu: chạy full suite, kiểm bundle di chuyển và review policy end-to-end; tổng hợp bảng kết quả và giới hạn. Chưa nghiệm thu toàn bộ.
