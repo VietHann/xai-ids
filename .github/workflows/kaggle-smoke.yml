@@ -1,10 +1,14 @@
 name: Kaggle execution smoke test
 on:
+  push:
+    paths:
+      - '.github/workflows/kaggle-smoke.yml'
   workflow_dispatch:
     inputs:
       username:
         description: Kaggle account username (not email)
         required: true
+        default: vietz22
         type: string
 permissions:
   contents: read
@@ -25,7 +29,7 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-          OWNER: ${{ inputs.username }}
+          OWNER: ${{ inputs.username || 'vietz22' }}
         shell: bash
         run: |
           set -euo pipefail
