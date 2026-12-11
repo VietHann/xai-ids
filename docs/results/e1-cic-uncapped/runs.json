@@ -1,0 +1,2908 @@
+{
+  "schema": "e1-cic-uncapped-v1",
+  "source_commit": "da90716dc2fe519932236f77638b1d6b0d3fdea0",
+  "models": [
+    "lgbm",
+    "svm",
+    "rf",
+    "mlp",
+    "dnn",
+    "ada",
+    "knn"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "options": {
+    "max_fpr": 0.01,
+    "max_epochs": 30,
+    "patience": 5,
+    "sample_seed": 42,
+    "max_train_rows": null,
+    "max_validation_rows": null,
+    "max_test_rows": null
+  },
+  "input_sha256": {
+    "meta.json": "a8900a4695479c4ef6e8869082db0c0988fff97a8bedd2d84d010d2364336d57",
+    "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+    "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+    "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+    "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+    "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+    "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198"
+  },
+  "code_sha256": {
+    "e1_stage1_bench.py": "e0ef15522f8c59abffbc9191ad1e24de10fd157c48b0e9c7a2e37dcaaa6c447c",
+    "e1_matrix.py": "42b9b7648df14b9846588bd4a41009853b843a7c388907906f51580aae08c257",
+    "experiment_identity.py": "1ebcf413e4f2e4a35391952eb9d00ed184adb3132732bf2e690850a75cbdde2f",
+    "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  },
+  "runtime": {
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.5.2",
+    "tensorflow-cpu": "2.16.2",
+    "pandas": "2.2.3",
+    "numpy": "1.26.4"
+  },
+  "class_names": [
+    "BENIGN",
+    "DoS/DDoS",
+    "PortScan",
+    "Brute Force",
+    "Web Attack",
+    "Bot",
+    "Infiltration"
+  ],
+  "rows_by_class": {
+    "train": [
+      509171,
+      44037,
+      1342,
+      424,
+      83,
+      471,
+      22
+    ],
+    "val": [
+      84862,
+      7339,
+      224,
+      71,
+      14,
+      79,
+      3
+    ],
+    "test": [
+      254587,
+      22019,
+      671,
+      212,
+      41,
+      235,
+      11
+    ]
+  },
+  "note": "One fixed stratified row split; across-seed SD is not a grouped/capture generalization interval. Timings are measured on bounded CPU, not an SLA.",
+  "runs": [
+    {
+      "receipt_sha256": "aeefdb079b4f3ac005f302d65b9afc74f583586e8256437d308c40bfe3da564e",
+      "dataset": "CICIDS-2017",
+      "model": "lgbm",
+      "seed": 42,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.0017242140531065397,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00996912634630341,
+        "val_fnr": 0.0001293661060801643
+      },
+      "training_info": {
+        "best_iteration": 256
+      },
+      "train_time_s": 6.23445200920105,
+      "test_inference_time_s": 0.8779278399999839,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84016,
+        "fp": 846,
+        "fn": 1,
+        "tp": 7729,
+        "alerts": 8575,
+        "fpr": 0.00996912634630341,
+        "fnr": 0.000129366106080207,
+        "recall": 0.9998706338939198,
+        "precision": 0.9013411078717202,
+        "fpr_wilson_95_row_level": [
+          0.009322542592659211,
+          0.010660072670085391
+        ],
+        "f1": 0.9480527445568844,
+        "roc_auc": 0.9999778843441828,
+        "average_precision": 0.9997798147583534
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251947,
+        "fp": 2640,
+        "fn": 2,
+        "tp": 23187,
+        "alerts": 25827,
+        "fpr": 0.010369736082360843,
+        "fnr": 8.62477899003838e-05,
+        "recall": 0.9999137522100996,
+        "precision": 0.8977813915669648,
+        "fpr_wilson_95_row_level": [
+          0.00998355256079609,
+          0.010770695426067723
+        ],
+        "f1": 0.9460992329035417,
+        "roc_auc": 0.9999834266883554,
+        "average_precision": 0.9998208648716183
+      }
+    },
+    {
+      "receipt_sha256": "bce510a7839b0d1da9b479534ed1307878e204c7ade82091b092f82e0457341d",
+      "dataset": "CICIDS-2017",
+      "model": "lgbm",
+      "seed": 43,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.0011864844013057287,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.009980910183592186,
+        "val_fnr": 0.0002587322121604396
+      },
+      "training_info": {
+        "best_iteration": 293
+      },
+      "train_time_s": 7.22693943977356,
+      "test_inference_time_s": 0.8385468129999936,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84015,
+        "fp": 847,
+        "fn": 2,
+        "tp": 7728,
+        "alerts": 8575,
+        "fpr": 0.009980910183592186,
+        "fnr": 0.000258732212160414,
+        "recall": 0.9997412677878396,
+        "precision": 0.9012244897959184,
+        "fpr_wilson_95_row_level": [
+          0.00933393519228327,
+          0.010672246678246289
+        ],
+        "f1": 0.9479300827966881,
+        "roc_auc": 0.9999765619018998,
+        "average_precision": 0.9997715153123564
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251894,
+        "fp": 2693,
+        "fn": 1,
+        "tp": 23188,
+        "alerts": 25881,
+        "fpr": 0.010577916390074906,
+        "fnr": 4.31238949501919e-05,
+        "recall": 0.9999568761050498,
+        "precision": 0.8959468335844828,
+        "fpr_wilson_95_row_level": [
+          0.010187841970296438,
+          0.010982760349632201
+        ],
+        "f1": 0.9450988383941308,
+        "roc_auc": 0.9999837810473299,
+        "average_precision": 0.9998240587891942
+      }
+    },
+    {
+      "receipt_sha256": "dc3595f82fab066697140188ad6109ea4a2a05de3d12466e8e14c87dfef97d9f",
+      "dataset": "CICIDS-2017",
+      "model": "lgbm",
+      "seed": 44,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.0018825626839919856,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0001293661060801643
+      },
+      "training_info": {
+        "best_iteration": 257
+      },
+      "train_time_s": 5.487464904785156,
+      "test_inference_time_s": 0.7466014210000083,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 1,
+        "tp": 7729,
+        "alerts": 8577,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.000129366106080207,
+        "recall": 0.9998706338939198,
+        "precision": 0.9011309315611519,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9479364690010424,
+        "roc_auc": 0.9999802769357254,
+        "average_precision": 0.9997960690523249
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252006,
+        "fp": 2581,
+        "fn": 2,
+        "tp": 23187,
+        "alerts": 25768,
+        "fpr": 0.010137988192641416,
+        "fnr": 8.62477899003838e-05,
+        "recall": 0.9999137522100996,
+        "precision": 0.8998370071406395,
+        "fpr_wilson_95_row_level": [
+          0.009756183700863185,
+          0.010534575500136013
+        ],
+        "f1": 0.9472394141797904,
+        "roc_auc": 0.9999827204265275,
+        "average_precision": 0.9998177480104816
+      }
+    },
+    {
+      "receipt_sha256": "c5f84f6d1c85e8100896aef18253af27f3b2b3c9504b5ef109c18bb0ca2cb2e9",
+      "dataset": "CICIDS-2017",
+      "model": "lgbm",
+      "seed": 45,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.0017993830970112154,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0001293661060801643
+      },
+      "training_info": {
+        "best_iteration": 251
+      },
+      "train_time_s": 4.52984619140625,
+      "test_inference_time_s": 0.7049539799999991,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 1,
+        "tp": 7729,
+        "alerts": 8577,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.000129366106080207,
+        "recall": 0.9998706338939198,
+        "precision": 0.9011309315611519,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9479364690010424,
+        "roc_auc": 0.9999812213195806,
+        "average_precision": 0.9997992999952783
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252007,
+        "fp": 2580,
+        "fn": 3,
+        "tp": 23186,
+        "alerts": 25766,
+        "fpr": 0.010134060262307188,
+        "fnr": 0.0001293716848505757,
+        "recall": 0.9998706283151494,
+        "precision": 0.8998680431576496,
+        "fpr_wilson_95_row_level": [
+          0.009752330433347957,
+          0.010530573025517945
+        ],
+        "f1": 0.9472372587069758,
+        "roc_auc": 0.9999829101407012,
+        "average_precision": 0.999815694266252
+      }
+    },
+    {
+      "receipt_sha256": "1d08cdce694133a1374d074255b576d54456a29ccb16f5bab32678407e56f00e",
+      "dataset": "CICIDS-2017",
+      "model": "lgbm",
+      "seed": 46,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.0013771249236897846,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0001293661060801643
+      },
+      "training_info": {
+        "best_iteration": 283
+      },
+      "train_time_s": 5.071803569793701,
+      "test_inference_time_s": 0.7456180930000187,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 1,
+        "tp": 7729,
+        "alerts": 8577,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.000129366106080207,
+        "recall": 0.9998706338939198,
+        "precision": 0.9011309315611519,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9479364690010424,
+        "roc_auc": 0.9999750847300585,
+        "average_precision": 0.9997661175377468
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251994,
+        "fp": 2593,
+        "fn": 1,
+        "tp": 23188,
+        "alerts": 25781,
+        "fpr": 0.010185123356652146,
+        "fnr": 4.31238949501919e-05,
+        "recall": 0.9999568761050498,
+        "precision": 0.8994220550017454,
+        "fpr_wilson_95_row_level": [
+          0.009802424070473773,
+          0.010582604036125008
+        ],
+        "f1": 0.9470287931386563,
+        "roc_auc": 0.9999841514134378,
+        "average_precision": 0.9998272271349339
+      }
+    },
+    {
+      "receipt_sha256": "c234b19d5a1e2724c95bed0d0fa54406b679518abdb74b91839db9695c086f8e",
+      "dataset": "CICIDS-2017",
+      "model": "svm",
+      "seed": 42,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.09284078822102908,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0645536869340233
+      },
+      "training_info": {},
+      "train_time_s": 4.0975189208984375,
+      "test_inference_time_s": 0.15849600499998928,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 499,
+        "tp": 7231,
+        "alerts": 8079,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.06455368693402329,
+        "recall": 0.9354463130659767,
+        "precision": 0.8950365144201015,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9147953697261054,
+        "roc_auc": 0.9734125555277127,
+        "average_precision": 0.9355813571752919
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251933,
+        "fp": 2654,
+        "fn": 1488,
+        "tp": 21701,
+        "alerts": 24355,
+        "fpr": 0.01042472710704003,
+        "fnr": 0.06416835568588555,
+        "recall": 0.9358316443141145,
+        "precision": 0.8910285362348593,
+        "fpr_wilson_95_row_level": [
+          0.010037511917338838,
+          0.010826716459391155
+        ],
+        "f1": 0.9128806999831734,
+        "roc_auc": 0.9730156539535403,
+        "average_precision": 0.9369447932626012
+      }
+    },
+    {
+      "receipt_sha256": "be8988401807fac7bfe087cb8cf30904bebcdf52c33dc388a2d697025db863c9",
+      "dataset": "CICIDS-2017",
+      "model": "svm",
+      "seed": 43,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.09284078822102908,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0645536869340233
+      },
+      "training_info": {},
+      "train_time_s": 3.9265522956848145,
+      "test_inference_time_s": 0.16298909700000763,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 499,
+        "tp": 7231,
+        "alerts": 8079,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.06455368693402329,
+        "recall": 0.9354463130659767,
+        "precision": 0.8950365144201015,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9147953697261054,
+        "roc_auc": 0.9734125555277127,
+        "average_precision": 0.9355813571752919
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251933,
+        "fp": 2654,
+        "fn": 1488,
+        "tp": 21701,
+        "alerts": 24355,
+        "fpr": 0.01042472710704003,
+        "fnr": 0.06416835568588555,
+        "recall": 0.9358316443141145,
+        "precision": 0.8910285362348593,
+        "fpr_wilson_95_row_level": [
+          0.010037511917338838,
+          0.010826716459391155
+        ],
+        "f1": 0.9128806999831734,
+        "roc_auc": 0.9730156539535403,
+        "average_precision": 0.9369447932626012
+      }
+    },
+    {
+      "receipt_sha256": "8f9226185a77d4619c5849a75efa97b48fc70461f02c5794a454d42f4b4dfdf4",
+      "dataset": "CICIDS-2017",
+      "model": "svm",
+      "seed": 44,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.09284078822102908,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0645536869340233
+      },
+      "training_info": {},
+      "train_time_s": 3.9969563484191895,
+      "test_inference_time_s": 0.14859801999998012,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 499,
+        "tp": 7231,
+        "alerts": 8079,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.06455368693402329,
+        "recall": 0.9354463130659767,
+        "precision": 0.8950365144201015,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9147953697261054,
+        "roc_auc": 0.9734125555277127,
+        "average_precision": 0.9355813571752919
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251933,
+        "fp": 2654,
+        "fn": 1488,
+        "tp": 21701,
+        "alerts": 24355,
+        "fpr": 0.01042472710704003,
+        "fnr": 0.06416835568588555,
+        "recall": 0.9358316443141145,
+        "precision": 0.8910285362348593,
+        "fpr_wilson_95_row_level": [
+          0.010037511917338838,
+          0.010826716459391155
+        ],
+        "f1": 0.9128806999831734,
+        "roc_auc": 0.9730156539535403,
+        "average_precision": 0.9369447932626012
+      }
+    },
+    {
+      "receipt_sha256": "a84c3f5427555d180066d72f847e1172594eb5f661a33473d224ef7bc828649a",
+      "dataset": "CICIDS-2017",
+      "model": "svm",
+      "seed": 45,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.09284078822102908,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0645536869340233
+      },
+      "training_info": {},
+      "train_time_s": 4.114649772644043,
+      "test_inference_time_s": 0.15872774200002482,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 499,
+        "tp": 7231,
+        "alerts": 8079,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.06455368693402329,
+        "recall": 0.9354463130659767,
+        "precision": 0.8950365144201015,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9147953697261054,
+        "roc_auc": 0.9734125555277127,
+        "average_precision": 0.9355813571752919
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251933,
+        "fp": 2654,
+        "fn": 1488,
+        "tp": 21701,
+        "alerts": 24355,
+        "fpr": 0.01042472710704003,
+        "fnr": 0.06416835568588555,
+        "recall": 0.9358316443141145,
+        "precision": 0.8910285362348593,
+        "fpr_wilson_95_row_level": [
+          0.010037511917338838,
+          0.010826716459391155
+        ],
+        "f1": 0.9128806999831734,
+        "roc_auc": 0.9730156539535403,
+        "average_precision": 0.9369447932626012
+      }
+    },
+    {
+      "receipt_sha256": "d1e61d09236a612b2a92a91a552ffb29000d3528338a878795acc13cc494b6df",
+      "dataset": "CICIDS-2017",
+      "model": "svm",
+      "seed": 46,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.09284078822102908,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0645536869340233
+      },
+      "training_info": {},
+      "train_time_s": 4.1785807609558105,
+      "test_inference_time_s": 0.17562653599998157,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 499,
+        "tp": 7231,
+        "alerts": 8079,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.06455368693402329,
+        "recall": 0.9354463130659767,
+        "precision": 0.8950365144201015,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9147953697261054,
+        "roc_auc": 0.9734125555277127,
+        "average_precision": 0.9355813571752919
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251933,
+        "fp": 2654,
+        "fn": 1488,
+        "tp": 21701,
+        "alerts": 24355,
+        "fpr": 0.01042472710704003,
+        "fnr": 0.06416835568588555,
+        "recall": 0.9358316443141145,
+        "precision": 0.8910285362348593,
+        "fpr_wilson_95_row_level": [
+          0.010037511917338838,
+          0.010826716459391155
+        ],
+        "f1": 0.9128806999831734,
+        "roc_auc": 0.9730156539535403,
+        "average_precision": 0.9369447932626012
+      }
+    },
+    {
+      "receipt_sha256": "a907b231451b3107bf697dacac5e253b1ae6e7e104908d2bc259264911c2aa30",
+      "dataset": "CICIDS-2017",
+      "model": "rf",
+      "seed": 42,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.0721735868152861,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0003880983182406039
+      },
+      "training_info": {},
+      "train_time_s": 76.65923380851746,
+      "test_inference_time_s": 2.255353676000027,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 3,
+        "tp": 7727,
+        "alerts": 8575,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.00038809831824062095,
+        "recall": 0.9996119016817594,
+        "precision": 0.9011078717201166,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9478074210364918,
+        "roc_auc": 0.9999582245437177,
+        "average_precision": 0.9995704356301603
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252101,
+        "fp": 2486,
+        "fn": 3,
+        "tp": 23186,
+        "alerts": 25672,
+        "fpr": 0.009764834810889795,
+        "fnr": 0.0001293716848505757,
+        "recall": 0.9998706283151494,
+        "precision": 0.9031629791212216,
+        "fpr_wilson_95_row_level": [
+          0.009390191049157831,
+          0.010154272649178
+        ],
+        "f1": 0.9490595771678844,
+        "roc_auc": 0.9999563155166052,
+        "average_precision": 0.9995828740946884
+      }
+    },
+    {
+      "receipt_sha256": "77a9c07174e3aa292471de0c2ca4efff3ad999155bb593f83ce2298b2d3224b9",
+      "dataset": "CICIDS-2017",
+      "model": "rf",
+      "seed": 43,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.07622063151707571,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0002587322121604396
+      },
+      "training_info": {},
+      "train_time_s": 75.46630811691284,
+      "test_inference_time_s": 2.289382749999959,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 2,
+        "tp": 7728,
+        "alerts": 8576,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.000258732212160414,
+        "recall": 0.9997412677878396,
+        "precision": 0.9011194029850746,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9478719489758372,
+        "roc_auc": 0.9999550704998172,
+        "average_precision": 0.9995484487151737
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252088,
+        "fp": 2499,
+        "fn": 4,
+        "tp": 23185,
+        "alerts": 25684,
+        "fpr": 0.009815897905234752,
+        "fnr": 0.0001724955798007676,
+        "recall": 0.9998275044201992,
+        "precision": 0.9027020713284535,
+        "fpr_wilson_95_row_level": [
+          0.009440266036393793,
+          0.010206322309674918
+        ],
+        "f1": 0.9487856280563911,
+        "roc_auc": 0.999953558901906,
+        "average_precision": 0.9995700714742942
+      }
+    },
+    {
+      "receipt_sha256": "ef1123b83c0b0b7066a6a2c164450c55e25a454165f230f1147d991616d8a7cb",
+      "dataset": "CICIDS-2017",
+      "model": "rf",
+      "seed": 44,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.0725503046761954,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.009921990997148312,
+        "val_fnr": 0.0001293661060801643
+      },
+      "training_info": {},
+      "train_time_s": 74.1356418132782,
+      "test_inference_time_s": 2.300482092999971,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84020,
+        "fp": 842,
+        "fn": 1,
+        "tp": 7729,
+        "alerts": 8571,
+        "fpr": 0.009921990997148312,
+        "fnr": 0.000129366106080207,
+        "recall": 0.9998706338939198,
+        "precision": 0.9017617547544043,
+        "fpr_wilson_95_row_level": [
+          0.00927697457627855,
+          0.010611374255326246
+        ],
+        "f1": 0.9482853812649531,
+        "roc_auc": 0.9999609456497411,
+        "average_precision": 0.9995889593221947
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252070,
+        "fp": 2517,
+        "fn": 5,
+        "tp": 23184,
+        "alerts": 25701,
+        "fpr": 0.009886600651250849,
+        "fnr": 0.0002156194747509595,
+        "recall": 0.9997843805252491,
+        "precision": 0.9020660674681918,
+        "fpr_wilson_95_row_level": [
+          0.009509604989778762,
+          0.010278386714689324
+        ],
+        "f1": 0.9484148087543465,
+        "roc_auc": 0.9999541749648077,
+        "average_precision": 0.9995726892484288
+      }
+    },
+    {
+      "receipt_sha256": "c99cc00bedd467170d6ceb5f2bb413d437993eb4053a494aca536fe6637f7f1b",
+      "dataset": "CICIDS-2017",
+      "model": "rf",
+      "seed": 45,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.07194066762715867,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0002587322121604396
+      },
+      "training_info": {},
+      "train_time_s": 76.08243942260742,
+      "test_inference_time_s": 2.2598041830000284,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 2,
+        "tp": 7728,
+        "alerts": 8576,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.000258732212160414,
+        "recall": 0.9997412677878396,
+        "precision": 0.9011194029850746,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9478719489758372,
+        "roc_auc": 0.999957746635181,
+        "average_precision": 0.9995738216327045
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252078,
+        "fp": 2509,
+        "fn": 3,
+        "tp": 23186,
+        "alerts": 25695,
+        "fpr": 0.009855177208577029,
+        "fnr": 0.0001293716848505757,
+        "recall": 0.9998706283151494,
+        "precision": 0.9023545436855419,
+        "fpr_wilson_95_row_level": [
+          0.009478787055530206,
+          0.010246358711871491
+        ],
+        "f1": 0.9486130431224941,
+        "roc_auc": 0.9999543157259491,
+        "average_precision": 0.9995814362058512
+      }
+    },
+    {
+      "receipt_sha256": "ae8f687b5066602bf0d88fe1527fb5790b1e0ece99802fda15a6386c0d848623",
+      "dataset": "CICIDS-2017",
+      "model": "rf",
+      "seed": 46,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.06209470405999587,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0001293661060801643
+      },
+      "training_info": {},
+      "train_time_s": 75.6692373752594,
+      "test_inference_time_s": 2.2439330720000044,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 1,
+        "tp": 7729,
+        "alerts": 8577,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.000129366106080207,
+        "recall": 0.9998706338939198,
+        "precision": 0.9011309315611519,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9479364690010424,
+        "roc_auc": 0.9999539751974769,
+        "average_precision": 0.9995600854209715
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252043,
+        "fp": 2544,
+        "fn": 3,
+        "tp": 23186,
+        "alerts": 25730,
+        "fpr": 0.009992654770274995,
+        "fnr": 0.0001293716848505757,
+        "recall": 0.9998706283151494,
+        "precision": 0.901127089001166,
+        "fpr_wilson_95_row_level": [
+          0.009613622796292645,
+          0.010386473945774504
+        ],
+        "f1": 0.9479343404403198,
+        "roc_auc": 0.9999549608388335,
+        "average_precision": 0.9995821038854705
+      }
+    },
+    {
+      "receipt_sha256": "9bba7392fd01fae62f11c9b4eaf1cf932ef82e824923ae8ffabd83ebfa2d0458",
+      "dataset": "CICIDS-2017",
+      "model": "mlp",
+      "seed": 42,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.08201885968446732,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.016429495472186306
+      },
+      "training_info": {
+        "best_epoch": 29,
+        "best_val_loss": 0.012327247689574073,
+        "epochs_run": 30
+      },
+      "train_time_s": 41.59746217727661,
+      "test_inference_time_s": 0.11157564099994488,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 127,
+        "tp": 7603,
+        "alerts": 8451,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.01642949547218629,
+        "recall": 0.9835705045278137,
+        "precision": 0.8996568453437463,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.93974414436685,
+        "roc_auc": 0.9988769911598048,
+        "average_precision": 0.9944176103207231
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251912,
+        "fp": 2675,
+        "fn": 360,
+        "tp": 22829,
+        "alerts": 25504,
+        "fpr": 0.01050721364405881,
+        "fnr": 0.015524602182069084,
+        "recall": 0.9844753978179309,
+        "precision": 0.8951144918444166,
+        "fpr_wilson_95_row_level": [
+          0.010118456197643023,
+          0.010910742763886242
+        ],
+        "f1": 0.9376707124227301,
+        "roc_auc": 0.9989040259612885,
+        "average_precision": 0.994640804848793
+      }
+    },
+    {
+      "receipt_sha256": "57aff6d4b23c9f7bb3b38468893d3d8656a8c59aed74a16d3d3c4d437a3c643e",
+      "dataset": "CICIDS-2017",
+      "model": "mlp",
+      "seed": 43,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.03671019896864891,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.01513583441138422
+      },
+      "training_info": {
+        "best_epoch": 30,
+        "best_val_loss": 0.013602546861002518,
+        "epochs_run": 30
+      },
+      "train_time_s": 40.60572004318237,
+      "test_inference_time_s": 0.10943239799996718,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 117,
+        "tp": 7613,
+        "alerts": 8461,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.015135834411384217,
+        "recall": 0.9848641655886158,
+        "precision": 0.899775440255289,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9403989870915941,
+        "roc_auc": 0.9988078300961521,
+        "average_precision": 0.9936337859310976
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252215,
+        "fp": 2372,
+        "fn": 339,
+        "tp": 22850,
+        "alerts": 25222,
+        "fpr": 0.009317050752787848,
+        "fnr": 0.014619000388115054,
+        "recall": 0.985380999611885,
+        "precision": 0.9059551185472999,
+        "fpr_wilson_95_row_level": [
+          0.008951188294362804,
+          0.009697720800776986
+        ],
+        "f1": 0.9440003305033979,
+        "roc_auc": 0.9988179065672306,
+        "average_precision": 0.9940952853874635
+      }
+    },
+    {
+      "receipt_sha256": "674c413b6ab67bfedab3e60b972847ca256bdb2e2167aa83d915480aa9e00121",
+      "dataset": "CICIDS-2017",
+      "model": "mlp",
+      "seed": 44,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.060546234250068665,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.016688227684346746
+      },
+      "training_info": {
+        "best_epoch": 30,
+        "best_val_loss": 0.012828560651477255,
+        "epochs_run": 30
+      },
+      "train_time_s": 41.78527617454529,
+      "test_inference_time_s": 0.10509039099997608,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 129,
+        "tp": 7601,
+        "alerts": 8449,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.0166882276843467,
+        "recall": 0.9833117723156533,
+        "precision": 0.8996330926736892,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9396130786822424,
+        "roc_auc": 0.9987137766289951,
+        "average_precision": 0.993671711997798
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252024,
+        "fp": 2563,
+        "fn": 371,
+        "tp": 22818,
+        "alerts": 25381,
+        "fpr": 0.010067285446625319,
+        "fnr": 0.015998965026521195,
+        "recall": 0.9840010349734788,
+        "precision": 0.8990189511839565,
+        "fpr_wilson_95_row_level": [
+          0.009686827172978293,
+          0.01046252866962153
+        ],
+        "f1": 0.9395923409512045,
+        "roc_auc": 0.9988040135611463,
+        "average_precision": 0.9941714863781989
+      }
+    },
+    {
+      "receipt_sha256": "7f9121dcf43caa29c53751ebbfea4b9b38850128944c9b6f2349084f4d1b3743",
+      "dataset": "CICIDS-2017",
+      "model": "mlp",
+      "seed": 45,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.060513339936733246,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0156532988357051
+      },
+      "training_info": {
+        "best_epoch": 28,
+        "best_val_loss": 0.013127043201288786,
+        "epochs_run": 30
+      },
+      "train_time_s": 43.973955392837524,
+      "test_inference_time_s": 0.14371966600003816,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 121,
+        "tp": 7609,
+        "alerts": 8457,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.015653298835705046,
+        "recall": 0.9843467011642949,
+        "precision": 0.8997280359465532,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9401371470933465,
+        "roc_auc": 0.9986375909958435,
+        "average_precision": 0.9933514558355555
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252080,
+        "fp": 2507,
+        "fn": 343,
+        "tp": 22846,
+        "alerts": 25353,
+        "fpr": 0.009847321347908573,
+        "fnr": 0.014791495967915822,
+        "recall": 0.9852085040320842,
+        "precision": 0.9011162387094229,
+        "fpr_wilson_95_row_level": [
+          0.009471082727130972,
+          0.010238351556004128
+        ],
+        "f1": 0.9412879568208974,
+        "roc_auc": 0.9986298559496739,
+        "average_precision": 0.9935306383111002
+      }
+    },
+    {
+      "receipt_sha256": "f73d28444d6c23dae619892fa51e5de00d18120a9d44d1069c0be162dea9d0fb",
+      "dataset": "CICIDS-2017",
+      "model": "mlp",
+      "seed": 46,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.06332652270793915,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.014489003880983176
+      },
+      "training_info": {
+        "best_epoch": 30,
+        "best_val_loss": 0.012989774422397253,
+        "epochs_run": 30
+      },
+      "train_time_s": 51.55837106704712,
+      "test_inference_time_s": 0.10770861200001036,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 112,
+        "tp": 7618,
+        "alerts": 8466,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.014489003880983183,
+        "recall": 0.9855109961190168,
+        "precision": 0.89983463264824,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9407261052111633,
+        "roc_auc": 0.9987489276784289,
+        "average_precision": 0.9936308995520559
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252093,
+        "fp": 2494,
+        "fn": 308,
+        "tp": 22881,
+        "alerts": 25375,
+        "fpr": 0.009796258253563615,
+        "fnr": 0.013282159644659106,
+        "recall": 0.9867178403553409,
+        "precision": 0.9017142857142857,
+        "fpr_wilson_95_row_level": [
+          0.00942100611226028,
+          0.01018630352314194
+        ],
+        "f1": 0.9423029404497159,
+        "roc_auc": 0.9987011449463643,
+        "average_precision": 0.9938152553961461
+      }
+    },
+    {
+      "receipt_sha256": "4b3fd3bebc68c947b2939f4ed42d8b39bb7b763cf5ae08905463232445421f4c",
+      "dataset": "CICIDS-2017",
+      "model": "dnn",
+      "seed": 42,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.5967167019844055,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.014489003880983176
+      },
+      "training_info": {
+        "best_epoch": 14,
+        "best_val_loss": 0.046641793102025986,
+        "epochs_run": 19
+      },
+      "train_time_s": 110.98880410194397,
+      "test_inference_time_s": 0.2579906999999366,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 112,
+        "tp": 7618,
+        "alerts": 8466,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.014489003880983183,
+        "recall": 0.9855109961190168,
+        "precision": 0.89983463264824,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9407261052111633,
+        "roc_auc": 0.9989696101391367,
+        "average_precision": 0.9936260216674951
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252051,
+        "fp": 2536,
+        "fn": 310,
+        "tp": 22879,
+        "alerts": 25415,
+        "fpr": 0.009961231327601173,
+        "fnr": 0.01336840743455949,
+        "recall": 0.9866315925654405,
+        "precision": 0.9002164076332875,
+        "fpr_wilson_95_row_level": [
+          0.009582801540943084,
+          0.010354449264057677
+        ],
+        "f1": 0.9414451485474447,
+        "roc_auc": 0.9989654669290986,
+        "average_precision": 0.9939440325183673
+      }
+    },
+    {
+      "receipt_sha256": "776dce7678410c19b1c2b5603f8e9537a67c8efbb452b04c96393bab1433c82c",
+      "dataset": "CICIDS-2017",
+      "model": "dnn",
+      "seed": 43,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.4164910912513733,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.012160413971539441
+      },
+      "training_info": {
+        "best_epoch": 29,
+        "best_val_loss": 0.028326205909252167,
+        "epochs_run": 30
+      },
+      "train_time_s": 183.1678924560547,
+      "test_inference_time_s": 0.2465851310000744,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 94,
+        "tp": 7636,
+        "alerts": 8484,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.012160413971539457,
+        "recall": 0.9878395860284606,
+        "precision": 0.9000471475719001,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9419020599481929,
+        "roc_auc": 0.9995181591981477,
+        "average_precision": 0.9964140063710708
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252107,
+        "fp": 2480,
+        "fn": 262,
+        "tp": 22927,
+        "alerts": 25407,
+        "fpr": 0.009741267228884428,
+        "fnr": 0.011298460476950278,
+        "recall": 0.9887015395230497,
+        "precision": 0.9023891053646633,
+        "fpr_wilson_95_row_level": [
+          0.00936708041300544,
+          0.0101302488325306
+        ],
+        "f1": 0.9435756029302823,
+        "roc_auc": 0.9994920839171926,
+        "average_precision": 0.996652988291364
+      }
+    },
+    {
+      "receipt_sha256": "84e462e06f5c2a30acebac34fe48919f2c5b832cb58bf07494fba71dff087751",
+      "dataset": "CICIDS-2017",
+      "model": "dnn",
+      "seed": 44,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.4192717969417572,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.011772315653298837
+      },
+      "training_info": {
+        "best_epoch": 29,
+        "best_val_loss": 0.029649237170815468,
+        "epochs_run": 30
+      },
+      "train_time_s": 185.48201823234558,
+      "test_inference_time_s": 0.23646386599989455,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 91,
+        "tp": 7639,
+        "alerts": 8487,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.011772315653298835,
+        "recall": 0.9882276843467012,
+        "precision": 0.9000824790856604,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9420977986064006,
+        "roc_auc": 0.9995396307826515,
+        "average_precision": 0.9965450745068095
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252065,
+        "fp": 2522,
+        "fn": 248,
+        "tp": 22941,
+        "alerts": 25463,
+        "fpr": 0.009906240302921988,
+        "fnr": 0.010694725947647591,
+        "recall": 0.9893052740523524,
+        "precision": 0.9009543258846169,
+        "fpr_wilson_95_row_level": [
+          0.00952886670147698,
+          0.010298403713657601
+        ],
+        "f1": 0.9430650332977062,
+        "roc_auc": 0.9995580352547893,
+        "average_precision": 0.9967406929360472
+      }
+    },
+    {
+      "receipt_sha256": "3791807df01d3a920b381b3aa604279a23ec56d0d0e063c70c79a4ab364c9aeb",
+      "dataset": "CICIDS-2017",
+      "model": "dnn",
+      "seed": 45,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.45062559843063354,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.011384217335058233
+      },
+      "training_info": {
+        "best_epoch": 24,
+        "best_val_loss": 0.032073620706796646,
+        "epochs_run": 29
+      },
+      "train_time_s": 183.20900321006775,
+      "test_inference_time_s": 0.25803214799998386,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 88,
+        "tp": 7642,
+        "alerts": 8490,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.011384217335058214,
+        "recall": 0.9886157826649418,
+        "precision": 0.9001177856301531,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9422934648581998,
+        "roc_auc": 0.9995272745222188,
+        "average_precision": 0.9963939926165893
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251957,
+        "fp": 2630,
+        "fn": 248,
+        "tp": 22941,
+        "alerts": 25571,
+        "fpr": 0.010330456779018567,
+        "fnr": 0.010694725947647591,
+        "recall": 0.9893052740523524,
+        "precision": 0.8971491142309648,
+        "fpr_wilson_95_row_level": [
+          0.009945011890517901,
+          0.010730678675012926
+        ],
+        "f1": 0.9409762100082034,
+        "roc_auc": 0.9994913398819175,
+        "average_precision": 0.9965377536166142
+      }
+    },
+    {
+      "receipt_sha256": "04af54e421e23ddcfe4ec539b2038c3d9cd41aacf326d24f7b99cd3d703c2b0f",
+      "dataset": "CICIDS-2017",
+      "model": "dnn",
+      "seed": 46,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.6723394393920898,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.01655886157826647
+      },
+      "training_info": {
+        "best_epoch": 10,
+        "best_val_loss": 0.051618583500385284,
+        "epochs_run": 15
+      },
+      "train_time_s": 96.80312633514404,
+      "test_inference_time_s": 0.2536876019998999,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84014,
+        "fp": 848,
+        "fn": 128,
+        "tp": 7602,
+        "alerts": 8450,
+        "fpr": 0.00999269402088096,
+        "fnr": 0.016558861578266495,
+        "recall": 0.9834411384217335,
+        "precision": 0.8996449704142012,
+        "fpr_wilson_95_row_level": [
+          0.009345328029284472,
+          0.010684420449030037
+        ],
+        "f1": 0.9396786155747837,
+        "roc_auc": 0.998823285521036,
+        "average_precision": 0.9931759160474464
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252124,
+        "fp": 2463,
+        "fn": 364,
+        "tp": 22825,
+        "alerts": 25288,
+        "fpr": 0.009674492413202559,
+        "fnr": 0.015697097761869852,
+        "recall": 0.9843029022381301,
+        "precision": 0.9026020246757356,
+        "fpr_wilson_95_row_level": [
+          0.009301603373950274,
+          0.010062178255319689
+        ],
+        "f1": 0.9416836850465169,
+        "roc_auc": 0.9988921206346433,
+        "average_precision": 0.9936494226792436
+      }
+    },
+    {
+      "receipt_sha256": "2964e0161cc59b566410a7d8b63ae5a75097f5117c0425fe46ffb897b0fa47f9",
+      "dataset": "CICIDS-2017",
+      "model": "ada",
+      "seed": 42,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.4450721552144353,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.009980910183592186,
+        "val_fnr": 0.0009055627425614832
+      },
+      "training_info": {},
+      "train_time_s": 175.45275568962097,
+      "test_inference_time_s": 1.7856135839999752,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84015,
+        "fp": 847,
+        "fn": 7,
+        "tp": 7723,
+        "alerts": 8570,
+        "fpr": 0.009980910183592186,
+        "fnr": 0.0009055627425614489,
+        "recall": 0.9990944372574385,
+        "precision": 0.901166861143524,
+        "fpr_wilson_95_row_level": [
+          0.00933393519228327,
+          0.010672246678246289
+        ],
+        "f1": 0.9476073619631902,
+        "roc_auc": 0.9999406013805902,
+        "average_precision": 0.9995749478295886
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252078,
+        "fp": 2509,
+        "fn": 13,
+        "tp": 23176,
+        "alerts": 25685,
+        "fpr": 0.009855177208577029,
+        "fnr": 0.0005606106343524947,
+        "recall": 0.9994393893656475,
+        "precision": 0.9023165271559276,
+        "fpr_wilson_95_row_level": [
+          0.009478787055530206,
+          0.010246358711871491
+        ],
+        "f1": 0.9483979211850881,
+        "roc_auc": 0.9999381051579678,
+        "average_precision": 0.9996082827335759
+      }
+    },
+    {
+      "receipt_sha256": "4258c57284809fa7fae20279f3a16e80bd860908ddbb87e0c064460564bd2aa5",
+      "dataset": "CICIDS-2017",
+      "model": "ada",
+      "seed": 43,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.44507215521443366,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.009980910183592186,
+        "val_fnr": 0.0009055627425614832
+      },
+      "training_info": {},
+      "train_time_s": 173.2497980594635,
+      "test_inference_time_s": 1.7984403230000225,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84015,
+        "fp": 847,
+        "fn": 7,
+        "tp": 7723,
+        "alerts": 8570,
+        "fpr": 0.009980910183592186,
+        "fnr": 0.0009055627425614489,
+        "recall": 0.9990944372574385,
+        "precision": 0.901166861143524,
+        "fpr_wilson_95_row_level": [
+          0.00933393519228327,
+          0.010672246678246289
+        ],
+        "f1": 0.9476073619631902,
+        "roc_auc": 0.9999406013805902,
+        "average_precision": 0.9995749478295886
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252078,
+        "fp": 2509,
+        "fn": 13,
+        "tp": 23176,
+        "alerts": 25685,
+        "fpr": 0.009855177208577029,
+        "fnr": 0.0005606106343524947,
+        "recall": 0.9994393893656475,
+        "precision": 0.9023165271559276,
+        "fpr_wilson_95_row_level": [
+          0.009478787055530206,
+          0.010246358711871491
+        ],
+        "f1": 0.9483979211850881,
+        "roc_auc": 0.9999381051579678,
+        "average_precision": 0.9996082827335759
+      }
+    },
+    {
+      "receipt_sha256": "a24e551e078cccd9761cd477fcf8c6136b1d77d2a1f2e9b0b3cf9867571eba04",
+      "dataset": "CICIDS-2017",
+      "model": "ada",
+      "seed": 44,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.4450721552144335,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.009980910183592186,
+        "val_fnr": 0.0009055627425614832
+      },
+      "training_info": {},
+      "train_time_s": 172.37280941009521,
+      "test_inference_time_s": 1.9529090549999637,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84015,
+        "fp": 847,
+        "fn": 7,
+        "tp": 7723,
+        "alerts": 8570,
+        "fpr": 0.009980910183592186,
+        "fnr": 0.0009055627425614489,
+        "recall": 0.9990944372574385,
+        "precision": 0.901166861143524,
+        "fpr_wilson_95_row_level": [
+          0.00933393519228327,
+          0.010672246678246289
+        ],
+        "f1": 0.9476073619631902,
+        "roc_auc": 0.99994060138059,
+        "average_precision": 0.9995749478295886
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252078,
+        "fp": 2509,
+        "fn": 13,
+        "tp": 23176,
+        "alerts": 25685,
+        "fpr": 0.009855177208577029,
+        "fnr": 0.0005606106343524947,
+        "recall": 0.9994393893656475,
+        "precision": 0.9023165271559276,
+        "fpr_wilson_95_row_level": [
+          0.009478787055530206,
+          0.010246358711871491
+        ],
+        "f1": 0.9483979211850881,
+        "roc_auc": 0.9999381051579678,
+        "average_precision": 0.9996082827335759
+      }
+    },
+    {
+      "receipt_sha256": "9eca9c0c41f9c1524a77ad76618f69ca5106c78bde2d272e8ac7bbe7eb8ebcb2",
+      "dataset": "CICIDS-2017",
+      "model": "ada",
+      "seed": 45,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.44507215521443066,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.009980910183592186,
+        "val_fnr": 0.0009055627425614832
+      },
+      "training_info": {},
+      "train_time_s": 179.59489035606384,
+      "test_inference_time_s": 1.664924807999796,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84015,
+        "fp": 847,
+        "fn": 7,
+        "tp": 7723,
+        "alerts": 8570,
+        "fpr": 0.009980910183592186,
+        "fnr": 0.0009055627425614489,
+        "recall": 0.9990944372574385,
+        "precision": 0.901166861143524,
+        "fpr_wilson_95_row_level": [
+          0.00933393519228327,
+          0.010672246678246289
+        ],
+        "f1": 0.9476073619631902,
+        "roc_auc": 0.99994060138059,
+        "average_precision": 0.9995749478295886
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252078,
+        "fp": 2509,
+        "fn": 13,
+        "tp": 23176,
+        "alerts": 25685,
+        "fpr": 0.009855177208577029,
+        "fnr": 0.0005606106343524947,
+        "recall": 0.9994393893656475,
+        "precision": 0.9023165271559276,
+        "fpr_wilson_95_row_level": [
+          0.009478787055530206,
+          0.010246358711871491
+        ],
+        "f1": 0.9483979211850881,
+        "roc_auc": 0.9999381049885803,
+        "average_precision": 0.9996082826630086
+      }
+    },
+    {
+      "receipt_sha256": "f82d9756c0dc58613d754886b7ae8ea357946a4ef4748d5704450271b6dd9b79",
+      "dataset": "CICIDS-2017",
+      "model": "ada",
+      "seed": 46,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.44507215521443305,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.009980910183592186,
+        "val_fnr": 0.0009055627425614832
+      },
+      "training_info": {},
+      "train_time_s": 183.90593695640564,
+      "test_inference_time_s": 1.7649027919997025,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84015,
+        "fp": 847,
+        "fn": 7,
+        "tp": 7723,
+        "alerts": 8570,
+        "fpr": 0.009980910183592186,
+        "fnr": 0.0009055627425614489,
+        "recall": 0.9990944372574385,
+        "precision": 0.901166861143524,
+        "fpr_wilson_95_row_level": [
+          0.00933393519228327,
+          0.010672246678246289
+        ],
+        "f1": 0.9476073619631902,
+        "roc_auc": 0.99994060138059,
+        "average_precision": 0.9995749478295886
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252078,
+        "fp": 2509,
+        "fn": 13,
+        "tp": 23176,
+        "alerts": 25685,
+        "fpr": 0.009855177208577029,
+        "fnr": 0.0005606106343524947,
+        "recall": 0.9994393893656475,
+        "precision": 0.9023165271559276,
+        "fpr_wilson_95_row_level": [
+          0.009478787055530206,
+          0.010246358711871491
+        ],
+        "f1": 0.9483979211850881,
+        "roc_auc": 0.9999381049885802,
+        "average_precision": 0.9996082826630086
+      }
+    },
+    {
+      "receipt_sha256": "77ee0ac93b74f47e2854ecb1b008a0f107dee67376be9378f6b7513e8249b6bc",
+      "dataset": "CICIDS-2017",
+      "model": "knn",
+      "seed": 42,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.004199930452107186,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.0047017510782211116,
+        "val_fnr": 0.010608020698577025
+      },
+      "training_info": {},
+      "train_time_s": 1.729682445526123,
+      "test_inference_time_s": 11.930675386000075,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84463,
+        "fp": 399,
+        "fn": 82,
+        "tp": 7648,
+        "alerts": 8047,
+        "fpr": 0.0047017510782211116,
+        "fnr": 0.010608020698576973,
+        "recall": 0.989391979301423,
+        "precision": 0.9504163042127501,
+        "fpr_wilson_95_row_level": [
+          0.004263381125915761,
+          0.005184960456955014
+        ],
+        "f1": 0.9695125816061355,
+        "roc_auc": 0.9942044054599808,
+        "average_precision": 0.9801416016200201
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 253426,
+        "fp": 1161,
+        "fn": 230,
+        "tp": 22959,
+        "alerts": 24120,
+        "fpr": 0.004560327118038235,
+        "fnr": 0.009918495838544138,
+        "recall": 0.9900815041614559,
+        "precision": 0.951865671641791,
+        "fpr_wilson_95_row_level": [
+          0.004305978798551329,
+          0.004829626573163866
+        ],
+        "f1": 0.9705975607178338,
+        "roc_auc": 0.9945667844176752,
+        "average_precision": 0.9811007465524206
+      }
+    },
+    {
+      "receipt_sha256": "036e12aa1a1196d1443b4c6fe0b9cbf8c3e23c243a3e91325363477c28cd2486",
+      "dataset": "CICIDS-2017",
+      "model": "knn",
+      "seed": 43,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.004199930452107186,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.0047017510782211116,
+        "val_fnr": 0.010608020698577025
+      },
+      "training_info": {},
+      "train_time_s": 1.6742913722991943,
+      "test_inference_time_s": 11.009676745999968,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84463,
+        "fp": 399,
+        "fn": 82,
+        "tp": 7648,
+        "alerts": 8047,
+        "fpr": 0.0047017510782211116,
+        "fnr": 0.010608020698576973,
+        "recall": 0.989391979301423,
+        "precision": 0.9504163042127501,
+        "fpr_wilson_95_row_level": [
+          0.004263381125915761,
+          0.005184960456955014
+        ],
+        "f1": 0.9695125816061355,
+        "roc_auc": 0.9942044054599808,
+        "average_precision": 0.9801416016200201
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 253426,
+        "fp": 1161,
+        "fn": 230,
+        "tp": 22959,
+        "alerts": 24120,
+        "fpr": 0.004560327118038235,
+        "fnr": 0.009918495838544138,
+        "recall": 0.9900815041614559,
+        "precision": 0.951865671641791,
+        "fpr_wilson_95_row_level": [
+          0.004305978798551329,
+          0.004829626573163866
+        ],
+        "f1": 0.9705975607178338,
+        "roc_auc": 0.9945667844176752,
+        "average_precision": 0.9811007465524206
+      }
+    },
+    {
+      "receipt_sha256": "3a4985b265d1ae598373ca57923aed0efc70889e453c28a051826326200f9b04",
+      "dataset": "CICIDS-2017",
+      "model": "knn",
+      "seed": 44,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.004199930452107186,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.0047017510782211116,
+        "val_fnr": 0.010608020698577025
+      },
+      "training_info": {},
+      "train_time_s": 1.9890532493591309,
+      "test_inference_time_s": 11.173390560999906,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84463,
+        "fp": 399,
+        "fn": 82,
+        "tp": 7648,
+        "alerts": 8047,
+        "fpr": 0.0047017510782211116,
+        "fnr": 0.010608020698576973,
+        "recall": 0.989391979301423,
+        "precision": 0.9504163042127501,
+        "fpr_wilson_95_row_level": [
+          0.004263381125915761,
+          0.005184960456955014
+        ],
+        "f1": 0.9695125816061355,
+        "roc_auc": 0.9942044054599808,
+        "average_precision": 0.9801416016200201
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 253426,
+        "fp": 1161,
+        "fn": 230,
+        "tp": 22959,
+        "alerts": 24120,
+        "fpr": 0.004560327118038235,
+        "fnr": 0.009918495838544138,
+        "recall": 0.9900815041614559,
+        "precision": 0.951865671641791,
+        "fpr_wilson_95_row_level": [
+          0.004305978798551329,
+          0.004829626573163866
+        ],
+        "f1": 0.9705975607178338,
+        "roc_auc": 0.9945667844176752,
+        "average_precision": 0.9811007465524206
+      }
+    },
+    {
+      "receipt_sha256": "cfc48b0ca091b0592c026fd6dd545f3c327e60ecf35178cc6281e72ed2a54441",
+      "dataset": "CICIDS-2017",
+      "model": "knn",
+      "seed": 45,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.004199930452107186,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.0047017510782211116,
+        "val_fnr": 0.010608020698577025
+      },
+      "training_info": {},
+      "train_time_s": 1.6449434757232666,
+      "test_inference_time_s": 10.935066851000101,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84463,
+        "fp": 399,
+        "fn": 82,
+        "tp": 7648,
+        "alerts": 8047,
+        "fpr": 0.0047017510782211116,
+        "fnr": 0.010608020698576973,
+        "recall": 0.989391979301423,
+        "precision": 0.9504163042127501,
+        "fpr_wilson_95_row_level": [
+          0.004263381125915761,
+          0.005184960456955014
+        ],
+        "f1": 0.9695125816061355,
+        "roc_auc": 0.9942044054599808,
+        "average_precision": 0.9801416016200201
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 253426,
+        "fp": 1161,
+        "fn": 230,
+        "tp": 22959,
+        "alerts": 24120,
+        "fpr": 0.004560327118038235,
+        "fnr": 0.009918495838544138,
+        "recall": 0.9900815041614559,
+        "precision": 0.951865671641791,
+        "fpr_wilson_95_row_level": [
+          0.004305978798551329,
+          0.004829626573163866
+        ],
+        "f1": 0.9705975607178338,
+        "roc_auc": 0.9945667844176752,
+        "average_precision": 0.9811007465524206
+      }
+    },
+    {
+      "receipt_sha256": "2e65d01d811630894ecd3645f0aed98a0031f21538c2f35687610e39f8008f86",
+      "dataset": "CICIDS-2017",
+      "model": "knn",
+      "seed": 46,
+      "selection_split": "validation",
+      "max_epochs": 30,
+      "patience": 5,
+      "splits": {
+        "train": {
+          "original_rows": 555550,
+          "evaluated_rows": 555550,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "validation": {
+          "original_rows": 92592,
+          "evaluated_rows": 92592,
+          "sample_seed": 42,
+          "limit": null
+        },
+        "test": {
+          "original_rows": 277776,
+          "evaluated_rows": 277776,
+          "sample_seed": 42,
+          "limit": null
+        }
+      },
+      "threshold": {
+        "threshold": 0.004199930452107186,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.0047017510782211116,
+        "val_fnr": 0.010608020698577025
+      },
+      "training_info": {},
+      "train_time_s": 1.561772346496582,
+      "test_inference_time_s": 9.737096522000229,
+      "validation": {
+        "n_normal": 84862,
+        "n_attack": 7730,
+        "tn": 84463,
+        "fp": 399,
+        "fn": 82,
+        "tp": 7648,
+        "alerts": 8047,
+        "fpr": 0.0047017510782211116,
+        "fnr": 0.010608020698576973,
+        "recall": 0.989391979301423,
+        "precision": 0.9504163042127501,
+        "fpr_wilson_95_row_level": [
+          0.004263381125915761,
+          0.005184960456955014
+        ],
+        "f1": 0.9695125816061355,
+        "roc_auc": 0.9942044054599808,
+        "average_precision": 0.9801416016200201
+      },
+      "test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 253426,
+        "fp": 1161,
+        "fn": 230,
+        "tp": 22959,
+        "alerts": 24120,
+        "fpr": 0.004560327118038235,
+        "fnr": 0.009918495838544138,
+        "recall": 0.9900815041614559,
+        "precision": 0.951865671641791,
+        "fpr_wilson_95_row_level": [
+          0.004305978798551329,
+          0.004829626573163866
+        ],
+        "f1": 0.9705975607178338,
+        "roc_auc": 0.9945667844176752,
+        "average_precision": 0.9811007465524206
+      }
+    }
+  ]
+}

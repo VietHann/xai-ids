@@ -32,7 +32,7 @@ cần bàn giao ở đây; không gộp các nhánh cũ chỉ vì chúng còn t�
 | Pha | Đã kiểm | Việc chưa chốt |
 |---|---|---|
 | P0–P3 | P0 được báo đã xong từ bàn giao; P1–P3 đã gộp trên nền repo, gồm runner hai tầng, resampling và phân tích lỗi. | P0 không có log gốc từng seed để tái lập đầy đủ. Không biến kết quả E1 thành số P0. |
-| E1 | [105 lượt pilot có giới hạn dòng](e1-stage1-pilot.md); [35/35 lượt đầy đủ NSL](e1-nsl-full.md); [CICIDS giữ ngày](cicids-day-baselines.md); [một baseline SIMARGL public theo thời gian](simargl-forward-stage1.md). | Chưa chạy đủ 35 lượt trên split CICIDS2017 không cắt dòng. SIMARGL sensor bàn giao chưa xác minh được. |
+| E1 | [105 lượt pilot có giới hạn dòng](e1-stage1-pilot.md); [35/35 lượt đầy đủ NSL](e1-nsl-full.md); [35/35 lượt CICIDS2017 không cắt dòng](e1-cic-uncapped.md); [CICIDS giữ ngày](cicids-day-baselines.md); [một baseline SIMARGL public theo thời gian](simargl-forward-stage1.md). | SIMARGL sensor bàn giao chưa xác minh được; kết quả CICIDS chia dòng không xác nhận capture mới. |
 | E2 | [40 lượt NSL/CICIDS attack-only](e2-matched-results.md). Macro-F1 LightGBM tương ứng 0,700/0,981, TabNet + k-Means SMOTE 0,588/0,668; NSL U2R có tín hiệu recall riêng, không chọn cấu hình chỉ từ trung bình. | CICIDS E2 chia theo dòng, không phải giữ capture. Báo fallback và các giá trị one-hot phân số. [Guard E1/E2](e1-e2-run-identity.md) đã chặn nhầm dataset/seed/checkpoint, không thay kết quả lịch sử; E3–E6 chưa áp hợp đồng kiểm receipt E2 mới. |
 | E3 | [So sánh theo ngân sách](e3-matched-results.md) và [replay mặc định vs theo ngân sách](e3-native-vs-matched.md): 160 dòng, gồm 80 dòng cũ tái lập; không train lại. | Trên CICIDS chia dòng, hai tầng + LightGBM có macro-F1 0,9095 ở mặc định vs 0,8929 của LightGBM một tầng, nhưng thua khi đối sánh theo ngân sách (0,6000 vs 0,6447). Hai tầng + TabNet thấp hơn LightGBM một tầng ở cả hai. Không suy ra chuyển nguồn. |
 | E4 / Core | [Cờ xem lại tùy chọn](core-review-policy.md) đã kiểm từ train đến JSON/HTML trên NSL và CICIDS. Chọn trên validation theo tải review; bật/tắt trên cùng model giữ nguyên ID, điểm, nhãn và số Alert; bundle cũ vẫn chạy. [Core NSL](core-nsl-reproduce.md), [Core CICIDS](core-cicids-reproduce.md) chạy được từ CSV đặc trưng trên CPU. | Hiệu quả ưu tiên review trên capture mới chưa xác nhận, raw SIMARGL và live traffic chưa tích hợp. Không bật mặc định nếu chưa có căn cứ vận hành. |
@@ -97,23 +97,11 @@ báo phép kiểm độ nhạy bỏ Attempted và hàng có vector đã thấy �
    chấm lại ba ngày cũ. Nếu đổi đặc trưng, model hoặc ngưỡng, đó là thử
    nghiệm mới: khóa lựa chọn từ train/validation và kiếm capture ngoài
    chưa dùng để xác nhận.
-3. **Chạy E1 CICIDS2017 đủ 7 mô hình × 5 seed, không dùng `--max-*-rows`.**
-   Split gốc đã chuẩn bị và đối chiếu digest có **925.918 dòng sau lọc và
-   bỏ trùng**: 555.550 train / 92.592 val / 277.776 test; đây là row split,
-   không phải 2.099.976 hàng improved hay toàn bộ các hàng nguồn. Dùng
-   môi trường đúng dependency theo repo và thư mục output mới. Ví dụ:
-
-   ```bash
-   OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \
-   python Framework/e1_matrix.py --cicids-2017 "$CIC_PREPARED" \
-     --out e1-cic-uncapped-v2 --max-epochs 30 --patience 5
-   ```
-
-   `CIC_PREPARED` là thư mục đầu vào đã chuẩn bị, không phải một file ZIP;
-   lại đối chiếu digest với manifest đã lưu. Kiểm thời gian/RAM và dự
-   trù riêng KNN, RF, SVM hiệu chỉnh và DNN trước khi chạy batch; nếu buộc
-   phải cap, gắn là pilot. Giữ count từng class, seed, train/inference
-   timing, cutoff và metric test theo [ma trận đề án](experiment-plan.md).
+3. **E1 CICIDS2017 đã hoàn tất 35/35 lượt**; xem [kết quả và cách chạy lại](e1-cic-uncapped.md).
+   Dùng toàn bộ 925.918 dòng của split đã chuẩn bị (555.550 train /
+   92.592 validation / 277.776 test). Cả 35 lượt đạt ngân sách báo giả
+   trên validation; **13/35 vượt 1% trên test**. Không dùng kết quả chia
+   theo dòng để thay kết quả giữ ngày/capture.
 4. **Giải quyết SIMARGL và phạm vi XAI.** [Đối chiếu dữ liệu](data-provenance-and-holdout.md)
    phân biệt archive public `LABEL` với nguồn sensor `ALERT` của bàn giao.
    Bản public prepared nhỏ không đại diện full-sensor; 40,26 triệu dòng

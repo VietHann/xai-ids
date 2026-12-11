@@ -19,7 +19,7 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 | P1: refactor runner | Đã kiểm trong luồng dựng lại NSL | [Core](core-nsl-reproduce.md): labels, validation riêng, không oversample ở chuẩn bị, FPR/FNR | Chạy hồi quy baseline P0 cùng artifact nếu cần chứng minh số cũ không đổi. |
 | P2: Stage 2 | Đã kiểm theo cấu hình E2 | [40 lượt E2](e2-matched-results.md), attack-only NSL/CICIDS; có đối chứng và ghi fallback | Tách kết luận oracle khỏi end-to-end; báo lớp hiếm, trường hợp k-Means SMOTE fallback và mã one-hot phân số. |
 | P3: runner hai tầng | Đã kiểm trên benchmark; demo chạy lại được | [40 lượt E3](e3-matched-results.md), [Core NSL](core-nsl-reproduce.md) | Chốt giao thức và cấu hình trước tập test mới. Không tuyên bố hai tầng thắng mặc định; LightGBM một tầng có macro-F1 cao hơn trong các split hiện có. |
-| P4 / E1: chọn Stage 1 | Một phần | [105 lượt pilot](e1-stage1-pilot.md) có cap; [35 lượt NSL đầy đủ](e1-nsl-full.md); [12 lượt CICIDS tách ngày](cicids-day-baselines.md); [SIMARGL public một baseline](simargl-forward-stage1.md) | E1 đầy đủ cho CICIDS/SIMARGL theo cùng giao thức hoặc chốt phạm vi khả thi với bên nghiệm thu; giữ seed, source, split, mức dừng và số mẫu từng lớp. |
+| P4 / E1: chọn Stage 1 | Một phần | [105 lượt pilot](e1-stage1-pilot.md) có cap; [35 lượt NSL đầy đủ](e1-nsl-full.md); [35 lượt CICIDS2017 không cắt dòng](e1-cic-uncapped.md); [12 lượt CICIDS tách ngày](cicids-day-baselines.md); [SIMARGL public một baseline](simargl-forward-stage1.md) | E1 đầy đủ cho SIMARGL theo nguồn đã xác minh và giao thức chốt trước hoặc chốt phạm vi khả thi với bên nghiệm thu; giữ seed, source, split, mức dừng và số mẫu từng lớp. |
 | P4 / E2–E4: đối sánh và review | Đã kiểm trong phạm vi NSL/CICIDS theo dòng; chuyển nguồn chưa đạt | [E2](e2-matched-results.md), [E3 theo ngân sách](e3-matched-results.md) và [E3 mặc định vs theo ngân sách](e3-native-vs-matched.md), [E4](e4-review-flag.md) và [quét ngưỡng](p4-threshold-audit.md) | Cờ review không hủy alert; kiểm tải review và recall trên nguồn mới. CICIDS chia dòng không thay cho split theo ngày/capture. |
 | P5 / E5: giải thích cảnh báo | Demo đã kiểm, chưa bao phủ yêu cầu đầy đủ | [NSL đủ 11.392 cảnh báo ở seed 42](e5-nsl-full.md) và [CICIDS đủ 25.827 cảnh báo ở seed 42 theo dòng](e5-cicids-full.md): TreeSHAP, TabNet Masks, LIME; [SIMARGL](simargl-stage1-xai.md): TreeSHAP tầng 1 theo phạm vi | Chưa kiểm tất cả alert theo ma trận. Đã kiểm [LIME tầng 1 tùy chọn trên NSL](nsl-stage1-lime.md) với fidelity còn thấp. Đã chạy [KernelSHAP tầng 2 offline](nsl-stage2-kernelshap.md) trên mẫu NSL; còn SHAP toàn cục theo lớp, phủ lớp dự đoán và xác nhận trên CICIDS. Không coi pilot là bao phủ đầy đủ P5 trong kế hoạch kỹ thuật. |
 | P6 / E6: chất lượng giải thích | Có thêm kiểm tra nhiều seed trên NSL/CICIDS; chưa nghiệm thu đầy đủ | [LIME trên hàng xóm thật, 5 seed mô hình](e6-real-neighbors.md); [NSL 20](e6-explanation-quality.md), [CICIDS 28](e6-cicids-pilot.md), [SIMARGL 18](simargl-stage1-xai.md) cảnh báo chọn có chủ đích | Đánh giá nhiều seed mô hình, theo từng loại với support, kiểm nhiễu/đối chứng giữ cấu trúc, độ ổn định, top features đối chiếu tài liệu và thời gian; không suy ra nhân quả. |
@@ -75,8 +75,9 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
   NSL đầy đủ. [Runner mới](e1-e2-run-identity.md) chặn nhập nhầm dataset;
   E2 kiểm cấu hình và hàm băm artifact trước khi resume, không sửa kết quả
   cũ. Chưa nâng hợp đồng kiểm receipt cho các lệnh downstream E3–E6.
-  E1 CICIDS2017 đủ 7 mô hình × 5 seed trên split chuẩn bị 925.918 dòng
-  vẫn chưa chạy; bộ SIMARGL public đã dùng không phải bộ sensor bàn giao.
+  [E1 CICIDS2017 đủ 7 mô hình × 5 seed](e1-cic-uncapped.md) trên split
+  chuẩn bị 925.918 dòng; 13/35 lượt vượt 1% FPR test dù đều đạt ở validation.
+  Bộ SIMARGL public đã dùng không phải bộ sensor bàn giao.
 - **E4/Core:** đã tích hợp [cờ xem lại tùy chọn](core-review-policy.md).
   Audit độc lập tái tính điểm cắt từ validation cho từng bundle; bật/tắt
   trên cùng model không đổi nhãn, điểm hay ID cảnh báo. Giữ đánh giá hiệu
