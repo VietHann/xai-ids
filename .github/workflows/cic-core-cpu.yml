@@ -22,12 +22,12 @@ jobs:
         run: |
           echo "RUN=$RUNNER_TEMP/cic-run" >> "$GITHUB_ENV"
           echo "RAW=$RUNNER_TEMP/cic-data" >> "$GITHUB_ENV"
-      - name: Download original CIC benchmark archive
+      - name: Download CIC benchmark archive from documented mirror
         run: |
           set -euo pipefail
           mkdir -p "$RAW" "$RUN/aggregate"
-          curl --fail --location --retry 3 --max-time 900 'https://205.174.165.80/CICDataset/CIC-IDS-2017/Dataset/MachineLearningCSV.zip' -o "$RUN/source.zip"
-          sha256sum "$RUN/source.zip"
+          curl --fail --location --retry 3 --max-time 900 'https://huggingface.co/datasets/bencorn/CICIDS2017/resolve/main/MachineLearningCSV.zip' -o "$RUN/source.zip"
+          sha256sum "$RUN/source.zip" | tee "$RUN/aggregate/archive-sha256.txt"
           python - <<'PY'
           import os, zipfile, hashlib, json
           from pathlib import Path
