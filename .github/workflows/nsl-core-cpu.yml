@@ -1,0 +1,114 @@
+name: NSL-KDD CPU reproduction
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nsl-core-cpu.yml'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      RUN: ${{ runner.temp }}/nsl-run
+      NSL_TRAIN: ${{ runner.temp }}/nsl-data/KDDTrain+.txt
+      NSL_TEST: ${{ runner.temp }}/nsl-data/KDDTest+.txt
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Obtain original benchmark files from upstream mirror
+        run: |
+          set -euo pipefail
+          mkdir -p "$(dirname "$NSL_TRAIN")" "$RUN"
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTrain%2B.txt' -o "$NSL_TRAIN"
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTest%2B.txt' -o "$NSL_TEST"
+          python - <<'PY'
+          import csv, os, hashlib
+          for key, expected in [('NSL_TRAIN',125973),('NSL_TEST',22544)]:
+              path = os.environ[key]
+              with open(path, newline='') as f:
+                  rows = list(csv.reader(f))
+              assert len(rows) == expected and all(len(r)==43 for r in rows), key
+              with open(path,'rb') as f:
+                  print(key, expected, hashlib.file_digest(f,'sha256').hexdigest())
+          PY
+      - name: Install CPU runtime
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1
+          python -m pip install -r requirements-core.txt pytest
+      - name: Run targeted tests
+        run: python -m pytest -q tests/test_matrix_identity.py tests/test_core_review_policy.py
+      - name: Train and evaluate
+        run: |
+          python Framework/nsl_core.py train --train-file "$NSL_TRAIN" --test-file "$NSL_TEST" --out "$RUN/bundle" --seed 42 --threads 2
+      - name: Run mixed and clear demos
+        run: |
+          python - <<'PYCODE'
+          import csv
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          import numpy as np
+          
+          sys.path.insert(0, str(Path("Framework").resolve()))
+          from nsl_csv_transform import RAW_COLUMNS
+          
+          root = Path(os.environ["RUN"])
+          source = Path(os.environ["NSL_TEST"])
+          bundle = root / "bundle"
+          report = json.loads((bundle / "bundle.json").read_text())
+          with source.open("rb") as src:
+              if hashlib.file_digest(src, "sha256").hexdigest() != report["source_sha256"]["test"]:
+                  raise SystemExit("Benchmark test file does not match bundle")
+          stage = bundle / "experiment" / "nsl-kdd" / "stage1" / f"seed{report['seed']}"
+          gate = json.loads((stage / "threshold.json").read_text())["threshold"]
+          p = np.load(stage / "p_attack_test.npy", allow_pickle=False)
+          with source.open(encoding="utf-8", newline="") as src:
+              rows = list(csv.reader(src))
+          if p.shape != (len(rows),) or any(len(row) != len(RAW_COLUMNS) + 2 for row in rows):
+              raise SystemExit("Benchmark rows do not match the NSL schema or cached scores")
+          yes, no = np.flatnonzero(p >= gate)[:2], np.flatnonzero(p < gate)[:2]
+          if len(yes) != 2 or len(no) != 2:
+              raise SystemExit("Not enough rows to demonstrate both paths")
+          for name, ids in (("mixed", sorted([*yes, *no])), ("clear", no)):
+              with (root / f"{name}.csv").open("x", encoding="utf-8", newline="") as dst:
+                  writer = csv.writer(dst)
+                  writer.writerow(RAW_COLUMNS)
+                  writer.writerows(rows[i][:-2] for i in ids)
+          PYCODE
+          
+          for case in mixed clear; do
+            python Framework/nsl_core.py detect-and-explain \
+              --bundle "$RUN/bundle" --input-csv "$RUN/$case.csv" \
+              --out-json "$RUN/$case.json" --out-html "$RUN/$case.html" --max-explained 2
+          done
+      - name: Verify demo counts and export aggregate results
+        run: |
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          root = Path(os.environ['RUN'])
+          out = root / 'aggregate'
+          out.mkdir()
+          result = {}
+          for name, expected in [('mixed',(4,2,2)),('clear',(2,0,0))]:
+              data = json.loads((root / (name+'.json')).read_text())
+              counts = data['counts']
+              assert tuple(counts[k] for k in ('rows','alerts','explained')) == expected
+              assert (root / (name+'.html')).stat().st_size > 0
+              result[name] = counts
+          (out/'demo-counts.json').write_text(json.dumps(result,indent=2))
+          shutil.copyfile(root/'bundle'/'evaluation.json',out/'evaluation.json')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nsl-core-aggregate
+          path: ${{ env.RUN }}/aggregate/
+          if-no-files-found: error
