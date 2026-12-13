@@ -139,7 +139,8 @@ def xai_tables(root, out):
                 or coverage["aggregate_alerts"] != sum(detail_explained.values())):
             raise ValueError(f"E5 full coverage does not reconcile: {dataset}")
         classes = list(details[0]["per_class_test"])
-        metrics = report["across_seed_summary"]["per_class_test"]
+        across = report["across_seed_summary"]
+        metrics = across["per_class_test"]
         class_metric_rows = {label: [] for label in classes}
         for detail in details:
             matrix = np.asarray(detail["test_confusion_matrix"], dtype=np.int64)
@@ -175,8 +176,22 @@ def xai_tables(root, out):
                 "lime_r2_missing": detail["lime_r2_na"],
                 "max_treeshap_additivity_error": detail["max_treeshap_additivity_error"],
             })
+        for section, fields in (("stage1_gate_test", ("fpr", "fnr")),
+                                ("end_to_end_test", ("multiclass_macro_f1", "multiclass_mcc"))):
+            for field in fields:
+                values = np.asarray([row[section][field] for row in details], dtype=float)
+                summary = across[section][field]
+                if (not np.isclose(values.mean(), summary["mean"], rtol=1e-9, atol=1e-12)
+                        or not np.isclose(values.std(ddof=1), summary["sample_sd"], rtol=1e-8, atol=1e-12)):
+                    raise ValueError(f"E5 across-seed summary mismatch: {dataset}/{section}/{field}")
+        if (not report["all_lime_r2_finite"] or any(row["lime_r2_na"] for row in details)
+                or not np.isclose(max(row["max_treeshap_additivity_error"] for row in details),
+                                  report["max_shap_additivity_error"], rtol=1e-9, atol=1e-15)):
+            raise ValueError(f"E5 XAI validity summary mismatch: {dataset}")
         for label in classes:
             per_seed = class_metric_rows[label]
+            if len({r["support"] for r in per_seed}) != 1:
+                raise ValueError(f"E5 class support changes across seeds: {dataset}/{label}")
             for key in ("precision", "recall", "f1"):
                 values = np.asarray([r[key] for r in per_seed], dtype=float)
                 stat = metrics[label][key]
@@ -184,6 +199,12 @@ def xai_tables(root, out):
                         and np.isclose(values.std(ddof=1), stat["sample_sd"], rtol=1e-8, atol=1e-12)):
                     raise ValueError(f"E5 per-class summary mismatch: {dataset}/{label}/{key}")
             missed = [r["missed_at_gate"] for r in per_seed]
+            if missed[0] is not None:
+                values = np.asarray(missed, dtype=float)
+                stat = metrics[label]["missed_at_gate"]
+                if (not np.isclose(values.mean(), stat["mean"], rtol=1e-9, atol=1e-12)
+                        or not np.isclose(values.std(ddof=1), stat["sample_sd"], rtol=1e-8, atol=1e-12)):
+                    raise ValueError(f"E5 gate-miss summary mismatch: {dataset}/{label}")
             e5_class_rows.append({
                 "dataset": dataset, "class": label, "support": per_seed[0]["support"],
                 "precision_mean": metrics[label]["precision"]["mean"],
@@ -201,6 +222,13 @@ def xai_tables(root, out):
         if (report["dataset"] != E5_DATASET_NAMES[dataset] or report["seeds"] != expected_seeds
                 or report["seed_count"] != len(SEEDS)):
             raise ValueError(f"E5 Stage 1 seed inventory mismatch: {dataset}")
+        explained = report["explained_alerts"]
+        global_by_class = report["global_routed_alerts_by_true_class"]
+        if set(explained) != set(global_by_class) or any(
+            global_by_class[label]["routed_support"] > explained[label]["support"]
+            for label in explained
+        ):
+            raise ValueError(f"E5 Stage 1 routed support exceeds true-class support: {dataset}")
         e5_stage1_rows.append({
             "dataset": dataset, "model": report["model"], "seed_count": report["seed_count"],
             "input_rows": report["input_rows"],
@@ -214,7 +242,11 @@ def xai_tables(root, out):
             "tree_shap_ms_per_alert_sd": report["tree_shap_ms_per_alert"]["sd"],
             "max_additivity_error": report["max_additivity_error"],
         })
-        for label, result in report["global_routed_alerts_by_true_class"].items():
+        for label, result in global_by_class.items():
+            ranks = [item["rank_seed42"] for item in result["ranking"]]
+            features = [item["feature"] for item in result["ranking"]]
+            if len(set(ranks)) != len(ranks) or len(set(features)) != len(features):
+                raise ValueError(f"Duplicate E5 Stage 1 feature ranking: {dataset}/{label}")
             for rank in result["ranking"]:
                 shap_rows.append({
                     "dataset": dataset, "true_class": label,
