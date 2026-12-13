@@ -7,6 +7,12 @@ Nguồn bàn giao là thư mục `X-IDS/` tại commit
 giao có quyền truy cập riêng, repo chính công khai. Bản sao local được loại
 khỏi Git bằng `.git/info/exclude`.
 
+Đã kiểm tra trực tiếp danh sách thư mục Drive bàn giao ngày 14/12/2026; có
+đúng năm tài liệu nêu trên (`Tai_Lieu_Ban_Giao_XAI_NIDS.docx`,
+`ThachTuanCuong_Decuong.pdf`, `TWO_STAGE_PLAN.md`, `XAI-IDS.pdf`,
+`XI2S-IDS.pdf`). Không thấy log P0 từng seed, bảng kết quả chi tiết, archive
+sensor hay checkpoint. Repo Git bàn giao cũng không chứa các artifact đó.
+
 ## Phạm vi theo tài liệu gốc
 
 - Đề cương, trang PDF 7–10, đặt phạm vi ba bộ dữ liệu, LightGBM nhị phân,

@@ -35,7 +35,7 @@
 
 ## 3. Cách kiểm và chạy lại từ máy khác
 
-Tất cả lệnh dưới đây chạy **từ gốc checkout**. Git có code, test, manifest và báo cáo tổng hợp; không có gói đủ ba dataset, checkpoint tin cậy, điểm từng flow hay toàn bộ báo cáo từng alert. Trong Drive đã rà soát 5 tài liệu, không xác nhận được bộ sensor hoặc log P0. Dùng nguồn hợp lệ, ghi version/hash/split và tạo artifact ở thư mục riêng. Không đẩy raw data, pickle/model, file theo dòng, ID hay tài liệu riêng lên GitHub.
+Tất cả lệnh dưới đây chạy **từ gốc checkout**. Git có code, test, manifest và báo cáo tổng hợp; không có gói đủ ba dataset, checkpoint tin cậy, điểm từng flow hay toàn bộ báo cáo từng alert. Đã kiểm tra trực tiếp danh sách thư mục Drive bàn giao: có đúng năm tài liệu được liệt kê trong [chỉ mục](handoff-original-index.md), không thấy log P0 từng seed, bảng kết quả chi tiết, archive sensor hay checkpoint; cây Git bàn giao cũng không chứa các artifact đó. Dùng nguồn hợp lệ, ghi version/hash/split và tạo artifact ở thư mục riêng. Không đẩy raw data, pickle/model, file theo dòng, ID hay tài liệu riêng lên GitHub.
 
 **Bước nhanh, không train hoặc tải data:** kiểm bản checkout và hai kết quả hay bị nhầm là còn dở:
 
