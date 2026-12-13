@@ -302,13 +302,13 @@ def draw_e1(frame, out):
     for ax, (dataset, data) in zip(axes, frame.groupby("dataset", sort=True)):
         means = data.groupby("model", sort=True)[["test_fpr", "test_fnr"]].mean()
         for model, row in means.iterrows():
-            ax.scatter(row.test_fpr, row.test_fnr)
-            ax.annotate(model, (row.test_fpr, row.test_fnr), xytext=(4, 3),
-                        textcoords="offset points", fontsize=8)
+            ax.scatter(row.test_fpr, row.test_fnr, label=model)
         ax.set(title=dataset, xlabel="Test FPR", ylabel="Test FNR")
         ax.xaxis.set_major_formatter(PercentFormatter(1))
         ax.yaxis.set_major_formatter(PercentFormatter(1))
         ax.grid(alpha=.25)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=len(labels), title="Model")
     fig.suptitle("E1 · test FPR/FNR means over five seeds · threshold selected on validation")
     fig.savefig(out / "e1-test-fpr-fnr.png", dpi=170)
     plt.close(fig)
