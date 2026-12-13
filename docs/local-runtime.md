@@ -1,6 +1,6 @@
 # Chạy XAI-IDS trên máy local
 
-Máy kiểm tra ngày 13/12/2026 chạy macOS 26.7.3 trên Intel Core i5-1038NG7, 4 lõi vật lý, 8 luồng, RAM 16 GiB, Intel Iris Plus và khoảng 206 GiB ổ đĩa trống. Docker context Kiri chạy Linux amd64 trên máy này với 2 vCPU và khoảng 7,84 GiB RAM. Docker chạy mô hình trên CPU với Python 3.12 và PyTorch CPU 2.14.1. Bản PyTorch đã ghim thiếu wheel native cho macOS Intel.
+Máy kiểm tra ngày 13/12/2026 chạy macOS 26.7.3 trên Intel Core i5-1038NG7, 4 lõi vật lý, 8 luồng, RAM 16 GiB, Intel Iris Plus và khoảng 190 GiB ổ đĩa trống. Docker context Kiri chạy Linux amd64 trên máy này với 2 vCPU và khoảng 7,84 GiB RAM. Docker chạy mô hình trên CPU với Python 3.12 và PyTorch CPU 2.14.1. Bản PyTorch đã ghim thiếu wheel native cho macOS Intel.
 
 Kiểm tra lại ngày 14/12/2026: Docker context `kiri`, container Python **3.12.16**, PyTorch `2.14.1+cpu`, `torch.cuda.is_available() == False`; GPU Intel Iris Plus không dùng CUDA. Python có sẵn trên macOS là 3.9.6, không dùng làm môi trường chạy nghiên cứu.
 
