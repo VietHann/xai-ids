@@ -13,7 +13,7 @@ import pandas as pd
 
 from All_models import load_dataset_meta
 from e3_matched_fpr import validated_probs
-from e5_explain_alerts import atomic_write, validate_stage1_schema
+from e5_explain_alerts import atomic_write, shap_margin_parts, validate_stage1_schema
 from e6_explanation_audit import (compact_rows, dataset_groups, expand_rows, group_magnitudes,
                                   jaccard, lime_weight, sample_routed, top_groups)
 from e6_real_neighbors import (gate_ids, in_training, nearest, score_surrogate, source_fingerprints,
@@ -37,6 +37,7 @@ def summarize(records):
 def audit(a):
     from lime.lime_tabular import LimeTabularExplainer
     import joblib
+    import shap
     import torch
 
     torch.set_num_threads(1)
@@ -122,6 +123,20 @@ def audit(a):
             raise ValueError("Reloaded Stage 1 model scores disagree with recorded test scores")
         neighbor_probs = predict(compact_pool[neighbor_idx.reshape(-1)]).reshape(len(anchors), a.neighbors, 2)[:, :, 1]
 
+        shap_started = perf_counter()
+        with warnings.catch_warnings(record=True) as shap_caught:
+            warnings.simplefilter("always")
+            tree = shap.TreeExplainer(model.booster_, model_output="raw", feature_perturbation="tree_path_dependent")
+            shap_values = tree.shap_values(pd.DataFrame(anchors, columns=cols), check_additivity=True)
+            shap_weights, _, _, shap_error = shap_margin_parts(
+                shap_values, tree.expected_value,
+                model.booster_.predict(pd.DataFrame(anchors, columns=cols), raw_score=True), len(cols))
+        shap_warning_counts = defaultdict(int)
+        for warning in shap_caught:
+            shap_warning_counts[type(warning.message).__name__] += 1
+        shap_elapsed_ms = (perf_counter() - shap_started) * 1000
+        shap_rankings = [top_groups(group_magnitudes(row, groups), a.top_k) for row in shap_weights]
+
         variant = "grouped" if cat else "standard"
         explainers = {ls: LimeTabularExplainer(
             compact_background, feature_names=group_names if cat else cols,
@@ -150,7 +165,8 @@ def audit(a):
                 ranking = top_groups(contributions, a.top_k)
                 ranks.append(ranking)
                 measured = score_surrogate(local_fit, neighbor_probs[i], anchor_fit, anchor_probs[i])
-                measured.update(synthetic_fit_r2=float(explanation.score), latency_ms=latency)
+                measured.update(synthetic_fit_r2=float(explanation.score), latency_ms=latency,
+                                tree_shap_agreement_jaccard=jaccard(ranking, shap_rankings[i]))
                 vals.append(measured)
             rec = {key: float(np.mean([v[key] for v in vals])) for key in vals[0]}
             records.append(rec)
@@ -166,6 +182,9 @@ def audit(a):
             "method": f"stage1_lime_{variant}",
             "overall": summarize(records),
             "by_true_class": {name: summarize(items) for name, items in per_class.items()},
+            "tree_shap_ms_per_anchor": shap_elapsed_ms / len(anchors),
+            "max_treeshap_additivity_error": float(shap_error.max()),
+            "treeshap_warning_counts": dict(shap_warning_counts),
             "within_model_lime_seed_topk_jaccard": {"n": len(stability), "mean": float(np.mean(stability))},
             "cross_model_seed_topk_jaccard": {"n": len(cross_seed), "mean": float(np.mean(cross_seed)) if cross_seed else None},
             "warning_counts": dict(warnings_by_type),
