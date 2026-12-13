@@ -20,10 +20,11 @@
 
 [Kiểm tương thích CICIDS 2017→2018](cicids-cross-version-preflight.md): không dùng checkpoint 15 cột để chấm 2018. [Phép chuyển nguồn improved 7 đặc trưng](cicids-improved-transfer-full.md) đã chấm đủ 10 ngày, 63.195.145 dòng, FPR 0,0345%, FNR 97,0894%; không cần chạy lại để đóng mốc này.
 
-## Tiếp quản trên GitHub Actions — 11/12/2026
+## Kiểm chứng lịch sử và môi trường local
 
-- NSL-KDD: [tái lập CPU độc lập seed 42 thành công](results/core-nsl-hosted-cpu.md), 12 targeted tests, test macro-F1 0,62367; FPR test 8,44% vượt ngân sách validation. Chưa xác nhận hash nguồn gốc với bản bàn giao.
-- CICIDS-2017: [workflow CPU](../.github/workflows/cic-core-cpu.yml) lượt đầu lỗi SSL nguồn tải; đổi sang mirror HTTPS bencorn/CICIDS2017, lưu checksum ZIP và từng CSV. Chưa xác nhận lượt mới thành công hoặc đồng nhất byte với nguồn bàn giao.
+- Môi trường hiện tại dùng [Docker CPU trên máy local](local-runtime.md). Bốn workflow train/test/Kaggle cũ đã được gỡ khỏi cây mã nguồn.
+- NSL-KDD có [bằng chứng tái lập CPU độc lập seed 42 ngày 11/12/2026](results/core-nsl-hosted-cpu.md), 12 targeted tests, test macro-F1 0,62367 và FPR test 8,44%. Hai file local khớp SHA-256 lượt đó. Chưa xác nhận hash với bản bàn giao gốc.
+- CICIDS-2017: [lượt hosted cuối ngày 12/12/2026](https://github.com/VietHann/xai-ids/actions/runs/48915794954) dừng tại bước Kaggle tải dữ liệu với HTTP 403. Việc tái lập độc lập chuyển sang local và cần xác minh trước tám CSV nguồn.
 - SIMARGL: còn 35 lượt E1 chính; cần xác nhận nguồn và ý nghĩa nhãn ALERT/LABEL trước khi chạy, không thay thế âm thầm.
 - E2 downstream: kiểm receipt và hash dữ liệu/model trước replay; thêm regression tests nếu phát hiện thiếu.
 - E5/E6: hoàn thiện coverage theo tầng, lớp, seed; báo fidelity, stability, agreement, latency và lỗi, đối chiếu baseline. Không coi LIME hoặc attention là giải thích nhân quả.

@@ -1,4 +1,4 @@
-# Runtime for the NSL-KDD CLI only. Install CPU torch==2.14.1 separately.
+# Offline Core runtime for NSL-KDD and CICIDS-2017. Install CPU torch==2.14.1 separately.
 numpy==1.26.4
 pandas==2.2.3
 scikit-learn==1.5.2

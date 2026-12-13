@@ -1,0 +1,59 @@
+# Chạy XAI-IDS trên máy local
+
+Máy kiểm tra ngày 13/12/2026 chạy macOS 26.7.3 trên Intel Core i5-1038NG7, 4 lõi vật lý, 8 luồng, RAM 16 GiB, Intel Iris Plus và khoảng 206 GiB ổ đĩa trống. Docker context Kiri chạy Linux amd64 trên máy này với 2 vCPU và khoảng 7,84 GiB RAM. Docker chạy mô hình trên CPU với Python 3.12 và PyTorch CPU 2.14.1. Bản PyTorch đã ghim thiếu wheel native cho macOS Intel.
+
+Image `core` dùng cho test, hai CLI Core và các phép đo XAI. Image `benchmark` bổ sung TensorFlow CPU 2.16.2 cho MLP và DNN của E1. Image chứa dependency, còn mã nguồn được gắn vào lúc chạy. Các phiên bản trực tiếp của Core được ghim, các phụ thuộc gián tiếp được giải tại lúc build. Có thể lưu `pip freeze` và image ID cùng manifest của một lượt nghiên cứu.
+
+```sh
+scripts/local.sh build core
+scripts/local.sh run python -m pip check
+scripts/local.sh run python -m pytest -q -p no:cacheprovider
+
+# Chỉ cần cho E1 có MLP hoặc DNN
+scripts/local.sh build benchmark
+XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python Framework/e1_matrix.py --help
+```
+
+| Đường dẫn trong container | Thư mục trên máy | Quyền trong container |
+|---|---|---|
+| `/workspace` | Checkout repo | Chỉ đọc |
+| `/data` | `.local/data` hoặc `XAI_DATA_DIR` | Chỉ đọc |
+| `/work` | `.local/runs` hoặc `XAI_WORK_DIR` | Ghi kết quả và cache của thực nghiệm |
+
+`.local/` được Git bỏ qua. Container dùng UID/GID của người chạy và tắt mạng khi test hoặc chạy nghiên cứu. Wrapper mặc định 2 CPU và 7 GiB bộ nhớ. Có thể chỉnh `XAI_THREADS` và `XAI_MEMORY` theo tài nguyên Docker. Nếu gọi CLI với `--threads`, đặt giá trị tương ứng với wrapper. Trên Kiri hiện tại, chạy một job train tại một thời điểm và dùng `--workers 1 --threads-per-worker 2` khi phải chạy mới E2. Giữ batch size và ngân sách cập nhật đã định nghĩa trong protocol.
+
+## Kiểm nguồn và chạy demo NSL-KDD
+
+Trang UNB xác định hai file tập đầy đủ và ghi rằng nguồn tải trực tiếp đã dừng. Script dùng bản mirror ghim theo commit, ưu tiên file gốc đã có và xác minh SHA-256 của cả hai file theo lượt CPU trước. Script kiểm thêm 125.973 dòng train, 22.544 dòng test và 43 trường mỗi dòng. Chạy lại lệnh sẽ xác minh file đang có. [Mirror ghim](https://github.com/defcom17/NSL_KDD/tree/27bbbdf5c5cccf9970b8b6037a0f19dc09c5a0a9) · [SHA-256 lượt trước](results/core-nsl-hosted-cpu.md)
+
+Trích dẫn dữ liệu ISCX NSL-KDD, University of New Brunswick (2009) và M. Tavallaee, E. Bagheri, W. Lu, A. Ghorbani, *A Detailed Analysis of the KDD CUP 99 Data Set*, CISDA 2009. [Trang dữ liệu UNB](https://www.unb.ca/cic/datasets/nsl.html)
+
+```sh
+python3 scripts/acquire_nsl.py
+scripts/local.sh run python Framework/nsl_core.py train \
+  --train-file '/data/nsl-kdd/KDDTrain+.txt' \
+  --test-file '/data/nsl-kdd/KDDTest+.txt' \
+  --out /work/nsl-seed42 --seed 42 --threads 2
+
+scripts/local.sh run python scripts/nsl_demo.py \
+  --bundle /work/nsl-seed42 --test-file '/data/nsl-kdd/KDDTest+.txt' \
+  --out /work/nsl-seed42-demo --threads 2
+```
+
+Lệnh demo đối chiếu hash file test và bundle, lấy hai dòng thật qua cổng và hai dòng dưới ngưỡng từ điểm đã lưu, rồi bỏ nhãn/difficulty trước inference. Nó xác minh ca `mixed` có 4 dòng, 2 cảnh báo và 2 giải thích, và ca `clear` có 2 dòng, 0 cảnh báo và 0 lượt gọi tầng 2. Bộ mẫu cố ý cân bằng hai nhánh; chỉ dùng để kiểm chức năng. Nếu đã có bundle hợp lệ, chạy lệnh demo trực tiếp với đường dẫn bundle đó. Dùng thư mục demo mới để giữ bản kết quả trước.
+
+CICIDS-2017 dùng `Framework/cic_core.py train --raw-dir /data/cicids-2017` trong cùng image Core sau khi đối chiếu đủ tám file CSV nguồn. Lệnh infer và schema trong [runbook CICIDS](core-cicids-reproduce.md).
+
+## Giữ kết quả giữa các đợt chạy
+
+- Lưu `bundle.json`, `evaluation.json`, log, checksum đầu vào, commit, image ID và `pip freeze` cùng kết quả. Bundle chỉ load được từ các artifact còn khớp manifest; giữ cả thư mục khi di chuyển bundle tin cậy sang thư mục mới.
+- E1 dùng lại kết quả hoàn tất theo model/seed khi manifest khớp. E2 dùng lại lượt có receipt hợp lệ. E5 dùng checkpoint theo shard. Đọc chính sách phục hồi của runner trước khi nối một output cũ. [Danh tính E1/E2](e1-e2-run-identity.md) · [E5 đầy đủ trên NSL](e5-nsl-full.md)
+- Dùng duy nhất một launcher trên cùng thư mục thực nghiệm. Chỉ chạy lại hàng cần bằng chứng mới. Các kết quả lịch sử đã công bố vẫn ở `docs/results/`, còn dữ liệu thô, checkpoint, điểm từng dòng và mẫu demo lưu local.
+
+Ví dụ lệnh E1 cho một split NSL đã chuẩn bị, khi cần một lần đánh giá mới theo recipe full dữ liệu. `--out` là đường dẫn riêng của ma trận.
+
+```sh
+XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python Framework/e1_matrix.py \
+  --nsl-kdd /work/nsl-seed42/prepared --out /work/e1-nsl-local \
+  --max-fpr 0.01 --max-epochs 30 --patience 5
+```

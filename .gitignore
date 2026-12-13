@@ -10,6 +10,7 @@ __pycache__/
 env/
 venv/
 .venv/
+.local/
 
 # Pickled datasets & intermediate outputs
 *.pkl

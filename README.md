@@ -12,13 +12,14 @@ This repository implements and benchmarks **Explainable AI (SHAP, LIME, and Xpli
 
 ## 1. Environment Setup
 
- Requires **Python 3.10+**. On macOS, LightGBM needs OpenMP: `brew install libomp` (Apple Silicon terminal running under Rosetta: `arch -arm64 brew install libomp`). The runner refuses to substitute another model if LightGBM cannot load, unless `--allow-lgbm-fallback` is passed (results are then saved as `hgb_fallback`).
+Use the [local Linux CPU runtime](docs/local-runtime.md) for the current research and Core demo. On the Intel Mac, Docker supplies Python 3.12, PyTorch CPU and OpenMP. The benchmark target adds TensorFlow for E1 MLP and DNN.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+scripts/local.sh build core
+scripts/local.sh run python -m pytest -q -p no:cacheprovider
 ```
+
+The older single-stage and notebook examples below assume an existing writable Python environment. For a local container run, use `/data` for original inputs and `/work` for prepared splits and outputs. See the [local instructions](docs/local-runtime.md) for the full train and demo commands. The model runner reports `hgb_fallback` only when that alternative is explicitly enabled.
 
 ---
 
