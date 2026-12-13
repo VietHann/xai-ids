@@ -7,7 +7,7 @@ chính cảnh báo đang giải thích. Phép kiểm này chỉ đo độ trung 
 của giải thích Stage 2, không đo phát hiện xâm nhập, nguyên nhân hay khả năng
 giảm báo giả.
 
-**Kết luận cho demo:** trên mẫu phân tầng này, LIME thường có sai số lớn
+**Kết luận Stage 2 cho demo:** trên mẫu phân tầng này, LIME thường có sai số lớn
 hơn đối chứng hằng ở cả năm seed model trên cả hai tập. Gộp nhóm one-hot
 giảm MAE trung bình ở NSL nhưng chưa vượt đối chứng. Vì vậy không dùng
 điểm LIME thay xác suất TabNet, không diễn giải nó như nguyên nhân; cho
@@ -120,6 +120,91 @@ thích một dòng, CPU một thread, không bao gồm load/đọc dữ liệu, 
 | nsl-kdd / grouped | DoS: -0,069 ; Normal: -0,176 ; Probe: -0,095 ; R2L: -0,191 ; U2R: 0,249 |
 | nsl-kdd / standard | DoS: -0,155 ; Normal: -0,225 ; Probe: -0,119 ; R2L: -0,222 ; U2R: 0,226 |
 | cicids-2017 / standard | BENIGN: -0,235 ; Bot: -0,297 ; Brute Force: -0,465 ; DoS/DDoS: -0,492 ; Infiltration: 0,198 ; PortScan: -0,367 ; Web Attack: -0,542 |
+
+### E6 bổ sung: Stage 1 LIME trên neighbor thật
+
+Phép đo bổ sung này giải thích `P(Attack)` của LightGBM Stage 1. Nó dùng
+cùng seed-42 gate cố định để chọn alert test và chọn validation neighbor,
+nhưng đánh giá riêng từng model seed 42–46. Mỗi lớp thật lấy tối đa 30 alert
+đã qua gate: **150 NSL** (30 mỗi lớp) và **191 CICIDS** (Infiltration chỉ có
+11). Mỗi alert có 24 vector validation thật gần nhất và 512 vector train thật
+làm background. LIME dùng 3 seed (42–44), 500 perturbation, top-5; NSL gộp
+nhóm one-hot khi fit.
+
+Fidelity là MAE giữa surrogate LIME và `P(Attack)` của đúng Stage 1 model
+trên 24 neighbor thật, so với đối chứng hằng bằng `P(Attack)` tại anchor.
+LIME cũng được so top-5 theo trị tuyệt đối với TreeSHAP trên **raw margin**;
+Jaccard chỉ là mức trùng thứ hạng, không nói hai phương pháp giải thích cùng
+một đại lượng. TreeSHAP được kiểm additivity; sai số lớn nhất dưới
+`7e-14`. Latency LIME và TreeSHAP được đo riêng trên CPU.
+
+| Dataset / LIME | LIME MAE | Hằng tại anchor | Lợi thế MAE | TreeSHAP Jaccard | Jaccard giữa seed LIME | LIME ms/alert | TreeSHAP ms/alert |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| NSL-KDD / grouped | 0,2436 ± 0,0000 | 0,4002 ± 0,0000 | **+0,1566 ± 0,0000** | 0,258 | 0,326 | 229,9 ± 5,0 | 1,72 ± 0,04 |
+| CICIDS-2017 / standard | 0,6304 ± 0,0050 | 0,2123 ± 0,0027 | **−0,4181 ± 0,0067** | 0,273 | 0,368 | 84,5 ± 5,9 | 1,97 ± 0,13 |
+
+Giá trị là trung bình ± sample SD qua năm model seed; SD bằng 0 ở NSL fidelity
+vì năm seed cho cùng score và giải thích trên các anchor này. Jaccard giữa
+model seed trung bình **1,000** ở NSL và **0,674** ở CICIDS (4 seed khác
+seed 42 được so với những seed trước). NSL LIME vượt đối chứng hằng aggregate;
+CICIDS kém đối chứng rõ rệt ở cả năm seed. R² fit trên perturbation LIME chỉ
+0,308 ở NSL và 0,085 ở CICIDS; đây không thay MAE trên neighbor thật.
+
+| Dataset / true class | Anchor support | Lợi thế MAE LIME |
+|---|---:|---:|
+| NSL / DoS | 30 | −0,0665 |
+| NSL / Normal (false alert) | 30 | +0,3241 |
+| NSL / Probe | 30 | +0,0579 |
+| NSL / R2L | 30 | +0,3889 |
+| NSL / U2R | 30 | +0,0787 |
+| CICIDS / BENIGN (false alert) | 30 | −0,1295 |
+| CICIDS / Bot | 30 | −0,1098 |
+| CICIDS / Brute Force | 30 | −0,7418 |
+| CICIDS / DoS/DDoS | 30 | −0,8102 |
+| CICIDS / Infiltration | 11 | −0,3412 |
+| CICIDS / PortScan | 30 | −0,8491 |
+| CICIDS / Web Attack | 30 | +0,1033 |
+
+Lợi thế lớp là trung bình qua model seed; alert Normal/BENIGN là false alert
+được giải thích ở binary gate, không phải attack subtype đúng. Nhóm Web
+Attack có lợi thế dương nhưng support 30; Infiltration chỉ 11. Không dùng
+các ngoại lệ nhỏ làm kết luận tổng quát.
+
+Artifact theo từng model seed, bundle/model/threshold/score hashes, support,
+source hashes, thời gian và cảnh báo:
+[NSL](results/e6-stage1-real-neighbors-nsl.json) ·
+[CICIDS](results/e6-stage1-real-neighbors-cicids.json). Bảng/hình được tái
+tạo bởi `Framework/report_research.py` với hai cờ `--e6-stage1-nsl` và
+`--e6-stage1-cicids`.
+
+Tái chạy trên bundles Core đã kiểm receipt, từ gốc repo:
+
+```sh
+scripts/local.sh run python Framework/e6_stage1_real_neighbors.py \
+  --dataset nsl-kdd --prepared-dir /work/nsl-seed42/prepared \
+  --stage1-dir /work/nsl-seed42/experiment/nsl-kdd/stage1/seed42 \
+  --core-bundles-root /work --out /work/e6-stage1-real-neighbors-nsl.json
+scripts/local.sh run python Framework/e6_stage1_real_neighbors.py \
+  --dataset cicids-2017 --prepared-dir /work/cic-seed42/prepared \
+  --stage1-dir /work/cic-seed42/experiment/cicids-2017/stage1/seed42 \
+  --core-bundles-root /work --out /work/e6-stage1-real-neighbors-cicids.json
+```
+
+Mặc định khóa năm model seed, ba LIME seed, 30 alert/lớp tối đa, 24 neighbor,
+512 train background, 500 perturbation và top-5. Muốn dùng dữ liệu khác, tạo
+bundle mới riêng và ghi nhận đó là lần chạy mới; không ghi đè kết quả đã công bố.
+
+Kiểm vector đầu vào chính xác ghi nhận **0/150** anchor và **3/1.296**
+neighbor khác nhau của NSL từng có trong train; CICIDS là **6/191** anchor
+và **104/1.632** neighbor. Đây chỉ là kiểm trùng vector, không phát hiện
+trùng theo session hoặc capture.
+
+**Giới hạn bổ sung:** đây vẫn là split test/validation đã dùng trong các
+nghiên cứu trước, không phải capture độc lập. Khoảng cách neighbor mô tả
+tương đồng vector theo chuẩn hóa train, không đảm bảo gần về nghiệp vụ.
+LIME fit trên perturbation tổng hợp, dù fidelity được chấm trên vector thật.
+Không có đánh giá SOC hay SLA. SIMARGL và các phương pháp/tầng E6 khác chưa
+được phủ đủ.
 
 ### Độ nhạy với vector trùng qua split
 

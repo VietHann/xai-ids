@@ -98,6 +98,7 @@ def audit(a):
     }
 
     seeds = {}
+    model_artifacts = {}
     rankings_by_seed = []
     expected_source_hashes = source_fingerprints()
     for seed in a.model_seeds:
@@ -107,6 +108,13 @@ def audit(a):
         if verify_bundle(bundle, a.dataset) != seed:
             raise ValueError(f"Core bundle does not verify as {a.dataset} seed {seed}")
         verify_score_manifest(a.prepared_dir, stage1_dir)
+        model_artifacts[str(seed)] = {
+            "bundle_json_sha256": file_sha256(bundle / "bundle.json"),
+            "stage1_score_manifest_sha256": file_sha256(stage1_dir / "score_manifest.json"),
+            "stage1_model_sha256": file_sha256(stage1_dir / "model.joblib"),
+            "stage1_threshold_sha256": file_sha256(stage1_dir / "threshold.json"),
+            "stage1_test_scores_sha256": file_sha256(stage1_dir / "p_attack_test.npy"),
+        }
         model = joblib.load(stage1_dir / "model.joblib")
         probs_test = np.load(stage1_dir / "p_attack_test.npy", mmap_mode="r", allow_pickle=False)
         if probs_test.shape != (len(xe),) or not np.isfinite(probs_test).all() or not ((0 <= probs_test) & (probs_test <= 1)).all():
@@ -205,6 +213,7 @@ def audit(a):
             "n": len(knn), "mean": float(np.mean([np.max(dist) for _, dist in knn]))},
         "vector_overlap": vector_overlap, "background_rows": len(background),
         "sample_seed": a.sample_seed, "model_seeds": a.model_seeds,
+        "model_artifacts": model_artifacts,
         "lime_seeds": a.lime_seeds, "lime_samples": a.lime_samples,
         "top_k": a.top_k, "models": seeds,
         "prepared_metadata_sha256": file_sha256(a.prepared_dir / "meta.json"),

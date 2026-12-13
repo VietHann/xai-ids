@@ -25,6 +25,10 @@ E6_FILES = {
     "nsl-kdd": "e6-nsl-real-neighbors-30-per-class-multiseed.json",
     "cicids-2017": "e6-cicids-real-neighbors-30-per-class-multiseed.json",
 }
+E6_STAGE1_FILES = {
+    "nsl-kdd": "e6-stage1-real-neighbors-nsl.json",
+    "cicids-2017": "e6-stage1-real-neighbors-cicids.json",
+}
 E5_DATASET_NAMES = {
     "nsl-kdd": "NSL-KDD",
     "cicids-2017": "CICIDS-2017",
@@ -305,6 +309,102 @@ def xai_tables(root, out):
     return pd.DataFrame(e5_class_rows), pd.DataFrame(e6_overall)
 
 
+def e6_stage1_tables(root, paths, out):
+    """Validate and export Stage 1 real-neighbor LIME fidelity receipts."""
+    from threshold_audit import file_sha256
+
+    seed_rows, class_rows = [], []
+    expected_seeds = sorted(SEEDS)
+    code_root = Path(__file__).resolve().parent
+    for dataset in sorted(E6_STAGE1_FILES):
+        path = paths.get(dataset)
+        if path is None:
+            raise ValueError(f"Missing Stage 1 E6 receipt path: {dataset}")
+        report = json.loads(Path(path).read_text())
+        if (report.get("dataset") != dataset or report.get("schema_version") != 1
+                or report.get("model_seeds") != expected_seeds
+                or report.get("anchors") != sum(row["sampled"] for row in report["anchor_strata"].values())
+                or report.get("reference_gate_seed") != 42
+                or report.get("lime_seeds") != [42, 43, 44]):
+            raise ValueError(f"Stage 1 E6 receipt inventory or scope mismatch: {dataset}")
+        source_hashes = report.get("source_files_sha256", {})
+        if report.get("runner_sha256") != source_hashes.get("e6_stage1_real_neighbors.py"):
+            raise ValueError(f"Stage 1 E6 runner fingerprint mismatch: {dataset}")
+        for name, digest in source_hashes.items():
+            source = code_root / name
+            if not source.is_file() or file_sha256(source) != digest:
+                raise ValueError(f"Stage 1 E6 source fingerprint mismatch: {dataset}/{name}")
+        if set(report["models"]) != {str(seed) for seed in expected_seeds}:
+            raise ValueError(f"Stage 1 E6 model seed inventory mismatch: {dataset}")
+        artifact_keys = {"bundle_json_sha256", "stage1_score_manifest_sha256", "stage1_model_sha256",
+                         "stage1_threshold_sha256", "stage1_test_scores_sha256"}
+        model_artifacts = report.get("model_artifacts", {})
+        if set(model_artifacts) != {str(seed) for seed in expected_seeds} or any(
+            set(model_artifacts[str(seed)]) != artifact_keys or
+            any(not isinstance(value, str) or len(value) != 64 for value in model_artifacts[str(seed)].values())
+            for seed in expected_seeds
+        ):
+            raise ValueError(f"Stage 1 E6 model artifact fingerprints are incomplete: {dataset}")
+        methods = {report["models"][str(seed)]["method"] for seed in expected_seeds}
+        if len(methods) != 1:
+            raise ValueError(f"Stage 1 E6 explanation method changes across seeds: {dataset}")
+        for seed in expected_seeds:
+            model = report["models"][str(seed)]
+            overall = model["overall"]
+            if any(overall[key]["n"] != report["anchors"] for key in
+                   ("mae", "constant_mae", "advantage", "synthetic_fit_r2", "tree_shap_agreement_jaccard",
+                    "out_of_bounds_rate", "latency_ms")):
+                raise ValueError(f"Stage 1 E6 overall sample support mismatch: {dataset}/{seed}")
+            seed_rows.append({
+                "dataset": dataset, "seed": seed, "method": model["method"],
+                "anchors": report["anchors"], "routed_validation_rows": report["validation_routed"],
+                "validation_pool_distinct": report["validation_pool_distinct"],
+                "neighbors_per_anchor": report["neighbors_per_anchor"],
+                **{metric: overall[metric]["mean"] for metric in overall},
+                "lime_seed_topk_jaccard": model["within_model_lime_seed_topk_jaccard"]["mean"],
+                "cross_model_seed_topk_jaccard": model["cross_model_seed_topk_jaccard"]["mean"],
+                "tree_shap_ms_per_anchor": model["tree_shap_ms_per_anchor"],
+                "max_treeshap_additivity_error": model["max_treeshap_additivity_error"],
+                "treeshap_warning_counts": json.dumps(model["treeshap_warning_counts"], sort_keys=True),
+            })
+            if set(model["by_true_class"]) != {name for name, row in report["anchor_strata"].items()
+                                                 if row["sampled"]}:
+                raise ValueError(f"Stage 1 E6 class inventory mismatch: {dataset}/{seed}")
+            for label, strata in report["anchor_strata"].items():
+                if not strata["sampled"]:
+                    continue
+                metrics = model["by_true_class"][label]
+                if metrics["advantage"]["n"] != strata["sampled"]:
+                    raise ValueError(f"Stage 1 E6 per-class support mismatch: {dataset}/{seed}/{label}")
+                for metric, summary in metrics.items():
+                    class_rows.append({
+                        "dataset": dataset, "seed": seed, "true_class": label,
+                        "anchors": strata["sampled"], "routed_test_support": strata["routed"],
+                        "metric": metric, "mean": summary["mean"], "median": summary["median"],
+                        "p95": summary["p95"],
+                    })
+
+    seeds = pd.DataFrame(seed_rows)
+    classes = pd.DataFrame(class_rows)
+    seeds.to_csv(out / "e6-stage1-real-neighbor-per-seed.csv", index=False)
+    classes.to_csv(out / "e6-stage1-real-neighbor-by-class.csv", index=False)
+    metrics = ["mae", "constant_mae", "advantage", "synthetic_fit_r2", "tree_shap_agreement_jaccard",
+               "out_of_bounds_rate", "latency_ms", "lime_seed_topk_jaccard", "cross_model_seed_topk_jaccard",
+               "tree_shap_ms_per_anchor", "max_treeshap_additivity_error"]
+    summary_rows = []
+    for (dataset, method), group in seeds.groupby(["dataset", "method"], sort=True):
+        for metric in metrics:
+            values = group[metric].dropna().to_numpy(dtype=float)
+            summary_rows.append({"dataset": dataset, "method": method, "metric": metric,
+                                 "model_seed_count": len(values),
+                                 "mean_across_model_seeds": float(values.mean()) if len(values) else None,
+                                 "sample_sd_across_model_seeds": float(values.std(ddof=1)) if len(values) > 1 else None,
+                                 "min_model_seed_mean": float(values.min()), "max_model_seed_mean": float(values.max())})
+    overall = pd.DataFrame(summary_rows)
+    overall.to_csv(out / "e6-stage1-real-neighbor-overall.csv", index=False)
+    return overall, classes
+
+
 def draw_e4(root, out):
     plt, PercentFormatter = plotting()
     sweep = pd.read_csv(root / "e4-review/rare-gate-sweep.csv").query("split == 'test'")
@@ -386,6 +486,47 @@ def draw_e6(e6_overall, out):
     plt.close(fig)
 
 
+def draw_e6_stage1(overall, classes, out):
+    plt, _ = plotting()
+    rows = overall[overall.metric.isin(["mae", "constant_mae"])]
+    groups = list(rows[["dataset", "method"]].drop_duplicates().itertuples(index=False, name=None))
+    x = np.arange(len(groups))
+    width = .34
+    fig, ax = plt.subplots(figsize=(9, 5), layout="constrained")
+    for i, metric in enumerate(("mae", "constant_mae")):
+        selected = rows[rows.metric == metric].set_index(["dataset", "method"])
+        values = [selected.loc[group, "mean_across_model_seeds"] for group in groups]
+        errors = [selected.loc[group, "sample_sd_across_model_seeds"] for group in groups]
+        ax.bar(x + (i - .5) * width, values, width, yerr=errors, capsize=3,
+               label="LIME MAE on real neighbors" if metric == "mae" else "Constant-at-anchor baseline MAE")
+    ax.set_xticks(x, [f"{d}\n{m}" for d, m in groups])
+    ax.set_ylabel("Mean absolute P(Attack) error")
+    ax.set_ylim(bottom=0)
+    ax.legend()
+    ax.grid(axis="y", alpha=.25)
+    ax.set_title("E6 Stage 1 · fidelity on genuine validation neighbors · mean ± SD across model seeds")
+    fig.savefig(out / "e6-stage1-real-neighbor-mae.png", dpi=170)
+    plt.close(fig)
+
+    fig, axes = plt.subplots(1, len(classes.dataset.unique()), figsize=(13, 5), layout="constrained")
+    if len(classes.dataset.unique()) == 1:
+        axes = [axes]
+    for ax, (dataset, data) in zip(axes, classes.groupby("dataset", sort=True)):
+        data = data[data.metric == "advantage"].drop_duplicates(["true_class", "seed"])
+        summary = data.groupby("true_class", sort=False).mean(numeric_only=True)
+        spread = data.groupby("true_class", sort=False).std(numeric_only=True)
+        labels = summary.index.to_list()
+        x = np.arange(len(labels))
+        ax.bar(x, summary["mean"], yerr=spread["mean"], capsize=3)
+        ax.axhline(0, color="black", linewidth=1)
+        ax.set_xticks(x, labels, rotation=40, ha="right", fontsize=8)
+        ax.set(title=dataset, ylabel="Constant MAE − LIME MAE")
+        ax.grid(axis="y", alpha=.25)
+    fig.suptitle("E6 Stage 1 · LIME advantage by true class · support shown in CSV")
+    fig.savefig(out / "e6-stage1-real-neighbor-class-advantage.png", dpi=170)
+    plt.close(fig)
+
+
 def draw_confusions(confusion, out):
     plt, PercentFormatter = plotting()
     for dataset, data in confusion.groupby("dataset"):
@@ -412,6 +553,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive", type=Path, default=Path(__file__).resolve().parents[1] / "docs/results")
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--e6-stage1-nsl", type=Path)
+    p.add_argument("--e6-stage1-cicids", type=Path)
     a = p.parse_args()
     if a.out.resolve().is_relative_to(a.archive.resolve()):
         p.error("Use a separate output directory for generated reports")
@@ -423,6 +566,13 @@ def main():
     draw_e1(e1, a.out)
     draw_e5(e5_classes, a.out)
     draw_e6(e6_overall, a.out)
+    supplied = (a.e6_stage1_nsl, a.e6_stage1_cicids)
+    if any(supplied) and not all(supplied):
+        p.error("Provide both --e6-stage1-nsl and --e6-stage1-cicids")
+    if all(supplied):
+        e6_stage1_overall, e6_stage1_classes = e6_stage1_tables(
+            a.archive, {"nsl-kdd": a.e6_stage1_nsl, "cicids-2017": a.e6_stage1_cicids}, a.out)
+        draw_e6_stage1(e6_stage1_overall, e6_stage1_classes, a.out)
 
 
 if __name__ == "__main__":

@@ -46,3 +46,45 @@ def test_xai_report_exports_verified_e5_and_e6_tables(tmp_path):
     row = e6_overall[(e6_overall.dataset == "cicids-2017") &
                      (e6_overall.method == "standard") & (e6_overall.metric == "constant_mae")].iloc[0]
     assert row.mean_across_model_seeds == pytest.approx(0.1320, abs=0.0001)
+
+
+def test_stage1_real_neighbor_receipts_reconcile_and_export(tmp_path):
+    overall, classes = report_research.e6_stage1_tables(ROOT, {
+        "nsl-kdd": ROOT / "e6-stage1-real-neighbors-nsl.json",
+        "cicids-2017": ROOT / "e6-stage1-real-neighbors-cicids.json",
+    }, tmp_path)
+    assert len(read_csv(tmp_path / "e6-stage1-real-neighbor-per-seed.csv")) == 10
+    assert len(read_csv(tmp_path / "e6-stage1-real-neighbor-by-class.csv")) > 50
+    for artifact in (ROOT / "e6-stage1-real-neighbors-nsl.json", ROOT / "e6-stage1-real-neighbors-cicids.json"):
+        import json
+        receipt = json.loads(artifact.read_text())
+        assert set(receipt["model_artifacts"]) == {"42", "43", "44", "45", "46"}
+        assert all(len(digest) == 64 for seed in receipt["model_artifacts"].values() for digest in seed.values())
+    row = overall[(overall.dataset == "nsl-kdd") & (overall.metric == "advantage")].iloc[0]
+    assert row.mean_across_model_seeds == pytest.approx(0.15662, abs=0.00001)
+    row = overall[(overall.dataset == "cicids-2017") & (overall.metric == "advantage")].iloc[0]
+    assert row.mean_across_model_seeds == pytest.approx(-0.418135, abs=0.00001)
+    row = overall[(overall.dataset == "cicids-2017") &
+                   (overall.metric == "cross_model_seed_topk_jaccard")].iloc[0]
+    assert row.model_seed_count == 4
+    assert row.mean_across_model_seeds == pytest.approx(0.673623, abs=0.00001)
+    infiltration = classes.query(
+        "dataset == 'cicids-2017' and true_class == 'Infiltration' and metric == 'advantage'"
+    )
+    assert infiltration.anchors.unique().tolist() == [11]
+
+
+def test_stage1_real_neighbor_source_hash_mismatch_fails_closed(tmp_path):
+    import json
+    source = ROOT / "e6-stage1-real-neighbors-nsl.json"
+    altered = json.loads(source.read_text())
+    altered["runner_sha256"] = "0" * 64
+    path = tmp_path / "altered.json"
+    path.write_text(json.dumps(altered))
+    output = tmp_path / "out"
+    output.mkdir()
+    with pytest.raises(ValueError, match="runner fingerprint"):
+        report_research.e6_stage1_tables(ROOT, {
+            "nsl-kdd": path,
+            "cicids-2017": ROOT / "e6-stage1-real-neighbors-cicids.json",
+        }, output)
