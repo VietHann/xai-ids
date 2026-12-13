@@ -1,4 +1,5 @@
 """Adversarially mismatched experiment metadata/receipts; offline generated data only."""
+import csv
 import json
 import os
 from pathlib import Path
@@ -12,7 +13,7 @@ import pytest
 FW = Path(__file__).resolve().parents[1] / "Framework"
 sys.path.insert(0,str(FW))
 
-from experiment_identity import DATASETS, check_dataset
+from experiment_identity import DATASETS, SIMARGL2022_CAPTURE_DAYS, check_dataset, simargl2022_inventory
 from e2_budget_matrix import ARTIFACTS, epoch_plan, launch_run
 from e3_matched_fpr import load_second
 from threshold_audit import file_sha256
@@ -52,6 +53,24 @@ def test_primary_identity_and_malware_flag(tmp_path):
     with pytest.raises(ValueError,match="identity"): check_dataset("simargl2021",d)
 
 
+def test_verified_2022_cannot_use_legacy_alias_or_invent_provenance(tmp_path):
+    folder = dataset(tmp_path / "data", "simargl2022")
+    meta = json.loads((folder / "meta.json").read_text())
+    with pytest.raises(ValueError, match="source identity"):
+        check_dataset("simargl2022", folder)
+    identity, members = simargl2022_inventory()
+    assert len(members) == 19
+    meta.update(source_identity=identity, split_policy="capture-day-strict", capture_days=SIMARGL2022_CAPTURE_DAYS)
+    dump(folder / "meta.json", meta)
+    assert check_dataset("simargl2022", folder)["dataset"] == "SIMARGL2022"
+    with pytest.raises(ValueError, match="identity mismatch"):
+        check_dataset("simargl2021", folder)
+    meta["capture_days"] = {"train": ["2022-03-20"]}
+    dump(folder / "meta.json", meta)
+    with pytest.raises(ValueError, match="split identity"):
+        check_dataset("simargl2022", folder)
+
+
 def test_dataset_swaps_fail_before_starting_any_jobs(tmp_path):
     n=dataset(tmp_path/"n","nsl-kdd"); c=dataset(tmp_path/"c","cicids-2017")
     out=tmp_path/"out"
@@ -67,9 +86,27 @@ def test_e1_real_run_rejects_result_from_wrong_dataset(tmp_path):
     args=["--nsl-kdd",n,"--out",out,"--seeds","42","--models","knn"]
     cli("e1_matrix.py",*args)
     result=out/"nsl-kdd/knn/seed42.json"; current=json.loads(result.read_text())
+    for split in ("validation", "test"):
+        metrics = current[split]
+        by_class = metrics["attack_classes"]
+        assert set(by_class) == {"DoS", "Probe", "R2L", "U2R"}
+        assert sum(row["support"] for row in by_class.values()) == metrics["n_attack"]
+        assert sum(row["fn"] for row in by_class.values()) == metrics["fn"]
+    with (out / "classes.csv").open(newline="") as f:
+        classes = list(csv.DictReader(f))
+    assert len(classes) == 8 and all(row["support"] == "8" for row in classes)
     current["dataset"]="CICIDS-2017"; dump(result,current)
     assert "Mismatched run artifact" in cli("e1_matrix.py",*args,ok=False).stderr
     assert json.loads(result.read_text())["dataset"]=="CICIDS-2017" # no "repair" of bad evidence
+
+
+def test_e1_attack_stats_only_use_observed_support_and_threshold_ties():
+    from e1_stage1_bench import attack_metrics
+
+    report = attack_metrics(np.array([0, 1, 1]), ["Normal", "DoS", "Unknown"], 0,
+                            np.array([0.25, 0.49, 0.50]), 0.50)
+    assert report["DoS"] == {"support": 2, "fn": 1, "tp": 1, "fnr": 0.5, "recall": 0.5}
+    assert report["Unknown"] == {"support": 0, "fn": 0, "tp": 0, "fnr": None, "recall": None}
 
 
 def test_e2_fresh_resumed_receipts_reject_swaps_damage_and_legacy(tmp_path):

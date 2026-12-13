@@ -5,8 +5,8 @@
 Ngày 13/12/2026 đã xác định bộ **SIMARGL2022 v1** từ H2020 SIMARGL là
 nguồn cung cấp đúng 20 tệp CSV được gọi tên trong script gốc. Đề cương
 ghi **RoEduNet-SIMARGL2021**, còn script dùng các bản ghi thu tháng 3/2022.
-Xác nhận cách tính 35 lượt E1 chính theo phạm vi đề cương trước khi gộp
-kết quả giữa hai nguồn. [Kiểm chứng nguồn sensor và giao thức đề xuất](simargl2022-sensor-source.md).
+Phạm vi chốt ngày 13/12/2026 giữ 35 lượt E1 chính trên bản 2021 và báo
+kết quả bản 2022 riêng. [Kiểm chứng nguồn sensor và giao thức](simargl2022-sensor-source.md).
 
 | Nguồn | Kết quả |
 |---|---|

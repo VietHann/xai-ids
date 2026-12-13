@@ -9,11 +9,11 @@ import subprocess
 import sys
 
 from All_models import PAPER_MODELS
-from experiment_identity import atomic_text, check_dataset, controlled
+from experiment_identity import DATASETS, atomic_text, check_dataset, controlled
 from threshold_audit import file_sha256
 
 FIELDS = ("fpr", "fnr", "f1", "roc_auc", "average_precision")
-NAMES = ("nsl-kdd", "cicids-2017", "simargl2021")
+NAMES = tuple(DATASETS)
 ARTIFACTS = ("meta.json", *(f"{kind}_{part}.pkl" for part in ("train", "val", "test") for kind in ("X", "Y")))
 
 
@@ -31,6 +31,32 @@ def summary_rows(data):
             result[f"{name}_mean"] = statistics.mean(values)
             result[f"{name}_sd"] = statistics.stdev(values) if len(values) > 1 else None
         yield result
+
+
+def class_summary_rows(data):
+    for (dataset, model), runs in sorted(data.items()):
+        for split in ("validation", "test"):
+            for attack in runs[0][split]["attack_classes"]:
+                stats = [run[split]["attack_classes"][attack] for run in runs]
+                support = stats[0]["support"]
+                if any(row["support"] != support for row in stats):
+                    raise ValueError(f"Class support varies across seeds: {dataset}/{model}/{split}/{attack}")
+                row = {"dataset": dataset, "model": model, "split": split, "attack_class": attack,
+                       "support": support, "seed_count": len(runs), "seeds": " ".join(str(run["seed"]) for run in runs)}
+                for metric in ("fn", "fnr", "recall"):
+                    values = [item[metric] for item in stats if item[metric] is not None]
+                    row[f"{metric}_mean"] = statistics.mean(values) if values else None
+                    row[f"{metric}_sd"] = statistics.stdev(values) if len(values) > 1 else None
+                yield row
+
+
+def write_rows(destination, rows, root):
+    if rows:
+        stream = io.StringIO(newline="")
+        writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+        atomic_text(destination, stream.getvalue(), root)
 
 
 def main():
@@ -102,12 +128,9 @@ def main():
     if failed:
         raise SystemExit(f"{len(failed)} run(s) failed: {', '.join(failed)}. No summary written or replaced.")
     summaries = list(summary_rows(data))
-    if summaries:
-        stream = io.StringIO(newline="")
-        writer = csv.DictWriter(stream, fieldnames=summaries[0].keys())
-        writer.writeheader()
-        writer.writerows(summaries)
-        atomic_text(args.out/"summary.csv",stream.getvalue(),args.out)
+    classes = list(class_summary_rows(data))
+    write_rows(args.out / "classes.csv", classes, args.out)
+    write_rows(args.out / "summary.csv", summaries, args.out)
 
 
 if __name__ == "__main__":

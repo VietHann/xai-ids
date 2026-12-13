@@ -54,6 +54,21 @@ def report_metrics(y, p, threshold):
     return m
 
 
+def attack_metrics(labels, class_names, normal_id, scores, threshold):
+    missed = scores < threshold
+    report = {}
+    for class_id, class_name in enumerate(class_names):
+        if class_id == normal_id:
+            continue
+        actual = labels == class_id
+        support = int(actual.sum())
+        fn = int(np.count_nonzero(actual & missed))
+        report[class_name] = {"support": support, "fn": fn, "tp": support - fn,
+                              "fnr": fn / support if support else None,
+                              "recall": (support - fn) / support if support else None}
+    return report
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data-dir", required=True, type=Path)
@@ -75,17 +90,20 @@ def main():
     if not meta.is_file() or json.loads(meta.read_text())["oversample"] != "none":
         p.error("E1 needs meta.json and non-oversampled preprocessed files")
     dataset = json.loads(meta.read_text()).get("dataset")
-    _, normal_id = load_dataset_meta(args.data_dir)
+    class_names, normal_id = load_dataset_meta(args.data_dir)
     X_tr, X_va, X_te, y_tr, y_va, y_te = load_artifacts(args.data_dir)
-    Xs, ys, picked = [], [], []
+    Xs, ys, label_splits, picked = [], [], [], []
     for X, y, cap in zip((X_tr, X_va, X_te), (y_tr, y_va, y_te),
                          (args.max_train_rows, args.max_validation_rows, args.max_test_rows)):
-        y_bin = (y != normal_id).astype(np.int8)
-        if len(X) != len(y_bin) or np.unique(y_bin).size != 2:
+        labels = np.asarray(y)
+        y_bin = (labels != normal_id).astype(np.int8)
+        if (labels.ndim != 1 or len(X) != len(labels) or np.unique(y_bin).size != 2
+            or not np.isin(labels, np.arange(len(class_names))).all()):
             p.error("Each split needs aligned features/labels and both binary classes")
         idx = cap_indices(y_bin, cap, args.sample_seed)
         Xs.append(X.iloc[idx])
         ys.append(y_bin[idx])
+        label_splits.append(labels[idx])
         picked.append({"original_rows": len(y_bin), "evaluated_rows": len(idx),
                        "sample_seed": args.sample_seed, "limit": cap})
     random.seed(args.seed)
@@ -98,10 +116,14 @@ def main():
     )
     p_val = scores(model, name, Xs[1])
     threshold = select_threshold(ys[1], p_val, args.max_fpr)
-    validation = report_metrics(ys[1], p_val, threshold["threshold"])
+    cutoff = threshold["threshold"]
+    validation = report_metrics(ys[1], p_val, cutoff)
+    validation["attack_classes"] = attack_metrics(label_splits[1], class_names, normal_id, p_val, cutoff)
     start = time.perf_counter()
     p_test = scores(model, name, Xs[2])
     infer_time = time.perf_counter() - start
+    test = report_metrics(ys[2], p_test, cutoff)
+    test["attack_classes"] = attack_metrics(label_splits[2], class_names, normal_id, p_test, cutoff)
     report = {
         "dataset": dataset, "model": name, "seed": args.seed, "selection_split": "validation",
         "max_epochs": args.max_epochs, "patience": args.patience, "splits": dict(zip(("train", "validation", "test"), picked)),
@@ -109,7 +131,7 @@ def main():
             f"{k}_{s}.pkl" for s in ("train", "val", "test") for k in ("X", "Y"))]},
         "threshold": threshold, "training_info": info, "train_time_s": train_time,
         "test_inference_time_s": infer_time, "validation": validation,
-        "test": report_metrics(ys[2], p_test, threshold["threshold"]),
+        "test": test,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     tmp = args.out.with_suffix(".tmp")

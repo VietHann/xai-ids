@@ -37,10 +37,34 @@ Tổng ba lớp là **30.147.687 dòng thô**. Đề cương trang PDF 7 ghi
 **RoEduNet-SIMARGL2021**, với archive public bốn phần dùng `LABEL` và
 40.263.811 dòng. Bảng 5 của bài XAI-IDS 2024 ghi 31.433.875 mẫu và
 29 đặc trưng. Cả ba dấu hiệu định danh được lưu riêng. Lượt mới trên 2022
-trả lời câu hỏi về nguồn sensor trong code bàn giao. Số lượt đó chỉ vào
-mẫu số E1 của đề cương khi bên nghiệm thu chấp nhận phiên bản dữ liệu.
+trả lời câu hỏi về nguồn sensor trong code bàn giao. Phạm vi được chốt
+ngày 13/12/2026 giữ nguyên bản 2021 trong mẫu số E1 và báo 2022 riêng.
 [Audit bản 2021](simargl-public-archive.md) ·
 [Bài XAI-IDS 2024](https://doi.org/10.3390/app14104170).
+
+## Kiểm loader bàn giao trên máy local
+
+Chạy lại preprocessor từ `fab72c7`, top, split theo dòng seed 42 và
+`oversample=none`. Cả 19 tệp đọc thành công. Sau bỏ trùng còn 2.064.194
+dòng và 18 đặc trưng sau one-hot, chia 1.238.515 train, 206.420 validation,
+619.259 test. Có 1.010 dòng trùng vector nhưng khác nhãn. Support train
+là 1.233.791 Normal, 4.606 DoS và 118 Port Scanning, khớp các số trong
+mục 5 của `TWO_STAGE_PLAN.md`. Lượt chuẩn bị native Intel mất 160,24 giây,
+RSS cực đại 1,26 GiB. Đây là kiểm thử preprocessing và dữ liệu đầu vào.
+
+## Lệnh chuẩn bị dữ liệu phiên bản đã xác minh
+
+```sh
+python RoEduNet-SIMARGL2021/simargl_preprocessing.py \
+  --source simargl2022-v1 --raw-dir "$SIMARGL2022_RAW" \
+  --output-dir "$SIMARGL2022_PREPARED" --features top
+```
+
+Mặc định `--source simargl2022-v1` áp dụng holdout theo ngày và kiểm SHA-256
+theo manifest. Chỉ định `--split-mode row` để dùng giao thức chia dòng.
+Khi chấm E1 bổ sung, dùng `Framework/e1_matrix.py --simargl2022` và lưu
+output riêng. Từng run ghi FNR và support theo loại tấn công, còn `classes.csv`
+tổng hợp qua seed.
 
 ## Giao thức 2022 đăng ký trước khi chấm
 

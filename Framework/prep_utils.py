@@ -73,6 +73,7 @@ def split_scale_save(
     meta_extra: Optional[dict] = None,
     *,
     normal_class: str,
+    raw_split: Optional[dict] = None,
 ):
     """
     Args:
@@ -81,16 +82,17 @@ def split_scale_save(
         test_size: fraction of all rows held out as the test set.
         val_size: fraction of all rows held out as the validation set (taken from the non-test part).
         oversample: 'none' or 'balance' (RandomOverSampler on the training split only).
+        raw_split: optional preassigned train, val, and test pairs, before fitting transforms.
     """
     if normal_class not in class_names:
         raise ValueError(f"normal_class {normal_class!r} is not one of {list(class_names)}")
     categorical_cols = list(categorical_cols or [])
-    numeric_cols = [c for c in X.columns if c not in categorical_cols]
-    # 1. Stratified, seeded train / val / test split
-    split = split_raw_rows(X, y, test_size, val_size, seed)
+    # 1. Use the supplied capture split or the existing seeded row split.
+    split = split_raw_rows(X, y, test_size, val_size, seed) if raw_split is None else raw_split
     X_train_raw, y_train = split["train"]
     X_val_raw, y_val = split["val"]
     X_test_raw, y_test = split["test"]
+    numeric_cols = [c for c in X_train_raw.columns if c not in categorical_cols]
 
     # 2. Fit transforms on train only
     sc = SCALERS[scaler]()
