@@ -38,13 +38,13 @@ khỏi Git bằng `.git/info/exclude`.
 | P1 | **Code đã kiểm trong Core.** Runner dùng metadata, FPR/FNR và val riêng. Kiểm hồi quy với baseline P0 lịch sử phụ thuộc log gốc. |
 | P2 | **Có bằng chứng.** Wrapper TabNet, attack-only, fallback theo lớp, E2 40 lượt. Cần ghi lựa chọn siêu tham số từ validation và hạn chế one-hot phân số ở dữ liệu nội suy. |
 | P3 | **Có bằng chứng.** Tách train theo tiến trình, cổng và kết hợp có test. CLI Core NSL/CICIDS sinh JSON/HTML, đã kiểm bundle di chuyển. |
-| P4 / E1 | **Một phần.** 105 lượt pilot có cap. 70 lượt full gồm NSL 35 và CICIDS 35. Còn 35 SIMARGL. Sensor theo nhóm capture có `ALERT` chưa xác minh. Public theo thời gian có `LABEL` và test strict chỉ 39 vector Attack mới, đều là Port Scanning. |
+| P4 / E1 | **Một phần.** 105 lượt pilot có cap. 70 lượt full gồm NSL 35 và CICIDS 35. Còn 35 lượt SIMARGL2021 trong mẫu số nghiệm thu. Đã xác minh nguồn sensor `ALERT` là SIMARGL2022 v1 và chạy lại tiền xử lý khớp support của kế hoạch; theo quyết định ngày 13/12/2026, kết quả SIMARGL2022 được báo riêng, không cộng thay 2021. Bản SIMARGL2021 public theo thời gian có `LABEL`, test strict chỉ 39 vector Attack mới, đều là Port Scanning. |
 | P4 / E2 | **40 lượt có bảng tổng hợp.** Oracle trên tấn công thật, 5 seed × 4 cấu hình × 2 bộ. Giữ budget TabNet gần bằng nhau và báo fallback. Checkpoint gốc và dữ liệu từng dòng không nằm trong checkout. |
 | P4 / E3 | **40 tổ hợp có kết quả.** 80 dòng val/test và 160 dòng replay hai chính sách. Split CICIDS theo dòng có vector đặc trưng lặp qua train/test. Bổ sung giữ ngày và chuyển nguồn cho tầng 1, không dùng hai phép này làm bằng chứng nhận dạng dạng tấn công tầng 2. |
 | P4 / E4 | **Có bằng chứng theo split hiện tại.** Ngưỡng và tải review lấy từ validation, cờ đã vào Core. Thêm đồ thị theo lớp, phân tích drift và đo lại tải review khi có capture độc lập. |
-| P5 / E5 | **Một phần.** Seed 42 có 11.392/11.392 NSL và 25.827/25.827 CICIDS giải thích bằng TreeSHAP, masks, LIME tầng 2. LIME tầng 1 NSL và KernelSHAP tầng 2 NSL đã có thử nghiệm offline. Bổ sung global theo lớp, coverage nhiều seed và trải nghiệm trả kết quả phát hiện trước XAI. |
+| P5 / E5 | **Một phần.** Seed 42 có 11.392/11.392 NSL và 25.827/25.827 CICIDS giải thích bằng TreeSHAP, masks, LIME tầng 2. LIME tầng 1 NSL và KernelSHAP tầng 2 NSL đã có thử nghiệm offline. Đã chạy global TreeSHAP/masks qua toàn bộ hai test split với additivity; CLI local công bố quyết định trước khi XAI hoàn tất. Coverage nhiều seed, SIMARGL và KernelSHAP global TabNet vẫn thiếu. |
 | P6 / E6 | **Một phần.** Có additivity, thử nghiệm donor, agreement/stability, pilot theo lớp và LIME hàng xóm thật trên 5 seed. Thiếu bảng thống nhất đủ phương pháp, lớp, seed và đối chiếu với bảng 10–12 của XAI-IDS. |
-| Core | **Một phần.** Có train, fitted transform, bundle và CSV→JSON/HTML cho NSL/CICIDS. Cần runtime local ghim phiên bản, quy trình E1–E6, kiểm receipt E2 ở các lệnh downstream, diễn tập CPU và benchmark chi phí XAI bất đồng bộ. |
+| Core | **Đã chạy local, chưa nghiệm thu.** Docker CPU đã ghim dependency trực tiếp; launcher E1–E6, kiểm receipt E2, NSL và CICIDS train/inference đã chạy. CPU seed 42 được tái lập trên nguồn tại chỗ; demo mixed/clear qua JSON/HTML và benchmark phát hiện→XAI 3 lượt đã kiểm. Đây là xác nhận đường chạy một seed, không phải thêm 35 lượt E1/E2/E3 hay bằng chứng tổng quát hóa. |
 | P7 | **Tùy chọn theo kế hoạch gốc.** CICIDS chi tiết và UNSW-NB15. |
 | P8 | **Một phần.** Có kết quả dương và âm để viết. Cần chương phương pháp, kết quả, giới hạn, bảng/biểu đồ và hồ sơ tái lập. |
 
@@ -54,9 +54,9 @@ khỏi Git bằng `.git/info/exclude`.
 |---|---|
 | RQ1 · FNR lớp hiếm của hai tầng | E3 đã có kết quả theo lớp và macro-F1. Cấu hình TabNet hai tầng thấp hơn LightGBM một tầng về macro-F1 trong hai chính sách đã đo. Báo riêng lỗi lọt cổng và lỗi sai loại, cùng support và độ lệch chuẩn. Cần đánh giá trên capture mới để bàn khả năng tổng quát. |
 | RQ2 · k-Means SMOTE cho lớp hiếm | E2 cho thấy lợi ích tùy lớp/dataset. NSL U2R có 67 mẫu test, recall cải thiện với k-Means SMOTE trong nhóm TabNet, còn macro-F1 toàn bộ ưu tiên LightGBM attack-only. Nêu rõ fallback và kiểm tính hợp lệ của mẫu nội suy. |
-| RQ3 · Giải thích kịp thời | Coverage một seed chứng minh tính khả thi offline. Đo riêng latency phát hiện, thời gian đợi XAI, runtime XAI và throughput. Chưa có ngưỡng vận hành được thống nhất. |
+| RQ3 · Giải thích kịp thời | Coverage một seed chứng minh tính khả thi offline. Đã đo latency quyết định trước XAI, thời gian XAI và latency toàn phần 3 lượt trên NSL/CIC seed 42. Batch 4 dòng có chi phí khởi chạy đáng kể; chưa có ngưỡng SLA hoặc đo tải đồng thời. |
 | RQ4 · Faithfulness, agreement, stability | LIME chuẩn kém đối chứng hằng trung bình qua từng seed model trên NSL và CICIDS. Cần phương pháp so nhất quán theo output space, cùng nhãn đích và support, kể cả thiếu lớp. |
-| RQ5 · Đặc trưng theo dạng tấn công | Cần bảng global theo lớp thật/lớp dự đoán, ánh xạ tên và xếp hạng với bảng 10–12 bài 2024. Các nhóm không có support được ghi nhận rõ. |
+| RQ5 · Đặc trưng theo dạng tấn công | Đã xuất global TreeSHAP theo lớp thật và TabNet masks theo lớp thật/lớp dự đoán trên test NSL/CIC seed 42; báo support, additivity và đối chiếu mô tả với bảng 11–12 bài 2024. Cần nhiều seed, SIMARGL và KernelSHAP global TabNet; support ít của lớp hiếm khiến ranking bất định. |
 
 ## Thứ tự triển khai
 
@@ -64,4 +64,4 @@ khỏi Git bằng `.git/info/exclude`.
 2. Bảo vệ receipt/model downstream và hoàn tất kiểm hồi quy với bundle local.
 3. Tách trả kết quả phát hiện khỏi chờ XAI. Kiểm tính nhất quán của quyết định, báo cáo và số đo trên dữ liệu thật.
 4. Xuất bảng và đồ thị từ artifact đã kiểm. Bổ sung global XAI theo lớp và làm rõ trường hợp thiếu bằng chứng.
-5. Chốt nguồn SIMARGL với bên nghiệm thu trước khi đưa lượt mới vào mẫu số chính. Lập protocol cho nguồn chưa xem trước lần điều chỉnh mô hình tiếp theo.
+5. Giữ SIMARGL2021 cho ma trận chính. Đo trên bản 2021 public đúng định danh và ghi support theo lớp. Báo [nguồn sensor SIMARGL2022](simargl2022-sensor-source.md) riêng. Lập protocol cho nguồn chưa xem trước lần điều chỉnh mô hình tiếp theo.
