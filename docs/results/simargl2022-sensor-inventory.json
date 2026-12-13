@@ -1,0 +1,192 @@
+{
+  "source": "h2020simargl/simargl2022",
+  "dataset_version": 1,
+  "dataset_id": 2173090,
+  "archive_bytes": 642294900,
+  "archive_sha256": "de5be9bf4f830472b829fc506769c14acc669c3d8a3e320e07f0363e5fc33a1a",
+  "publisher": "H2020 SIMARGL",
+  "license": "CC BY 4.0",
+  "member_bytes": 4786712457,
+  "members": {
+    "dos-03-15-2022-15-44-32.csv": {
+      "bytes": 9180829,
+      "crc32": "fd952745",
+      "sha256": "db20b60035d1d649e0e8b52e88aeb2fc342ef907050af36786d561ffa74b5b28",
+      "fields": 31,
+      "rows": 51054,
+      "capture_day": "2022-03-15",
+      "alert": "Denial of Service"
+    },
+    "dos-03-16-2022-13-45-18.csv": {
+      "bytes": 4143217,
+      "crc32": "ea2e36c2",
+      "sha256": "aed6b86043224c25e38d7fb6b193742e5946592f254719d7c0db06dc396b912d",
+      "fields": 31,
+      "rows": 24422,
+      "capture_day": "2022-03-16",
+      "alert": "Denial of Service"
+    },
+    "dos-03-17-2022-16-22-53.csv": {
+      "bytes": 219553867,
+      "crc32": "795014cd",
+      "sha256": "a30bca40afa4f35060d13cadff57f264d385c3a0ab71d0722fd17f941df0a476",
+      "fields": 31,
+      "rows": 1286188,
+      "capture_day": "2022-03-17",
+      "alert": "Denial of Service"
+    },
+    "dos-03-18-2022-19-27-05.csv": {
+      "bytes": 439388176,
+      "crc32": "f5b1f11b",
+      "sha256": "6ae75fdae5209772231ab0688dace100fe063774251ffa53c3b266b373eb92b3",
+      "fields": 31,
+      "rows": 2573974,
+      "capture_day": "2022-03-18",
+      "alert": "Denial of Service"
+    },
+    "dos-03-19-2022-20-01-53.csv": {
+      "bytes": 226597302,
+      "crc32": "6bdba52d",
+      "sha256": "455caad2b4a6efc9d1af815a61a8771a6ecde0b717638e1a5991be894ee02f31",
+      "fields": 32,
+      "rows": 1297004,
+      "capture_day": "2022-03-19",
+      "alert": "Denial of Service"
+    },
+    "dos-03-20-2022-14-27-54.csv": {
+      "bytes": 205958368,
+      "crc32": "38bc186f",
+      "sha256": "c009a99cb43c45507cf7fd62a3cec594f3036be041f8869c715def3ae13d9f18",
+      "fields": 32,
+      "rows": 1192519,
+      "capture_day": "2022-03-20",
+      "alert": "Denial of Service"
+    },
+    "malware-03-25-2022-17-57-07.csv": {
+      "bytes": 83731,
+      "crc32": "6eeb8d14",
+      "sha256": "ee620341b6d0285a9fe40f8ca6e97563bee416faf0499360dbcfd558d7c801e7",
+      "fields": 32,
+      "rows": 571,
+      "capture_day": "2022-03-25",
+      "alert": "Malware"
+    },
+    "normal-03-15-2022-15-43-44.csv": {
+      "bytes": 202288530,
+      "crc32": "7f81905b",
+      "sha256": "f060ccf5fdb1dd8c16084e9ed2fc4962e8fb174dd21b5f5267968e9025b06a73",
+      "fields": 31,
+      "rows": 1316832,
+      "capture_day": "2022-03-15",
+      "alert": "None"
+    },
+    "normal-03-16-2022-13-44-27.csv": {
+      "bytes": 220941857,
+      "crc32": "59b05b40",
+      "sha256": "e4bfdd4bc4d8b33000ed0d929e4c6e6d9e693a2bea4b7cd43ecd0a2a541992c1",
+      "fields": 31,
+      "rows": 1448637,
+      "capture_day": "2022-03-16",
+      "alert": "None"
+    },
+    "normal-03-17-2022-16-21-30.csv": {
+      "bytes": 688702748,
+      "crc32": "1a0381f5",
+      "sha256": "66c55eded76fd83347c98967a65a0394f5922df1114e976e81fe55366aabf977",
+      "fields": 31,
+      "rows": 4502798,
+      "capture_day": "2022-03-17",
+      "alert": "None"
+    },
+    "normal-03-18-2022-19-17-31.csv": {
+      "bytes": 763396311,
+      "crc32": "3775eedf",
+      "sha256": "1db4077477f21ab1696e905f3b31d493c2b6c49194f4ace05aa46715aeea105b",
+      "fields": 31,
+      "rows": 5000001,
+      "capture_day": "2022-03-18",
+      "alert": "None"
+    },
+    "normal-03-18-2022-19-25-48.csv": {
+      "bytes": 700251569,
+      "crc32": "e27b92ec",
+      "sha256": "22abec0e6ee99b0ad5e5011dcdee8cbdab01d9de46a02eedc5add572473bdc51",
+      "fields": 31,
+      "rows": 4588221,
+      "capture_day": "2022-03-18",
+      "alert": "None"
+    },
+    "normal-03-19-2022-20-01-16.csv": {
+      "bytes": 258265597,
+      "crc32": "2db17ca0",
+      "sha256": "263067f6ec5dae233a1fa41e8235d1c91713ff68398bb02c9f5c12753a2feed8",
+      "fields": 32,
+      "rows": 1661764,
+      "capture_day": "2022-03-19",
+      "alert": "None"
+    },
+    "normal-03-20-2022-14-27-30.csv": {
+      "bytes": 157712983,
+      "crc32": "c20f81c0",
+      "sha256": "c9644ce7a2c010c264a51cc6f931b41320bd916c38b77fdf2f0c906b442ace36",
+      "fields": 32,
+      "rows": 1033881,
+      "capture_day": "2022-03-20",
+      "alert": "None"
+    },
+    "portscanning-03-15-2022-15-44-06.csv": {
+      "bytes": 273186570,
+      "crc32": "cedd432d",
+      "sha256": "30884e5f14afcd342e2f3a4e67c6676d4b9b5ffbbf5d9fc48370f96dd27eb788",
+      "fields": 31,
+      "rows": 1658370,
+      "capture_day": "2022-03-15",
+      "alert": "Port Scanning"
+    },
+    "portscanning-03-16-2022-13-44-50.csv": {
+      "bytes": 289527993,
+      "crc32": "b05e0cd9",
+      "sha256": "99ffb4314b4d1ab86e4d0cc53fc4c562c9e3c9dca14338a1c32218ad29b32c65",
+      "fields": 31,
+      "rows": 1754219,
+      "capture_day": "2022-03-16",
+      "alert": "Port Scanning"
+    },
+    "portscanning-03-17-2022-16-22-53.csv": {
+      "bytes": 31389,
+      "crc32": "e2bf919d",
+      "sha256": "44d8c6963d39147b37a363a202d0cca0eb2dd3c1dcd17e4b833786c5ce2205ac",
+      "fields": 31,
+      "rows": 198,
+      "capture_day": "2022-03-17",
+      "alert": "Port Scanning"
+    },
+    "portscanning-03-18-2022-19-27-05.csv": {
+      "bytes": 62363,
+      "crc32": "cdcecf59",
+      "sha256": "e35375f8b8134ad203ad18c0e02ea4c0054ddfc521aec6715407c440d875028b",
+      "fields": 31,
+      "rows": 396,
+      "capture_day": "2022-03-18",
+      "alert": "Port Scanning"
+    },
+    "portscanning-03-19-2022-20-01-45.csv": {
+      "bytes": 78770932,
+      "crc32": "f3ba8e35",
+      "sha256": "db9776a074bcfccd2970b8b83fea4b9b06936fc54a6d44725bf5f569c71de483",
+      "fields": 32,
+      "rows": 465907,
+      "capture_day": "2022-03-19",
+      "alert": "Port Scanning"
+    },
+    "portscanning-03-20-2022-14-27-49.csv": {
+      "bytes": 48668125,
+      "crc32": "5d54800b",
+      "sha256": "2ee879daeb31e702090b953ba4bf4c793de07227b1cb9a08103be1352d296008",
+      "fields": 32,
+      "rows": 291302,
+      "capture_day": "2022-03-20",
+      "alert": "Port Scanning"
+    }
+  }
+}

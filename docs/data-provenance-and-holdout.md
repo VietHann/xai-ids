@@ -2,17 +2,23 @@
 
 ## Đã xác minh nguồn nào
 
+Ngày 13/12/2026 đã xác định bộ **SIMARGL2022 v1** từ H2020 SIMARGL là
+nguồn cung cấp đúng 20 tệp CSV được gọi tên trong script gốc. Đề cương
+ghi **RoEduNet-SIMARGL2021**, còn script dùng các bản ghi thu tháng 3/2022.
+Xác nhận cách tính 35 lượt E1 chính theo phạm vi đề cương trước khi gộp
+kết quả giữa hai nguồn. [Kiểm chứng nguồn sensor và giao thức đề xuất](simargl2022-sensor-source.md).
+
 | Nguồn | Kết quả |
 |---|---|
-| Snapshot bàn giao trên GitHub và nhánh làm việc | Loader SIMARGL mong các nhóm `normal-*.csv`, `dos-*.csv`, `portscanning-*.csv` và cột `ALERT`; không thấy các CSV đó hoặc bộ sensor tương ứng trong các cây repo đã kiểm. Snapshot có file test NSL, không phải cả ba bộ dữ liệu hoàn chỉnh. [Loader](../RoEduNet-SIMARGL2021/simargl_preprocessing.py) |
-| Thư mục tài liệu bàn giao | Kiểm lại danh sách 5 mục: tài liệu/kế hoạch, không phải thư mục dữ liệu. Chưa có đường dẫn xác minh tới bản sensor hoặc log P0 từng seed trong các mục đã kiểm. |
-| Nguồn công bố SIMARGL | [Bài dataset](https://doi.org/10.3390/s21134319) mô tả dữ liệu và dẫn trang dự án; đã đối chiếu [kết quả dự án CORDIS](https://cordis.europa.eu/project/id/833042/results). Chưa xác minh được bản sensor tương thích loader từ các đường công bố này. |
-| Nguồn bài XAI-NIDS | [Repo tác giả](https://github.com/ogarreche/XAI_NIDS#how-to-use-the-programs) dẫn đến bản Kaggle. [Archive public đã audit](simargl-public-archive.md) có 4 `dataset-part*.csv`, 40.263.811 dòng và nhãn `LABEL`, không phải schema `ALERT` nói trên. Đổi tên file/chuyển nhãn không xác nhận cùng phiên bản hoặc tái lập P0. |
+| Snapshot bàn giao trên GitHub và nhánh làm việc | Script gốc ghi đủ tên 7 tệp Normal, 6 DoS, 6 Port Scanning và 1 Malware tùy chọn. Git lưu script và file test NSL. [Loader](../RoEduNet-SIMARGL2021/simargl_preprocessing.py) |
+| Thư mục tài liệu bàn giao | Năm mục mô tả đề cương, kế hoạch và bài tham khảo. Tài liệu chưa cung cấp log P0 từng seed hoặc checksum archive đã dùng. |
+| Nguồn công bố năm 2021 | [Bài mô tả dữ liệu](https://doi.org/10.3390/s21134319) dùng nhãn `LABEL`. [Bản Kaggle SIMARGL2021 v1](https://www.kaggle.com/datasets/h2020simargl/simargl2021-network-intrusion-detection-dataset) có bốn `dataset-part*.csv`, 40.263.811 dòng trong [archive đã audit](simargl-public-archive.md). |
+| Nguồn sensor năm 2022 | [Kaggle SIMARGL2022 v1](https://www.kaggle.com/datasets/h2020simargl/simargl2022) có đúng 20 tên từ script gốc. Đã kiểm toàn bộ 30.148.258 dòng, schema, nhãn `ALERT`, SHA-256 và CRC-32 mỗi tệp. [Manifest tổng hợp](results/simargl2022-sensor-inventory.json) |
+| Bài XAI-IDS năm 2024 | [Repo tác giả](https://github.com/ogarreche/XAI_NIDS#how-to-use-the-programs) dẫn Kaggle. Bảng 5 ghi 31.433.875 mẫu, 29 đặc trưng, 3 lớp. Số mẫu này khác số đếm của cả hai archive đã xác minh. |
 
-**Hai đầu vào bàn giao còn thiếu để xác nhận tái lập:** link/phiên bản bản
-sensor SIMARGL đã dùng (hoặc manifest đủ để dựng lại từ nguồn công khai)
-và log/bảng P0 từng seed, kèm cấu hình split. Thiếu các mục này không chặn
-demo NSL hay việc đánh giá trên nguồn public được ghi tên riêng.
+**Bằng chứng còn thiếu để tái lập P0** gồm log từng seed, danh tính split và
+checksum của bản dữ liệu lịch sử. Kết quả xác minh nguồn sensor cho phép
+chạy lại từ CSV công khai theo một cấu hình mới có manifest.
 
 ## Tập kiểm độc lập: ứng viên CICIDS 2018 cho mô hình CICIDS 2017
 
