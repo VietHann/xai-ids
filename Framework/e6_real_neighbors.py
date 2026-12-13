@@ -112,19 +112,44 @@ def summarize_records(recs):
 
 def gate_ids(a, yv, yt, normal):
     gate=a.stage1_dir
-    done=json.loads((gate/"done.json").read_text())
-    if json.loads((gate/"metrics.json").read_text())["seed"]!=42:
+    metrics=json.loads((gate/"metrics.json").read_text())
+    if metrics["seed"]!=42:
         raise ValueError("Use the predeclared reference gate, seed 42")
     verify_score_manifest(a.prepared_dir,gate)
-    for f in ("threshold.json","score_manifest.json","p_attack_val.npy","p_attack_test.npy"):
-        if done.get(f)!=file_sha256(gate/f):
-            raise ValueError("Reference gate artifacts do not match completion record")
+    done_path=gate/"done.json"
+    if done_path.is_file():
+        done=json.loads(done_path.read_text())
+        for f in ("threshold.json","score_manifest.json","p_attack_val.npy","p_attack_test.npy"):
+            if done.get(f)!=file_sha256(gate/f):
+                raise ValueError("Reference gate artifacts do not match completion record")
+        provenance={"kind":"e1-done-receipt","done_sha256":file_sha256(done_path)}
+    else:
+        # Core binds the same score files through bundle.json instead of E1's done.json.
+        from nsl_core import verify_bundle
+        bundle=gate.parents[3]
+        if verify_bundle(bundle,a.dataset)!=42:
+            raise ValueError("Reference Core gate bundle did not verify as model seed 42")
+        provenance={"kind":"core-bundle","bundle_json_sha256":file_sha256(bundle/"bundle.json")}
+    provenance.update({"score_manifest_sha256":file_sha256(gate/"score_manifest.json"),
+                       "p_attack_val_sha256":file_sha256(gate/"p_attack_val.npy"),
+                       "p_attack_test_sha256":file_sha256(gate/"p_attack_test.npy")})
     pv,pt=(np.load(gate/f"p_attack_{split}.npy",allow_pickle=False) for split in ("val","test"))
     t=json.loads((gate/"threshold.json").read_text())["threshold"]
     if (pt.shape!=(len(yt),) or pv.shape!=(len(yv),) or not np.isfinite(pt).all()
             or not ((0<=pt)&(pt<=1)).all() or select_threshold((yv!=normal).astype(int),pv,0.01)["threshold"]!=t):
         raise ValueError("Invalid reference routing / cutoff")
-    return (pv>=t,pt>=t,t,done)
+    return (pv>=t,pt>=t,t,provenance)
+
+
+def stage2_bundle_paths(root, dataset, seed):
+    """Resolve the current local Core bundle layout without guessing model files."""
+    prefix = {"nsl-kdd": "nsl-seed", "cicids-2017": "cic-seed"}.get(dataset)
+    if prefix is None:
+        raise ValueError(f"Unsupported dataset for Core bundle lookup: {dataset}")
+    bundle = Path(root) / f"{prefix}{seed}"
+    e2_dir = bundle / "experiment" / dataset
+    run = e2_dir / "tabnet_kmeans_smote" / f"seed{seed}" / "runs" / "tabnet_kmeans_smote" / f"seed{seed}"
+    return bundle, e2_dir, run
 
 
 def audit(a):
@@ -182,9 +207,14 @@ def audit(a):
     hashes={}; seeds={}; all_ranks=defaultdict(list)
     group_names=[f"group_{i}" for i in range(len(groups))]
     for ms in a.model_seeds:
-        model,h=load_second(a.e2_root/a.dataset,ms,"tabnet","kmeans_smote",names,ids,
-                            extra_files=("test_proba.npy",))
-        model_dir=a.e2_root/a.dataset/"tabnet_kmeans_smote"/f"seed{ms}"/"runs"/"tabnet_kmeans_smote"/f"seed{ms}"
+        if a.core_bundles_root is None:
+            model_dir=a.e2_root/a.dataset/"tabnet_kmeans_smote"/f"seed{ms}"/"runs"/"tabnet_kmeans_smote"/f"seed{ms}"
+            model,h=load_second(a.e2_root/a.dataset,ms,"tabnet","kmeans_smote",names,ids,
+                                extra_files=("test_proba.npy",))
+        else:
+            bundle, e2_dir, model_dir=stage2_bundle_paths(a.core_bundles_root,a.dataset,ms)
+            model,h=load_second(e2_dir,ms,"tabnet","kmeans_smote",names,ids,
+                                legacy_bundle=bundle,extra_files=("test_proba.npy",))
         model_meta=json.loads((model_dir/"model.json").read_text())
         if model_meta["seed"]!=ms or model_meta["feature_names"]!=cols:
             raise ValueError("Stage 2 model seed or columns mismatch")
@@ -261,14 +291,15 @@ def audit(a):
             pairs+=len(ta)
             agree.extend(jaccard(u,v) for i,(u,v) in enumerate(zip(ra,rb)) if ta[i]==tb[i])
         cross[method]={"anchor_model_pairs":pairs,"same_target_pairs":len(agree),"topk_jaccard_same_target":summary(agree)}
-    return {"dataset":a.dataset,"schema_version":1,"scope":"Stage 2 on test alerts routed by the fixed reference gate",
+    return {"dataset":a.dataset,"schema_version":2,"scope":"Stage 2 on test alerts routed by the fixed reference gate",
             "test_scope":"official KDDTest+" if a.dataset=="nsl-kdd" else "CICIDS2017 randomized row split, not day holdout",
+            "stage2_artifact_source":"per-seed Core bundle with verified bundle manifest" if a.core_bundles_root is not None else "E2 experiment root",
             "reference_gate_seed":42,"reference_gate_threshold":t,"anchor_strata":strata,"anchors":len(anchor_ids),"validation_routed":int(sum(routed_val)),
             "validation_examined":len(v_ids),"validation_pool_distinct":len(cp),"neighbors_per_anchor":a.neighbors,
             "vector_overlap":overlap,"per_anchor_furthest_neighbor_distance":summary(max(v[1]) for v in knn),
             "background_rows":len(base),"sample_seed":a.sample_seed,"lime_seeds":a.lime_seeds,
             "lime_samples":a.lime_samples,"top_k":a.top_k,"model_seeds":a.model_seeds,"models":seeds,
-            "cross_model_first_lime_seed":cross,"reference_gate_done_sha256":gate_hashes,
+            "cross_model_first_lime_seed":cross,"reference_gate_provenance":gate_hashes,
             "source_split_sha256":expected,"stage2_sha256":hashes,
             "versions":{p:version(p) for p in ("lime","pytorch-tabnet","torch","numpy","pandas","scikit-learn")},
             "runner_sha256":file_sha256(Path(__file__))}
@@ -285,6 +316,8 @@ def main():
     p.add_argument("--dataset",choices=("nsl-kdd","cicids-2017"),required=True)
     for f in ("prepared-dir","stage1-dir","e2-root","out"):
         p.add_argument("--"+f,type=Path,required=True)
+    p.add_argument("--core-bundles-root",type=Path,default=None,
+                   help="Optional local root containing nsl-seed42..46 or cic-seed42..46 Core bundles")
     for f,v in (("per-class",6),("neighbors",24),("pool-cap",8192),("background",512),("lime-samples",500),
                  ("top-k",5),("sample-seed",101)):
         p.add_argument("--"+f,type=int,default=v)

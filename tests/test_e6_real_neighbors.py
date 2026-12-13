@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"Framework"))
 from e6_real_neighbors import (nearest, score_surrogate, summary, surrogate_values,
-                               train_scale, unique_pool)
+                               train_scale, unique_pool, stage2_bundle_paths)
 
 
 def test_neighbor_rows_are_real_distinct_and_not_anchor():
@@ -69,3 +69,15 @@ def test_exact_overlap_with_training_signed_zero_duplicates_and_categories():
     groups=[(0,1),(2,)]
     query=compact_rows(np.array([[0,1,0.],[1,0,2.],[1,0,np.nextafter(2.,3.)],[0,0,2.]]),groups)
     assert in_training(query,allrows,groups).tolist()==[True,True,False,False]
+
+
+def test_core_bundle_resolver_uses_dataset_specific_seed_path(tmp_path):
+    nsl_bundle, nsl_e2, nsl_run = stage2_bundle_paths(tmp_path, "nsl-kdd", 44)
+    assert nsl_bundle == tmp_path / "nsl-seed44"
+    assert nsl_e2 == nsl_bundle / "experiment" / "nsl-kdd"
+    assert nsl_run == nsl_e2 / "tabnet_kmeans_smote/seed44/runs/tabnet_kmeans_smote/seed44"
+    cic_bundle, cic_e2, _ = stage2_bundle_paths(tmp_path, "cicids-2017", 46)
+    assert cic_bundle == tmp_path / "cic-seed46"
+    assert cic_e2 == cic_bundle / "experiment" / "cicids-2017"
+    with pytest.raises(ValueError, match="Unsupported dataset"):
+        stage2_bundle_paths(tmp_path, "simargl2021", 42)

@@ -53,6 +53,51 @@ chỉ sáu cảnh báo.
 
 ## Kết quả
 
+### Mẫu mở rộng 30 alert mỗi nhãn, năm model seed
+
+Đây là lần chạy mở rộng trên cùng protocol, không train lại model. Giữ gate
+Stage 1 seed 42 và ngưỡng đã chọn trên validation; anchor lấy từ test rows
+qua gate theo seed 101. Mỗi anchor được dùng cho cả năm model seed 42–46,
+LIME seeds 42–44. NSL có **150 anchor (30 mỗi nhãn)**; CICIDS có **191**,
+trong đó Infiltration chỉ có 11 alert routed. Cả hai bảng là mẫu cân bằng
+theo nhãn trong split test hiện có, không phải test độc lập mới.
+
+| Dataset / LIME | MAE LIME | MAE đối chứng | Lợi thế trung bình (min–max model seed) | Jaccard qua seed LIME | R² fit nội bộ | Latency / dòng |
+|---|---:|---:|---:|---:|---:|---:|
+| NSL-KDD / grouped | 0,352 | 0,336 | -0,016 (-0,068 đến 0,034) | 0,423 | 0,235 | 295 ms |
+| NSL-KDD / standard | 0,376 | 0,336 | -0,040 (-0,103 đến 0,026) | 0,620 | 0,329 | 839 ms |
+| CICIDS-2017 / standard | 0,452 | 0,132 | -0,320 (-0,356 đến -0,256) | 0,462 | 0,139 | 122 ms |
+
+MAE, Jaccard và R² là trung bình đều theo năm model seed; min–max là range
+của năm lợi thế seed, không phải khoảng tin cậy. Latency là thời gian CPU
+đo trong run này, không phải SLA. Trên aggregate mẫu mở rộng, đối chứng
+hằng tại anchor có MAE thấp hơn LIME cho cả ba biến thể. Riêng U2R NSL và
+Infiltration CICIDS có lợi thế dương theo nhãn thật, nhưng mẫu số lần lượt
+30 và 11; không khái quát hóa kết quả nhóm nhỏ.
+
+| Dataset / LIME | DoS / DoS-DDoS | Normal / BENIGN | Probe | R2L | U2R | Bot | Brute Force | Infiltration | PortScan | Web Attack |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| NSL-KDD / grouped | -0,230 | -0,003 | -0,101 | -0,138 | 0,392 | — | — | — | — | — |
+| NSL-KDD / standard | -0,228 | -0,034 | -0,137 | -0,186 | 0,384 | — | — | — | — | — |
+| CICIDS-2017 / standard | -0,412 | — | — | — | — | -0,378 | -0,550 | 0,332 | -0,312 | -0,270 |
+
+Các ô là lợi thế MAE trung bình qua model seed theo nhãn thật; mỗi lớp CICIDS
+có 30 anchor ngoại trừ Infiltration có 11. Dấu dương nghĩa là LIME giảm MAE
+so với đối chứng.
+
+Độ nhạy trùng vector cho run mở rộng: NSL có 2/150 anchor và 3/1.226 vector
+neighbor duy nhất từng xuất hiện trong train; CICIDS có 11/191 anchor và
+115/1.785 neighbor duy nhất. Novel sensitivity còn 148 anchor NSL và 180
+CICIDS. Đây là đối chiếu vector đầu vào chính xác, không kiểm tra rò rỉ theo
+session/capture; vector neighbor vẫn có thể dùng lại giữa các anchor.
+
+Artifact đầy đủ, có fingerprint nguồn và support theo nhãn/model:
+[NSL-KDD 30/lớp](results/e6-nsl-real-neighbors-30-per-class-multiseed.json) ·
+[CICIDS-2017 30/lớp](results/e6-cicids-real-neighbors-30-per-class-multiseed.json).
+Hai artifact dùng các Core bundle local đã xác minh manifest cho từng seed.
+Phần dưới là pilot 6/lớp lịch sử, giữ lại để so sánh; không gộp mẫu số với
+kết quả mở rộng.
+
 | Dataset / LIME | MAE LIME | MAE đối chứng | Lợi thế (min–max) | Jaccard qua seed LIME | Jaccard với masks |
 |---|---:|---:|---:|---:|---:|
 | nsl-kdd / grouped | 0,364 | 0,308 | -0,056 (-0,098 đến 0,053) | 0,408 | 0,219 |
@@ -102,8 +147,8 @@ nhãn attack thật. Không dùng điểm test ở đây để sửa ngưỡng h
 cấu hình rồi báo như holdout mới. Chưa chốt E6 cho SIMARGL hoặc tất cả
 phương pháp Stage 1/2, và không có đánh giá chuyên gia SOC.
 
-[Báo cáo NSL](results/e6-real-neighbors-nsl-kdd.json) ·
-[Báo cáo CICIDS](results/e6-real-neighbors-cicids-2017.json).
+[Báo cáo pilot NSL](results/e6-real-neighbors-nsl-kdd.json) ·
+[Báo cáo pilot CICIDS](results/e6-real-neighbors-cicids-2017.json).
 Chỉ lưu thống kê và fingerprint artifact, không lưu ID cảnh báo, vector
 từng dòng hay trọng số model.
 
@@ -111,6 +156,8 @@ từng dòng hay trọng số model.
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 python Framework/e6_real_neighbors.py --dataset nsl-kdd \
   --prepared-dir PREPARED_NSL --stage1-dir NSL_STAGE1_SEED42 \
-  --e2-root E2_RUNS --out nsl-real-neighbors.json
-# Dùng --dataset cicids-2017 và đúng prepared/stage1 CICIDS cho bộ thứ hai.
+  --e2-root E2_RUNS --core-bundles-root CORE_BUNDLES \
+  --per-class 30 --out nsl-real-neighbors.json
+# CORE_BUNDLES chứa nsl-seed42..46; cho CICIDS dùng cic-seed42..46
+# cùng prepared/stage1 CICIDS. Bỏ cờ --core-bundles-root nếu dùng E2_RUNS cũ.
 ```
