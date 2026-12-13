@@ -180,7 +180,8 @@ def verify_bundle(root, dataset=DATASET):
 
 def detect(args, dataset=DATASET):
     root = args.bundle.resolve()
-    if any(out.resolve().is_relative_to(root) for out in (args.out_json, args.out_html)):
+    detections = getattr(args, "detections_json", None)
+    if any(out.resolve().is_relative_to(root) for out in (args.out_json, args.out_html, detections) if out):
         raise ValueError("Report outputs must be outside the model bundle")
     seed, schema = _verified_bundle(root, dataset)
     p = paths(root, seed, dataset)
@@ -190,6 +191,8 @@ def detect(args, dataset=DATASET):
         extra.append("--stage1-lime")
     if schema == 2:
         extra.extend(["--review-policy", root / "review_policy.json"])
+    if detections:
+        extra.extend(["--detections-json", detections])
     flag = "--nsl-transform-spec" if dataset == DATASET else "--cic-transform-spec"
     run("e5_explain_alerts.py", "--input-csv", args.input_csv, flag, p["transform"],
         "--prepared-dir", p["prepared"], "--stage1-dir", p["stage1"], "--e2-root", p["experiment"],
@@ -215,6 +218,7 @@ def main(dataset=DATASET):
     d.add_argument("--input-csv", type=Path, required=True)
     d.add_argument("--out-json", type=Path, required=True)
     d.add_argument("--out-html", type=Path, required=True)
+    d.add_argument("--detections-json", type=Path, help="Publish decisions before generating XAI")
     if dataset == DATASET:
         d.add_argument("--stage1-lime", action="store_true")
     d.add_argument("--use-alert-id", action="store_true")

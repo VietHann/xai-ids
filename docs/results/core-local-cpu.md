@@ -1,0 +1,89 @@
+# Tái lập Core CPU local và kiểm XAI toàn cục
+
+Chạy ngày 13/12/2026 trong Docker CPU local; máy và cấu hình xem
+[local runtime](../local-runtime.md). Đây là bổ sung seed 42 để xác nhận
+đường Core, không cộng vào mẫu số các ma trận E1/E2/E3 nhiều seed. Model,
+pickle, CSV đầu vào và báo cáo chứa mẫu riêng ở `.local/runs/` (bị Git bỏ
+qua); repo lưu hash bundle/đầu vào và báo cáo XAI aggregate.
+
+## Tái lập train, test và CLI
+
+| Bộ | Nguồn và split | FPR/FNR tầng 1 trên test | Macro-F1 hai tầng | Bundle SHA-256 |
+|---|---|---:|---:|---|
+| NSL-KDD | KDDTrain+ chia train/validation; KDDTest+ giữ nguyên, 22.544 dòng | 8,444% / 17,619% | 0,62549 | `348f7110cd6e48a32d2fb22ac886d9130fb79ea10006d404eddc7efd6fe8988b` |
+| CICIDS-2017 | 8 CSV gốc đã xác minh; chia theo dòng 555.550 / 92.592 / 277.776 | 1,0370% / 0,0086% | 0,55167 | `3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245` |
+
+Ngưỡng Stage 1 chọn riêng trên validation với ngân sách FPR 1%. Kết quả
+NSL cho thấy **không đạt 1% FPR trên test**; CICIDS theo dòng cũng nhỉnh
+hơn nhẹ. Split theo dòng CICIDS không chứng minh tổng quát hóa theo ngày.
+Không chọn lại ngưỡng từ test.
+
+Train CICIDS được dựng lại từ đầu, không nạp checkpoint E3 cũ. CLI chạy
+trên CSV đặc trưng đã tách nhãn từ benchmark: batch mixed 4 dòng cho 2
+cảnh báo và 2 giải thích; batch clear 2 dòng cho 0 cảnh báo, không gọi
+Stage 2/XAI. Demo xác nhận các nhánh vận hành, không phải đánh giá chất
+lượng từ mẫu nhỏ.
+
+Lệnh chính dùng để tái lập:
+
+```sh
+python3 scripts/acquire_nsl.py
+scripts/local.sh run python Framework/nsl_core.py train \
+  --train-file /data/nsl-kdd/KDDTrain+.txt \
+  --test-file /data/nsl-kdd/KDDTest+.txt --out /work/nsl-seed42 \
+  --seed 42 --threads 2
+python3 scripts/acquire_cicids.py
+scripts/local.sh run python Framework/cic_core.py train \
+  --raw-dir /data/cicids-2017 --out /work/cic-seed42 --seed 42 --threads 2
+```
+
+## Trả kết quả phát hiện trước XAI
+
+Benchmark chạy ba cặp tuần tự trên cùng CSV 4 dòng, mỗi phép trong tiến
+trình mới. Thời gian đến JSON quyết định gồm khởi chạy, kiểm bundle, nạp
+mô hình và I/O; độ phân giải polling 10 ms. Bảng ghi median của ba lần,
+không phải SLA hay thông lượng tải đồng thời.
+
+| Bộ | Chế độ | Đến quyết định | Đến hoàn tất | Thời gian sau JSON quyết định |
+|---|---|---:|---:|---:|
+| NSL-KDD | Chỉ phát hiện | 3.640 ms | 4.189 ms | 549 ms |
+| NSL-KDD | Công bố rồi giải thích 2 alert | 3.569 ms | 5.225 ms | 1.669 ms |
+| CICIDS-2017 | Chỉ phát hiện | 3.318 ms | 3.853 ms | 535 ms |
+| CICIDS-2017 | Công bố rồi giải thích 2 alert | 3.427 ms | 5.091 ms | 1.626 ms |
+
+Ở phép giải thích, median stage-1 là 2,2 ms NSL / 2,5 ms CICIDS; Stage-2
+10,5 / 17,0 ms; TreeSHAP 112 / 155 ms; TabNet masks 5,8 / 5,5 ms; LIME
+151,8 / 41,1 ms. Thời gian XAI toàn phần còn gồm chuẩn bị và nạp background.
+JSON phát hiện sớm và báo cáo cuối được đối chiếu quyết định, ID và lớp
+giống nhau qua các lần chạy.
+
+## Global XAI theo lớp, test seed 42
+
+TreeSHAP giải thích raw margin bằng `tree_path_dependent`; LightGBM tree
+cover lưu số liệu huấn luyện trên nhánh. So sánh interventional trước đó
+cho sai lệch 0,186 raw-margin ở một dòng NSL có giá trị cực đoan. Cấu hình
+path-dependent khôi phục additivity trên toàn split, tối đa
+`4,18e-14` NSL và `8,53e-14` CICIDS. Đây là lý do đo được cho việc chọn
+thiết lập; không tắt kiểm cộng.
+
+| Bộ | Test rows | Qua gate | Sai số additivity tối đa | Thời gian tính global |
+|---|---:|---:|---:|---:|
+| NSL-KDD | 22.544 | 11.392 | `4,18e-14` | 22,2 s |
+| CICIDS-2017 | 277.776 | 25.827 | `8,53e-14` | 167,1 s |
+
+Báo cáo aggregate chứa ranking theo lớp thật toàn tập, theo lớp thật qua
+gate, và TabNet masks theo lớp thật/lớp dự đoán. Support nhỏ được giữ
+nguyên (ví dụ U2R 67 dòng, Infiltration 11 dòng); thứ hạng của nhóm ít
+mẫu có độ bất định cao. Giao top-5 với bảng XAI-IDS 2024 chỉ là đối chiếu
+mô tả giữa các split/model, không phải bằng chứng độc lập hay mục tiêu
+tối ưu.
+
+- [Global XAI NSL seed 42](core-local-global-nsl-seed42.json)
+- [Global XAI CICIDS seed 42](core-local-global-cicids-seed42.json)
+- [Đánh giá local XAI và lệnh benchmark](../local-xai-evaluation.md)
+
+Phép này mới xác nhận một seed cho mỗi bộ. E1 SIMARGL2021 vẫn còn 35 lượt
+trong mẫu số nghiệm thu; sensor SIMARGL2022 được báo riêng theo quyết định
+ngày 13/12/2026. Đây chưa phải nghiệm thu P5/P6 đủ seed, chưa đánh giá
+KernelSHAP toàn cục cho TabNet, chưa có raw SIMARGL Core hoặc kiểm ngoài
+nguồn.

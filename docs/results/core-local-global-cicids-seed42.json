@@ -1,0 +1,2606 @@
+{
+  "dataset": "cicids-2017",
+  "model_seed": 42,
+  "bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+  "threshold": 0.0017242140531065443,
+  "rows": 277776,
+  "routed": 25827,
+  "stage1_method": "Tree-path-dependent TreeSHAP on Attack raw margin",
+  "stage1_background": "LightGBM training cover along each tree path",
+  "stage2_method": "Unsigned TabNet selection masks on routed rows",
+  "max_stage1_additivity_error": 8.526512829121202e-14,
+  "batch_audit_seconds": 167.12163147799993,
+  "reference": "Arreche et al. (2024), DOI 10.3390/app14104170, Tables 11–12. Descriptive rank overlap.",
+  "stage1_all_by_true_class": {
+    "BENIGN": {
+      "support": 254587,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 1.5705740158363157,
+          "mean_signed": -0.4886289748411769
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.9049769086848771,
+          "mean_signed": -0.3008324636594917
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.8694858187619012,
+          "mean_signed": -0.40052726001445477
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.8598926080814457,
+          "mean_signed": -0.1544283018159098
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.8556347386377764,
+          "mean_signed": -0.5542798014315393
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.3814697987692745,
+          "mean_signed": 0.050946082961367885
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.3624700482019354,
+          "mean_signed": -0.182311847412231
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.35815091570022434,
+          "mean_signed": -0.08317614364643316
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.2869577676677031,
+          "mean_signed": -0.18283015239236267
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.2491400007200257,
+          "mean_signed": -0.05289212417542638
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.17819823553049652,
+          "mean_signed": -0.005428505746783114
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Bwd Packet Length Mean",
+          "Total Length of Bwd Packets",
+          "Packet Length Std",
+          "Init_Win_bytes_forward"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Bwd Packet Length Mean",
+          "Total Length of Bwd Packets",
+          "Packet Length Std",
+          "Init_Win_bytes_forward"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port",
+          "Total Length of Bwd Packets",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "DoS/DDoS": {
+      "support": 22019,
+      "ranking": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 6.258667737871174,
+          "mean_signed": 6.257678647691378
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 4.397338939587892,
+          "mean_signed": 4.395346535412833
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 3.826683013257665,
+          "mean_signed": 3.8265607395041874
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 3.6317076336181224,
+          "mean_signed": 3.6283973750138743
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 3.339474552439077,
+          "mean_signed": 3.3393399447975862
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 3.0630362927179005,
+          "mean_signed": 3.0579725525922745
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 1.9174837694224347,
+          "mean_signed": 1.913481023117868
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.38066219017294783,
+          "mean_signed": 0.379415399475557
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.3617613012390351,
+          "mean_signed": -0.3440350633545906
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.2211663018201629,
+          "mean_signed": -0.209011200073557
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.11594452896403676,
+          "mean_signed": 0.10555564316169966
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Packet Length Std",
+          "Init_Win_bytes_backward",
+          "Total Length of Bwd Packets",
+          "Bwd Packet Length Max"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Packet Length Std",
+          "Init_Win_bytes_backward",
+          "Total Length of Bwd Packets",
+          "Bwd Packet Length Max"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Packet Length Std",
+          "Destination Port",
+          "Bwd Packet Length Max",
+          "Init_Win_bytes_backward"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "PortScan": {
+      "support": 671,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 4.489723514304896,
+          "mean_signed": 4.489723514304896
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 2.9534808110486845,
+          "mean_signed": 2.9525277533857337
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 1.9667865989240179,
+          "mean_signed": 1.9652161390840557
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 1.7657510413107997,
+          "mean_signed": 1.7636175900541438
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 1.6820526771108277,
+          "mean_signed": 1.6799014210018128
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 1.6325515491676272,
+          "mean_signed": 1.5551924090274576
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 1.300790176194462,
+          "mean_signed": 1.300790176194462
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.7549385538420853,
+          "mean_signed": 0.751167509587602
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.728382160863086,
+          "mean_signed": 0.7237374811767782
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.1477691924458422,
+          "mean_signed": 0.09747800848099945
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.12004978005216697,
+          "mean_signed": -0.09880450441032597
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Packet Length Mean",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Total Length of Fwd Packets",
+          "Average Packet Size"
+        ],
+        "available_reference_features": [
+          "Packet Length Mean",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Total Length of Fwd Packets",
+          "Average Packet Size"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "Brute Force": {
+      "support": 212,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 8.074922358298245,
+          "mean_signed": 8.074922358298245
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 3.5189181192898737,
+          "mean_signed": 3.5189181192898737
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 3.0943258674676835,
+          "mean_signed": 3.0943258674676835
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 1.6342647207534706,
+          "mean_signed": 1.626714574642531
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 1.4086373034563209,
+          "mean_signed": 1.263071321780138
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.7021692092070895,
+          "mean_signed": 0.7021692092070895
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.6760871894854464,
+          "mean_signed": 0.6760871894854464
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.5260994025638306,
+          "mean_signed": 0.5128087230371227
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.39948023577307784,
+          "mean_signed": 0.38848994712923174
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.1591224339433892,
+          "mean_signed": 0.15664277971079532
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.08423182563281748,
+          "mean_signed": -0.02504984698487478
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Fwd Packets",
+          "Total Length of Bwd Packets"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Fwd Packets",
+          "Total Length of Bwd Packets"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Bwd Packets"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "Web Attack": {
+      "support": 41,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 4.834166366686485,
+          "mean_signed": 4.834166366686485
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 3.3061076968434246,
+          "mean_signed": 3.214724520268326
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 2.895207331311619,
+          "mean_signed": 2.75736844651509
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 2.173601185119026,
+          "mean_signed": 2.173601185119026
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 1.7345523967843228,
+          "mean_signed": 1.3879981222460582
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 1.233856911345584,
+          "mean_signed": -0.9105677218096146
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 1.1736878019069819,
+          "mean_signed": 1.1193457699841025
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.8226138788660435,
+          "mean_signed": 0.7347449701597009
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.6412978904978582,
+          "mean_signed": 0.5305142350676255
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.4144394702313204,
+          "mean_signed": 0.35298474165884414
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.2984938301160301,
+          "mean_signed": -0.01619536055565287
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Packet Length Std"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Packet Length Std"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "Bot": {
+      "support": 235,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 5.07473864017229,
+          "mean_signed": 5.07473864017229
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 3.6864000677334436,
+          "mean_signed": 3.6864000677334436
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 2.7280770983220903,
+          "mean_signed": 2.7236824414867153
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 1.6387907801910433,
+          "mean_signed": 1.634360275315096
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 1.5913844653468971,
+          "mean_signed": 1.586530508915439
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 1.4048285553493607,
+          "mean_signed": 1.4048285553493607
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.6979415772084877,
+          "mean_signed": 0.6941449536700777
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.5975876710878776,
+          "mean_signed": 0.5909855917056703
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.33183680343730415,
+          "mean_signed": 0.29799434800890007
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.23864279099981542,
+          "mean_signed": -0.07287539706982259
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.08710607097971236,
+          "mean_signed": -0.07051239183591344
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Init_Win_bytes_backward",
+          "Destination Port"
+        ],
+        "jaccard_on_available_features": 0.42857142857142855
+      }
+    },
+    "Infiltration": {
+      "support": 11,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 6.1615122023353965,
+          "mean_signed": 6.1615122023353965
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 2.695913479523833,
+          "mean_signed": 2.695913479523833
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 2.432735044376309,
+          "mean_signed": 2.295134519975277
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 2.2322585813989346,
+          "mean_signed": 2.2322585813989346
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.8746336992914489,
+          "mean_signed": 0.29870000095657245
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.7444176622113313,
+          "mean_signed": 0.7421452932906395
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.6366938813868231,
+          "mean_signed": 0.5879740083889887
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.5986104093756425,
+          "mean_signed": 0.5068381101030218
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.2734127684903221,
+          "mean_signed": 0.18209149106361575
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.141499772568776,
+          "mean_signed": 0.141499772568776
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.13897207502552045,
+          "mean_signed": 0.04887855437297908
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets",
+          "Init_Win_bytes_forward"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    }
+  },
+  "stage1_routed_by_true_class": {
+    "BENIGN": {
+      "support": 2640,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 2.387033807348712,
+          "mean_signed": 2.2101715723375914
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 1.7766396470364154,
+          "mean_signed": 1.6063477387295024
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 1.7614345884488591,
+          "mean_signed": 1.664388045069822
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.8087193233637006,
+          "mean_signed": 0.35665429190106396
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.7729789064294685,
+          "mean_signed": 0.4006258755823145
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.7561077981534805,
+          "mean_signed": 0.6841397050086183
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.5969907875993922,
+          "mean_signed": 0.33136729121255726
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.4758030229514121,
+          "mean_signed": 0.28088247946514866
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.32182953145911797,
+          "mean_signed": -0.011387906736679467
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.3107206899616149,
+          "mean_signed": 0.10252595509545698
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.24974999544494014,
+          "mean_signed": -0.10421202491118438
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Bwd Packet Length Mean",
+          "Total Length of Bwd Packets",
+          "Packet Length Std",
+          "Init_Win_bytes_forward"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Bwd Packet Length Mean",
+          "Total Length of Bwd Packets",
+          "Packet Length Std",
+          "Init_Win_bytes_forward"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Total Length of Bwd Packets"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "DoS/DDoS": {
+      "support": 22018,
+      "ranking": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 6.2589250875420674,
+          "mean_signed": 6.2579359524403815
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 4.397517802415382,
+          "mean_signed": 4.395525307750534
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 3.826795671542902,
+          "mean_signed": 3.826795671542902
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 3.631863816638916,
+          "mean_signed": 3.628570926983026
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 3.33955738603244,
+          "mean_signed": 3.3394227722774223
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 3.0631609902237718,
+          "mean_signed": 3.0581258553064643
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 1.9174794354414675,
+          "mean_signed": 1.913476507342628
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.38066672683231734,
+          "mean_signed": 0.3794198795089525
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.3617663574976397,
+          "mean_signed": -0.3440620625217556
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.2211570557823093,
+          "mean_signed": -0.2090399836489659
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.11594188512997972,
+          "mean_signed": 0.10556834695452343
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Packet Length Std",
+          "Init_Win_bytes_backward",
+          "Total Length of Bwd Packets",
+          "Bwd Packet Length Max"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Packet Length Std",
+          "Init_Win_bytes_backward",
+          "Total Length of Bwd Packets",
+          "Bwd Packet Length Max"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Packet Length Std",
+          "Destination Port",
+          "Bwd Packet Length Max",
+          "Init_Win_bytes_backward"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "PortScan": {
+      "support": 671,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 4.489723514304896,
+          "mean_signed": 4.489723514304896
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 2.9534808110486845,
+          "mean_signed": 2.9525277533857337
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 1.9667865989240179,
+          "mean_signed": 1.9652161390840557
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 1.7657510413107997,
+          "mean_signed": 1.7636175900541438
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 1.6820526771108277,
+          "mean_signed": 1.6799014210018128
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 1.6325515491676272,
+          "mean_signed": 1.5551924090274576
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 1.300790176194462,
+          "mean_signed": 1.300790176194462
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.7549385538420853,
+          "mean_signed": 0.751167509587602
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.728382160863086,
+          "mean_signed": 0.7237374811767782
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.1477691924458422,
+          "mean_signed": 0.09747800848099945
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.12004978005216697,
+          "mean_signed": -0.09880450441032597
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Packet Length Mean",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Total Length of Fwd Packets",
+          "Average Packet Size"
+        ],
+        "available_reference_features": [
+          "Packet Length Mean",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Total Length of Fwd Packets",
+          "Average Packet Size"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "Brute Force": {
+      "support": 212,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 8.074922358298245,
+          "mean_signed": 8.074922358298245
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 3.5189181192898737,
+          "mean_signed": 3.5189181192898737
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 3.0943258674676835,
+          "mean_signed": 3.0943258674676835
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 1.6342647207534706,
+          "mean_signed": 1.626714574642531
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 1.4086373034563209,
+          "mean_signed": 1.263071321780138
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.7021692092070895,
+          "mean_signed": 0.7021692092070895
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.6760871894854464,
+          "mean_signed": 0.6760871894854464
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.5260994025638306,
+          "mean_signed": 0.5128087230371227
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.39948023577307784,
+          "mean_signed": 0.38848994712923174
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.1591224339433892,
+          "mean_signed": 0.15664277971079532
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.08423182563281748,
+          "mean_signed": -0.02504984698487478
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Fwd Packets",
+          "Total Length of Bwd Packets"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Fwd Packets",
+          "Total Length of Bwd Packets"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Bwd Packets"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "Web Attack": {
+      "support": 40,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 4.880368728545906,
+          "mean_signed": 4.880368728545906
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 3.386162720654204,
+          "mean_signed": 3.2976903018853405
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 2.9440152020230395,
+          "mean_signed": 2.802730345106597
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 2.1853798965932287,
+          "mean_signed": 2.1853798965932287
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 1.7738532376806848,
+          "mean_signed": 1.4267610443254557
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 1.2133877207752934,
+          "mean_signed": -0.882016301500925
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 1.1847954897948711,
+          "mean_signed": 1.1290949070739198
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.838969552044252,
+          "mean_signed": 0.7573232682071361
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.6509346880203069,
+          "mean_signed": 0.5373814412043183
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.42008381343317946,
+          "mean_signed": 0.36652600375423916
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.2929256630892115,
+          "mean_signed": -0.003569731789824754
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Packet Length Std"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Packet Length Std"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    },
+    "Bot": {
+      "support": 235,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 5.07473864017229,
+          "mean_signed": 5.07473864017229
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 3.6864000677334436,
+          "mean_signed": 3.6864000677334436
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 2.7280770983220903,
+          "mean_signed": 2.7236824414867153
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 1.6387907801910433,
+          "mean_signed": 1.634360275315096
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 1.5913844653468971,
+          "mean_signed": 1.586530508915439
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 1.4048285553493607,
+          "mean_signed": 1.4048285553493607
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.6979415772084877,
+          "mean_signed": 0.6941449536700777
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.5975876710878776,
+          "mean_signed": 0.5909855917056703
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.33183680343730415,
+          "mean_signed": 0.29799434800890007
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.23864279099981542,
+          "mean_signed": -0.07287539706982259
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.08710607097971236,
+          "mean_signed": -0.07051239183591344
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Init_Win_bytes_backward",
+          "Destination Port"
+        ],
+        "jaccard_on_available_features": 0.42857142857142855
+      }
+    },
+    "Infiltration": {
+      "support": 11,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 6.1615122023353965,
+          "mean_signed": 6.1615122023353965
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 2.695913479523833,
+          "mean_signed": 2.695913479523833
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 2.432735044376309,
+          "mean_signed": 2.295134519975277
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 2.2322585813989346,
+          "mean_signed": 2.2322585813989346
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.8746336992914489,
+          "mean_signed": 0.29870000095657245
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.7444176622113313,
+          "mean_signed": 0.7421452932906395
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.6366938813868231,
+          "mean_signed": 0.5879740083889887
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.5986104093756425,
+          "mean_signed": 0.5068381101030218
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.2734127684903221,
+          "mean_signed": 0.18209149106361575
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.141499772568776,
+          "mean_signed": 0.141499772568776
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.13897207502552045,
+          "mean_signed": 0.04887855437297908
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0,
+          "mean_signed": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets",
+          "Init_Win_bytes_forward"
+        ],
+        "jaccard_on_available_features": 0.6666666666666666
+      }
+    }
+  },
+  "stage2_routed_by_true_class": {
+    "BENIGN": {
+      "support": 2640,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.27578328098719096
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.19862629542626703
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.18337237504780804
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.114124550181765
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.06323952749251993
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.057507352667104245
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.04901648535952846
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.018157073491422378
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.01758056034202696
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.013267188115374376
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.007433443484796865
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.0008926568081949998
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0007898121993587257
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.00020939839664208156
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Bwd Packet Length Mean",
+          "Total Length of Bwd Packets",
+          "Packet Length Std",
+          "Init_Win_bytes_forward"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Bwd Packet Length Mean",
+          "Total Length of Bwd Packets",
+          "Packet Length Std",
+          "Init_Win_bytes_forward"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Destination Port",
+          "Packet Length Std"
+        ],
+        "jaccard_on_available_features": 0.42857142857142855
+      }
+    },
+    "DoS/DDoS": {
+      "support": 22018,
+      "ranking": [
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.44507851817425
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.18195334411206135
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.16905313089056134
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.07495440660513701
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.07272319555699572
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.038045201452309364
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.005100119630733947
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.004969570505755822
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.0029156560089517542
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.0025481532547755653
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.0014112458869590448
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.0011008022470319584
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0001466556744772924
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Packet Length Std",
+          "Init_Win_bytes_backward",
+          "Total Length of Bwd Packets",
+          "Bwd Packet Length Max"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Packet Length Std",
+          "Init_Win_bytes_backward",
+          "Total Length of Bwd Packets",
+          "Bwd Packet Length Max"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Packet Length Std"
+        ],
+        "jaccard_on_available_features": 0.1111111111111111
+      }
+    },
+    "PortScan": {
+      "support": 671,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.32210116138913525
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.1818146455702811
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.18140061786302844
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.11727228944207718
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.07277486148501176
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.059275268932949314
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.02956493055790759
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.014511697239548278
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.007045638333715606
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.005639182966536837
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.004969216318034241
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.0035276017624392706
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.00010288813933513368
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Packet Length Mean",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Total Length of Fwd Packets",
+          "Average Packet Size"
+        ],
+        "available_reference_features": [
+          "Packet Length Mean",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Total Length of Fwd Packets",
+          "Average Packet Size"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward"
+        ],
+        "jaccard_on_available_features": 0.1111111111111111
+      }
+    },
+    "Brute Force": {
+      "support": 212,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.32352571634556093
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.23269435733462623
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.23103474497671478
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.10086582724522697
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.056572065826565425
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.024831077435788478
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.013884706197094903
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.008351770405378139
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.008239734233044005
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Fwd Packets",
+          "Total Length of Bwd Packets"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Fwd Packets",
+          "Total Length of Bwd Packets"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port"
+        ],
+        "jaccard_on_available_features": 0.1111111111111111
+      }
+    },
+    "Web Attack": {
+      "support": 40,
+      "ranking": [
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.23568667618133712
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.23072937084414818
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.16259220980940894
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.1390270823764626
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.11301481079178455
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.041314463290185795
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.03958367228287061
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.019826896082370638
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.008842925016724653
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.008352542478205736
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.0010293508465013463
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Packet Length Std"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Packet Length Std"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Destination Port"
+        ],
+        "jaccard_on_available_features": 0.25
+      }
+    },
+    "Bot": {
+      "support": 235,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.4367060831912669
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.15196936170165184
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.09429185322483148
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.0781268856838726
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.07484940045649156
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.05528815077818079
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.048263444745299526
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.036165344365774794
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.01786457633715212
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.004767201955481562
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.001073399776402316
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.000634297783594552
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Destination Port"
+        ],
+        "jaccard_on_available_features": 0.42857142857142855
+      }
+    },
+    "Infiltration": {
+      "support": 11,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.30140617215390386
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.2573372234595594
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.14473723978804257
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.13983236485092443
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.13510788840788135
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.019131703251741006
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.0024474080879474617
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Destination Port"
+        ],
+        "jaccard_on_available_features": 0.25
+      }
+    }
+  },
+  "stage2_routed_by_predicted_class": {
+    "DoS/DDoS": {
+      "support": 21607,
+      "ranking": [
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.45272567432598715
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.18456244894333873
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.16695483628736466
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.07668333585477227
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.07416701711271292
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.03882194708481469
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0026644882071747288
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.001978559542376216
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.0007146656803881874
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.00037743121022015873
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.0001926092289175138
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.0001368056845161821
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 2.0180837416633802e-05
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Packet Length Std",
+          "Init_Win_bytes_backward",
+          "Total Length of Bwd Packets",
+          "Bwd Packet Length Max"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Packet Length Std",
+          "Init_Win_bytes_backward",
+          "Total Length of Bwd Packets",
+          "Bwd Packet Length Max"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Packet Length Std"
+        ],
+        "jaccard_on_available_features": 0.1111111111111111
+      }
+    },
+    "PortScan": {
+      "support": 1494,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.3866479670505679
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.1599981238225407
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.12926680123144887
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.10262017350706289
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.09651700521352641
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.060860838257658936
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.04527472076264665
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.007401175646930183
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.005173543279322332
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.002771098572291948
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.0017481932838886766
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.001713808271550498
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 6.551100564161534e-06
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Packet Length Mean",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Total Length of Fwd Packets",
+          "Average Packet Size"
+        ],
+        "available_reference_features": [
+          "Packet Length Mean",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Total Length of Fwd Packets",
+          "Average Packet Size"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward"
+        ],
+        "jaccard_on_available_features": 0.1111111111111111
+      }
+    },
+    "Brute Force": {
+      "support": 322,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.30757145366233707
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.2355446241475438
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.22592166755006615
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.11367877997273995
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.046695764435167764
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.03034300264877367
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.015771438281010634
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.012916286886653892
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.008857216252478251
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.001464995948393623
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.0006863619096631014
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0005484083051719466
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Fwd Packets",
+          "Total Length of Bwd Packets"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Total Length of Fwd Packets",
+          "Total Length of Bwd Packets"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port"
+        ],
+        "jaccard_on_available_features": 0.1111111111111111
+      }
+    },
+    "Web Attack": {
+      "support": 1422,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.2717308741543816
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.22635987294901502
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.1570978689177559
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.15632449472293575
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.05145416490136546
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.0335533864538309
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.03326934362078539
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.03308841307470922
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.021694629555079982
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.014312599463867582
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.0005814260264449361
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0004102712265352581
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.00010271134269281268
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 1.9943590600422333e-05
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Packet Length Std"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Packet Length Std"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Destination Port",
+          "Init_Win_bytes_forward",
+          "Init_Win_bytes_backward"
+        ],
+        "jaccard_on_available_features": 0.42857142857142855
+      }
+    },
+    "Bot": {
+      "support": 653,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.43762937896740406
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.22819292196777835
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.11236566645776454
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.07800025461650735
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.0752407901242347
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.049468655431452575
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.006851802503330903
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.0049408524019141685
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.003621735527708709
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.003073380092870491
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.00038629241570374307
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.0002282694933303518
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Packet Length Mean"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Packet Length Std",
+          "Destination Port"
+        ],
+        "jaccard_on_available_features": 0.42857142857142855
+      }
+    },
+    "Infiltration": {
+      "support": 329,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.25520749085470296
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_abs": 0.24989346931615963
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.24508872032200063
+        },
+        {
+          "feature": "Packet Length Variance",
+          "mean_abs": 0.15126453532276063
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs": 0.06928789408452012
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.01111857237106774
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.005546370983962064
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.003672114154107594
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.003443259250391571
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "mean_abs": 0.0030614884514633396
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.001880724805349717
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "mean_abs": 0.0005353600835138428
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.0
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0
+        }
+      ],
+      "reference": {
+        "reference_top5": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "available_reference_features": [
+          "Destination Port",
+          "Init_Win_bytes_backward",
+          "Init_Win_bytes_forward",
+          "Bwd Packet Length Mean",
+          "Total Length of Fwd Packets"
+        ],
+        "unavailable_reference_features": [],
+        "overlap": [
+          "Init_Win_bytes_forward",
+          "Destination Port",
+          "Total Length of Fwd Packets"
+        ],
+        "jaccard_on_available_features": 0.42857142857142855
+      }
+    }
+  }
+}

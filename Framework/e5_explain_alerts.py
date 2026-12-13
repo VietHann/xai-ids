@@ -4,6 +4,7 @@ import csv
 import html
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from time import perf_counter
 
 import numpy as np
@@ -124,7 +125,11 @@ def explain_rows(alerts, x, stage1, stage2, attack_names, background, count, top
     x = x.iloc[:count]
     features = list(x.columns)
     t = perf_counter()
-    tree = shap.TreeExplainer(stage1.booster_, model_output="raw", feature_perturbation="tree_path_dependent")
+    # LightGBM's interventional TreeSHAP can violate additivity on rare,
+    # extreme benchmark rows. Path-dependent TreeSHAP uses training cover
+    # recorded in the trees and retains an exact raw-margin decomposition.
+    tree = shap.TreeExplainer(stage1.booster_, model_output="raw",
+                              feature_perturbation="tree_path_dependent")
     values = tree.shap_values(x, check_additivity=True)
     a, base, raw, err = shap_margin_parts(values, tree.expected_value,
                                           stage1.booster_.predict(x, raw_score=True), len(features))
@@ -151,12 +156,25 @@ def explain_rows(alerts, x, stage1, stage2, attack_names, background, count, top
         if lime_elapsed_ms is not None:
             lime_elapsed_ms.append((perf_counter() - begin) * 1000)
         weights, selected = top_weights(features, a[i], top_k)
-        mask, _ = top_weights(features, masks[i], top_k)
+        mask, mask_indices = top_weights(features, masks[i], top_k)
+        observed = x.iloc[i].to_numpy()
+        for items, indices in ((weights, selected), (mask, mask_indices)):
+            for item, index in zip(items, indices):
+                item["transformed_value"] = float(observed[index])
+        gate_feature = weights[0]
+        gate_effect = "raised" if gate_feature["weight"] > 0 else "lowered"
+        gate_summary = (f'{gate_feature["feature"]} {gate_effect} the Attack margin most in absolute terms.'
+                        if gate_feature["weight"] else "The reported TreeSHAP contributions are all zero.")
+        type_summary = f'TabNet assigned {attack_names[label]} (score {row["stage2_top_score"]:.3f}).'
+        if mask[0]["weight"]:
+            type_summary += f' {mask[0]["feature"]} had the highest selection weight.'
         score = float(exp.score)
         row["explanation"] = {
             "status": "explained",
+            "summary": f"{gate_summary} {type_summary}",
             "stage1_tree_shap": {
                 "target": "binary Attack raw margin", "base_margin": base, "raw_margin": float(raw[i]),
+                "background": "training observations summarized by LightGBM tree cover",
                 "top_features": weights, "remaining_sum": float(a[i].sum() - a[i, selected].sum()),
                 "additivity_error": float(err[i]),
             },
@@ -192,6 +210,8 @@ def render_html(report, limit):
             parts.append(f'<p>Low Stage 2 confidence: {e(row["low_stage2_confidence"])}.</p>')
         x = row["explanation"]
         if x["status"] == "explained":
+            if "summary" in x:
+                parts.append(f'<p>{e(x["summary"])}</p>')
             if "stage1_lime" in x:
                 local = x["stage1_lime"]
                 parts.append(f"<h3>Stage 1 LIME for Attack probability</h3><p>R²: {e(format(local['surrogate_r2'], '.4g'))}</p><ul>")
@@ -213,9 +233,18 @@ def render_html(report, limit):
 
 def atomic_write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(content, encoding="utf-8")
-    tmp.replace(path)
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        tmp = Path(handle.name)
+        try:
+            handle.write(content)
+            handle.close()
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
+
+
+def write_json(path, report):
+    atomic_write(path, json.dumps(report, allow_nan=False, ensure_ascii=False, indent=2) + "\n")
 
 
 def main():
@@ -233,6 +262,7 @@ def main():
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--out-json", type=Path, required=True)
     p.add_argument("--out-html", type=Path, required=True)
+    p.add_argument("--detections-json", type=Path, help="Publish decisions before generating XAI")
     review = p.add_mutually_exclusive_group()
     review.add_argument("--review-cutoff", type=float, help="Manual research cutoff; not a fitted Core policy")
     review.add_argument("--review-policy", type=Path, help="Frozen, validation-fitted Core review policy")
@@ -243,18 +273,20 @@ def main():
     p.add_argument("--lime-samples", type=int, default=500)
     p.add_argument("--background-rows", type=int, default=512)
     a = p.parse_args()
+    started = perf_counter()
+    outputs = {path.resolve() for path in (a.out_json, a.out_html, a.detections_json) if path is not None}
     if (a.max_explained is not None and a.max_explained < 0) or a.html_alert_limit < 0 or min(
         a.top_k, a.lime_samples, a.background_rows
-    ) < 1 or a.out_json.resolve() == a.out_html.resolve():
+    ) < 1 or len(outputs) != (3 if a.detections_json else 2):
         p.error("Invalid explanation limits or output paths")
-    if a.input_csv.resolve() in {a.out_json.resolve(), a.out_html.resolve()}:
+    if a.input_csv.resolve() in outputs:
         p.error("Output must not overwrite the input CSV")
     if a.nsl_transform_spec is not None and (
-        a.dataset != "nsl-kdd" or a.nsl_transform_spec.resolve() in {a.out_json.resolve(), a.out_html.resolve()}
+        a.dataset != "nsl-kdd" or a.nsl_transform_spec.resolve() in outputs
     ):
         p.error("The NSL transform requires --dataset nsl-kdd and a separate output path")
     if a.cic_transform_spec is not None and (
-        a.dataset != "cicids-2017" or a.cic_transform_spec.resolve() in {a.out_json.resolve(), a.out_html.resolve()}
+        a.dataset != "cicids-2017" or a.cic_transform_spec.resolve() in outputs
     ):
         p.error("The CIC transform requires --dataset cicids-2017 and a separate output path")
     if a.stage1_lime and a.dataset != "nsl-kdd":
@@ -302,7 +334,7 @@ def main():
               "cutoff": a.review_cutoff}
     if a.review_policy is not None:
         from core_review_policy import PUBLIC_FIELDS, bindings, read, validate
-        if a.review_policy.resolve() in {a.out_json.resolve(), a.out_html.resolve()}:
+        if a.review_policy.resolve() in outputs:
             raise ValueError("Report must not overwrite review policy")
         second = (a.e2_root / a.dataset / "tabnet_kmeans_smote" / f"seed{a.seed}" / "runs" /
                   "tabnet_kmeans_smote" / f"seed{a.seed}")
@@ -313,8 +345,23 @@ def main():
     alerts, flagged, stage2, times = detect_rows(x, ids, stage1, get_second, attack_names, threshold, policy["cutoff"])
     flagged_count = review_count(alerts, policy["status"])
     count = len(alerts) if a.max_explained is None else min(a.max_explained, len(alerts))
-    for row in alerts:
-        row["explanation"] = {"status": "not_explained_limit"}
+    for i, row in enumerate(alerts):
+        row["explanation"] = {"status": "pending" if i < count else "not_explained_limit"}
+    report = {
+        "schema_version":1, "input_mode":input_mode, "seed":a.seed, "dataset":a.dataset,
+        "input_sha256":file_sha256(a.input_csv), "model_files":model_files,
+        "stage1_threshold":threshold, "review_cutoff":policy["cutoff"], "review_policy":policy,
+        "counts":{"rows":len(x),"alerts":len(alerts),"non_alerts":len(x)-len(alerts),"explained":0,"flagged_for_review":flagged_count},
+        "timings_ms":times, "alerts":alerts,
+        **transform_metadata,
+        "notes":["Stage 2 was run only on routed alerts.", "Masks are unsigned and non-causal.",
+                 "LIME is a local surrogate in transformed feature space; perturbations can be unrealistic.",
+                 "Individual stage timings exclude model loading and file I/O."],
+    }
+    times["detection_ready_ms"] = (perf_counter() - started) * 1000
+    if a.detections_json:
+        write_json(a.detections_json, {**report, "report_phase": "detections"})
+    xai_started = perf_counter()
     if count:
         # This file is from the same validated prepared artifact set; never load outside pickles.
         train = pd.read_pickle(a.prepared_dir / "X_train.pkl")
@@ -327,19 +374,10 @@ def main():
             from stage1_lime import add_stage1_lime
             times["stage1_lime_ms"] = add_stage1_lime(alerts, flagged, stage1, bg, count,
                                                       a.top_k, a.lime_samples, a.seed)
-    report = {
-        "schema_version":1, "input_mode":input_mode, "seed":a.seed, "dataset":a.dataset,
-        "input_sha256":file_sha256(a.input_csv), "model_files":model_files,
-        "stage1_threshold":threshold, "review_cutoff":policy["cutoff"], "review_policy":policy,
-        "counts":{"rows":len(x),"alerts":len(alerts),"non_alerts":len(x)-len(alerts),"explained":count,"flagged_for_review":flagged_count},
-        "timings_ms":times, "alerts":alerts,
-        **transform_metadata,
-        "notes":["Stage 2 was run only on routed alerts.", "Masks are unsigned and non-causal.",
-                 "LIME is a local surrogate in transformed feature space; perturbations can be unrealistic.",
-                 "Timings exclude model loading and file I/O."],
-    }
-    atomic_write(a.out_json, json.dumps(report, allow_nan=False, ensure_ascii=False, indent=2) + "\n")
-    atomic_write(a.out_html, render_html(report,a.html_alert_limit))
+    times["explanations_ready_ms"] = (perf_counter() - xai_started) * 1000 if count else 0.0
+    report["counts"]["explained"] = count
+    write_json(a.out_json, report)
+    atomic_write(a.out_html, render_html(report, a.html_alert_limit))
     print(json.dumps({"counts":report["counts"],"timings_ms":times},allow_nan=False))
 
 
