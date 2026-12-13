@@ -82,8 +82,9 @@ tối ưu.
 - [Global XAI CICIDS seed 42](core-local-global-cicids-seed42.json)
 - [Đánh giá local XAI và lệnh benchmark](../local-xai-evaluation.md)
 
-Phép này mới xác nhận một seed cho mỗi bộ. E1 SIMARGL2021 vẫn còn 35 lượt
-trong mẫu số nghiệm thu; sensor SIMARGL2022 được báo riêng theo quyết định
-ngày 13/12/2026. Đây chưa phải nghiệm thu P5/P6 đủ seed, chưa đánh giá
-KernelSHAP toàn cục cho TabNet, chưa có raw SIMARGL Core hoặc kiểm ngoài
-nguồn.
+Phép này mới xác nhận một seed cho mỗi bộ. Ma trận E1 đã đủ 105/105 lượt;
+35 lượt SIMARGL chạy trên archive public 2021 v1 `LABEL` theo quyết định
+ngày 13/12/2026. Xem [bảng E1, hash và giới hạn](../simargl-public-e1-full.md).
+Sensor SIMARGL2022 vẫn báo riêng. Đây chưa phải nghiệm thu P5/P6 đủ seed,
+chưa đánh giá KernelSHAP toàn cục cho TabNet, chưa có raw SIMARGL Core hoặc
+kiểm chuyển capture đủ lớp.
