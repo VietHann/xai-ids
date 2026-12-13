@@ -1,0 +1,67 @@
+# Rà soát nghiệm thu XAI-IDS trên máy local
+
+Mốc kiểm tra 13/12/2026. Mã gốc đang ở `fab72c7` của repo chính.
+Nguồn bàn giao là thư mục `X-IDS/` tại commit
+`52fd86f439347521724f0c74c802fbe034728667` của repo bàn giao. Năm tệp gốc
+được lưu nguyên byte tại `docs/handoff-original/` trên máy này. Repo bàn
+giao có quyền truy cập riêng, repo chính công khai. Bản sao local được loại
+khỏi Git bằng `.git/info/exclude`.
+
+## Phạm vi theo tài liệu gốc
+
+- Đề cương, trang PDF 7–10, đặt phạm vi ba bộ dữ liệu, LightGBM nhị phân,
+  TabNet attack-only, k-Means SMOTE và XAI cục bộ/toàn cục. Yêu cầu XAI bất
+  đồng bộ xuất hiện ở cuối chương 1. Giải trình trang PDF 13 bỏ tích hợp LLM
+  để tạo báo cáo, đây là bản điều chỉnh được áp dụng cho chương 3.
+- Tài liệu bàn giao 08/12 ghi P0 hoàn thành và chỉ cung cấp trung bình,
+  P1–P3 đã gộp, P4–P6 chưa bắt đầu ở thời điểm đó. Bảng P0 thiếu dữ liệu
+  từng seed, độ lệch chuẩn và manifest split, kể cả trong cây Git bàn giao.
+- TWO_STAGE_PLAN, mục 3–8, định nghĩa RQ1–RQ5, ngân sách FPR validation,
+  năm seed, đối chứng oracle và toàn hệ, giải thích theo cảnh báo, thời gian
+  và đối chiếu đặc trưng. NSL-KDD và CICIDS nhóm 7 nhãn là hai bộ chính cho
+  TabNet. SIMARGL ưu tiên E1 và XAI tầng 1; 15 nhãn CICIDS/UNSW là tùy chọn.
+- XAI-IDS 2024 dùng bảy baseline và SHAP/LIME với ba benchmark, so bộ thuộc
+  tính chọn trước với toàn bộ. Bảng 1–3 giải nghĩa đặc trưng, bảng 5 định
+  danh phạm vi dữ liệu, bảng 6–9 mô tả hiệu năng, bảng 10–12 là top-5 đặc
+  trưng theo lớp, bảng 14–15 đo thời gian trên cấu hình khác.
+- XI2S-IDS 2025 dùng LightGBM, bộ phân loại BiLSTM attack-only và SMOTE,
+  trên CICIDS2017 chi tiết và UNSW-NB15. Bảng 4–5 mô tả cổng, bảng 6–7 mô
+  tả hệ thống, bảng 10–11 mô tả FNR lớp hiếm trên taxonomy của bài báo.
+  Các con số tham khảo không được dùng làm kết quả của repo hoặc làm đích
+  tuning. Bài báo để thử nghiệm thực địa cho công việc tiếp theo.
+
+## Checklist đối chiếu
+
+| Mục | Hiện trạng và điều kiện đóng |
+|---|---|
+| P0 | **Thiếu bằng chứng tái lập.** Giữ bảng trong tài liệu gốc làm hồ sơ bàn giao. Cần log từng seed và danh tính split, hoặc xác nhận dùng protocol baseline mới. |
+| P1 | **Code đã kiểm trong Core.** Runner dùng metadata, FPR/FNR và val riêng. Kiểm hồi quy với baseline P0 lịch sử phụ thuộc log gốc. |
+| P2 | **Có bằng chứng.** Wrapper TabNet, attack-only, fallback theo lớp, E2 40 lượt. Cần ghi lựa chọn siêu tham số từ validation và hạn chế one-hot phân số ở dữ liệu nội suy. |
+| P3 | **Có bằng chứng.** Tách train theo tiến trình, cổng và kết hợp có test. CLI Core NSL/CICIDS sinh JSON/HTML, đã kiểm bundle di chuyển. |
+| P4 / E1 | **Một phần.** 105 lượt pilot có cap. 70 lượt full gồm NSL 35 và CICIDS 35. Còn 35 SIMARGL. Sensor theo nhóm capture có `ALERT` chưa xác minh. Public theo thời gian có `LABEL` và test strict chỉ 39 vector Attack mới, đều là Port Scanning. |
+| P4 / E2 | **40 lượt có bảng tổng hợp.** Oracle trên tấn công thật, 5 seed × 4 cấu hình × 2 bộ. Giữ budget TabNet gần bằng nhau và báo fallback. Checkpoint gốc và dữ liệu từng dòng không nằm trong checkout. |
+| P4 / E3 | **40 tổ hợp có kết quả.** 80 dòng val/test và 160 dòng replay hai chính sách. Split CICIDS theo dòng có vector đặc trưng lặp qua train/test. Bổ sung giữ ngày và chuyển nguồn cho tầng 1, không dùng hai phép này làm bằng chứng nhận dạng dạng tấn công tầng 2. |
+| P4 / E4 | **Có bằng chứng theo split hiện tại.** Ngưỡng và tải review lấy từ validation, cờ đã vào Core. Thêm đồ thị theo lớp, phân tích drift và đo lại tải review khi có capture độc lập. |
+| P5 / E5 | **Một phần.** Seed 42 có 11.392/11.392 NSL và 25.827/25.827 CICIDS giải thích bằng TreeSHAP, masks, LIME tầng 2. LIME tầng 1 NSL và KernelSHAP tầng 2 NSL đã có thử nghiệm offline. Bổ sung global theo lớp, coverage nhiều seed và trải nghiệm trả kết quả phát hiện trước XAI. |
+| P6 / E6 | **Một phần.** Có additivity, thử nghiệm donor, agreement/stability, pilot theo lớp và LIME hàng xóm thật trên 5 seed. Thiếu bảng thống nhất đủ phương pháp, lớp, seed và đối chiếu với bảng 10–12 của XAI-IDS. |
+| Core | **Một phần.** Có train, fitted transform, bundle và CSV→JSON/HTML cho NSL/CICIDS. Cần runtime local ghim phiên bản, quy trình E1–E6, kiểm receipt E2 ở các lệnh downstream, diễn tập CPU và benchmark chi phí XAI bất đồng bộ. |
+| P7 | **Tùy chọn theo kế hoạch gốc.** CICIDS chi tiết và UNSW-NB15. |
+| P8 | **Một phần.** Có kết quả dương và âm để viết. Cần chương phương pháp, kết quả, giới hạn, bảng/biểu đồ và hồ sơ tái lập. |
+
+## Câu hỏi nghiên cứu
+
+| Câu hỏi | Bằng chứng và phần còn mở |
+|---|---|
+| RQ1 · FNR lớp hiếm của hai tầng | E3 đã có kết quả theo lớp và macro-F1. Cấu hình TabNet hai tầng thấp hơn LightGBM một tầng về macro-F1 trong hai chính sách đã đo. Báo riêng lỗi lọt cổng và lỗi sai loại, cùng support và độ lệch chuẩn. Cần đánh giá trên capture mới để bàn khả năng tổng quát. |
+| RQ2 · k-Means SMOTE cho lớp hiếm | E2 cho thấy lợi ích tùy lớp/dataset. NSL U2R có 67 mẫu test, recall cải thiện với k-Means SMOTE trong nhóm TabNet, còn macro-F1 toàn bộ ưu tiên LightGBM attack-only. Nêu rõ fallback và kiểm tính hợp lệ của mẫu nội suy. |
+| RQ3 · Giải thích kịp thời | Coverage một seed chứng minh tính khả thi offline. Đo riêng latency phát hiện, thời gian đợi XAI, runtime XAI và throughput. Chưa có ngưỡng vận hành được thống nhất. |
+| RQ4 · Faithfulness, agreement, stability | LIME chuẩn kém đối chứng hằng trung bình qua từng seed model trên NSL và CICIDS. Cần phương pháp so nhất quán theo output space, cùng nhãn đích và support, kể cả thiếu lớp. |
+| RQ5 · Đặc trưng theo dạng tấn công | Cần bảng global theo lớp thật/lớp dự đoán, ánh xạ tên và xếp hạng với bảng 10–12 bài 2024. Các nhóm không có support được ghi nhận rõ. |
+
+## Thứ tự triển khai
+
+1. Chuyển sang runtime CPU local, khóa seed/split/budget và giữ ghi nhận CI lịch sử. Xác minh nguồn bằng hash trước khi train.
+2. Bảo vệ receipt/model downstream và hoàn tất kiểm hồi quy với bundle local.
+3. Tách trả kết quả phát hiện khỏi chờ XAI. Kiểm tính nhất quán của quyết định, báo cáo và số đo trên dữ liệu thật.
+4. Xuất bảng và đồ thị từ artifact đã kiểm. Bổ sung global XAI theo lớp và làm rõ trường hợp thiếu bằng chứng.
+5. Chốt nguồn SIMARGL với bên nghiệm thu trước khi đưa lượt mới vào mẫu số chính. Lập protocol cho nguồn chưa xem trước lần điều chỉnh mô hình tiếp theo.
