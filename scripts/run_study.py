@@ -1,4 +1,4 @@
-"""Run the existing offline E1–E6 commands in dependency order."""
+"""Run the offline E1–E6 research commands in dependency order."""
 import argparse
 from dataclasses import dataclass
 import fcntl
@@ -86,6 +86,14 @@ def study_plan(args):
             out = args.work / "reports/e6" / f"{dataset}.json"
             jobs.append(command("e6_real_neighbors.py", "--prepared-dir", directory, "--e2-root", e2,
                                 "--stage1-dir", stage1, "--dataset", dataset, "--out", out, report=out))
+            if args.core_bundles_root is not None:
+                prefix = {"nsl-kdd": "nsl-seed", "cicids-2017": "cic-seed"}[dataset]
+                core_gate = (args.core_bundles_root / f"{prefix}42" / "experiment" / dataset /
+                             "stage1" / "seed42")
+                stage1_out = args.work / "reports/e6-stage1" / f"{dataset}.json"
+                jobs.append(command("e6_stage1_real_neighbors.py", "--prepared-dir", directory,
+                                    "--stage1-dir", core_gate, "--core-bundles-root", args.core_bundles_root,
+                                    "--dataset", dataset, "--out", stage1_out, report=stage1_out))
 
     inputs = []
     if selected - {"e5"}:
@@ -98,6 +106,13 @@ def study_plan(args):
         seeds = SEEDS if "e4" in selected else (42,)
         inputs.extend(e3 / dataset / "stage1" / f"seed{seed}/score_manifest.json"
                       for dataset in prepared for seed in seeds)
+    if "e6" in selected and args.core_bundles_root is not None:
+        for dataset in prepared:
+            prefix = {"nsl-kdd": "nsl-seed", "cicids-2017": "cic-seed"}[dataset]
+            for seed in SEEDS:
+                bundle = args.core_bundles_root / f"{prefix}{seed}"
+                stage1 = bundle / "experiment" / dataset / "stage1" / f"seed{seed}"
+                inputs.extend((bundle / "bundle.json", stage1 / "score_manifest.json"))
     if "e5" in selected:
         for bundle, source, *_ in e5_inputs.values():
             inputs.extend((bundle / "bundle.json", source))
@@ -139,7 +154,7 @@ def main():
     parser.add_argument("--stages", nargs="+", choices=PHASES, default=PHASES)
     parser.add_argument("--work", type=Path, required=True)
     for flag in ("nsl-kdd", "cicids-2017", "simargl2021", "nsl-bundle", "nsl-test", "cic-bundle",
-                 "cic-raw", "e2-root", "e3-root"):
+                 "cic-raw", "e2-root", "e3-root", "core-bundles-root"):
         parser.add_argument(f"--{flag}", type=lambda value: Path(value).resolve())
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--plan-only", action="store_true", help="Print commands without running them or writing outputs")

@@ -4,7 +4,7 @@
 
 ## Kết luận chính
 
-1. Pipeline hai tầng và Core CLI chạy được trên CPU local từ dữ liệu nguồn cho NSL-KDD và CICIDS-2017. Sau bổ sung report E6 Stage 1, full software suite đạt **195 test** (26,68 giây, 4 warning SciPy/TabNet). Demo mixed/clear, review flag, JSON/HTML và công bố quyết định trước XAI đã được kiểm.
+1. Pipeline hai tầng và Core CLI chạy được trên CPU local từ dữ liệu nguồn cho NSL-KDD và CICIDS-2017. Sau bổ sung E6 Stage 1 vào report và study planner, full software suite đạt **197 test** (31,84 giây, 4 warning SciPy/TabNet). Demo mixed/clear, review flag, JSON/HTML và công bố quyết định trước XAI đã được kiểm.
 2. Ở các split theo dòng đã đo, Stage 1 đạt mục tiêu FPR 1% trên validation nhưng FPR test NSL tăng lên **8,44%**; CICIDS có **13/35** lượt vượt 1% ở test. CICIDS giữ ngày cho FNR cao, và chuyển nguồn 2017→2018 bỏ sót hầu hết Attack. Vì vậy validation không đủ dự báo khả năng tổng quát hóa.
 3. E2 cho thấy LightGBM attack-only đạt macro-F1 test cao nhất ở cả hai bộ trong ngân sách đã đo; TabNet+k-Means SMOTE có thể cải thiện một số lớp hiếm nhưng không thắng ổn định toàn bộ. E3 cũng không cho thấy hai tầng luôn hơn baseline một tầng.
 4. E5 có full census TreeSHAP+masks+LIME trên NSL và CICIDS đủ 5 seed (56.960 và 129.023 alert), cùng TreeSHAP Stage 1 census 5 seed trên cả ba nguồn, trong đó SIMARGL là public-LABEL. CICIDS end-to-end macro-F1 **0,5406 ± 0,0356 SD**, LIME p50 R² trung bình giữa seed **0,2060 ± 0,0450 SD**; NSL LIME median R² dao động 0,035–0,538. Coverage không bảo đảm fidelity tốt. E6 Stage 2 LIME chuẩn kém baseline hằng aggregate trên hai tập; Stage 1 real-neighbor LIME vượt baseline ở NSL (+0,1566 ± 0,0000), nhưng kém mạnh ở CICIDS (−0,4181 ± 0,0067). Agreement top-5 với TreeSHAP thấp (Jaccard 0,258/0,273). Chưa phủ SIMARGL, mọi tầng/phương pháp hoặc capture độc lập. Không xem giải thích là nguyên nhân.
@@ -44,7 +44,7 @@ Benchmark async trên batch demo 4 dòng, ba lần mỗi chế độ: thời gia
 
 Đã train seed 42 từ đầu cho Core NSL-KDD và CICIDS-2017. Trên test, NSL macro-F1 hai tầng **0,62549**; CICIDS **0,55167**. Kết quả CICIDS là một lượt xác nhận Core theo split dòng, không cộng vào 35 lượt E1. Runtime Docker CPU và lệnh chạy ở [local-runtime.md](local-runtime.md); metrics, hash bundle/đầu vào, timing và global reports ở [core-local-cpu.md](results/core-local-cpu.md). Source/archive, model bundles, raw CSV và row-level outputs ở ngoài Git.
 
-E2 downstream nay kiểm receipt v2 và hash trước khi nạp model. `--retry-incomplete` chỉ di chuyển job chưa có receipt hoàn tất sau khi manifest khớp, giữ log/checkpoint cũ và bắt đầu lại cùng seed/ngân sách. Full suite sau bổ sung report E6 Stage 1: **195 passed** trong 26,68 giây; bốn warning đến từ SciPy/TabNet, không có test fail.
+E2 downstream nay kiểm receipt v2 và hash trước khi nạp model. `--retry-incomplete` chỉ di chuyển job chưa có receipt hoàn tất sau khi manifest khớp, giữ log/checkpoint cũ và bắt đầu lại cùng seed/ngân sách. Full suite sau bổ sung report và study planner E6 Stage 1: **197 passed** trong 31,84 giây; bốn warning đến từ SciPy/TabNet, không có test fail.
 
 ## Trạng thái nghiệm thu
 

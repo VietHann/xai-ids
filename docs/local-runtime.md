@@ -69,9 +69,10 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python scripts/run_study.py \
   --nsl-kdd /work/nsl-seed42/prepared --cicids-2017 /work/cic-seed42/prepared \
   --nsl-bundle /work/nsl-seed42 --nsl-test '/data/nsl-kdd/KDDTest+.txt' \
   --cic-bundle /work/cic-seed42 --cic-raw /data/cicids-2017 \
+  --core-bundles-root /work \
   --work /work/study-local --plan-only
 ```
 
-`--plan-only` in các lệnh mà không chạy hay ghi file. Khi cần thực nghiệm mới, bỏ cờ đó và chọn hạng mục thiếu bằng `--stages e4 e6` hoặc danh sách tương ứng. Với các lượt E2/E3 từng chạy, truyền `--e2-root` và `--e3-root` trỏ tới artifact thực tế. Các runner tiếp nhận chỉ đọc các checkpoint đủ bằng chứng theo hợp đồng của mình. JSON đầu ra đã tồn tại được giữ và ghi rõ trong log. Muốn tính mới các JSON, đặt `--work` mới và trỏ về artifact train đã xác minh.
+`--plan-only` in các lệnh mà không chạy hay ghi file. `--core-bundles-root /work` thêm cả Stage 1 E6 (LIME/TreeSHAP trên neighbor thật) lẫn Stage 2 E6; nếu bỏ cờ này, runner chỉ lập Stage 2 E6 như trước. Khi cần thực nghiệm mới, bỏ cờ đó và chọn hạng mục thiếu bằng `--stages e4 e6` hoặc danh sách tương ứng. Với các lượt E2/E3 từng chạy, truyền `--e2-root` và `--e3-root` trỏ tới artifact thực tế. Các runner tiếp nhận chỉ đọc các checkpoint đủ bằng chứng theo hợp đồng của mình. JSON đầu ra đã tồn tại được giữ và ghi rõ trong log. Muốn tính mới các JSON, đặt `--work` mới và trỏ về artifact train đã xác minh.
 
 Để kiểm tra và xuất bảng/biểu đồ từ kết quả tổng hợp đã công bố trong `docs/results/`, chạy `scripts/local.sh run python Framework/report_research.py --out /work/published-audit`. Lệnh kiểm matrix E1 (105 run/3 nguồn), E2–E4 và đối chiếu support/confusion, sau đó xuất CSV cho E5 per-seed/per-class, TreeSHAP theo lớp và E6 Stage 2 aggregate/theo lớp; sinh 6 PNG. Để thêm E6 Stage 1, truyền `--e6-stage1-nsl /workspace/docs/results/e6-stage1-real-neighbors-nsl.json --e6-stage1-cicids /workspace/docs/results/e6-stage1-real-neighbors-cicids.json`; verifier so fingerprint, coverage và support, rồi sinh thêm 3 CSV/2 PNG, tổng cộng 16 CSV/8 PNG. Lượt kiểm ngày 14/12 đã kiểm chứng cả hai dạng. Lệnh chỉ đọc kết quả tổng hợp, không train lại mô hình; thư mục output nằm ở `.local/runs/` và không commit dữ liệu từng dòng.
