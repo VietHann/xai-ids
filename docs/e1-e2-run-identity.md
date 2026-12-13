@@ -23,6 +23,13 @@ CSV hay dữ liệu được gắn nhãn đúng độc lập.
   (`model.joblib` hoặc `model.zip` kèm `model.json`), label map, metrics,
   log resample và `test_proba.npy`. Lúc chạy tiếp, runner tính lại từ
   artifact trên đĩa; **một marker đứng một mình không phải kết quả**.
+- **E3–E6:** kiểm dấu vân tay của checkpoint, label map và metadata trước
+  khi nạp model. Receipt v2 phải khớp dataset, seed, cấu hình và manifest
+  E2. Kiểm thêm hash của `test_proba.npy` khi E6 dùng bảng xác suất đó.
+  Với receipt lịch sử, tái lập từ E2 cần đúng split và checkpoint trong
+  [audit E3](results/e3-matched/audit.json) và hash E6 khi đọc bảng xác
+  suất. Lối vào Core vẫn đọc bundle lịch sử nguyên vẹn từ manifest của
+  bundle. Cả hai đường đều dừng khi file hoặc hash cần dùng bị thiếu.
 - **Lượt cũ hoặc dang dở:** giữ nguyên thư mục gốc. Không tự thêm hash
   để “hợp thức hóa” kết quả cũ, không tự xóa hay ghi đè lượt có log/model
   nhưng chưa có marker. Dùng một `--out` mới để tái lập theo recipe đã

@@ -6,8 +6,9 @@ from pathlib import Path
 import numpy as np
 
 from All_models import load_artifacts, load_dataset_meta
+from e2_artifacts import verify_e2_split
 from e3_matched_fpr import load_second, validated_probs
-from threshold_audit import DEFAULT_BUDGETS, file_sha256, operating_point, select_threshold, verify_score_manifest
+from threshold_audit import DEFAULT_BUDGETS, operating_point, select_threshold, verify_score_manifest
 
 REVIEW_FRACTIONS=(0.10,0.25,0.50)
 
@@ -74,8 +75,7 @@ def main():
     pa.add_argument("--seed",type=int,required=True)
     pa.add_argument("--out",type=Path,required=True)
     a=pa.parse_args()
-    sp=json.loads((a.e2_root/"manifest.json").read_text())["datasets"][a.dataset]["data_sha256"]
-    if sp!={f:file_sha256(a.data_dir/f) for f in sp}: raise ValueError("E2 split fingerprint differs")
+    verify_e2_split(a.e2_root,a.dataset,a.data_dir)
     verify_score_manifest(a.data_dir,a.stage1_dir)
     names,normal=load_dataset_meta(a.data_dir)
     _,xv,xt,_,yv,yt=load_artifacts(a.data_dir)

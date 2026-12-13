@@ -105,7 +105,8 @@ def main():
         raise ValueError("Stage 1 checkpoint and cached routed sample disagree")
     ids = [i for i in range(len(names)) if i != normal]
     attacks = [names[i] for i in ids]
-    model, fingerprints = load_second(files["experiment"]/"nsl-kdd", seed, "tabnet", "kmeans_smote", names, ids)
+    model, fingerprints = load_second(files["experiment"]/"nsl-kdd", seed, "tabnet", "kmeans_smote",
+                                      names, ids, legacy_bundle=root)
     q = validated_probs(model.predict_proba(x), len(x), len(ids))
     targets = q.argmax(axis=1)
     masks = np.asarray(model.explain_masks(x), dtype=float)

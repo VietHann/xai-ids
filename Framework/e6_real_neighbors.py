@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from All_models import load_dataset_meta
+from e2_artifacts import verify_e2_split
 from e3_matched_fpr import load_second, validated_probs
 from e5_explain_alerts import atomic_write
 from e6_explanation_audit import (compact_rows, dataset_groups, expand_rows, group_magnitudes,
@@ -130,11 +131,7 @@ def audit(a):
     from lime.lime_tabular import LimeTabularExplainer
     import torch
     torch.set_num_threads(1)
-    e2=json.loads((a.e2_root/"manifest.json").read_text())
-    expected=e2["datasets"][a.dataset]["data_sha256"]
-    required={"meta.json",*(f"{kind}_{s}.pkl" for kind in ("X","Y") for s in ("train","val","test"))}
-    if set(expected)!=required or any(file_sha256(a.prepared_dir/f)!=h for f,h in expected.items()):
-        raise ValueError("Prepared split differs from E2 training manifest")
+    expected=verify_e2_split(a.e2_root,a.dataset,a.prepared_dir)
     names,normal=load_dataset_meta(a.prepared_dir)
     # Load trusted local prepared files after checking the recorded E2 hashes.
     # In an audit, do not silently reindex or fill dropped columns.
@@ -185,7 +182,8 @@ def audit(a):
     hashes={}; seeds={}; all_ranks=defaultdict(list)
     group_names=[f"group_{i}" for i in range(len(groups))]
     for ms in a.model_seeds:
-        model,h=load_second(a.e2_root/a.dataset,ms,"tabnet","kmeans_smote",names,ids)
+        model,h=load_second(a.e2_root/a.dataset,ms,"tabnet","kmeans_smote",names,ids,
+                            extra_files=("test_proba.npy",))
         model_dir=a.e2_root/a.dataset/"tabnet_kmeans_smote"/f"seed{ms}"/"runs"/"tabnet_kmeans_smote"/f"seed{ms}"
         model_meta=json.loads((model_dir/"model.json").read_text())
         if model_meta["seed"]!=ms or model_meta["feature_names"]!=cols:
@@ -193,7 +191,6 @@ def audit(a):
         oracle=np.load(model_dir/"test_proba.npy",mmap_mode="r",allow_pickle=False)
         if oracle.shape!=(int((ye!=normal).sum()),len(ids)):
             raise ValueError("Invalid archived attack-only probability table")
-        h["test_proba.npy"]=file_sha256(model_dir/"test_proba.npy")
         hashes[ms]=h
         def inference(x):
             return validated_probs(model.predict_proba(pd.DataFrame(x,columns=cols)),len(x),len(ids))

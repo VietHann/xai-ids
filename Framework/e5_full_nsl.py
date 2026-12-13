@@ -129,7 +129,8 @@ def run(args, dataset=DATASET):
     def get_stage2():
         nonlocal stage2
         if stage2 is None:
-            stage2, _ = load_second(b["experiment"]/dataset, seed, "tabnet", "kmeans_smote", names, attacks_ids)
+            stage2, _ = load_second(b["experiment"]/dataset, seed, "tabnet", "kmeans_smote",
+                                    names, attacks_ids, legacy_bundle=bundle)
         return stage2
 
     start_clock = perf_counter()

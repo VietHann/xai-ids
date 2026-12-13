@@ -14,6 +14,7 @@ sys.path.insert(0,str(FW))
 
 from experiment_identity import DATASETS, check_dataset
 from e2_budget_matrix import ARTIFACTS, epoch_plan, launch_run
+from e3_matched_fpr import load_second
 from threshold_audit import file_sha256
 
 
@@ -82,6 +83,9 @@ def test_e2_fresh_resumed_receipts_reject_swaps_damage_and_legacy(tmp_path):
     first=launch_run(*args)
     d=out/"nsl-kdd/lgbm_none/seed42"; marker=d/"complete.json"
     assert first["binding"]["canonical_dataset"]=="NSL-KDD" and first["metrics"]["dataset"]=="NSL-KDD"
+    names=list(DATASETS["nsl-kdd"][1])
+    trained, hashes=load_second(out/"nsl-kdd",42,"lgbm","none",names,list(range(1,len(names))))
+    assert len(trained.classes_)==len(names)-1 and hashes["model.joblib"]==first["files_sha256"]["model.joblib"]
     original=marker.read_bytes()
     assert launch_run(*args)==first and marker.read_bytes()==original
     for key,value in (("model","tabnet"),("dataset","cicids-2017"),("seed",41),("budget",{"epochs":99})):

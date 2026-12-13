@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from All_models import load_dataset_meta
+from e2_artifacts import verify_e2_split
 from e3_matched_fpr import load_second, validated_probs
 from threshold_audit import NO_ALERT_THRESHOLD, file_sha256, verify_score_manifest
 
@@ -227,6 +228,7 @@ def main():
     p.add_argument("--prepared-dir", type=Path, required=True)
     p.add_argument("--stage1-dir", type=Path, required=True)
     p.add_argument("--e2-root", type=Path, required=True)
+    p.add_argument("--portable-bundle", type=Path, help="Verify legacy Stage 2 provenance against this Core bundle")
     p.add_argument("--dataset", choices=("nsl-kdd", "cicids-2017"), required=True)
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--out-json", type=Path, required=True)
@@ -257,9 +259,7 @@ def main():
         p.error("The CIC transform requires --dataset cicids-2017 and a separate output path")
     if a.stage1_lime and a.dataset != "nsl-kdd":
         p.error("--stage1-lime currently supports NSL-KDD only")
-    m = json.loads((a.e2_root / "manifest.json").read_text())["datasets"][a.dataset]["data_sha256"]
-    if m != {f: file_sha256(a.prepared_dir / f) for f in m}:
-        raise ValueError("Prepared data does not match the trusted E2 manifest")
+    m = verify_e2_split(a.e2_root, a.dataset, a.prepared_dir)
     verify_score_manifest(a.prepared_dir, a.stage1_dir)
     threshold = float(json.loads((a.stage1_dir / "threshold.json").read_text())["threshold"])
     meta = json.loads((a.prepared_dir / "meta.json").read_text())
@@ -293,7 +293,8 @@ def main():
     validate_stage1_schema(stage1, features)
     model_files = {"stage1_model_sha256": file_sha256(stage1_path)}
     def get_second():
-        stage2, fingerprints = load_second(a.e2_root / a.dataset, a.seed, "tabnet", "kmeans_smote", classes, class_ids)
+        stage2, fingerprints = load_second(a.e2_root / a.dataset, a.seed, "tabnet", "kmeans_smote",
+                                           classes, class_ids, legacy_bundle=a.portable_bundle)
         model_files["stage2_artifacts_sha256"] = fingerprints
         return stage2
 

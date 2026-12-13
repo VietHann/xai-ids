@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from All_models import load_artifacts, load_dataset_meta
+from e2_artifacts import verify_e2_split
 from e3_matched_fpr import load_second, validated_probs
 from e5_explain_alerts import atomic_write, shap_margin_parts, validate_stage1_schema
 from threshold_audit import file_sha256, verify_score_manifest
@@ -160,9 +161,7 @@ def main():
     from lime.lime_tabular import LimeTabularExplainer
 
     ds=a.dataset
-    e2=json.loads((a.e2_root/"manifest.json").read_text())["datasets"][ds]["data_sha256"]
-    if e2!={f:file_sha256(a.prepared_dir/f) for f in e2}:
-        raise ValueError("Prepared split differs from E2 manifest")
+    e2=verify_e2_split(a.e2_root,ds,a.prepared_dir)
     s1_manifest=verify_score_manifest(a.prepared_dir,a.stage1_dir)
     names,normal=load_dataset_meta(a.prepared_dir)
     meta=json.loads((a.prepared_dir/"meta.json").read_text())

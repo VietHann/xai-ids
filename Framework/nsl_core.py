@@ -185,6 +185,7 @@ def detect(args, dataset=DATASET):
     seed, schema = _verified_bundle(root, dataset)
     p = paths(root, seed, dataset)
     extra = ["--id-column", "alert_id"] if args.use_alert_id else []
+    extra.extend(["--portable-bundle", root])
     if getattr(args, "stage1_lime", False):
         extra.append("--stage1-lime")
     if schema == 2:

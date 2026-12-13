@@ -7,6 +7,7 @@ import numpy as np
 from sklearn.metrics import confusion_matrix, f1_score, matthews_corrcoef, average_precision_score, roc_auc_score
 
 from All_models import load_artifacts, load_dataset_meta
+from e2_artifacts import verify_e2_split, verify_second
 from threshold_audit import file_sha256, operating_point, select_threshold, verify_score_manifest
 
 
@@ -84,27 +85,22 @@ def load_single(parent, kind, seed, names, rows):
     return scores, expected, stats["training_info"]
 
 
-def load_second(e2_dir, seed, kind, sample, names, ids):
-    job = e2_dir / f"{kind}_{sample}" / f"seed{seed}"
-    completed = json.loads((job / "complete.json").read_text())
-    if completed["seed"] != seed or completed["model"] != kind or completed["resampling_method"] != sample:
-        raise ValueError("Wrong completed E2 run")
-    run = job / "runs" / f"{kind}_{sample}" / f"seed{seed}"
+def load_second(e2_dir, seed, kind, sample, names, ids, *, legacy_bundle=None, extra_files=()):
+    run, hashes = verify_second(e2_dir, seed, kind, sample, names, legacy_bundle=legacy_bundle,
+                                extra_files=extra_files)
     label_map = json.loads((run / "label_map.json").read_text())
     if label_map["all_classes"] or label_map["original_ids"] != ids or label_map["names"] != [names[i] for i in ids]:
         raise ValueError("Wrong attack-only label map")
     if kind == "tabnet":
         from tabnet_model import TabNetModel
         model = TabNetModel.load(run / "model.zip", device="cpu")
-        files = ("model.zip", "model.json")
     else:
         import joblib
         # Load only the local checkpoints emitted by the trusted E2 pipeline.
         model = joblib.load(run / "model.joblib")
-        files = ("model.joblib",)
         if list(model.classes_) != list(range(len(ids))):
             raise ValueError("Wrong LightGBM output ordering")
-    return model, {f: file_sha256(run / f) for f in (*files, "label_map.json")}
+    return model, hashes
 
 
 def main():
@@ -118,9 +114,9 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     a=p.parse_args()
     ds=a.dataset
-    e2=json.loads((a.e2_root/"manifest.json").read_text())["datasets"][ds]["data_sha256"]
+    e2=verify_e2_split(a.e2_root,ds,a.data_dir)
     prep=json.loads((a.run_root/"manifest.json").read_text())["datasets"][ds]
-    if prep["data_sha256"]!=e2 or e2!={f:file_sha256(a.data_dir/f) for f in e2} or a.seed not in prep["seeds"]:
+    if prep["data_sha256"]!=e2 or a.seed not in prep["seeds"]:
         raise ValueError("E2/E3 preparation manifests do not match these inputs")
     names,normal=load_dataset_meta(a.data_dir)
     _,xv,xt,_,yv,yt=load_artifacts(a.data_dir)
