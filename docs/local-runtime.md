@@ -42,7 +42,7 @@ scripts/local.sh run python scripts/nsl_demo.py \
 
 Lệnh demo đối chiếu hash file test và bundle, lấy hai dòng thật qua cổng và hai dòng dưới ngưỡng từ điểm đã lưu, rồi bỏ nhãn/difficulty trước inference. Nó xác minh ca `mixed` có 4 dòng, 2 cảnh báo và 2 giải thích, và ca `clear` có 2 dòng, 0 cảnh báo và 0 lượt gọi tầng 2. Bộ mẫu cố ý cân bằng hai nhánh; chỉ dùng để kiểm chức năng. Nếu đã có bundle hợp lệ, chạy lệnh demo trực tiếp với đường dẫn bundle đó. Dùng thư mục demo mới để giữ bản kết quả trước.
 
-CICIDS-2017 dùng `Framework/cic_core.py train --raw-dir /data/cicids-2017` trong cùng image Core sau khi đối chiếu đủ tám file CSV nguồn. Lệnh infer và schema trong [runbook CICIDS](core-cicids-reproduce.md).
+CICIDS-2017 dùng `python3 scripts/acquire_cicids.py` để kiểm bản archive ghim và chuẩn bị tám CSV. Nếu đã có archive, truyền `--archive /path/to/archive.zip`. CLI train trong cùng image Core nhận `--raw-dir /data/cicids-2017`. Lệnh infer và schema ở [runbook CICIDS](core-cicids-reproduce.md).
 
 ## Giữ kết quả giữa các đợt chạy
 
@@ -57,3 +57,19 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python Framework/e1_matrix.py \
   --nsl-kdd /work/nsl-seed42/prepared --out /work/e1-nsl-local \
   --max-fpr 0.01 --max-epochs 30 --patience 5
 ```
+
+## Chạy các giai đoạn E1–E6 theo thứ tự
+
+`scripts/run_study.py` gọi các runner hiện có tuần tự và mặc định dùng seed 42–46 cho các ma trận. E1 có thể nhận riêng một hoặc nhiều split đã chuẩn bị; dùng `--simargl2021` khi chủ động cung cấp split SIMARGL theo protocol đã duyệt. E2 và E3 cần đủ hai split NSL/CICIDS. E4 và E6 có thể chạy trên từng bộ với artifact E2/E3 tương ứng. E5 chạy kiểm toàn bộ cảnh báo cho một Core bundle của mỗi bộ đã chỉ định và dùng cơ chế checkpoint theo shard.
+
+```sh
+XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python scripts/run_study.py \
+  --nsl-kdd /work/nsl-seed42/prepared --cicids-2017 /work/cic-seed42/prepared \
+  --nsl-bundle /work/nsl-seed42 --nsl-test '/data/nsl-kdd/KDDTest+.txt' \
+  --cic-bundle /work/cic-seed42 --cic-raw /data/cicids-2017 \
+  --work /work/study-local --plan-only
+```
+
+`--plan-only` in các lệnh mà không chạy hay ghi file. Khi cần thực nghiệm mới, bỏ cờ đó và chọn hạng mục thiếu bằng `--stages e4 e6` hoặc danh sách tương ứng. Với các lượt E2/E3 từng chạy, truyền `--e2-root` và `--e3-root` trỏ tới artifact thực tế. Các runner tiếp nhận chỉ đọc các checkpoint đủ bằng chứng theo hợp đồng của mình. JSON đầu ra đã tồn tại được giữ và ghi rõ trong log. Muốn tính mới các JSON, đặt `--work` mới và trỏ về artifact train đã xác minh.
+
+Để kiểm tra và xuất bảng/biểu đồ từ kết quả tổng hợp đã công bố trong `docs/results/`, chạy `scripts/local.sh run python Framework/report_research.py --out /work/published-audit`. Lệnh này dành cho định dạng của kho kết quả công bố và không train lại mô hình.
