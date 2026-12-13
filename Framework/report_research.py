@@ -4,11 +4,6 @@ import csv
 import json
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.ticker import PercentFormatter
 import numpy as np
 import pandas as pd
 
@@ -17,12 +12,38 @@ SEEDS = {42, 43, 44, 45, 46}
 DATASETS = {"nsl-kdd", "cicids-2017"}
 MODELS = {"ada", "knn", "mlp", "rf", "dnn", "lgbm", "svm"}
 SYSTEMS = {"two_tabnet", "two_lgbm", "single_tabnet", "single_lgbm"}
+E5_FULL_FILES = {
+    "nsl-kdd": "e5-nsl-full-multiseed.json",
+    "cicids-2017": "e5-cicids-full-multiseed.json",
+}
+E5_STAGE1_FILES = {
+    "nsl-kdd": "e5-stage1-multiseed-nsl.json",
+    "cicids-2017": "e5-stage1-multiseed-cicids.json",
+    "simargl2021-public-LABEL": "e5-simargl-public.json",
+}
+E6_FILES = {
+    "nsl-kdd": "e6-nsl-real-neighbors-30-per-class-multiseed.json",
+    "cicids-2017": "e6-cicids-real-neighbors-30-per-class-multiseed.json",
+}
+E5_DATASET_NAMES = {
+    "nsl-kdd": "NSL-KDD",
+    "cicids-2017": "CICIDS-2017",
+    "simargl2021-public-LABEL": "RoEduNet-SIMARGL2021",
+}
 
 
 def verify_seed_matrix(frame, group, count):
     groups = frame.groupby(group, sort=True)["seed"]
     if len(groups) != count or any(len(seeds) != len(SEEDS) or set(seeds) != SEEDS for _, seeds in groups):
         raise ValueError(f"Incomplete or duplicate seed matrix for {group}")
+
+
+def plotting():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import PercentFormatter
+    return plt, PercentFormatter
 
 
 def export_summary(frame, keys, fields, output):
@@ -36,10 +57,17 @@ def benchmark_tables(root, out):
              **{f"{split}_{field}": run[split][field] for split in ("validation", "test")
                 for field in ("fpr", "fnr", "f1", "roc_auc", "average_precision")}}
             for run in cic if run["splits"]["test"]["evaluated_rows"] == 277776]
-    e1 = pd.concat([nsl, pd.DataFrame(rows)], ignore_index=True)
-    verify_seed_matrix(e1, ["dataset", "model"], 14)
-    if any(set(group.model) != MODELS for _, group in e1.groupby("dataset")):
+    sim = pd.read_csv(root / "e1-simargl2021-public/runs.csv")
+    sim["dataset"] = "simargl2021-public-LABEL"
+    e1 = pd.concat([nsl, pd.DataFrame(rows), sim], ignore_index=True, sort=False)
+    verify_seed_matrix(e1, ["dataset", "model"], 21)
+    if set(e1.dataset) != {"nsl-kdd", "cicids-2017", "simargl2021-public-LABEL"} or any(
+        set(group.model) != MODELS for _, group in e1.groupby("dataset")
+    ):
         raise ValueError("E1 model inventory differs from the protocol")
+    e1 = e1[["dataset", "model", "seed"] +
+            [f"test_{k}" for k in ("fpr", "fnr", "f1", "roc_auc", "average_precision")]]
+    e1.to_csv(out / "e1-test-runs.csv", index=False)
     export_summary(e1, ["dataset", "model"],
                    [f"test_{k}" for k in ("fpr", "fnr", "f1", "roc_auc", "average_precision")],
                    out / "e1-test-summary.csv")
@@ -83,10 +111,170 @@ def benchmark_tables(root, out):
     export_summary(e3, ["dataset", "system"], ["fpr", "fnr", "macro_f1", "mcc"], out / "e3-test-summary.csv")
     export_summary(classes, ["dataset", "system", "name"],
                    ["test_support", "test_recall", "test_f1", "gate_fnr"], out / "e3-test-by-class.csv")
-    return confusion
+    return confusion, e1
+
+
+def xai_tables(root, out):
+    """Validate and export compact E5/E6 tables from published aggregate receipts."""
+    e5_seed_rows, e5_class_rows, e5_stage1_rows, shap_rows = [], [], [], []
+    expected_seeds = sorted(SEEDS)
+    for dataset, filename in E5_FULL_FILES.items():
+        report = json.loads((root / filename).read_text())
+        details = report["seeds_detail"]
+        if (report["dataset"] != E5_DATASET_NAMES[dataset] or report["seeds"] != expected_seeds
+                or [row["seed"] for row in details] != expected_seeds):
+            raise ValueError(f"E5 full seed inventory mismatch: {dataset}")
+        coverage = report["coverage"]
+        expected_rows = coverage["rows_per_seed"]
+        routed = coverage["routed_alerts_per_seed"]
+        explained = coverage["explained_alerts_per_seed"]
+        routed_by_seed = (routed if isinstance(routed, dict) else
+                          {str(seed): routed for seed in expected_seeds})
+        explained_by_seed = (explained if isinstance(explained, dict) else
+                             {str(seed): explained for seed in expected_seeds})
+        detail_routed = {str(row["seed"]): row["routed"] for row in details}
+        detail_explained = {str(row["seed"]): row["explained"] for row in details}
+        if (routed_by_seed != detail_routed or explained_by_seed != detail_explained
+                or coverage["aggregate_rows"] != expected_rows * len(SEEDS)
+                or coverage["aggregate_alerts"] != sum(detail_explained.values())):
+            raise ValueError(f"E5 full coverage does not reconcile: {dataset}")
+        classes = list(details[0]["per_class_test"])
+        metrics = report["across_seed_summary"]["per_class_test"]
+        class_metric_rows = {label: [] for label in classes}
+        for detail in details:
+            matrix = np.asarray(detail["test_confusion_matrix"], dtype=np.int64)
+            if (matrix.shape != (len(classes), len(classes))
+                    or int(matrix.sum()) != expected_rows
+                    or not np.array_equal(matrix.sum(axis=1),
+                                          [detail["per_class_test"][name]["support"] for name in classes])
+                    or detail["routed"] != detail["explained"]
+                    or detail["explained"] != explained_by_seed[str(detail["seed"])]):
+                raise ValueError(f"E5 confusion, support or alert coverage mismatch: {dataset}/{detail['seed']}")
+            for i, label in enumerate(classes):
+                source = detail["per_class_test"][label]
+                predicted = int(matrix[:, i].sum())
+                class_metric_rows[label].append({
+                    "support": source["support"], "precision": source["correct"] / predicted if predicted else 0.0,
+                    "recall": source["recall"], "f1": source["f1"],
+                    "missed_at_gate": source["missed_at_gate"],
+                })
+            gate = detail["stage1_gate_test"]
+            end = detail["end_to_end_test"]
+            lime = detail["lime_r2"]
+            lime_time = detail["lime_per_alert_ms"]
+            e5_seed_rows.append({
+                "dataset": dataset, "seed": detail["seed"], "test_rows": detail["input_rows"],
+                "routed_alerts": detail["routed"], "explained_alerts": detail["explained"],
+                "gate_fpr": gate["fpr"], "gate_fnr": gate["fnr"],
+                "end_to_end_macro_f1": end["multiclass_macro_f1"],
+                "end_to_end_mcc": end["multiclass_mcc"],
+                "lime_r2_mean": lime["mean"], "lime_r2_p50": lime["p50"],
+                "lime_r2_p95": lime["p95"], "lime_per_alert_ms_mean": lime_time["mean"],
+                "lime_per_alert_ms_p50": lime_time["p50"],
+                "lime_per_alert_ms_p95": lime_time["p95"],
+                "lime_r2_missing": detail["lime_r2_na"],
+                "max_treeshap_additivity_error": detail["max_treeshap_additivity_error"],
+            })
+        for label in classes:
+            per_seed = class_metric_rows[label]
+            for key in ("precision", "recall", "f1"):
+                values = np.asarray([r[key] for r in per_seed], dtype=float)
+                stat = metrics[label][key]
+                if not (np.isclose(values.mean(), stat["mean"], rtol=1e-9, atol=1e-12)
+                        and np.isclose(values.std(ddof=1), stat["sample_sd"], rtol=1e-8, atol=1e-12)):
+                    raise ValueError(f"E5 per-class summary mismatch: {dataset}/{label}/{key}")
+            missed = [r["missed_at_gate"] for r in per_seed]
+            e5_class_rows.append({
+                "dataset": dataset, "class": label, "support": per_seed[0]["support"],
+                "precision_mean": metrics[label]["precision"]["mean"],
+                "precision_sd": metrics[label]["precision"]["sample_sd"],
+                "recall_mean": metrics[label]["recall"]["mean"],
+                "recall_sd": metrics[label]["recall"]["sample_sd"],
+                "f1_mean": metrics[label]["f1"]["mean"],
+                "f1_sd": metrics[label]["f1"]["sample_sd"],
+                "missed_at_gate_mean": (float(np.mean(missed)) if missed[0] is not None else None),
+                "missed_at_gate_sd": (float(np.std(missed, ddof=1)) if missed[0] is not None else None),
+            })
+
+    for dataset, filename in E5_STAGE1_FILES.items():
+        report = json.loads((root / filename).read_text())
+        if (report["dataset"] != E5_DATASET_NAMES[dataset] or report["seeds"] != expected_seeds
+                or report["seed_count"] != len(SEEDS)):
+            raise ValueError(f"E5 Stage 1 seed inventory mismatch: {dataset}")
+        e5_stage1_rows.append({
+            "dataset": dataset, "model": report["model"], "seed_count": report["seed_count"],
+            "input_rows": report["input_rows"],
+            "explained_alerts_mean": sum(v["mean"] for v in report["explained_alerts"].values()),
+            "fpr_mean": report["metrics"]["fpr"]["mean"], "fpr_sd": report["metrics"]["fpr"]["sd"],
+            "fnr_mean": report["metrics"]["fnr"]["mean"], "fnr_sd": report["metrics"]["fnr"]["sd"],
+            "f1_mean": report["metrics"]["f1"]["mean"], "f1_sd": report["metrics"]["f1"]["sd"],
+            "roc_auc_mean": report["metrics"]["roc_auc"]["mean"],
+            "average_precision_mean": report["metrics"]["average_precision"]["mean"],
+            "tree_shap_ms_per_alert_mean": report["tree_shap_ms_per_alert"]["mean"],
+            "tree_shap_ms_per_alert_sd": report["tree_shap_ms_per_alert"]["sd"],
+            "max_additivity_error": report["max_additivity_error"],
+        })
+        for label, result in report["global_routed_alerts_by_true_class"].items():
+            for rank in result["ranking"]:
+                shap_rows.append({
+                    "dataset": dataset, "true_class": label,
+                    "routed_support": result["routed_support"], "feature": rank["feature"],
+                    "rank_seed42": rank["rank_seed42"],
+                    "mean_abs_shap": rank["mean_abs_shap"]["mean"],
+                    "mean_abs_shap_sd": rank["mean_abs_shap"]["sd"],
+                    "mean_signed_shap": rank["mean_signed_shap"]["mean"],
+                    "mean_signed_shap_sd": rank["mean_signed_shap"]["sd"],
+                })
+
+    pd.DataFrame(e5_seed_rows).to_csv(out / "e5-full-per-seed.csv", index=False)
+    pd.DataFrame(e5_class_rows).to_csv(out / "e5-full-per-class.csv", index=False)
+    pd.DataFrame(e5_stage1_rows).to_csv(out / "e5-stage1-summary.csv", index=False)
+    pd.DataFrame(shap_rows).to_csv(out / "e5-stage1-global-top-features.csv", index=False)
+
+    e6_overall, e6_classes = [], []
+    for dataset, filename in E6_FILES.items():
+        report = json.loads((root / filename).read_text())
+        if (report["dataset"] != dataset or report["schema_version"] != 2
+                or report["model_seeds"] != expected_seeds or report["anchors"] != sum(
+                    row["sampled"] for row in report["anchor_strata"].values()
+                )):
+            raise ValueError(f"E6 real-neighbor provenance or coverage mismatch: {dataset}")
+        for method in report["models"][str(expected_seeds[0])]["methods"]:
+            per_seed = [report["models"][str(seed)]["methods"][method] for seed in expected_seeds]
+            metrics = {key: [row["overall"][key]["mean"] for row in per_seed]
+                       for key in per_seed[0]["overall"]}
+            metrics["within_model_lime_seed_topk_jaccard"] = [
+                row["within_model_lime_seed_topk_jaccard"]["mean"] for row in per_seed
+            ]
+            for metric, values in metrics.items():
+                vals = np.asarray(values, dtype=float)
+                e6_overall.append({
+                    "dataset": dataset, "method": method, "anchors": report["anchors"],
+                    "model_seed_count": len(expected_seeds), "metric": metric,
+                    "mean_across_model_seeds": float(vals.mean()),
+                    "sample_sd_across_model_seeds": float(vals.std(ddof=1)),
+                    "min_model_seed_mean": float(vals.min()), "max_model_seed_mean": float(vals.max()),
+                })
+            for label, strata in report["anchor_strata"].items():
+                if strata["sampled"] == 0:
+                    continue
+                for metric in per_seed[0]["by_true_class"][label]:
+                    vals = np.asarray([row["by_true_class"][label][metric]["mean"] for row in per_seed],
+                                      dtype=float)
+                    e6_classes.append({
+                        "dataset": dataset, "method": method, "true_class": label,
+                        "anchors": strata["sampled"], "routed_support": strata["routed"],
+                        "metric": metric, "mean_across_model_seeds": float(vals.mean()),
+                        "sample_sd_across_model_seeds": float(vals.std(ddof=1)),
+                        "min_model_seed_mean": float(vals.min()), "max_model_seed_mean": float(vals.max()),
+                    })
+    pd.DataFrame(e6_overall).to_csv(out / "e6-real-neighbor-overall.csv", index=False)
+    pd.DataFrame(e6_classes).to_csv(out / "e6-real-neighbor-by-class.csv", index=False)
+    return pd.DataFrame(e5_class_rows), pd.DataFrame(e6_overall)
 
 
 def draw_e4(root, out):
+    plt, PercentFormatter = plotting()
     sweep = pd.read_csv(root / "e4-review/rare-gate-sweep.csv").query("split == 'test'")
     if not np.allclose(sweep.missed / sweep.support, sweep.fnr):
         raise ValueError("E4 support, misses and FNR do not reconcile")
@@ -108,7 +296,66 @@ def draw_e4(root, out):
     plt.close(fig)
 
 
+def draw_e1(frame, out):
+    plt, PercentFormatter = plotting()
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5), layout="constrained")
+    for ax, (dataset, data) in zip(axes, frame.groupby("dataset", sort=True)):
+        means = data.groupby("model", sort=True)[["test_fpr", "test_fnr"]].mean()
+        for model, row in means.iterrows():
+            ax.scatter(row.test_fpr, row.test_fnr)
+            ax.annotate(model, (row.test_fpr, row.test_fnr), xytext=(4, 3),
+                        textcoords="offset points", fontsize=8)
+        ax.set(title=dataset, xlabel="Test FPR", ylabel="Test FNR")
+        ax.xaxis.set_major_formatter(PercentFormatter(1))
+        ax.yaxis.set_major_formatter(PercentFormatter(1))
+        ax.grid(alpha=.25)
+    fig.suptitle("E1 · test FPR/FNR means over five seeds · threshold selected on validation")
+    fig.savefig(out / "e1-test-fpr-fnr.png", dpi=170)
+    plt.close(fig)
+
+
+def draw_e5(e5_classes, out):
+    plt, _ = plotting()
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5), layout="constrained")
+    for ax, (dataset, data) in zip(axes, e5_classes.groupby("dataset", sort=True)):
+        labels = data["class"].to_list()
+        x = np.arange(len(labels))
+        ax.bar(x, data["f1_mean"], yerr=data["f1_sd"], capsize=3)
+        ax.set(title=dataset, ylabel="End-to-end test F1", ylim=(0, 1))
+        ax.set_xticks(x, labels, rotation=40, ha="right", fontsize=8)
+        ax.grid(axis="y", alpha=.25)
+    fig.suptitle("E5 · end-to-end F1 by true class · mean ± SD over five seeds")
+    fig.savefig(out / "e5-end-to-end-class-f1.png", dpi=170)
+    plt.close(fig)
+
+
+def draw_e6(e6_overall, out):
+    plt, _ = plotting()
+    rows = e6_overall[e6_overall.metric.isin(["mae", "constant_mae"])]
+    groups = list(rows[["dataset", "method"]].drop_duplicates().itertuples(index=False, name=None))
+    x = np.arange(len(groups))
+    width = .34
+    fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
+    for i, metric in enumerate(("mae", "constant_mae")):
+        values, errors = [], []
+        for dataset, method in groups:
+            row = rows[(rows.dataset == dataset) & (rows.method == method) & (rows.metric == metric)].iloc[0]
+            values.append(row.mean_across_model_seeds)
+            errors.append(row.sample_sd_across_model_seeds)
+        ax.bar(x + (i - .5) * width, values, width, yerr=errors, capsize=3,
+               label="LIME MAE" if metric == "mae" else "Constant-at-anchor baseline MAE")
+    ax.set_xticks(x, [f"{d}\n{m}" for d, m in groups])
+    ax.set_ylabel("Mean absolute probability error")
+    ax.set_ylim(bottom=0)
+    ax.legend()
+    ax.grid(axis="y", alpha=.25)
+    ax.set_title("E6 · real-neighbor fidelity · mean ± SD across model seeds")
+    fig.savefig(out / "e6-real-neighbor-mae.png", dpi=170)
+    plt.close(fig)
+
+
 def draw_confusions(confusion, out):
+    plt, PercentFormatter = plotting()
     for dataset, data in confusion.groupby("dataset"):
         fig, axes = plt.subplots(2, 2, figsize=(11, 9), layout="constrained")
         labels = data["true"].drop_duplicates().to_list()
@@ -137,9 +384,13 @@ def main():
     if a.out.resolve().is_relative_to(a.archive.resolve()):
         p.error("Use a separate output directory for generated reports")
     a.out.mkdir(parents=True, exist_ok=False)
-    confusion = benchmark_tables(a.archive, a.out)
+    confusion, e1 = benchmark_tables(a.archive, a.out)
+    e5_classes, e6_overall = xai_tables(a.archive, a.out)
     draw_confusions(confusion, a.out)
     draw_e4(a.archive, a.out)
+    draw_e1(e1, a.out)
+    draw_e5(e5_classes, a.out)
+    draw_e6(e6_overall, a.out)
 
 
 if __name__ == "__main__":

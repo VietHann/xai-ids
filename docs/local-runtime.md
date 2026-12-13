@@ -2,6 +2,8 @@
 
 Máy kiểm tra ngày 13/12/2026 chạy macOS 26.7.3 trên Intel Core i5-1038NG7, 4 lõi vật lý, 8 luồng, RAM 16 GiB, Intel Iris Plus và khoảng 206 GiB ổ đĩa trống. Docker context Kiri chạy Linux amd64 trên máy này với 2 vCPU và khoảng 7,84 GiB RAM. Docker chạy mô hình trên CPU với Python 3.12 và PyTorch CPU 2.14.1. Bản PyTorch đã ghim thiếu wheel native cho macOS Intel.
 
+Kiểm tra lại ngày 14/12/2026: Docker context `kiri`, container Python **3.12.16**, PyTorch `2.14.1+cpu`, `torch.cuda.is_available() == False`; GPU Intel Iris Plus không dùng CUDA. Python có sẵn trên macOS là 3.9.6, không dùng làm môi trường chạy nghiên cứu.
+
 Image `core` dùng cho test, hai CLI Core và các phép đo XAI. Image `benchmark` bổ sung TensorFlow CPU 2.16.2 cho MLP và DNN của E1. Image chứa dependency, còn mã nguồn được gắn vào lúc chạy. Các phiên bản trực tiếp của Core được ghim, các phụ thuộc gián tiếp được giải tại lúc build. Có thể lưu `pip freeze` và image ID cùng manifest của một lượt nghiên cứu.
 
 ```sh
@@ -72,4 +74,4 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python scripts/run_study.py \
 
 `--plan-only` in các lệnh mà không chạy hay ghi file. Khi cần thực nghiệm mới, bỏ cờ đó và chọn hạng mục thiếu bằng `--stages e4 e6` hoặc danh sách tương ứng. Với các lượt E2/E3 từng chạy, truyền `--e2-root` và `--e3-root` trỏ tới artifact thực tế. Các runner tiếp nhận chỉ đọc các checkpoint đủ bằng chứng theo hợp đồng của mình. JSON đầu ra đã tồn tại được giữ và ghi rõ trong log. Muốn tính mới các JSON, đặt `--work` mới và trỏ về artifact train đã xác minh.
 
-Để kiểm tra và xuất bảng/biểu đồ từ kết quả tổng hợp đã công bố trong `docs/results/`, chạy `scripts/local.sh run python Framework/report_research.py --out /work/published-audit`. Lệnh này dành cho định dạng của kho kết quả công bố và không train lại mô hình.
+Để kiểm tra và xuất bảng/biểu đồ từ kết quả tổng hợp đã công bố trong `docs/results/`, chạy `scripts/local.sh run python Framework/report_research.py --out /work/published-audit`. Lệnh kiểm matrix E1 (105 run/3 nguồn), E2–E4 và đối chiếu support/confusion, sau đó xuất CSV cho E5 per-seed/per-class, TreeSHAP theo lớp và E6 aggregate/theo lớp; sinh 6 PNG cho E1, E3, E4, E5 và E6. Lượt kiểm ngày 14/12 hoàn tất, sinh 13 CSV/6 PNG. Lệnh chỉ đọc kết quả tổng hợp, không train lại mô hình; thư mục output nằm ở `.local/runs/` và không commit dữ liệu từng dòng.
