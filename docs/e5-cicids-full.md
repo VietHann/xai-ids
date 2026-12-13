@@ -1,5 +1,7 @@
 # E5: kiểm toàn bộ cảnh báo CICIDS-2017
 
+Trang này giữ receipt và mô tả lần census seed 42 ban đầu. Đã mở rộng lên đủ năm seed, kiểm manifest/shard và per-class tại [báo cáo E5 đa seed](e5-cicids-full-multiseed.md).
+
 Xác minh một seed mô hình (42) trên [bundle mới dựng từ 8 CSV gốc](core-cicids-reproduce.md).
 Dùng toàn bộ 277.776 dòng test theo **split theo dòng**, không phải giữ
 riêng ngày/capture và không phải CICIDS 2018. Input benchmark, artifact
@@ -45,6 +47,7 @@ cho toàn bộ. Đây là số đo CPU, không thử GPU và không phải SLA.
 **136 test đạt.** [Số liệu tổng hợp](results/e5-cicids-full.json). Nhãn
 ở bảng tổng hợp là nhãn **dự đoán** của TabNet, không phải phân bố nhãn
 thật. R² đo độ khớp surrogate trong lân cận LIME, không xác nhận quan hệ
-nhân quả. Đây là E5 đầy đủ cho **một seed của một split theo dòng**; không
-chốt E6, không đo khả năng chuyển capture, và không phải nghiệm thu toàn
-bộ đề án.
+nhân quả. Đây là receipt E5 đầy đủ tại thời điểm chạy seed 42. Census nay
+đã được mở rộng lên năm seed trong [báo cáo mới](e5-cicids-full-multiseed.md).
+Các lượt vẫn dùng cùng một split theo dòng; không chốt E6, không đo khả năng
+chuyển capture, và không phải nghiệm thu toàn bộ đề án.

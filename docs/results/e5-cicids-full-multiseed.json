@@ -1,0 +1,1601 @@
+{
+  "schema_version": 1,
+  "dataset": "CICIDS-2017",
+  "scope": "full E5 census per seed, all routed alerts on frozen deduplicated row split",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "method": {
+    "gate": "Stage 1 LightGBM, threshold selected on validation at max FPR 0.01",
+    "stage2": "TabNet with k-Means SMOTE; independently trained Core bundle per seed",
+    "explainers": [
+      "Stage 1 path-dependent TreeSHAP raw margin",
+      "Stage 1 masks",
+      "Stage 2 LIME for predicted attack class"
+    ],
+    "background_rows": 512,
+    "top_k": 8,
+    "lime_samples_per_alert": 500,
+    "shard_rows": 2048,
+    "threads": 2,
+    "lime_seed_rule": "model seed + shard start row"
+  },
+  "source_sha256": {
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+    "Friday-WorkingHours-Morning.pcap_ISCX.csv": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000",
+    "Monday-WorkingHours.pcap_ISCX.csv": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34",
+    "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+    "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d",
+    "Tuesday-WorkingHours.pcap_ISCX.csv": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851",
+    "Wednesday-workingHours.pcap_ISCX.csv": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a"
+  },
+  "prepared_sha256": {
+    "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e",
+    "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+    "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+    "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+    "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+    "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+    "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198"
+  },
+  "coverage": {
+    "rows_per_seed": 277776,
+    "routed_alerts_per_seed": {
+      "42": 25827,
+      "43": 25881,
+      "44": 25768,
+      "45": 25766,
+      "46": 25781
+    },
+    "explained_alerts_per_seed": {
+      "42": 25827,
+      "43": 25881,
+      "44": 25768,
+      "45": 25766,
+      "46": 25781
+    },
+    "aggregate_rows": 1388880,
+    "aggregate_alerts": 129023
+  },
+  "seeds_detail": [
+    {
+      "seed": 42,
+      "provenance_status": "verified-current-manifest",
+      "bundle_json_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "e5_manifest_sha256": "68477d266b590e0bf39a3ef3247cb295335a0b6b7fd02f7e0c35451d47e223ae",
+      "summary_sha256": "8c2d4d911e811ad60bcc0bed3abba801b61032522695c70f6413e9910467fdf3",
+      "e5_code_sha256": {
+        "e5_full_nsl.py": "cac759f20c0c2348267277f8e8badaa692a46ea490b94fea045849b07463b6d4",
+        "e5_explain_alerts.py": "fa59381844cb94fbb8514bb896a9893acd9da285a1788d0a1706e04325edc70b",
+        "e3_matched_fpr.py": "6fa9fe70c3ad0cb63a1a31ce80abc9d91d91d11c2559a717a0b12b8bb56d985e",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679"
+      },
+      "input_rows": 277776,
+      "routed": 25827,
+      "explained": 25827,
+      "predicted_attack_class_counts": {
+        "DoS/DDoS": 21607,
+        "PortScan": 1494,
+        "Brute Force": 322,
+        "Web Attack": 1422,
+        "Infiltration": 329,
+        "Bot": 653
+      },
+      "stage1_gate_test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251947,
+        "fp": 2640,
+        "fn": 2,
+        "tp": 23187,
+        "alerts": 25827,
+        "fpr": 0.010369736082360843,
+        "fnr": 8.62477899003838e-05,
+        "recall": 0.9999137522100996,
+        "precision": 0.8977813915669648,
+        "fpr_wilson_95_row_level": [
+          0.00998355256079609,
+          0.010770695426067723
+        ],
+        "roc_auc": 0.9999834266883554,
+        "average_precision": 0.9998208648716183
+      },
+      "end_to_end_test": {
+        "multiclass_macro_f1": 0.5516675268958403,
+        "multiclass_mcc": 0.9292810085025383,
+        "wrong_attack_type": 628
+      },
+      "test_confusion_matrix": [
+        [
+          251947,
+          83,
+          846,
+          109,
+          896,
+          455,
+          251
+        ],
+        [
+          1,
+          21510,
+          0,
+          0,
+          464,
+          0,
+          44
+        ],
+        [
+          0,
+          14,
+          601,
+          4,
+          19,
+          10,
+          23
+        ],
+        [
+          0,
+          0,
+          0,
+          209,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          47,
+          0,
+          0,
+          188,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "per_class_test": {
+        "BENIGN": {
+          "support": 254587,
+          "correct": 251947,
+          "recall": 0.9896302639176392,
+          "f1": 0.9947841811835684,
+          "missed_at_gate": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "correct": 21510,
+          "recall": 0.9768836005268178,
+          "f1": 0.9861092009352221,
+          "missed_at_gate": 1
+        },
+        "PortScan": {
+          "support": 671,
+          "correct": 601,
+          "recall": 0.8956780923994039,
+          "f1": 0.5551963048498846,
+          "missed_at_gate": 0
+        },
+        "Brute Force": {
+          "support": 212,
+          "correct": 209,
+          "recall": 0.9858490566037735,
+          "f1": 0.7827715355805244,
+          "missed_at_gate": 0
+        },
+        "Web Attack": {
+          "support": 41,
+          "correct": 40,
+          "recall": 0.975609756097561,
+          "f1": 0.05468215994531784,
+          "missed_at_gate": 1
+        },
+        "Bot": {
+          "support": 235,
+          "correct": 188,
+          "recall": 0.8,
+          "f1": 0.42342342342342343,
+          "missed_at_gate": 0
+        },
+        "Infiltration": {
+          "support": 11,
+          "correct": 11,
+          "recall": 1.0,
+          "f1": 0.06470588235294118,
+          "missed_at_gate": 0
+        }
+      },
+      "lime_r2": {
+        "n": 25827,
+        "mean": 0.14387690194909009,
+        "p50": 0.14246562345766045,
+        "p95": 0.20537063279666934
+      },
+      "lime_per_alert_ms": {
+        "n": 25827,
+        "mean": 20.538831237466553,
+        "p50": 17.091879999497905,
+        "p95": 34.046272200430394
+      },
+      "lime_r2_na": 0,
+      "max_treeshap_additivity_error": 8.526512829121202e-14,
+      "measured_shard_seconds": 590.8084858850052,
+      "shards_revalidated": 136,
+      "versions": {
+        "lightgbm": "4.7.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "torch": "2.14.1+cpu",
+        "shap": "0.46.0",
+        "lime": "0.2.0.1",
+        "pytorch-tabnet": "4.1.0",
+        "scikit-learn": "1.5.2"
+      }
+    },
+    {
+      "seed": 43,
+      "provenance_status": "verified-current-manifest",
+      "bundle_json_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+      "e5_manifest_sha256": "1c350adf7f4f6443f58f7bcca91e9e51024bb950776df1f166c9f89685a3bc54",
+      "summary_sha256": "25f053f6b9691c396041d0e0d80a27ccca7787e5af6450b4359a7940ff8ce30f",
+      "e5_code_sha256": {
+        "e5_full_nsl.py": "cac759f20c0c2348267277f8e8badaa692a46ea490b94fea045849b07463b6d4",
+        "e5_explain_alerts.py": "fa59381844cb94fbb8514bb896a9893acd9da285a1788d0a1706e04325edc70b",
+        "e3_matched_fpr.py": "6fa9fe70c3ad0cb63a1a31ce80abc9d91d91d11c2559a717a0b12b8bb56d985e",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679"
+      },
+      "input_rows": 277776,
+      "routed": 25881,
+      "explained": 25881,
+      "predicted_attack_class_counts": {
+        "DoS/DDoS": 21965,
+        "PortScan": 1582,
+        "Brute Force": 297,
+        "Infiltration": 219,
+        "Web Attack": 1251,
+        "Bot": 567
+      },
+      "stage1_gate_test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251894,
+        "fp": 2693,
+        "fn": 1,
+        "tp": 23188,
+        "alerts": 25881,
+        "fpr": 0.010577916390074906,
+        "fnr": 4.31238949501919e-05,
+        "recall": 0.9999568761050498,
+        "precision": 0.8959468335844828,
+        "fpr_wilson_95_row_level": [
+          0.010187841970296438,
+          0.010982760349632201
+        ],
+        "roc_auc": 0.9999837810473299,
+        "average_precision": 0.9998240587891942
+      },
+      "end_to_end_test": {
+        "multiclass_macro_f1": 0.5692026488734626,
+        "multiclass_mcc": 0.9359813007016832,
+        "wrong_attack_type": 276
+      },
+      "test_confusion_matrix": [
+        [
+          251894,
+          118,
+          908,
+          59,
+          1039,
+          381,
+          188
+        ],
+        [
+          0,
+          21842,
+          1,
+          28,
+          146,
+          0,
+          2
+        ],
+        [
+          0,
+          5,
+          624,
+          1,
+          23,
+          0,
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          209,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          49,
+          0,
+          0,
+          186,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "per_class_test": {
+        "BENIGN": {
+          "support": 254587,
+          "correct": 251894,
+          "recall": 0.9894220836099251,
+          "f1": 0.99468095608531,
+          "missed_at_gate": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "correct": 21842,
+          "recall": 0.9919614878059857,
+          "f1": 0.9931793379410695,
+          "missed_at_gate": 0
+        },
+        "PortScan": {
+          "support": 671,
+          "correct": 624,
+          "recall": 0.9299552906110283,
+          "f1": 0.5539280958721704,
+          "missed_at_gate": 0
+        },
+        "Brute Force": {
+          "support": 212,
+          "correct": 209,
+          "recall": 0.9858490566037735,
+          "f1": 0.8212180746561886,
+          "missed_at_gate": 0
+        },
+        "Web Attack": {
+          "support": 41,
+          "correct": 40,
+          "recall": 0.975609756097561,
+          "f1": 0.06191950464396285,
+          "missed_at_gate": 1
+        },
+        "Bot": {
+          "support": 235,
+          "correct": 186,
+          "recall": 0.7914893617021277,
+          "f1": 0.46384039900249374,
+          "missed_at_gate": 0
+        },
+        "Infiltration": {
+          "support": 11,
+          "correct": 11,
+          "recall": 1.0,
+          "f1": 0.09565217391304348,
+          "missed_at_gate": 0
+        }
+      },
+      "lime_r2": {
+        "n": 25881,
+        "mean": 0.2035627503565336,
+        "p50": 0.21179110513706823,
+        "p95": 0.2714075046133967
+      },
+      "lime_per_alert_ms": {
+        "n": 25881,
+        "mean": 17.179991090770603,
+        "p50": 16.507251999428263,
+        "p95": 20.96380199873238
+      },
+      "lime_r2_na": 0,
+      "max_treeshap_additivity_error": 9.059419880941277e-14,
+      "measured_shard_seconds": 499.53835014004653,
+      "shards_revalidated": 136,
+      "versions": {
+        "lightgbm": "4.7.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "torch": "2.14.1+cpu",
+        "shap": "0.46.0",
+        "lime": "0.2.0.1",
+        "pytorch-tabnet": "4.1.0",
+        "scikit-learn": "1.5.2"
+      }
+    },
+    {
+      "seed": 44,
+      "provenance_status": "verified-current-manifest",
+      "bundle_json_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+      "e5_manifest_sha256": "d92c99b0be9c1cf71ec46771a75292555c2668369468270ec3b8701534524db2",
+      "summary_sha256": "75a0b2a7d056d81e45c9595b917c248ff5d691588b305588bcc9740c7ee41244",
+      "e5_code_sha256": {
+        "e5_full_nsl.py": "cac759f20c0c2348267277f8e8badaa692a46ea490b94fea045849b07463b6d4",
+        "e5_explain_alerts.py": "fa59381844cb94fbb8514bb896a9893acd9da285a1788d0a1706e04325edc70b",
+        "e3_matched_fpr.py": "6fa9fe70c3ad0cb63a1a31ce80abc9d91d91d11c2559a717a0b12b8bb56d985e",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679"
+      },
+      "input_rows": 277776,
+      "routed": 25768,
+      "explained": 25768,
+      "predicted_attack_class_counts": {
+        "DoS/DDoS": 21858,
+        "Infiltration": 632,
+        "Brute Force": 1572,
+        "PortScan": 446,
+        "Web Attack": 723,
+        "Bot": 537
+      },
+      "stage1_gate_test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252006,
+        "fp": 2581,
+        "fn": 2,
+        "tp": 23187,
+        "alerts": 25768,
+        "fpr": 0.010137988192641416,
+        "fnr": 8.62477899003838e-05,
+        "recall": 0.9999137522100996,
+        "precision": 0.8998370071406395,
+        "fpr_wilson_95_row_level": [
+          0.009756183700863185,
+          0.010534575500136013
+        ],
+        "roc_auc": 0.9999827204265275,
+        "average_precision": 0.9998177480104816
+      },
+      "end_to_end_test": {
+        "multiclass_macro_f1": 0.4862025585559341,
+        "multiclass_mcc": 0.9304069225572605,
+        "wrong_attack_type": 627
+      },
+      "test_confusion_matrix": [
+        [
+          252006,
+          71,
+          75,
+          953,
+          504,
+          389,
+          589
+        ],
+        [
+          1,
+          21784,
+          3,
+          49,
+          176,
+          0,
+          6
+        ],
+        [
+          0,
+          2,
+          368,
+          289,
+          3,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          209,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          72,
+          0,
+          148,
+          14
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "per_class_test": {
+        "BENIGN": {
+          "support": 254587,
+          "correct": 252006,
+          "recall": 0.9898620118073586,
+          "f1": 0.9949012524797916,
+          "missed_at_gate": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "correct": 21784,
+          "recall": 0.9893273990644443,
+          "f1": 0.9929575859789868,
+          "missed_at_gate": 1
+        },
+        "PortScan": {
+          "support": 671,
+          "correct": 368,
+          "recall": 0.5484351713859911,
+          "f1": 0.6589077887197852,
+          "missed_at_gate": 0
+        },
+        "Brute Force": {
+          "support": 212,
+          "correct": 209,
+          "recall": 0.9858490566037735,
+          "f1": 0.23430493273542602,
+          "missed_at_gate": 0
+        },
+        "Web Attack": {
+          "support": 41,
+          "correct": 40,
+          "recall": 0.975609756097561,
+          "f1": 0.10471204188481675,
+          "missed_at_gate": 1
+        },
+        "Bot": {
+          "support": 235,
+          "correct": 148,
+          "recall": 0.6297872340425532,
+          "f1": 0.38341968911917096,
+          "missed_at_gate": 0
+        },
+        "Infiltration": {
+          "support": 11,
+          "correct": 11,
+          "recall": 1.0,
+          "f1": 0.03421461897356143,
+          "missed_at_gate": 0
+        }
+      },
+      "lime_r2": {
+        "n": 25768,
+        "mean": 0.2231312457227116,
+        "p50": 0.2374216396913743,
+        "p95": 0.30171289466109646
+      },
+      "lime_per_alert_ms": {
+        "n": 25768,
+        "mean": 21.4507399093923,
+        "p50": 18.474648999472265,
+        "p95": 33.42542984846659
+      },
+      "lime_r2_na": 0,
+      "max_treeshap_additivity_error": 6.750155989720952e-14,
+      "measured_shard_seconds": 616.1543471880104,
+      "shards_revalidated": 136,
+      "versions": {
+        "lightgbm": "4.7.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "torch": "2.14.1+cpu",
+        "shap": "0.46.0",
+        "lime": "0.2.0.1",
+        "pytorch-tabnet": "4.1.0",
+        "scikit-learn": "1.5.2"
+      }
+    },
+    {
+      "seed": 45,
+      "provenance_status": "verified-current-manifest",
+      "bundle_json_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+      "e5_manifest_sha256": "6012a129eee9dc2855f26d6e3905db8bc79a17e2dd43ee9bcba9cc92a3a13c48",
+      "summary_sha256": "2b21da59aea7d3b66a74d22f1b0c1ee7d2752c24ccf46c4d5f082b6981f24872",
+      "e5_code_sha256": {
+        "e5_full_nsl.py": "cac759f20c0c2348267277f8e8badaa692a46ea490b94fea045849b07463b6d4",
+        "e5_explain_alerts.py": "fa59381844cb94fbb8514bb896a9893acd9da285a1788d0a1706e04325edc70b",
+        "e3_matched_fpr.py": "6fa9fe70c3ad0cb63a1a31ce80abc9d91d91d11c2559a717a0b12b8bb56d985e",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679"
+      },
+      "input_rows": 277776,
+      "routed": 25766,
+      "explained": 25766,
+      "predicted_attack_class_counts": {
+        "DoS/DDoS": 21972,
+        "Bot": 865,
+        "Brute Force": 482,
+        "PortScan": 1166,
+        "Infiltration": 1159,
+        "Web Attack": 122
+      },
+      "stage1_gate_test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252007,
+        "fp": 2580,
+        "fn": 3,
+        "tp": 23186,
+        "alerts": 25766,
+        "fpr": 0.010134060262307188,
+        "fnr": 0.0001293716848505757,
+        "recall": 0.9998706283151494,
+        "precision": 0.8998680431576496,
+        "fpr_wilson_95_row_level": [
+          0.009752330433347957,
+          0.010530573025517945
+        ],
+        "roc_auc": 0.9999829101407012,
+        "average_precision": 0.999815694266252
+      },
+      "end_to_end_test": {
+        "multiclass_macro_f1": 0.571068113757317,
+        "multiclass_mcc": 0.9387718626799049,
+        "wrong_attack_type": 248
+      },
+      "test_confusion_matrix": [
+        [
+          252007,
+          106,
+          555,
+          256,
+          96,
+          630,
+          937
+        ],
+        [
+          1,
+          21852,
+          7,
+          1,
+          2,
+          0,
+          156
+        ],
+        [
+          0,
+          3,
+          604,
+          13,
+          0,
+          0,
+          51
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          11,
+          0,
+          0,
+          24,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "per_class_test": {
+        "BENIGN": {
+          "support": 254587,
+          "correct": 252007,
+          "recall": 0.9898659397376928,
+          "f1": 0.9949012726091943,
+          "missed_at_gate": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "correct": 21852,
+          "recall": 0.992415641037286,
+          "f1": 0.9934759382600986,
+          "missed_at_gate": 1
+        },
+        "PortScan": {
+          "support": 671,
+          "correct": 604,
+          "recall": 0.9001490312965723,
+          "f1": 0.6575939031028851,
+          "missed_at_gate": 0
+        },
+        "Brute Force": {
+          "support": 212,
+          "correct": 212,
+          "recall": 1.0,
+          "f1": 0.6109510086455331,
+          "missed_at_gate": 0
+        },
+        "Web Attack": {
+          "support": 41,
+          "correct": 24,
+          "recall": 0.5853658536585366,
+          "f1": 0.294478527607362,
+          "missed_at_gate": 2
+        },
+        "Bot": {
+          "support": 235,
+          "correct": 235,
+          "recall": 1.0,
+          "f1": 0.42727272727272725,
+          "missed_at_gate": 0
+        },
+        "Infiltration": {
+          "support": 11,
+          "correct": 11,
+          "recall": 1.0,
+          "f1": 0.018803418803418803,
+          "missed_at_gate": 0
+        }
+      },
+      "lime_r2": {
+        "n": 25766,
+        "mean": 0.2540292415854337,
+        "p50": 0.255809104402604,
+        "p95": 0.3523377473390863
+      },
+      "lime_per_alert_ms": {
+        "n": 25766,
+        "mean": 22.400469896733057,
+        "p50": 20.858374999079388,
+        "p95": 32.16281875029381
+      },
+      "lime_r2_na": 0,
+      "max_treeshap_additivity_error": 7.083222897108499e-14,
+      "measured_shard_seconds": 641.837862124019,
+      "shards_revalidated": 136,
+      "versions": {
+        "lightgbm": "4.7.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "torch": "2.14.1+cpu",
+        "shap": "0.46.0",
+        "lime": "0.2.0.1",
+        "pytorch-tabnet": "4.1.0",
+        "scikit-learn": "1.5.2"
+      }
+    },
+    {
+      "seed": 46,
+      "provenance_status": "verified-current-manifest",
+      "bundle_json_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+      "e5_manifest_sha256": "7f6bd97c03bc6dba84bcb0fd36d43a26e9f2d44a6c93f2c2d8f1982379121132",
+      "summary_sha256": "863fad73910761bac539a189a84b501b3cce8a8e3e69b2a920457def523df62a",
+      "e5_code_sha256": {
+        "e5_full_nsl.py": "cac759f20c0c2348267277f8e8badaa692a46ea490b94fea045849b07463b6d4",
+        "e5_explain_alerts.py": "fa59381844cb94fbb8514bb896a9893acd9da285a1788d0a1706e04325edc70b",
+        "e3_matched_fpr.py": "6fa9fe70c3ad0cb63a1a31ce80abc9d91d91d11c2559a717a0b12b8bb56d985e",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679"
+      },
+      "input_rows": 277776,
+      "routed": 25781,
+      "explained": 25781,
+      "predicted_attack_class_counts": {
+        "DoS/DDoS": 21775,
+        "Brute Force": 616,
+        "PortScan": 1254,
+        "Web Attack": 779,
+        "Infiltration": 563,
+        "Bot": 794
+      },
+      "stage1_gate_test": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251994,
+        "fp": 2593,
+        "fn": 1,
+        "tp": 23188,
+        "alerts": 25781,
+        "fpr": 0.010185123356652146,
+        "fnr": 4.31238949501919e-05,
+        "recall": 0.9999568761050498,
+        "precision": 0.8994220550017454,
+        "fpr_wilson_95_row_level": [
+          0.009802424070473773,
+          0.010582604036125008
+        ],
+        "roc_auc": 0.9999841514134378,
+        "average_precision": 0.9998272271349339
+      },
+      "end_to_end_test": {
+        "multiclass_macro_f1": 0.5250975018245135,
+        "multiclass_mcc": 0.9353234208687551,
+        "wrong_attack_type": 395
+      },
+      "test_confusion_matrix": [
+        [
+          251994,
+          47,
+          670,
+          351,
+          495,
+          564,
+          466
+        ],
+        [
+          0,
+          21726,
+          8,
+          37,
+          241,
+          0,
+          7
+        ],
+        [
+          0,
+          2,
+          576,
+          18,
+          3,
+          0,
+          72
+        ],
+        [
+          0,
+          0,
+          0,
+          210,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          230,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "per_class_test": {
+        "BENIGN": {
+          "support": 254587,
+          "correct": 251994,
+          "recall": 0.9898148766433479,
+          "f1": 0.9948794074799342,
+          "missed_at_gate": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "correct": 21726,
+          "recall": 0.986693310322903,
+          "f1": 0.9921907110563091,
+          "missed_at_gate": 0
+        },
+        "PortScan": {
+          "support": 671,
+          "correct": 576,
+          "recall": 0.8584202682563339,
+          "f1": 0.5984415584415584,
+          "missed_at_gate": 0
+        },
+        "Brute Force": {
+          "support": 212,
+          "correct": 210,
+          "recall": 0.9905660377358491,
+          "f1": 0.5072463768115942,
+          "missed_at_gate": 0
+        },
+        "Web Attack": {
+          "support": 41,
+          "correct": 40,
+          "recall": 0.975609756097561,
+          "f1": 0.0975609756097561,
+          "missed_at_gate": 1
+        },
+        "Bot": {
+          "support": 235,
+          "correct": 230,
+          "recall": 0.9787234042553191,
+          "f1": 0.44703595724003886,
+          "missed_at_gate": 0
+        },
+        "Infiltration": {
+          "support": 11,
+          "correct": 11,
+          "recall": 1.0,
+          "f1": 0.03832752613240418,
+          "missed_at_gate": 0
+        }
+      },
+      "lime_r2": {
+        "n": 25781,
+        "mean": 0.17981882482854677,
+        "p50": 0.1824894086486314,
+        "p95": 0.23339134364352743
+      },
+      "lime_per_alert_ms": {
+        "n": 25781,
+        "mean": 25.10753961832216,
+        "p50": 24.223372001870302,
+        "p95": 35.942562000855105
+      },
+      "lime_r2_na": 0,
+      "max_treeshap_additivity_error": 7.993605777301127e-14,
+      "measured_shard_seconds": 723.3038038459927,
+      "shards_revalidated": 136,
+      "versions": {
+        "lightgbm": "4.7.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "torch": "2.14.1+cpu",
+        "shap": "0.46.0",
+        "lime": "0.2.0.1",
+        "pytorch-tabnet": "4.1.0",
+        "scikit-learn": "1.5.2"
+      }
+    }
+  ],
+  "across_seed_summary": {
+    "stage1_gate_test": {
+      "fpr": {
+        "mean": 0.0102809648568073,
+        "sample_sd": 0.00019187849223499287,
+        "min": 0.010134060262307188,
+        "max": 0.010577916390074906
+      },
+      "fnr": {
+        "mean": 7.762301091034542e-05,
+        "sample_sd": 3.608003909328024e-05,
+        "min": 4.31238949501919e-05,
+        "max": 0.0001293716848505757
+      },
+      "precision": {
+        "mean": 0.8985710660902965,
+        "sample_sd": 0.0016969914909156765,
+        "min": 0.8959468335844828,
+        "max": 0.8998680431576496
+      },
+      "roc_auc": {
+        "mean": 0.9999833979432703,
+        "sample_sd": 5.941995828231575e-07,
+        "min": 0.9999827204265275,
+        "max": 0.9999841514134378
+      },
+      "average_precision": {
+        "mean": 0.999821118614496,
+        "sample_sd": 4.658528736024766e-06,
+        "min": 0.999815694266252,
+        "max": 0.9998272271349339
+      }
+    },
+    "end_to_end_test": {
+      "multiclass_macro_f1": {
+        "mean": 0.5406476699814136,
+        "sample_sd": 0.03559601576477153,
+        "min": 0.4862025585559341,
+        "max": 0.571068113757317
+      },
+      "multiclass_mcc": {
+        "mean": 0.9339529030620284,
+        "sample_sd": 0.003987971425330911,
+        "min": 0.9292810085025383,
+        "max": 0.9387718626799049
+      }
+    },
+    "lime_across_seed_statistics": {
+      "lime_r2_mean": {
+        "mean": 0.20088379288846314,
+        "sample_sd": 0.04189296832962855,
+        "min": 0.14387690194909009,
+        "max": 0.2540292415854337
+      },
+      "lime_r2_p50": {
+        "mean": 0.20599537626746767,
+        "sample_sd": 0.04497546003770544,
+        "min": 0.14246562345766045,
+        "max": 0.255809104402604
+      },
+      "lime_r2_p95": {
+        "mean": 0.27284402461075524,
+        "sample_sd": 0.05758450277482235,
+        "min": 0.20537063279666934,
+        "max": 0.3523377473390863
+      },
+      "lime_ms_mean": {
+        "mean": 21.335514350536936,
+        "sample_sd": 2.884382924071808,
+        "min": 17.179991090770603,
+        "max": 25.10753961832216
+      },
+      "lime_ms_p50": {
+        "mean": 19.431105599869625,
+        "sample_sd": 3.159850499642235,
+        "min": 16.507251999428263,
+        "max": 24.223372001870302
+      },
+      "lime_ms_p95": {
+        "mean": 31.308176959755656,
+        "sample_sd": 5.9412531501213275,
+        "min": 20.96380199873238,
+        "max": 35.942562000855105
+      }
+    },
+    "per_class_test": {
+      "BENIGN": {
+        "support": 254587,
+        "precision": {
+          "mean": 0.9999928566198469,
+          "sample_sd": 3.3195769245471546e-06,
+          "min": 0.9999880957104876,
+          "max": 0.999996031667295
+        },
+        "recall": {
+          "mean": 0.9897190351431927,
+          "sample_sd": 0.00019187849223496897,
+          "min": 0.9894220836099251,
+          "max": 0.9898659397376928
+        },
+        "f1": {
+          "mean": 0.9948294139675596,
+          "sample_sd": 9.605927212722343e-05,
+          "min": 0.99468095608531,
+          "max": 0.9949012726091943
+        },
+        "missed_at_gate": null
+      },
+      "DoS/DDoS": {
+        "support": 22019,
+        "precision": {
+          "mean": 0.9957627249202196,
+          "sample_sd": 0.0014223583249868158,
+          "min": 0.9944001821078989,
+          "max": 0.9977497129735936
+        },
+        "recall": {
+          "mean": 0.9874562877514873,
+          "sample_sd": 0.0063394976101641826,
+          "min": 0.9768836005268178,
+          "max": 0.992415641037286
+        },
+        "f1": {
+          "mean": 0.9915825548343372,
+          "sample_sd": 0.003096481254219499,
+          "min": 0.9861092009352221,
+          "max": 0.9934759382600986
+        },
+        "missed_at_gate": {
+          "mean": 0.6,
+          "sample_sd": 0.5477225575051661,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "PortScan": {
+        "support": 671,
+        "precision": {
+          "mean": 0.5198331466981857,
+          "sample_sd": 0.17776600144442453,
+          "min": 0.3944374209860936,
+          "max": 0.8251121076233184
+        },
+        "recall": {
+          "mean": 0.8265275707898659,
+          "sample_sd": 0.15752121608795153,
+          "min": 0.5484351713859911,
+          "max": 0.9299552906110283
+        },
+        "f1": {
+          "mean": 0.6048135301972567,
+          "sample_sd": 0.05197055673850178,
+          "min": 0.5539280958721704,
+          "max": 0.6589077887197852
+        },
+        "missed_at_gate": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "Brute Force": {
+        "support": 212,
+        "precision": {
+          "mean": 0.4532933592868894,
+          "sample_sd": 0.23262811666023442,
+          "min": 0.13295165394402036,
+          "max": 0.7037037037037037
+        },
+        "recall": {
+          "mean": 0.9896226415094339,
+          "sample_sd": 0.00615019094830441,
+          "min": 0.9858490566037735,
+          "max": 1.0
+        },
+        "f1": {
+          "mean": 0.5912983856858532,
+          "sample_sd": 0.23686511021109974,
+          "min": 0.23430493273542602,
+          "max": 0.8212180746561886
+        },
+        "missed_at_gate": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "Web Attack": {
+        "support": 41,
+        "precision": {
+          "mean": 0.07269960872701199,
+          "sample_sd": 0.07032815885065853,
+          "min": 0.02812939521800281,
+          "max": 0.19672131147540983
+        },
+        "recall": {
+          "mean": 0.8975609756097561,
+          "sample_sd": 0.1745223787316909,
+          "min": 0.5853658536585366,
+          "max": 0.975609756097561
+        },
+        "f1": {
+          "mean": 0.1226706419382431,
+          "sample_sd": 0.09846838401658514,
+          "min": 0.05468215994531784,
+          "max": 0.294478527607362
+        },
+        "missed_at_gate": {
+          "mean": 1.2,
+          "sample_sd": 0.4472135954999579,
+          "min": 1.0,
+          "max": 2.0
+        }
+      },
+      "Bot": {
+        "support": 235,
+        "precision": {
+          "mean": 0.2905796755330612,
+          "sample_sd": 0.022321599933090037,
+          "min": 0.27167630057803466,
+          "max": 0.328042328042328
+        },
+        "recall": {
+          "mean": 0.84,
+          "sample_sd": 0.15246874424593715,
+          "min": 0.6297872340425532,
+          "max": 1.0
+        },
+        "f1": {
+          "mean": 0.4289984392115708,
+          "sample_sd": 0.030210906811195686,
+          "min": 0.38341968911917096,
+          "max": 0.46384039900249374
+        },
+        "missed_at_gate": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "Infiltration": {
+        "support": 11,
+        "precision": {
+          "mean": 0.026019430598471064,
+          "sample_sd": 0.016050390680039574,
+          "min": 0.009490940465918895,
+          "max": 0.0502283105022831
+        },
+        "recall": {
+          "mean": 1.0,
+          "sample_sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "f1": {
+          "mean": 0.050340724035073815,
+          "sample_sd": 0.03024258203725075,
+          "min": 0.018803418803418803,
+          "max": 0.09565217391304348
+        },
+        "missed_at_gate": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "confusion_matrix_test": {
+      "BENIGN": {
+        "BENIGN": {
+          "mean": 251969.6,
+          "sample_sd": 48.84976970263013,
+          "min": 251894.0,
+          "max": 252007.0
+        },
+        "DoS/DDoS": {
+          "mean": 85.0,
+          "sample_sd": 28.16913204200655,
+          "min": 47.0,
+          "max": 118.0
+        },
+        "PortScan": {
+          "mean": 610.8,
+          "sample_sd": 330.6610046558257,
+          "min": 75.0,
+          "max": 908.0
+        },
+        "Brute Force": {
+          "mean": 345.6,
+          "sample_sd": 358.85623862488444,
+          "min": 59.0,
+          "max": 953.0
+        },
+        "Web Attack": {
+          "mean": 606.0,
+          "sample_sd": 372.2949099840072,
+          "min": 96.0,
+          "max": 1039.0
+        },
+        "Bot": {
+          "mean": 483.8,
+          "sample_sd": 109.76201528762124,
+          "min": 381.0,
+          "max": 630.0
+        },
+        "Infiltration": {
+          "mean": 486.2,
+          "sample_sd": 299.3487932162079,
+          "min": 188.0,
+          "max": 937.0
+        }
+      },
+      "DoS/DDoS": {
+        "BENIGN": {
+          "mean": 0.6,
+          "sample_sd": 0.5477225575051661,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "DoS/DDoS": {
+          "mean": 21742.8,
+          "sample_sd": 139.58939787820563,
+          "min": 21510.0,
+          "max": 21852.0
+        },
+        "PortScan": {
+          "mean": 3.8,
+          "sample_sd": 3.5637059362410923,
+          "min": 0.0,
+          "max": 8.0
+        },
+        "Brute Force": {
+          "mean": 23.0,
+          "sample_sd": 21.85177338341216,
+          "min": 0.0,
+          "max": 49.0
+        },
+        "Web Attack": {
+          "mean": 205.8,
+          "sample_sd": 168.74892592250774,
+          "min": 2.0,
+          "max": 464.0
+        },
+        "Bot": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Infiltration": {
+          "mean": 43.0,
+          "sample_sd": 65.41406576570516,
+          "min": 2.0,
+          "max": 156.0
+        }
+      },
+      "PortScan": {
+        "BENIGN": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "DoS/DDoS": {
+          "mean": 5.2,
+          "sample_sd": 5.06951674225463,
+          "min": 2.0,
+          "max": 14.0
+        },
+        "PortScan": {
+          "mean": 554.6,
+          "sample_sd": 105.69673599501547,
+          "min": 368.0,
+          "max": 624.0
+        },
+        "Brute Force": {
+          "mean": 65.0,
+          "sample_sd": 125.40534278889396,
+          "min": 1.0,
+          "max": 289.0
+        },
+        "Web Attack": {
+          "mean": 9.6,
+          "sample_sd": 10.573551910309043,
+          "min": 0.0,
+          "max": 23.0
+        },
+        "Bot": {
+          "mean": 2.0,
+          "sample_sd": 4.47213595499958,
+          "min": 0.0,
+          "max": 10.0
+        },
+        "Infiltration": {
+          "mean": 34.6,
+          "sample_sd": 26.14000765110829,
+          "min": 9.0,
+          "max": 72.0
+        }
+      },
+      "Brute Force": {
+        "BENIGN": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "DoS/DDoS": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "PortScan": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Brute Force": {
+          "mean": 209.8,
+          "sample_sd": 1.3038404810405297,
+          "min": 209.0,
+          "max": 212.0
+        },
+        "Web Attack": {
+          "mean": 1.2,
+          "sample_sd": 1.6431676725154984,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "Bot": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Infiltration": {
+          "mean": 1.0,
+          "sample_sd": 1.4142135623730951,
+          "min": 0.0,
+          "max": 3.0
+        }
+      },
+      "Web Attack": {
+        "BENIGN": {
+          "mean": 1.2,
+          "sample_sd": 0.4472135954999579,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "DoS/DDoS": {
+          "mean": 2.2,
+          "sample_sd": 4.919349550499537,
+          "min": 0.0,
+          "max": 11.0
+        },
+        "PortScan": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Brute Force": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Web Attack": {
+          "mean": 36.8,
+          "sample_sd": 7.155417527999327,
+          "min": 24.0,
+          "max": 40.0
+        },
+        "Bot": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Infiltration": {
+          "mean": 0.8,
+          "sample_sd": 1.7888543819998317,
+          "min": 0.0,
+          "max": 4.0
+        }
+      },
+      "Bot": {
+        "BENIGN": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "DoS/DDoS": {
+          "mean": 0.2,
+          "sample_sd": 0.4472135954999579,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "PortScan": {
+          "mean": 19.2,
+          "sample_sd": 26.30019011338131,
+          "min": 0.0,
+          "max": 49.0
+        },
+        "Brute Force": {
+          "mean": 14.4,
+          "sample_sd": 32.19937887599697,
+          "min": 0.0,
+          "max": 72.0
+        },
+        "Web Attack": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Bot": {
+          "mean": 197.4,
+          "sample_sd": 35.83015489779524,
+          "min": 148.0,
+          "max": 235.0
+        },
+        "Infiltration": {
+          "mean": 3.8,
+          "sample_sd": 6.099180272790763,
+          "min": 0.0,
+          "max": 14.0
+        }
+      },
+      "Infiltration": {
+        "BENIGN": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "DoS/DDoS": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "PortScan": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Brute Force": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Web Attack": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Bot": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "Infiltration": {
+          "mean": 11.0,
+          "sample_sd": 0.0,
+          "min": 11.0,
+          "max": 11.0
+        }
+      }
+    }
+  },
+  "max_shap_additivity_error": 9.059419880941277e-14,
+  "all_lime_r2_finite": true
+}
