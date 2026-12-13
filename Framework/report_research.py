@@ -485,6 +485,30 @@ def draw_e6(e6_overall, out):
     fig.savefig(out / "e6-real-neighbor-mae.png", dpi=170)
     plt.close(fig)
 
+    donor_rows = e6_overall[e6_overall.metric.isin(["donor_top_abs_change", "donor_random_abs_change"])]
+    if not donor_rows.empty:
+        groups = list(donor_rows[["dataset", "method"]].drop_duplicates().itertuples(index=False, name=None))
+        x = np.arange(len(groups))
+        fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
+        width = .34
+        for i, metric in enumerate(("donor_top_abs_change", "donor_random_abs_change")):
+            values, errors = [], []
+            for group in groups:
+                row = donor_rows[(donor_rows.dataset == group[0]) & (donor_rows.method == group[1]) &
+                                 (donor_rows.metric == metric)].iloc[0]
+                values.append(row.mean_across_model_seeds)
+                errors.append(row.sample_sd_across_model_seeds)
+            ax.bar(x + (i - .5) * width, values, width, yerr=errors, capsize=3,
+                   label="LIME top features" if metric == "donor_top_abs_change" else "Random feature groups")
+        ax.set_xticks(x, [f"{d}\n{m}" for d, m in groups])
+        ax.set_ylabel("Mean absolute target probability change")
+        ax.set_ylim(bottom=0)
+        ax.legend()
+        ax.grid(axis="y", alpha=.25)
+        ax.set_title("E6 · donor-substitution stress test · mean ± SD across model seeds")
+        fig.savefig(out / "e6-real-neighbor-donor-effect.png", dpi=170)
+        plt.close(fig)
+
 
 def draw_e6_stage1(overall, classes, out):
     plt, _ = plotting()

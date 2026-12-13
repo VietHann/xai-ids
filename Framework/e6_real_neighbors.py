@@ -16,11 +16,13 @@ from e2_artifacts import verify_e2_split
 from e3_matched_fpr import load_second, validated_probs
 from e5_explain_alerts import atomic_write
 from e6_explanation_audit import (compact_rows, dataset_groups, expand_rows, group_magnitudes,
-                                  jaccard, lime_weight, sample_routed, top_groups)
+                                  effects, jaccard, lime_weight, sample_routed, top_groups)
 from threshold_audit import file_sha256, verify_score_manifest, select_threshold
 
 FIELDS = ("mae", "constant_mae", "advantage", "neighbor_score_range", "anchor_abs_err",
-          "synthetic_fit_r2", "out_of_bounds_rate", "mask_agreement", "latency_ms")
+          "synthetic_fit_r2", "out_of_bounds_rate", "mask_agreement", "latency_ms",
+          "donor_top_abs_change", "donor_random_abs_change", "donor_paired_abs_delta",
+          "donor_top_directed_drop", "donor_random_directed_drop")
 
 
 def summary(values):
@@ -192,6 +194,11 @@ def audit(a):
     scales=train_scale(compact_base)
     knn=[nearest(cp,row,cat,scales,a.neighbors) for row in compact_anchor]
     nidx=np.stack([r[0] for r in knn])
+    if a.donors > a.neighbors:
+        raise ValueError("Donor count cannot exceed the real-neighbor count")
+    donor_rng=np.random.default_rng(a.sample_seed + 1009)
+    donor_indices=[donor_rng.choice(ids,size=a.donors,replace=False) for ids in nidx]
+    random_orders=[[donor_rng.permutation(len(groups)) for _ in range(a.donors)] for _ in nidx]
     used,inv,reuse=np.unique(nidx.ravel(),return_inverse=True,return_counts=True)
     flags=in_training(np.vstack([compact_anchor,cp[used]]),xt,groups)
     seen_anchor=flags[:len(anchors)]
@@ -261,6 +268,13 @@ def audit(a):
                     ranked=top_groups(np.abs(w) if grouped else group_magnitudes(w,groups),a.top_k)
                     ranks.append(ranked)
                     r=score_surrogate(lval,local_probs[i,:,target],l0,probs[i,target])
+                    def fixed_target(x):
+                        return inference(x)[:,target]
+                    donor_effect=effects(probs[i,target],anchors[i],pool[donor_indices[i]],groups,
+                                         ranked,random_orders[i],fixed_target)
+                    for key in ("top_abs_change","random_abs_change","paired_abs_delta",
+                                "top_directed_drop","random_directed_drop"):
+                        r[f"donor_{key}"]=donor_effect[key] if donor_effect is not None else None
                     if novel[i].any():
                         keep=novel[i]
                         novel_values.append(score_surrogate(lval[keep],local_probs[i,keep,target],l0,
@@ -298,7 +312,9 @@ def audit(a):
             "validation_examined":len(v_ids),"validation_pool_distinct":len(cp),"neighbors_per_anchor":a.neighbors,
             "vector_overlap":overlap,"per_anchor_furthest_neighbor_distance":summary(max(v[1]) for v in knn),
             "background_rows":len(base),"sample_seed":a.sample_seed,"lime_seeds":a.lime_seeds,
-            "lime_samples":a.lime_samples,"top_k":a.top_k,"model_seeds":a.model_seeds,"models":seeds,
+            "lime_samples":a.lime_samples,"top_k":a.top_k,"donors_per_anchor":a.donors,
+            "donor_source":"nearest genuine routed validation neighbors; substitutions can violate cross-feature constraints",
+            "model_seeds":a.model_seeds,"models":seeds,
             "cross_model_first_lime_seed":cross,"reference_gate_provenance":gate_hashes,
             "source_split_sha256":expected,"stage2_sha256":hashes,
             "versions":{p:version(p) for p in ("lime","pytorch-tabnet","torch","numpy","pandas","scikit-learn")},
@@ -318,13 +334,13 @@ def main():
         p.add_argument("--"+f,type=Path,required=True)
     p.add_argument("--core-bundles-root",type=Path,default=None,
                    help="Optional local root containing nsl-seed42..46 or cic-seed42..46 Core bundles")
-    for f,v in (("per-class",6),("neighbors",24),("pool-cap",8192),("background",512),("lime-samples",500),
+    for f,v in (("per-class",6),("neighbors",24),("donors",8),("pool-cap",8192),("background",512),("lime-samples",500),
                  ("top-k",5),("sample-seed",101)):
         p.add_argument("--"+f,type=int,default=v)
     p.add_argument("--model-seeds",type=int,nargs="+",default=[42,43,44,45,46])
     p.add_argument("--lime-seeds",type=int,nargs="+",default=[42,43,44])
     a=p.parse_args()
-    if (min(a.per_class,a.neighbors,a.pool_cap,a.background,a.lime_samples,a.top_k)<1 or a.sample_seed<0
+    if (min(a.per_class,a.neighbors,a.donors,a.pool_cap,a.background,a.lime_samples,a.top_k)<1 or a.sample_seed<0
             or any(len(set(v))!=len(v) or len(v)<2 for v in (a.model_seeds,a.lime_seeds))):
         p.error("Need positive sizes and at least two distinct seeds on each axis")
     if a.out.exists():
