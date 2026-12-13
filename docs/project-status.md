@@ -25,9 +25,9 @@
 ## Kiểm chứng lịch sử và môi trường local
 
 - Môi trường hiện tại dùng [Docker CPU trên máy local](local-runtime.md). Bốn workflow train/test/Kaggle cũ đã được gỡ khỏi cây mã nguồn.
-- NSL-KDD: [tái lập CPU độc lập seed 42](results/core-nsl-hosted-cpu.md) và lượt local bổ sung trong [biên bản Core local](results/core-local-cpu.md); test FPR 8,44%, macro-F1 mới 0,62549. Full suite hiện tại: **172 test đạt**.
+- NSL-KDD: [tái lập CPU độc lập seed 42](results/core-nsl-hosted-cpu.md) và lượt local bổ sung trong [biên bản Core local](results/core-local-cpu.md); test FPR 8,44%, macro-F1 mới 0,62549. Full suite hiện tại: **175 test đạt**.
 - CICIDS-2017: lượt hosted ngày 12/12 dừng tải Kaggle ở HTTP 403; sau đó đã xác minh archive public pin và tái lập Core local từ đủ 8 CSV. Test FPR 1,037%, FNR 0,0086%; xem [biên bản local](results/core-local-cpu.md). Kết quả theo dòng, không thay holdout theo ngày.
 - SIMARGL: nguồn sensor SIMARGL2022 đã xác minh nhưng được giữ riêng; SIMARGL2021 public khác schema `LABEL`, còn source theo đề cương chưa có 35 lượt full hợp lệ. Giữ số nghiệm thu ở 70/105 cho tới khi chạy đúng nguồn/giao thức SIMARGL2021 được chấp nhận.
 - E2 downstream: receipt/hash được kiểm trước khi load model; `--retry-incomplete` giữ lại log/checkpoint dở và chỉ khởi chạy lại job sau khi manifest khớp.
 - E5/E6: hoàn thiện coverage theo tầng, lớp, seed; báo fidelity, stability, agreement, latency và lỗi, đối chiếu baseline. Không coi LIME hoặc attention là giải thích nhân quả.
-- Nghiệm thu: full suite **172 test đạt**; bundle di chuyển và review policy đã có kiểm tra trước đó. Còn 35 lượt E1 SIMARGL2021, hoàn thiện coverage E5/E6 đủ seed và viết/tổng hợp báo cáo khoa học; chưa nghiệm thu toàn bộ.
+- Nghiệm thu: full suite **175 test đạt**; bundle di chuyển và review policy đã có kiểm tra trước đó. Còn 35 lượt E1 SIMARGL2021, hoàn thiện coverage E5/E6 đủ seed và viết/tổng hợp báo cáo khoa học; chưa nghiệm thu toàn bộ.

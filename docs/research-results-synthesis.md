@@ -4,7 +4,7 @@
 
 ## Kết luận chính
 
-1. Pipeline hai tầng và Core CLI chạy được trên CPU local từ dữ liệu nguồn cho NSL-KDD và CICIDS-2017. Bộ kiểm phần mềm hiện tại đạt **172 test**. Demo mixed/clear, review flag, JSON/HTML và công bố quyết định trước XAI đã được kiểm.
+1. Pipeline hai tầng và Core CLI chạy được trên CPU local từ dữ liệu nguồn cho NSL-KDD và CICIDS-2017. Bộ kiểm phần mềm hiện tại đạt **175 test**. Demo mixed/clear, review flag, JSON/HTML và công bố quyết định trước XAI đã được kiểm.
 2. Ở các split theo dòng đã đo, Stage 1 đạt mục tiêu FPR 1% trên validation nhưng FPR test NSL tăng lên **8,44%**; CICIDS có **13/35** lượt vượt 1% ở test. CICIDS giữ ngày cho FNR cao, và chuyển nguồn 2017→2018 bỏ sót hầu hết Attack. Vì vậy validation không đủ dự báo khả năng tổng quát hóa.
 3. E2 cho thấy LightGBM attack-only đạt macro-F1 test cao nhất ở cả hai bộ trong ngân sách đã đo; TabNet+k-Means SMOTE có thể cải thiện một số lớp hiếm nhưng không thắng ổn định toàn bộ. E3 cũng không cho thấy hai tầng luôn hơn baseline một tầng.
 4. E5 có coverage một seed trên tất cả alert NSL/CICIDS; global XAI hiện có thêm trên toàn bộ hai test split seed 42. E6 cho thấy LIME chuẩn kém baseline hằng trung bình trên các tập lân cận thật đã chọn; không thể xem giải thích là nguyên nhân.
@@ -42,7 +42,7 @@ Benchmark async trên batch demo 4 dòng, ba lần mỗi chế độ: thời gia
 
 Đã train seed 42 từ đầu cho Core NSL-KDD và CICIDS-2017. Trên test, NSL macro-F1 hai tầng **0,62549**; CICIDS **0,55167**. Kết quả CICIDS là một lượt xác nhận Core theo split dòng, không cộng vào 35 lượt E1. Runtime Docker CPU và lệnh chạy ở [local-runtime.md](local-runtime.md); metrics, hash bundle/đầu vào, timing và global reports ở [core-local-cpu.md](results/core-local-cpu.md). Source/archive, model bundles, raw CSV và row-level outputs ở ngoài Git.
 
-E2 downstream nay kiểm receipt v2 và hash trước khi nạp model. `--retry-incomplete` chỉ di chuyển job chưa có receipt hoàn tất sau khi manifest khớp, giữ log/checkpoint cũ và bắt đầu lại cùng seed/ngân sách. Full suite: `scripts/local.sh run python -m pytest -q -p no:cacheprovider` → **172 passed**.
+E2 downstream nay kiểm receipt v2 và hash trước khi nạp model. `--retry-incomplete` chỉ di chuyển job chưa có receipt hoàn tất sau khi manifest khớp, giữ log/checkpoint cũ và bắt đầu lại cùng seed/ngân sách. Full suite: `scripts/local.sh run python -m pytest -q -p no:cacheprovider` → **175 passed** (33,15 giây, 4 warning từ SciPy/TabNet).
 
 ## Trạng thái nghiệm thu
 
