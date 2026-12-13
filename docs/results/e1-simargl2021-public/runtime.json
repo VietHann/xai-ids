@@ -1,0 +1,27 @@
+{
+  "git_revision": "cb73704610e686e54ca435a9afa4f88504ddaaf4",
+  "docker_image": "xai-ids:benchmark",
+  "docker_image_id": "sha256:a8da8ddb118d6c18bd2bb07c28dc324264404071e1ea11274b4dc98a4bb0b3f5",
+  "dockerfile_sha256": "d493eca2214130a4968b9b464cb0135a09bc5c5cfd26557008a6999dfec84d95",
+  "requirements_sha256": {
+    "requirements-core.txt": "28c259f33fd3949c0d829469dfd475921f64ce26723a471d0f7c3ab51c258aae",
+    "requirements-dev.txt": "5b49270ddf945ae086dbe082903120016d71df0dc50f58907c43e7e5149aafdc",
+    "requirements-benchmark.txt": "49d7176c22fc9790fb245f2a84edfc06534526ad3048355067508cf73590110b"
+  },
+  "base_image": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "benchmark_dependency": "tensorflow-cpu==2.16.2",
+  "container_limits": {
+    "cpus": 2,
+    "memory": "7g",
+    "network": "none"
+  },
+  "thread_limits": {
+    "OMP_NUM_THREADS": 2,
+    "OPENBLAS_NUM_THREADS": 2,
+    "MKL_NUM_THREADS": 2,
+    "LOKY_MAX_CPU_COUNT": 2,
+    "TF_NUM_INTRAOP_THREADS": 2,
+    "TF_NUM_INTEROP_THREADS": 1
+  },
+  "data_access": "Read-only source archive and prepared splits; writes only under /work outside the source tree"
+}

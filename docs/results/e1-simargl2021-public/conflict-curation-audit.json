@@ -1,0 +1,41 @@
+{
+  "dataset": "RoEduNet-SIMARGL2021 public v1",
+  "archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40",
+  "source_audit_sha256": "f599ebf841e8ecab2c20959578f84fadb573243b644a4cf62740ba6879dabf7b",
+  "member_cache_sha256": {
+    "dataset-part1.csv": "e79a15bc66703928dff7ef33bd778fda9250eaf14d27c2a4e6a4fef75560025e",
+    "dataset-part2.csv": "89b1e5c743e681f1062a1bcf152c7a3b397a1fa48bec39a09dc24aa8a81d9a05",
+    "dataset-part3.csv": "5d30df3e4afad9b400f96965434d02fa8ae476795ed6ac78c779476926bd6d80",
+    "dataset-part4.csv": "e643cac8e1962c5c37cd6a919c62c8eeaf08260a889da1b15fdbc9f59a1794d5"
+  },
+  "source_rows_audited": 40263811,
+  "pre_split_conflict_curation": {
+    "definition": "Feature-vector hash had more than one mapped public LABEL across all four archive parts.",
+    "conflicting_feature_hashes": 2773,
+    "unique_vector_label_pairs_in_conflict_groups": 5732,
+    "raw_source_rows_excluded": 6185346,
+    "fraction_of_archive_rows_excluded": 0.15362048068425516,
+    "excluded_rows_by_mapped_class": {
+      "Normal": 2254479,
+      "Denial of Service": 721368,
+      "Port Scanning": 3209499
+    },
+    "retained_source_rows": 34078465,
+    "retained_rows_by_mapped_class": {
+      "Normal": 31656691,
+      "Denial of Service": 2419633,
+      "Port Scanning": 2141
+    }
+  },
+  "post_curation_vector_protocol": {
+    "unique_vectors_retained": 1264245,
+    "row_frequency_weighting": "none; one retained vector contributes one observation irrespective of source-row multiplicity",
+    "split": "stratified 60/10/30 by unique vector; seed 42",
+    "split_counts": {
+      "train": 758546,
+      "val": 126425,
+      "test": 379274
+    }
+  },
+  "selection_note": "Conflict labels were inspected archive-wide before splitting to exclude the entire hash group. This is pre-split label-quality curation and makes the row-random split conditional on the curation; it is not an untouched raw-row holdout."
+}

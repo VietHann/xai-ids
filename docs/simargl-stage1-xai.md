@@ -1,5 +1,11 @@
 # SIMARGL public: TreeSHAP cho cảnh báo tầng 1
 
+**Cập nhật phạm vi:** trang này ghi pilot 18 alert trên strict holdout. Census
+E5 mới hơn giải thích toàn bộ alert qua gate của 5 seed trên split E1
+SIMARGL2021 public-LABEL nằm ở [báo cáo E5 SIMARGL](e5-simargl-public.md);
+census đó không thay strict holdout và không bổ sung DoS cho validation/test
+strict.
+
 Pilot E5/E6 **chỉ tầng 1** theo phạm vi SIMARGL. Giữ [LightGBM, tập test
 strict và ngưỡng baseline](simargl-forward-stage1.md). CLI train lại với
 cùng pipeline, đối chiếu dữ liệu, cấu hình, ngưỡng và toàn bộ báo cáo

@@ -1,0 +1,1369 @@
+{
+  "dataset": "CICIDS-2017",
+  "model": "lgbm",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "seed_count": 5,
+  "input_rows": 277776,
+  "explained_alerts": {
+    "BENIGN": {
+      "mean": 2617.4,
+      "support": 254587
+    },
+    "DoS/DDoS": {
+      "mean": 22018.4,
+      "support": 22019
+    },
+    "PortScan": {
+      "mean": 671,
+      "support": 671
+    },
+    "Brute Force": {
+      "mean": 212,
+      "support": 212
+    },
+    "Web Attack": {
+      "mean": 39.8,
+      "support": 41
+    },
+    "Bot": {
+      "mean": 235,
+      "support": 235
+    },
+    "Infiltration": {
+      "mean": 11,
+      "support": 11
+    }
+  },
+  "metrics": {
+    "fpr": {
+      "mean": 0.0102809648568073,
+      "sd": 0.00019187849223499287
+    },
+    "fnr": {
+      "mean": 7.762301091034542e-05,
+      "sd": 3.608003909328024e-05
+    },
+    "f1": {
+      "mean": 0.946540707464619,
+      "sd": 0.0009334731566525982
+    },
+    "roc_auc": {
+      "mean": 0.9999833979432703,
+      "sd": 5.941995828231575e-07
+    },
+    "average_precision": {
+      "mean": 0.999821118614496,
+      "sd": 4.658528736024766e-06
+    }
+  },
+  "tree_shap_ms_per_alert": {
+    "mean": 0.6421886507936705,
+    "sd": 0.04320283633322195
+  },
+  "max_additivity_error": 9.059419880941277e-14,
+  "stage1_xai": "TreeSHAP path-dependent, binary Attack raw margin, training tree cover",
+  "global_routed_alerts_by_true_class": {
+    "BENIGN": {
+      "routed_support": 2640,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "rank_seed42": 1,
+          "mean_abs_shap": {
+            "mean": 2.497540099515483,
+            "sd": 0.10912452018960672
+          },
+          "mean_signed_shap": {
+            "mean": 2.3017532120211475,
+            "sd": 0.10338423139971807
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "rank_seed42": 2,
+          "mean_abs_shap": {
+            "mean": 1.811573653724259,
+            "sd": 0.08467086400383937
+          },
+          "mean_signed_shap": {
+            "mean": 1.60257143366809,
+            "sd": 0.08168944004610704
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "rank_seed42": 3,
+          "mean_abs_shap": {
+            "mean": 1.8066520342635328,
+            "sd": 0.13765148194500176
+          },
+          "mean_signed_shap": {
+            "mean": 1.7000672737111988,
+            "sd": 0.14946653084231853
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "rank_seed42": 4,
+          "mean_abs_shap": {
+            "mean": 0.7361071089067474,
+            "sd": 0.06373281352928867
+          },
+          "mean_signed_shap": {
+            "mean": 0.2307189809077419,
+            "sd": 0.14184551764083855
+          }
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "rank_seed42": 5,
+          "mean_abs_shap": {
+            "mean": 0.8342636903965011,
+            "sd": 0.09967964948012936
+          },
+          "mean_signed_shap": {
+            "mean": 0.5125571037505714,
+            "sd": 0.11703352354462777
+          }
+        },
+        {
+          "feature": "Packet Length Std",
+          "rank_seed42": 6,
+          "mean_abs_shap": {
+            "mean": 0.6736533268399617,
+            "sd": 0.06981955949248876
+          },
+          "mean_signed_shap": {
+            "mean": 0.5641763876407561,
+            "sd": 0.09701661043856778
+          }
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "rank_seed42": 7,
+          "mean_abs_shap": {
+            "mean": 0.6696339219376376,
+            "sd": 0.04891948737207123
+          },
+          "mean_signed_shap": {
+            "mean": 0.4247920776375655,
+            "sd": 0.0628219807437021
+          }
+        },
+        {
+          "feature": "Packet Length Mean",
+          "rank_seed42": 8,
+          "mean_abs_shap": {
+            "mean": 0.47434390586526487,
+            "sd": 0.07637751046869307
+          },
+          "mean_signed_shap": {
+            "mean": 0.339692413402989,
+            "sd": 0.07313885491149706
+          }
+        },
+        {
+          "feature": "Average Packet Size",
+          "rank_seed42": 9,
+          "mean_abs_shap": {
+            "mean": 0.31236069276065775,
+            "sd": 0.03903047642560174
+          },
+          "mean_signed_shap": {
+            "mean": 0.07030444982581673,
+            "sd": 0.05396472646335564
+          }
+        },
+        {
+          "feature": "Max Packet Length",
+          "rank_seed42": 10,
+          "mean_abs_shap": {
+            "mean": 0.2650163721986529,
+            "sd": 0.039589107239746686
+          },
+          "mean_signed_shap": {
+            "mean": 0.1005878734635107,
+            "sd": 0.03703821542768256
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "rank_seed42": 11,
+          "mean_abs_shap": {
+            "mean": 0.22029465107976423,
+            "sd": 0.03165774341673008
+          },
+          "mean_signed_shap": {
+            "mean": -0.030733020495854697,
+            "sd": 0.10962120691906711
+          }
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "rank_seed42": 12,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Packet Length Variance",
+          "rank_seed42": 13,
+          "mean_abs_shap": {
+            "mean": 0.00247876006291429,
+            "sd": 0.0035989694498288266
+          },
+          "mean_signed_shap": {
+            "mean": -0.0021136089584758806,
+            "sd": 0.0030071712792728708
+          }
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "rank_seed42": 14,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "rank_seed42": 15,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        }
+      ]
+    },
+    "DoS/DDoS": {
+      "routed_support": 22018,
+      "ranking": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "rank_seed42": 1,
+          "mean_abs_shap": {
+            "mean": 6.193091903226981,
+            "sd": 0.13274402125785265
+          },
+          "mean_signed_shap": {
+            "mean": 6.1918014689773235,
+            "sd": 0.13254029356337999
+          }
+        },
+        {
+          "feature": "Packet Length Std",
+          "rank_seed42": 2,
+          "mean_abs_shap": {
+            "mean": 4.469520910447909,
+            "sd": 0.6224472636007988
+          },
+          "mean_signed_shap": {
+            "mean": 4.465127476651247,
+            "sd": 0.6215303159922716
+          }
+        },
+        {
+          "feature": "Destination Port",
+          "rank_seed42": 3,
+          "mean_abs_shap": {
+            "mean": 4.017276797773767,
+            "sd": 0.17824998402198797
+          },
+          "mean_signed_shap": {
+            "mean": 4.0172664130273095,
+            "sd": 0.1782366532757784
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "rank_seed42": 4,
+          "mean_abs_shap": {
+            "mean": 3.863063176210337,
+            "sd": 0.3864110115541238
+          },
+          "mean_signed_shap": {
+            "mean": 3.861570321636551,
+            "sd": 0.38690176657715364
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "rank_seed42": 5,
+          "mean_abs_shap": {
+            "mean": 3.4841668960583725,
+            "sd": 0.18238839872731502
+          },
+          "mean_signed_shap": {
+            "mean": 3.4840610765840516,
+            "sd": 0.1823723843444135
+          }
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "rank_seed42": 6,
+          "mean_abs_shap": {
+            "mean": 2.7201298912037686,
+            "sd": 0.5036080267233843
+          },
+          "mean_signed_shap": {
+            "mean": 2.7145891309473336,
+            "sd": 0.5040586206516452
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "rank_seed42": 7,
+          "mean_abs_shap": {
+            "mean": 2.0097610365311525,
+            "sd": 0.1521976487641354
+          },
+          "mean_signed_shap": {
+            "mean": 2.0061688388221497,
+            "sd": 0.1530016621138457
+          }
+        },
+        {
+          "feature": "Average Packet Size",
+          "rank_seed42": 8,
+          "mean_abs_shap": {
+            "mean": 0.407223709596576,
+            "sd": 0.1626192949665631
+          },
+          "mean_signed_shap": {
+            "mean": 0.40257294344009975,
+            "sd": 0.16640551964739783
+          }
+        },
+        {
+          "feature": "Max Packet Length",
+          "rank_seed42": 9,
+          "mean_abs_shap": {
+            "mean": 0.2211022142201995,
+            "sd": 0.1173474349057001
+          },
+          "mean_signed_shap": {
+            "mean": -0.12423476637216374,
+            "sd": 0.21230746744140608
+          }
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "rank_seed42": 10,
+          "mean_abs_shap": {
+            "mean": 0.23597517242895072,
+            "sd": 0.01906509591559843
+          },
+          "mean_signed_shap": {
+            "mean": -0.21777395965756466,
+            "sd": 0.015800926323122057
+          }
+        },
+        {
+          "feature": "Packet Length Mean",
+          "rank_seed42": 11,
+          "mean_abs_shap": {
+            "mean": 0.11359594258871065,
+            "sd": 0.024812356428061306
+          },
+          "mean_signed_shap": {
+            "mean": 0.07876839592490112,
+            "sd": 0.07015033867312614
+          }
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "rank_seed42": 12,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Packet Length Variance",
+          "rank_seed42": 13,
+          "mean_abs_shap": {
+            "mean": 0.0006609861741756944,
+            "sd": 0.0009907001803853978
+          },
+          "mean_signed_shap": {
+            "mean": 0.0006305617304431919,
+            "sd": 0.0009453473535781307
+          }
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "rank_seed42": 14,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "rank_seed42": 15,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        }
+      ]
+    },
+    "PortScan": {
+      "routed_support": 671,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "rank_seed42": 1,
+          "mean_abs_shap": {
+            "mean": 4.7059468335923205,
+            "sd": 0.22903313618731583
+          },
+          "mean_signed_shap": {
+            "mean": 4.7059468335923205,
+            "sd": 0.22903313618731583
+          }
+        },
+        {
+          "feature": "Packet Length Std",
+          "rank_seed42": 2,
+          "mean_abs_shap": {
+            "mean": 2.8854380765413157,
+            "sd": 0.14407739648148718
+          },
+          "mean_signed_shap": {
+            "mean": 2.883910444051515,
+            "sd": 0.14431587619254954
+          }
+        },
+        {
+          "feature": "Packet Length Mean",
+          "rank_seed42": 3,
+          "mean_abs_shap": {
+            "mean": 1.8287699302007268,
+            "sd": 0.22845763730535815
+          },
+          "mean_signed_shap": {
+            "mean": 1.827216483189219,
+            "sd": 0.22765555111934457
+          }
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "rank_seed42": 4,
+          "mean_abs_shap": {
+            "mean": 1.9518184136591574,
+            "sd": 0.13404400870276909
+          },
+          "mean_signed_shap": {
+            "mean": 1.9500545449012618,
+            "sd": 0.13412331039583542
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "rank_seed42": 5,
+          "mean_abs_shap": {
+            "mean": 1.51127965936878,
+            "sd": 0.1049921671718705
+          },
+          "mean_signed_shap": {
+            "mean": 1.5080728660258684,
+            "sd": 0.10544376585571194
+          }
+        },
+        {
+          "feature": "Destination Port",
+          "rank_seed42": 6,
+          "mean_abs_shap": {
+            "mean": 1.7097810935146007,
+            "sd": 0.1087857514301713
+          },
+          "mean_signed_shap": {
+            "mean": 1.6300038927324099,
+            "sd": 0.11421201631738317
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "rank_seed42": 7,
+          "mean_abs_shap": {
+            "mean": 1.5433304607491432,
+            "sd": 0.26725235735440134
+          },
+          "mean_signed_shap": {
+            "mean": 1.5433304607491432,
+            "sd": 0.26725235735440134
+          }
+        },
+        {
+          "feature": "Max Packet Length",
+          "rank_seed42": 8,
+          "mean_abs_shap": {
+            "mean": 0.591597155684209,
+            "sd": 0.09422100388322902
+          },
+          "mean_signed_shap": {
+            "mean": 0.5888781363051964,
+            "sd": 0.0936873826086366
+          }
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "rank_seed42": 9,
+          "mean_abs_shap": {
+            "mean": 0.75773900522255,
+            "sd": 0.13179617962432308
+          },
+          "mean_signed_shap": {
+            "mean": 0.7517625079595219,
+            "sd": 0.13388268288270833
+          }
+        },
+        {
+          "feature": "Average Packet Size",
+          "rank_seed42": 10,
+          "mean_abs_shap": {
+            "mean": 0.1937943571754766,
+            "sd": 0.08536957717316934
+          },
+          "mean_signed_shap": {
+            "mean": 0.15553546504375051,
+            "sd": 0.13166339708912053
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "rank_seed42": 11,
+          "mean_abs_shap": {
+            "mean": 0.10496035490403448,
+            "sd": 0.08809630337143026
+          },
+          "mean_signed_shap": {
+            "mean": 0.025148472040960875,
+            "sd": 0.13599207611160669
+          }
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "rank_seed42": 12,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Packet Length Variance",
+          "rank_seed42": 13,
+          "mean_abs_shap": {
+            "mean": 0.0024113949127600575,
+            "sd": 0.0034984993661189324
+          },
+          "mean_signed_shap": {
+            "mean": -0.0023956951679126766,
+            "sd": 0.0034711778103331758
+          }
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "rank_seed42": 14,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "rank_seed42": 15,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        }
+      ]
+    },
+    "Brute Force": {
+      "routed_support": 212,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "rank_seed42": 1,
+          "mean_abs_shap": {
+            "mean": 8.28579037416328,
+            "sd": 0.30521262191063375
+          },
+          "mean_signed_shap": {
+            "mean": 8.28579037416328,
+            "sd": 0.30521262191063375
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "rank_seed42": 2,
+          "mean_abs_shap": {
+            "mean": 3.3306273265786652,
+            "sd": 0.29473550677908317
+          },
+          "mean_signed_shap": {
+            "mean": 3.3306273265786652,
+            "sd": 0.29473550677908317
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "rank_seed42": 3,
+          "mean_abs_shap": {
+            "mean": 3.4432335693282434,
+            "sd": 0.31194206453414064
+          },
+          "mean_signed_shap": {
+            "mean": 3.4432335693282434,
+            "sd": 0.31194206453414064
+          }
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "rank_seed42": 4,
+          "mean_abs_shap": {
+            "mean": 1.8841120877863449,
+            "sd": 0.31580218993457354
+          },
+          "mean_signed_shap": {
+            "mean": 1.8776538359876933,
+            "sd": 0.314700926017707
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "rank_seed42": 5,
+          "mean_abs_shap": {
+            "mean": 1.302908346610543,
+            "sd": 0.11430889026026685
+          },
+          "mean_signed_shap": {
+            "mean": 1.163850331943298,
+            "sd": 0.11658163518838367
+          }
+        },
+        {
+          "feature": "Max Packet Length",
+          "rank_seed42": 6,
+          "mean_abs_shap": {
+            "mean": 0.6947205984262884,
+            "sd": 0.11506965346141525
+          },
+          "mean_signed_shap": {
+            "mean": 0.6944692431215833,
+            "sd": 0.1153775956784417
+          }
+        },
+        {
+          "feature": "Packet Length Std",
+          "rank_seed42": 7,
+          "mean_abs_shap": {
+            "mean": 0.5416935377227154,
+            "sd": 0.14848169451412976
+          },
+          "mean_signed_shap": {
+            "mean": 0.5414798779217842,
+            "sd": 0.14881923949127956
+          }
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "rank_seed42": 8,
+          "mean_abs_shap": {
+            "mean": 0.662896383290474,
+            "sd": 0.17990729623082005
+          },
+          "mean_signed_shap": {
+            "mean": 0.6507651359793044,
+            "sd": 0.18207544430776246
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "rank_seed42": 9,
+          "mean_abs_shap": {
+            "mean": 0.45415973336600324,
+            "sd": 0.13704392162335574
+          },
+          "mean_signed_shap": {
+            "mean": 0.3872634415744458,
+            "sd": 0.2122035587639153
+          }
+        },
+        {
+          "feature": "Packet Length Mean",
+          "rank_seed42": 10,
+          "mean_abs_shap": {
+            "mean": 0.1420288985723163,
+            "sd": 0.11118727186063355
+          },
+          "mean_signed_shap": {
+            "mean": 0.13760793286793502,
+            "sd": 0.11397907796184673
+          }
+        },
+        {
+          "feature": "Average Packet Size",
+          "rank_seed42": 11,
+          "mean_abs_shap": {
+            "mean": 0.08938295394153281,
+            "sd": 0.03562693110076236
+          },
+          "mean_signed_shap": {
+            "mean": 0.007978102866708608,
+            "sd": 0.08544787003523069
+          }
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "rank_seed42": 12,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Packet Length Variance",
+          "rank_seed42": 13,
+          "mean_abs_shap": {
+            "mean": 0.010299677112193727,
+            "sd": 0.019984892031158694
+          },
+          "mean_signed_shap": {
+            "mean": -0.009796878240619153,
+            "sd": 0.019088549405977782
+          }
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "rank_seed42": 14,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "rank_seed42": 15,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        }
+      ]
+    },
+    "Web Attack": {
+      "routed_support": 40,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "rank_seed42": 1,
+          "mean_abs_shap": {
+            "mean": 5.176576994554523,
+            "sd": 0.23820503267973483
+          },
+          "mean_signed_shap": {
+            "mean": 5.176576994554523,
+            "sd": 0.23820503267973483
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "rank_seed42": 2,
+          "mean_abs_shap": {
+            "mean": 3.658556826805687,
+            "sd": 0.4545037265511719
+          },
+          "mean_signed_shap": {
+            "mean": 3.56512387563675,
+            "sd": 0.4558676736769526
+          }
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "rank_seed42": 3,
+          "mean_abs_shap": {
+            "mean": 2.930281053406575,
+            "sd": 0.09677595277933891
+          },
+          "mean_signed_shap": {
+            "mean": 2.7878180169165545,
+            "sd": 0.10581197845316152
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "rank_seed42": 4,
+          "mean_abs_shap": {
+            "mean": 2.140760156575977,
+            "sd": 0.2246698530422285
+          },
+          "mean_signed_shap": {
+            "mean": 2.140760156575977,
+            "sd": 0.2246698530422285
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "rank_seed42": 5,
+          "mean_abs_shap": {
+            "mean": 1.711328142134517,
+            "sd": 0.09812062186202396
+          },
+          "mean_signed_shap": {
+            "mean": 1.2701043416056792,
+            "sd": 0.13962805517377824
+          }
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "rank_seed42": 6,
+          "mean_abs_shap": {
+            "mean": 1.2227481493166816,
+            "sd": 0.11557744508831737
+          },
+          "mean_signed_shap": {
+            "mean": -0.8870267762984018,
+            "sd": 0.11571349698369038
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "rank_seed42": 7,
+          "mean_abs_shap": {
+            "mean": 1.5243262497932295,
+            "sd": 0.23199555340417702
+          },
+          "mean_signed_shap": {
+            "mean": 1.4924738338816208,
+            "sd": 0.24730993575132895
+          }
+        },
+        {
+          "feature": "Packet Length Std",
+          "rank_seed42": 8,
+          "mean_abs_shap": {
+            "mean": 0.6906239221788374,
+            "sd": 0.09588156771518308
+          },
+          "mean_signed_shap": {
+            "mean": 0.5597645937037286,
+            "sd": 0.12449867687410958
+          }
+        },
+        {
+          "feature": "Average Packet Size",
+          "rank_seed42": 9,
+          "mean_abs_shap": {
+            "mean": 0.5573505291432568,
+            "sd": 0.11940172596930326
+          },
+          "mean_signed_shap": {
+            "mean": 0.4746414422630946,
+            "sd": 0.09807026340895306
+          }
+        },
+        {
+          "feature": "Packet Length Mean",
+          "rank_seed42": 10,
+          "mean_abs_shap": {
+            "mean": 0.38768685638225014,
+            "sd": 0.07602799201632572
+          },
+          "mean_signed_shap": {
+            "mean": 0.34357554426307063,
+            "sd": 0.07883872847571877
+          }
+        },
+        {
+          "feature": "Max Packet Length",
+          "rank_seed42": 11,
+          "mean_abs_shap": {
+            "mean": 0.28886476393405347,
+            "sd": 0.04584427656116293
+          },
+          "mean_signed_shap": {
+            "mean": 0.13756393046772902,
+            "sd": 0.09921721319771545
+          }
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "rank_seed42": 12,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Packet Length Variance",
+          "rank_seed42": 13,
+          "mean_abs_shap": {
+            "mean": 0.0016275797289660953,
+            "sd": 0.0027895115956729413
+          },
+          "mean_signed_shap": {
+            "mean": 0.0009823084122431423,
+            "sd": 0.0018958175154115185
+          }
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "rank_seed42": 14,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "rank_seed42": 15,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        }
+      ]
+    },
+    "Bot": {
+      "routed_support": 235,
+      "ranking": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "rank_seed42": 1,
+          "mean_abs_shap": {
+            "mean": 5.065930578517309,
+            "sd": 0.15291383512388598
+          },
+          "mean_signed_shap": {
+            "mean": 5.065930578517309,
+            "sd": 0.15291383512388598
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "rank_seed42": 2,
+          "mean_abs_shap": {
+            "mean": 3.6424541635088485,
+            "sd": 0.23630443777067298
+          },
+          "mean_signed_shap": {
+            "mean": 3.6421379409936536,
+            "sd": 0.23656574201962363
+          }
+        },
+        {
+          "feature": "Destination Port",
+          "rank_seed42": 3,
+          "mean_abs_shap": {
+            "mean": 2.7135732726868085,
+            "sd": 0.15263459663541226
+          },
+          "mean_signed_shap": {
+            "mean": 2.700307975547723,
+            "sd": 0.15679007304004466
+          }
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "rank_seed42": 4,
+          "mean_abs_shap": {
+            "mean": 1.8828417054837463,
+            "sd": 0.15134775344541596
+          },
+          "mean_signed_shap": {
+            "mean": 1.8715026068125051,
+            "sd": 0.14848656188107545
+          }
+        },
+        {
+          "feature": "Average Packet Size",
+          "rank_seed42": 5,
+          "mean_abs_shap": {
+            "mean": 1.6525801031055423,
+            "sd": 0.06998950448335485
+          },
+          "mean_signed_shap": {
+            "mean": 1.6516093118192507,
+            "sd": 0.07107575814700212
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "rank_seed42": 6,
+          "mean_abs_shap": {
+            "mean": 1.3349355447155378,
+            "sd": 0.05528788575986693
+          },
+          "mean_signed_shap": {
+            "mean": 1.3349355447155378,
+            "sd": 0.05528788575986693
+          }
+        },
+        {
+          "feature": "Packet Length Std",
+          "rank_seed42": 7,
+          "mean_abs_shap": {
+            "mean": 0.6073474511814715,
+            "sd": 0.12817504202896873
+          },
+          "mean_signed_shap": {
+            "mean": 0.5980555977266624,
+            "sd": 0.12258951687019884
+          }
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "rank_seed42": 8,
+          "mean_abs_shap": {
+            "mean": 0.7474834698542078,
+            "sd": 0.1401310454872979
+          },
+          "mean_signed_shap": {
+            "mean": 0.7407732592789787,
+            "sd": 0.1371983176540472
+          }
+        },
+        {
+          "feature": "Max Packet Length",
+          "rank_seed42": 9,
+          "mean_abs_shap": {
+            "mean": 0.2849913069632453,
+            "sd": 0.06716634342180149
+          },
+          "mean_signed_shap": {
+            "mean": 0.26979476289759724,
+            "sd": 0.06594586385341615
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "rank_seed42": 10,
+          "mean_abs_shap": {
+            "mean": 0.1956888768623063,
+            "sd": 0.028612632148827494
+          },
+          "mean_signed_shap": {
+            "mean": 0.01860646902455848,
+            "sd": 0.11105539253717099
+          }
+        },
+        {
+          "feature": "Packet Length Mean",
+          "rank_seed42": 11,
+          "mean_abs_shap": {
+            "mean": 0.06346299630314096,
+            "sd": 0.02329202138574047
+          },
+          "mean_signed_shap": {
+            "mean": -0.014447789055344766,
+            "sd": 0.05941039960789234
+          }
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "rank_seed42": 12,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Packet Length Variance",
+          "rank_seed42": 13,
+          "mean_abs_shap": {
+            "mean": 0.0016357176689203445,
+            "sd": 0.0022511828848787484
+          },
+          "mean_signed_shap": {
+            "mean": -0.0016100230533789045,
+            "sd": 0.0022133587639059735
+          }
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "rank_seed42": 14,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "rank_seed42": 15,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        }
+      ]
+    },
+    "Infiltration": {
+      "routed_support": 11,
+      "ranking": [
+        {
+          "feature": "Destination Port",
+          "rank_seed42": 1,
+          "mean_abs_shap": {
+            "mean": 5.965892815811701,
+            "sd": 0.322412860856523
+          },
+          "mean_signed_shap": {
+            "mean": 5.965892815811701,
+            "sd": 0.322412860856523
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "rank_seed42": 2,
+          "mean_abs_shap": {
+            "mean": 2.6980861612917693,
+            "sd": 0.11428898259000048
+          },
+          "mean_signed_shap": {
+            "mean": 2.6980861612917693,
+            "sd": 0.11428898259000048
+          }
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "rank_seed42": 3,
+          "mean_abs_shap": {
+            "mean": 2.6990387201428545,
+            "sd": 0.25040008279541
+          },
+          "mean_signed_shap": {
+            "mean": 2.5944146545283537,
+            "sd": 0.2787946835785781
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "rank_seed42": 4,
+          "mean_abs_shap": {
+            "mean": 2.239151758476477,
+            "sd": 0.19451549084258582
+          },
+          "mean_signed_shap": {
+            "mean": 2.239151758476477,
+            "sd": 0.19451549084258582
+          }
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "rank_seed42": 5,
+          "mean_abs_shap": {
+            "mean": 1.06441620776435,
+            "sd": 0.17038242562963082
+          },
+          "mean_signed_shap": {
+            "mean": 0.2976378652580034,
+            "sd": 0.21568692268332537
+          }
+        },
+        {
+          "feature": "Average Packet Size",
+          "rank_seed42": 6,
+          "mean_abs_shap": {
+            "mean": 0.6954372524498247,
+            "sd": 0.13511276244371193
+          },
+          "mean_signed_shap": {
+            "mean": 0.6875114579485394,
+            "sd": 0.12850202576838307
+          }
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "rank_seed42": 7,
+          "mean_abs_shap": {
+            "mean": 0.7737878554410864,
+            "sd": 0.16901700718815174
+          },
+          "mean_signed_shap": {
+            "mean": 0.6508769827193188,
+            "sd": 0.2478009163719379
+          }
+        },
+        {
+          "feature": "Packet Length Std",
+          "rank_seed42": 8,
+          "mean_abs_shap": {
+            "mean": 0.5809036447109224,
+            "sd": 0.1122019782376837
+          },
+          "mean_signed_shap": {
+            "mean": 0.4907786504881437,
+            "sd": 0.11781317648896826
+          }
+        },
+        {
+          "feature": "Max Packet Length",
+          "rank_seed42": 9,
+          "mean_abs_shap": {
+            "mean": 0.5716972665679182,
+            "sd": 0.22429139131007214
+          },
+          "mean_signed_shap": {
+            "mean": 0.543400519611184,
+            "sd": 0.24253561899297482
+          }
+        },
+        {
+          "feature": "Packet Length Mean",
+          "rank_seed42": 10,
+          "mean_abs_shap": {
+            "mean": 0.11228302167153609,
+            "sd": 0.053892204699476864
+          },
+          "mean_signed_shap": {
+            "mean": 0.10172672775904157,
+            "sd": 0.06814140441557688
+          }
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "rank_seed42": 11,
+          "mean_abs_shap": {
+            "mean": 0.25450192134992006,
+            "sd": 0.1262664868759469
+          },
+          "mean_signed_shap": {
+            "mean": 0.18570953237276522,
+            "sd": 0.09141363379458321
+          }
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "rank_seed42": 12,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Packet Length Variance",
+          "rank_seed42": 13,
+          "mean_abs_shap": {
+            "mean": 0.00034273852845070186,
+            "sd": 0.0005264111653608155
+          },
+          "mean_signed_shap": {
+            "mean": 4.894030898443166e-06,
+            "sd": 0.00014882224216851295
+          }
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "rank_seed42": 14,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        {
+          "feature": "Subflow Fwd Bytes",
+          "rank_seed42": 15,
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "manifest_sha256": "3a2cec136eb25ca582ee0a3b75e98094aa8a668da380af157bf65f42dd44ec02"
+}
