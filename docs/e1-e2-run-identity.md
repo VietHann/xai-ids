@@ -30,17 +30,22 @@ CSV hay dữ liệu được gắn nhãn đúng độc lập.
   [audit E3](results/e3-matched/audit.json) và hash E6 khi đọc bảng xác
   suất. Lối vào Core vẫn đọc bundle lịch sử nguyên vẹn từ manifest của
   bundle. Cả hai đường đều dừng khi file hoặc hash cần dùng bị thiếu.
-- **Lượt cũ hoặc dang dở:** giữ nguyên thư mục gốc. Không tự thêm hash
-  để “hợp thức hóa” kết quả cũ, không tự xóa hay ghi đè lượt có log/model
-  nhưng chưa có marker. Dùng một `--out` mới để tái lập theo recipe đã
-  khóa; chỉ dùng chung input prepared nếu đúng nguồn và schema. Một
-  output cũ khác code, một thư mục không rỗng thiếu manifest, hoặc một
-  job đã tồn tại mà thiếu marker hợp lệ sẽ bị từ chối. Chỉ chạy một
-  launcher trên mỗi output. Nếu xác minh thất bại, E2 không thay
-  `summary.json`; báo cáo đã tồn tại từ trước không phải bằng chứng lần
-  kiểm mới thành công. E1 cũng không xuất bảng một phần nếu có job lỗi.
+- **E2 tiếp tục sau gián đoạn:** chạy lại lệnh E2 với đúng output, dữ
+  liệu, seed và cấu hình, thêm `--retry-incomplete`. Sau khi xác minh
+  manifest, runner chuyển thư mục chưa có `complete.json` vào
+  `<dataset>/<model>/.incomplete/<seed>-<id>/job`, giữ mọi log và
+  checkpoint ở đó. Lượt mới bắt đầu lại từ đầu với cùng seed và ngân
+  sách huấn luyện. Runner tái sử dụng lượt đã hoàn thành nếu receipt
+  v2 vẫn xác minh được. Linux/macOS giữ khóa riêng cho từng thư mục
+  output cho tới khi launcher và tiến trình train đã kết thúc.
+- **Artifact lịch sử:** thư mục không rỗng thiếu manifest, manifest
+  khác dữ liệu hoặc recipe và receipt cũ hoặc lỗi đều cần một `--out`
+  mới. Phiên bản launcher ngay trước tính năng retry vẫn được nhận nếu
+  chỉ fingerprint của launcher khác và tất cả file recipe còn lại
+  giống hệt. Khi xác minh thất bại, runner giữ nguyên bằng chứng cũ và
+  `summary.json`. E1 cũng giữ nguyên báo cáo đã có khi một lượt lỗi.
   Các đường dẫn output do matrix quản lý từ chối symlink và file không
-  thông thường; không cho phép job trỏ sang thư mục output khác.
+  thông thường.
 - Receipt/hash ở đây **không phải chữ ký số**. Dùng model, pickle, manifest
   và thư mục output từ nguồn tin cậy, không chỉnh trong khi chạy. Các phép
   kiểm này không thay đổi mô hình, cách chia split, ngân sách thực nghiệm

@@ -1,12 +1,15 @@
 """E2 Stage 2 oracle: matched upper limits on TabNet optimizer updates."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
+import fcntl
 import json
 import math
 import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 import numpy as np
 
@@ -49,6 +52,13 @@ def jsonify(p, value, root=None):
 
 SOURCES = ("e2_budget_matrix.py", "experiment_identity.py", "stage2.py", "All_models.py",
            "prep_utils.py", "tabnet_model.py", "threshold_audit.py")
+PRIOR_LAUNCHER_SHA256 = "651567ee26b5c8c18588cbdc76c640f0786838a6b63423b3d63dd15f524be12f"
+
+
+def matching_recipe(recorded, current):
+    # Recovery changes scheduling only. Retain the prior receipt binding when
+    # every other recipe file and every input/configuration still matches.
+    return recorded == current or recorded == {**current, "e2_budget_matrix.py": PRIOR_LAUNCHER_SHA256}
 
 
 def bound_inputs(code, out, ds, folder, model, sample, seed, plan, expected_rows, threads):
@@ -60,13 +70,14 @@ def bound_inputs(code, out, ds, folder, model, sample, seed, plan, expected_rows
     suite = manifest["datasets"][ds]
     hashes = {f:file_sha256(folder/f) for f in ARTIFACTS}
     code_hashes = {f:file_sha256(code/f) for f in SOURCES}
+    recorded_code = manifest.get("code_sha256",code_hashes)
     if (suite["data_sha256"] != hashes or suite["tabnet_budget"] != plan
             or suite["attack_rows" if sample=="none" else "balanced_rows"] != expected_rows
             or seed not in manifest.get("seeds", suite.get("seeds", []))
             or manifest.get("cpu_threads_per_worker",threads) != threads
-            or manifest.get("code_sha256",code_hashes) != code_hashes):
+            or not matching_recipe(recorded_code,code_hashes)):
         raise ValueError("E2 inputs or requested job do not match the trusted experiment manifest")
-    return {"manifest_sha256":file_sha256(out/"manifest.json"), "data_sha256":hashes, "code_sha256":code_hashes,
+    return {"manifest_sha256":file_sha256(out/"manifest.json"), "data_sha256":hashes, "code_sha256":recorded_code,
             "dataset":ds,"canonical_dataset":meta["dataset"],"classes":meta["class_names"],
             "model":model,"sampler":sample,"seed":seed,"threads":threads,"device":"cpu","all_classes":False,
             "expected_rows":expected_rows,"original_rows":suite["attack_rows"],
@@ -131,7 +142,31 @@ def verified_record(raw, bound, root):
     return record
 
 
-def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, threads):
+@contextmanager
+def launcher_lock(out):
+    """Hold one lock for the matrix and any surviving training subprocesses."""
+    fd = os.open(controlled(out,out), os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError("E2 output already has an active launcher or training worker") from exc
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def archive_incomplete(out,job):
+    archive=controlled(out,job.parent/".incomplete")
+    archive.mkdir(exist_ok=True)
+    attempt=Path(tempfile.mkdtemp(prefix=f"{job.name}-",dir=archive))
+    saved=attempt/"job"
+    job.rename(saved)
+    print(f"Preserved incomplete job at {saved}; restarting {job.name} from the start.",flush=True)
+
+
+def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, threads,
+               *, retry_incomplete=False, lock_fd=None):
     bound = bound_inputs(code,out,ds,folder,model,sample,seed,plan,expected_rows,threads)
     run_name = f"{model}_{sample}"
     job = out / ds / run_name / f"seed{seed}"
@@ -144,8 +179,10 @@ def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, 
         if stored.get("binding") != bound or verified_record(raw,bound,out) != stored:
             raise ValueError("Resume refused: E2 marker, inputs, settings or run artifacts differ")
         return stored
-    # An interrupted run or a concurrent writer does not become a valid receipt.
-    # Refuse to overwrite even an unmarked legacy job.
+    if retry_incomplete and job.exists():
+        if lock_fd is None:
+            raise ValueError("Retrying an incomplete E2 job requires the exclusive launcher lock")
+        archive_incomplete(out,job)
     job.mkdir(parents=True, exist_ok=False)
     argv = [sys.executable, str(code / "stage2.py"), "--data-dir", str(folder.resolve()), "--output-dir",
             str(job.resolve()), "--model", model, "--resample", sample, "--seeds", str(seed), "--quiet", "--device", "cpu"]
@@ -154,8 +191,9 @@ def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, 
         argv += ["--max-epochs", str(budget["epochs"]), "--patience", str(budget["patience_epochs"])]
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), OPENBLAS_NUM_THREADS=str(threads),
                MKL_NUM_THREADS=str(threads), LOKY_MAX_CPU_COUNT=str(threads))
-    with (job / "run.log").open("w") as log:
-        subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, env=env, check=True)
+    with (job / "run.log").open("x") as log:
+        inherited = (lock_fd,) if lock_fd is not None else ()
+        subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, env=env, check=True, pass_fds=inherited)
     if bound_inputs(code,out,ds,folder,model,sample,seed,plan,expected_rows,threads) != bound:
         raise ValueError("Experiment inputs changed during execution; no completion marker")
     record = verified_record(raw,bound,out)
@@ -163,21 +201,8 @@ def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, 
     return record
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--nsl-kdd", type=Path, required=True)
-    p.add_argument("--cicids-2017", type=Path, required=True)
-    p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44, 45, 46])
-    p.add_argument("--step-cap", type=int, default=1600)
-    p.add_argument("--workers", type=int, default=3)
-    p.add_argument("--threads-per-worker", type=int, default=2)
-    args = p.parse_args()
-    if args.workers < 1 or args.threads_per_worker < 1 or len(set(args.seeds)) != len(args.seeds):
-        p.error("Workers/threads must be positive and seeds must be unique")
+def matrix_plan(args,out):
     src = Path(__file__).resolve().parent
-    out = args.out.absolute()
-    controlled(out,out)
     datasets = {"nsl-kdd":args.nsl_kdd,"cicids-2017":args.cicids_2017}
     manifest = {"step_cap":args.step_cap,"seeds":args.seeds,"batch_size":BATCH,
                 "cpu_threads_per_worker":args.threads_per_worker,"datasets":{},
@@ -192,7 +217,7 @@ def main():
         with (folder/"Y_train.pkl").open("rb") as f:
             y=np.asarray(pickle.load(f))
         if y.ndim != 1 or not np.issubdtype(y.dtype,np.integer) or set(np.unique(y)) != set(range(len(names))):
-            p.error(f"Training labels disagree with metadata for {ds}")
+            raise ValueError(f"Training labels disagree with metadata for {ds}")
         counts=np.array([(y == i).sum() for i in range(len(names)) if i != normal])
         before, after=int(counts.sum()), int(len(counts)*counts.max())
         plan=epoch_plan(before,after,args.step_cap)
@@ -203,18 +228,24 @@ def main():
                 queue.append((src, out, ds, folder, model, sample, seed, plan,
                               before if sample=="none" else after, args.threads_per_worker))
     manifest["planned_runs"]=len(queue)
-    out.mkdir(parents=True,exist_ok=True)
+    return manifest,queue
+
+
+def run_matrix(args,out,manifest,queue,lock_fd):
     target=controlled(out,out/"manifest.json")
-    if target.exists() and json.loads(target.read_text())!=manifest:
-        p.error("Resume refused: data, code or experiment settings differ")
-    if not target.exists():
+    if target.exists():
+        recorded=json.loads(target.read_text(encoding="utf-8"))
+        code=recorded.get("code_sha256")
+        if not matching_recipe(code,manifest["code_sha256"]) or recorded!={**manifest,"code_sha256":code}:
+            raise ValueError("Resume refused: data, code or experiment settings differ")
+    else:
         if any(out.iterdir()):
-            p.error("Refusing a nonempty output without its experiment manifest.")
+            raise ValueError("Refusing a nonempty output without its experiment manifest.")
         jsonify(target,manifest,out)
     print(json.dumps({d:x["tabnet_budget"] for d,x in manifest["datasets"].items()}),flush=True)
     result, failures=[],[]
     with ThreadPoolExecutor(max_workers=args.workers) as jobs:
-        pending={jobs.submit(launch_run,*q):q for q in queue}
+        pending={jobs.submit(launch_run,*q,retry_incomplete=args.retry_incomplete,lock_fd=lock_fd):q for q in queue}
         for j in as_completed(pending):
             q=pending[j]
             try:
@@ -230,6 +261,30 @@ def main():
     if failures or len(result)!=len(queue):
         raise SystemExit(f"E2 matrix incomplete: {len(failures)} failed. No summary written or replaced.")
     jsonify(out/"summary.json",{"runs":sorted_result,"failures":failures,"planned_runs":len(queue)},out)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--nsl-kdd", type=Path, required=True)
+    p.add_argument("--cicids-2017", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44, 45, 46])
+    p.add_argument("--step-cap", type=int, default=1600)
+    p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--threads-per-worker", type=int, default=2)
+    p.add_argument("--retry-incomplete", action="store_true",
+                   help="Preserve unfinished job directories and restart only those jobs in a validated matrix")
+    args = p.parse_args()
+    if args.workers < 1 or args.threads_per_worker < 1 or len(set(args.seeds)) != len(args.seeds):
+        p.error("Workers/threads must be positive and seeds must be unique")
+    out = args.out.absolute()
+    try:
+        manifest,queue=matrix_plan(args,out)
+        controlled(out,out).mkdir(parents=True,exist_ok=True)
+        with launcher_lock(out) as lock_fd:
+            run_matrix(args,out,manifest,queue,lock_fd)
+    except (OSError, ValueError) as exc:
+        p.error(str(exc))
 
 
 if __name__ == "__main__":
