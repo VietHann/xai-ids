@@ -1,5 +1,10 @@
 # E5: kiểm mọi cảnh báo KDDTest+ ở seed 42
 
+Kết quả ban đầu ở trang này được giữ làm hồ sơ seed 42. Phép full census
+đã mở rộng đủ seed 42–46; xem [bảng E5 NSL-KDD đa seed](e5-nsl-full-multiseed.md)
+để đối chiếu 56.960 alert và độ biến thiên LIME/Stage 2. E5 full CICIDS
+hiện vẫn chỉ seed 42.
+
 Giữ bundle tin cậy từ [Core NSL](core-nsl-reproduce.md), ngưỡng xác định
 trên validation, và dùng toàn bộ **22.544 dòng KDDTest+** (không lấy mẫu).
 Đối chiếu hash file chuẩn, chuẩn bị và model, cùng quyết định gate đã lưu.
@@ -53,5 +58,7 @@ surrogate giải thích sát. R² trung vị thấp dù không thiếu báo cáo
 dùng LIME như bằng chứng nguyên nhân. Phần không qua gate gồm cả mẫu mà
 IDS bỏ sót. Các nhóm trong
 [JSON tổng hợp](results/e5-nsl-full.json) là nhãn do TabNet dự đoán, không
-phải nhãn thật hoặc support lớp. Chỉ xác nhận E5 trên full NSL seed 42;
-E6 đa seed và E5 full ở CICIDS/SIMARGL chưa được đánh dấu hoàn tất.
+phải nhãn thật hoặc support lớp. Kết quả mới hơn gồm [E5 NSL 5 seed](e5-nsl-full-multiseed.md),
+[E5 CICIDS seed 42 receipt cũ](e5-cicids-full.md) · [báo cáo CICIDS 5 seed](e5-cicids-full-multiseed.md)
+và [TreeSHAP Stage 1 SIMARGL public-LABEL đủ 5 seed](e5-simargl-public.md).
+Các lượt bổ sung không làm E6 hoàn tất.
