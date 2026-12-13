@@ -22,7 +22,7 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 | P4 / E1: chọn Stage 1 | **105/105 lượt ma trận tính toán đã hoàn tất** (3 nguồn × 7 model × 5 seed) | [35 lượt NSL](e1-nsl-full.md); [35 lượt CICIDS](e1-cic-uncapped.md); [35 lượt SIMARGL2021 public-LABEL](simargl-public-e1-full.md); [SIMARGL2022 sensor, báo riêng](simargl2022-sensor-source.md) | SIMARGL public v1 dùng `LABEL`, khác sensor `ALERT`; 6.185.346 dòng thuộc nhóm nhãn mâu thuẫn bị loại sau khi curation xét nhãn toàn archive trước split. Metric là unweighted trên vector duy nhất; split ngẫu nhiên theo vector không phải raw-row hoặc capture holdout. Strict test chỉ 39 vector Attack mới, không có DoS ở validation/test. |
 | P4 / E2–E4: đối sánh và review | Đã kiểm trong phạm vi NSL/CICIDS theo dòng; chuyển nguồn chưa đạt | [E2](e2-matched-results.md), [E3 theo ngân sách](e3-matched-results.md) và [E3 mặc định vs theo ngân sách](e3-native-vs-matched.md), [E4](e4-review-flag.md) và [quét ngưỡng](p4-threshold-audit.md) | Cờ review không hủy alert; kiểm tải review và recall trên nguồn mới. CICIDS chia dòng không thay cho split theo ngày/capture. |
 | P5 / E5: giải thích cảnh báo | Đã mở rộng, chưa bao phủ yêu cầu đầy đủ | [NSL full census 5 seed, 56.960 alert](e5-nsl-full-multiseed.md); [CICIDS full census 5 seed, 129.023 alert](e5-cicids-full-multiseed.md); [TreeSHAP Stage 1 toàn test NSL/CICIDS 5 seed](e5-stage1-multiseed.md); [SIMARGL public](e5-simargl-public.md) TreeSHAP census 5 seed; [global XAI NSL/CIC seed 42](results/core-local-cpu.md) | E5 full dùng lại split đã dùng trong E1, chưa có capture độc lập; LIME fidelity và per-class nhỏ còn yếu. Đã kiểm [LIME tầng 1 tùy chọn NSL](nsl-stage1-lime.md) và [KernelSHAP tầng 2 offline](nsl-stage2-kernelshap.md) trên mẫu. Không coi coverage là bằng chứng fidelity hoặc nhân quả. |
-| P6 / E6: chất lượng giải thích | Có thêm kiểm tra nhiều seed trên NSL/CICIDS; chưa nghiệm thu đầy đủ | [LIME trên hàng xóm thật, 5 seed mô hình](e6-real-neighbors.md); [NSL 20](e6-explanation-quality.md), [CICIDS 28](e6-cicids-pilot.md), [SIMARGL 18](simargl-stage1-xai.md) cảnh báo chọn có chủ đích | Đánh giá nhiều seed mô hình, theo từng loại với support, kiểm nhiễu/đối chứng giữ cấu trúc, độ ổn định, top features đối chiếu tài liệu và thời gian; không suy ra nhân quả. |
+| P6 / E6: chất lượng giải thích | Có phép đo mở rộng theo nhãn và 5 model seed trên NSL/CICIDS; chưa nghiệm thu đầy đủ | [LIME trên hàng xóm thật](e6-real-neighbors.md): 150 NSL + 191 CICIDS alert anchor, 30/lớp tối đa (Infiltration 11), năm model seed; [pilot NSL 20](e6-explanation-quality.md), [CICIDS 28](e6-cicids-pilot.md), [SIMARGL 18](simargl-stage1-xai.md) cảnh báo chọn có chủ đích | Mở rộng kiểm chứng theo perturbation hợp lệ/giữ cấu trúc và các phương pháp/tầng còn thiếu; đối chiếu feature theo tài liệu, stability và runtime. Hàng xóm validation có thể tái sử dụng; chưa có E6 SIMARGL hoặc review SOC. Không suy ra nhân quả. |
 | Core: train và detect-and-explain | **Đã chạy lại local trên NSL/CICIDS CPU, chưa phải gói triển khai** | [Train, demo, benchmark, global XAI và hash](results/core-local-cpu.md); [Core NSL](core-nsl-reproduce.md); [Core CICIDS](core-cicids-reproduce.md) | 1 seed mỗi bộ xác nhận đường chạy, không thêm vào ma trận. Cờ E4 và bundle đã kiểm trước đó. Chưa có raw SIMARGL, SLA độ trễ hay tích hợp live. |
 | P7 mở rộng | Tùy chọn | CICIDS 15 nhãn và UNSW-NB15 nằm ngoài đường găng hiện tại | Không mở rộng trước khi chốt kiểm chứng chính. |
 | P8 viết báo cáo | Có bằng chứng để viết; bản luận văn ngoài phạm vi checklist | Trang này và [ma trận đề án](experiment-plan.md) | Tách phương pháp, kết quả âm tính, giới hạn và những thứ chưa kiểm. |
@@ -82,9 +82,10 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
   Audit độc lập tái tính điểm cắt từ validation cho từng bundle; bật/tắt
   trên cùng model không đổi nhãn, điểm hay ID cảnh báo. Giữ đánh giá hiệu
   quả ưu tiên xem lại trên capture mới là một việc riêng.
-- **E6:** ở hai split đang đo, LIME chuẩn có MAE xác suất trên các mẫu
-  validation lân cận cao hơn mốc giữ nguyên xác suất tại alert khi lấy
-  trung bình từng seed mô hình (5/5 ở mỗi bộ). Không lấy độ khớp trên
-  nhiễu tổng hợp làm bằng chứng đủ; diễn giải theo số mẫu từng nhóm và
-  giới hạn tái sử dụng hàng xóm. Chưa có kết quả tương đương cho SIMARGL.
+- **E6:** mẫu mở rộng có 150 NSL/191 CICIDS anchor, năm model seed.
+  Aggregate MAE của LIME chuẩn cao hơn đối chứng hằng ở cả hai bộ; grouped
+  LIME NSL cũng cao hơn đối chứng nhẹ. CICIDS LIME chuẩn bất lợi ở 5/5
+  model seed; NSL có min–max seed cắt qua 0, và một số lớp hiếm có lợi thế
+  dương. Không lấy độ khớp trên nhiễu tổng hợp làm bằng chứng đủ; nêu support
+  và giới hạn tái sử dụng hàng xóm. Chưa có kết quả tương đương cho SIMARGL.
   Để phát lại đúng mã băm trong kết quả, dùng [commit E6 gốc](https://github.com/VietHann/xai-ids/tree/da49c13cd230eae747f2b463d8d7734b3d4eeb83).
