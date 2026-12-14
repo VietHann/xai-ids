@@ -461,6 +461,50 @@ def draw_e5(e5_classes, out):
     plt.close(fig)
 
 
+def e6_donor_tables(paths, out):
+    """Export a separately sampled, fingerprint-checked E6 donor stress audit."""
+    from threshold_audit import file_sha256
+
+    expected_seeds = sorted(SEEDS)
+    expected_sources = {
+        name: file_sha256(Path(__file__).resolve().parent / name)
+        for name in ("e6_real_neighbors.py", "e6_explanation_audit.py", "e3_matched_fpr.py",
+                     "e5_explain_alerts.py", "threshold_audit.py", "All_models.py", "tabnet_model.py")
+    }
+    metrics = ("donor_top_abs_change", "donor_random_abs_change", "donor_paired_abs_delta",
+               "donor_top_directed_drop", "donor_random_directed_drop")
+    rows = []
+    for dataset, path in paths.items():
+        report = json.loads(path.read_text())
+        if (report.get("dataset") != dataset or report.get("schema_version") != 2
+                or report.get("model_seeds") != expected_seeds
+                or report.get("donors_per_anchor") != 8
+                or report.get("source_files_sha256") != expected_sources
+                or report.get("stage2_artifact_source") != "per-seed Core bundle with verified bundle manifest"):
+            raise ValueError(f"E6 donor audit provenance mismatch: {dataset}")
+        anchors = sum(row["sampled"] for row in report["anchor_strata"].values())
+        if anchors != report.get("anchors") or report.get("lime_seeds") != [42, 43, 44]:
+            raise ValueError(f"E6 donor audit coverage mismatch: {dataset}")
+        for method in report["models"][str(expected_seeds[0])]["methods"]:
+            for seed in expected_seeds:
+                model = report["models"][str(seed)]["methods"].get(method)
+                if model is None:
+                    raise ValueError(f"E6 donor method missing: {dataset}/{seed}/{method}")
+                for metric in metrics:
+                    summary = model["overall"].get(metric, {})
+                    if summary.get("n") != anchors or not np.isfinite(summary.get("mean", np.nan)):
+                        raise ValueError(f"E6 donor metric coverage mismatch: {dataset}/{seed}/{method}/{metric}")
+                    rows.append({"dataset": dataset, "method": method, "seed": seed,
+                                 "anchors": anchors, "metric": metric, "value": summary["mean"]})
+    detail = pd.DataFrame(rows)
+    detail.to_csv(out / "e6-donor-stress-per-seed.csv", index=False)
+    overall = (detail.groupby(["dataset", "method", "anchors", "metric"], as_index=False)["value"]
+               .agg(mean_across_model_seeds="mean", sample_sd_across_model_seeds="std",
+                    min_model_seed_mean="min", max_model_seed_mean="max"))
+    overall.to_csv(out / "e6-donor-stress-summary.csv", index=False)
+    return overall
+
+
 def draw_e6(e6_overall, out):
     plt, _ = plotting()
     rows = e6_overall[e6_overall.metric.isin(["mae", "constant_mae"])]
@@ -551,6 +595,32 @@ def draw_e6_stage1(overall, classes, out):
     plt.close(fig)
 
 
+def draw_e6_donor(overall, out):
+    plt, _ = plotting()
+    rows = overall[overall.metric.isin(("donor_top_abs_change", "donor_random_abs_change"))]
+    groups = list(rows[["dataset", "method"]].drop_duplicates().itertuples(index=False, name=None))
+    x = np.arange(len(groups))
+    fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
+    width = .34
+    for i, metric in enumerate(("donor_top_abs_change", "donor_random_abs_change")):
+        values, errors = [], []
+        for dataset, method in groups:
+            row = rows[(rows.dataset == dataset) & (rows.method == method) &
+                       (rows.metric == metric)].iloc[0]
+            values.append(row.mean_across_model_seeds)
+            errors.append(row.sample_sd_across_model_seeds)
+        ax.bar(x + (i - .5) * width, values, width, yerr=errors, capsize=3,
+               label="LIME top features" if metric == "donor_top_abs_change" else "Random feature groups")
+    ax.set_xticks(x, [f"{dataset}\n{method}" for dataset, method in groups])
+    ax.set_ylabel("Mean absolute target probability change")
+    ax.set_ylim(bottom=0)
+    ax.legend()
+    ax.grid(axis="y", alpha=.25)
+    ax.set_title("E6 · donor-substitution stress test · mean ± SD across model seeds")
+    fig.savefig(out / "e6-donor-stress.png", dpi=170)
+    plt.close(fig)
+
+
 def draw_confusions(confusion, out):
     plt, PercentFormatter = plotting()
     for dataset, data in confusion.groupby("dataset"):
@@ -579,6 +649,8 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--e6-stage1-nsl", type=Path)
     p.add_argument("--e6-stage1-cicids", type=Path)
+    p.add_argument("--e6-donor-nsl", type=Path)
+    p.add_argument("--e6-donor-cicids", type=Path)
     a = p.parse_args()
     if a.out.resolve().is_relative_to(a.archive.resolve()):
         p.error("Use a separate output directory for generated reports")
@@ -597,6 +669,13 @@ def main():
         e6_stage1_overall, e6_stage1_classes = e6_stage1_tables(
             a.archive, {"nsl-kdd": a.e6_stage1_nsl, "cicids-2017": a.e6_stage1_cicids}, a.out)
         draw_e6_stage1(e6_stage1_overall, e6_stage1_classes, a.out)
+    donor_supplied = (a.e6_donor_nsl, a.e6_donor_cicids)
+    if any(donor_supplied) and not all(donor_supplied):
+        p.error("Provide both --e6-donor-nsl and --e6-donor-cicids")
+    if all(donor_supplied):
+        donor_overall = e6_donor_tables(
+            {"nsl-kdd": a.e6_donor_nsl, "cicids-2017": a.e6_donor_cicids}, a.out)
+        draw_e6_donor(donor_overall, a.out)
 
 
 if __name__ == "__main__":
