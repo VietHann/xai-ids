@@ -11,6 +11,17 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
+plt.rcParams["svg.hashsalt"] = "xai-ids-p0-current-v2"
+
+
+def save_figure(fig, path: Path, dpi: int = 220):
+    metadata = None
+    if path.suffix == ".svg":
+        metadata = {"Date": None}
+    elif path.suffix == ".pdf":
+        metadata = {"CreationDate": None, "ModDate": None}
+    fig.savefig(path, dpi=dpi, bbox_inches="tight", metadata=metadata)
+
 
 def rows(path: Path):
     with path.open(newline="", encoding="utf-8") as f:
@@ -37,7 +48,7 @@ def plot_macro_f1(results: Path, out: Path):
     fig.suptitle("P0 current prepared-v2 baseline")
     out.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "svg", "pdf"):
-        fig.savefig(out / f"macro-f1-test.{ext}", dpi=220, bbox_inches="tight")
+        save_figure(fig, out / f"macro-f1-test.{ext}")
     plt.close(fig)
 
 
@@ -76,7 +87,7 @@ def plot_confusions(results: Path, out: Path):
         fig.suptitle(f"{labels[dataset]}: row-normalized test confusion matrix, mean over 5 seeds")
         fig.colorbar(image, ax=axes, shrink=0.78, label="Fraction of true class")
         for ext in ("png", "svg", "pdf"):
-            fig.savefig(out / f"confusion-test-{dataset}.{ext}", dpi=220, bbox_inches="tight")
+            save_figure(fig, out / f"confusion-test-{dataset}.{ext}")
         plt.close(fig)
 
 
