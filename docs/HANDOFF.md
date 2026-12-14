@@ -8,6 +8,8 @@
 
 Đề tài: **nghiên cứu và ứng dụng XAI để diễn giải cảnh báo phát hiện xâm nhập mạng**. Căn cứ: [5 tài liệu bàn giao trên Drive](https://drive.google.com/drive/folders/1bTspNqiLci3KY_Z7Oadvy24GxE_OU78N?usp=sharing), [ma trận yêu cầu](experiment-plan.md) và [checklist nghiệm thu](acceptance-checklist.md). Bài báo tham khảo và bảng trung bình của bên bàn giao không phải kết quả mới của repo. Checklist và các runbook ghi theo từng thời điểm; khi gặp dòng “chưa chạy”, đối chiếu bản kết quả cuối được liên kết dưới đây.
 
+Kết luận nghiên cứu có cấu trúc RQ1–RQ5 nằm trong [báo cáo kết quả cuối hiện có](final-research-report.md); đây là báo cáo kỹ thuật dựa trên bằng chứng repo, chưa phải bản luận văn đã nghiệm thu.
+
 1. **Chuẩn bị:** kiểm schema/nhãn, giữ tập train/validation/test riêng; chỉ fit scaler và encoder trên train. NSL giữ test chính thức (Normal + 4 nhóm Attack); CICIDS2017 dùng 7 nhóm kể cả BENIGN. Không SMOTE trước khi chia dữ liệu.
 2. **Tầng 1:** LightGBM chấm xác suất Attack; chọn ngưỡng trên validation theo ngân sách FPR, đóng băng trước test. Mục tiêu **1% trên validation** trong các thực nghiệm này không phải SLA trên capture mới. FPR = FP / số Normal; FNR = FN / số Attack.
 3. **Tầng 2:** chỉ học trên những dòng **thật sự là Attack** của tập train; k-Means SMOTE chỉ áp dụng khi train. Khi suy luận, chỉ dòng qua cổng mới vào TabNet để gán dạng Attack. Đánh giá *oracle* E2 biết trước dòng là Attack; đánh giá *end-to-end* E3 tính cả lỗi cổng và sai loại. Một tấn công bị cổng cho qua như Normal sẽ không có giải thích cảnh báo ở tầng 2.

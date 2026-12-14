@@ -1,0 +1,61 @@
+# Báo cáo kết quả nghiên cứu XAI-IDS
+
+**Ngày chốt bằng chứng: 14/12/2026.** Đây là báo cáo tổng hợp từ các lần chạy và artifact đã kiểm trong repository. Báo cáo kết luận trong đúng phạm vi dữ liệu/split được chạy; không xem đây là nghiệm thu chính thức hay bằng chứng triển khai production.
+
+## Tóm tắt
+
+Repository có một pipeline IDS hai tầng chạy được trên CPU local cho NSL-KDD và CICIDS-2017, có cấu hình SIMARGL2021 public-LABEL cho Stage 1, báo cáo JSON/HTML và XAI tùy chọn. Ma trận Stage 1 E1 hoàn tất 105/105 lượt theo scope đã chốt. Các thí nghiệm cho thấy ngưỡng FPR 1% trên validation không bảo đảm mức tương tự trên test hoặc nguồn/capture khác. E2/E3 không chứng minh kiến trúc hai tầng hoặc k-Means SMOTE tốt hơn một baseline LightGBM một tầng trong toàn cục. E5 giải thích toàn bộ alert Stage 2 của NSL/CICIDS trong các split đã dùng; E6 cho kết quả fidelity trái chiều, phần lớn không vượt baseline đơn giản. Vì vậy kết luận phù hợp là **pipeline và phần lớn thí nghiệm nội bộ đã được triển khai, nhưng hiệu quả tổng quát hóa và chất lượng giải thích chưa được chứng minh đủ để nghiệm thu toàn đề án**.
+
+## Trả lời câu hỏi nghiên cứu
+
+| Câu hỏi | Bằng chứng hiện có | Kết luận trong phạm vi đã đo |
+|---|---|---|
+| **RQ1. Hai tầng có giảm bỏ sót tấn công hiếm so với mô hình một tầng không?** | E3 so sánh trên cùng split/seed: macro-F1 hai tầng + TabNet là **0,6188 NSL** và **0,5283 CICIDS**; hai tầng + LightGBM attack-only là **0,6753** và **0,6000**. LightGBM một tầng đạt **0,7106** và **0,6447**. Gate giữ FNR test NSL **17,619%**; lỗi gate không thể được Stage 2 khôi phục. | **Chưa chứng minh được lợi ích tổng thể của hai tầng.** Một số recall lớp hiếm có thể cao ở Stage 2 oracle, nhưng mẫu bị gate bỏ sót và support nhỏ làm hạn chế kết luận end-to-end. Không tuyên bố hai tầng vượt trội. |
+| **RQ2. k-Means SMOTE có cải thiện TabNet so với không resample/SMOTE không?** | E2: TabNet+k-Means macro-F1 là **0,5882 ± 0,0721 NSL** và **0,6676 ± 0,0418 CICIDS**; TabNet+SMOTE CICIDS đạt **0,7410 ± 0,0780**. NSL U2R recall tăng lên **56,72%** với k-Means SMOTE so với 34,33% không resample, nhưng support test chỉ 67. LightGBM attack-only đạt macro-F1 **0,7000 NSL / 0,9815 CICIDS**. | **Không có cải thiện ổn định trên toàn bộ lớp/bộ dữ liệu.** Có tín hiệu trên một lớp hiếm NSL, nhưng kết quả tổng thể và cấu hình CICIDS không ủng hộ việc chọn k-Means SMOTE như phương án thắng chung. |
+| **RQ3. Mọi alert có được giải thích đủ nhanh để analyst dùng không?** | E5 census Stage 2: **56.960** alert NSL và **129.023** alert CICIDS qua 5 seed, có TreeSHAP, TabNet masks và LIME. TreeSHAP Stage 1 chạy census alert qua gate trên cả ba nguồn E1. Core có JSON/HTML, review flag và XAI nền; benchmark CPU demo lặp đo detect-only chậm khoảng **17%** khi XAI đồng thời. | **Đã chứng minh khả năng tạo explanation offline trong phạm vi đo**, chưa chứng minh “đủ nhanh cho SOC/production”. SIMARGL chưa có Stage 2 census; benchmark tải dùng dữ liệu demo lặp, không phải lưu lượng hoặc SLA thực tế. |
+| **RQ4. SHAP, LIME và masks faithful, ổn định và đồng thuận đến đâu?** | TreeSHAP vượt kiểm additivity trên tập đã đo. E6 real-neighbor Stage 1: LIME vượt baseline hằng ở NSL (**MAE 0,2436 vs 0,4002**) nhưng kém ở CICIDS (**0,6304 vs 0,2123**) và SIMARGL (**0,449 vs 0,097**). E6 Stage 2 LIME chuẩn kém baseline aggregate ở NSL/CICIDS. Donor stress test có lợi thế top-5 nhỏ nhưng có thể tạo flow không hợp lệ. | **Chưa có phương pháp nào được chứng minh đáng tin cậy đồng đều.** Additivity chỉ xác nhận phép cộng attribution, không xác nhận fidelity hoặc nguyên nhân. Các phép đo hiện tại là cục bộ, dùng split đã xem và chưa có perturbation đủ bảo toàn cấu trúc mạng. |
+| **RQ5. Đặc trưng nổi bật có khớp Tables 10–12 của XAI-IDS (2024) không?** | So tên top-5 cho thấy overlap **3/5** ở ba lớp SIMARGL, **1–4/5** theo lớp CICIDS và **0–3/5** theo lớp NSL. | **Chỉ có đối chiếu mô tả, chưa tái lập trực tiếp bảng bài báo.** Bài gốc không khóa rõ model/aggregation; repo đang so các phương pháp, mục tiêu và tập mẫu khác nhau. Không kết luận tương đồng phương pháp luận từ overlap tên. |
+
+## Kết quả hệ thống và benchmark
+
+### Stage 1 và chuyển nguồn
+
+E1 hoàn tất **105/105 lượt** (7 mô hình × 5 seed × NSL-KDD, CICIDS-2017, SIMARGL2021 public v1). Trên NSL, mọi mô hình có FPR test cao hơn 1%; LightGBM seed summary có FPR **8,44%** và FNR **17,62%**. Trên CICIDS chia theo dòng, **13/35** lượt vượt 1% FPR test dù tất cả đạt mục tiêu validation; LightGBM trung bình FPR **1,0281%**, FNR **0,0078%**. Kết quả này cho thấy ràng buộc validation không chuyển nguyên vẹn sang test.
+
+SIMARGL E1 dùng public v1 `LABEL` theo quyết định giữ SIMARGL2021 trong mẫu số; SIMARGL2022 `ALERT` được báo riêng. SIMARGL2021 random-vector split cho LightGBM FPR **0,8707%**, FNR **0,0034%**, nhưng strict temporal holdout chỉ có 39 vector Attack mới, toàn Port Scanning; LightGBM bỏ sót 30/39. Không có DoS trong strict validation/test, nên đây không phải kiểm chứng chuyển capture đủ lớp.
+
+### Stage 2 và end-to-end
+
+E2 có 40 lượt (5 seed × 4 cấu hình × NSL/CICIDS). Kết quả oracle của LightGBM attack-only cao hơn TabNet trong macro-F1 trên cả hai bộ. TabNet resampling có thay đổi theo lớp/seed và fallback được ghi lại; recall cao ở Infiltration CICIDS đi cùng support chỉ 11 mẫu.
+
+E3 có 40 báo cáo cấu hình/dataset/seed. LightGBM một tầng có macro-F1 cao nhất trong các đối chứng nêu ở đây; hai tầng vẫn hữu ích để tách quyết định phát hiện và gán loại, nhưng chưa có bằng chứng rằng cấu trúc này tăng hiệu năng tổng thể. CICIDS E2/E3 chia theo dòng, không phải giữ ngày/capture. Kết quả theo ngân sách và mặc định được báo riêng, không chọn ngưỡng trên test.
+
+### XAI và hiệu năng
+
+E5 đã tạo explanation census trong phạm vi nêu ở RQ3. Chất lượng surrogate LIME trên alert toàn tập còn yếu và biến động: LIME p50 R² trung bình seed **0,2414 ± 0,2174 NSL** và **0,2060 ± 0,0450 CICIDS**. Những chỉ số này không thay thế fidelity trên dữ liệu thật. TabNet masks là trọng số chú ý không dấu, không phải đóng góp nhân quả.
+
+Core chạy từ dữ liệu nguồn cho NSL/CICIDS, đóng gói transform/model/metadata, nhận CSV đặc trưng và xuất JSON/HTML. Chưa nhận PCAP hay lưu lượng live. XAI worker nền đã kiểm parity quyết định và trạng thái job; latency demo không phải SLA. Resume hiện ở ranh giới stage, chưa khôi phục giữa epoch TabNet.
+
+## Chất lượng bằng chứng và giới hạn
+
+- **P0 cũ chưa được xác minh.** Không tìm thấy logs per-seed, split receipts hoặc provenance đủ cho ma trận single-stage 7 × 5 × 3. Notebook Random Forest bàn giao có leakage trước split và output không nhất quán; xem [audit P0](p0-evidence-audit.md). E3 chỉ cung cấp hai baseline một tầng thay thế trên NSL/CICIDS, không khôi phục P0.
+- Không có capture độc lập mới được kiểm đủ cả Normal và Attack để xác nhận tổng quát hóa. Các split theo dòng và capture đã dùng không thay thế tập xác nhận chưa xem.
+- E6 chưa có perturbation bảo toàn đầy đủ ràng buộc flow và chưa có đánh giá của chuyên gia SOC. Chưa có E6 Stage 2 SIMARGL.
+- Chưa có tích hợp live, throughput trên traffic thực, hoặc SLA nghiệm thu.
+- SIMARGL public-LABEL có curation dựa trên nhãn toàn archive trước split; metric unweighted trên vector duy nhất. Không gộp kết quả này với sensor SIMARGL2022 `ALERT`.
+- Test phần mềm là bằng chứng của code, không phải chất lượng mô hình. Full suite đã ghi nhận **227 passed**, 4 warning; kết quả nghiên cứu phải được đọc từ bảng/receipt tương ứng.
+
+## Kết luận và điều kiện nghiệm thu
+
+> Kết quả hiện tại xác nhận một prototype nghiên cứu hai tầng có XAI chạy được và có thí nghiệm nhiều seed trên các split được định nghĩa. Nó **không** xác nhận hai tầng tốt hơn mô hình một tầng, không xác nhận ngưỡng FPR/FNR chuyển tốt sang ngày/capture khác, và không chứng minh explanation là nguyên nhân hoặc đủ tin cậy cho analyst. Bằng chứng mạnh nhất hiện có là khả năng tái lập pipeline nội bộ, kết quả benchmark đã lưu receipt, và một số phép kiểm XAI có giới hạn rõ.
+
+Để nâng thành bộ hồ sơ nghiệm thu, cần: (1) thu hồi P0 run logs hoặc chốt rõ P0 lịch sử không thể tái lập; (2) có capture độc lập, đủ Normal và Attack, với nhãn/provenance đã xác minh; (3) khóa phép đo E6 bảo toàn cấu trúc và đánh giá analyst/SOC; (4) chạy performance trên workload thực và xác định SLA cùng bên nghiệm thu. Các điểm này là điều kiện bằng chứng bên ngoài; không được đánh dấu đạt bằng cách chạy lại trên test đã xem hoặc diễn đạt mạnh hơn kết quả.
+
+## Tài liệu và artifact chi tiết
+
+- [Tổng hợp số liệu đầy đủ theo E1–E6](research-results-synthesis.md)
+- [Checklist nghiệm thu và thứ tự việc còn lại](acceptance-checklist.md)
+- [E1 SIMARGL2021 public-LABEL và giới hạn](simargl-public-e1-full.md)
+- [E2 oracle](e2-matched-results.md) · [E3 end-to-end](e3-matched-results.md) · [E4 review](e4-review-flag.md)
+- [E5 explanation census](e5-alert-explanations.md) · [E6 real-neighbor](e6-real-neighbors.md)
+- [P0 artifact audit](p0-evidence-audit.md) · [Core local benchmark](results/core-local-cpu.md)

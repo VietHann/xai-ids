@@ -2,6 +2,8 @@
 
 **Mốc bằng chứng: 14/12/2026. Trạng thái: bản tổng hợp kết quả hiện có, chưa nghiệm thu toàn bộ đề án.** Tài liệu nguồn, protocol và số liệu từng phép vẫn là căn cứ gốc; trang này giúp đọc nhanh kết quả và điều kiện còn mở. Không gộp pilot, ma trận full, holdout theo ngày và chuyển nguồn thành một loại bằng chứng.
 
+Bản kết luận theo RQ1–RQ5 và điều kiện nghiệm thu được gom thành [báo cáo kết quả cuối hiện có](final-research-report.md).
+
 ## Kết luận chính
 
 1. Pipeline hai tầng và Core CLI chạy được trên CPU local từ dữ liệu nguồn cho NSL-KDD và CICIDS-2017. Full software suite hiện tại đạt **227 test** (42,30 giây, 4 warning SciPy/TabNet). Demo mixed/clear, review flag, JSON/HTML và công bố quyết định trước XAI đã được kiểm. Core có tùy chọn detached worker; benchmark tải lặp ghi nhận response quyết định sớm hơn nhưng detect-only chậm khoảng 17% khi XAI chạy đồng thời. Core `train --resume` kiểm hash/receipt và tái sử dụng stage đã hoàn thành; resume giữa epoch TabNet chưa hỗ trợ.
