@@ -36,6 +36,8 @@ E6_STAGE1_SIMARGL_SOURCES = {
     "e6_stage1_simargl_refit.py", "tabnet_model.py", "threshold_audit.py",
 }
 E6_STAGE1_RECORDED_SOURCE_HASHES = {
+    "e5_explain_alerts.py": ("fa59381844cb94fbb8514bb896a9893acd9da285a1788d0a1706e04325edc70b",
+                             "e5_explain_alerts-2657a68.py"),
     "e6_stage1_real_neighbors.py": ("6e795b63e96f21c87fe5587505b1c4be40d86e19352d53d1ea4f84362088e9b3",
                                     "e6_stage1_real_neighbors-37f40bf.py"),
     "e6_explanation_audit.py": ("a19b0956d1f54133511a6e454438089b8ef735b66c5666cd5473bd175d7b692f",

@@ -263,6 +263,8 @@ def main():
     p.add_argument("--out-json", type=Path, required=True)
     p.add_argument("--out-html", type=Path, required=True)
     p.add_argument("--detections-json", type=Path, help="Publish decisions before generating XAI")
+    p.add_argument("--job-status-json", type=Path,
+                   help="Update a durable Core XAI job receipt after decisions and explanations are written")
     review = p.add_mutually_exclusive_group()
     review.add_argument("--review-cutoff", type=float, help="Manual research cutoff; not a fitted Core policy")
     review.add_argument("--review-policy", type=Path, help="Frozen, validation-fitted Core review policy")
@@ -274,13 +276,16 @@ def main():
     p.add_argument("--background-rows", type=int, default=512)
     a = p.parse_args()
     started = perf_counter()
-    outputs = {path.resolve() for path in (a.out_json, a.out_html, a.detections_json) if path is not None}
+    outputs = {path.resolve() for path in (a.out_json, a.out_html, a.detections_json, a.job_status_json)
+               if path is not None}
     if (a.max_explained is not None and a.max_explained < 0) or a.html_alert_limit < 0 or min(
         a.top_k, a.lime_samples, a.background_rows
-    ) < 1 or len(outputs) != (3 if a.detections_json else 2):
+    ) < 1 or len(outputs) != 2 + bool(a.detections_json) + bool(a.job_status_json):
         p.error("Invalid explanation limits or output paths")
     if a.input_csv.resolve() in outputs:
         p.error("Output must not overwrite the input CSV")
+    if a.job_status_json and not a.detections_json:
+        p.error("--job-status-json requires --detections-json")
     if a.nsl_transform_spec is not None and (
         a.dataset != "nsl-kdd" or a.nsl_transform_spec.resolve() in outputs
     ):
@@ -361,6 +366,10 @@ def main():
     times["detection_ready_ms"] = (perf_counter() - started) * 1000
     if a.detections_json:
         write_json(a.detections_json, {**report, "report_phase": "detections"})
+        if a.job_status_json:
+            from core_job import update_job, utc_now
+            update_job(a.job_status_json, phase="explanations", detections_ready_at=utc_now(),
+                       detections_sha256=file_sha256(a.detections_json), detection_counts=report["counts"])
     xai_started = perf_counter()
     if count:
         # This file is from the same validated prepared artifact set; never load outside pickles.
@@ -378,6 +387,11 @@ def main():
     report["counts"]["explained"] = count
     write_json(a.out_json, report)
     atomic_write(a.out_html, render_html(report, a.html_alert_limit))
+    if a.job_status_json:
+        from core_job import update_job, utc_now
+        update_job(a.job_status_json, state="completed", phase="completed", completed_at=utc_now(),
+                   report_json_sha256=file_sha256(a.out_json), report_html_sha256=file_sha256(a.out_html),
+                   final_counts=report["counts"])
     print(json.dumps({"counts":report["counts"],"timings_ms":times},allow_nan=False))
 
 

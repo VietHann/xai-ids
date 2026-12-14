@@ -80,6 +80,17 @@ Report verifier đã nhận receipt SIMARGL cùng receipt NSL/CICIDS và xuất 
 | TreeSHAP latency | 2,42 ± 0,34 ms/anchor |
 | Tối đa sai số cộng TreeSHAP | 5,42 × 10⁻¹⁴ |
 
+| Lớp thật (30 anchor/lớp) | MAE LIME | MAE baseline | Lợi thế baseline − LIME |
+|---|---:|---:|---:|
+| Normal (false alerts) | 0,1636 ± 0,0058 | 0,1304 ± 0,0071 | −0,0332 ± 0,0093 |
+| Denial of Service | 0,6512 ± 0,1639 | 0,000015 ± 0,000010 | −0,6512 ± 0,1639 |
+| Port Scanning | 0,5333 ± 0,1325 | 0,1613 ± 0,0137 | −0,3720 ± 0,1366 |
+
+Độ lệch chuẩn trong cả hai bảng là sample SD giữa năm model seed, không phải
+khoảng tin cậy. Sai số lớn tập trung ở neighbor của DoS và Port Scanning; LIME
+đôi khi xấp xỉ được chính phân bố perturbation nhưng không tái tạo được điểm
+model trên các neighbor thật.
+
 Lợi thế âm ở cả năm model seed (từng seed từ −0,2595 đến −0,4651): với protocol
 này, LIME xấp xỉ xác suất trên 24 neighbor thật kém đối chứng hằng tại anchor.
 R² nội bộ chỉ đo fit trên perturbation tổng hợp và không mâu thuẫn với fidelity

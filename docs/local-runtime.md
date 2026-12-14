@@ -24,6 +24,17 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python Framework/e1_matrix.py -
 
 `.local/` được Git bỏ qua. Container dùng UID/GID của người chạy và tắt mạng khi test hoặc chạy nghiên cứu. Wrapper mặc định 2 CPU và 7 GiB bộ nhớ. Có thể chỉnh `XAI_THREADS` và `XAI_MEMORY` theo tài nguyên Docker. Nếu gọi CLI với `--threads`, đặt giá trị tương ứng với wrapper. Trên Kiri hiện tại, chạy một job train tại một thời điểm và dùng `--workers 1 --threads-per-worker 2` khi phải chạy mới E2. Giữ batch size và ngân sách cập nhật đã định nghĩa trong protocol.
 
+## Detect trước, giải thích nền
+
+Với Core `detect-and-explain`, `--async-xai` chạy phần giải thích trong container nền và trả quyền điều khiển sau khi file quyết định được ghi. Lệnh cần cả `--detections-json` và `--job-status-json`, với các output mới nằm dưới `/work`. JSON trạng thái ghi fingerprint bundle/input, container, thời điểm phát hiện, hash output và trạng thái cuối. Theo dõi hoặc dừng job bằng:
+
+```sh
+scripts/local.sh xai-status /work/my-run/job.json
+scripts/local.sh xai-stop /work/my-run/job.json
+```
+
+`xai-status` tự đánh dấu `interrupted` nếu worker đã thoát mà receipt chưa có trạng thái kết thúc. `xai-stop` yêu cầu hủy container còn chạy. Lệnh detect đồng bộ vẫn dùng được như trước.
+
 ## Kiểm nguồn và chạy demo NSL-KDD
 
 Trang UNB xác định hai file tập đầy đủ và ghi rằng nguồn tải trực tiếp đã dừng. Script dùng bản mirror ghim theo commit, ưu tiên file gốc đã có và xác minh SHA-256 của cả hai file theo lượt CPU trước. Script kiểm thêm 125.973 dòng train, 22.544 dòng test và 43 trường mỗi dòng. Chạy lại lệnh sẽ xác minh file đang có. [Mirror ghim](https://github.com/defcom17/NSL_KDD/tree/27bbbdf5c5cccf9970b8b6037a0f19dc09c5a0a9) · [SHA-256 lượt trước](results/core-nsl-hosted-cpu.md)

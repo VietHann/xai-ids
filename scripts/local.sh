@@ -8,6 +8,8 @@ usage() {
 Usage:
   scripts/local.sh build [core|benchmark]
   scripts/local.sh run COMMAND [ARG ...]
+  scripts/local.sh xai-status /work/JOB.json
+  scripts/local.sh xai-stop /work/JOB.json
 
 The default image is xai-ids:core. Use XAI_IMAGE=xai-ids:benchmark for E1 neural models.
 XAI_DATA_DIR and XAI_WORK_DIR select host directories mounted at /data and /work.
@@ -30,6 +32,22 @@ case "${1:-}" in
             usage >&2
             exit 2
         fi
+        ;;
+    xai-status|xai-stop)
+        action=${1#xai-}
+        shift
+        if [[ $# -ne 1 ]]; then
+            usage >&2
+            exit 2
+        fi
+        work=${XAI_WORK_DIR:-"$repo/.local/runs"}
+        mkdir -p -- "$work"
+        work=$(cd -- "$work" && pwd -P)
+        case "$1" in
+            /work/*) status="$work/${1#/work/}" ;;
+            *) printf '%s\n' 'Job path must be under /work (for example /work/demo/job.json).' >&2; exit 2 ;;
+        esac
+        exec python3 "$repo/scripts/core_xai_jobs.py" "$action" --status "$status"
         ;;
     -h|--help)
         usage
@@ -56,6 +74,46 @@ if [[ "$work" == "$repo" || "$repo" == "$work/"* || "$work" == "$data" || "$work
     exit 2
 fi
 
+image=${XAI_IMAGE:-xai-ids:core}
+async_status=''
+args=("$@")
+for arg in "${args[@]}"; do
+    if [[ "$arg" == --async-xai ]]; then
+        async_status=1
+    fi
+done
+
+if [[ -n "$async_status" ]]; then
+    for ((index=0; index<${#args[@]}; index++)); do
+        if [[ "${args[index]}" == --job-status-json && $((index + 1)) -lt ${#args[@]} ]]; then
+            status_arg=${args[index+1]}
+            break
+        fi
+    done
+    if [[ "${status_arg:-}" != /work/* ]]; then
+        printf '%s\n' 'Async XAI requires --job-status-json under /work (for example /work/demo/job.json).' >&2
+        exit 2
+    fi
+    relative=${status_arg#/work/}
+    host_status="$work/$relative"
+    if [[ -e "$host_status" || -L "$host_status" ]]; then
+        printf 'Job status already exists: %s\n' "$status_arg" >&2
+        exit 2
+    fi
+    container="xaiids-async-$(date +%s)-$$-$RANDOM"
+    docker run --rm --init -d --name "$container" --network none --cpus "$threads" --memory "${XAI_MEMORY:-7g}" \
+        --user "$(id -u):$(id -g)" --workdir /workspace \
+        --mount "type=bind,source=$repo,target=/workspace,readonly" \
+        --mount "type=bind,source=$data,target=/data,readonly" \
+        --mount "type=bind,source=$work,target=/work" \
+        -e HOME=/tmp -e MPLCONFIGDIR=/tmp/matplotlib -e NUMBA_CACHE_DIR=/tmp/numba \
+        -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONUNBUFFERED=1 -e "XAI_ASYNC_CONTAINER=$container" \
+        -e "OMP_NUM_THREADS=$threads" -e "OPENBLAS_NUM_THREADS=$threads" -e "MKL_NUM_THREADS=$threads" \
+        -e "LOKY_MAX_CPU_COUNT=$threads" -e "TF_NUM_INTRAOP_THREADS=$threads" -e TF_NUM_INTEROP_THREADS=1 \
+        "$image" "$@" >/dev/null
+    exec python3 "$repo/scripts/core_xai_jobs.py" wait --status "$host_status" --container "$container"
+fi
+
 exec docker run --rm --init -i --network none --cpus "$threads" --memory "${XAI_MEMORY:-7g}" \
     --user "$(id -u):$(id -g)" --workdir /workspace \
     --mount "type=bind,source=$repo,target=/workspace,readonly" \
@@ -65,4 +123,4 @@ exec docker run --rm --init -i --network none --cpus "$threads" --memory "${XAI_
     -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONUNBUFFERED=1 \
     -e "OMP_NUM_THREADS=$threads" -e "OPENBLAS_NUM_THREADS=$threads" -e "MKL_NUM_THREADS=$threads" \
     -e "LOKY_MAX_CPU_COUNT=$threads" -e "TF_NUM_INTRAOP_THREADS=$threads" -e TF_NUM_INTEROP_THREADS=1 \
-    "${XAI_IMAGE:-xai-ids:core}" "$@"
+    "$image" "$@"

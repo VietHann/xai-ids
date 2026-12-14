@@ -8,6 +8,8 @@ import subprocess
 import sys
 from importlib.metadata import version
 
+from core_job import create_job, update_job, utc_now
+
 CODE = Path(__file__).resolve().parent
 REPO = CODE.parent
 DATASET = "nsl-kdd"
@@ -23,7 +25,7 @@ CORE_CODE_FILES = (
     "CICIDS-2017/cicids_preprocessing.py", "Framework/nsl_csv_transform.py",
     "Framework/cic_csv_transform.py", "Framework/prep_utils.py", "Framework/two_stage.py",
     "Framework/All_models.py", "Framework/threshold_audit.py", "Framework/e2_budget_matrix.py",
-    "Framework/experiment_identity.py", "Framework/stage2.py", "Framework/tabnet_model.py",
+    "Framework/experiment_identity.py", "Framework/core_job.py", "Framework/stage2.py", "Framework/tabnet_model.py",
     "Framework/e3_matched_fpr.py", "Framework/e2_artifacts.py", "Framework/core_review_policy.py",
 )
 
@@ -299,8 +301,20 @@ def verify_bundle(root, dataset=DATASET):
 def detect(args, dataset=DATASET):
     root = args.bundle.resolve()
     detections = getattr(args, "detections_json", None)
-    if any(out.resolve().is_relative_to(root) for out in (args.out_json, args.out_html, detections) if out):
+    async_xai = bool(getattr(args, "async_xai", False))
+    job_status = getattr(args, "job_status_json", None)
+    outputs = [args.out_json, args.out_html, detections, job_status]
+    if any(out.resolve().is_relative_to(root) for out in outputs if out):
         raise ValueError("Report outputs must be outside the model bundle")
+    if async_xai:
+        if not detections or not job_status:
+            raise ValueError("--async-xai requires --detections-json and --job-status-json")
+        if not os.environ.get("XAI_ASYNC_CONTAINER"):
+            raise ValueError("Run --async-xai through scripts/local.sh run so its Docker worker outlives the CLI")
+        if any(path.exists() for path in outputs if path is not None):
+            raise ValueError("Async XAI outputs must use new paths; keep existing job receipts unchanged")
+    elif job_status is not None:
+        raise ValueError("--job-status-json is only valid with --async-xai")
     seed, schema = _verified_bundle(root, dataset)
     p = paths(root, seed, dataset)
     extra = ["--id-column", "alert_id"] if args.use_alert_id else []
@@ -311,11 +325,26 @@ def detect(args, dataset=DATASET):
         extra.extend(["--review-policy", root / "review_policy.json"])
     if detections:
         extra.extend(["--detections-json", detections])
+    if async_xai:
+        from threshold_audit import file_sha256
+
+        create_job(job_status, dataset=dataset, seed=seed, container=os.environ["XAI_ASYNC_CONTAINER"],
+                   bundle=str(root), bundle_sha256=file_sha256(root / "bundle.json"),
+                   input_csv=str(args.input_csv.resolve()), input_sha256=file_sha256(args.input_csv),
+                   detections_json=str(detections.resolve()), out_json=str(args.out_json.resolve()),
+                   out_html=str(args.out_html.resolve()), started_at=utc_now())
+        extra.extend(["--job-status-json", job_status])
     flag = "--nsl-transform-spec" if dataset == DATASET else "--cic-transform-spec"
-    run("e5_explain_alerts.py", "--input-csv", args.input_csv, flag, p["transform"],
-        "--prepared-dir", p["prepared"], "--stage1-dir", p["stage1"], "--e2-root", p["experiment"],
-        "--dataset", dataset, "--seed", seed, "--out-json", args.out_json, "--out-html", args.out_html,
-        "--max-explained", args.max_explained, *extra)
+    try:
+        run("e5_explain_alerts.py", "--input-csv", args.input_csv, flag, p["transform"],
+            "--prepared-dir", p["prepared"], "--stage1-dir", p["stage1"], "--e2-root", p["experiment"],
+            "--dataset", dataset, "--seed", seed, "--out-json", args.out_json, "--out-html", args.out_html,
+            "--max-explained", args.max_explained, *extra)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        if async_xai:
+            update_job(job_status, state="failed", phase="failed", error=str(exc),
+                       finished_at=utc_now())
+        raise
 
 
 def main(dataset=DATASET):
@@ -339,6 +368,9 @@ def main(dataset=DATASET):
     d.add_argument("--out-json", type=Path, required=True)
     d.add_argument("--out-html", type=Path, required=True)
     d.add_argument("--detections-json", type=Path, help="Publish decisions before generating XAI")
+    d.add_argument("--async-xai", action="store_true",
+                   help="Run explanation work in a detached local Docker job; requires detections and job status paths")
+    d.add_argument("--job-status-json", type=Path, help="Durable status receipt for --async-xai")
     if dataset == DATASET:
         d.add_argument("--stage1-lime", action="store_true")
     d.add_argument("--use-alert-id", action="store_true")
