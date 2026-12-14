@@ -209,7 +209,9 @@ nghiên cứu trước, không phải capture độc lập. Khoảng cách neigh
 tương đồng vector theo chuẩn hóa train, không đảm bảo gần về nghiệp vụ.
 LIME fit trên perturbation tổng hợp, dù fidelity được chấm trên vector thật.
 Không có đánh giá SOC hay SLA. SIMARGL và các phương pháp/tầng E6 khác chưa
-được phủ đủ.
+được phủ đủ. SIMARGL Stage 2 không nằm trong thiết kế ban đầu: nguồn này
+được dành cho Stage 1 và giải thích cảnh báo do chỉ có hai nhóm tấn công;
+đây không phải thiếu sót so với phạm vi gốc.
 
 ### E6 bổ sung: thay nhóm đặc trưng bằng donor thật
 

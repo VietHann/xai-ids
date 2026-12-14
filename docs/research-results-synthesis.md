@@ -58,7 +58,7 @@ E2 downstream nay kiểm receipt v2 và hash trước khi nạp model. `--retry-
 | P0 | [P0 lịch sử](p0-evidence-audit.md) vẫn không xác minh được. [Rerun hiện tại](p0-current-rerun.md) đã đủ ma trận 7×5×3, 105/105 receipts và input/code/artifact hash; dùng protocol mới và prepared row splits, không thay số lịch sử hay chứng minh capture generalization. |
 | E1 | **105/105 lượt ma trận đã chạy** trên NSL, CICIDS2017 và SIMARGL2021 public-LABEL theo scope người dùng chốt. Kiểm chuyển capture SIMARGL đủ lớp vẫn thiếu; SIMARGL2022 báo riêng. |
 | E2–E4 | Có ma trận NSL/CICIDS nhiều seed; chưa chứng minh chuyển capture/nguồn. |
-| E5–E6 | E5 full census đủ 5 seed trên NSL/CICIDS; TreeSHAP Stage 1 census toàn bộ alert qua gate 5 seed cả ba nguồn. E6 Stage 2 real-neighbor có 150 NSL/191 CICIDS anchor và 5 model seed. E6 Stage 1 đã chạy trên NSL/CICIDS và SIMARGL public-LABEL; lợi thế LIME lần lượt trái chiều theo dataset và âm trên SIMARGL (90 anchor, 5 seed). Chưa có Stage 2 SIMARGL hoặc đủ mọi explainer/tầng; không có capture độc lập. |
+| E5–E6 | E5 full census đủ 5 seed trên NSL/CICIDS; TreeSHAP Stage 1 census toàn bộ alert qua gate 5 seed cả ba nguồn. E6 Stage 2 real-neighbor có 150 NSL/191 CICIDS anchor và 5 model seed. E6 Stage 1 đã chạy trên NSL/CICIDS và SIMARGL public-LABEL; lợi thế LIME trái chiều theo dataset và âm trên SIMARGL (90 anchor, 5 seed). Còn deletion faithfulness/perturbation có ràng buộc và đánh giá SOC. Stage 2 SIMARGL nằm ngoài thiết kế gốc; không có capture độc lập. |
 | Core | Đã chạy local trên NSL/CICIDS, chưa có SIMARGL raw hoặc live, chưa có SLA. |
 | P8 | Có đủ bằng chứng để viết kết quả có cả thuận lợi và bất lợi; chưa có bản luận văn/báo cáo nghiệm thu được phê duyệt. |
 
