@@ -274,14 +274,47 @@ def xai_tables(root, out):
     pd.DataFrame(shap_rows).to_csv(out / "e5-stage1-global-top-features.csv", index=False)
 
     e6_overall, e6_classes = [], []
+    from threshold_audit import file_sha256
+    e6_source_files = ("e6_real_neighbors.py", "e6_explanation_audit.py", "e3_matched_fpr.py",
+                       "e5_explain_alerts.py", "threshold_audit.py", "All_models.py", "tabnet_model.py")
+    expected_e6_sources = {name: file_sha256(Path(__file__).resolve().parent / name)
+                           for name in e6_source_files}
     for dataset, filename in E6_FILES.items():
         report = json.loads((root / filename).read_text())
         if (report["dataset"] != dataset or report["schema_version"] != 2
                 or report["model_seeds"] != expected_seeds or report["anchors"] != sum(
                     row["sampled"] for row in report["anchor_strata"].values()
-                )):
+                ) or report.get("source_files_sha256") != expected_e6_sources
+                or report.get("runner_sha256") != expected_e6_sources["e6_real_neighbors.py"]
+                or report.get("donors_per_anchor") != 8
+                or report.get("inference_device") not in {"cpu", "cuda"}
+                or not report.get("accelerator")):
             raise ValueError(f"E6 real-neighbor provenance or coverage mismatch: {dataset}")
-        for method in report["models"][str(expected_seeds[0])]["methods"]:
+        model_keys = {str(seed) for seed in expected_seeds}
+        if set(report.get("models", {})) != model_keys:
+            raise ValueError(f"E6 model seed inventory mismatch: {dataset}")
+        stage2_hashes = report.get("stage2_sha256", {})
+        expected_model_files = {"model.zip", "model.json", "label_map.json", "test_proba.npy"}
+        if set(stage2_hashes) != model_keys or any(
+            set(stage2_hashes[seed]) != expected_model_files
+            or any(not isinstance(digest, str) or len(digest) != 64
+                   for digest in stage2_hashes[seed].values())
+            for seed in model_keys
+        ):
+            raise ValueError(f"E6 stage 2 artifact fingerprints are incomplete: {dataset}")
+        expected_methods = set(report["models"][str(expected_seeds[0])]["methods"])
+        if not expected_methods or any(
+            set(report["models"][seed]["methods"]) != expected_methods for seed in model_keys
+        ):
+            raise ValueError(f"E6 method inventory mismatch: {dataset}")
+        for seed in model_keys:
+            for method, result in report["models"][seed]["methods"].items():
+                if set(result["overall"]) != set(__import__("e6_real_neighbors").FIELDS):
+                    raise ValueError(f"E6 metric inventory mismatch: {dataset}/{seed}/{method}")
+                if any(stat.get("n") != report["anchors"] or not np.isfinite(stat.get("mean", np.nan))
+                       for stat in result["overall"].values()):
+                    raise ValueError(f"E6 metric support mismatch: {dataset}/{seed}/{method}")
+        for method in expected_methods:
             per_seed = [report["models"][str(seed)]["methods"][method] for seed in expected_seeds]
             metrics = {key: [row["overall"][key]["mean"] for row in per_seed]
                        for key in per_seed[0]["overall"]}

@@ -64,16 +64,19 @@ theo nhãn trong split test hiện có, không phải test độc lập mới.
 
 | Dataset / LIME | MAE LIME | MAE đối chứng | Lợi thế trung bình (min–max model seed) | Jaccard qua seed LIME | R² fit nội bộ | Latency / dòng |
 |---|---:|---:|---:|---:|---:|---:|
-| NSL-KDD / grouped | 0,352 | 0,336 | -0,016 (-0,068 đến 0,034) | 0,423 | 0,235 | 295 ms |
-| NSL-KDD / standard | 0,376 | 0,336 | -0,040 (-0,103 đến 0,026) | 0,620 | 0,329 | 839 ms |
-| CICIDS-2017 / standard | 0,452 | 0,132 | -0,320 (-0,356 đến -0,256) | 0,462 | 0,139 | 122 ms |
+| NSL-KDD / grouped | 0,352 | 0,336 | -0,016 (-0,068 đến 0,034) | 0,423 | 0,235 | 408 ms |
+| NSL-KDD / standard | 0,376 | 0,336 | -0,040 (-0,103 đến 0,026) | 0,620 | 0,329 | 1.212 ms |
+| CICIDS-2017 / standard | 0,452 | 0,132 | -0,320 (-0,356 đến -0,256) | 0,462 | 0,139 | 152 ms |
 
 MAE, Jaccard và R² là trung bình đều theo năm model seed; min–max là range
-của năm lợi thế seed, không phải khoảng tin cậy. Latency là thời gian CPU
-đo trong run này, không phải SLA. Trên aggregate mẫu mở rộng, đối chứng
-hằng tại anchor có MAE thấp hơn LIME cho cả ba biến thể. Riêng U2R NSL và
-Infiltration CICIDS có lợi thế dương theo nhãn thật, nhưng mẫu số lần lượt
-30 và 11; không khái quát hóa kết quả nhóm nhỏ.
+của năm lợi thế seed, không phải khoảng tin cậy. Latency là thời gian của
+Colab T4/Python 3.13 trong lần chạy này, không phải SLA và không so trực tiếp
+với lượt CPU cũ. Trên aggregate mẫu mở rộng, đối chứng hằng tại anchor có MAE
+thấp hơn LIME cho cả ba biến thể. Riêng U2R NSL và Infiltration CICIDS có lợi
+thế dương theo nhãn thật, nhưng mẫu số lần lượt 30 và 11; không khái quát hóa
+kết quả nhóm nhỏ. Ngoài latency, các metric chung sai khác tối đa
+**1,49×10⁻⁷** so với receipt CPU trước đó; model, split, gate, anchor và seed
+được giữ nguyên.
 
 | Dataset / LIME | DoS / DoS-DDoS | Normal / BENIGN | Probe | R2L | U2R | Bot | Brute Force | Infiltration | PortScan | Web Attack |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -207,6 +210,36 @@ tương đồng vector theo chuẩn hóa train, không đảm bảo gần về n
 LIME fit trên perturbation tổng hợp, dù fidelity được chấm trên vector thật.
 Không có đánh giá SOC hay SLA. SIMARGL và các phương pháp/tầng E6 khác chưa
 được phủ đủ.
+
+### E6 bổ sung: thay nhóm đặc trưng bằng donor thật
+
+Trên đúng mẫu full Stage 2 (150 NSL, 191 CICIDS), lấy 8 donor ngẫu nhiên
+cố định từ 24 hàng xóm validation thật gần nhất. Với từng anchor và top-5
+nhóm do LIME xếp hạng, thay các giá trị nhóm tương ứng bằng giá trị của mỗi
+donor rồi đo độ đổi tuyệt đối của xác suất lớp attack mà TabNet dự đoán tại
+anchor. Đối chứng thay cùng số nhóm được chọn ngẫu nhiên. Mỗi anchor lấy
+trung bình qua 8 donor và 3 LIME seed; tiếp đó tổng hợp đều qua anchor và
+5 model seed. Bảng JSON/CSV còn lưu chênh lệch tuyệt đối theo cặp và độ giảm
+xác suất có hướng.
+
+| Dataset / LIME | Anchor | Top-5: đổi tuyệt đối | Random: đổi tuyệt đối | Paired abs delta | Top-5: giảm có hướng |
+|---|---:|---:|---:|---:|---:|
+| NSL-KDD / grouped | 150 | 0,2024 ± 0,0223 | 0,0754 ± 0,0079 | 0,1269 ± 0,0251 | 0,1831 ± 0,0278 |
+| NSL-KDD / standard | 150 | 0,2376 ± 0,0306 | 0,0597 ± 0,0093 | 0,1779 ± 0,0288 | 0,2168 ± 0,0362 |
+| CICIDS-2017 / standard | 191 | 0,0920 ± 0,0153 | 0,0501 ± 0,0074 | 0,0419 ± 0,0146 | 0,0821 ± 0,0198 |
+
+Giá trị là mean ± sample SD trên năm model seed. Top-5 làm xác suất đổi nhiều
+hơn random trong cả ba biến thể; E6 fidelity vẫn kém đối chứng hằng cho
+aggregate Stage 2. Đây là **stress test độ nhạy theo nhóm**, không phải can
+thiệp hợp lệ trên lưu lượng mạng: ghép giá trị nhóm từ các dòng khác nhau có
+thể phá ràng buộc liên trường. Chênh lệch lớn hơn random gợi ý model nhạy hơn
+với nhóm LIME chọn trong phép thay thế đã định; nó không chứng minh attribution
+đúng, nguyên nhân hay giá trị cảnh báo với SOC.
+
+Lượt full chạy trên Colab **Tesla T4**, Torch `2.14.1+cu130`, NumPy `2.4.6`,
+scikit-learn `1.6.1`, LIME `0.2.0.1`; device và fingerprint source được ghi
+trong JSON. Report verifier kiểm đủ hash source, 5 model seed, 8 donor/anchor,
+support và xuất thêm hình donor. Xem [runbook Colab GPU](colab-gpu.md).
 
 ### Độ nhạy với vector trùng qua split
 
