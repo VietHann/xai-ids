@@ -15,7 +15,7 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 
 | Pha | Trạng thái | Có căn cứ | Điều kiện để chốt |
 |---|---|---|---|
-| P0: baseline một tầng | Bên bàn giao báo hoàn thành; artifact P0 chưa xác minh và notebook không đạt chuẩn dùng lại | [Kiểm nhánh gốc và notebook](p0-evidence-audit.md): không có log/CSV 7 mô hình × 5 seed × 3 bộ; notebook CICIDS/RF có output mâu thuẫn nhãn, chuẩn hóa trước split, bỏ trùng trước split, và split không khóa seed. [E3](e3-matched-results.md) có baseline thay thế LightGBM/TabNet cho NSL/CICIDS, không thay ma trận đủ 7 mô hình hoặc SIMARGL. | Có log/CSV từng seed gốc, hoặc phê duyệt protocol rerun thay thế được gắn nhãn rõ. Không trộn số P0 với E1 nhị phân. |
+| P0: baseline một tầng | **Rerun hiện tại hoàn tất; P0 lịch sử vẫn không xác minh** | [Rerun P0 đa lớp](p0-current-rerun.md) có 105/105 receipt-verified runs (7 model × 5 seed × 3 dataset), combined summary/per-class CSV và manifest hash. Dùng `p0-multiclass-current-prepared-v2`, SIMARGL2021 public v1 `LABEL`; SIMARGL2022 báo riêng. [Audit bàn giao](p0-evidence-audit.md) ghi thiếu logs lịch sử và lỗi notebook. | Đã khép baseline đa lớp hiện tại trong phạm vi prepared random splits. Không gọi đây là phục hồi P0 cũ hoặc kiểm chứng capture độc lập; khi viết kết luận phải nêu recall lớp hiếm và giới hạn support. |
 | P1: refactor runner | Đã kiểm trong luồng dựng lại NSL | [Core](core-nsl-reproduce.md): labels, validation riêng, không oversample ở chuẩn bị, FPR/FNR | Chạy hồi quy baseline P0 cùng artifact nếu cần chứng minh số cũ không đổi. |
 | P2: Stage 2 | Đã kiểm theo cấu hình E2 | [40 lượt E2](e2-matched-results.md), attack-only NSL/CICIDS; có đối chứng và ghi fallback | Tách kết luận oracle khỏi end-to-end; báo lớp hiếm, trường hợp k-Means SMOTE fallback và mã one-hot phân số. |
 | P3: runner hai tầng | Đã kiểm trên benchmark; demo chạy lại được | [40 lượt E3](e3-matched-results.md), [Core NSL](core-nsl-reproduce.md) | Chốt giao thức và cấu hình trước tập test mới. Không tuyên bố hai tầng thắng mặc định; LightGBM một tầng có macro-F1 cao hơn trong các split hiện có. |
@@ -66,11 +66,12 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    qua 5 seed sang full census, cùng các phương pháp/tầng còn thiếu. Chỉ đánh
    dấu hoàn tất khi báo coverage,
    đối chứng, chỉ số theo lớp và thời gian, không chỉ ví dụ đẹp.
-4. **Chốt phần còn phụ thuộc nguồn bàn giao.** Log P0 từng seed và bộ
-   SIMARGL sensor có provenance là hai đầu vào chưa xác minh được. Bản
-   public 4 CSV không tự động thay được bộ sensor. Xem [đối chiếu nguồn và ứng viên test độc lập](data-provenance-and-holdout.md). Nếu chấp nhận bản
-   public hoặc đối chứng P0 chạy lại, ghi quyết định và giới hạn rõ ràng.
-   Không cần tài khoản GPU để chạy demo NSL; đó không phải nút thắt hiện tại.
+4. **Chốt phần còn phụ thuộc nguồn bàn giao.** P0 lịch sử vẫn thiếu log đủ
+   để xác minh, nhưng ma trận P0 hiện tại đã rerun theo protocol mới và ghi
+   rõ giới hạn. Bộ SIMARGL sensor `ALERT` 2021 vẫn chưa được xác nhận; archive
+   public `LABEL` không thay sensor. Xem [đối chiếu nguồn và ứng viên test
+   độc lập](data-provenance-and-holdout.md). Cần capture độc lập đủ Normal và
+   Attack để xác nhận chuyển nguồn; SIMARGL2022 tiếp tục báo riêng.
 
 ## Chốt thêm sau rà soát độc lập
 

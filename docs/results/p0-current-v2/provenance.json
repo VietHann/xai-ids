@@ -1,0 +1,157 @@
+{
+  "combined_artifacts": {
+    "classes.csv": "00cb09ede3594923244e62259b4383e9f550a6fd8d6b836f9533ab7358658576",
+    "confusion-matrices.csv": "9e9941e921be923ccadddcce28b87287a13e5711339bf9b0fc022c4cbd019b70",
+    "figures/confusion-test-cicids-2017.pdf": "2d59e28f8f3870f291dbeb55133d3f9cf6fc4f14a5791d4084c3c40a6cc6f20b",
+    "figures/confusion-test-cicids-2017.png": "79bdf7ad4a0eff318ded6707c90af65f3d35ecb0ca05da841f1a97e12159ce46",
+    "figures/confusion-test-cicids-2017.svg": "3ba98d1c55db391db64fcf5021e12d964c7ad541a198fb2abd2b6a60650c728e",
+    "figures/confusion-test-nsl-kdd.pdf": "ae08bb9b52516919321df6d5a2c5b3ccf4100c35fe01ca5b18599f59f0feef17",
+    "figures/confusion-test-nsl-kdd.png": "f581ccf98111a64d5ff7e2a4d1c63189ecee794433a78c28478d499349687488",
+    "figures/confusion-test-nsl-kdd.svg": "139afc9aed85cc2ff1791063530bf27205e6d5dd1a9e5cf92e623a448c1cdf3e",
+    "figures/confusion-test-simargl2021.pdf": "08326a9d31f7f5100dffd501a3eb1f40be0dbf2b50da010bc961b225866bd2dd",
+    "figures/confusion-test-simargl2021.png": "63d60786bf7410d8dfe86e946fb49f3e5aebd738e3c3c41641cb210e3b37f3cb",
+    "figures/confusion-test-simargl2021.svg": "2732c8ac74b6b2e79265eaafedb09f3affbcc34a5fb69e0cfe76a586c00dadaf",
+    "figures/macro-f1-test.pdf": "bead4631d43c50a064548f056637ad811af44d2dae167359f877d30b9bc22451",
+    "figures/macro-f1-test.png": "136afc469761d3bf7a6c6709915f62a00d0d57ea9bffe989f55491ac2b3b48b3",
+    "figures/macro-f1-test.svg": "151d5271fff4862c1bb7887fd2614b6719f6501e928ad373f7112902acbf73d6",
+    "per-seed-classes.csv": "a6e29dfc75a4bf6a0553122374462bbaf9a5eb78b7efb7cf020bd7e04a53aab1",
+    "per-seed.csv": "469febff243eafffcfd30efadae9ab0cb91465e52837b5e13cdcccdd81fbc9de",
+    "summary.csv": "0fa2c92224d7a5b6194f82b94df46fbf4c66fee07369ccc4ccf521c97991c08a"
+  },
+  "datasets": {
+    "cicids-2017": {
+      "classes_sha256": "00d7b0797ebe78e9eee965bcddaefbedb126e4269c4e9c7716f2fc8ac657e958",
+      "code_sha256": {
+        "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+        "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+        "p0_multiclass_matrix.py": "7d6b786482c9a30da34cdbb58600a646e6ec3496d9f450949cc90eaa09e9427a"
+      },
+      "dataset": "CICIDS-2017",
+      "input_sha256": {
+        "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+        "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+        "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+        "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+        "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+        "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+        "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+      },
+      "manifest_sha256": "55bb4fc87ed123b6665e62fa8843652a0a75e60b104373aba9bc077e9f255674",
+      "models": [
+        "ada",
+        "knn",
+        "mlp",
+        "rf",
+        "dnn",
+        "lgbm",
+        "svm"
+      ],
+      "protocol": "p0-multiclass-current-prepared-v2",
+      "run_count": 35,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "summary_sha256": "2021562ac72a3fe9b2b799affa16e719b04324d61435f9442ecf40c03fb2722f"
+    },
+    "nsl-kdd": {
+      "classes_sha256": "bbf09a75ec2580f5cd3332e0f6083c9802d2de3d91008d8881604e3b4ecb6f24",
+      "code_sha256": {
+        "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+        "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+        "p0_multiclass_matrix.py": "7d6b786482c9a30da34cdbb58600a646e6ec3496d9f450949cc90eaa09e9427a"
+      },
+      "dataset": "NSL-KDD",
+      "input_sha256": {
+        "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+        "X_train.pkl": "0aaa6273a1a55ed7b2cc554a90e572f2e2e60c5dc57bc978b845ce183758d144",
+        "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+        "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+        "Y_train.pkl": "34ae81f22cb9121c175dda2659b1200fab532089432c520d364c81dedd785d52",
+        "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+        "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+      },
+      "manifest_sha256": "95c0176c2a083c8eca27bac1ac986df27ba1038f9460eacf60f5f104d7da6bc0",
+      "models": [
+        "ada",
+        "knn",
+        "mlp",
+        "rf",
+        "dnn",
+        "lgbm",
+        "svm"
+      ],
+      "protocol": "p0-multiclass-current-prepared-v2",
+      "run_count": 35,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "summary_sha256": "29dd2be2fca8cc2a92be18acf2d211f5688431172a3c5948f15bffcff9b26b79"
+    },
+    "simargl2021": {
+      "classes_sha256": "d997df88b589deb34489eef3909ea4901efeb7da4f3af2c1ffbc28cb1aca8fd1",
+      "code_sha256": {
+        "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+        "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+        "p0_multiclass_matrix.py": "7d6b786482c9a30da34cdbb58600a646e6ec3496d9f450949cc90eaa09e9427a"
+      },
+      "dataset": "RoEduNet-SIMARGL2021",
+      "input_sha256": {
+        "X_test.pkl": "176c94509736d288bed57db37ce8dac2ad708211778dfce0bbb0cd54a40cc31b",
+        "X_train.pkl": "fcec73d15fbd410eee934c9a6407979172d2ede281a3a319fe20ce7c64104d50",
+        "X_val.pkl": "2853b581883d31a390e2b6036aadd1339407ffd364343650128e8e58d37a19ea",
+        "Y_test.pkl": "8a1a24ad4cdb2c2107e55cf48fbb7d510507e786a724c88fa5cb5f7e68ec6555",
+        "Y_train.pkl": "ce2532047d775a309a41f7f3238b85a7c72bfeabf87bbacf524de9e3ca24580f",
+        "Y_val.pkl": "5d6c2220f7cdafd89e08950a41437840836eccd2d7e80ca9c3554018553776f8",
+        "meta.json": "e8cd066e462194a8406a9730fca4d6135e6820c09ce30cb888d680c63770bb5c"
+      },
+      "manifest_sha256": "dd6c38782750a4bcf95525957af4227ae8daf4d6d9b997d140ea48cb72dd5323",
+      "models": [
+        "ada",
+        "knn",
+        "mlp",
+        "rf",
+        "dnn",
+        "lgbm",
+        "svm"
+      ],
+      "protocol": "p0-multiclass-current-prepared-v2",
+      "run_count": 35,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "summary_sha256": "33681425aa0c5d000123e5766d0a7543fb0a6d29441788d354edcfec27f3386e"
+    }
+  },
+  "protocol": "p0-multiclass-current-prepared-v2",
+  "scope": "New current prepared-data multiclass baseline; not recovered historical P0",
+  "source_archives": {
+    "cicids-2017": {
+      "bytes": 209939404,
+      "filename": "p0-multiclass-v2-cicids.tar.gz",
+      "sha256": "bfbfd4db5eb80c7c71a1a8a34c7ef2ff563325becd3f37801af3fa39fe382a96"
+    },
+    "nsl-kdd": {
+      "bytes": 57577582,
+      "filename": "p0-multiclass-v2-nsl.tar.gz",
+      "sha256": "fbbf50f3e0a792f4309518da73c8e326a45c4dae7bfe0e4a22d3e60d7e465d05"
+    },
+    "simargl2021": {
+      "bytes": 120206768,
+      "filename": "p0-multiclass-v2-simargl.tar.gz",
+      "sha256": "6864c5239771843b459c1a193b93faf9c7e51e1047db4b86141e23159768cbda"
+    }
+  },
+  "total_runs": 105
+}

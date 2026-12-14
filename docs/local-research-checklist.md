@@ -1,6 +1,6 @@
 # Rà soát nghiệm thu XAI-IDS trên máy local
 
-Mốc kiểm tra 14/12/2026. Mã gốc đang ở `fab72c7` của repo chính.
+Mốc kiểm tra tài liệu gốc 14/12/2026; trạng thái thực nghiệm được cập nhật 15/12/2026. Mã gốc đang ở `fab72c7` của repo chính.
 Nguồn bàn giao là thư mục `X-IDS/` tại commit
 `52fd86f439347521724f0c74c802fbe034728667` của repo bàn giao. Năm tệp gốc
 được lưu nguyên byte tại `docs/handoff-original/` trên máy này. Repo bàn
@@ -40,7 +40,7 @@ sensor hay checkpoint. Repo Git bàn giao cũng không chứa các artifact đó
 
 | Mục | Hiện trạng và điều kiện đóng |
 |---|---|
-| P0 | **Artifact bàn giao chưa xác minh.** [Audit nhánh gốc và notebook](p0-evidence-audit.md): không có logs per-seed; notebook CICIDS/RF có output nhãn mâu thuẫn, chuẩn hóa và bỏ trùng trước split, split không khóa seed. E3 có hai baseline thay thế trên NSL/CICIDS nhưng không lấp ma trận 7×5×3. Giữ bảng gốc làm claim bàn giao; cần logs gốc hoặc protocol rerun được chốt. |
+| P0 | **Rerun hiện tại hoàn tất; artifact lịch sử chưa xác minh.** [Báo cáo P0 đa lớp](p0-current-rerun.md) ghi 105/105 receipt-verified runs, 7 model × 5 seed × 3 bộ, cùng summary/per-class CSV và provenance hash. [Audit nhánh gốc và notebook](p0-evidence-audit.md) ghi rõ log lịch sử thiếu và vấn đề notebook; không thay bảng lịch sử bằng số rerun. Rerun dùng prepared random splits và không chứng minh capture holdout. |
 | P1 | **Code đã kiểm trong Core.** Runner dùng metadata, FPR/FNR và val riêng. Kiểm hồi quy với baseline P0 lịch sử phụ thuộc log gốc. |
 | P2 | **Có bằng chứng.** Wrapper TabNet, attack-only, fallback theo lớp, E2 40 lượt. Cần ghi lựa chọn siêu tham số từ validation và hạn chế one-hot phân số ở dữ liệu nội suy. |
 | P3 | **Có bằng chứng.** Tách train theo tiến trình, cổng và kết hợp có test. CLI Core NSL/CICIDS sinh JSON/HTML, đã kiểm bundle di chuyển. |

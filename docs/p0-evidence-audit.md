@@ -40,9 +40,15 @@ nhánh bàn giao.
 
 ## Trạng thái
 
-Kết quả P0 lịch sử **chưa được xác minh**. Giữ nguyên số liệu bàn giao như
-claim lịch sử, không đưa vào phân tích định lượng mới. E3 là baseline thay
-thế có provenance trong phạm vi hai model/two datasets, nhưng không đánh
-dấu P0 đã hoàn tất. Để khép khoảng trống cần log từng seed gốc hoặc quyết
-định phạm vi rerun một baseline đa lớp hiện tại trên ba nguồn; cần chốt
-protocol/dataset SIMARGL trước khi thực hiện lượt đó.
+Kết quả P0 lịch sử **chưa được xác minh**; giữ số liệu bàn giao như claim
+lịch sử, không đưa vào phân tích định lượng mới. Sau đó, ma trận baseline đa
+lớp mới đã chạy đủ 7 mô hình × 5 seed × 3 nguồn = 105 runs theo
+`p0-multiclass-current-prepared-v2`. Receipt, input/code hash, metrics, model
+và test prediction đã được kiểm đủ 105/105. Xem [báo cáo rerun hiện tại](p0-current-rerun.md)
+và CSV/provenance trong `results/p0-current-v2/`.
+
+Rerun này khép khoảng trống **baseline hiện tại** trong phạm vi prepared
+random splits, nhưng không phục hồi P0 lịch sử, không xác nhận split độc lập
+theo capture và không thay E1 nhị phân hay E2/E3. SIMARGL dùng archive public
+2021 v1 `LABEL` theo quyết định của người dùng; SIMARGL2022 `ALERT` tiếp tục
+được báo riêng. Không gộp các nguồn hoặc chuyển kết quả mới thành số lịch sử.
