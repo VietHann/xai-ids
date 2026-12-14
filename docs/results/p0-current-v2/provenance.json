@@ -1,7 +1,7 @@
 {
   "combined_artifacts": {
-    "classes.csv": "00cb09ede3594923244e62259b4383e9f550a6fd8d6b836f9533ab7358658576",
-    "confusion-matrices.csv": "9e9941e921be923ccadddcce28b87287a13e5711339bf9b0fc022c4cbd019b70",
+    "classes.csv": "7d896f27363e8326cec16884ee204c315ee61b589e6865d33c54f72afadbeaf6",
+    "confusion-matrices.csv": "b655a642c9c274e90b6e1e4e3fb5f60e195a6b2cb7ebfe98b00c06741fcbf989",
     "figures/confusion-test-cicids-2017.pdf": "2d59e28f8f3870f291dbeb55133d3f9cf6fc4f14a5791d4084c3c40a6cc6f20b",
     "figures/confusion-test-cicids-2017.png": "79bdf7ad4a0eff318ded6707c90af65f3d35ecb0ca05da841f1a97e12159ce46",
     "figures/confusion-test-cicids-2017.svg": "3ba98d1c55db391db64fcf5021e12d964c7ad541a198fb2abd2b6a60650c728e",
@@ -14,9 +14,9 @@
     "figures/macro-f1-test.pdf": "bead4631d43c50a064548f056637ad811af44d2dae167359f877d30b9bc22451",
     "figures/macro-f1-test.png": "136afc469761d3bf7a6c6709915f62a00d0d57ea9bffe989f55491ac2b3b48b3",
     "figures/macro-f1-test.svg": "151d5271fff4862c1bb7887fd2614b6719f6501e928ad373f7112902acbf73d6",
-    "per-seed-classes.csv": "a6e29dfc75a4bf6a0553122374462bbaf9a5eb78b7efb7cf020bd7e04a53aab1",
-    "per-seed.csv": "469febff243eafffcfd30efadae9ab0cb91465e52837b5e13cdcccdd81fbc9de",
-    "summary.csv": "0fa2c92224d7a5b6194f82b94df46fbf4c66fee07369ccc4ccf521c97991c08a"
+    "per-seed-classes.csv": "96bf1ccd33f4780a7f88cc302e2780d8e2aa307b24a455d7b5780fe98f96b8db",
+    "per-seed.csv": "5ada652e06dce67e445c850baea3bdf60ffc071f88850f2684f346851843c7ed",
+    "summary.csv": "1305daa621f4f71013aa0f59d2cb95648973becdf63a87d97276586028324e0b"
   },
   "datasets": {
     "cicids-2017": {
