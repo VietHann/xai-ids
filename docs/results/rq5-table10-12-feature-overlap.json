@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "reference_citation": "Arreche, Guntur & Abdallah, XAI-IDS: Toward Proposing an Explainable Artificial Intelligence Framework for Enhancing Network Intrusion Detection Systems, Applied Sciences 14 (2024), 4170, doi:10.3390/app14104170",
+    "reference_pdf_sha256": "362eeb0cf2127124d1f962e4b19abfb31090b749754894c54a68f200646f8dea",
+    "reference_page": 21,
+    "reference_tables": [
+      10,
+      11,
+      12
+    ],
+    "source_json_sha256": {
+      "nsl-kdd": "599cea27dc1bc1596f4f1602b240083c5170a311ad6848b38c224aaa7f755e50",
+      "cicids-2017": "8c4a42253263cd7f3db56977a9292cb4ceced05799626abf7c61f04ace6f63cb",
+      "simargl2021-public-LABEL": "5c429f6da6ef0ecdf1d4ff39fb1f49b7d3ad40b441687656ec9f05003b01c6cf"
+    },
+    "feature_name_normalization": "case and punctuation removed; explicit aliases for FLOW_DURATION_MS, Init_Win_Bytes_Fwd/Bwd, and the apparent Packed/Packet Length Std typo",
+    "interpretation": "Descriptive top-five feature-name overlap only. The paper table captions do not identify a single model or aggregation rule; local rankings mix binary LightGBM TreeSHAP and attack-only TabNet masks, use different subsets, and are not a reproduction or a quality score."
+  },
+  "comparisons": [
+    {
+      "dataset": "simargl2021-public-LABEL",
+      "reference_table": 10,
+      "class": "Normal",
+      "reference_top5": [
+        "TCP_WIN_SCALE_IN",
+        "TCP_WIN_MAX_OUT",
+        "FLOW_DURATION_MS",
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MAX_IN"
+      ],
+      "local_top5": [
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MIN_IN",
+        "SRC_TOS",
+        "TCP_WIN_MAX_OUT"
+      ],
+      "overlap_features": [
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT"
+      ],
+      "overlap_count": 3,
+      "jaccard_at_5": 0.42857142857142855,
+      "local_support": 2963,
+      "local_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "support_note": "support is seed 42; feature ranking averages seeds 42-46",
+      "local_method": "Stage 1 LightGBM TreeSHAP by true class among gate-routed vectors",
+      "local_subset": "routed only; Normal rows are false positives",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "FLOW_DURATION_MS",
+          "canonical": "flowdurationmilliseconds"
+        }
+      ]
+    },
+    {
+      "dataset": "simargl2021-public-LABEL",
+      "reference_table": 10,
+      "class": "Denial of Service",
+      "reference_top5": [
+        "TCP_WIN_SCALE_IN",
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MAX_IN",
+        "FLOW_DURATION_MS",
+        "TCP_FLAGS"
+      ],
+      "local_top5": [
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MAX_OUT",
+        "FLOW_DURATION_MILLISECONDS"
+      ],
+      "overlap_features": [
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MAX_IN",
+        "FLOW_DURATION_MILLISECONDS"
+      ],
+      "overlap_count": 3,
+      "jaccard_at_5": 0.42857142857142855,
+      "local_support": 34897,
+      "local_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "support_note": "support is seed 42; feature ranking averages seeds 42-46",
+      "local_method": "Stage 1 LightGBM TreeSHAP by true class among gate-routed vectors",
+      "local_subset": "routed only; Normal rows are false positives",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "FLOW_DURATION_MS",
+          "canonical": "flowdurationmilliseconds"
+        }
+      ]
+    },
+    {
+      "dataset": "simargl2021-public-LABEL",
+      "reference_table": 10,
+      "class": "Port Scanning",
+      "reference_top5": [
+        "TCP_WIN_SCALE_IN",
+        "FLOW_DURATION_MS",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT",
+        "TCP_WIN_MIN_IN"
+      ],
+      "local_top5": [
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MSS_IN",
+        "TCP_WIN_MAX_OUT",
+        "TCP_WIN_MIN_OUT"
+      ],
+      "overlap_features": [
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT"
+      ],
+      "overlap_count": 3,
+      "jaccard_at_5": 0.42857142857142855,
+      "local_support": 297,
+      "local_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "support_note": "support is seed 42; feature ranking averages seeds 42-46",
+      "local_method": "Stage 1 LightGBM TreeSHAP by true class among gate-routed vectors",
+      "local_subset": "routed only; Normal rows are false positives",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "FLOW_DURATION_MS",
+          "canonical": "flowdurationmilliseconds"
+        }
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "reference_table": 11,
+      "class": "BENIGN",
+      "reference_top5": [
+        "Destination Port",
+        "Bwd Packet Length Mean",
+        "Total Length of Bwd Packets",
+        "Packet Length Std",
+        "Init_Win_Bytes_Fwd"
+      ],
+      "local_top5": [
+        "Destination Port",
+        "Init_Win_bytes_backward",
+        "Total Length of Bwd Packets",
+        "Init_Win_bytes_forward",
+        "Bwd Packet Length Mean"
+      ],
+      "overlap_features": [
+        "Destination Port",
+        "Total Length of Bwd Packets",
+        "Init_Win_bytes_forward",
+        "Bwd Packet Length Mean"
+      ],
+      "overlap_count": 4,
+      "jaccard_at_5": 0.6666666666666666,
+      "local_support": 254587,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 1 LightGBM binary TreeSHAP by true class",
+      "local_subset": "all test rows of this true class",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "Init_Win_Bytes_Fwd",
+          "canonical": "initwinbytesforward"
+        }
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "reference_table": 11,
+      "class": "DoS/DDoS",
+      "reference_top5": [
+        "Destination Port",
+        "Packet Length Std",
+        "Init_Win_Bytes_Bwd",
+        "Total Length of Bwd Packets",
+        "Bwd Packet Length Max"
+      ],
+      "local_top5": [
+        "Total Length of Fwd Packets",
+        "Avg Bwd Segment Size",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Std"
+      ],
+      "overlap_features": [
+        "Packet Length Std"
+      ],
+      "overlap_count": 1,
+      "jaccard_at_5": 0.1111111111111111,
+      "local_support": 22018,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "Init_Win_Bytes_Bwd",
+          "canonical": "initwinbytesbackward"
+        }
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "reference_table": 11,
+      "class": "PortScan",
+      "reference_top5": [
+        "Packet Length Mean",
+        "Init_Win_Bytes_Fwd",
+        "Packet Length Std",
+        "Total Length Fwd Packets",
+        "Average Packet Size"
+      ],
+      "local_top5": [
+        "Init_Win_bytes_forward",
+        "Max Packet Length",
+        "Packet Length Variance",
+        "Destination Port",
+        "Avg Bwd Segment Size"
+      ],
+      "overlap_features": [
+        "Init_Win_bytes_forward"
+      ],
+      "overlap_count": 1,
+      "jaccard_at_5": 0.1111111111111111,
+      "local_support": 671,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "Init_Win_Bytes_Fwd",
+          "canonical": "initwinbytesforward"
+        }
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "reference_table": 11,
+      "class": "Bot",
+      "reference_top5": [
+        "Destination Port",
+        "Init_Win_Bytes_Bwd",
+        "Init_Win_Bytes_Fwd",
+        "Packet Length Std",
+        "Packet Length Mean"
+      ],
+      "local_top5": [
+        "Init_Win_bytes_forward",
+        "Packet Length Std",
+        "Destination Port",
+        "Average Packet Size",
+        "Subflow Bwd Bytes"
+      ],
+      "overlap_features": [
+        "Init_Win_bytes_forward",
+        "Packet Length Std",
+        "Destination Port"
+      ],
+      "overlap_count": 3,
+      "jaccard_at_5": 0.42857142857142855,
+      "local_support": 235,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "Init_Win_Bytes_Bwd",
+          "canonical": "initwinbytesbackward"
+        },
+        {
+          "reference": "Init_Win_Bytes_Fwd",
+          "canonical": "initwinbytesforward"
+        }
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "reference_table": 11,
+      "class": "Web Attack",
+      "reference_top5": [
+        "Destination Port",
+        "Init_Win_Bytes_Bwd",
+        "Init_Win_bytes_Fwd",
+        "Bwd Packet Length Mean",
+        "Packed Length Std"
+      ],
+      "local_top5": [
+        "Max Packet Length",
+        "Init_Win_bytes_forward",
+        "Destination Port",
+        "Packet Length Variance",
+        "Total Length of Fwd Packets"
+      ],
+      "overlap_features": [
+        "Init_Win_bytes_forward",
+        "Destination Port"
+      ],
+      "overlap_count": 2,
+      "jaccard_at_5": 0.25,
+      "local_support": 40,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "Init_Win_Bytes_Bwd",
+          "canonical": "initwinbytesbackward"
+        },
+        {
+          "reference": "Init_Win_bytes_Fwd",
+          "canonical": "initwinbytesforward"
+        },
+        {
+          "reference": "Packed Length Std",
+          "canonical": "packetlengthstd"
+        }
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "reference_table": 11,
+      "class": "Brute Force",
+      "reference_top5": [
+        "Destination Port",
+        "Init_Win_Bytes_Bwd",
+        "Init_Win_bytes_Fwd",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd packets"
+      ],
+      "local_top5": [
+        "Destination Port",
+        "Max Packet Length",
+        "Packet Length Variance",
+        "Packet Length Mean",
+        "Subflow Bwd Bytes"
+      ],
+      "overlap_features": [
+        "Destination Port"
+      ],
+      "overlap_count": 1,
+      "jaccard_at_5": 0.1111111111111111,
+      "local_support": 212,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "Init_Win_Bytes_Bwd",
+          "canonical": "initwinbytesbackward"
+        },
+        {
+          "reference": "Init_Win_bytes_Fwd",
+          "canonical": "initwinbytesforward"
+        }
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "reference_table": 11,
+      "class": "Infiltration",
+      "reference_top5": [
+        "Destination Port",
+        "Init_Win_Bytes_Bwd",
+        "Init_Win_bytes_Fwd",
+        "Bwd Packet Length Mean",
+        "Total Length of Fwd Packets"
+      ],
+      "local_top5": [
+        "Init_Win_bytes_forward",
+        "Max Packet Length",
+        "Average Packet Size",
+        "Destination Port",
+        "Packet Length Variance"
+      ],
+      "overlap_features": [
+        "Init_Win_bytes_forward",
+        "Destination Port"
+      ],
+      "overlap_count": 2,
+      "jaccard_at_5": 0.25,
+      "local_support": 11,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": [
+        {
+          "reference": "Init_Win_Bytes_Bwd",
+          "canonical": "initwinbytesbackward"
+        },
+        {
+          "reference": "Init_Win_bytes_Fwd",
+          "canonical": "initwinbytesforward"
+        }
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "reference_table": 12,
+      "class": "Normal",
+      "reference_top5": [
+        "dst_host_srv_count",
+        "src_bytes",
+        "dst_host_same_src_port_rate",
+        "service_http",
+        "hot"
+      ],
+      "local_top5": [
+        "src_bytes",
+        "dst_host_srv_count",
+        "dst_bytes",
+        "count",
+        "service_http"
+      ],
+      "overlap_features": [
+        "src_bytes",
+        "dst_host_srv_count",
+        "service_http"
+      ],
+      "overlap_count": 3,
+      "jaccard_at_5": 0.42857142857142855,
+      "local_support": 9711,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 1 LightGBM binary TreeSHAP by true class",
+      "local_subset": "all test rows of this true class",
+      "reference_feature_aliases_applied": []
+    },
+    {
+      "dataset": "nsl-kdd",
+      "reference_table": 12,
+      "class": "DoS",
+      "reference_top5": [
+        "dst_host_serror_rate",
+        "diff_srv_rate",
+        "flag_S0",
+        "serror_rate",
+        "same_srv_rate"
+      ],
+      "local_top5": [
+        "dst_host_same_src_port_rate",
+        "dst_host_count",
+        "service_netbios_dgm",
+        "dst_host_diff_srv_rate",
+        "wrong_fragment"
+      ],
+      "overlap_features": [],
+      "overlap_count": 0,
+      "jaccard_at_5": 0.0,
+      "local_support": 7008,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": []
+    },
+    {
+      "dataset": "nsl-kdd",
+      "reference_table": 12,
+      "class": "Probe",
+      "reference_top5": [
+        "dst_host_serror_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_same_srv_rate",
+        "src_bytes",
+        "dst_bytes"
+      ],
+      "local_top5": [
+        "dst_host_same_src_port_rate",
+        "service_uucp",
+        "dst_host_diff_srv_rate",
+        "dst_host_count",
+        "dst_host_srv_count"
+      ],
+      "overlap_features": [
+        "dst_host_same_src_port_rate"
+      ],
+      "overlap_count": 1,
+      "jaccard_at_5": 0.1111111111111111,
+      "local_support": 2396,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": []
+    },
+    {
+      "dataset": "nsl-kdd",
+      "reference_table": 12,
+      "class": "R2L",
+      "reference_top5": [
+        "count",
+        "dst_host_same_src_port_rate",
+        "dst_bytes",
+        "hot",
+        "dst_host_count"
+      ],
+      "local_top5": [
+        "srv_serror_rate",
+        "service_pop_2",
+        "srv_diff_host_rate",
+        "num_file_creations",
+        "root_shell"
+      ],
+      "overlap_features": [],
+      "overlap_count": 0,
+      "jaccard_at_5": 0.0,
+      "local_support": 1120,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": []
+    },
+    {
+      "dataset": "nsl-kdd",
+      "reference_table": 12,
+      "class": "U2R",
+      "reference_top5": [
+        "dst_host_count",
+        "dst_host_srv_count",
+        "dst_host_same_src_port_rate",
+        "hot",
+        "count"
+      ],
+      "local_top5": [
+        "num_root",
+        "root_shell",
+        "srv_serror_rate",
+        "srv_diff_host_rate",
+        "is_host_login"
+      ],
+      "overlap_features": [],
+      "overlap_count": 0,
+      "jaccard_at_5": 0.0,
+      "local_support": 48,
+      "local_seeds": [
+        42
+      ],
+      "support_note": "support is seed 42",
+      "local_method": "Stage 2 TabNet masks by true class",
+      "local_subset": "only true-class rows routed by Stage 1",
+      "reference_feature_aliases_applied": []
+    }
+  ]
+}
