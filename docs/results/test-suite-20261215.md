@@ -2,7 +2,7 @@
 
 - Command: `scripts/local.sh run python -m pytest -q -p no:cacheprovider`
 - Exit status: 0
-- Result: **231 passed, 4 warnings in 39.23s**
+- Result: **235 passed, 4 warnings in 39.06s**
 - Environment: repository's local Docker CPU test runtime.
 
 Warnings reported by pytest:

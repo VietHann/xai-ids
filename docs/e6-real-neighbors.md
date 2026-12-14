@@ -243,6 +243,54 @@ scikit-learn `1.6.1`, LIME `0.2.0.1`; device và fingerprint source được ghi
 trong JSON. Report verifier kiểm đủ hash source, 5 model seed, 8 donor/anchor,
 support và xuất thêm hình donor. Xem [runbook Colab GPU](colab-gpu.md).
 
+### E6 bổ sung: kiểm tra khoảng cách của donor hybrid tới dữ liệu thật
+
+Donor replacement trên ghép một phần đặc trưng của anchor với một hàng khác.
+Để đo giới hạn này rõ hơn, chẩn đoán bổ sung lấy các test anchor và donor đã
+khóa theo cùng seed 101, 24 validation neighbors, tám donor/anchor, nhưng chỉ
+dùng model seed 42 và LIME seed 42. Với mỗi anchor, ngưỡng cục bộ là P95 của
+khoảng cách nearest-neighbor leave-one-out trong chính 24 hàng validation
+thật; hybrid bị đánh dấu ngoài vùng hỗ trợ khi nearest distance tới 24 hàng
+đó vượt ngưỡng. Khoảng cách là clipped groupwise L1, scale số học lấy IQR từ
+train background; one-hot/category được so khớp chính xác.
+
+| Dataset / ranking | Hybrid top-k ngoài vùng hỗ trợ | Hybrid random ngoài vùng hỗ trợ | Test anchor ngoài vùng hỗ trợ |
+|---|---:|---:|---:|
+| NSL-KDD / TreeSHAP | 40,8% | 52,8% | 58,0% |
+| NSL-KDD / TabNet masks | 47,0% | 52,8% | 58,0% |
+| NSL-KDD / LIME thường | 51,9% | 53,7% | 58,0% |
+| NSL-KDD / LIME nhóm | 48,1% | 52,8% | 58,0% |
+| CICIDS-2017 / TreeSHAP | 11,9% | 18,6% | 14,1% |
+| CICIDS-2017 / TabNet masks | 16,6% | 19,0% | 14,1% |
+| CICIDS-2017 / LIME thường | 11,0% | 18,6% | 14,1% |
+
+Trong metric proximity này, top-k hybrid ít bị đánh dấu hơn nhóm thay ngẫu
+nhiên cho mọi phương pháp trong mẫu; nhưng còn **40,8–51,9%** top-k hybrid
+NSL và **11,0–16,6%** CICIDS vượt ngưỡng cục bộ. Tỷ lệ test anchor cũng cao
+ở NSL. Đây là mô tả cho một model/LIME seed; donor/anchor không phải quan sát
+độc lập. Kết quả không xác nhận hybrid hợp lệ theo giao thức hoặc ràng buộc
+cross-feature, và không thay một phép faithfulness can thiệp bảo toàn cấu
+trúc. LIME cũng phát 12 `LinAlgWarning` về ma trận fit ill-conditioned trên
+NSL trong lượt này, và 0 trên CICIDS; số cảnh báo cùng SHA-256 của log nguồn
+được ghi trong artifact tổng hợp. Vì vậy
+donor test vẫn chỉ là stress test, còn ranking của lượt NSL cần đọc cùng
+cảnh báo fit này.
+
+Aggregate JSON có split/model/source hashes và giới hạn tại
+[e6-donor-plausibility-seed42.json](results/e6-donor-plausibility-seed42.json);
+không lưu vector hay số đo theo từng dòng. Chạy lại riêng lẻ sau khi tạo
+isolated copies của bundle để tránh ghi vào hardlink gốc:
+
+```sh
+ditto .local/runs/nsl-seed42 .local/runs/e6-donor-plausibility/isolation/nsl-seed42
+scripts/local.sh run python Framework/e6_donor_plausibility.py \
+  --dataset nsl-kdd \
+  --prepared-dir /work/e6-donor-plausibility/isolation/nsl-seed42/prepared \
+  --stage1-dir /work/e6-donor-plausibility/isolation/nsl-seed42/experiment/nsl-kdd/stage1/seed42 \
+  --e2-root /work/e6-donor-plausibility/isolation/nsl-seed42/experiment \
+  --out /work/e6-donor-plausibility-nsl-replay.json
+```
+
 ### Độ nhạy với vector trùng qua split
 
 Đối chiếu **giá trị vector đầu vào chính xác** trong train gốc, không so ID:
