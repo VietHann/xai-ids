@@ -1,0 +1,1 @@
+case_key,dataset,split,reviewer_code,explanation_code,stage,gate_decision,predicted_class,readability_1_5,relevance_1_5,specificity_1_5,triage_usefulness_1_5,contradiction_or_missing,free_text,review_seconds,abstain_reason
