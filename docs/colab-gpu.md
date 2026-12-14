@@ -52,6 +52,17 @@ colab download -s xaiids-e6 /content/xaiids/e6-cic-full-colab.json .local/runs/e
 Chỉ nhận JSON sau khi đủ cả 5 model seed và thấy dòng `E6 complete`; report
 verifier kiểm tiếp source fingerprints, model seed và support.
 
+## KernelSHAP TabNet tầng 2
+
+Runner hỗ trợ NSL-KDD và CICIDS-2017; dùng
+[`package_colab_kernelshap.py`](../scripts/package_colab_kernelshap.py) để đóng
+gói source cùng năm Core bundles rồi chạy trên T4. Runner dùng chung test rows
+được cả năm gate định tuyến, kiểm manifest từng bundle và ghi report riêng
+từng seed. Quy trình CICIDS đã chạy xong, có
+[protocol, kết quả, hash và lệnh tái lập](cicids-stage2-kernelshap.md); NSL có
+[kết quả 5 seed](nsl-stage2-kernelshap.md). Tải đủ artifact trước khi dừng
+session.
+
 Khi client timeout hoặc mất kết nối, không chạy lại job ngay. Kiểm tra
 `colab status`, `colab log` và file remote qua `colab ls`; một tiến trình đã
 khởi chạy có thể vẫn tiếp tục. Dừng runtime bằng `colab stop -s xaiids-e6`
