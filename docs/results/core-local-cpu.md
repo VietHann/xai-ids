@@ -105,3 +105,10 @@ ngày 13/12/2026. Xem [bảng E1, hash và giới hạn](../simargl-public-e1-fu
 Sensor SIMARGL2022 vẫn báo riêng. Đây chưa phải nghiệm thu P5/P6 đủ seed,
 chưa đánh giá KernelSHAP toàn cục cho TabNet, chưa có raw SIMARGL Core hoặc
 kiểm chuyển capture đủ lớp.
+
+Các timing ở mục “Trả kết quả phát hiện trước XAI” là benchmark **đồng bộ**
+ngày 13/12, trong đó JSON quyết định chỉ được ghi sớm hơn khi cùng process
+tiếp tục giải thích. Sau đó Core có tùy chọn detached Docker worker; xem
+[job receipt, kiểm success/failure, tải đồng thời và giới hạn SLA](../core-async-xai.md).
+Đối chiếu mô tả RQ5 với bảng top-5 trong bài XAI-IDS được lưu riêng ở
+[bảng theo lớp](../rq5-feature-reference.md).

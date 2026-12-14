@@ -16,6 +16,18 @@ def test_sampler_never_reintroduces_gate_rejections():
         choose_rows(y, [1, 0, 1, 0, np.nan], .5, ["normal", "A", "B"], 0, np.random.default_rng(101))
 
 
+def test_sampler_caps_routed_rows_per_true_class_without_replacement():
+    y = [0] * 8 + [1] * 40 + [2] * 40
+    p = [.8] * len(y)
+    picks, status = choose_rows(y, p, .5, ["normal", "A", "B"], 0,
+                                np.random.default_rng(101), attacks_per_true_class=7)
+    assert len(picks) == 18
+    assert status == {"normal": {"routed": 8, "sampled": 4},
+                      "A": {"routed": 40, "sampled": 7},
+                      "B": {"routed": 40, "sampled": 7}}
+    assert len(set(picks)) == len(picks)
+
+
 def test_predictor_expands_whole_onehot_group_and_fixes_target_column():
     class Model:
         def predict_proba(self, frame):

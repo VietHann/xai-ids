@@ -62,8 +62,9 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    105/105 lượt theo scope; dùng [runner đã kiểm định danh và resume](e1-e2-run-identity.md)
    khi cần phát lại. E6 Stage 1/2 đã có phép đo thật theo lớp trên NSL/CICIDS;
    SIMARGL public-LABEL đã có E6 Stage 1 theo E1 receipt. Tiếp tục
-   perturbation giữ cấu trúc, KernelSHAP/global TabNet và các phương pháp/tầng
-   còn thiếu. Chỉ đánh dấu hoàn tất khi báo coverage,
+   perturbation giữ cấu trúc, mở rộng KernelSHAP TabNet từ mẫu phân tầng NSL
+   sang census/seed và CICIDS, cùng các phương pháp/tầng còn thiếu. Chỉ đánh
+   dấu hoàn tất khi báo coverage,
    đối chứng, chỉ số theo lớp và thời gian, không chỉ ví dụ đẹp.
 4. **Chốt phần còn phụ thuộc nguồn bàn giao.** Log P0 từng seed và bộ
    SIMARGL sensor có provenance là hai đầu vào chưa xác minh được. Bản
