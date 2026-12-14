@@ -12,8 +12,10 @@ python Framework/cic_core.py train \
   --out ./cic-bundle --seed 42 --threads 2
 ```
 
-Thư mục output phải mới hoặc rỗng. Nếu bị ngắt, xem log và chọn thư mục
-mới; không ghi đè. Tái lập split cố định theo dòng 60/10/30 từ tập đã
+Thư mục output phải mới hoặc rỗng cho lượt mới. Nếu bị ngắt, giữ output và
+chạy lại lệnh cùng tham số với `--resume`; stage đã hoàn tất chỉ được dùng
+lại khi hash/receipt khớp. Stage dở được giữ trong `.recovery/` rồi chạy lại
+từ đầu; TabNet không resume giữa epoch. Tái lập split cố định theo dòng 60/10/30 từ tập đã
 lọc/bỏ trùng. MaxAbs fit chỉ từ train và áp tới các tập còn lại; không
 resample trước khi chia. Chỉ TabNet tầng 2 cân bằng attack train; val/test
 giữ tự nhiên. Giữ kế hoạch ngân sách E2, trần danh nghĩa 1.600 bước tối

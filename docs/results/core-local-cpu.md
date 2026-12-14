@@ -24,6 +24,23 @@ cảnh báo và 2 giải thích; batch clear 2 dòng cho 0 cảnh báo, không g
 Stage 2/XAI. Demo xác nhận các nhánh vận hành, không phải đánh giá chất
 lượng từ mẫu nhỏ.
 
+### Diễn tập CLI bổ sung ngày 14/12/2026
+
+Chạy lại `scripts/nsl_demo.py` với bundle seed 42 sau khi sao chép từng file
+độc lập (không giữ hardlink) sang thư mục sạch. Bản staging gốc có một file
+manifest liên kết cứng với archive đầu vào Colab; verifier từ chối đúng theo
+quy tắc an toàn `st_nlink == 1`. Sau khi đóng gói thành bản độc lập, kiểm
+bundle thành công và CLI xuất đủ JSON/HTML: mixed **4 dòng, 2 alert, 2 giải
+thích**; clear **2 dòng, 0 alert, 0 lượt Stage 2**. Thời gian process từ
+đầu đến `detection_ready` là 2.128 ms cho mixed và 339 ms cho clear; đây
+không phải SLA hoặc phép đo trên hệ thống giữ model nóng.
+
+Bundle SHA-256 giữ nguyên `348f7110cd6e48a32d2fb22ac886d9130fb79ea10006d404eddc7efd6fe8988b`;
+file test được bundle khóa có SHA-256
+`fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84`.
+CSV, JSON và HTML từng dòng chỉ nằm trong `.local/runs/final-audit-nsl-demo-retry/`
+và không đưa vào Git.
+
 Lệnh chính dùng để tái lập:
 
 ```sh

@@ -50,6 +50,7 @@ CICIDS-2017 dùng `python3 scripts/acquire_cicids.py` để kiểm bản archive
 
 - Lưu `bundle.json`, `evaluation.json`, log, checksum đầu vào, commit, image ID và `pip freeze` cùng kết quả. Bundle chỉ load được từ các artifact còn khớp manifest; giữ cả thư mục khi di chuyển bundle tin cậy sang thư mục mới.
 - E1 dùng lại kết quả hoàn tất theo model/seed khi manifest khớp. E2 dùng lại lượt có receipt hợp lệ. E5 dùng checkpoint theo shard. Đọc chính sách phục hồi của runner trước khi nối một output cũ. [Danh tính E1/E2](e1-e2-run-identity.md) · [E5 đầy đủ trên NSL](e5-nsl-full.md)
+- Core CLI hỗ trợ `train --resume` **ở ranh giới stage**. `core-run.json` khóa hash nguồn, cấu hình, mã nguồn, phiên bản package, OS và kiến trúc máy; chỉ bỏ qua preparation/Stage 1/Stage 2/E3 khi toàn bộ output khớp SHA và receipt tương ứng. Từ chối symlink và hardlink trong stage output. Output thiếu receipt hoặc sai hash được giữ trong `.recovery/` rồi stage đó chạy lại. Resume từ giữa epoch của TabNet chưa được hỗ trợ; nếu bị ngắt trong Stage 2, toàn bộ Stage 2 phải chạy lại. Không dùng test để chọn lại threshold/model.
 - Dùng duy nhất một launcher trên cùng thư mục thực nghiệm. Chỉ chạy lại hàng cần bằng chứng mới. Các kết quả lịch sử đã công bố vẫn ở `docs/results/`, còn dữ liệu thô, checkpoint, điểm từng dòng và mẫu demo lưu local.
 
 Ví dụ lệnh E1 cho một split NSL đã chuẩn bị, khi cần một lần đánh giá mới theo recipe full dữ liệu. `--out` là đường dẫn riêng của ma trận.

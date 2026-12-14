@@ -23,6 +23,14 @@ python Framework/nsl_core.py train \
   --out "$RUN/bundle" --seed 42 --threads 2
 ```
 
+Nếu train bị gián đoạn, giữ nguyên thư mục output và chạy lại đúng lệnh với
+`--resume`. Resume chỉ tái sử dụng stage đã hoàn tất và khớp receipt SHA
+(preprocessing, Stage 1, Stage 2, E3); output dở hoặc sai hash được lưu dưới
+`.recovery/` trước khi stage tương ứng chạy lại. TabNet không resume từ giữa
+epoch; ngắt giữa Stage 2 sẽ bắt đầu lại Stage 2. Thay đổi file nguồn, seed,
+thread, package hoặc code làm lệnh từ chối resume; tạo thư mục output mới cho
+một cấu hình nghiên cứu mới.
+
 Tạo hai CSV **minh họa**, không phải tập đánh giá: chọn 2 dòng đi qua gate,
 2 dòng không qua, và một tệp riêng 2 dòng không qua. Chọn cố ý từ điểm
 đã lưu để cả hai nhánh đều xuất hiện. Kiểm hash và chiều dài test trước khi

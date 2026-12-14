@@ -72,14 +72,14 @@ for case in mixed clear; do
 done
 ```
 
-Kỳ vọng: mixed **4 dòng → 2 alert có giải thích**; clear **2 dòng → 0 alert, không gọi tầng 2**. Nếu muốn minh họa cờ review, train **bundle mới** với `--review-fraction 0.10`, không gắn cutoff cũ vào model mới. Với CICIDS, dùng [hai lệnh train/detect riêng](core-cicids-reproduce.md) cho `Framework/cic_core.py`: train từ 8 file, infer từ CSV 15 đặc trưng **chưa chuẩn hóa**; adapter từ chối nhãn/cột thừa. “Raw” ở đây không có nghĩa là đọc gói tin. Core bị ngắt: kiểm log rồi dùng output trống mới; khác với chế độ resume của ma trận.
+Kỳ vọng: mixed **4 dòng → 2 alert có giải thích**; clear **2 dòng → 0 alert, không gọi tầng 2**. Nếu muốn minh họa cờ review, train **bundle mới** với `--review-fraction 0.10`, không gắn cutoff cũ vào model mới. Với CICIDS, dùng [hai lệnh train/detect riêng](core-cicids-reproduce.md) cho `Framework/cic_core.py`: train từ 8 file, infer từ CSV 15 đặc trưng **chưa chuẩn hóa**; adapter từ chối nhãn/cột thừa. “Raw” ở đây không có nghĩa là đọc gói tin. Nếu Core train bị ngắt, có thể chạy lại đúng lệnh cùng tham số thêm `--resume`; resume chỉ ở ranh giới stage, không giữa epoch TabNet.
 
 | Việc cần kiểm sâu hơn | Vào từ đâu |
 |---|---|
 | Nguồn → split → gate/nhãn | [NSL preprocessing](../Framework/NSL_preprossing.py), [CIC preprocessing](../CICIDS-2017/cicids_preprocessing.py), [SIMARGL sensor preprocessing](../RoEduNet-SIMARGL2021/simargl_preprocessing.py); [threshold](../Framework/threshold_audit.py), [Stage 2](../Framework/stage2.py), [runner hai tầng](../Framework/two_stage.py). |
 | Tái lập E1/E2, không nạp nhầm dữ liệu | [E1 CLI/split/digests](e1-cic-uncapped.md), [E2 CLI và ngân sách](e2-matched-budget.md), [kiểm danh tính và resume](e1-e2-run-identity.md). Dùng một launcher/output. E1 lưu từng seed; E2 kiểm receipt gắn với dataset, code, seed, budget và hash artifact. Khi thiếu hoặc sai receipt, giữ nguyên lịch sử và chạy vào thư mục mới. Không ghi lại hash để hợp thức hóa artifact. |
 | Tái lập E3–E6 | [Replay E3 và manifest](e3-native-vs-matched.md), [E4](e4-review-flag.md), [E5](e5-alert-explanations.md), [E6 nhiều seed](e6-real-neighbors.md). Stage 1 E6 artifacts và fingerprints ở `docs/results/e6-stage1-real-neighbors-{nsl,cicids}.json`; report verifier so hash với source. Một số phép replay khác cần checkpoint/phân bố nền/điểm dự đoán đúng bản cục bộ. Nếu thiếu: train lại từ nguồn tin cậy với recipe đã khóa; ghi nhận **lần chạy mới**, không nhận là cùng checkpoint. Khi cần khớp hash mã E6 Stage 2 đã công bố, dùng [`da49c13`](https://github.com/VietHann/xai-ids/tree/da49c13cd230eae747f2b463d8d7734b3d4eeb83). Checksum không thay chữ ký; không deserialize artifact không tin cậy. |
-| Kiểm hồi quy phần mềm | Full suite sau bổ sung E6 Stage 1 report/study planner: **197 passed** trong 31,84 giây, 4 warning SciPy/TabNet. Đây là kiểm phần mềm, không phải điểm nghiên cứu. |
+| Kiểm hồi quy phần mềm | Full suite hiện tại: **204 passed** trong 47,91 giây, 4 warning SciPy/TabNet. Đây là kiểm phần mềm, không phải điểm nghiên cứu. Core có resume ở ranh giới stage; chưa phục hồi được giữa epoch TabNet. |
 
 ## 4. Roadmap ưu tiên để nghiệm thu
 

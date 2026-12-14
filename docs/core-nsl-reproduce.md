@@ -29,8 +29,10 @@ python Framework/nsl_core.py train \
   --out ./nsl-bundle --seed 42 --threads 2
 ```
 
-`--out` phải chưa tồn tại hoặc là thư mục rỗng. Nếu bị gián đoạn, kiểm log và
-chọn thư mục mới; CLI không ghi đè hoặc resume chạy dở. Dùng KDDTrain+ để
+`--out` phải chưa tồn tại hoặc là thư mục rỗng cho lượt mới. Nếu bị gián
+đoạn, giữ thư mục đó và chạy lại cùng lệnh với `--resume`; chỉ stage đã xong
+và qua kiểm hash/receipt mới được tái sử dụng. Stage dở được giữ trong
+`.recovery/` rồi chạy lại từ đầu. TabNet không resume giữa epoch. Dùng KDDTrain+ để
 chia train/validation (seed 42, tỷ lệ validation 0,1); scaler/one-hot fit
 chỉ trên train. Không oversample ở bước chuẩn bị. TabNet cân bằng **chỉ**
 các dòng attack trong train; dùng cùng quy hoạch ngân sách E2 (trần 1.600
