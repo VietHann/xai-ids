@@ -85,7 +85,7 @@ def load_single(parent, kind, seed, names, rows):
     return scores, expected, stats["training_info"]
 
 
-def load_second(e2_dir, seed, kind, sample, names, ids, *, legacy_bundle=None, extra_files=()):
+def load_second(e2_dir, seed, kind, sample, names, ids, *, legacy_bundle=None, extra_files=(), device="cpu"):
     run, hashes = verify_second(e2_dir, seed, kind, sample, names, legacy_bundle=legacy_bundle,
                                 extra_files=extra_files)
     label_map = json.loads((run / "label_map.json").read_text())
@@ -93,7 +93,7 @@ def load_second(e2_dir, seed, kind, sample, names, ids, *, legacy_bundle=None, e
         raise ValueError("Wrong attack-only label map")
     if kind == "tabnet":
         from tabnet_model import TabNetModel
-        model = TabNetModel.load(run / "model.zip", device="cpu")
+        model = TabNetModel.load(run / "model.zip", device=device)
     else:
         import joblib
         # Load only the local checkpoints emitted by the trusted E2 pipeline.

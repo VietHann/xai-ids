@@ -158,6 +158,8 @@ def audit(a):
     from lime.lime_tabular import LimeTabularExplainer
     import torch
     torch.set_num_threads(1)
+    if a.device == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA was requested but no CUDA device is available")
     expected=verify_e2_split(a.e2_root,a.dataset,a.prepared_dir)
     names,normal=load_dataset_meta(a.prepared_dir)
     # Load trusted local prepared files after checking the recorded E2 hashes.
@@ -217,11 +219,11 @@ def audit(a):
         if a.core_bundles_root is None:
             model_dir=a.e2_root/a.dataset/"tabnet_kmeans_smote"/f"seed{ms}"/"runs"/"tabnet_kmeans_smote"/f"seed{ms}"
             model,h=load_second(a.e2_root/a.dataset,ms,"tabnet","kmeans_smote",names,ids,
-                                extra_files=("test_proba.npy",))
+                                extra_files=("test_proba.npy",),device=a.device)
         else:
             bundle, e2_dir, model_dir=stage2_bundle_paths(a.core_bundles_root,a.dataset,ms)
             model,h=load_second(e2_dir,ms,"tabnet","kmeans_smote",names,ids,
-                                legacy_bundle=bundle,extra_files=("test_proba.npy",))
+                                legacy_bundle=bundle,extra_files=("test_proba.npy",),device=a.device)
         model_meta=json.loads((model_dir/"model.json").read_text())
         if model_meta["seed"]!=ms or model_meta["feature_names"]!=cols:
             raise ValueError("Stage 2 model seed or columns mismatch")
@@ -314,7 +316,9 @@ def audit(a):
             "background_rows":len(base),"sample_seed":a.sample_seed,"lime_seeds":a.lime_seeds,
             "lime_samples":a.lime_samples,"top_k":a.top_k,"donors_per_anchor":a.donors,
             "donor_source":"nearest genuine routed validation neighbors; substitutions can violate cross-feature constraints",
-            "model_seeds":a.model_seeds,"models":seeds,
+            "model_seeds":a.model_seeds,"inference_device":a.device,
+            "accelerator":torch.cuda.get_device_name(0) if a.device=="cuda" else "CPU",
+            "models":seeds,
             "cross_model_first_lime_seed":cross,"reference_gate_provenance":gate_hashes,
             "source_split_sha256":expected,"stage2_sha256":hashes,
             "versions":{p:version(p) for p in ("lime","pytorch-tabnet","torch","numpy","pandas","scikit-learn")},
@@ -334,6 +338,8 @@ def main():
         p.add_argument("--"+f,type=Path,required=True)
     p.add_argument("--core-bundles-root",type=Path,default=None,
                    help="Optional local root containing nsl-seed42..46 or cic-seed42..46 Core bundles")
+    p.add_argument("--device",choices=("cpu","cuda"),default="cpu",
+                   help="TabNet inference device; CUDA requires a visible GPU")
     for f,v in (("per-class",6),("neighbors",24),("donors",8),("pool-cap",8192),("background",512),("lime-samples",500),
                  ("top-k",5),("sample-seed",101)):
         p.add_argument("--"+f,type=int,default=v)
