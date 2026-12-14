@@ -1,6 +1,6 @@
 # Chỉ mục tài liệu bàn giao gốc
 
-Năm file dưới đây đã được sao chép byte-for-byte từ `xai-ids-1/X-IDS/` vào thư mục local `docs/handoff-original/` để đối chiếu với source, đề cương và kế hoạch thí nghiệm. SHA-256 được ghi để kiểm tra bản local; các file gốc không được chỉnh sửa.
+Năm file dưới đây được sao chép byte-for-byte từ `VietHann/xai-ids-1/X-IDS/` (commit `52fd86f439347521724f0c74c802fbe034728667`) vào `docs/handoff-original/` trong repo chính. Đối chiếu SHA-256 với Git object của commit bàn giao và với bản local đều khớp; tài liệu gốc không bị chỉnh sửa.
 
 | File | SHA-256 |
 |---|---|
@@ -10,4 +10,4 @@ Năm file dưới đây đã được sao chép byte-for-byte từ `xai-ids-1/X-
 | `XAI-IDS.pdf` | `362eeb0cf2127124d1f962e4b19abfb31090b749754894c54a68f200646f8dea` |
 | `XI2S-IDS.pdf` | `1d0286d78ef2673fc9649445aa7a22fa860657cd1bf0d1f0b1d0a839a85b9d27` |
 
-**Phạm vi lưu:** `docs/handoff-original/` đang được loại khỏi Git bởi mục local `.git/info/exclude`. Bản sao có trên checkout này nhưng không được đưa vào commit/remote. Chỉ mục và tài liệu nghiên cứu đối chiếu được lưu trong Git; nếu cần chia sẻ các file gốc, quyết định đó cần xem xét riêng về quyền phát hành và thông tin cá nhân trong tài liệu bàn giao.
+**Phạm vi lưu:** cả năm file gốc và chỉ mục SHA được theo dõi trong Git để người tiếp quản có đủ tài liệu nguồn. Chúng được lưu nguyên trạng, không biên tập nội dung.
