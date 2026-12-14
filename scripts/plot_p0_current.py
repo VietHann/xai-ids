@@ -21,6 +21,9 @@ def save_figure(fig, path: Path, dpi: int = 220):
     elif path.suffix == ".pdf":
         metadata = {"CreationDate": None, "ModDate": None}
     fig.savefig(path, dpi=dpi, bbox_inches="tight", metadata=metadata)
+    if path.suffix == ".svg":
+        lines = path.read_text(encoding="utf-8").splitlines()
+        path.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
 
 
 def rows(path: Path):
