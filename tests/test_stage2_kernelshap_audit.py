@@ -4,7 +4,7 @@ import sys
 import numpy as np
 import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Framework"))
-from stage2_kernelshap_audit import choose_rows, group_predictor, kernel_values
+from stage2_kernelshap_audit import choose_rows, group_predictor, kernel_values, validate_fixed_rows
 
 
 def test_sampler_never_reintroduces_gate_rejections():
@@ -26,6 +26,18 @@ def test_sampler_caps_routed_rows_per_true_class_without_replacement():
                       "A": {"routed": 40, "sampled": 7},
                       "B": {"routed": 40, "sampled": 7}}
     assert len(set(picks)) == len(picks)
+
+
+def test_fixed_indices_are_unique_in_range_and_pass_the_gate():
+    rows, support, digest = validate_fixed_rows([0, 2, 3], [0, 1, 1, 2], [.9, .1, .8, .7], .5,
+                                                ["normal", "A", "B"])
+    assert rows == [0, 2, 3]
+    assert support["A"] == {"routed": 1, "sampled": 1}
+    assert len(digest) == 64
+    with pytest.raises(ValueError, match="pass this bundle"):
+        validate_fixed_rows([0, 1], [0, 1], [.9, .1], .5, ["normal", "A"])
+    with pytest.raises(ValueError, match="unique in-range"):
+        validate_fixed_rows([0, 0], [0], [.9], .5, ["normal"])
 
 
 def test_predictor_expands_whole_onehot_group_and_fixes_target_column():

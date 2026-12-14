@@ -35,61 +35,65 @@ Mẫu chọn có chủ đích, không đại diện cho toàn bộ cảnh báo.
 | Thời gian KernelSHAP p50/p95 mức 128, CPU | 43/58 ms |
 | Thời gian KernelSHAP p50/p95 mức 256, CPU | 73/90 ms |
 
-## Mẫu phân tầng rộng hơn trên GPU
+## Mẫu phân tầng cố định qua năm seed trên GPU
 
-Ngày 14/12/2026, chạy cùng bundle NSL seed 42 trên Colab Tesla T4, lấy
-ngẫu nhiên có seed tối đa 25 alert được gate cho từng nhãn thật (Normal tối
-đa 4 false positive). Có **104 alert**: 4 Normal, 25 DoS, 25 Probe, 25 R2L,
-25 U2R. Target vẫn là xác suất TabNet có điều kiện cho lớp attack được dự
-đoán. KernelSHAP dùng nền 12 dòng train thật, 41 nhóm feature, budget
-128/256 và hai seed ở budget 256; LIME đối chứng dùng 512 dòng train và
-500 perturbation. Bundle, split và source có SHA-256 trong JSON.
+Ngày 14/12/2026, chạy trên Colab Tesla T4 với cùng 104 alert KDDTest+ cho
+cả model seed **42–46**: tối đa 25 hàng được gate cho từng nhãn thật và 4
+Normal false positive. Cả năm gate chấp nhận đúng cùng các hàng. Mỗi model
+giải thích xác suất TabNet có điều kiện cho lớp attack dự đoán, với KernelSHAP
+41 nhóm feature, 12 dòng background train, budget 128/256 và hai seed ở 256;
+LIME đối chứng dùng 512 dòng train và 500 perturbation. Aggregate verifier
+kiểm hash cố định của hàng test, background KernelSHAP và background LIME.
 
-| Đo lường | Kết quả |
-|---|---:|
-| Sai số cộng lớn nhất | 4,44 × 10⁻¹⁶ |
-| Top-5 Jaccard giữa budget 128/256 (mean) | 0,655 |
-| Top-5 Jaccard giữa seed 42/43 ở 256 (mean) | 0,735; median 0,667 |
-| Top-5 Jaccard với TabNet masks / grouped LIME (mean) | 0,317 / 0,251 |
-| KernelSHAP budget 256, p50/p95 | 79,3 / 119,5 ms |
-| LIME R² p50 | 0,146 |
-| Cảnh báo hồi quy LIME bị điều kiện kém | 72 `LinAlgWarning` |
+| Nhãn dự đoán | Support theo model seed 42, 43, 44, 45, 46 | Mean top-5 Jaccard giữa 10 cặp model seed |
+|---|---:|---:|
+| DoS | 44, 32, 30, 31, 31 | 0,226 |
+| Probe | 20, 28, 29, 27, 41 | 0,343 |
+| R2L | 30, 30, 30, 8, 12 | 0,240 |
+| U2R | 10, 14, 15, 38, 20 | 0,276 |
 
-Theo lớp **được TabNet dự đoán**, support/top-5 KernelSHAP mean-absolute:
-DoS (44): `service`, `dst_host_same_src_port_rate`, `dst_host_count`,
-`flag`, `dst_host_diff_srv_rate`; Probe (20): `dst_host_diff_srv_rate`,
-`service`, `dst_host_srv_count`, `diff_srv_rate`,
-`dst_host_same_src_port_rate`; R2L (30): `service`, `Protocol_type`,
-`srv_serror_rate`, `flag`, `same_srv_rate`; U2R (10): `root_shell`,
-`num_root`, `dst_host_count`, `service`, `urgent`. Các ranking là mô tả
-trên mẫu test phân tầng nhỏ, không phải census toàn bộ alert. 72 cảnh báo
-solver thuộc các hồi quy LIME; additivity KernelSHAP vẫn đạt sai số nêu
-trên, nhưng cảnh báo làm giảm độ tin cậy của so sánh LIME.
+Qua năm seed, sai số cộng tối đa nằm trong **4,4–6,7×10⁻¹⁶**. Jaccard
+top-5 giữa budget 128/256 theo seed là **0,555–0,640**; giữa hai seed của
+KernelSHAP ở budget 256 là **0,596–0,697**. Thời gian budget 256 có p50
+**83,5–84,3 ms** và p95 **117,7–124,3 ms**. Xếp hạng qua model seed còn
+thấp hơn, mean Jaccard **0,226–0,343** tùy lớp dự đoán. Đây là kết quả âm
+về độ ổn định: top-5 thay đổi đáng kể khi đổi model seed trên cùng hàng
+đánh giá. R2L/U2R có support dự đoán thấp ở một số seed, nên ranking của
+hai lớp này đặc biệt chưa chắc.
 
-Runtime Colab dùng Python 3.13.18, SHAP 0.50.0, NumPy 2.4.6,
-scikit-learn 1.6.1 và pytorch-tabnet 4.1.0; bundle được tạo với
-scikit-learn 1.5.2 nên phát `InconsistentVersionWarning` khi đọc
-`LabelEncoder`. Kết quả giữ nguyên checksum artifact và kiểm parity gate,
-nhưng môi trường lệch phiên bản là giới hạn tái lập cần lưu ý. Đây vẫn là
-phép đo một model seed và một background; không thay lời kết E6, không xác
-nhận tính nhân quả hay tính hợp lệ của flow được tạo bởi coalition.
+Mẫu giữ cố định SHA-256
+`9c43f3c7c6cbf448b43b17bdb1b1b9da320aa388efa9cc18e89b39346b73a930`;
+hash của 512 dòng background LIME và 12 dòng KernelSHAP cũng được ghi trong
+mỗi report. Môi trường Colab dùng Python 3.13.18, SHAP 0.50.0, NumPy 2.4.6,
+scikit-learn 1.6.1 và pytorch-tabnet 4.1.0; checkpoint chứa LabelEncoder từ
+scikit-learn 1.5.2 nên runtime phát `InconsistentVersionWarning`.
 
-[JSON kết quả phân tầng và hash](results/stage2-kernelshap-nsl-stratified-seed42.json).
+[Aggregate 5 seed](results/stage2-kernelshap-nsl-stratified-multiseed.json) ·
+[seed 42](results/stage2-kernelshap-nsl-stratified-seed42.json) ·
+[seed 43](results/stage2-kernelshap-nsl-stratified-seed43.json) ·
+[seed 44](results/stage2-kernelshap-nsl-stratified-seed44.json) ·
+[seed 45](results/stage2-kernelshap-nsl-stratified-seed45.json) ·
+[seed 46](results/stage2-kernelshap-nsl-stratified-seed46.json).
 
-Lệnh tái chạy trên Colab CLI từ repo root, với bundle local tại
-`.local/runs/nsl-seed42`:
+Đây vẫn chỉ là mẫu test đã dùng trong các thực nghiệm trước, không phải
+holdout mới hay census toàn bộ alert. Coalition giữ one-hot theo nhóm nhưng
+không bảo toàn mọi quan hệ của flow; additivity không chứng minh giải thích
+nhân quả. Chưa có KernelSHAP trên CICIDS.
+
+Lệnh tái chạy trên Colab CLI từ repo root, với bundle `.local/runs/nsl-seed42`
+đến `nsl-seed46`:
 
 ```sh
-tar -czf .local/runs/colab-kernelshap-input.tar.gz \
-  Framework scripts/colab_kernelshap_run.py .local/runs/nsl-seed42
-colab new -s xaiids-kernelshap --gpu T4
-colab upload -s xaiids-kernelshap .local/runs/colab-kernelshap-input.tar.gz \
+tar -czf .local/runs/colab-kernelshap-multiseed-input.tar.gz \
+  Framework scripts/colab_kernelshap_run.py .local/runs/nsl-seed{42..46}
+colab new -s xaiids-kernelshap-5seed --gpu T4
+colab upload -s xaiids-kernelshap-5seed .local/runs/colab-kernelshap-multiseed-input.tar.gz \
   /content/xaiids-kernelshap-input.tar.gz
-colab exec -s xaiids-kernelshap --timeout 0 -f scripts/colab_kernelshap_run.py
-colab download -s xaiids-kernelshap \
-  /content/xaiids-kernelshap/stage2-kernelshap-nsl-stratified-seed42.json \
-  docs/results/stage2-kernelshap-nsl-stratified-seed42.json
-colab stop -s xaiids-kernelshap
+colab exec -s xaiids-kernelshap-5seed --timeout 0 -f scripts/colab_kernelshap_run.py
+colab download -s xaiids-kernelshap-5seed \
+  /content/xaiids-kernelshap/stage2-kernelshap-nsl-stratified-multiseed.json \
+  docs/results/stage2-kernelshap-nsl-stratified-multiseed.json
+colab stop -s xaiids-kernelshap-5seed
 ```
 
 Thời gian chỉ đo lời gọi giải thích sau khi đã nạp mô hình/nền, không là
@@ -98,10 +102,10 @@ cho overlap khác nhau. Một nền nhỏ và một model seed chưa đủ để
 E6 hay kết luận theo từng lớp. Bổ sung sau pilot: đã có global TreeSHAP
 Stage 1 và TabNet masks theo lớp trên toàn test NSL/CICIDS seed 42
 ([báo cáo và hash](results/core-local-cpu.md)); ngoài ra có [KernelSHAP
-Stage 2 phân tầng 104 alert NSL seed 42 trên T4](results/stage2-kernelshap-nsl-stratified-seed42.json).
-Đây chỉ là global ranking mô tả cho mẫu test stratified, không phải census
-toàn bộ alert hay nhiều seed. CICIDS KernelSHAP và KernelSHAP toàn test vẫn
-chưa có. **119 test đạt ở thời điểm pilot.**
+Stage 2 phân tầng 104 alert NSL qua năm model seed trên T4](results/stage2-kernelshap-nsl-stratified-multiseed.json).
+Đây là global ranking mô tả trên mẫu test, không phải census toàn bộ alert.
+CICIDS KernelSHAP và KernelSHAP toàn test vẫn chưa có. **119 test đạt ở
+thời điểm pilot.**
 
 ```sh
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \

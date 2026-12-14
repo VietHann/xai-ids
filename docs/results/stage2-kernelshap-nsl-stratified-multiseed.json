@@ -1,0 +1,945 @@
+{
+  "dataset": "NSL-KDD",
+  "scope": "Stage 2 KernelSHAP; fixed shared gate-routed test rows across five model seeds",
+  "model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "shared_sample_indices_sha256": "9c43f3c7c6cbf448b43b17bdb1b1b9da320aa388efa9cc18e89b39346b73a930",
+  "shared_lime_background_row_indices_sha256": "513cfd00173bd2943695c854ba3ae1a37632a818ee4f8a320ff9a04e36c4a91b",
+  "shared_kernel_background_row_indices_sha256": "e0eec3e0c4366e2cf657ca78af6fd093ca90a6301801d5da0f5620fde5e5eaa1",
+  "alerts": 104,
+  "by_true_label": {
+    "Normal": {
+      "routed": 820,
+      "sampled": 4
+    },
+    "DoS": {
+      "routed": 7008,
+      "sampled": 25
+    },
+    "Probe": {
+      "routed": 2396,
+      "sampled": 25
+    },
+    "R2L": {
+      "routed": 1120,
+      "sampled": 25
+    },
+    "U2R": {
+      "routed": 48,
+      "sampled": 25
+    }
+  },
+  "predicted_class_support_by_seed": {
+    "42": {
+      "DoS": 44,
+      "Probe": 20,
+      "R2L": 30,
+      "U2R": 10
+    },
+    "43": {
+      "Probe": 28,
+      "DoS": 32,
+      "R2L": 30,
+      "U2R": 14
+    },
+    "44": {
+      "DoS": 30,
+      "Probe": 29,
+      "R2L": 30,
+      "U2R": 15
+    },
+    "45": {
+      "Probe": 27,
+      "R2L": 8,
+      "DoS": 31,
+      "U2R": 38
+    },
+    "46": {
+      "Probe": 41,
+      "DoS": 31,
+      "R2L": 12,
+      "U2R": 20
+    }
+  },
+  "top5_feature_ranking_by_predicted_class_and_seed": {
+    "42": {
+      "DoS": {
+        "support": 44,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.13977099728628256
+          },
+          {
+            "feature": "dst_host_same_src_port_rate",
+            "mean_abs": 0.04333610029960522
+          },
+          {
+            "feature": "root_shell",
+            "mean_abs": 0.03714766619605073
+          },
+          {
+            "feature": "dst_host_srv_count",
+            "mean_abs": 0.026828968256528186
+          },
+          {
+            "feature": "Protocol_type",
+            "mean_abs": 0.026232387692994585
+          }
+        ]
+      },
+      "Probe": {
+        "support": 20,
+        "top_features": [
+          {
+            "feature": "dst_host_diff_srv_rate",
+            "mean_abs": 0.35605708815919634
+          },
+          {
+            "feature": "service",
+            "mean_abs": 0.1486299847387716
+          },
+          {
+            "feature": "dst_host_same_src_port_rate",
+            "mean_abs": 0.11397072293415718
+          },
+          {
+            "feature": "diff_srv_rate",
+            "mean_abs": 0.10921092709436886
+          },
+          {
+            "feature": "dst_host_srv_count",
+            "mean_abs": 0.07743527499607777
+          }
+        ]
+      },
+      "R2L": {
+        "support": 30,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.4984221113315288
+          },
+          {
+            "feature": "srv_serror_rate",
+            "mean_abs": 0.10314702226758156
+          },
+          {
+            "feature": "same_srv_rate",
+            "mean_abs": 0.08177995893262921
+          },
+          {
+            "feature": "flag",
+            "mean_abs": 0.055378439409236445
+          },
+          {
+            "feature": "logged_in",
+            "mean_abs": 0.0311132248819886
+          }
+        ]
+      },
+      "U2R": {
+        "support": 10,
+        "top_features": [
+          {
+            "feature": "root_shell",
+            "mean_abs": 0.2197147102793205
+          },
+          {
+            "feature": "num_root",
+            "mean_abs": 0.2092757624133732
+          },
+          {
+            "feature": "dst_host_count",
+            "mean_abs": 0.12729650018730757
+          },
+          {
+            "feature": "service",
+            "mean_abs": 0.11018037611773919
+          },
+          {
+            "feature": "urgent",
+            "mean_abs": 0.06852495418259714
+          }
+        ]
+      }
+    },
+    "43": {
+      "DoS": {
+        "support": 32,
+        "top_features": [
+          {
+            "feature": "flag",
+            "mean_abs": 0.16310587025221632
+          },
+          {
+            "feature": "service",
+            "mean_abs": 0.15185551530998898
+          },
+          {
+            "feature": "dst_host_same_srv_rate",
+            "mean_abs": 0.0915483777633832
+          },
+          {
+            "feature": "Protocol_type",
+            "mean_abs": 0.0516154816743776
+          },
+          {
+            "feature": "same_srv_rate",
+            "mean_abs": 0.034315921284869086
+          }
+        ]
+      },
+      "Probe": {
+        "support": 28,
+        "top_features": [
+          {
+            "feature": "dst_host_diff_srv_rate",
+            "mean_abs": 0.17950843420991472
+          },
+          {
+            "feature": "flag",
+            "mean_abs": 0.14716000942880242
+          },
+          {
+            "feature": "diff_srv_rate",
+            "mean_abs": 0.1298976010753826
+          },
+          {
+            "feature": "service",
+            "mean_abs": 0.07641898568068416
+          },
+          {
+            "feature": "dst_host_same_srv_rate",
+            "mean_abs": 0.06196806998309482
+          }
+        ]
+      },
+      "R2L": {
+        "support": 30,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.28985909935389714
+          },
+          {
+            "feature": "dst_host_count",
+            "mean_abs": 0.13279968846950402
+          },
+          {
+            "feature": "flag",
+            "mean_abs": 0.12091970256856105
+          },
+          {
+            "feature": "Protocol_type",
+            "mean_abs": 0.05690296179130485
+          },
+          {
+            "feature": "diff_srv_rate",
+            "mean_abs": 0.04117063353162758
+          }
+        ]
+      },
+      "U2R": {
+        "support": 14,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.39062887241144384
+          },
+          {
+            "feature": "num_file_creations",
+            "mean_abs": 0.09388552485742443
+          },
+          {
+            "feature": "root_shell",
+            "mean_abs": 0.07190620291922255
+          },
+          {
+            "feature": "same_srv_rate",
+            "mean_abs": 0.062369646649521736
+          },
+          {
+            "feature": "count",
+            "mean_abs": 0.0618767457104884
+          }
+        ]
+      }
+    },
+    "44": {
+      "DoS": {
+        "support": 30,
+        "top_features": [
+          {
+            "feature": "count",
+            "mean_abs": 0.1427800706397261
+          },
+          {
+            "feature": "service",
+            "mean_abs": 0.12300301999911167
+          },
+          {
+            "feature": "serror_rate",
+            "mean_abs": 0.059063654201628804
+          },
+          {
+            "feature": "wrong_fragment",
+            "mean_abs": 0.018536750329258216
+          },
+          {
+            "feature": "flag",
+            "mean_abs": 0.014720249674754363
+          }
+        ]
+      },
+      "Probe": {
+        "support": 29,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.223154947901031
+          },
+          {
+            "feature": "count",
+            "mean_abs": 0.1530566849766109
+          },
+          {
+            "feature": "serror_rate",
+            "mean_abs": 0.15009101484410953
+          },
+          {
+            "feature": "diff_srv_rate",
+            "mean_abs": 0.11330540105091622
+          },
+          {
+            "feature": "dst_host_diff_srv_rate",
+            "mean_abs": 0.07994657122265669
+          }
+        ]
+      },
+      "R2L": {
+        "support": 30,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.39501474464226055
+          },
+          {
+            "feature": "count",
+            "mean_abs": 0.17803138846038052
+          },
+          {
+            "feature": "same_srv_rate",
+            "mean_abs": 0.1342240234920243
+          },
+          {
+            "feature": "dst_host_same_src_port_rate",
+            "mean_abs": 0.09256755602649172
+          },
+          {
+            "feature": "serror_rate",
+            "mean_abs": 0.07893033925073986
+          }
+        ]
+      },
+      "U2R": {
+        "support": 15,
+        "top_features": [
+          {
+            "feature": "root_shell",
+            "mean_abs": 0.6904369997399676
+          },
+          {
+            "feature": "count",
+            "mean_abs": 0.2202787307816229
+          },
+          {
+            "feature": "serror_rate",
+            "mean_abs": 0.07661919730365603
+          },
+          {
+            "feature": "service",
+            "mean_abs": 0.01283592338336138
+          },
+          {
+            "feature": "logged_in",
+            "mean_abs": 0.010268728204724128
+          }
+        ]
+      }
+    },
+    "45": {
+      "DoS": {
+        "support": 31,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.19214925321432624
+          },
+          {
+            "feature": "flag",
+            "mean_abs": 0.09368408058738975
+          },
+          {
+            "feature": "same_srv_rate",
+            "mean_abs": 0.08940692566478929
+          },
+          {
+            "feature": "dst_host_rerror_rate",
+            "mean_abs": 0.07126776535944802
+          },
+          {
+            "feature": "dst_host_serror_rate",
+            "mean_abs": 0.03379161804520076
+          }
+        ]
+      },
+      "Probe": {
+        "support": 27,
+        "top_features": [
+          {
+            "feature": "dst_host_diff_srv_rate",
+            "mean_abs": 0.30346197238510414
+          },
+          {
+            "feature": "service",
+            "mean_abs": 0.185446128307368
+          },
+          {
+            "feature": "same_srv_rate",
+            "mean_abs": 0.08371642210625684
+          },
+          {
+            "feature": "flag",
+            "mean_abs": 0.07313554497538755
+          },
+          {
+            "feature": "dst_host_srv_rerror_rate",
+            "mean_abs": 0.04212766671291068
+          }
+        ]
+      },
+      "R2L": {
+        "support": 8,
+        "top_features": [
+          {
+            "feature": "is_guest_login",
+            "mean_abs": 0.2971955849150447
+          },
+          {
+            "feature": "service",
+            "mean_abs": 0.2149385194472023
+          },
+          {
+            "feature": "same_srv_rate",
+            "mean_abs": 0.07769516105695622
+          },
+          {
+            "feature": "flag",
+            "mean_abs": 0.06271015687110389
+          },
+          {
+            "feature": "urgent",
+            "mean_abs": 0.04601201189266904
+          }
+        ]
+      },
+      "U2R": {
+        "support": 38,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.3936310493567875
+          },
+          {
+            "feature": "num_file_creations",
+            "mean_abs": 0.222996941692675
+          },
+          {
+            "feature": "flag",
+            "mean_abs": 0.08249734665983047
+          },
+          {
+            "feature": "count",
+            "mean_abs": 0.019856940254875298
+          },
+          {
+            "feature": "srv_rerror_rate",
+            "mean_abs": 0.018864199920524922
+          }
+        ]
+      }
+    },
+    "46": {
+      "DoS": {
+        "support": 31,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.12390077832491479
+          },
+          {
+            "feature": "count",
+            "mean_abs": 0.10542839690289174
+          },
+          {
+            "feature": "logged_in",
+            "mean_abs": 0.05154693468066156
+          },
+          {
+            "feature": "dst_host_same_src_port_rate",
+            "mean_abs": 0.040257625981945315
+          },
+          {
+            "feature": "dst_host_serror_rate",
+            "mean_abs": 0.025924345511857034
+          }
+        ]
+      },
+      "Probe": {
+        "support": 41,
+        "top_features": [
+          {
+            "feature": "dst_host_diff_srv_rate",
+            "mean_abs": 0.2193721308034578
+          },
+          {
+            "feature": "diff_srv_rate",
+            "mean_abs": 0.14192290700086752
+          },
+          {
+            "feature": "count",
+            "mean_abs": 0.1286871198061092
+          },
+          {
+            "feature": "dst_host_same_src_port_rate",
+            "mean_abs": 0.11994938465959079
+          },
+          {
+            "feature": "logged_in",
+            "mean_abs": 0.06864911998958619
+          }
+        ]
+      },
+      "R2L": {
+        "support": 12,
+        "top_features": [
+          {
+            "feature": "count",
+            "mean_abs": 0.1883669844145557
+          },
+          {
+            "feature": "is_guest_login",
+            "mean_abs": 0.1864739572792076
+          },
+          {
+            "feature": "logged_in",
+            "mean_abs": 0.16059792609298293
+          },
+          {
+            "feature": "service",
+            "mean_abs": 0.1510801276861515
+          },
+          {
+            "feature": "is_host_login",
+            "mean_abs": 0.053634529106172724
+          }
+        ]
+      },
+      "U2R": {
+        "support": 20,
+        "top_features": [
+          {
+            "feature": "service",
+            "mean_abs": 0.3160515013647952
+          },
+          {
+            "feature": "count",
+            "mean_abs": 0.17075548529715462
+          },
+          {
+            "feature": "logged_in",
+            "mean_abs": 0.104222914103189
+          },
+          {
+            "feature": "dst_host_srv_count",
+            "mean_abs": 0.09001959435211233
+          },
+          {
+            "feature": "num_compromised",
+            "mean_abs": 0.055836829329581374
+          }
+        ]
+      }
+    }
+  },
+  "cross_seed_top5_stability_by_predicted_class": {
+    "DoS": {
+      "support_by_seed": {
+        "42": 44,
+        "43": 32,
+        "44": 30,
+        "45": 31,
+        "46": 31
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 0.25
+        }
+      ],
+      "mean_top5_jaccard": 0.2261904761904762
+    },
+    "Probe": {
+      "support_by_seed": {
+        "42": 20,
+        "43": 28,
+        "44": 29,
+        "45": 27,
+        "46": 41
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 0.1111111111111111
+        }
+      ],
+      "mean_top5_jaccard": 0.34325396825396826
+    },
+    "R2L": {
+      "support_by_seed": {
+        "42": 30,
+        "43": 30,
+        "44": 30,
+        "45": 8,
+        "46": 12
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 0.25
+        }
+      ],
+      "mean_top5_jaccard": 0.24007936507936506
+    },
+    "U2R": {
+      "support_by_seed": {
+        "42": 10,
+        "43": 14,
+        "44": 15,
+        "45": 38,
+        "46": 20
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 0.25
+        }
+      ],
+      "mean_top5_jaccard": 0.2757936507936508
+    }
+  },
+  "max_additivity_error_by_seed": {
+    "42": 6.661338147750939e-16,
+    "43": 4.440892098500626e-16,
+    "44": 5.551115123125783e-16,
+    "45": 4.440892098500626e-16,
+    "46": 4.440892098500626e-16
+  },
+  "mean_top5_jaccard_budget_128_vs_256_by_seed": {
+    "42": 0.5818833943833944,
+    "43": 0.6395375457875457,
+    "44": 0.622481684981685,
+    "45": 0.5551739926739927,
+    "46": 0.6168727106227107
+  },
+  "mean_top5_jaccard_kernel_seed_42_vs_43_by_seed": {
+    "42": 0.6299984737484737,
+    "43": 0.696886446886447,
+    "44": 0.6626602564102565,
+    "45": 0.5955815018315019,
+    "46": 0.6622023809523809
+  },
+  "reports": [
+    "stage2-kernelshap-nsl-stratified-seed42.json",
+    "stage2-kernelshap-nsl-stratified-seed43.json",
+    "stage2-kernelshap-nsl-stratified-seed44.json",
+    "stage2-kernelshap-nsl-stratified-seed45.json",
+    "stage2-kernelshap-nsl-stratified-seed46.json"
+  ],
+  "limitations": [
+    "Fixed test sample was stratified using true labels and routed by the existing gate; it is not a new independent holdout.",
+    "One shared sampled set and one training background do not establish full-census feature importance.",
+    "KernelSHAP coalitions preserve grouped one-hot exclusivity but not all flow dependencies.",
+    "Cross-seed top-5 overlap is descriptive, not evidence of causal attribution or SOC usefulness."
+  ]
+}

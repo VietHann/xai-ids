@@ -1,0 +1,255 @@
+{
+  "dataset": "NSL-KDD",
+  "scope": "class-stratified routed KDDTest+ sample; offline Stage 2 only",
+  "model_seed": 45,
+  "sample_seed": 101,
+  "gate_threshold": 0.004701691526202992,
+  "alerts": 104,
+  "inference_device": "cuda",
+  "requested_attacks_per_true_class": 25,
+  "sample_selection": "fixed shared test-row indices",
+  "shared_sample_indices_sha256": "9c43f3c7c6cbf448b43b17bdb1b1b9da320aa388efa9cc18e89b39346b73a930",
+  "runtime": {
+    "device": "cuda",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "Tesla T4",
+    "numpy_version": "2.4.6",
+    "scikit_learn_version": "1.6.1",
+    "shap_version": "0.50.0",
+    "pytorch_tabnet_version": "4.1.0"
+  },
+  "by_true_label": {
+    "Normal": {
+      "routed": 820,
+      "sampled": 4
+    },
+    "DoS": {
+      "routed": 7008,
+      "sampled": 25
+    },
+    "Probe": {
+      "routed": 2396,
+      "sampled": 25
+    },
+    "R2L": {
+      "routed": 1120,
+      "sampled": 25
+    },
+    "U2R": {
+      "routed": 48,
+      "sampled": 25
+    }
+  },
+  "by_predicted_attack_class": {
+    "Probe": 27,
+    "R2L": 8,
+    "DoS": 31,
+    "U2R": 38
+  },
+  "target": "TabNet conditional probability for the predicted attack type; identity link",
+  "background_rows": 12,
+  "lime_background_rows": 512,
+  "lime_samples": 500,
+  "groups": 41,
+  "top_k": 5,
+  "requested_kernel_masks": [
+    128,
+    256
+  ],
+  "kernel_seeds": [
+    42,
+    43
+  ],
+  "kernel_l1_reg": "num_features(12)",
+  "tabnet_artifacts_sha256": {
+    "model.zip": "1a3b2a3e231433e2da399b3bb065603b17979bbb292141d780de7bd850f47bbb",
+    "model.json": "2dc158064394e0d4c529c09844fd76a4814405230a676b4fb3f02063be5a3c1c",
+    "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+  },
+  "shap_version": "0.50.0",
+  "bundle_manifest_sha256": "3389c4693043bbb124044d81f91a865e99ecc9d62bcae43079716b9650013eb3",
+  "source_artifact_sha256": {
+    "stage2_kernelshap_audit.py": "cc29eb2e3eb37d23483894a2c4db146b2a3deca9473f7a5aa4654fff929dfca2",
+    "e6_explanation_audit.py": "e45e9abd4ff1dd9cff43b7da284552dae93ef1adabd1271254b16f228da904ce",
+    "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+    "e3_matched_fpr.py": "8300d94b1b5744e98a78101a69b9b05d4b895aecdcc36558acf105734c063da6",
+    "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+    "nsl_core.py": "0fb9f8287418ac851a0d83c9a18cf8e1a0c33c53d62b752256f93a646f2d04a2",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c",
+    "colab_kernelshap_run.py": "ab95c69d657c4d08f7dbdb6aadced5d7a1a8396afd0dd75874ad369dbb46b740"
+  },
+  "prepared_data_sha256": {
+    "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed",
+    "X_train.pkl": "0aaa6273a1a55ed7b2cc554a90e572f2e2e60c5dc57bc978b845ce183758d144",
+    "Y_train.pkl": "34ae81f22cb9121c175dda2659b1200fab532089432c520d364c81dedd785d52",
+    "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+    "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd"
+  },
+  "lime_background_row_indices_sha256": "513cfd00173bd2943695c854ba3ae1a37632a818ee4f8a320ff9a04e36c4a91b",
+  "kernel_background_row_indices_sha256": "e0eec3e0c4366e2cf657ca78af6fd093ca90a6301801d5da0f5620fde5e5eaa1",
+  "local_explainer_numerical_warning_counts": {
+    "builtins.DeprecationWarning": 1,
+    "scipy.linalg._misc.LinAlgWarning": 4
+  },
+  "conditional_probability_baseline_by_predicted_class": {
+    "Probe": 0.00644656765613642,
+    "R2L": 8.182619396146504e-05,
+    "DoS": 0.993336280186971,
+    "U2R": 0.00013535180989599863
+  },
+  "max_additivity_error": 4.440892098500626e-16,
+  "kernel_ms_by_requested_budget": {
+    "128": {
+      "n": 104,
+      "mean": 60.485238163458085,
+      "p50": 56.001936999962254,
+      "p95": 83.3990640499678
+    },
+    "256": {
+      "n": 208,
+      "mean": 90.44876865864912,
+      "p50": 83.64508300002171,
+      "p95": 123.35122915004604
+    }
+  },
+  "top_k_jaccard_128_vs_256": {
+    "n": 104,
+    "mean": 0.5551739926739927,
+    "p50": 0.42857142857142855,
+    "p95": 1.0
+  },
+  "top_k_jaccard_seed_42_vs_43_at_256": {
+    "n": 104,
+    "mean": 0.5955815018315019,
+    "p50": 0.6666666666666666,
+    "p95": 1.0
+  },
+  "top_k_jaccard_vs_masks": {
+    "n": 104,
+    "mean": 0.2985119047619047,
+    "p50": 0.25,
+    "p95": 0.6
+  },
+  "top_k_jaccard_vs_lime": {
+    "n": 104,
+    "mean": 0.33127289377289376,
+    "p50": 0.25,
+    "p95": 0.6666666666666666
+  },
+  "stage2_kernelshap_mean_abs_by_predicted_class": {
+    "DoS": {
+      "support": 31,
+      "top_features": [
+        {
+          "feature": "service",
+          "mean_abs": 0.19214925321432624
+        },
+        {
+          "feature": "flag",
+          "mean_abs": 0.09368408058738975
+        },
+        {
+          "feature": "same_srv_rate",
+          "mean_abs": 0.08940692566478929
+        },
+        {
+          "feature": "dst_host_rerror_rate",
+          "mean_abs": 0.07126776535944802
+        },
+        {
+          "feature": "dst_host_serror_rate",
+          "mean_abs": 0.03379161804520076
+        }
+      ]
+    },
+    "Probe": {
+      "support": 27,
+      "top_features": [
+        {
+          "feature": "dst_host_diff_srv_rate",
+          "mean_abs": 0.30346197238510414
+        },
+        {
+          "feature": "service",
+          "mean_abs": 0.185446128307368
+        },
+        {
+          "feature": "same_srv_rate",
+          "mean_abs": 0.08371642210625684
+        },
+        {
+          "feature": "flag",
+          "mean_abs": 0.07313554497538755
+        },
+        {
+          "feature": "dst_host_srv_rerror_rate",
+          "mean_abs": 0.04212766671291068
+        }
+      ]
+    },
+    "R2L": {
+      "support": 8,
+      "top_features": [
+        {
+          "feature": "is_guest_login",
+          "mean_abs": 0.2971955849150447
+        },
+        {
+          "feature": "service",
+          "mean_abs": 0.2149385194472023
+        },
+        {
+          "feature": "same_srv_rate",
+          "mean_abs": 0.07769516105695622
+        },
+        {
+          "feature": "flag",
+          "mean_abs": 0.06271015687110389
+        },
+        {
+          "feature": "urgent",
+          "mean_abs": 0.04601201189266904
+        }
+      ]
+    },
+    "U2R": {
+      "support": 38,
+      "top_features": [
+        {
+          "feature": "service",
+          "mean_abs": 0.3936310493567875
+        },
+        {
+          "feature": "num_file_creations",
+          "mean_abs": 0.222996941692675
+        },
+        {
+          "feature": "flag",
+          "mean_abs": 0.08249734665983047
+        },
+        {
+          "feature": "count",
+          "mean_abs": 0.019856940254875298
+        },
+        {
+          "feature": "srv_rerror_rate",
+          "mean_abs": 0.018864199920524922
+        }
+      ]
+    }
+  },
+  "lime_r2": {
+    "n": 104,
+    "mean": 0.19926092716612628,
+    "p50": 0.17480202721718302,
+    "p95": 0.4604597747837095
+  },
+  "limitations": [
+    "One model seed and one train background; rankings are descriptive for the fixed class-stratified test sample.",
+    "Coalitions preserve one-hot exclusivity, not other feature relationships or real flows.",
+    "Additivity is a bookkeeping check, not evidence of causal validity or stable feature rankings.",
+    "No changes to model, gate, or online alert path."
+  ]
+}

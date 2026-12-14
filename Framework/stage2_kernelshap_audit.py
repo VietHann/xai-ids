@@ -1,6 +1,7 @@
 """Bounded offline KernelSHAP audit of TabNet on routed NSL-KDD alerts."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 from time import perf_counter
@@ -43,6 +44,22 @@ def choose_rows(y, scores, cutoff, class_names, normal, rng, attacks_per_true_cl
     return selected, support
 
 
+def validate_fixed_rows(rows, y, scores, cutoff, class_names):
+    y, scores = np.asarray(y), np.asarray(scores)
+    if (not isinstance(rows, list) or not rows or any(type(i) is not int for i in rows)
+        or len(set(rows)) != len(rows) or min(rows) < 0 or max(rows) >= len(y)):
+        raise ValueError("Fixed sample must contain unique in-range integer test row indices")
+    if scores.shape != y.shape or not np.isfinite(scores).all() or np.any(scores[rows] < cutoff):
+        raise ValueError("Every fixed sample row must pass this bundle's Stage 1 gate")
+    if not np.isin(y[rows], range(len(class_names))).all():
+        raise ValueError("Fixed sample contains an invalid true class")
+    support = {label: {"routed":int(np.count_nonzero((y == i) & (scores >= cutoff))),
+                       "sampled":int(np.count_nonzero(y[rows] == i))}
+               for i, label in enumerate(class_names)}
+    digest = hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()
+    return rows, support, digest
+
+
 def group_predictor(model, groups, columns, classes, target=None):
     if target is not None and not 0 <= target < classes:
         raise ValueError("Invalid TabNet class column")
@@ -75,6 +92,7 @@ def kernel_values(explainer, row, target_score, n_masks, seed):
 
 
 def main():
+    NUMERICAL_WARNINGS.clear()
     import joblib
     import shap
     from lime.lime_tabular import LimeTabularExplainer
@@ -85,6 +103,8 @@ def main():
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu", help="TabNet inference device")
     p.add_argument("--attacks-per-true-class", type=int, default=ATTACKS_PER_TRUE_CLASS,
                    help="Maximum routed test alerts sampled per true attack class (benign remains capped at 4)")
+    p.add_argument("--row-indices-file", type=Path,
+                   help="Optional JSON list of fixed test row indices shared across model seeds")
     a = p.parse_args()
     if a.attacks_per_true_class < 1:
         p.error("--attacks-per-true-class must be positive")
@@ -106,7 +126,15 @@ def main():
     cutoff = float(json.loads((stage1/"threshold.json").read_text())["threshold"])
     scores = np.load(stage1/"p_attack_test.npy", allow_pickle=False)
     rng = np.random.default_rng(SAMPLE_SEED)
-    rows, support = choose_rows(y, scores, cutoff, names, normal, rng, a.attacks_per_true_class)
+    fixed_sample_hash = None
+    if a.row_indices_file:
+        try:
+            rows, support, fixed_sample_hash = validate_fixed_rows(
+                json.loads(a.row_indices_file.read_text()), y, scores, cutoff, names)
+        except (ValueError, TypeError) as exc:
+            p.error(str(exc))
+    else:
+        rows, support = choose_rows(y, scores, cutoff, names, normal, rng, a.attacks_per_true_class)
     if not support[names[normal]]["sampled"] or not any(support[c]["sampled"] for i,c in enumerate(names) if i != normal):
         raise ValueError("Pilot needs detected attacks and benign false positives")
     x = test.iloc[rows]
@@ -141,7 +169,8 @@ def main():
     compact = compact_rows(x.to_numpy(), groups)
     if len(train) < BACKGROUND:
         raise ValueError("Not enough genuine background records")
-    true_bg = compact_rows(train.iloc[rng.choice(len(train), min(LIME_BACKGROUND,len(train)), replace=False)].to_numpy(), groups)
+    background_indices = rng.choice(len(train), min(LIME_BACKGROUND, len(train)), replace=False)
+    true_bg = compact_rows(train.iloc[background_indices].to_numpy(), groups)
     bg = true_bg[:BACKGROUND].copy()  # uniform first entries of the sampled genuine train rows
     predict = group_predictor(model, groups, cols, len(attacks))
     if not np.allclose(predict(compact), q, atol=1e-7, rtol=1e-6):
@@ -187,6 +216,8 @@ def main():
         "dataset":"NSL-KDD", "scope":"class-stratified routed KDDTest+ sample; offline Stage 2 only",
         "model_seed":seed, "sample_seed":SAMPLE_SEED, "gate_threshold":cutoff, "alerts":len(rows),
         "inference_device":a.device, "requested_attacks_per_true_class":a.attacks_per_true_class,
+        "sample_selection":"fixed shared test-row indices" if fixed_sample_hash else "seeded true-class stratified routed test sample",
+        "shared_sample_indices_sha256":fixed_sample_hash,
         "runtime":runtime,
         "by_true_label":support, "by_predicted_attack_class":dict(Counter(attacks[j] for j in targets)),
         "target":"TabNet conditional probability for the predicted attack type; identity link",
@@ -205,6 +236,10 @@ def main():
             name:file_sha256(prepared / name)
             for name in ("meta.json", "X_train.pkl", "Y_train.pkl", "X_test.pkl", "Y_test.pkl")
         },
+        "lime_background_row_indices_sha256":hashlib.sha256(
+            np.asarray(background_indices, dtype="<i8").tobytes()).hexdigest(),
+        "kernel_background_row_indices_sha256":hashlib.sha256(
+            np.asarray(background_indices[:BACKGROUND], dtype="<i8").tobytes()).hexdigest(),
         "local_explainer_numerical_warning_counts":dict(NUMERICAL_WARNINGS),
         "conditional_probability_baseline_by_predicted_class":base_scores,
         "max_additivity_error":max(errors), "kernel_ms_by_requested_budget":{k:stats(v) for k,v in latencies.items()},

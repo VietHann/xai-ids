@@ -72,7 +72,7 @@ input demo đã có:
   hay bằng chứng tăng throughput. Thời gian Docker startup và máy chủ không
   được tách riêng.
 - Input CSV sai schema tạo receipt `failed`; job không bị treo ở `running`.
-- Full suite mới nhất: **220 passed**, 4 warning SciPy/TabNet, 44,06 giây.
+- Full suite mới nhất: **224 passed**, 4 warning SciPy/TabNet, 42,34 giây.
   Các lượt này dùng CPU. CUDA không khả dụng trong image Core local.
 
 Receipt, input demo mở rộng và report từng dòng nằm ở
