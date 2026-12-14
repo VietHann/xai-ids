@@ -1,0 +1,325 @@
+{
+  "dataset": "CICIDS-2017",
+  "dataset_id": "cicids-2017",
+  "attack_class_names": [
+    "DoS/DDoS",
+    "PortScan",
+    "Brute Force",
+    "Web Attack",
+    "Bot",
+    "Infiltration"
+  ],
+  "scope": "class-stratified gate-routed test sample; offline Stage 2 only",
+  "model_seed": 43,
+  "sample_seed": 101,
+  "gate_threshold": 0.0011864844013057129,
+  "alerts": 140,
+  "inference_device": "cuda",
+  "requested_attacks_per_true_class": 25,
+  "sample_selection": "fixed shared test-row indices",
+  "shared_sample_indices_sha256": "7e9e5148c718467a582d913a2c1331703de5a38c3c2d62ce8523fdd929fd3269",
+  "runtime": {
+    "device": "cuda",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "Tesla T4",
+    "numpy_version": "2.4.6",
+    "scikit_learn_version": "1.6.1",
+    "shap_version": "0.50.0",
+    "pytorch_tabnet_version": "4.1.0"
+  },
+  "by_true_label": {
+    "BENIGN": {
+      "routed": 2693,
+      "sampled": 4
+    },
+    "DoS/DDoS": {
+      "routed": 22019,
+      "sampled": 25
+    },
+    "PortScan": {
+      "routed": 671,
+      "sampled": 25
+    },
+    "Brute Force": {
+      "routed": 212,
+      "sampled": 25
+    },
+    "Web Attack": {
+      "routed": 40,
+      "sampled": 25
+    },
+    "Bot": {
+      "routed": 235,
+      "sampled": 25
+    },
+    "Infiltration": {
+      "routed": 11,
+      "sampled": 11
+    }
+  },
+  "by_predicted_attack_class": {
+    "DoS/DDoS": 25,
+    "PortScan": 28,
+    "Bot": 19,
+    "Web Attack": 30,
+    "Infiltration": 13,
+    "Brute Force": 25
+  },
+  "target": "TabNet conditional probability for the predicted attack type; identity link",
+  "background_rows": 12,
+  "lime_background_rows": 512,
+  "lime_samples": 500,
+  "groups": 15,
+  "top_k": 5,
+  "requested_kernel_masks": [
+    128,
+    256
+  ],
+  "kernel_seeds": [
+    42,
+    43
+  ],
+  "kernel_l1_reg": "num_features(12)",
+  "tabnet_artifacts_sha256": {
+    "model.zip": "ac5054c89538b94c3c3d1ea375eb4f1e151095fc49a279159b4bcfc6688ecdab",
+    "model.json": "b84960ca66c7e6dc3fd747e0c5693debe2193a7081c859255b1912742d270af6",
+    "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+  },
+  "shap_version": "0.50.0",
+  "bundle_manifest_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+  "source_artifact_sha256": {
+    "stage2_kernelshap_audit.py": "15a79651792b85289c0ecd51c68f4f83e9dfd00ddccad9c08cb27f129a46c9aa",
+    "e6_explanation_audit.py": "e45e9abd4ff1dd9cff43b7da284552dae93ef1adabd1271254b16f228da904ce",
+    "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+    "e3_matched_fpr.py": "8300d94b1b5744e98a78101a69b9b05d4b895aecdcc36558acf105734c063da6",
+    "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+    "nsl_core.py": "0fb9f8287418ac851a0d83c9a18cf8e1a0c33c53d62b752256f93a646f2d04a2",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c",
+    "colab_kernelshap_run.py": "9504dff28231cc45a31ed6d9415a5cf7a67b543e8c30f1378fecc989486d4a9c"
+  },
+  "prepared_data_sha256": {
+    "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e",
+    "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+    "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+    "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+    "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198"
+  },
+  "lime_background_row_indices_sha256": "5db0ec7a87d9dca407add25ae955e9e3fc205fc847e2a88ce829bb2ffdbbb2c7",
+  "kernel_background_row_indices_sha256": "a1ab1c65b32e3a97265f39b306ae78150ab0e4b2e1b9971234e5e7cb905e0773",
+  "local_explainer_numerical_warning_counts": {
+    "builtins.DeprecationWarning": 1
+  },
+  "conditional_probability_baseline_by_predicted_class": {
+    "DoS/DDoS": 0.09364038865916934,
+    "PortScan": 0.5026150151012938,
+    "Bot": 0.15515216412238547,
+    "Web Attack": 0.2483037718617575,
+    "Infiltration": 2.8400454955385877e-05,
+    "Brute Force": 0.0002602674014245769
+  },
+  "max_additivity_error": 4.440892098500626e-16,
+  "kernel_ms_by_requested_budget": {
+    "128": {
+      "n": 140,
+      "mean": 53.46667443571513,
+      "p50": 49.130568999999014,
+      "p95": 71.42407199999919
+    },
+    "256": {
+      "n": 280,
+      "mean": 79.71840227857022,
+      "p50": 74.02047400000811,
+      "p95": 111.28895300000467
+    }
+  },
+  "top_k_jaccard_128_vs_256": {
+    "n": 140,
+    "mean": 0.6795918367346938,
+    "p50": 0.6666666666666666,
+    "p95": 1.0
+  },
+  "top_k_jaccard_seed_42_vs_43_at_256": {
+    "n": 140,
+    "mean": 0.7622448979591836,
+    "p50": 0.6666666666666666,
+    "p95": 1.0
+  },
+  "top_k_jaccard_vs_masks": {
+    "n": 140,
+    "mean": 0.4664625850340136,
+    "p50": 0.42857142857142855,
+    "p95": 0.6666666666666666
+  },
+  "top_k_jaccard_vs_lime": {
+    "n": 140,
+    "mean": 0.4285430839002268,
+    "p50": 0.42857142857142855,
+    "p95": 0.6666666666666666
+  },
+  "stage2_kernelshap_mean_abs_by_predicted_class": {
+    "DoS/DDoS": {
+      "support": 25,
+      "top_features": [
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.27440552756673875
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.25786615637227756
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.09763496111875834
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.08859154299579192
+        },
+        {
+          "feature": "Packet Length Std",
+          "mean_abs": 0.03940874615348363
+        }
+      ]
+    },
+    "PortScan": {
+      "support": 28,
+      "top_features": [
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.1881371446187404
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.1332221090974386
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.06101383032037079
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs": 0.04431135942622085
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.04186170302612389
+        }
+      ]
+    },
+    "Brute Force": {
+      "support": 25,
+      "top_features": [
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.17219524795440244
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.1387220663093764
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.10415455623001663
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.09866528801328865
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.0918846050857903
+        }
+      ]
+    },
+    "Web Attack": {
+      "support": 30,
+      "top_features": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.3576124624337643
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.1687127693938121
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs": 0.11478159609482076
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.05522682373092805
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.05027425186452586
+        }
+      ]
+    },
+    "Bot": {
+      "support": 19,
+      "top_features": [
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.39874768667311417
+        },
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.21373594163063303
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs": 0.09355069513257833
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.06421117238359887
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.04755816441097748
+        }
+      ]
+    },
+    "Infiltration": {
+      "support": 13,
+      "top_features": [
+        {
+          "feature": "Destination Port",
+          "mean_abs": 0.5891034546507737
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs": 0.15630999821944408
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "mean_abs": 0.04912364543423549
+        },
+        {
+          "feature": "Avg Bwd Segment Size",
+          "mean_abs": 0.047750348069494346
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs": 0.03701393732593746
+        }
+      ]
+    }
+  },
+  "lime_r2": {
+    "n": 140,
+    "mean": 0.12746702155050146,
+    "p50": 0.11968089987050312,
+    "p95": 0.23530026624503247
+  },
+  "limitations": [
+    "One model seed and one train background; rankings are descriptive for the fixed class-stratified test sample.",
+    "Coalitions preserve grouped one-hot exclusivity where groups exist, not other feature relationships or real flows.",
+    "Additivity is a bookkeeping check, not evidence of causal validity or stable feature rankings.",
+    "No changes to model, gate, or online alert path."
+  ]
+}

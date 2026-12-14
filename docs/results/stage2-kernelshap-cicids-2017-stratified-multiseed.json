@@ -1,0 +1,1386 @@
+{
+  "dataset": "CICIDS-2017",
+  "dataset_id": "cicids-2017",
+  "attack_class_names": [
+    "DoS/DDoS",
+    "PortScan",
+    "Brute Force",
+    "Web Attack",
+    "Bot",
+    "Infiltration"
+  ],
+  "scope": "Stage 2 KernelSHAP; fixed shared gate-routed test rows across five model seeds",
+  "model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "shared_sample_indices_sha256": "7e9e5148c718467a582d913a2c1331703de5a38c3c2d62ce8523fdd929fd3269",
+  "shared_lime_background_row_indices_sha256": "5db0ec7a87d9dca407add25ae955e9e3fc205fc847e2a88ce829bb2ffdbbb2c7",
+  "shared_kernel_background_row_indices_sha256": "a1ab1c65b32e3a97265f39b306ae78150ab0e4b2e1b9971234e5e7cb905e0773",
+  "alerts": 140,
+  "by_true_label": {
+    "BENIGN": {
+      "routed": 2640,
+      "sampled": 4
+    },
+    "DoS/DDoS": {
+      "routed": 22018,
+      "sampled": 25
+    },
+    "PortScan": {
+      "routed": 671,
+      "sampled": 25
+    },
+    "Brute Force": {
+      "routed": 212,
+      "sampled": 25
+    },
+    "Web Attack": {
+      "routed": 40,
+      "sampled": 25
+    },
+    "Bot": {
+      "routed": 235,
+      "sampled": 25
+    },
+    "Infiltration": {
+      "routed": 11,
+      "sampled": 11
+    }
+  },
+  "predicted_class_support_by_seed": {
+    "42": {
+      "DoS/DDoS": 26,
+      "PortScan": 28,
+      "Bot": 19,
+      "Web Attack": 29,
+      "Infiltration": 13,
+      "Brute Force": 25
+    },
+    "43": {
+      "DoS/DDoS": 25,
+      "PortScan": 28,
+      "Bot": 19,
+      "Web Attack": 30,
+      "Infiltration": 13,
+      "Brute Force": 25
+    },
+    "44": {
+      "DoS/DDoS": 26,
+      "Infiltration": 12,
+      "Bot": 14,
+      "Brute Force": 50,
+      "PortScan": 12,
+      "Web Attack": 26
+    },
+    "45": {
+      "DoS/DDoS": 34,
+      "Bot": 27,
+      "Brute Force": 27,
+      "PortScan": 20,
+      "Infiltration": 17,
+      "Web Attack": 15
+    },
+    "46": {
+      "DoS/DDoS": 26,
+      "Bot": 27,
+      "Infiltration": 16,
+      "PortScan": 18,
+      "Brute Force": 27,
+      "Web Attack": 26
+    }
+  },
+  "top5_feature_ranking_by_predicted_class_and_seed": {
+    "42": {
+      "DoS/DDoS": {
+        "support": 26,
+        "top_features": [
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.23686139439340564
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.21841772581153557
+          },
+          {
+            "feature": "Packet Length Mean",
+            "mean_abs": 0.15250619389350428
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.09720405208880155
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.08507845505113809
+          }
+        ]
+      },
+      "PortScan": {
+        "support": 28,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.2923277865955441
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.1520138094622962
+          },
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.07048982757076673
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.05772047463759911
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.045138892891892636
+          }
+        ]
+      },
+      "Brute Force": {
+        "support": 25,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.30070039508502605
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.1927562775315253
+          },
+          {
+            "feature": "Packet Length Mean",
+            "mean_abs": 0.1423534735931034
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.08068806106518783
+          },
+          {
+            "feature": "Max Packet Length",
+            "mean_abs": 0.07828618081942769
+          }
+        ]
+      },
+      "Web Attack": {
+        "support": 29,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.2455463087983192
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.2230190763809132
+          },
+          {
+            "feature": "Total Length of Fwd Packets",
+            "mean_abs": 0.120882680339722
+          },
+          {
+            "feature": "Packet Length Mean",
+            "mean_abs": 0.09880132451926223
+          },
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.0839919348565907
+          }
+        ]
+      },
+      "Bot": {
+        "support": 19,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.25596850163470836
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.08345623476389244
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.07515505646404785
+          },
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.047085351431220106
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.03421495445439883
+          }
+        ]
+      },
+      "Infiltration": {
+        "support": 13,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.39211438941679105
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.18354586342563511
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.1498378233313558
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.05996374276230649
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.05871686657667749
+          }
+        ]
+      }
+    },
+    "43": {
+      "DoS/DDoS": {
+        "support": 25,
+        "top_features": [
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.27440552756673875
+          },
+          {
+            "feature": "Packet Length Mean",
+            "mean_abs": 0.25786615637227756
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.09763496111875834
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.08859154299579192
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.03940874615348363
+          }
+        ]
+      },
+      "PortScan": {
+        "support": 28,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.1881371446187404
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.1332221090974386
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.06101383032037079
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.04431135942622085
+          },
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.04186170302612389
+          }
+        ]
+      },
+      "Brute Force": {
+        "support": 25,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.17219524795440244
+          },
+          {
+            "feature": "Packet Length Mean",
+            "mean_abs": 0.1387220663093764
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.10415455623001663
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.09866528801328865
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.0918846050857903
+          }
+        ]
+      },
+      "Web Attack": {
+        "support": 30,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.3576124624337643
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.1687127693938121
+          },
+          {
+            "feature": "Packet Length Mean",
+            "mean_abs": 0.11478159609482076
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.05522682373092805
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.05027425186452586
+          }
+        ]
+      },
+      "Bot": {
+        "support": 19,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.39874768667311417
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.21373594163063303
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.09355069513257833
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.06421117238359887
+          },
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.04755816441097748
+          }
+        ]
+      },
+      "Infiltration": {
+        "support": 13,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.5891034546507737
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.15630999821944408
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.04912364543423549
+          },
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.047750348069494346
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.03701393732593746
+          }
+        ]
+      }
+    },
+    "44": {
+      "DoS/DDoS": {
+        "support": 26,
+        "top_features": [
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.26294498723812415
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.2003105552339832
+          },
+          {
+            "feature": "Packet Length Variance",
+            "mean_abs": 0.184225227472956
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.12870925534413002
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.07034852809420893
+          }
+        ]
+      },
+      "PortScan": {
+        "support": 12,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.42671793392139623
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.1954064280205611
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.10171112112102693
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.08979411376281433
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.057221939439841135
+          }
+        ]
+      },
+      "Brute Force": {
+        "support": 50,
+        "top_features": [
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.145445144313738
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.12491650037298622
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.11934661381502626
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.08572104001170555
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.0594043810158809
+          }
+        ]
+      },
+      "Web Attack": {
+        "support": 26,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.1975047771230966
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.1345706217385807
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.11537499713435531
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.10731366304507652
+          },
+          {
+            "feature": "Max Packet Length",
+            "mean_abs": 0.0918968633491428
+          }
+        ]
+      },
+      "Bot": {
+        "support": 14,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.291976113089541
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.1428394111028139
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.0825947001266977
+          },
+          {
+            "feature": "Max Packet Length",
+            "mean_abs": 0.07134194772389695
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.053311578566968186
+          }
+        ]
+      },
+      "Infiltration": {
+        "support": 12,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.21105318981550492
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.19085870241727423
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.16198299359510748
+          },
+          {
+            "feature": "Packet Length Mean",
+            "mean_abs": 0.10682188336857061
+          },
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.09826810945028884
+          }
+        ]
+      }
+    },
+    "45": {
+      "DoS/DDoS": {
+        "support": 34,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.33698603845738223
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.18323812952257765
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.1296088858737526
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.04775463546577575
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.028193570461178322
+          }
+        ]
+      },
+      "PortScan": {
+        "support": 20,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.23016440743039296
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.13830722140131793
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.13332503895082526
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.060527057249257686
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.023190173492562072
+          }
+        ]
+      },
+      "Brute Force": {
+        "support": 27,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.5465890592792759
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.128720472365245
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.09292550948450679
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.09182869381956421
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.06764667807735912
+          }
+        ]
+      },
+      "Web Attack": {
+        "support": 15,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.23959019231936704
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.17363004929401207
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.15935851790589592
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.11998255415927038
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.10422772008844737
+          }
+        ]
+      },
+      "Bot": {
+        "support": 27,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.4275530687984091
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.21511525822676636
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.06162689105010375
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.058518980145986624
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.04830752643889179
+          }
+        ]
+      },
+      "Infiltration": {
+        "support": 17,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.5720228831646228
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.17124079456392036
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.11327521554365726
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.017970600364397654
+          },
+          {
+            "feature": "Packet Length Std",
+            "mean_abs": 0.017588678694781867
+          }
+        ]
+      }
+    },
+    "46": {
+      "DoS/DDoS": {
+        "support": 26,
+        "top_features": [
+          {
+            "feature": "Avg Bwd Segment Size",
+            "mean_abs": 0.20396328258568183
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.203783059611084
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.17855189646812775
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.12548224762757726
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.08421186738702403
+          }
+        ]
+      },
+      "PortScan": {
+        "support": 18,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.24176770021309993
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.13803939271494517
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.09824431122258667
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.09822118860041029
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.07159968749847898
+          }
+        ]
+      },
+      "Brute Force": {
+        "support": 27,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.3097227719945028
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.19938805750098862
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.11929718453001167
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.11146205401157973
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.10407919855946764
+          }
+        ]
+      },
+      "Web Attack": {
+        "support": 26,
+        "top_features": [
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.22038116009096223
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.1785442427489633
+          },
+          {
+            "feature": "Average Packet Size",
+            "mean_abs": 0.1500649520901979
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.12983314800191675
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.07323883870674862
+          }
+        ]
+      },
+      "Bot": {
+        "support": 27,
+        "top_features": [
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.4266371113627392
+          },
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.16593212842921426
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.04908251971298809
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.04341683039673766
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.04093716846827094
+          }
+        ]
+      },
+      "Infiltration": {
+        "support": 16,
+        "top_features": [
+          {
+            "feature": "Destination Port",
+            "mean_abs": 0.4419379963718798
+          },
+          {
+            "feature": "Init_Win_bytes_backward",
+            "mean_abs": 0.16418057173056574
+          },
+          {
+            "feature": "Bwd Packet Length Mean",
+            "mean_abs": 0.11890776556707496
+          },
+          {
+            "feature": "Init_Win_bytes_forward",
+            "mean_abs": 0.11509963837944932
+          },
+          {
+            "feature": "Bwd Packet Length Max",
+            "mean_abs": 0.043388923874955514
+          }
+        ]
+      }
+    }
+  },
+  "cross_seed_top5_stability_by_predicted_class": {
+    "DoS/DDoS": {
+      "support_by_seed": {
+        "42": 26,
+        "43": 25,
+        "44": 26,
+        "45": 34,
+        "46": 26
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        }
+      ],
+      "mean_top5_jaccard": 0.35317460317460314
+    },
+    "PortScan": {
+      "support_by_seed": {
+        "42": 28,
+        "43": 28,
+        "44": 12,
+        "45": 20,
+        "46": 18
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 1.0
+        }
+      ],
+      "mean_top5_jaccard": 0.6523809523809524
+    },
+    "Brute Force": {
+      "support_by_seed": {
+        "42": 25,
+        "43": 25,
+        "44": 50,
+        "45": 27,
+        "46": 27
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        }
+      ],
+      "mean_top5_jaccard": 0.46428571428571425
+    },
+    "Web Attack": {
+      "support_by_seed": {
+        "42": 29,
+        "43": 30,
+        "44": 26,
+        "45": 15,
+        "46": 26
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 0.6666666666666666
+        }
+      ],
+      "mean_top5_jaccard": 0.376984126984127
+    },
+    "Bot": {
+      "support_by_seed": {
+        "42": 19,
+        "43": 19,
+        "44": 14,
+        "45": 27,
+        "46": 27
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        }
+      ],
+      "mean_top5_jaccard": 0.47619047619047616
+    },
+    "Infiltration": {
+      "support_by_seed": {
+        "42": 13,
+        "43": 13,
+        "44": 12,
+        "45": 17,
+        "46": 16
+      },
+      "top5_jaccard_pairs": [
+        {
+          "seeds": [
+            42,
+            43
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            42,
+            44
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            45
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            42,
+            46
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            43,
+            44
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            43,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            43,
+            46
+          ],
+          "jaccard": 0.6666666666666666
+        },
+        {
+          "seeds": [
+            44,
+            45
+          ],
+          "jaccard": 0.25
+        },
+        {
+          "seeds": [
+            44,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        },
+        {
+          "seeds": [
+            45,
+            46
+          ],
+          "jaccard": 0.42857142857142855
+        }
+      ],
+      "mean_top5_jaccard": 0.488095238095238
+    }
+  },
+  "max_additivity_error_by_seed": {
+    "42": 4.440892098500626e-16,
+    "43": 4.440892098500626e-16,
+    "44": 3.3306690738754696e-16,
+    "45": 4.440892098500626e-16,
+    "46": 3.3306690738754696e-16
+  },
+  "mean_top5_jaccard_budget_128_vs_256_by_seed": {
+    "42": 0.7727891156462584,
+    "43": 0.6795918367346938,
+    "44": 0.6129251700680272,
+    "45": 0.7190476190476189,
+    "46": 0.7738095238095237
+  },
+  "mean_top5_jaccard_kernel_seed_42_vs_43_by_seed": {
+    "42": 0.7962585034013606,
+    "43": 0.7622448979591836,
+    "44": 0.695578231292517,
+    "45": 0.7333333333333333,
+    "46": 0.8336734693877551
+  },
+  "reports": [
+    "stage2-kernelshap-cicids-2017-stratified-seed42.json",
+    "stage2-kernelshap-cicids-2017-stratified-seed43.json",
+    "stage2-kernelshap-cicids-2017-stratified-seed44.json",
+    "stage2-kernelshap-cicids-2017-stratified-seed45.json",
+    "stage2-kernelshap-cicids-2017-stratified-seed46.json"
+  ],
+  "limitations": [
+    "Fixed test sample was stratified using true labels and routed by the existing gate; it is not a new independent holdout.",
+    "One shared sampled set and one training background do not establish full-census feature importance.",
+    "KernelSHAP coalitions preserve grouped one-hot exclusivity where groups exist but not all flow dependencies.",
+    "Cross-seed top-5 overlap is descriptive, not evidence of causal attribution or SOC usefulness."
+  ]
+}

@@ -13,8 +13,8 @@ import pandas as pd
 from All_models import load_artifacts, load_dataset_meta
 from e3_matched_fpr import load_second, validated_probs
 from e5_explain_alerts import atomic_write, validate_stage1_schema
-from e6_explanation_audit import PREFIXES, compact_rows, expand_rows, group_magnitudes, jaccard, lime_weight, nsl_groups, stats, top_groups
-from nsl_core import paths, verify_bundle
+from e6_explanation_audit import PREFIXES, compact_rows, dataset_groups, expand_rows, group_magnitudes, jaccard, lime_weight, stats, top_groups
+from nsl_core import CIC_DATASET, DATASET, paths, verify_bundle
 from threshold_audit import NO_ALERT_THRESHOLD, file_sha256, verify_score_manifest
 
 BACKGROUND = 12
@@ -98,8 +98,9 @@ def main():
     from lime.lime_tabular import LimeTabularExplainer
 
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--bundle", type=Path, required=True, help="Trusted NSL bundle created by nsl_core.py train")
-    p.add_argument("--out", type=Path, required=True, help="Aggregate JSON outside the NSL bundle")
+    p.add_argument("--bundle", type=Path, required=True, help="Trusted Core bundle")
+    p.add_argument("--out", type=Path, required=True, help="Report JSON outside the model bundle")
+    p.add_argument("--dataset", choices=(DATASET, CIC_DATASET), default=DATASET)
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu", help="TabNet inference device")
     p.add_argument("--attacks-per-true-class", type=int, default=ATTACKS_PER_TRUE_CLASS,
                    help="Maximum routed test alerts sampled per true attack class (benign remains capped at 4)")
@@ -111,13 +112,14 @@ def main():
     root = a.bundle.resolve()
     if a.out.resolve().is_relative_to(root):
         p.error("Output must be outside the model bundle")
-    seed = verify_bundle(root)
-    files = paths(root, seed)
+    seed = verify_bundle(root, a.dataset)
+    files = paths(root, seed, a.dataset)
     stage1, prepared = files["stage1"], files["prepared"]
     verify_score_manifest(prepared, stage1)
     meta = json.loads((prepared/"meta.json").read_text())
-    if meta.get("dataset") != "NSL-KDD" or meta.get("oversample") != "none":
-        p.error("Expected genuine unresampled NSL-KDD train rows")
+    expected_dataset = {DATASET: "NSL-KDD", CIC_DATASET: "CICIDS-2017"}[a.dataset]
+    if meta.get("dataset") != expected_dataset or meta.get("oversample") != "none":
+        p.error(f"Expected genuine unresampled {expected_dataset} train rows")
     names, normal = load_dataset_meta(prepared)
     train, _, test, _, _, y = load_artifacts(prepared)
     cols = list(train.columns)
@@ -145,7 +147,7 @@ def main():
         raise ValueError("Stage 1 checkpoint and cached routed sample disagree")
     ids = [i for i in range(len(names)) if i != normal]
     attacks = [names[i] for i in ids]
-    model, fingerprints = load_second(files["experiment"]/"nsl-kdd", seed, "tabnet", "kmeans_smote",
+    model, fingerprints = load_second(files["experiment"]/a.dataset, seed, "tabnet", "kmeans_smote",
                                       names, ids, legacy_bundle=root, device=a.device)
     runtime = {"device": a.device}
     if a.device == "cuda":
@@ -163,8 +165,10 @@ def main():
     masks = np.asarray(model.explain_masks(x), dtype=float)
     if masks.shape != x.shape or not np.isfinite(masks).all() or (masks < 0).any():
         raise ValueError("Invalid TabNet masks")
-    groups = nsl_groups(cols)
-    dim_names = [cols[g[0]] if len(g) == 1 else PREFIXES[i].rstrip("_") for i,g in enumerate(groups)]
+    groups = dataset_groups(a.dataset, meta, train)
+    dim_names = ([cols[g[0]] if len(g) == 1 else PREFIXES[i].rstrip("_")
+                  for i, g in enumerate(groups)] if a.dataset == DATASET
+                 else [cols[g[0]] for g in groups])
     cat = [i for i,g in enumerate(groups) if len(g) > 1]
     compact = compact_rows(x.to_numpy(), groups)
     if len(train) < BACKGROUND:
@@ -213,7 +217,9 @@ def main():
         lime_rank.append(jaccard(hi,top_groups(np.abs(lime_weight(lx,label,len(groups))),TOP_K)))
         lime_r2.append(float(lx.score))
     report = {
-        "dataset":"NSL-KDD", "scope":"class-stratified routed KDDTest+ sample; offline Stage 2 only",
+        "dataset":expected_dataset, "dataset_id":a.dataset,
+        "attack_class_names":attacks,
+        "scope":"class-stratified gate-routed test sample; offline Stage 2 only",
         "model_seed":seed, "sample_seed":SAMPLE_SEED, "gate_threshold":cutoff, "alerts":len(rows),
         "inference_device":a.device, "requested_attacks_per_true_class":a.attacks_per_true_class,
         "sample_selection":"fixed shared test-row indices" if fixed_sample_hash else "seeded true-class stratified routed test sample",
@@ -255,7 +261,7 @@ def main():
         },
         "lime_r2":stats(lime_r2),
         "limitations":["One model seed and one train background; rankings are descriptive for the fixed class-stratified test sample.",
-                       "Coalitions preserve one-hot exclusivity, not other feature relationships or real flows.",
+                       "Coalitions preserve grouped one-hot exclusivity where groups exist, not other feature relationships or real flows.",
                        "Additivity is a bookkeeping check, not evidence of causal validity or stable feature rankings.",
                        "No changes to model, gate, or online alert path."],
     }

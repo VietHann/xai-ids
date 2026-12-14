@@ -78,7 +78,8 @@ scikit-learn 1.5.2 nên runtime phát `InconsistentVersionWarning`.
 Đây vẫn chỉ là mẫu test đã dùng trong các thực nghiệm trước, không phải
 holdout mới hay census toàn bộ alert. Coalition giữ one-hot theo nhóm nhưng
 không bảo toàn mọi quan hệ của flow; additivity không chứng minh giải thích
-nhân quả. Chưa có KernelSHAP trên CICIDS.
+nhân quả. Đã có phép đo cùng protocol trên [CICIDS-2017](cicids-stage2-kernelshap.md),
+cũng dùng mẫu phân tầng cố định qua năm seed.
 
 Lệnh tái chạy trên Colab CLI từ repo root, với bundle `.local/runs/nsl-seed42`
 đến `nsl-seed46`:
@@ -104,7 +105,8 @@ Stage 1 và TabNet masks theo lớp trên toàn test NSL/CICIDS seed 42
 ([báo cáo và hash](results/core-local-cpu.md)); ngoài ra có [KernelSHAP
 Stage 2 phân tầng 104 alert NSL qua năm model seed trên T4](results/stage2-kernelshap-nsl-stratified-multiseed.json).
 Đây là global ranking mô tả trên mẫu test, không phải census toàn bộ alert.
-CICIDS KernelSHAP và KernelSHAP toàn test vẫn chưa có. **119 test đạt ở
+CICIDS KernelSHAP đã được thêm trong [báo cáo riêng](cicids-stage2-kernelshap.md);
+KernelSHAP toàn test vẫn chưa có. **119 test đạt ở
 thời điểm pilot.**
 
 ```sh

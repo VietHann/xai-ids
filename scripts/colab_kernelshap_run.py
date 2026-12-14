@@ -1,6 +1,7 @@
 """Run the locked NSL-KDD Stage 2 KernelSHAP audit on a Colab GPU VM."""
 import json
 from itertools import combinations
+import os
 import runpy
 import subprocess
 import sys
@@ -9,12 +10,17 @@ from pathlib import Path
 
 
 ARCHIVE = Path("/content/xaiids-kernelshap-input.tar.gz")
+DATA_ARCHIVE = Path("/content/xaiids-kernelshap-cicids-data.tar.gz")
 ROOT = Path("/content/xaiids-kernelshap")
 SEEDS = (42, 43, 44, 45, 46)
 
 
 def aggregate_seed_reports(reports):
-    labels = ["DoS", "Probe", "R2L", "U2R"]
+    if not reports:
+        raise ValueError("At least one model-seed report is required")
+    labels = reports[0].get("attack_class_names", [])
+    if not labels or any(r.get("attack_class_names") != labels for r in reports):
+        raise ValueError("Model-seed reports must agree on attack class names")
     stability = {}
     for label in labels:
         rankings = {}
@@ -39,7 +45,9 @@ def aggregate_seed_reports(reports):
     if len(lime_background_hashes) != 1 or len(kernel_background_hashes) != 1:
         raise ValueError("Model-seed reports did not use the same training background rows")
     return {
-        "dataset": "NSL-KDD", "scope": "Stage 2 KernelSHAP; fixed shared gate-routed test rows across five model seeds",
+        "dataset": reports[0]["dataset"], "dataset_id": reports[0]["dataset_id"],
+        "attack_class_names": labels,
+        "scope": "Stage 2 KernelSHAP; fixed shared gate-routed test rows across five model seeds",
         "model_seeds": [r["model_seed"] for r in reports],
         "shared_sample_indices_sha256": index_hashes.pop(),
         "shared_lime_background_row_indices_sha256": lime_background_hashes.pop(),
@@ -54,10 +62,10 @@ def aggregate_seed_reports(reports):
             str(r["model_seed"]): r["top_k_jaccard_128_vs_256"]["mean"] for r in reports},
         "mean_top5_jaccard_kernel_seed_42_vs_43_by_seed": {
             str(r["model_seed"]): r["top_k_jaccard_seed_42_vs_43_at_256"]["mean"] for r in reports},
-        "reports": [f"stage2-kernelshap-nsl-stratified-seed{r['model_seed']}.json" for r in reports],
+        "reports": [f"stage2-kernelshap-{reports[0]['dataset_id']}-stratified-seed{r['model_seed']}.json" for r in reports],
         "limitations": ["Fixed test sample was stratified using true labels and routed by the existing gate; it is not a new independent holdout.",
                         "One shared sampled set and one training background do not establish full-census feature importance.",
-                        "KernelSHAP coalitions preserve grouped one-hot exclusivity but not all flow dependencies.",
+                        "KernelSHAP coalitions preserve grouped one-hot exclusivity where groups exist but not all flow dependencies.",
                         "Cross-seed top-5 overlap is descriptive, not evidence of causal attribution or SOC usefulness."],
     }
 
@@ -66,6 +74,10 @@ def main():
     if not ARCHIVE.is_file():
         raise SystemExit(f"Missing uploaded input archive: {ARCHIVE}")
     ROOT.mkdir(parents=True, exist_ok=True)
+    dataset = os.environ.get("XAI_KERNELSHAP_DATASET", "nsl-kdd")
+    if dataset not in ("nsl-kdd", "cicids-2017"):
+        raise ValueError("XAI_KERNELSHAP_DATASET must be nsl-kdd or cicids-2017")
+    prefix = "nsl" if dataset == "nsl-kdd" else "cic"
     with tarfile.open(ARCHIVE, "r:gz") as archive:
         root = ROOT.resolve()
         for member in archive.getmembers():
@@ -73,6 +85,14 @@ def main():
             if target != root and root not in target.parents:
                 raise ValueError(f"Unsafe archive member: {member.name}")
         archive.extractall(ROOT)
+    if DATA_ARCHIVE.is_file():
+        with tarfile.open(DATA_ARCHIVE, "r:gz") as archive:
+            root = ROOT.resolve()
+            for member in archive.getmembers():
+                target = (ROOT / member.name).resolve()
+                if target != root and root not in target.parents:
+                    raise ValueError(f"Unsafe dataset archive member: {member.name}")
+            archive.extractall(ROOT)
 
     subprocess.run(
         [sys.executable, "-m", "pip", "install", "shap==0.50.0", "lime==0.2.0.1",
@@ -86,15 +106,31 @@ def main():
     from nsl_core import paths, verify_bundle
     import numpy as np
 
-    reference = ROOT / ".local" / "runs" / "nsl-seed42"
-    ref_seed = verify_bundle(reference)
-    ref_paths = paths(reference, ref_seed)
+    reference = ROOT / ".local" / "runs" / f"{prefix}-seed42"
+    ref_seed = verify_bundle(reference, dataset)
+    ref_paths = paths(reference, ref_seed, dataset)
     verify_score_manifest(ref_paths["prepared"], ref_paths["stage1"])
     names, normal = load_dataset_meta(ref_paths["prepared"])
     _, _, _, _, _, y = load_artifacts(ref_paths["prepared"])
     cutoff = json.loads((ref_paths["stage1"] / "threshold.json").read_text())["threshold"]
     scores = np.load(ref_paths["stage1"] / "p_attack_test.npy", allow_pickle=False)
-    rows, support = choose_rows(y, scores, float(cutoff), names, normal, np.random.default_rng(101), 25)
+    common_route = scores >= float(cutoff)
+    for seed in SEEDS[1:]:
+        bundle = ROOT / ".local" / "runs" / f"{prefix}-seed{seed}"
+        current_seed = verify_bundle(bundle, dataset)
+        current = paths(bundle, current_seed, dataset)
+        verify_score_manifest(current["prepared"], current["stage1"])
+        _, _, _, _, _, current_y = load_artifacts(current["prepared"])
+        current_names, current_normal = load_dataset_meta(current["prepared"])
+        current_meta = json.loads((current["prepared"] / "meta.json").read_text())
+        reference_meta = json.loads((ref_paths["prepared"] / "meta.json").read_text())
+        if (not np.array_equal(current_y, y) or current_names != names or current_normal != normal
+                or current_meta["feature_names"] != reference_meta["feature_names"]):
+            raise ValueError("Model-seed bundles do not share the same prepared split/schema")
+        current_cutoff = json.loads((current["stage1"] / "threshold.json").read_text())["threshold"]
+        current_scores = np.load(current["stage1"] / "p_attack_test.npy", allow_pickle=False)
+        common_route &= current_scores >= float(current_cutoff)
+    rows, support = choose_rows(y, common_route.astype(float), .5, names, normal, np.random.default_rng(101), 25)
     if not support[names[normal]]["sampled"] or not all(support[name]["sampled"] for i, name in enumerate(names) if i != normal):
         raise ValueError("Fixed sample must contain benign false positives and every attack class")
     indices_file = ROOT / "shared-test-row-indices.json"
@@ -103,17 +139,17 @@ def main():
     script = ROOT / "Framework" / "stage2_kernelshap_audit.py"
     reports = []
     for seed in SEEDS:
-        bundle = ROOT / ".local" / "runs" / f"nsl-seed{seed}"
-        output = ROOT / f"stage2-kernelshap-nsl-stratified-seed{seed}.json"
+        bundle = ROOT / ".local" / "runs" / f"{prefix}-seed{seed}"
+        output = ROOT / f"stage2-kernelshap-{dataset}-stratified-seed{seed}.json"
         sys.argv = [str(script), "--bundle", str(bundle), "--out", str(output),
-                    "--device", "cuda", "--attacks-per-true-class", "25",
+                    "--dataset", dataset, "--device", "cuda", "--attacks-per-true-class", "25",
                     "--row-indices-file", str(indices_file)]
         runpy.run_path(script, run_name="__main__")
         reports.append(json.loads(output.read_text()))
         import gc, torch
         gc.collect()
         torch.cuda.empty_cache()
-    summary_path = ROOT / "stage2-kernelshap-nsl-stratified-multiseed.json"
+    summary_path = ROOT / f"stage2-kernelshap-{dataset}-stratified-multiseed.json"
     summary_path.write_text(json.dumps(aggregate_seed_reports(reports), indent=2) + "\n")
     print(json.dumps({"output": str(summary_path), "model_seeds": SEEDS,
                       "alerts_per_seed": reports[0]["alerts"],

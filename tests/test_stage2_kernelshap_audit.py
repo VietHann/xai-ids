@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Framework"))
 from stage2_kernelshap_audit import choose_rows, group_predictor, kernel_values, validate_fixed_rows
+from e6_explanation_audit import dataset_groups
 
 
 def test_sampler_never_reintroduces_gate_rejections():
@@ -64,3 +65,12 @@ def test_kernel_reconstruction_checked_on_selected_probability():
     assert error < 1e-12 and ms >= 0
     with pytest.raises(ValueError, match="reconstruct"):
         kernel_values(Explainer(), np.array([1,2]), .8, 128, 42)
+
+
+def test_dataset_groups_keep_cicids_numeric_features_as_singletons():
+    import pandas as pd
+    columns = [f"feature_{i}" for i in range(15)]
+    frame = pd.DataFrame(np.zeros((2, 15)), columns=columns)
+    meta = {"dataset": "CICIDS-2017", "oversample": "none", "feature_names": columns,
+            "feature_set": "top", "categorical_columns": []}
+    assert dataset_groups("cicids-2017", meta, frame) == [(i,) for i in range(15)]
