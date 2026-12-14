@@ -23,7 +23,42 @@ là `completed`, `failed`, `cancelled` hoặc `interrupted`. Worker lỗi ghi l�
 vào receipt; worker biến mất trước trạng thái cuối được đánh dấu `interrupted`
 khi gọi `xai-status`.
 
-## Kiểm chứng local
+## Benchmark đồng thời
+
+Runner [`scripts/benchmark_core_async_xai.py`](../scripts/benchmark_core_async_xai.py)
+đo detect-only lúc rảnh, detect-only trong lúc worker XAI còn chạy, response
+time tới quyết định ở chế độ async, và toàn bộ lệnh sync. Nó xác nhận các trường
+quyết định giống nhau giữa các chế độ. Chạy ví dụ:
+
+```sh
+env XAI_THREADS=1 XAI_MEMORY=3g python3 scripts/benchmark_core_async_xai.py \
+  --bundle .local/runs/final-audit-nsl-bundle \
+  --input-csv .local/runs/final-audit-nsl-demo-retry/mixed.csv \
+  --output-dir .local/runs/core-async-benchmark \
+  --repeat 100 --repetitions 5 --explain-limit 150
+```
+
+Ngày 14/12/2026, trên 400 dòng lặp có kiểm soát (200 alert, 200 non-alert),
+Docker 1 CPU/3 GiB, cùng bundle NSL seed 42:
+
+| Đo lường | Kết quả |
+|---|---:|
+| Detect-only lúc rảnh, n=5 | median 5,81 s; p95 5,98 s |
+| Detect-only khi XAI worker đang chạy, n=5 | median 6,80 s; p95 7,21 s |
+| Tỷ lệ median concurrent / idle | 1,17× (khoảng 17% chậm hơn) |
+| Lệnh async trả kết quả detection | 5,12 s |
+| Lệnh sync tới khi report XAI hoàn tất | 29,70 s |
+| Quyết định giống nhau ở idle/concurrent/async/sync | Có, mọi alert field so sánh khớp |
+
+Cả năm lượt detect đồng thời bắt đầu và kết thúc khi receipt XAI còn ở trạng
+thái `running`. Worker giải thích 150 alert và hoàn thành 47,48 giây sau lúc
+detection sẵn sàng. Việc trả alert sớm không xóa chi phí XAI; CPU contention
+làm detect-only chậm hơn khoảng 17% trong tải thử này. Đây là hệ thống benchmark
+trên dữ liệu demo lặp, không phải throughput trên traffic độc lập hay SLA.
+Các số chi tiết, thời gian từng lệnh và hash nằm ở
+`.local/runs/core-async-benchmark-20261214-r2/benchmark.json` (Git-ignored).
+
+## Smoke test và giới hạn
 
 Ngày 14/12/2026, chạy bằng image Docker CPU, bundle Core NSL-KDD seed 42 và
 input demo đã có:
@@ -37,8 +72,8 @@ input demo đã có:
   hay bằng chứng tăng throughput. Thời gian Docker startup và máy chủ không
   được tách riêng.
 - Input CSV sai schema tạo receipt `failed`; job không bị treo ở `running`.
-- Full suite: **213 passed**, 4 warning SciPy/TabNet, 39,65 giây. Các lượt này
-  dùng CPU. CUDA không khả dụng trong image Core local.
+- Full suite mới nhất: **215 passed**, 4 warning SciPy/TabNet, 39,54 giây.
+  Các lượt này dùng CPU. CUDA không khả dụng trong image Core local.
 
 Receipt, input demo mở rộng và report từng dòng nằm ở
 `.local/runs/core-async-check-20261214/`, thư mục Git-ignored. Chạy nền không
