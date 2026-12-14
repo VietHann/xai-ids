@@ -40,7 +40,7 @@ sensor hay checkpoint. Repo Git bàn giao cũng không chứa các artifact đó
 
 | Mục | Hiện trạng và điều kiện đóng |
 |---|---|
-| P0 | **Thiếu bằng chứng tái lập.** Giữ bảng trong tài liệu gốc làm hồ sơ bàn giao. Cần log từng seed và danh tính split, hoặc xác nhận dùng protocol baseline mới. |
+| P0 | **Artifact bàn giao chưa xác minh.** [Audit nhánh gốc và notebook](p0-evidence-audit.md): không có logs per-seed; notebook CICIDS/RF có output nhãn mâu thuẫn, chuẩn hóa và bỏ trùng trước split, split không khóa seed. E3 có hai baseline thay thế trên NSL/CICIDS nhưng không lấp ma trận 7×5×3. Giữ bảng gốc làm claim bàn giao; cần logs gốc hoặc protocol rerun được chốt. |
 | P1 | **Code đã kiểm trong Core.** Runner dùng metadata, FPR/FNR và val riêng. Kiểm hồi quy với baseline P0 lịch sử phụ thuộc log gốc. |
 | P2 | **Có bằng chứng.** Wrapper TabNet, attack-only, fallback theo lớp, E2 40 lượt. Cần ghi lựa chọn siêu tham số từ validation và hạn chế one-hot phân số ở dữ liệu nội suy. |
 | P3 | **Có bằng chứng.** Tách train theo tiến trình, cổng và kết hợp có test. CLI Core NSL/CICIDS sinh JSON/HTML, đã kiểm bundle di chuyển. |

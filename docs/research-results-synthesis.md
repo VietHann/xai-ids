@@ -52,7 +52,7 @@ E2 downstream nay kiểm receipt v2 và hash trước khi nạp model. `--retry-
 
 | Hạng mục | Trạng thái |
 |---|---|
-| P0 | Chưa tái lập được log từng seed/checkpoint và provenance đủ để xác minh kết quả bàn giao. |
+| P0 | [Audit artifact](p0-evidence-audit.md): chưa tái lập được logs per-seed/checkpoint; notebook CICIDS/RF nhúng không đủ dùng lại do leakage trước split, split không khóa seed và output nhãn không nhất quán. E3 có baseline LightGBM/TabNet thay thế trên NSL/CICIDS, không phải ma trận 7×5×3 hoặc SIMARGL. |
 | E1 | **105/105 lượt ma trận đã chạy** trên NSL, CICIDS2017 và SIMARGL2021 public-LABEL theo scope người dùng chốt. Kiểm chuyển capture SIMARGL đủ lớp vẫn thiếu; SIMARGL2022 báo riêng. |
 | E2–E4 | Có ma trận NSL/CICIDS nhiều seed; chưa chứng minh chuyển capture/nguồn. |
 | E5–E6 | E5 full census đủ 5 seed trên NSL/CICIDS; TreeSHAP Stage 1 census toàn bộ alert qua gate 5 seed cả ba nguồn. E6 Stage 2 real-neighbor có 150 NSL/191 CICIDS anchor và 5 model seed. E6 Stage 1 đã chạy trên NSL/CICIDS và SIMARGL public-LABEL; lợi thế LIME lần lượt trái chiều theo dataset và âm trên SIMARGL (90 anchor, 5 seed). Chưa có Stage 2 SIMARGL hoặc đủ mọi explainer/tầng; không có capture độc lập. |

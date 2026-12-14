@@ -15,7 +15,7 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 
 | Pha | Trạng thái | Có căn cứ | Điều kiện để chốt |
 |---|---|---|---|
-| P0: baseline một tầng | Bên bàn giao báo hoàn thành; chưa tái lập toàn bộ | Có số tổng hợp bàn giao; đã có đối chứng mới trong E1/E3 | Có log/CSV từng seed của P0 và manifests dữ liệu/phần mềm, hoặc chạy protocol thay thế có nhãn rõ. Không trộn số P0 với E1 nhị phân. |
+| P0: baseline một tầng | Bên bàn giao báo hoàn thành; artifact P0 chưa xác minh và notebook không đạt chuẩn dùng lại | [Kiểm nhánh gốc và notebook](p0-evidence-audit.md): không có log/CSV 7 mô hình × 5 seed × 3 bộ; notebook CICIDS/RF có output mâu thuẫn nhãn, chuẩn hóa trước split, bỏ trùng trước split, và split không khóa seed. [E3](e3-matched-results.md) có baseline thay thế LightGBM/TabNet cho NSL/CICIDS, không thay ma trận đủ 7 mô hình hoặc SIMARGL. | Có log/CSV từng seed gốc, hoặc phê duyệt protocol rerun thay thế được gắn nhãn rõ. Không trộn số P0 với E1 nhị phân. |
 | P1: refactor runner | Đã kiểm trong luồng dựng lại NSL | [Core](core-nsl-reproduce.md): labels, validation riêng, không oversample ở chuẩn bị, FPR/FNR | Chạy hồi quy baseline P0 cùng artifact nếu cần chứng minh số cũ không đổi. |
 | P2: Stage 2 | Đã kiểm theo cấu hình E2 | [40 lượt E2](e2-matched-results.md), attack-only NSL/CICIDS; có đối chứng và ghi fallback | Tách kết luận oracle khỏi end-to-end; báo lớp hiếm, trường hợp k-Means SMOTE fallback và mã one-hot phân số. |
 | P3: runner hai tầng | Đã kiểm trên benchmark; demo chạy lại được | [40 lượt E3](e3-matched-results.md), [Core NSL](core-nsl-reproduce.md) | Chốt giao thức và cấu hình trước tập test mới. Không tuyên bố hai tầng thắng mặc định; LightGBM một tầng có macro-F1 cao hơn trong các split hiện có. |

@@ -6,7 +6,7 @@
 
 | Mốc | Bằng chứng và phần còn lại |
 |---|---|
-| P0–P3 | Mốc bàn giao gộp tới P3. Chưa kiểm chứng độc lập log P0 từng seed của bên bàn giao. |
+| P0–P3 | Mốc bàn giao gộp tới P3. [Audit nhánh cũ và notebook](p0-evidence-audit.md) xác nhận thiếu log P0 per-seed; notebook CICIDS/RF có leakage trước split và output nhãn không nhất quán. E3 cung cấp hai baseline một tầng thay thế, không thay ma trận 7×5×3. |
 | E1 | [35 lượt NSL](e1-nsl-full.md), [35 lượt CICIDS](e1-cic-uncapped.md) và [35 lượt SIMARGL2021 public-LABEL](simargl-public-e1-full.md): **105/105 lượt ma trận hoàn tất** (7 model × 5 seed × 3 nguồn). SIMARGL2022 v1 vẫn báo riêng. SIMARGL public strict holdout chỉ có 39 vector Attack mới, toàn Port Scanning; split ma trận là ngẫu nhiên theo vector và không thay kiểm chứng capture độc lập. |
 | E2 | [40 lượt attack-only](e2-matched-results.md), hai bộ đầy đủ sau tiền xử lý; CICIDS chia theo dòng. |
 | E3 | [40 đánh giá end-to-end](e3-matched-results.md) và [giao thức](e3-matched-fpr.md). Không gộp kết quả oracle Stage 2 với kết quả end-to-end. |
