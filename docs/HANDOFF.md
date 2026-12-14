@@ -8,7 +8,7 @@
 
 Đề tài: **nghiên cứu và ứng dụng XAI để diễn giải cảnh báo phát hiện xâm nhập mạng**. Căn cứ: [5 tài liệu bàn giao trên Drive](https://drive.google.com/drive/folders/1bTspNqiLci3KY_Z7Oadvy24GxE_OU78N?usp=sharing), [ma trận yêu cầu](experiment-plan.md) và [checklist nghiệm thu](acceptance-checklist.md). Bài báo tham khảo và bảng trung bình của bên bàn giao không phải kết quả mới của repo. Checklist và các runbook ghi theo từng thời điểm; khi gặp dòng “chưa chạy”, đối chiếu bản kết quả cuối được liên kết dưới đây.
 
-Kết luận nghiên cứu có cấu trúc RQ1–RQ5 nằm trong [báo cáo kết quả cuối hiện có](final-research-report.md); đây là báo cáo kỹ thuật dựa trên bằng chứng repo, chưa phải bản luận văn đã nghiệm thu.
+Kết luận nghiên cứu có cấu trúc RQ1–RQ5 nằm trong [báo cáo kết quả cuối hiện có](final-research-report.md); [audit theo 10 yêu cầu tiếp nhận](completion-audit.md) lập bảng trạng thái và nguồn chứng cứ. Đây là báo cáo kỹ thuật dựa trên bằng chứng repo, chưa phải bản luận văn đã nghiệm thu.
 
 1. **Chuẩn bị:** kiểm schema/nhãn, giữ tập train/validation/test riêng; chỉ fit scaler và encoder trên train. NSL giữ test chính thức (Normal + 4 nhóm Attack); CICIDS2017 dùng 7 nhóm kể cả BENIGN. Không SMOTE trước khi chia dữ liệu.
 2. **Tầng 1:** LightGBM chấm xác suất Attack; chọn ngưỡng trên validation theo ngân sách FPR, đóng băng trước test. Mục tiêu **1% trên validation** trong các thực nghiệm này không phải SLA trên capture mới. FPR = FP / số Normal; FNR = FN / số Attack.
@@ -81,7 +81,7 @@ Kỳ vọng: mixed **4 dòng → 2 alert có giải thích**; clear **2 dòng �
 | Nguồn → split → gate/nhãn | [NSL preprocessing](../Framework/NSL_preprossing.py), [CIC preprocessing](../CICIDS-2017/cicids_preprocessing.py), [SIMARGL sensor preprocessing](../RoEduNet-SIMARGL2021/simargl_preprocessing.py); [threshold](../Framework/threshold_audit.py), [Stage 2](../Framework/stage2.py), [runner hai tầng](../Framework/two_stage.py). |
 | Tái lập E1/E2, không nạp nhầm dữ liệu | [E1 CLI/split/digests](e1-cic-uncapped.md), [E2 CLI và ngân sách](e2-matched-budget.md), [kiểm danh tính và resume](e1-e2-run-identity.md). Dùng một launcher/output. E1 lưu từng seed; E2 kiểm receipt gắn với dataset, code, seed, budget và hash artifact. Khi thiếu hoặc sai receipt, giữ nguyên lịch sử và chạy vào thư mục mới. Không ghi lại hash để hợp thức hóa artifact. |
 | Tái lập E3–E6 | [Replay E3 và manifest](e3-native-vs-matched.md), [E4](e4-review-flag.md), [E5](e5-alert-explanations.md), [E6 nhiều seed](e6-real-neighbors.md). Stage 1 E6 artifacts và fingerprints ở `docs/results/e6-stage1-real-neighbors-{nsl,cicids}.json`; report verifier so hash với source. Một số phép replay khác cần checkpoint/phân bố nền/điểm dự đoán đúng bản cục bộ. Nếu thiếu: train lại từ nguồn tin cậy với recipe đã khóa; ghi nhận **lần chạy mới**, không nhận là cùng checkpoint. Khi cần khớp hash mã E6 Stage 2 đã công bố, dùng [`da49c13`](https://github.com/VietHann/xai-ids/tree/da49c13cd230eae747f2b463d8d7734b3d4eeb83). Checksum không thay chữ ký; không deserialize artifact không tin cậy. |
-| Kiểm hồi quy phần mềm | Full suite sau thay đổi code: **231 passed**, 5 warning. Đây là kiểm phần mềm, không phải điểm nghiên cứu. Core có resume ở ranh giới stage; chưa phục hồi được giữa epoch TabNet. |
+| Kiểm hồi quy phần mềm | [Full suite 15/12/2026](results/test-suite-20261215.md): **231 passed, 4 warnings**, 39,23 giây. Đây là kiểm phần mềm, không phải điểm nghiên cứu. Core có resume ở ranh giới stage; chưa phục hồi được giữa epoch TabNet. |
 
 ## 4. Roadmap ưu tiên để nghiệm thu
 

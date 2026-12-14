@@ -47,7 +47,7 @@ Core chạy từ dữ liệu nguồn cho NSL/CICIDS, đóng gói transform/model
 - E6 hiện có real-neighbor fidelity và donor replacement stress test nhưng chưa có deletion/perturbation bảo toàn đầy đủ ràng buộc flow. Chưa có đánh giá chuyên gia SOC; [protocol/phiếu review](e6-soc-review-protocol.md) mới được chuẩn bị, chưa có rating. Stage 2 SIMARGL nằm ngoài thiết kế gốc, nơi SIMARGL chỉ dùng cho Stage 1 và alert explanations.
 - Chưa có tích hợp live, throughput trên traffic thực, hoặc SLA nghiệm thu.
 - SIMARGL public-LABEL có curation dựa trên nhãn toàn archive trước split; metric unweighted trên vector duy nhất. Không gộp kết quả này với sensor SIMARGL2022 `ALERT`.
-- Test phần mềm là bằng chứng của code, không phải chất lượng mô hình. Full suite sau thay đổi code đã ghi nhận **231 passed**, 5 warning; kết quả nghiên cứu phải được đọc từ bảng/receipt tương ứng.
+- Test phần mềm là bằng chứng của code, không phải chất lượng mô hình. Full suite ngày 15/12/2026 đạt **231 passed, 4 warnings trong 39,23 giây** ([run receipt](results/test-suite-20261215.md)); kết quả nghiên cứu phải được đọc từ bảng/receipt tương ứng.
 
 ## Kết luận và điều kiện nghiệm thu
 
