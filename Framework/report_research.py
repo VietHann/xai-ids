@@ -29,7 +29,17 @@ E6_STAGE1_FILES = {
     "nsl-kdd": "e6-stage1-real-neighbors-nsl.json",
     "cicids-2017": "e6-stage1-real-neighbors-cicids.json",
 }
+E6_STAGE1_SIMARGL = "simargl2021-public-LABEL"
+E6_STAGE1_SIMARGL_SOURCES = {
+    "All_models.py", "e1_stage1_bench.py", "e3_matched_fpr.py", "e5_explain_alerts.py",
+    "e6_explanation_audit.py", "e6_real_neighbors.py", "e6_stage1_real_neighbors.py",
+    "e6_stage1_simargl_refit.py", "tabnet_model.py", "threshold_audit.py",
+}
 E6_STAGE1_RECORDED_SOURCE_HASHES = {
+    "e6_stage1_real_neighbors.py": ("6e795b63e96f21c87fe5587505b1c4be40d86e19352d53d1ea4f84362088e9b3",
+                                    "e6_stage1_real_neighbors-37f40bf.py"),
+    "e6_explanation_audit.py": ("a19b0956d1f54133511a6e454438089b8ef735b66c5666cd5473bd175d7b692f",
+                                 "e6_explanation_audit-37f40bf.py"),
     "e3_matched_fpr.py": ("6fa9fe70c3ad0cb63a1a31ce80abc9d91d91d11c2559a717a0b12b8bb56d985e",
                           "e3_matched_fpr-024de2b.py"),
     "e6_real_neighbors.py": ("0be7ea8dd7cf940a089fd2416ae7300e89c2c81aa25b1c9c1e925172b1818917",
@@ -58,6 +68,21 @@ def plotting():
 
 def export_summary(frame, keys, fields, output):
     frame.groupby(keys, sort=True)[fields].agg(["mean", "std"]).to_csv(output)
+
+
+def known_source_fingerprint(code_root, name, digest):
+    """Accept current sources or exact committed snapshots for published receipts."""
+    from threshold_audit import file_sha256
+
+    source = code_root / name
+    if source.is_file() and file_sha256(source) == digest:
+        return True
+    recorded = E6_STAGE1_RECORDED_SOURCE_HASHES.get(name)
+    if recorded is None:
+        return False
+    expected_hash, snapshot_name = recorded
+    snapshot = code_root.parent / "docs" / "source-snapshots" / snapshot_name
+    return digest == expected_hash and snapshot.is_file() and file_sha256(snapshot) == digest
 
 
 def benchmark_tables(root, out):
@@ -284,8 +309,10 @@ def xai_tables(root, out):
         if (report["dataset"] != dataset or report["schema_version"] != 2
                 or report["model_seeds"] != expected_seeds or report["anchors"] != sum(
                     row["sampled"] for row in report["anchor_strata"].values()
-                ) or report.get("source_files_sha256") != expected_e6_sources
-                or report.get("runner_sha256") != expected_e6_sources["e6_real_neighbors.py"]
+                ) or set(report.get("source_files_sha256", {})) != set(expected_e6_sources)
+                or any(not known_source_fingerprint(Path(__file__).resolve().parent, name, digest)
+                       for name, digest in report.get("source_files_sha256", {}).items())
+                or report.get("runner_sha256") != report.get("source_files_sha256", {}).get("e6_real_neighbors.py")
                 or report.get("donors_per_anchor") != 8
                 or report.get("inference_device") not in {"cpu", "cuda"}
                 or not report.get("accelerator")):
@@ -355,7 +382,9 @@ def e6_stage1_tables(root, paths, out):
     seed_rows, class_rows = [], []
     expected_seeds = sorted(SEEDS)
     code_root = Path(__file__).resolve().parent
-    for dataset in sorted(E6_STAGE1_FILES):
+    for dataset in sorted(paths):
+        if dataset not in {*E6_STAGE1_FILES, E6_STAGE1_SIMARGL}:
+            raise ValueError(f"Unsupported Stage 1 E6 dataset: {dataset}")
         path = paths.get(dataset)
         if path is None:
             raise ValueError(f"Missing Stage 1 E6 receipt path: {dataset}")
@@ -370,21 +399,41 @@ def e6_stage1_tables(root, paths, out):
         if report.get("runner_sha256") != source_hashes.get("e6_stage1_real_neighbors.py"):
             raise ValueError(f"Stage 1 E6 runner fingerprint mismatch: {dataset}")
         for name, digest in source_hashes.items():
-            source = code_root / name
-            current_match = source.is_file() and file_sha256(source) == digest
-            historical_match = False
-            if not current_match and name in E6_STAGE1_RECORDED_SOURCE_HASHES:
-                expected_hash, snapshot_name = E6_STAGE1_RECORDED_SOURCE_HASHES[name]
-                snapshot = code_root.parent / "docs" / "source-snapshots" / snapshot_name
-                historical_match = digest == expected_hash and snapshot.is_file() and file_sha256(snapshot) == digest
-            if not current_match and not historical_match:
+            if not known_source_fingerprint(code_root, name, digest):
                 raise ValueError(f"Stage 1 E6 source fingerprint mismatch: {dataset}/{name}")
         if set(report["models"]) != {str(seed) for seed in expected_seeds}:
             raise ValueError(f"Stage 1 E6 model seed inventory mismatch: {dataset}")
         artifact_keys = {"bundle_json_sha256", "stage1_score_manifest_sha256", "stage1_model_sha256",
                          "stage1_threshold_sha256", "stage1_test_scores_sha256"}
         model_artifacts = report.get("model_artifacts", {})
-        if set(model_artifacts) != {str(seed) for seed in expected_seeds} or any(
+        if set(model_artifacts) != {str(seed) for seed in expected_seeds}:
+            raise ValueError(f"Stage 1 E6 model seed receipts are incomplete: {dataset}")
+        if dataset == E6_STAGE1_SIMARGL:
+            input_hashes = report.get("prepared_input_sha256", {})
+            receipt_hashes = report.get("e1_receipt_sha256", {})
+            if (set(source_hashes) != E6_STAGE1_SIMARGL_SOURCES
+                    or "public-LABEL" not in report.get("test_scope", "")
+                    or report.get("reference_gate_provenance", {}).get("kind") != "simargl-public-LABEL-e1-refit-parity"
+                    or report.get("reference_gate_provenance", {}).get("e1_manifest_sha256") != report.get("e1_manifest_sha256")
+                    or set(input_hashes) != {"meta.json", "X_train.pkl", "Y_train.pkl", "X_val.pkl", "Y_val.pkl",
+                                             "X_test.pkl", "Y_test.pkl"}
+                    or set(receipt_hashes) != {str(seed) for seed in expected_seeds}
+                    or not all(isinstance(value, str) and len(value) == 64 for value in input_hashes.values())
+                    or not all(isinstance(value, str) and len(value) == 64 for value in receipt_hashes.values())
+                    or not isinstance(report.get("e1_manifest_sha256"), str)
+                    or len(report["e1_manifest_sha256"]) != 64
+                    or not isinstance(report.get("stage1_rebuild_manifest_sha256"), str)
+                    or len(report["stage1_rebuild_manifest_sha256"]) != 64):
+                raise ValueError("SIMARGL Stage 1 E6 source/split/E1 receipt binding is incomplete")
+            for seed in expected_seeds:
+                artifact = model_artifacts[str(seed)]
+                if (artifact.get("origin") != "refit-from-exact-E1-public-LABEL-split in isolated LightGBM worker; no checkpoint existed"
+                        or artifact.get("input_sha256") != input_hashes
+                        or artifact.get("e1_receipt_sha256") != receipt_hashes[str(seed)]
+                        or not isinstance(artifact.get("refit_receipt_sha256"), str)
+                        or len(artifact["refit_receipt_sha256"]) != 64):
+                    raise ValueError(f"SIMARGL E1-refit model receipt is incomplete: seed {seed}")
+        elif any(
             set(model_artifacts[str(seed)]) != artifact_keys or
             any(not isinstance(value, str) or len(value) != 64 for value in model_artifacts[str(seed)].values())
             for seed in expected_seeds
@@ -624,6 +673,8 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--e6-stage1-nsl", type=Path)
     p.add_argument("--e6-stage1-cicids", type=Path)
+    p.add_argument("--e6-stage1-simargl", type=Path,
+                   help="Optional E6 Stage 1 receipt for SIMARGL2021 public-LABEL E1 split")
     a = p.parse_args()
     if a.out.resolve().is_relative_to(a.archive.resolve()):
         p.error("Use a separate output directory for generated reports")
@@ -638,9 +689,13 @@ def main():
     supplied = (a.e6_stage1_nsl, a.e6_stage1_cicids)
     if any(supplied) and not all(supplied):
         p.error("Provide both --e6-stage1-nsl and --e6-stage1-cicids")
+    stage1_paths = {}
     if all(supplied):
-        e6_stage1_overall, e6_stage1_classes = e6_stage1_tables(
-            a.archive, {"nsl-kdd": a.e6_stage1_nsl, "cicids-2017": a.e6_stage1_cicids}, a.out)
+        stage1_paths.update({"nsl-kdd": a.e6_stage1_nsl, "cicids-2017": a.e6_stage1_cicids})
+    if a.e6_stage1_simargl:
+        stage1_paths[E6_STAGE1_SIMARGL] = a.e6_stage1_simargl
+    if stage1_paths:
+        e6_stage1_overall, e6_stage1_classes = e6_stage1_tables(a.archive, stage1_paths, a.out)
         draw_e6_stage1(e6_stage1_overall, e6_stage1_classes, a.out)
 
 

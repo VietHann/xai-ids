@@ -50,4 +50,4 @@ scripts/local.sh run python Framework/e5_cic_multiseed_report.py \
   --out /work/e5-cicids-full-multiseed.json
 ```
 
-Đây hoàn tất E5 full census ba phương pháp trên NSL và CICIDS cho năm seed. Vẫn là cùng benchmark/test split đã dùng trong E1, không có capture CICIDS độc lập mới. E5 SIMARGL hiện là TreeSHAP Stage 1 census trên SIMARGL2021 public v1 `LABEL`, không phải sensor `ALERT` của SIMARGL2022. E6 chưa đủ coverage phương pháp/tầng/dataset; báo cáo LIME E6 hiện có cho thấy fidelity kém baseline hằng trên các tập đã chọn. Không diễn giải attribution là nguyên nhân.
+Đây hoàn tất E5 full census ba phương pháp trên NSL và CICIDS cho năm seed. Vẫn là cùng benchmark/test split đã dùng trong E1, không có capture CICIDS độc lập mới. E5 SIMARGL hiện là TreeSHAP Stage 1 census trên SIMARGL2021 public v1 `LABEL`, không phải sensor `ALERT` của SIMARGL2022. E6 chưa đủ coverage phương pháp/tầng/dataset; Stage 1 LIME E6 trên NSL, CICIDS và SIMARGL public-LABEL cho thấy fidelity trái chiều theo dataset và kém baseline trên CICIDS/SIMARGL. Không diễn giải attribution là nguyên nhân.

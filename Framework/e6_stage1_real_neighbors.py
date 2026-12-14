@@ -1,8 +1,13 @@
 """Audit Stage 1 LIME against genuine validation vectors routed by a fixed gate."""
 import argparse
 from collections import defaultdict
+import hashlib
 from itertools import combinations
 import json
+import os
+import random
+import subprocess
+import sys
 import warnings
 from pathlib import Path
 from time import perf_counter
@@ -11,7 +16,8 @@ from importlib.metadata import version
 import numpy as np
 import pandas as pd
 
-from All_models import load_dataset_meta
+from All_models import build_and_train_model, load_artifacts, load_dataset_meta
+from e1_stage1_bench import attack_metrics, report_metrics, scores
 from e3_matched_fpr import validated_probs
 from e5_explain_alerts import atomic_write, shap_margin_parts, validate_stage1_schema
 from e6_explanation_audit import (compact_rows, dataset_groups, expand_rows, group_magnitudes,
@@ -34,7 +40,196 @@ def summarize(records):
             for key in keys if (values := [record[key] for record in records if record.get(key) is not None])}
 
 
+SIMARGL_DATASET = "simargl2021-public-LABEL"
+SIMARGL_SOURCE = "h2020simargl/simargl2021-network-intrusion-detection-dataset"
+SIMARGL_SEEDS = [42, 43, 44, 45, 46]
+SIMARGL_ARTIFACTS = ("meta.json", "X_train.pkl", "Y_train.pkl", "X_val.pkl", "Y_val.pkl",
+                     "X_test.pkl", "Y_test.pkl")
+SIMARGL_METRICS = ("fpr", "fnr", "f1", "roc_auc", "average_precision")
+SIMARGL_E1_CODE = ("e1_stage1_bench.py", "All_models.py", "threshold_audit.py")
+
+
+def feature_group_names(dataset, columns, groups):
+    if dataset == SIMARGL_DATASET:
+        return ["PROTOCOL_MAP" if len(group) > 1 else columns[group[0]] for group in groups]
+    return [f"group_{i}" for i in range(len(groups))]
+
+
+def compare_e1_value(actual, expected, name):
+    if actual is None or expected is None:
+        if actual is expected:
+            return
+        raise ValueError(f"SIMARGL E1 parity failure for {name}: {actual} != {expected}")
+    if isinstance(actual, (int, np.integer)) and isinstance(expected, (int, np.integer)):
+        if int(actual) != int(expected):
+            raise ValueError(f"SIMARGL E1 parity failure for {name}: {actual} != {expected}")
+    elif not np.isclose(float(actual), float(expected), rtol=1e-9, atol=1e-12):
+        raise ValueError(f"SIMARGL E1 parity failure for {name}: {actual} != {expected}")
+
+
+def verify_simargl_inputs(prepared_dir, e1_results, seeds):
+    """Fail closed unless this is the exact public-LABEL E1 split and code receipt."""
+    meta_path = prepared_dir / "meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    identity = meta.get("source_identity", {})
+    names, normal = load_dataset_meta(prepared_dir)
+    if (meta.get("dataset") != "RoEduNet-SIMARGL2021" or meta.get("source_schema") != "public-LABEL"
+            or identity.get("source") != SIMARGL_SOURCE or identity.get("source_schema") != "public-LABEL"
+            or meta.get("split_policy") != "stratified-unique-vector-after-conflict-exclusion"
+            or meta.get("split_seed") != 42 or meta.get("seed") != 42
+            or meta.get("oversample") != "none" or names != ["Normal", "Denial of Service", "Port Scanning"]
+            or normal != 0 or meta.get("n_train") != 758546 or meta.get("n_val") != 126425
+            or meta.get("n_test") != 379274):
+        raise ValueError("SIMARGL E6 requires the exact approved public-LABEL E1 split")
+    hashes = {name: file_sha256(prepared_dir / name) for name in SIMARGL_ARTIFACTS}
+    e1_manifest_path = e1_results / "manifest.json"
+    e1_manifest = json.loads(e1_manifest_path.read_text(encoding="utf-8"))
+    expected_identity = e1_manifest.get("input_sha256", {}).get("simargl2021")
+    if expected_identity != hashes:
+        raise ValueError("Prepared SIMARGL inputs do not match the E1 manifest")
+    if (e1_manifest.get("models") != ["lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm"]
+            or e1_manifest.get("seeds") != SIMARGL_SEEDS
+            or e1_manifest.get("options") != {"max_fpr": 0.01, "max_epochs": 30, "patience": 5,
+                "sample_seed": 42, "max_train_rows": None, "max_validation_rows": None,
+                "max_test_rows": None}):
+        raise ValueError("SIMARGL E1 manifest is not the approved full 7-model × 5-seed protocol")
+    expected_code = e1_manifest.get("code_sha256", {})
+    if any(expected_code.get(name) != file_sha256(Path(__file__).resolve().parent / name)
+           for name in SIMARGL_E1_CODE):
+        raise ValueError("Current E1 training/evaluation source differs from the E1 receipt")
+    receipts, receipt_hashes = {}, {}
+    for seed in seeds:
+        path = e1_results / "simargl2021" / "lgbm" / f"seed{seed}.json"
+        receipt = json.loads(path.read_text(encoding="utf-8"))
+        if (receipt.get("dataset") != "RoEduNet-SIMARGL2021" or receipt.get("model") != "lgbm"
+                or receipt.get("seed") != seed or receipt.get("selection_split") != "validation"
+                or receipt.get("data_sha256") != hashes or receipt.get("max_epochs") != 30
+                or receipt.get("patience") != 5 or receipt.get("threshold", {}).get("max_fpr") != 0.01
+                or receipt.get("splits") != {
+                    "train": {"original_rows": 758546, "evaluated_rows": 758546, "sample_seed": 42, "limit": None},
+                    "validation": {"original_rows": 126425, "evaluated_rows": 126425, "sample_seed": 42, "limit": None},
+                    "test": {"original_rows": 379274, "evaluated_rows": 379274, "sample_seed": 42, "limit": None},
+                }):
+            raise ValueError(f"SIMARGL E1 receipt does not bind the locked split/protocol: {path}")
+        receipts[seed] = receipt
+        receipt_hashes[str(seed)] = file_sha256(path)
+    return meta, hashes, file_sha256(e1_manifest_path), receipts, receipt_hashes
+
+
+def stage1_source_fingerprints(dataset):
+    hashes = source_fingerprints()
+    hashes["e6_stage1_real_neighbors.py"] = file_sha256(Path(__file__))
+    if dataset == SIMARGL_DATASET:
+        for name in ("e6_stage1_simargl_refit.py",
+                     *SIMARGL_E1_CODE, "e6_explanation_audit.py", "e6_real_neighbors.py"):
+            hashes[name] = file_sha256(Path(__file__).resolve().parent / name)
+    return hashes
+
+
+def rebuild_simargl_models(a):
+    """Run the E1 parity refits in a fresh LightGBM-only process before importing Torch."""
+    meta, input_hashes, e1_manifest_hash, receipts, receipt_hashes = verify_simargl_inputs(
+        a.prepared_dir, a.e1_results, a.model_seeds)
+    worker = Path(__file__).resolve().parent / "e6_stage1_simargl_refit.py"
+    command = [sys.executable, str(worker), "--prepared-dir", str(a.prepared_dir.resolve()),
+               "--e1-results", str(a.e1_results.resolve()), "--out", str(a.stage1_rebuild_dir.resolve()),
+               "--model-seeds", *map(str, a.model_seeds)]
+    subprocess.run(command, cwd=Path(__file__).resolve().parents[1], check=True)
+    manifest_path = a.stage1_rebuild_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    expected_source_hashes = {name: file_sha256(Path(__file__).resolve().parent / name) for name in (
+        "e6_stage1_real_neighbors.py", "e6_stage1_simargl_refit.py", "e1_stage1_bench.py",
+        "All_models.py", "threshold_audit.py", "e6_explanation_audit.py", "e6_real_neighbors.py")}
+    if (manifest.get("dataset") != "RoEduNet-SIMARGL2021"
+            or manifest.get("source_schema") != "public-LABEL"
+            or manifest.get("split_policy") != meta.get("split_policy")
+            or manifest.get("split_seed") != 42
+            or manifest.get("class_names") != meta.get("class_names")
+            or manifest.get("normal_class") != meta.get("normal_class")
+            or manifest.get("model") != "lgbm"
+            or manifest.get("input_sha256") != input_hashes or manifest.get("e1_manifest_sha256") != e1_manifest_hash
+            or manifest.get("e1_receipt_sha256") != receipt_hashes
+            or manifest.get("source_files_sha256") != expected_source_hashes
+            or manifest.get("model_seeds") != a.model_seeds):
+        raise ValueError("SIMARGL refit manifest differs from current E1 inputs or source")
+    return meta, input_hashes, e1_manifest_hash, receipts, receipt_hashes, manifest
+
+
+def load_simargl_rebuilt_seed(rebuild_dir, seed, inputs, e1_manifest_hash, e1_receipt_hash):
+    seed_dir = rebuild_dir / f"seed{seed}"
+    receipt = json.loads((seed_dir / "receipt.json").read_text(encoding="utf-8"))
+    model_path, val_path, test_path = (seed_dir / name for name in (
+        "model.joblib", "p_attack_val.npy", "p_attack_test.npy"))
+    if (receipt.get("dataset") != "RoEduNet-SIMARGL2021"
+            or receipt.get("seed") != seed or receipt.get("source_schema") != "public-LABEL"
+            or receipt.get("input_sha256") != inputs
+            or receipt.get("e1_manifest_sha256") != e1_manifest_hash
+            or receipt.get("e1_receipt_sha256") != e1_receipt_hash
+            or receipt.get("model_sha256") != file_sha256(model_path)
+            or receipt.get("p_attack_val_sha256") != file_sha256(val_path)
+            or receipt.get("p_attack_test_sha256") != file_sha256(test_path)):
+        raise ValueError(f"SIMARGL E1-refit receipt failed for seed {seed}")
+    model = __import__("joblib").load(model_path)
+    p_val = np.load(val_path, allow_pickle=False)
+    p_test = np.load(test_path, allow_pickle=False)
+    for values, label in ((p_val, "validation"), (p_test, "test")):
+        if values.ndim != 1 or not np.isfinite(values).all() or not ((0 <= values) & (values <= 1)).all():
+            raise ValueError(f"Invalid SIMARGL rebuilt {label} scores for seed {seed}")
+    return model, p_val, p_test, receipt
+
+
+def reconstruct_simargl_seed(seed, arrays, expected):
+    """Rebuild one E1 Stage 1 model and require exact metric/threshold parity."""
+    x_train, x_val, x_test, y_train_raw, y_val_raw, y_test_raw = arrays
+    y_train = (np.asarray(y_train_raw) != 0).astype(np.int8)
+    y_val = (np.asarray(y_val_raw) != 0).astype(np.int8)
+    y_test = (np.asarray(y_test_raw) != 0).astype(np.int8)
+    if any(np.unique(y).size != 2 for y in (y_train, y_val, y_test)):
+        raise ValueError("SIMARGL E1 split must contain both Normal and Attack")
+    random.seed(seed)
+    np.random.seed(seed)
+    model, model_name, training_info, train_seconds = build_and_train_model(
+        "lgbm", x_train, y_train, x_val, y_val, n_classes=2, seed=seed, max_epochs=30, patience=5)
+    if model_name != "lgbm":
+        raise ValueError(f"Expected LightGBM, received {model_name}")
+    p_val = scores(model, model_name, x_val)
+    from threshold_audit import select_threshold
+    threshold = select_threshold(y_val, p_val, 0.01)
+    for key in ("threshold", "val_fpr", "val_fnr", "max_fpr"):
+        compare_e1_value(threshold[key], expected["threshold"][key], f"seed{seed}.threshold.{key}")
+    if threshold.get("rule") != expected["threshold"].get("rule"):
+        raise ValueError(f"SIMARGL E1 threshold rule differs for seed {seed}")
+    validation = report_metrics(y_val, p_val, threshold["threshold"])
+    test_scores = scores(model, model_name, x_test)
+    test = report_metrics(y_test, test_scores, threshold["threshold"])
+    for split_name, actual in (("validation", validation), ("test", test)):
+        for key in SIMARGL_METRICS:
+            compare_e1_value(actual[key], expected[split_name][key], f"seed{seed}.{split_name}.{key}")
+    classes = attack_metrics(y_test_raw, ["Normal", "Denial of Service", "Port Scanning"], 0,
+                             test_scores, threshold["threshold"])
+    validation_classes = attack_metrics(y_val_raw, ["Normal", "Denial of Service", "Port Scanning"], 0,
+                                        p_val, threshold["threshold"])
+    for split_name, actual_classes in (("validation", validation_classes), ("test", classes)):
+        for label, metrics in actual_classes.items():
+            for key in ("support", "fn", "fnr", "recall"):
+                compare_e1_value(metrics[key], expected[split_name]["attack_classes"][label][key],
+                                 f"seed{seed}.{split_name}.attack_classes.{label}.{key}")
+    for key in ("best_iteration",):
+        compare_e1_value(training_info.get(key), expected["training_info"].get(key),
+                         f"seed{seed}.training_info.{key}")
+    return model, np.asarray(p_val, dtype=np.float64), np.asarray(test_scores, dtype=np.float64), threshold, {
+        "threshold": threshold, "training_info": training_info, "train_seconds": float(train_seconds),
+        "validation_metrics": validation, "validation_classes": validation_classes,
+        "test_metrics": test, "test_classes": classes,
+        "validation_score_sha256": hashlib.sha256(np.asarray(p_val, dtype="<f8").tobytes()).hexdigest(),
+        "test_score_sha256": hashlib.sha256(np.asarray(test_scores, dtype="<f8").tobytes()).hexdigest(),
+    }
+
+
 def audit(a):
+    simargl_refit = None
+    if a.dataset == SIMARGL_DATASET:
+        simargl_refit = rebuild_simargl_models(a)
     from lime.lime_tabular import LimeTabularExplainer
     import joblib
     import shap
@@ -55,10 +250,33 @@ def audit(a):
         raise ValueError("Stage 1 LIME background and neighbors must come from genuine, non-resampled data")
     groups = dataset_groups(a.dataset, meta, xt)
     cat = [i for i, group in enumerate(groups) if len(group) > 1]
-    group_names = [f"group_{i}" for i in range(len(groups))]
+    group_names = feature_group_names(a.dataset, cols, groups)
 
-    # The seed-42 gate alone chooses which test alerts enter this descriptive audit.
-    routed_val, routed_test, threshold, gate_provenance = gate_ids(a, yv, ye, normal)
+    simargl_receipts = None
+    simargl_receipt_hashes = None
+    simargl_e1_manifest_hash = None
+    simargl_input_hashes = None
+    simargl_rebuild_manifest = None
+    if a.dataset == SIMARGL_DATASET:
+        (_, simargl_input_hashes, simargl_e1_manifest_hash, simargl_receipts,
+         simargl_receipt_hashes, simargl_rebuild_manifest) = simargl_refit
+        reference_model, reference_val_scores, reference_test_scores, reference_receipt = \
+            load_simargl_rebuilt_seed(a.stage1_rebuild_dir, 42, simargl_input_hashes,
+                                      simargl_e1_manifest_hash, simargl_receipt_hashes["42"])
+        routed_val = reference_val_scores >= reference_receipt["threshold"]["threshold"]
+        routed_test = reference_test_scores >= reference_receipt["threshold"]["threshold"]
+        threshold = float(reference_receipt["threshold"]["threshold"])
+        gate_provenance = {
+            "kind": "simargl-public-LABEL-e1-refit-parity",
+            "e1_manifest_sha256": simargl_e1_manifest_hash,
+            "e1_receipt_sha256": simargl_receipt_hashes["42"],
+            "threshold": reference_receipt["threshold"],
+            "validation_score_sha256": reference_receipt["e1_parity"]["validation_score_sha256"],
+            "test_score_sha256": reference_receipt["e1_parity"]["test_score_sha256"],
+        }
+    else:
+        # The seed-42 gate alone chooses which test alerts enter this descriptive audit.
+        routed_val, routed_test, threshold, gate_provenance = gate_ids(a, yv, ye, normal)
     rng = np.random.default_rng(a.sample_seed)
     anchor_ids, strata = sample_routed(ye, routed_test, names, a.per_class, rng)
     if not anchor_ids:
@@ -100,25 +318,46 @@ def audit(a):
     seeds = {}
     model_artifacts = {}
     rankings_by_seed = []
-    expected_source_hashes = source_fingerprints()
+    expected_source_hashes = stage1_source_fingerprints(a.dataset)
     for seed in a.model_seeds:
-        bundle, stage1_dir = model_path_for(a.core_bundles_root, a.dataset, seed)
-        # CIC Core is a thin entrypoint; the shared verifier lives in nsl_core.
-        from nsl_core import verify_bundle
-        if verify_bundle(bundle, a.dataset) != seed:
-            raise ValueError(f"Core bundle does not verify as {a.dataset} seed {seed}")
-        verify_score_manifest(a.prepared_dir, stage1_dir)
-        model_artifacts[str(seed)] = {
-            "bundle_json_sha256": file_sha256(bundle / "bundle.json"),
-            "stage1_score_manifest_sha256": file_sha256(stage1_dir / "score_manifest.json"),
-            "stage1_model_sha256": file_sha256(stage1_dir / "model.joblib"),
-            "stage1_threshold_sha256": file_sha256(stage1_dir / "threshold.json"),
-            "stage1_test_scores_sha256": file_sha256(stage1_dir / "p_attack_test.npy"),
-        }
-        model = joblib.load(stage1_dir / "model.joblib")
-        probs_test = np.load(stage1_dir / "p_attack_test.npy", mmap_mode="r", allow_pickle=False)
-        if probs_test.shape != (len(xe),) or not np.isfinite(probs_test).all() or not ((0 <= probs_test) & (probs_test <= 1)).all():
-            raise ValueError("Invalid Stage 1 test probabilities")
+        if a.dataset == SIMARGL_DATASET:
+            model, probs_val, probs_test, rebuilt_receipt = load_simargl_rebuilt_seed(
+                a.stage1_rebuild_dir, seed, simargl_input_hashes,
+                simargl_e1_manifest_hash, simargl_receipt_hashes[str(seed)])
+            model_artifacts[str(seed)] = {
+                "origin": "refit-from-exact-E1-public-LABEL-split in isolated LightGBM worker; no checkpoint existed",
+                "e1_receipt_sha256": simargl_receipt_hashes[str(seed)],
+                "input_sha256": simargl_input_hashes,
+                "refit_receipt_sha256": file_sha256(a.stage1_rebuild_dir / f"seed{seed}" / "receipt.json"),
+                "threshold": rebuilt_receipt["threshold"],
+                "parity": rebuilt_receipt["e1_parity"],
+            }
+        else:
+            bundle, stage1_dir = model_path_for(a.core_bundles_root, a.dataset, seed)
+            # CIC Core is a thin entrypoint; the shared verifier lives in nsl_core.
+            from nsl_core import verify_bundle
+            if verify_bundle(bundle, a.dataset) != seed:
+                raise ValueError(f"Core bundle does not verify as {a.dataset} seed {seed}")
+            verify_score_manifest(a.prepared_dir, stage1_dir)
+            model_artifacts[str(seed)] = {
+                "bundle_json_sha256": file_sha256(bundle / "bundle.json"),
+                "stage1_score_manifest_sha256": file_sha256(stage1_dir / "score_manifest.json"),
+                "stage1_model_sha256": file_sha256(stage1_dir / "model.joblib"),
+                "stage1_threshold_sha256": file_sha256(stage1_dir / "threshold.json"),
+                "stage1_test_scores_sha256": file_sha256(stage1_dir / "p_attack_test.npy"),
+            }
+            model = joblib.load(stage1_dir / "model.joblib")
+            probs_test = np.load(stage1_dir / "p_attack_test.npy", mmap_mode="r", allow_pickle=False)
+            if probs_test.shape != (len(xe),) or not np.isfinite(probs_test).all() or not ((0 <= probs_test) & (probs_test <= 1)).all():
+                raise ValueError("Invalid Stage 1 test probabilities")
+            validate_stage1_schema(model, cols)
+        if a.dataset == SIMARGL_DATASET and (
+            probs_test.shape != (len(xe),) or probs_val.shape != (len(xv),)
+            or not np.isfinite(probs_test).all() or not np.isfinite(probs_val).all()
+            or not ((0 <= probs_test) & (probs_test <= 1)).all()
+            or not ((0 <= probs_val) & (probs_val <= 1)).all()
+        ):
+            raise ValueError("Invalid reconstructed SIMARGL Stage 1 probabilities")
         validate_stage1_schema(model, cols)
 
         def predict(values):
@@ -146,9 +385,13 @@ def audit(a):
         shap_rankings = [top_groups(group_magnitudes(row, groups), a.top_k) for row in shap_weights]
 
         variant = "grouped" if cat else "standard"
+        categorical_names = None
+        if a.dataset == SIMARGL_DATASET and cat:
+            categorical_names = {cat[0]: ["all-zero", "gre", "icmp", "tcp", "udp"]}
         explainers = {ls: LimeTabularExplainer(
             compact_background, feature_names=group_names if cat else cols,
-            categorical_features=cat or None, class_names=["Normal", "Attack"],
+            categorical_features=cat or None, categorical_names=categorical_names,
+            class_names=["Normal", "Attack"],
             mode="classification", random_state=ls,
         ) for ls in a.lime_seeds}
         records, stability, ranks_by_anchor, warnings_by_type = [], [], [], defaultdict(int)
@@ -199,12 +442,14 @@ def audit(a):
         }
         print(f"{a.dataset}: completed Stage 1 model seed {seed} on {len(anchor_ids)} test alerts", flush=True)
 
-    if expected_source_hashes != source_fingerprints():
+    if expected_source_hashes != stage1_source_fingerprints(a.dataset):
         raise RuntimeError("E6 source changed during execution")
     return {
         "dataset": a.dataset, "schema_version": 1,
         "scope": "Stage 1 LIME on routed test alerts; fidelity evaluated on genuine validation vectors",
-        "test_scope": "official KDDTest+" if a.dataset == "nsl-kdd" else "CICIDS2017 randomized row split, not day holdout",
+        "test_scope": ("official KDDTest+" if a.dataset == "nsl-kdd" else
+                       "SIMARGL2021 public-LABEL unique-vector stratified random split after full-archive label-conflict curation; not capture holdout"
+                       if a.dataset == SIMARGL_DATASET else "CICIDS2017 randomized row split, not day holdout"),
         "reference_gate_seed": 42, "reference_gate_threshold": threshold,
         "reference_gate_provenance": gate_provenance,
         "anchor_strata": strata, "anchors": len(anchor_ids),
@@ -217,6 +462,11 @@ def audit(a):
         "lime_seeds": a.lime_seeds, "lime_samples": a.lime_samples,
         "top_k": a.top_k, "models": seeds,
         "prepared_metadata_sha256": file_sha256(a.prepared_dir / "meta.json"),
+        **({"prepared_input_sha256": simargl_input_hashes,
+            "e1_manifest_sha256": simargl_e1_manifest_hash,
+            "e1_receipt_sha256": simargl_receipt_hashes,
+            "stage1_rebuild_manifest_sha256": file_sha256(a.stage1_rebuild_dir / "manifest.json")}
+           if a.dataset == SIMARGL_DATASET else {}),
         "runner_sha256": file_sha256(Path(__file__)),
         "source_files_sha256": {**expected_source_hashes,
                                  "e6_stage1_real_neighbors.py": file_sha256(Path(__file__))},
@@ -227,15 +477,21 @@ def audit(a):
             "Validation participated in model selection; neighbor results are descriptive, not untouched-holdout evidence.",
             "LIME fits on synthetic perturbations; fidelity is scored on genuine validation vectors.",
             "No causal interpretation, SOC review, or operational SLA is established.",
-        ],
+        ] + (["SIMARGL public-LABEL inherited pre-split full-archive label-conflict curation; this random unique-vector split is not an independent capture."]
+             if a.dataset == SIMARGL_DATASET else []),
     }
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("dataset", "prepared-dir", "stage1-dir", "core-bundles-root", "out"):
-        p.add_argument("--" + name, required=True, type=Path if name != "dataset" else str,
-                       choices=("nsl-kdd", "cicids-2017") if name == "dataset" else None)
+    p.add_argument("--dataset", required=True, choices=("nsl-kdd", "cicids-2017", SIMARGL_DATASET))
+    p.add_argument("--prepared-dir", required=True, type=Path)
+    p.add_argument("--stage1-dir", type=Path, help="Reference seed-42 Stage 1 receipt for NSL/CICIDS")
+    p.add_argument("--core-bundles-root", type=Path, help="Core bundle root for NSL/CICIDS Stage 1 seeds 42–46")
+    p.add_argument("--e1-results", type=Path, help="Locked E1 results directory for SIMARGL public-LABEL")
+    p.add_argument("--stage1-rebuild-dir", type=Path,
+                   help="New directory for isolated, E1-parity-checked SIMARGL Stage 1 model/score artifacts")
+    p.add_argument("--out", required=True, type=Path)
     for name, value in (("per-class", 30), ("neighbors", 24), ("pool-cap", 8192),
                         ("background", 512), ("lime-samples", 500), ("top-k", 5),
                         ("sample-seed", 101)):
@@ -243,13 +499,28 @@ def main():
     p.add_argument("--model-seeds", type=int, nargs="+", default=[42, 43, 44, 45, 46])
     p.add_argument("--lime-seeds", type=int, nargs="+", default=[42, 43, 44])
     a = p.parse_args()
+    if a.dataset == SIMARGL_DATASET:
+        if not a.e1_results or not a.stage1_rebuild_dir:
+            p.error("SIMARGL public-LABEL requires --e1-results and --stage1-rebuild-dir")
+        if a.model_seeds != SIMARGL_SEEDS or a.lime_seeds != [42, 43, 44] or any((
+            a.per_class != 30, a.neighbors != 24, a.pool_cap != 8192, a.background != 512,
+            a.lime_samples != 500, a.top_k != 5, a.sample_seed != 101,
+        )):
+            p.error("SIMARGL E6 parameters are locked: model seeds 42–46, LIME seeds 42–44, 30/class, 24 neighbors, 8192 pool, 512 background, 500 samples, top-5, sample seed 101")
+        if a.stage1_rebuild_dir.exists() and any(a.stage1_rebuild_dir.iterdir()):
+            p.error("SIMARGL --stage1-rebuild-dir must be new or empty")
+    elif not a.stage1_dir or not a.core_bundles_root:
+        p.error("NSL-KDD/CICIDS require --stage1-dir and --core-bundles-root")
     if a.out.exists():
         p.error("Output exists; choose a new path")
     if min(a.per_class, a.neighbors, a.pool_cap, a.background, a.lime_samples, a.top_k) < 1:
         p.error("Sizes must be positive")
     if any(len(set(values)) != len(values) or len(values) < 2 for values in (a.model_seeds, a.lime_seeds)):
         p.error("Need at least two distinct model and LIME seeds")
+    initial = stage1_source_fingerprints(a.dataset)
     result = audit(a)
+    if initial != stage1_source_fingerprints(a.dataset) or result["runner_sha256"] != initial["e6_stage1_real_neighbors.py"]:
+        raise RuntimeError("Audit source changed during execution; discard run")
     atomic_write(a.out, json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n")
     print(json.dumps({"dataset": result["dataset"], "anchors": result["anchors"],
                       "model_seeds": result["model_seeds"], "out": str(a.out)}, sort_keys=True))

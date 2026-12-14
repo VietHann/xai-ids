@@ -87,7 +87,9 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
   Stage 1 LIME/TreeSHAP đã chạy trên cùng tập anchor: fidelity MAE, top-5
   agreement/additivity, stability, runtime và support theo lớp. Stage 1 LIME
   vượt đối chứng aggregate ở NSL, kém ở CICIDS; Stage 2 LIME kém đối chứng
-  trên cả hai. Không lấy độ khớp trên nhiễu tổng hợp làm bằng chứng đủ; nêu
-  support và giới hạn hàng xóm validation. Chưa có E6 SIMARGL hoặc
-  perturbation giữ cấu trúc. Để phát lại đúng mã băm E6 Stage 2 cũ, dùng
+  trên cả hai. SIMARGL2021 public-LABEL Stage 1 cũng đã chạy 90 anchor × 5
+  seed sau refit có parity E1; LIME MAE **0,449 ± 0,101** so với baseline
+  **0,097 ± 0,006**. Không lấy độ khớp trên nhiễu tổng hợp làm bằng chứng
+  đủ; nêu support và giới hạn hàng xóm validation. Chưa có E6 Stage 2 SIMARGL
+  hoặc perturbation giữ cấu trúc. Để phát lại đúng mã băm E6 Stage 2 cũ, dùng
   [commit E6 gốc](https://github.com/VietHann/xai-ids/tree/da49c13cd230eae747f2b463d8d7734b3d4eeb83).

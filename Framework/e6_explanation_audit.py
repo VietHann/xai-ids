@@ -32,13 +32,36 @@ def nsl_groups(columns):
 
 
 def dataset_groups(dataset, meta, frame):
-    expected = {"nsl-kdd": "NSL-KDD", "cicids-2017": "CICIDS-2017"}[dataset]
+    expected = {"nsl-kdd": "NSL-KDD", "cicids-2017": "CICIDS-2017",
+                "simargl2021-public-LABEL": "RoEduNet-SIMARGL2021"}.get(dataset)
+    if expected is None:
+        raise ValueError(f"Unsupported dataset for E6 feature groups: {dataset}")
     cols = list(frame.columns)
     if (meta.get("dataset") != expected or meta.get("oversample") != "none"
         or cols != meta.get("feature_names") or len(set(cols)) != len(cols)):
         raise ValueError("E6 needs matching metadata and a genuine unresampled train background")
     if dataset == "nsl-kdd":
         return nsl_groups(cols)
+    if dataset == "simargl2021-public-LABEL":
+        identity = meta.get("source_identity", {})
+        if (meta.get("source_schema") != "public-LABEL"
+                or identity.get("source_schema") != "public-LABEL"
+                or identity.get("source") != "h2020simargl/simargl2021-network-intrusion-detection-dataset"
+                or meta.get("normal_class") != "Normal"
+                or meta.get("class_names") != ["Normal", "Denial of Service", "Port Scanning"]
+                or meta.get("categorical_columns") != ["PROTOCOL_MAP"]):
+            raise ValueError("SIMARGL E6 requires the approved public-LABEL three-class metadata")
+        categorical = tuple(j for j, name in enumerate(cols) if name.startswith("PROTOCOL_MAP_"))
+        if (len(categorical) != 4
+                or set(cols[j] for j in categorical) != {
+                    "PROTOCOL_MAP_gre", "PROTOCOL_MAP_icmp", "PROTOCOL_MAP_tcp", "PROTOCOL_MAP_udp"
+                }
+                or not all(pd.api.types.is_numeric_dtype(dtype) for dtype in frame.dtypes)):
+            raise ValueError("SIMARGL E6 needs the four prepared PROTOCOL_MAP one-hot columns")
+        groups = [(j,) for j in range(len(cols)) if j not in categorical]
+        groups.append(categorical)
+        groups.sort(key=lambda group: min(group))
+        return groups
     if len(cols) != 15 or meta.get("feature_set") != "top" or meta.get("categorical_columns") != [] or (
         not all(pd.api.types.is_numeric_dtype(dtype) for dtype in frame.dtypes)
     ):
