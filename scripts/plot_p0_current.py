@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import csv
 from collections import defaultdict
+import hashlib
+import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -78,6 +80,18 @@ def plot_confusions(results: Path, out: Path):
         plt.close(fig)
 
 
+def refresh_artifact_hashes(results: Path):
+    manifest = results / "provenance.json"
+    if not manifest.is_file():
+        return
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    for name in payload.get("combined_artifacts", {}):
+        artifact = results / name
+        if artifact.is_file() and artifact != manifest:
+            payload["combined_artifacts"][name] = hashlib.sha256(artifact.read_bytes()).hexdigest()
+    manifest.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("docs/results/p0-current-v2"))
@@ -85,6 +99,7 @@ def main():
     args = parser.parse_args()
     plot_macro_f1(args.results, args.out)
     plot_confusions(args.results, args.out)
+    refresh_artifact_hashes(args.results)
     print(f"Figures written to {args.out}")
 
 
