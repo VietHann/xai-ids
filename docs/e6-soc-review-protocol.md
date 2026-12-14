@@ -35,7 +35,11 @@ Ghi riêng đánh giá *detection rationale* và *attack-type rationale*. Không
 
 ## Artifact
 
-Phiếu trống: [e6-soc-review-template.csv](results/e6-soc-review-template.csv). Hiện chưa có case IDs hay rating. Chỉ điền sau khi khóa tập và gói case ở thư mục local; không commit dữ liệu theo dòng, ID có thể truy ngược hoặc đánh giá reviewer chưa đồng ý công bố.
+Phiếu schema trống: [e6-soc-review-template.csv](results/e6-soc-review-template.csv). Đã chuẩn bị **pilot packet mù local** tại `.local/runs/e6-soc-review-packet/blinded/`: [HTML 33 explanation cards](../.local/runs/e6-soc-review-packet/blinded/review-packet.html), [form Reviewer 1](../.local/runs/e6-soc-review-packet/blinded/rating-form-R1.csv), [form Reviewer 2](../.local/runs/e6-soc-review-packet/blinded/rating-form-R2.csv), hướng dẫn và SHA-256 manifest. `.local/` bị Git ignore; không đưa dòng dữ liệu hay mapping vào commit.
+
+Packet gồm 13 case từ các test split đã dùng: 5 NSL-KDD, 5 CICIDS-2017 và 3 SIMARGL2021 public-LABEL. Hai nguồn đầu mỗi case có Stage 1 và hai giải thích Stage 2; SIMARGL chỉ có Stage 1. Case có một Normal/BENIGN false alert và một số lớp attack theo nguồn; đây là mẫu pilot nhỏ, không ước lượng prevalence hay đại diện capture/SOC thật. Hai phiếu có cùng case/explanation order, còn tên phương pháp và nhãn thật chỉ trong `.local/runs/e6-soc-review-packet/private-answer-key.json`; giữ mapping này kín tới khi cả hai lượt rating độc lập kết thúc. Không có reviewer nào điền phiếu tính đến 15/12/2026.
+
+Các explanation được tạo bằng `Framework/e5_explain_alerts.py` trên bundle seed 42 đã xác minh. Với SIMARGL, runner kiểm hash dữ liệu test/train, checkpoint, score và ngưỡng theo receipt E6; TreeSHAP additivity sai tối đa `2.66e-14`. Bản sao bundle hardlink được cô lập trong `.local` để các kiểm tra an toàn của runner vẫn chạy; nguồn gốc không bị sửa. Packet không chứng minh capture độc lập, độ tin cậy chuyên gia hay chất lượng SOC cuối cùng.
 
 ## Điều kiện để đóng
 
