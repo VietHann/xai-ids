@@ -208,10 +208,12 @@ trùng theo session hoặc capture.
 nghiên cứu trước, không phải capture độc lập. Khoảng cách neighbor mô tả
 tương đồng vector theo chuẩn hóa train, không đảm bảo gần về nghiệp vụ.
 LIME fit trên perturbation tổng hợp, dù fidelity được chấm trên vector thật.
-Không có đánh giá SOC hay SLA. SIMARGL và các phương pháp/tầng E6 khác chưa
-được phủ đủ. SIMARGL Stage 2 không nằm trong thiết kế ban đầu: nguồn này
-được dành cho Stage 1 và giải thích cảnh báo do chỉ có hai nhóm tấn công;
-đây không phải thiếu sót so với phạm vi gốc.
+Không có đánh giá SOC hay SLA. SIMARGL đã có E6 Stage 1 LIME trên 90 anchor,
+đối chiếu TreeSHAP và receipt riêng, nhưng chỉ trên public-LABEL với split E1
+đã dùng; xem [báo cáo SIMARGL Stage 1](e6-simargl-public-stage1.md). Stage 2
+SIMARGL không nằm trong thiết kế ban đầu: nguồn này được dành cho Stage 1 và
+giải thích cảnh báo do chỉ có hai nhóm tấn công; đây không phải thiếu sót so
+với phạm vi gốc. Các phương pháp/tầng E6 còn lại cũng chưa được phủ đầy đủ.
 
 ### E6 bổ sung: thay nhóm đặc trưng bằng donor thật
 
