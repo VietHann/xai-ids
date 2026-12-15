@@ -31,6 +31,73 @@ def distances(points, reference, categorical, scale):
     return d.mean(axis=2)
 
 
+def correlation_groups(train_frame, threshold=0.98):
+    """Connected feature blocks from train-only absolute Spearman correlation."""
+    if (not 0 < threshold <= 1 or train_frame.ndim != 2 or train_frame.shape[1] < 1
+            or not all(pd.api.types.is_numeric_dtype(dtype) for dtype in train_frame.dtypes)):
+        raise ValueError("Expected a numeric train frame and a correlation threshold in (0, 1]")
+    corr = train_frame.corr(method="spearman").to_numpy(dtype=float)
+    parent = list(range(train_frame.shape[1]))
+
+    def find(index):
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    for left in range(len(parent)):
+        for right in range(left + 1, len(parent)):
+            value = corr[left, right]
+            if np.isfinite(value) and abs(value) >= threshold:
+                a, b = find(left), find(right)
+                if a != b:
+                    parent[max(a, b)] = min(a, b)
+    groups = defaultdict(list)
+    for index in range(len(parent)):
+        groups[find(index)].append(index)
+    return [tuple(groups[key]) for key in sorted(groups)]
+
+
+def grouped_distances(points, reference, groups, scale):
+    """Clipped numeric L1 averaged within train-derived dependency blocks."""
+    q = np.asarray(points, dtype=float)
+    r = np.asarray(reference, dtype=float)
+    scale = np.asarray(scale, dtype=float)
+    width = sum(len(group) for group in groups)
+    if (q.ndim != 2 or r.ndim != 2 or q.shape[1] != width or r.shape[1] != width
+            or scale.shape != (width,) or not len(q) or not len(r)
+            or not np.isfinite(q).all() or not np.isfinite(r).all()
+            or not np.isfinite(scale).all() or not (scale > 0).all()
+            or sorted(index for group in groups for index in group) != list(range(width))):
+        raise ValueError("Invalid rows, group partition or scales for grouped distance")
+    d = np.minimum(np.abs(q[:, None, :] - r[None, :, :]) / scale, 1.)
+    return np.stack([d[:, :, list(group)].mean(axis=2) for group in groups], axis=2).mean(axis=2)
+
+
+def nearest_grouped(pool, anchor, groups, scale, k):
+    pool = np.asarray(pool, dtype=float)
+    anchor = np.asarray(anchor, dtype=float)
+    if (pool.ndim != 2 or anchor.shape != (pool.shape[1],) or k < 1
+            or not np.isfinite(pool).all() or not np.isfinite(anchor).all()):
+        raise ValueError("Invalid grouped-neighbor inputs")
+    d = grouped_distances(anchor.reshape(1, -1), pool, groups, scale)[0]
+    valid = np.flatnonzero(np.any(pool != anchor, axis=1))
+    order = valid[np.argsort(d[valid], kind="stable")[:k]]
+    if len(order) != k:
+        raise ValueError("Too few distinct genuine validation neighbors")
+    return order, d[order]
+
+
+def grouped_local_reference_cutoff(local_rows, groups, scale, quantile=95.):
+    local_rows = np.asarray(local_rows, dtype=float)
+    if local_rows.ndim != 2 or len(local_rows) < 3 or not 0 < quantile < 100:
+        raise ValueError("Need at least three genuine rows and an interior quantile")
+    d = grouped_distances(local_rows, local_rows, groups, scale)
+    np.fill_diagonal(d, np.inf)
+    nearest_real = d.min(axis=1)
+    return float(np.percentile(nearest_real, quantile)), nearest_real
+
+
 def local_reference_cutoff(local_rows, categorical, scale, quantile=95.):
     """P95 leave-one-out nearest distance among real neighbors around one anchor."""
     local_rows = np.asarray(local_rows, dtype=float)
@@ -50,6 +117,32 @@ def stats(values):
             "p95": float(np.percentile(x, 95))}
 
 
+def supported_effects(anchor_score, top_scores, random_scores, top_valid, random_valid):
+    """Compare probability movement only where the same local-support filter accepts rows."""
+    top_scores = np.asarray(top_scores, dtype=float)
+    random_scores = np.asarray(random_scores, dtype=float)
+    top_valid = np.asarray(top_valid, dtype=bool)
+    random_valid = np.asarray(random_valid, dtype=bool)
+    if (top_scores.ndim != 1 or random_scores.shape != top_scores.shape
+            or top_valid.shape != top_scores.shape or random_valid.shape != top_scores.shape
+            or not len(top_scores) or not np.isfinite(top_scores).all()
+            or not np.isfinite(random_scores).all() or not np.isfinite(anchor_score)):
+        raise ValueError("Malformed donor effect scores or support masks")
+    top_delta = np.abs(anchor_score - top_scores)
+    random_delta = np.abs(anchor_score - random_scores)
+    paired = top_valid & random_valid
+    return {
+        "top_supported_abs_change": top_delta[top_valid],
+        "random_supported_abs_change": random_delta[random_valid],
+        "paired_supported_abs_delta": top_delta[paired] - random_delta[paired],
+        "top_supported_directed_drop": (anchor_score - top_scores[top_valid]),
+        "random_supported_directed_drop": (anchor_score - random_scores[random_valid]),
+        "top_supported_n": int(top_valid.sum()),
+        "random_supported_n": int(random_valid.sum()),
+        "paired_supported_n": int(paired.sum()),
+    }
+
+
 def run(a):
     from lime.lime_tabular import LimeTabularExplainer
     import joblib
@@ -63,7 +156,11 @@ def run(a):
     yv, ye = (np.asarray(pd.read_pickle(a.prepared_dir / f"Y_{part}.pkl")) for part in ("val", "test"))
     columns = list(xtr.columns)
     groups = dataset_groups(a.dataset, meta, xtr)
-    cat = [i for i, g in enumerate(groups) if len(g) > 1]
+    if a.dependency_blocks:
+        if a.dataset != "cicids-2017":
+            raise ValueError("Train-derived dependency blocks are currently defined only for numeric CICIDS top features")
+        groups = correlation_groups(xtr, a.correlation_threshold)
+    cat = [i for i, g in enumerate(groups) if len(g) > 1 and not a.dependency_blocks]
     if a.top_k > len(groups) or any(list(frame.columns) != columns for frame in (xv, xte)):
         raise ValueError("Feature groups or frame schema mismatch")
 
@@ -81,15 +178,25 @@ def run(a):
     validation_ids = np.flatnonzero(pv >= threshold)
     validation_ids = rng_pool.permutation(validation_ids)[:a.pool_cap]
     pool = xv.iloc[validation_ids].to_numpy(dtype=float)
-    compact_pool = compact_rows(pool, groups)
-    keep = unique_pool(compact_pool)
-    pool, compact_pool = pool[keep], compact_pool[keep]
+    if a.dependency_blocks:
+        keep = unique_pool(pool)
+        pool = pool[keep]
+    else:
+        compact_pool = compact_rows(pool, groups)
+        keep = unique_pool(compact_pool)
+        pool, compact_pool = pool[keep], compact_pool[keep]
     base = xtr.iloc[rng_bg.choice(len(xtr), min(a.background, len(xtr)), replace=False)].to_numpy(dtype=float)
-    compact_base = compact_rows(base, groups)
-    scale = train_scale(compact_base)
+    if a.dependency_blocks:
+        scale = train_scale(base)
+    else:
+        compact_base = compact_rows(base, groups)
+        scale = train_scale(compact_base)
     anchors = xte.iloc[anchor_ids].to_numpy(dtype=float)
-    compact_anchors = compact_rows(anchors, groups)
-    knn = [nearest(compact_pool, row, cat, scale, a.neighbors) for row in compact_anchors]
+    if a.dependency_blocks:
+        knn = [nearest_grouped(pool, row, groups, scale, a.neighbors) for row in anchors]
+    else:
+        compact_anchors = compact_rows(anchors, groups)
+        knn = [nearest(compact_pool, row, cat, scale, a.neighbors) for row in compact_anchors]
     neighbor_ids = np.stack([item[0] for item in knn])
     donor_rng = np.random.default_rng(a.sample_seed + 1009)
     donor_ids = [donor_rng.choice(ids, size=a.donors, replace=False) for ids in neighbor_ids]
@@ -126,7 +233,7 @@ def run(a):
     attack_names = [names[i] for i in ids]
     raw_explainer = LimeTabularExplainer(base, feature_names=columns, class_names=attack_names,
                                          random_state=a.lime_seed)
-    compact = compact_rows(base, groups)
+    compact = None if a.dependency_blocks else compact_rows(base, groups)
     grouped_explainer = (LimeTabularExplainer(
         compact, feature_names=[f"group_{i}" for i in range(len(groups))],
         categorical_features=cat, class_names=attack_names, random_state=a.lime_seed) if cat else None)
@@ -155,16 +262,25 @@ def run(a):
     # One local support threshold per anchor, calibrated only from genuine validation neighbors.
     cutoffs, anchor_to_pool = [], []
     real_neighbor_radii = []
-    local_neighbors = compact_pool[neighbor_ids]
+    local_neighbors = pool[neighbor_ids] if a.dependency_blocks else compact_pool[neighbor_ids]
     for i, neighborhood in enumerate(local_neighbors):
-        cutoff, loo = local_reference_cutoff(neighborhood, cat, scale)
+        if a.dependency_blocks:
+            cutoff, loo = grouped_local_reference_cutoff(neighborhood, groups, scale)
+        else:
+            cutoff, loo = local_reference_cutoff(neighborhood, cat, scale)
         cutoffs.append(cutoff)
         real_neighbor_radii.extend(loo.tolist())
-        anchor_to_pool.append(float(distances(compact_anchors[i:i+1], neighborhood, cat, scale).min()))
+        if a.dependency_blocks:
+            anchor_to_pool.append(float(grouped_distances(anchors[i:i+1], neighborhood, groups, scale).min()))
+        else:
+            anchor_to_pool.append(float(distances(compact_anchors[i:i+1], neighborhood, cat, scale).min()))
 
     measurements = defaultdict(lambda: {k: [] for k in (
         "top_nearest_local_distance", "random_nearest_local_distance", "top_outlier",
-        "random_outlier", "anchor_nearest_local_distance", "outlier_threshold")})
+        "random_outlier", "anchor_nearest_local_distance", "outlier_threshold",
+        "top_supported_abs_change", "random_supported_abs_change",
+        "paired_supported_abs_delta", "top_supported_directed_drop",
+        "random_supported_directed_drop")})
     for i, row in enumerate(anchors):
         neighborhood = local_neighbors[i]
         target_order = {"tree_shap": variants["tree_shap"][i],
@@ -178,8 +294,12 @@ def run(a):
             top_hybrids = np.vstack([donor_replace(row, d, groups, top) for d in donors])
             random_hybrids = np.vstack([donor_replace(row, d, groups, order[:len(top)])
                                         for d, order in zip(donors, rand)])
-            top_dist = distances(compact_rows(top_hybrids, groups), neighborhood, cat, scale).min(axis=1)
-            random_dist = distances(compact_rows(random_hybrids, groups), neighborhood, cat, scale).min(axis=1)
+            if a.dependency_blocks:
+                top_dist = grouped_distances(top_hybrids, neighborhood, groups, scale).min(axis=1)
+                random_dist = grouped_distances(random_hybrids, neighborhood, groups, scale).min(axis=1)
+            else:
+                top_dist = distances(compact_rows(top_hybrids, groups), neighborhood, cat, scale).min(axis=1)
+                random_dist = distances(compact_rows(random_hybrids, groups), neighborhood, cat, scale).min(axis=1)
             rec = measurements[method]
             rec["top_nearest_local_distance"].extend(top_dist.tolist())
             rec["random_nearest_local_distance"].extend(random_dist.tolist())
@@ -188,6 +308,30 @@ def run(a):
             rec["anchor_nearest_local_distance"].append(anchor_to_pool[i])
             rec["outlier_threshold"].append(cutoffs[i])
             rec.setdefault("anchor_outlier", []).append(float(anchor_to_pool[i] > cutoffs[i]))
+            if a.dependency_blocks:
+                supported = top_dist <= cutoffs[i], random_dist <= cutoffs[i]
+                if method == "tree_shap":
+                    target_scores = np.asarray(stage1.predict_proba(
+                        pd.DataFrame(np.vstack([top_hybrids, random_hybrids]), columns=columns)), dtype=float)
+                    classes = list(stage1.classes_)
+                    if target_scores.shape != (2 * a.donors, len(classes)) or 1 not in classes:
+                        raise ValueError("Invalid binary Stage 1 donor probability output")
+                    target_scores = target_scores[:, classes.index(1)]
+                    anchor_score = float(pt[anchor_ids[i]])
+                else:
+                    target_scores = validated_probs(
+                        model.predict_proba(pd.DataFrame(np.vstack([top_hybrids, random_hybrids]), columns=columns)),
+                        2 * a.donors, len(ids))[:, int(np.argmax(probs[i]))]
+                    anchor_score = float(np.max(probs[i]))
+                top_scores, random_scores = np.split(target_scores, 2)
+                effect = supported_effects(anchor_score, top_scores, random_scores, *supported)
+                for key in ("top_supported_abs_change", "random_supported_abs_change",
+                            "paired_supported_abs_delta", "top_supported_directed_drop",
+                            "random_supported_directed_drop"):
+                    rec[key].extend(effect[key].tolist())
+                rec.setdefault("top_supported_n", []).append(effect["top_supported_n"])
+                rec.setdefault("random_supported_n", []).append(effect["random_supported_n"])
+                rec.setdefault("paired_supported_n", []).append(effect["paired_supported_n"])
 
     result = {}
     for method, fields in measurements.items():
@@ -201,12 +345,23 @@ def run(a):
             "anchor_to_local_pool": stats(fields["anchor_nearest_local_distance"]),
             "local_p95_reference_cutoff": stats(fields["outlier_threshold"]),
         }
-    return {"schema_version": 1, "dataset": a.dataset, "scope": "exploratory plausibility diagnostic for donor hybrids",
+        if a.dependency_blocks:
+            for key in ("top_supported_abs_change", "random_supported_abs_change",
+                        "paired_supported_abs_delta", "top_supported_directed_drop",
+                        "random_supported_directed_drop", "top_supported_n",
+                        "random_supported_n", "paired_supported_n"):
+                result[method][key] = stats(fields[key]) if fields[key] else {"n": 0}
+    return {"schema_version": 2 if a.dependency_blocks else 1, "dataset": a.dataset,
+            "scope": "exploratory train-correlation-block donor plausibility diagnostic" if a.dependency_blocks else "exploratory plausibility diagnostic for donor hybrids",
             "model_seed": a.model_seed, "sample_seed": a.sample_seed, "lime_seed": a.lime_seed,
             "anchors": len(anchor_ids), "anchor_strata": strata, "neighbors_per_anchor": a.neighbors,
             "donors_per_anchor": a.donors, "top_k": a.top_k,
-            "local_reference": "P95 leave-one-out nearest-neighbor distance among 24 genuine routed validation neighbors, using clipped train-background-scaled group L1",
-            "validation_pool_distinct": len(compact_pool), "background_rows": len(base),
+            "feature_grouping": {"method": "absolute Spearman connected components fit on train split only",
+                                 "threshold": a.correlation_threshold,
+                                 "groups": [[columns[j] for j in group] for group in groups]} if a.dependency_blocks else {
+                                     "method": "dataset categorical schema; numeric features remain singletons"},
+            "local_reference": "P95 leave-one-out nearest-neighbor distance among genuine routed validation neighbors, using clipped train-background-scaled group L1",
+            "validation_pool_distinct": len(pool) if a.dependency_blocks else len(compact_pool), "background_rows": len(base),
             "genuine_neighbor_leave_one_out_distance": stats(real_neighbor_radii),
             "source_split_sha256": expected, "stage2_artifact_sha256": model_hashes,
             "stage1_score_manifest_sha256": file_sha256(a.stage1_dir / "score_manifest.json"),
@@ -239,6 +394,9 @@ def main():
     p.add_argument("--sample-seed", type=int, default=101)
     p.add_argument("--lime-seed", type=int, default=42)
     p.add_argument("--model-seed", type=int, default=42)
+    p.add_argument("--dependency-blocks", action="store_true",
+                   help="Group absolute train-only Spearman-correlated CICIDS features before donor replacement")
+    p.add_argument("--correlation-threshold", type=float, default=0.98)
     a = p.parse_args()
     if min(a.per_class, a.neighbors, a.donors, a.pool_cap, a.background, a.lime_samples, a.top_k) < 1:
         p.error("All sample sizes must be positive")

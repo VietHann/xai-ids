@@ -1,0 +1,409 @@
+{
+  "anchor_strata": {
+    "BENIGN": {
+      "routed": 2693,
+      "sampled": 30
+    },
+    "Bot": {
+      "routed": 235,
+      "sampled": 30
+    },
+    "Brute Force": {
+      "routed": 212,
+      "sampled": 30
+    },
+    "DoS/DDoS": {
+      "routed": 22019,
+      "sampled": 30
+    },
+    "Infiltration": {
+      "routed": 11,
+      "sampled": 11
+    },
+    "PortScan": {
+      "routed": 671,
+      "sampled": 30
+    },
+    "Web Attack": {
+      "routed": 40,
+      "sampled": 30
+    }
+  },
+  "anchors": 191,
+  "background_rows": 512,
+  "dataset": "cicids-2017",
+  "donors_per_anchor": 8,
+  "feature_grouping": {
+    "groups": [
+      [
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      [
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max"
+      ],
+      [
+        "Destination Port"
+      ],
+      [
+        "Init_Win_bytes_backward"
+      ],
+      [
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes"
+      ],
+      [
+        "Init_Win_bytes_forward"
+      ],
+      [
+        "Average Packet Size",
+        "Packet Length Mean"
+      ],
+      [
+        "Max Packet Length"
+      ]
+    ],
+    "method": "absolute Spearman connected components fit on train split only",
+    "threshold": 0.98
+  },
+  "genuine_neighbor_leave_one_out_distance": {
+    "mean": 0.01503418942367189,
+    "median": 0.0003342409519587483,
+    "n": 4584,
+    "p95": 0.10116372268344996
+  },
+  "lime_seed": 42,
+  "limitations": [
+    "One predeclared model seed and one LIME seed; this is not a replacement for the five-seed E6 study.",
+    "Local empirical distance is a plausibility proxy, not a network-protocol or causal validity check.",
+    "Hybrid rows were never used as alert examples or training data.",
+    "Thresholds use genuine validation neighborhoods; test anchors are descriptive and were not used to select models or thresholds."
+  ],
+  "local_reference": "P95 leave-one-out nearest-neighbor distance among genuine routed validation neighbors, using clipped train-background-scaled group L1",
+  "metrics": {
+    "standard_lime": {
+      "anchor_to_local_pool": {
+        "mean": 0.030694592722932044,
+        "median": 0.0002047005256933069,
+        "n": 191,
+        "p95": 0.2316043702720662
+      },
+      "anchors": 191,
+      "local_p95_reference_cutoff": {
+        "mean": 0.05722809532709892,
+        "median": 0.001771919469775856,
+        "n": 191,
+        "p95": 0.3092594446636312
+      },
+      "paired_supported_abs_delta": {
+        "mean": 0.030860929776863208,
+        "median": 0.0,
+        "n": 1294,
+        "p95": 0.30840220451354844
+      },
+      "paired_supported_n": {
+        "mean": 6.774869109947644,
+        "median": 8.0,
+        "n": 191,
+        "p95": 8.0
+      },
+      "random_hybrids": {
+        "mean": 0.02924057000299982,
+        "median": 0.00031806939903325363,
+        "n": 1528,
+        "p95": 0.18679233567825634
+      },
+      "random_outlier_fraction": {
+        "mean": 0.10667539267015706,
+        "median": 0.0,
+        "n": 1528,
+        "p95": 1.0
+      },
+      "random_supported_abs_change": {
+        "mean": 0.08371625029371528,
+        "median": 3.260374069213867e-05,
+        "n": 1365,
+        "p95": 0.9245405525434762
+      },
+      "random_supported_directed_drop": {
+        "mean": 0.08061876126509203,
+        "median": 0.0,
+        "n": 1365,
+        "p95": 0.9245405525434762
+      },
+      "random_supported_n": {
+        "mean": 7.146596858638744,
+        "median": 8.0,
+        "n": 191,
+        "p95": 8.0
+      },
+      "test_anchor_outlier_fraction": {
+        "mean": 0.13089005235602094,
+        "median": 0.0,
+        "n": 191,
+        "p95": 1.0
+      },
+      "top_hybrids": {
+        "mean": 0.029922946041175003,
+        "median": 0.00029432722991603927,
+        "n": 1528,
+        "p95": 0.18946139504184475
+      },
+      "top_outlier_fraction": {
+        "mean": 0.10471204188481675,
+        "median": 0.0,
+        "n": 1528,
+        "p95": 1.0
+      },
+      "top_supported_abs_change": {
+        "mean": 0.11330294632058995,
+        "median": 0.00029599666595458984,
+        "n": 1368,
+        "p95": 0.9891642374743241
+      },
+      "top_supported_directed_drop": {
+        "mean": 0.10853948645756858,
+        "median": 1.1920928955078125e-07,
+        "n": 1368,
+        "p95": 0.9891642374743241
+      },
+      "top_supported_n": {
+        "mean": 7.162303664921466,
+        "median": 8.0,
+        "n": 191,
+        "p95": 8.0
+      }
+    },
+    "tabnet_masks": {
+      "anchor_to_local_pool": {
+        "mean": 0.030694592722932044,
+        "median": 0.0002047005256933069,
+        "n": 191,
+        "p95": 0.2316043702720662
+      },
+      "anchors": 191,
+      "local_p95_reference_cutoff": {
+        "mean": 0.05722809532709892,
+        "median": 0.001771919469775856,
+        "n": 191,
+        "p95": 0.3092594446636312
+      },
+      "paired_supported_abs_delta": {
+        "mean": 0.05625463829946348,
+        "median": 0.0,
+        "n": 1272,
+        "p95": 0.8119627326726915
+      },
+      "paired_supported_n": {
+        "mean": 6.659685863874346,
+        "median": 8.0,
+        "n": 191,
+        "p95": 8.0
+      },
+      "random_hybrids": {
+        "mean": 0.03139914108539011,
+        "median": 0.0003343619561221315,
+        "n": 1528,
+        "p95": 0.1962771200792567
+      },
+      "random_outlier_fraction": {
+        "mean": 0.11976439790575916,
+        "median": 0.0,
+        "n": 1528,
+        "p95": 1.0
+      },
+      "random_supported_abs_change": {
+        "mean": 0.07135120045019729,
+        "median": 1.2636184692382812e-05,
+        "n": 1345,
+        "p95": 0.8169929776340713
+      },
+      "random_supported_directed_drop": {
+        "mean": 0.06827363325040517,
+        "median": 0.0,
+        "n": 1345,
+        "p95": 0.8169929776340713
+      },
+      "random_supported_n": {
+        "mean": 7.041884816753926,
+        "median": 8.0,
+        "n": 191,
+        "p95": 8.0
+      },
+      "test_anchor_outlier_fraction": {
+        "mean": 0.13089005235602094,
+        "median": 0.0,
+        "n": 191,
+        "p95": 1.0
+      },
+      "top_hybrids": {
+        "mean": 0.03751427831547501,
+        "median": 0.00010746680180990714,
+        "n": 1528,
+        "p95": 0.24593011954801727
+      },
+      "top_outlier_fraction": {
+        "mean": 0.1243455497382199,
+        "median": 0.0,
+        "n": 1528,
+        "p95": 1.0
+      },
+      "top_supported_abs_change": {
+        "mean": 0.1222569938673912,
+        "median": 0.00013059377670288086,
+        "n": 1338,
+        "p95": 0.9892580058134625
+      },
+      "top_supported_directed_drop": {
+        "mean": 0.11801037417170779,
+        "median": 1.1920928955078125e-07,
+        "n": 1338,
+        "p95": 0.9892580058134625
+      },
+      "top_supported_n": {
+        "mean": 7.005235602094241,
+        "median": 8.0,
+        "n": 191,
+        "p95": 8.0
+      }
+    },
+    "tree_shap": {
+      "anchor_to_local_pool": {
+        "mean": 0.030694592722932044,
+        "median": 0.0002047005256933069,
+        "n": 191,
+        "p95": 0.2316043702720662
+      },
+      "anchors": 191,
+      "local_p95_reference_cutoff": {
+        "mean": 0.05722809532709892,
+        "median": 0.001771919469775856,
+        "n": 191,
+        "p95": 0.3092594446636312
+      },
+      "paired_supported_abs_delta": {
+        "mean": 0.037888041728005514,
+        "median": 0.0,
+        "n": 1298,
+        "p95": 0.6366844810644533
+      },
+      "paired_supported_n": {
+        "mean": 6.795811518324608,
+        "median": 8.0,
+        "n": 191,
+        "p95": 8.0
+      },
+      "random_hybrids": {
+        "mean": 0.02717826289486429,
+        "median": 0.00026492003563863465,
+        "n": 1528,
+        "p95": 0.17485611214753738
+      },
+      "random_outlier_fraction": {
+        "mean": 0.0968586387434555,
+        "median": 0.0,
+        "n": 1528,
+        "p95": 1.0
+      },
+      "random_supported_abs_change": {
+        "mean": 0.1831864113059973,
+        "median": 1.4913908070568471e-05,
+        "n": 1380,
+        "p95": 0.9934485059524143
+      },
+      "random_supported_directed_drop": {
+        "mean": 0.13563905686244257,
+        "median": 0.0,
+        "n": 1380,
+        "p95": 0.9934111247747086
+      },
+      "random_supported_n": {
+        "mean": 7.225130890052356,
+        "median": 8.0,
+        "n": 191,
+        "p95": 8.0
+      },
+      "test_anchor_outlier_fraction": {
+        "mean": 0.13089005235602094,
+        "median": 0.0,
+        "n": 191,
+        "p95": 1.0
+      },
+      "top_hybrids": {
+        "mean": 0.029531571865589502,
+        "median": 0.0003024080291843151,
+        "n": 1528,
+        "p95": 0.17697975346814115
+      },
+      "top_outlier_fraction": {
+        "mean": 0.10798429319371727,
+        "median": 0.0,
+        "n": 1528,
+        "p95": 1.0
+      },
+      "top_supported_abs_change": {
+        "mean": 0.22245753121623943,
+        "median": 7.853895145348844e-08,
+        "n": 1363,
+        "p95": 0.995429583361113
+      },
+      "top_supported_directed_drop": {
+        "mean": 0.17243490483997176,
+        "median": 0.0,
+        "n": 1363,
+        "p95": 0.995429583361113
+      },
+      "top_supported_n": {
+        "mean": 7.136125654450262,
+        "median": 8.0,
+        "n": 191,
+        "p95": 8.0
+      }
+    }
+  },
+  "model_seed": 43,
+  "neighbors_per_anchor": 24,
+  "sample_seed": 101,
+  "schema_version": 2,
+  "scope": "exploratory train-correlation-block donor plausibility diagnostic",
+  "source_files_sha256": {
+    "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+    "e2_artifacts.py": "8668d6fedc587d036bcab5b4bdbb9e96a7d98f6e82957548d37e4c45702fcc1a",
+    "e3_matched_fpr.py": "8300d94b1b5744e98a78101a69b9b05d4b895aecdcc36558acf105734c063da6",
+    "e5_explain_alerts.py": "b0eeaa5055d4b0957cb09fbb61453a7e73fe53fb894d61c966716404f901ac00",
+    "e6_donor_plausibility.py": "e6c69d7dbc153e67fd81814624f09aeb2482679d99b8790990e206f390abc25d",
+    "e6_explanation_audit.py": "e45e9abd4ff1dd9cff43b7da284552dae93ef1adabd1271254b16f228da904ce",
+    "e6_real_neighbors.py": "c30568ae5a23a4ed1bb91b619c883fb57f085853d3548a5969e028b5ac284c48",
+    "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  },
+  "source_split_sha256": {
+    "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+    "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+    "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+    "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+    "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+    "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+    "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+  },
+  "stage1_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+  "stage2_artifact_sha256": {
+    "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb",
+    "model.json": "b84960ca66c7e6dc3fd747e0c5693debe2193a7081c859255b1912742d270af6",
+    "model.zip": "ac5054c89538b94c3c3d1ea375eb4f1e151095fc49a279159b4bcfc6688ecdab",
+    "test_proba.npy": "d78cf7cfbd38de4c34856d30dc1323a2e244b7e65c9c7c3eb631913b5e084495"
+  },
+  "top_k": 5,
+  "validation_pool_distinct": 8182,
+  "versions": {
+    "lime": "0.2.0.1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pytorch-tabnet": "4.1.0",
+    "scikit-learn": "1.5.2"
+  }
+}
