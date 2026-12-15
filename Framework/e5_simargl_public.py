@@ -16,6 +16,7 @@ import numpy as np
 from All_models import build_and_train_model, load_artifacts, load_dataset_meta
 from e1_stage1_bench import attack_metrics, report_metrics, scores
 from e5_explain_alerts import shap_margin_parts, top_weights
+from e5_stage1_lime import Stage1LimeExplainer
 from threshold_audit import file_sha256, select_threshold
 
 DATASET = "RoEduNet-SIMARGL2021"
@@ -126,6 +127,16 @@ def run_seed(args, seed, data, names, normal_id, arrays, out, expected, manifest
              "abs_sum": {name: np.zeros(len(validate_features), dtype=np.float64) for name in names},
              "signed_sum": {name: np.zeros(len(validate_features), dtype=np.float64) for name in names}}
     examples = {}
+    meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
+    background_ids = np.sort(np.random.default_rng(seed).choice(
+        len(x_train), min(args.background_rows, len(x_train)), replace=False))
+    background = x_train.iloc[background_ids]
+    lime = Stage1LimeExplainer(
+        "simargl2021-public-LABEL", meta, x_train, model, seed, background=background,
+    )
+    lime_r2 = []
+    lime_ms = []
+    lime_r2_by_class = {name: [] for name in names}
     max_error = 0.0
     explained = 0
     xai_seconds = 0.0
@@ -163,6 +174,13 @@ def run_seed(args, seed, data, names, normal_id, arrays, out, expected, manifest
                 weights, top_ids = top_weights(validate_features, sv, args.top_k)
                 for item, feature_id in zip(weights, top_ids):
                     item["transformed_value"] = float(feature_values[feature_id])
+                lime_result = lime.explain(
+                    feature_values, float(p_test[row_index]), top_k=args.top_k,
+                    samples=args.lime_samples,
+                )
+                lime_r2.append(lime_result["surrogate_r2"])
+                lime_ms.append(lime_result["latency_ms"])
+                lime_r2_by_class[names[int(class_id)]].append(lime_result["surrogate_r2"])
                 record = {
                     "alert_id": f"simargl2021-public-test-seed{seed}-row{row_index}",
                     "input_row_index": row_index,
@@ -178,6 +196,7 @@ def run_seed(args, seed, data, names, normal_id, arrays, out, expected, manifest
                         "top_features": weights,
                         "remaining_sum": float(sv.sum() - sv[top_ids].sum()),
                         "additivity_error": float(error),
+                        "stage1_lime": lime_result,
                     },
                 }
                 stream.write(json.dumps(record, allow_nan=False, separators=(",", ":")) + "\n")
@@ -198,10 +217,25 @@ def run_seed(args, seed, data, names, normal_id, arrays, out, expected, manifest
         "training_info": train_info, "input_rows": len(x_test), "alerts": explained,
         "explained_alerts": explained, "unexplained_alerts": 0,
         "class_coverage": classes, "test_metrics": test_metrics,
-        "stage1_xai": "Tree-path-dependent TreeSHAP on binary Attack raw margin; LightGBM training cover",
+        "stage1_xai": ["Tree-path-dependent TreeSHAP on binary Attack raw margin; LightGBM training cover",
+                        "LIME probability surrogate for P(Attack)"],
         "tree_shap_additivity_error_max": max_error, "tree_shap_seconds": xai_seconds,
         "tree_shap_ms_per_alert": xai_seconds * 1000 / explained if explained else None,
         "global_routed_alerts_by_true_class": summarize_attributions(names, validate_features, state),
+        "stage1_lime": {
+            "target": "P(Attack)", "background_rows": len(background),
+            "background_train_row_indices": background_ids.tolist(),
+            "lime_samples_per_alert": args.lime_samples,
+            "r2": {"mean": float(np.mean(lime_r2)), "p50": float(np.percentile(lime_r2, 50)),
+                   "p95": float(np.percentile(lime_r2, 95)), "count": len(lime_r2)},
+            "latency_ms": {"mean": float(np.mean(lime_ms)), "p50": float(np.percentile(lime_ms, 50)),
+                           "p95": float(np.percentile(lime_ms, 95)), "count": len(lime_ms)},
+            "r2_by_true_class": {
+                name: {"mean": float(np.mean(values)), "p50": float(np.percentile(values, 50)),
+                       "p95": float(np.percentile(values, 95)), "count": len(values)}
+                for name, values in lime_r2_by_class.items() if values
+            },
+        },
         "local_example_alerts_by_true_class": examples,
         "alerts_sha256": file_sha256(alerts_path), "alerts_file": alerts_path.name,
         "manifest_sha256": manifest_hash,
@@ -223,6 +257,17 @@ def aggregate(results, names):
                                             "support": results[0]["class_coverage"][name]["support"]}
                                     for name in names},
                "metrics": {}, "tree_shap_ms_per_alert": mean_sd([r["tree_shap_ms_per_alert"] for r in results]),
+               "stage1_lime": {
+                   "target": "P(Attack)",
+                   "r2_mean_by_seed": mean_sd([r["stage1_lime"]["r2"]["mean"] for r in results]),
+                   "r2_p50_by_seed": mean_sd([r["stage1_lime"]["r2"]["p50"] for r in results]),
+                   "latency_ms_mean_by_seed": mean_sd([r["stage1_lime"]["latency_ms"]["mean"]
+                                                        for r in results]),
+                   "latency_ms_p50_by_seed": mean_sd([r["stage1_lime"]["latency_ms"]["p50"]
+                                                       for r in results]),
+                   "lime_samples_per_alert": results[0]["stage1_lime"]["lime_samples_per_alert"],
+                   "background_rows": results[0]["stage1_lime"]["background_rows"],
+               },
                "max_additivity_error": max(r["tree_shap_additivity_error_max"] for r in results),
                "stage1_xai": results[0]["stage1_xai"],
                "global_routed_alerts_by_true_class": {}}
@@ -249,30 +294,43 @@ def aggregate(results, names):
 
 def render_html(summary, results):
     esc = lambda value: html.escape(str(value), quote=True)
+    lime_seed_sd = summary["stage1_lime"]["r2_mean_by_seed"]["sd"]
+    lime_seed_sd_text = "n/a" if lime_seed_sd is None else f"{lime_seed_sd:.4f}"
     rows = []
     for result in results:
         metrics = result["test_metrics"]
         rows.append("<tr>" + "".join(f"<td>{esc(value)}</td>" for value in (
             result["seed"], result["alerts"], f"{metrics['fpr']*100:.4f}%", f"{metrics['fnr']*100:.4f}%",
             f"{metrics['f1']:.4f}", f"{result['tree_shap_additivity_error_max']:.3g}",
-            f"{result['tree_shap_ms_per_alert']:.3f}")) + "</tr>")
+            f"{result['tree_shap_ms_per_alert']:.3f}",
+            f"{result['stage1_lime']['r2']['mean']:.4f}",
+            f"{result['stage1_lime']['latency_ms']['mean']:.3f}")) + "</tr>")
     examples = []
     for result in results:
         for class_name, item in result["local_example_alerts_by_true_class"].items():
             features = "".join(f"<li>{esc(f['feature'])}: value {esc(f['transformed_value'])}, SHAP {esc(f['weight'])}</li>"
                                 for f in item["explanation"]["top_features"])
+            lime_terms = "".join(f"<li>{esc(term['term'])}: {esc(term['weight'])}</li>"
+                                 for term in item["explanation"]["stage1_lime"]["terms"])
             examples.append(f"<section><h3>Seed {result['seed']} · {esc(class_name)} · row {item['input_row_index']}</h3>"
                             f"<p>Attack score {item['stage1_attack_probability']:.6f}; threshold {item['stage1_threshold']:.6f}; "
-                            f"raw margin {item['explanation']['raw_margin']:.6f}.</p><ol>{features}</ol></section>")
+                            f"raw margin {item['explanation']['raw_margin']:.6f}.</p>"
+                            f"<h4>TreeSHAP raw margin</h4><ol>{features}</ol>"
+                            f"<h4>LIME P(Attack), R²={item['explanation']['stage1_lime']['surrogate_r2']:.4g}</h4>"
+                            f"<ol>{lime_terms}</ol></section>")
     return ("<!doctype html><meta charset='utf-8'><title>SIMARGL public E5</title>"
-            "<h1>SIMARGL2021 public-LABEL · E5 Stage 1 TreeSHAP</h1>"
+            "<h1>SIMARGL2021 public-LABEL · E5 Stage 1 TreeSHAP + LIME</h1>"
             "<p>Every routed vector in the five fixed test splits was explained. This is a random vector split, "
-            "not a capture holdout. TreeSHAP targets raw Attack margin; contributions are not causal.</p>"
+            "not a capture holdout. TreeSHAP targets raw Attack margin; LIME locally approximates P(Attack). "
+            "Neither method establishes causality.</p>"
             "<table><thead><tr><th>Seed</th><th>Alerts explained</th><th>Test FPR</th><th>Test FNR</th>"
-            "<th>F1</th><th>Max additivity error</th><th>TreeSHAP ms/alert</th></tr></thead><tbody>"
+            "<th>F1</th><th>Max additivity error</th><th>TreeSHAP ms/alert</th>"
+            "<th>Stage 1 LIME R² mean</th><th>Stage 1 LIME ms/alert</th></tr></thead><tbody>"
             + "".join(rows) + "</tbody></table>"
             f"<p>Mean alerts/seed: {statistics.mean(r['alerts'] for r in results):,.1f}; "
-            f"maximum additivity error: {summary['max_additivity_error']:.3g}.</p>"
+            f"maximum additivity error: {summary['max_additivity_error']:.3g}; "
+            f"Stage 1 LIME R²: {summary['stage1_lime']['r2_mean_by_seed']['mean']:.4f} "
+            f"(seed SD {lime_seed_sd_text}).</p>"
             "<h2>Deterministic local examples</h2>" + "".join(examples))
 
 
@@ -290,10 +348,13 @@ def main():
     p.add_argument("--patience", type=int, default=5)
     p.add_argument("--batch-rows", type=int, default=2048)
     p.add_argument("--top-k", type=int, default=8)
+    p.add_argument("--background-rows", type=int, default=512)
+    p.add_argument("--lime-samples", type=int, default=500)
     p.add_argument("--threads", type=int, default=2)
     args = p.parse_args()
     if (not args.seeds or len(set(args.seeds)) != len(args.seeds) or min(args.seeds) < 0
-            or min(args.batch_rows, args.top_k, args.threads, args.max_epochs, args.patience) < 1
+            or min(args.batch_rows, args.top_k, args.background_rows, args.lime_samples,
+                   args.threads, args.max_epochs, args.patience) < 1
             or not 0 <= args.max_fpr <= 1):
         p.error("Invalid seed, threshold budget or resource limit")
     data, e1, out = args.data_dir.resolve(), args.e1_results.resolve(), args.out.resolve()
@@ -321,12 +382,14 @@ def main():
     manifest = {"dataset": DATASET, "source_schema": "public-LABEL", "model": MODEL,
                 "seeds": args.seeds, "max_fpr": args.max_fpr, "max_epochs": args.max_epochs,
                 "patience": args.patience, "batch_rows": args.batch_rows, "top_k": args.top_k,
+                "background_rows": args.background_rows, "lime_samples": args.lime_samples,
                 "threads": args.threads, "input_sha256": hashes, "e1_receipt_sha256": receipt_hashes,
                 "code_sha256": {file: file_sha256(script_dir / file) for file in
-                                ("e5_simargl_public.py", "e1_stage1_bench.py", "e5_explain_alerts.py",
-                                 "All_models.py", "threshold_audit.py")},
+                                ("e5_simargl_public.py", "e5_stage1_lime.py", "e1_stage1_bench.py",
+                                 "e5_explain_alerts.py", "All_models.py", "threshold_audit.py",
+                                 "e6_explanation_audit.py", "e6_stage1_real_neighbors.py")},
                 "versions": {name: version(name) for name in
-                             ("numpy", "pandas", "scikit-learn", "lightgbm", "shap")}}
+                             ("numpy", "pandas", "scikit-learn", "lightgbm", "shap", "lime")}}
     manifest_hash = __import__("hashlib").sha256(
         json.dumps(manifest, sort_keys=True, allow_nan=False).encode()).hexdigest()
     out.mkdir(parents=True, exist_ok=True)

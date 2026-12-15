@@ -1,11 +1,11 @@
 # E5 đầy đủ trên NSL-KDD: năm seed
 
-**Trạng thái: hoàn tất 5/5 seed, 14/12/2026.** Phép census chạy trên toàn bộ 22.544 dòng `KDDTest+` cho từng bundle seed 42–46. Mỗi cảnh báo qua gate nhận TreeSHAP raw margin và masks ở Stage 1, cùng LIME cho lớp TabNet dự đoán ở Stage 2. Mọi seed có manifest hiện hành xác thực bundle, mã, hash nguồn, shard và E1 receipt. Summary/checkpoint chi tiết nằm trong `.local/runs/`; repo chứa bảng số liệu tổng hợp tái sinh được bằng [JSON đa seed](results/e5-nsl-full-multiseed.json).
+**Trạng thái: hoàn tất 5/5 seed, 14/12/2026.** Phép census chạy trên toàn bộ 22.544 dòng `KDDTest+` cho từng bundle seed 42–46. Mỗi cảnh báo qua gate nhận TreeSHAP raw margin ở Stage 1, cùng TabNet masks và LIME cho lớp TabNet dự đoán ở Stage 2. Đây là coverage của receipt hiện hành; nó **chưa** có Stage 1 LIME toàn bộ alert. Bổ sung E6 Stage 1 LIME trước đây chỉ dùng mẫu anchor, không thay census E5. Mọi seed có manifest hiện hành xác thực bundle, mã, hash nguồn, shard và E1 receipt. Summary/checkpoint chi tiết nằm trong `.local/runs/`; repo chứa bảng số liệu tổng hợp tái sinh được bằng [JSON đa seed](results/e5-nsl-full-multiseed.json).
 
 ## Cấu hình và kiểm chứng
 
 - Ngưỡng được chốt trên validation với mục tiêu FPR tối đa 1%; test không được dùng để chọn lại ngưỡng. Năm receipt E1/Core khớp cùng hash NSL train/test và prepared split. Runner kiểm E1 threshold/validation FPR/FNR, bundle SHA, hash mã, test confusion, routing và số alert trước khi tổng hợp.
-- Mỗi seed có 89 shard liên tục, 256 dòng/shard; cùng cấu hình 512 dòng train thật làm background, top 8 đặc trưng và 500 perturbations LIME mỗi alert. Seed LIME là model seed cộng vị trí bắt đầu shard.
+- Mỗi seed có 89 shard liên tục, 256 dòng/shard; cùng cấu hình 512 dòng train thật làm background, top 8 đặc trưng và 500 perturbations LIME Stage 2 mỗi alert. Seed LIME là model seed cộng vị trí bắt đầu shard. Stage 1 LIME chưa chạy census ở bộ kết quả này.
 - Checkpoint kiểm số dòng, số cảnh báo, target class, số lời giải thích, additivity TreeSHAP và metric LIME. Không ghi row ID, feature values hoặc attribution theo dòng vào Git.
 
 ## Kết quả theo seed

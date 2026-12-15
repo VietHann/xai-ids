@@ -7,7 +7,7 @@
 ## Cấu hình và coverage
 
 - Threshold Stage 1 chọn từ validation với mục tiêu FPR tối đa 1%; không tuning trên test. Mỗi seed có threshold riêng và khớp E1/Core.
-- LightGBM Stage 1 dùng TreeSHAP path-dependent raw margin và masks; TabNet Stage 2 dùng LIME cho lớp tấn công được dự đoán. Background TreeSHAP gồm 512 dòng train thật; LIME dùng 500 perturbations/alert, top 8, seed cố định theo model seed và shard. Không giải thích dòng bị gate bỏ sót.
+- LightGBM Stage 1 dùng TreeSHAP path-dependent raw margin; TabNet Stage 2 dùng masks và LIME cho lớp tấn công được dự đoán. Background TreeSHAP gồm 512 dòng train thật; LIME dùng 500 perturbations/alert, top 8, seed cố định theo model seed và shard. Không giải thích dòng bị gate bỏ sót. Receipt này chưa có Stage 1 LIME toàn bộ alert; E6 Stage 1 trước đó chỉ chấm mẫu anchor.
 - Mỗi seed có 136 shard liên tục (2.048 dòng, shard cuối ngắn hơn), 2 CPU thread; tất cả **129.023/129.023** lượt alert được giải thích, không thiếu LIME R². Tổng là **1.388.880 dòng-seed** trên cùng test split. Sai số additivity TreeSHAP lớn nhất là `9,06×10⁻¹⁴`.
 
 ## Kết quả theo seed
@@ -50,4 +50,4 @@ scripts/local.sh run python Framework/e5_cic_multiseed_report.py \
   --out /work/e5-cicids-full-multiseed.json
 ```
 
-Đây hoàn tất E5 full census ba phương pháp trên NSL và CICIDS cho năm seed. Vẫn là cùng benchmark/test split đã dùng trong E1, không có capture CICIDS độc lập mới. E5 SIMARGL hiện là TreeSHAP Stage 1 census trên SIMARGL2021 public v1 `LABEL`, không phải sensor `ALERT` của SIMARGL2022. E6 chưa đủ coverage phương pháp/tầng/dataset; Stage 1 LIME E6 trên NSL, CICIDS và SIMARGL public-LABEL cho thấy fidelity trái chiều theo dataset và kém baseline trên CICIDS/SIMARGL. Không diễn giải attribution là nguyên nhân.
+Đây hoàn tất receipt E5 full census cho ba phương pháp trên NSL và CICIDS trong coverage đã ghi: Stage 1 TreeSHAP, Stage 2 masks và Stage 2 LIME, đủ năm seed. **Stage 1 LIME chưa có full census**, và các receipt census này không lưu một bundle kết hợp cả hai tầng cho từng alert. Vẫn là cùng benchmark/test split đã dùng trong E1, không có capture CICIDS độc lập mới. E5 SIMARGL artifact hiện tại là TreeSHAP Stage 1 census trên SIMARGL2021 public v1 `LABEL`, không phải sensor `ALERT` của SIMARGL2022; full-alert Stage 1 LIME là phần còn thiếu. E6 chưa đủ coverage phương pháp/tầng/dataset; Stage 1 LIME E6 trên NSL, CICIDS và SIMARGL public-LABEL cho thấy fidelity trái chiều theo dataset và kém baseline trên CICIDS/SIMARGL. Không diễn giải attribution là nguyên nhân.

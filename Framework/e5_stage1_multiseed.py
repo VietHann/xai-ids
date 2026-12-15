@@ -1,4 +1,4 @@
-"""Full Stage 1 TreeSHAP census on routed alerts for E1 NSL/CICIDS seeds."""
+"""Full Stage 1 TreeSHAP + LIME census on routed alerts for E1 NSL/CICIDS seeds."""
 import argparse
 import fcntl
 import gzip
@@ -16,6 +16,7 @@ import numpy as np
 from All_models import build_and_train_model, load_artifacts, load_dataset_meta
 from e1_stage1_bench import attack_metrics, report_metrics, scores
 from e5_explain_alerts import shap_margin_parts, top_weights
+from e5_stage1_lime import Stage1LimeExplainer
 from threshold_audit import file_sha256, select_threshold
 
 DATASETS = {"nsl-kdd": "NSL-KDD", "cicids-2017": "CICIDS-2017"}
@@ -44,6 +45,16 @@ def near(actual, expected, label):
 def mean_sd(values):
     return {"mean": statistics.mean(values),
             "sd": statistics.stdev(values) if len(values) > 1 else None}
+
+
+def distribution(values):
+    values = np.asarray(values, dtype=np.float64)
+    if not np.isfinite(values).all():
+        raise ValueError("Expected finite per-alert measurements")
+    if not len(values):
+        return {"count": 0, "mean": None, "p50": None, "p95": None}
+    return {"count": int(len(values)), "mean": float(values.mean()),
+            "p50": float(np.percentile(values, 50)), "p95": float(np.percentile(values, 95))}
 
 
 def class_coverage(y, p, threshold, names, normal):
@@ -137,6 +148,16 @@ def run_seed(args, seed, data, names, normal, arrays, out, expected, manifest_ha
     max_additivity_error = 0.0
     explained = 0
     xai_seconds = 0.0
+    meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
+    background_ids = np.sort(np.random.default_rng(seed).choice(
+        len(x_train), min(args.background_rows, len(x_train)), replace=False))
+    background = x_train.iloc[background_ids]
+    lime = Stage1LimeExplainer(
+        args.dataset, meta, x_train, model, seed, background=background,
+    )
+    lime_r2 = []
+    lime_ms = []
+    lime_r2_by_class = {name: [] for name in names}
     temp_path = seed_dir / "alerts.jsonl.gz.tmp"
     with gzip.open(temp_path, "wt", encoding="utf-8", newline="") as stream:
         for start in range(0, len(x_test), args.batch_rows):
@@ -169,6 +190,13 @@ def run_seed(args, seed, data, names, normal, arrays, out, expected, manifest_ha
                 top, top_ids = top_weights(features, shap_row, args.top_k)
                 for item, feature_ix in zip(top, top_ids):
                     item["transformed_value"] = float(feature_values[feature_ix])
+                lime_result = lime.explain(
+                    feature_values, float(p_test[row_ix]), top_k=args.top_k,
+                    samples=args.lime_samples,
+                )
+                lime_r2.append(lime_result["surrogate_r2"])
+                lime_ms.append(lime_result["latency_ms"])
+                lime_r2_by_class[names[int(class_id)]].append(lime_result["surrogate_r2"])
                 record = {
                     "alert_id": f"{args.dataset}-e1-test-seed{seed}-row{row_ix}",
                     "input_row_index": row_ix,
@@ -184,6 +212,7 @@ def run_seed(args, seed, data, names, normal, arrays, out, expected, manifest_ha
                         "top_features": top,
                         "remaining_sum": float(shap_row.sum() - shap_row[top_ids].sum()),
                         "additivity_error": float(error),
+                        "stage1_lime": lime_result,
                     },
                 }
                 stream.write(json.dumps(record, allow_nan=False, separators=(",", ":")) + "\n")
@@ -205,10 +234,19 @@ def run_seed(args, seed, data, names, normal, arrays, out, expected, manifest_ha
         "input_rows": len(x_test), "alerts": explained, "explained_alerts": explained,
         "unexplained_alerts": 0, "class_coverage": coverage,
         "validation_metrics": validation, "test_metrics": test_metrics,
-        "stage1_xai": "TreeSHAP path-dependent, binary Attack raw margin, training tree cover",
+        "stage1_xai": ["TreeSHAP path-dependent binary Attack raw margin",
+                        "LIME probability surrogate for P(Attack)"],
         "tree_shap_additivity_error_max": max_additivity_error,
         "tree_shap_seconds": xai_seconds,
         "tree_shap_ms_per_alert": xai_seconds * 1000 / explained if explained else None,
+        "stage1_lime": {
+            "target": "P(Attack)", "background_rows": len(background),
+            "background_train_row_indices": background_ids.tolist(),
+            "lime_samples_per_alert": args.lime_samples,
+            "r2": distribution(lime_r2), "latency_ms": distribution(lime_ms),
+            "r2_by_true_class": {name: distribution(rows) for name, rows in lime_r2_by_class.items()
+                                  if rows},
+        },
         "global_routed_alerts_by_true_class": global_rows(
             names, features, counts, abs_sums, signed_sums),
         "local_example_alerts_by_true_class": examples,
@@ -230,6 +268,17 @@ def aggregate(results, names):
             for name in names},
         "metrics": {field: mean_sd([r["test_metrics"][field] for r in results]) for field in METRICS},
         "tree_shap_ms_per_alert": mean_sd([r["tree_shap_ms_per_alert"] for r in results]),
+        "stage1_lime": {
+            "target": "P(Attack)",
+            "r2_mean_by_seed": mean_sd([r["stage1_lime"]["r2"]["mean"] for r in results]),
+            "r2_p50_by_seed": mean_sd([r["stage1_lime"]["r2"]["p50"] for r in results]),
+            "latency_ms_mean_by_seed": mean_sd([r["stage1_lime"]["latency_ms"]["mean"]
+                                                 for r in results]),
+            "latency_ms_p50_by_seed": mean_sd([r["stage1_lime"]["latency_ms"]["p50"]
+                                                for r in results]),
+            "lime_samples_per_alert": results[0]["stage1_lime"]["lime_samples_per_alert"],
+            "background_rows": results[0]["stage1_lime"]["background_rows"],
+        },
         "max_additivity_error": max(r["tree_shap_additivity_error_max"] for r in results),
         "stage1_xai": results[0]["stage1_xai"],
         "global_routed_alerts_by_true_class": {},
@@ -260,14 +309,19 @@ def render_html(summary, results):
         for label, record in seed["local_example_alerts_by_true_class"].items():
             items = record["explanation"]["top_features"]
             features = "".join(f"<li>{html.escape(x['feature'])}: {x['weight']:.5g}</li>" for x in items)
+            lime = record["explanation"]["stage1_lime"]
+            terms = "".join(f"<li>{html.escape(x['term'])}: {x['weight']:.5g}</li>"
+                            for x in lime["terms"])
             rows.append(f"<h3>Seed {seed['seed']} · {html.escape(label)}</h3>"
                         f"<p>p(Attack)={record['stage1_attack_probability']:.6g}; "
                         f"threshold={record['stage1_threshold']:.6g}; "
-                        f"raw margin={record['explanation']['raw_margin']:.6g}</p><ol>{features}</ol>")
-    return ("<!doctype html><meta charset='utf-8'><title>E5 Stage 1 TreeSHAP census</title>"
+                        f"raw margin={record['explanation']['raw_margin']:.6g}</p>"
+                        f"<h4>TreeSHAP raw margin</h4><ol>{features}</ol>"
+                        f"<h4>LIME P(Attack), R²={lime['surrogate_r2']:.4g}</h4><ol>{terms}</ol>")
+    return ("<!doctype html><meta charset='utf-8'><title>E5 Stage 1 explanations census</title>"
             "<style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem}"
             "table{border-collapse:collapse}td,th{padding:.4rem;border:1px solid #aaa}</style>"
-            f"<h1>E5 {html.escape(summary['dataset'])}: Stage 1 TreeSHAP</h1>"
+            f"<h1>E5 {html.escape(summary['dataset'])}: Stage 1 TreeSHAP + LIME</h1>"
             f"<p>{summary['seed_count']} seeds; {summary['input_rows']:,} test rows/seed; "
             f"mean alerts={sum(x['mean'] for x in summary['explained_alerts'].values()):,.1f}; "
             f"max additivity error={summary['max_additivity_error']:.3g}</p>"
@@ -289,10 +343,13 @@ def main():
     p.add_argument("--patience", type=int, default=5)
     p.add_argument("--batch-rows", type=int, default=2048)
     p.add_argument("--top-k", type=int, default=8)
+    p.add_argument("--background-rows", type=int, default=512)
+    p.add_argument("--lime-samples", type=int, default=500)
     p.add_argument("--threads", type=int, default=2)
     args = p.parse_args()
     if (not args.seeds or len(set(args.seeds)) != len(args.seeds) or min(args.seeds) < 0
-            or min(args.batch_rows, args.top_k, args.threads, args.max_epochs, args.patience) < 1
+            or min(args.batch_rows, args.top_k, args.background_rows, args.lime_samples,
+                   args.threads, args.max_epochs, args.patience) < 1
             or not 0 <= args.max_fpr <= 1):
         p.error("Invalid seed, threshold, batch or resource limit")
     data, e1, out = args.data_dir.resolve(), args.e1_results.resolve(), args.out.resolve()
@@ -321,11 +378,13 @@ def main():
         "seeds": args.seeds, "max_fpr": args.max_fpr,
         "max_epochs": args.max_epochs, "patience": args.patience,
         "batch_rows": args.batch_rows, "top_k": args.top_k, "threads": args.threads,
+        "background_rows": args.background_rows, "lime_samples": args.lime_samples,
         "input_sha256": hashes, "e1_receipt_sha256": receipt_hashes,
         "code_sha256": {name: file_sha256(script_dir / name) for name in
-                        ("e5_stage1_multiseed.py", "e1_stage1_bench.py", "e5_explain_alerts.py",
-                         "All_models.py", "threshold_audit.py")},
-        "versions": {name: version(name) for name in ("numpy", "pandas", "lightgbm", "shap")},
+                        ("e5_stage1_multiseed.py", "e5_stage1_lime.py", "e1_stage1_bench.py",
+                         "e5_explain_alerts.py", "All_models.py", "threshold_audit.py",
+                         "e6_explanation_audit.py", "e6_stage1_real_neighbors.py")},
+        "versions": {name: version(name) for name in ("numpy", "pandas", "lightgbm", "shap", "lime")},
     }
     import hashlib
     manifest_hash = hashlib.sha256(json.dumps(manifest, sort_keys=True,
