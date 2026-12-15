@@ -38,7 +38,7 @@ E3 có 40 báo cáo cấu hình/dataset/seed. LightGBM một tầng có macro-F1
 
 E5 đã tạo explanation census trong phạm vi nêu ở RQ3. KernelSHAP TabNet hiện cũng có full census ở cấu hình 256 masks/seed 42 trên toàn bộ alert theo từng gate; thứ hạng được tách theo seed và predicted class, với support và receipt trong [báo cáo/artifacts](e5-kernelshap-census.md). Chất lượng surrogate LIME trên alert toàn tập còn yếu và biến động: LIME p50 R² trung bình seed **0,2414 ± 0,2174 NSL** và **0,2060 ± 0,0450 CICIDS**. Những chỉ số này không thay thế fidelity trên dữ liệu thật. TabNet masks là trọng số chú ý không dấu, không phải đóng góp nhân quả.
 
-Core chạy từ dữ liệu nguồn cho NSL/CICIDS, đóng gói transform/model/metadata, nhận CSV đặc trưng và xuất JSON/HTML. Chưa nhận PCAP hay lưu lượng live. XAI worker nền đã kiểm parity quyết định và trạng thái job; latency demo không phải SLA. Resume hiện ở ranh giới stage, chưa khôi phục giữa epoch TabNet.
+Core chạy từ dữ liệu nguồn cho NSL/CICIDS, đóng gói transform/model/metadata, nhận CSV đặc trưng và xuất JSON/HTML. Core Stage 1 riêng cho SIMARGL2021 public-LABEL cũng đã train/package/detect và chạy TreeSHAP; strict test chỉ có 39 Attack mới, không có DoS. Chưa nhận sensor `ALERT` trong Core, PCAP hay lưu lượng live. XAI worker nền đã kiểm parity quyết định và trạng thái job; latency demo không phải SLA. Resume hiện ở ranh giới stage, chưa khôi phục giữa epoch TabNet.
 
 ## Chất lượng bằng chứng và giới hạn
 
@@ -47,7 +47,7 @@ Core chạy từ dữ liệu nguồn cho NSL/CICIDS, đóng gói transform/model
 - E6 hiện có real-neighbor fidelity và donor replacement stress test. Chẩn đoán dependency-block mở rộng trên CICIDS có 15 lượt, 5 model seed × 3 LIME seed; paired score-change delta trung bình top-ranked trừ random là **+0,039 TreeSHAP / +0,019 masks / +0,019 LIME** trong phần hybrid qua support filter. Khoảng 9–11% hybrid vượt P95 proxy và support rate không tốt hơn random nhất quán. Cả phép đo cũ lẫn mới đều không xác nhận flow hợp lệ hoặc ràng buộc liên trường; kết quả mới chỉ là sensitivity diagnostic trên split đã dùng. Chưa có deletion/perturbation bảo toàn đầy đủ ràng buộc flow. Chưa có đánh giá chuyên gia SOC; [protocol/packet mù 13 case](e6-soc-review-protocol.md) và hai phiếu độc lập đã chuẩn bị, chưa có rating. Stage 2 SIMARGL nằm ngoài thiết kế gốc, nơi SIMARGL chỉ dùng cho Stage 1 và alert explanations.
 - Chưa có tích hợp live, throughput trên traffic thực, hoặc SLA nghiệm thu.
 - SIMARGL public-LABEL có curation dựa trên nhãn toàn archive trước split; metric unweighted trên vector duy nhất. Không gộp kết quả này với sensor SIMARGL2022 `ALERT`.
-- Test phần mềm là bằng chứng của code, không phải chất lượng mô hình. Full suite trước E6 đạt 238 passed; rerun sau report generator đạt **252 passed, 4 warnings trong 51,21 giây** ([run receipt mới](results/test-suite-20261215-kernelshap.md)). Đây là kiểm code, không phải metric nghiên cứu; kết quả nghiên cứu phải được đọc từ bảng/receipt tương ứng.
+- Test phần mềm là bằng chứng của code, không phải chất lượng mô hình. Full suite trước E6 đạt 238 passed; sau report generator đạt 252 passed ([receipt](results/test-suite-20261215-kernelshap.md)); sau adapter Core SIMARGL đạt **256 passed, 5 warnings trong 43,37 giây** ([receipt mới nhất](results/test-suite-20261215-simargl-core.md)). Đây là kiểm code, không phải metric nghiên cứu; kết quả nghiên cứu phải được đọc từ bảng/receipt tương ứng.
 
 ## Kết luận và điều kiện nghiệm thu
 
@@ -63,4 +63,4 @@ Core chạy từ dữ liệu nguồn cho NSL/CICIDS, đóng gói transform/model
 - [E2 oracle](e2-matched-results.md) · [E3 end-to-end](e3-matched-results.md) · [E4 review](e4-review-flag.md)
 - [E5 explanation census](e5-alert-explanations.md) · [E6 real-neighbor](e6-real-neighbors.md)
 - [E6 dependency-block diagnostic](e6-dependency-block-perturbation.md) · [15 run receipts and manifest](results/e6-dependency-block-cicids/manifest.json)
-- [P0 artifact audit](p0-evidence-audit.md) · [P0 current rerun](p0-current-rerun.md) · [Core local benchmark](results/core-local-cpu.md)
+- [P0 artifact audit](p0-evidence-audit.md) · [P0 current rerun](p0-current-rerun.md) · [Core local benchmark](results/core-local-cpu.md) · [Core SIMARGL](core-simargl-reproduce.md)

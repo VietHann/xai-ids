@@ -21,6 +21,13 @@ scripts/local.sh run python -m pytest -q -p no:cacheprovider
 
 The older single-stage and notebook examples below assume an existing writable Python environment. For a local container run, use `/data` for original inputs and `/work` for prepared splits and outputs. See the [local instructions](docs/local-runtime.md) for the full train and demo commands. The model runner reports `hgb_fallback` only when that alternative is explicitly enabled.
 
+The current offline Core entrypoints are [NSL-KDD](docs/core-nsl-reproduce.md),
+[CICIDS-2017](docs/core-cicids-reproduce.md), and
+[SIMARGL2021 public v1 (`LABEL`), Stage 1 only](docs/core-simargl-reproduce.md).
+The older SIMARGL preprocessing example below expects sensor CSVs with `ALERT`;
+keep that schema separate from the public archive and the separately reported
+SIMARGL2022 results.
+
 ---
 
 ## 2. Quickstart: Running the NSL-KDD Pipeline (`Framework/`)

@@ -34,7 +34,9 @@ Ví dụ thời gian một lần trên CPU (không gồm load model/IO): Stage 1
 ~3,8 ms cho 16 dòng, Stage 2 ~18,0 ms cho 8 alert, TreeSHAP ~65,9 ms,
 masks ~4,1 ms, LIME ~297 ms. Chỉ là số chạy thăm dò, không phải SLA.
 **79 test tự động đạt tại thời điểm prototype này.** Sau các bổ sung E5/E6,
-full suite mới nhất đạt **252 passed, 4 warnings** ([receipt hiện tại](results/test-suite-20261215-kernelshap.md)).
+full suite sau census report đạt 252 passed ([receipt](results/test-suite-20261215-kernelshap.md));
+sau adapter Core SIMARGL mới nhất đạt **256 passed, 5 warnings**
+([receipt](results/test-suite-20261215-simargl-core.md)).
 KernelSHAP TabNet sau đó đã được mở rộng thành full census 5 seed trên
 NSL/CICIDS ([báo cáo](e5-kernelshap-census.md)). Bước E6 vẫn cần đánh giá
 faithfulness bằng perturbation giữ cấu trúc flow và review SOC độc lập trước

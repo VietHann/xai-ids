@@ -1,0 +1,200 @@
+{
+  "dataset": "SIMARGL2021 public v1",
+  "scope": "Stage 1 only; public-LABEL; temporal file split",
+  "provenance": {
+    "source": "h2020simargl/simargl2021-network-intrusion-detection-dataset",
+    "dataset": "SIMARGL2021 public v1",
+    "source_schema": "public-LABEL",
+    "archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40",
+    "audit_sha256": "f599ebf841e8ecab2c20959578f84fadb573243b644a4cf62740ba6879dabf7b",
+    "chunk_rows": 250000,
+    "members": [
+      "dataset-part1.csv",
+      "dataset-part2.csv",
+      "dataset-part3.csv",
+      "dataset-part4.csv"
+    ],
+    "raw_features": [
+      "PROTOCOL_MAP",
+      "FLOW_DURATION_MILLISECONDS",
+      "TCP_FLAGS",
+      "TCP_WIN_MAX_IN",
+      "TCP_WIN_MAX_OUT",
+      "TCP_WIN_MIN_IN",
+      "TCP_WIN_MIN_OUT",
+      "TCP_WIN_MSS_IN",
+      "TCP_WIN_SCALE_IN",
+      "TCP_WIN_SCALE_OUT",
+      "SRC_TOS",
+      "DST_TOS"
+    ],
+    "label_mapping": {
+      "Normal flow": "Normal",
+      "Denial of Service R-U-Dead-Yet": "Denial of Service",
+      "Denial of Service Slowloris": "Denial of Service",
+      "SYN Scan - aggressive": "Port Scanning",
+      "XMAS Scan": "Port Scanning",
+      "NULL Scan": "Port Scanning",
+      "FIN Scan": "Port Scanning",
+      "UDP Scan": "Port Scanning"
+    },
+    "code_sha256": {
+      "simargl_core.py": "4c2d19165c27c07c1ee3f67af56a0e8aa147c6b112d72ce2849b602fe9a36e11",
+      "public_forward_stage1.py": "52a22e6e9b49841072a2041bebcd65cb74e9087b85684850a6226338f52b39db",
+      "public_archive_audit.py": "d1b5a44bbdc1eba60f05b5fe84cde809cc3b3cf39963080b0ab95111a6ba81ef",
+      "simargl_preprocessing.py": "df20e11fc17983fce87b388de511eeb38b50acee3ccbdab9b1dadf45df42ce8a",
+      "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+      "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+    }
+  },
+  "seed": 42,
+  "training": {
+    "best_iteration": 109
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.5.2",
+      "lightgbm": "4.7.0",
+      "joblib": "1.5.3"
+    }
+  },
+  "train_seconds": 14.346591711044312,
+  "train_members": [
+    "dataset-part1.csv",
+    "dataset-part2.csv"
+  ],
+  "validation_member": "dataset-part3.csv",
+  "test_member": "dataset-part4.csv",
+  "selection_split": "strict_validation_part3",
+  "model_features": [
+    "FLOW_DURATION_MILLISECONDS",
+    "TCP_FLAGS",
+    "TCP_WIN_MAX_IN",
+    "TCP_WIN_MAX_OUT",
+    "TCP_WIN_MIN_IN",
+    "TCP_WIN_MIN_OUT",
+    "TCP_WIN_MSS_IN",
+    "TCP_WIN_SCALE_IN",
+    "TCP_WIN_SCALE_OUT",
+    "SRC_TOS",
+    "DST_TOS",
+    "PROTOCOL_MAP_gre",
+    "PROTOCOL_MAP_icmp",
+    "PROTOCOL_MAP_ipv6-icmp",
+    "PROTOCOL_MAP_tcp",
+    "PROTOCOL_MAP_udp"
+  ],
+  "support": {
+    "train": {
+      "distinct_pairs_by_class": {
+        "Normal": 803287,
+        "Denial of Service": 118938,
+        "Port Scanning": 1224
+      },
+      "binary_conflict_vectors": 2520,
+      "source_rows": 12207873
+    },
+    "validation_strict": {
+      "distinct_pairs_by_class": {
+        "Normal": 172786,
+        "Denial of Service": 0,
+        "Port Scanning": 75
+      },
+      "binary_conflict_vectors": 30,
+      "source_rows": 277115
+    },
+    "test_strict": {
+      "distinct_pairs_by_class": {
+        "Normal": 173450,
+        "Denial of Service": 0,
+        "Port Scanning": 39
+      },
+      "binary_conflict_vectors": 13,
+      "source_rows": 849262
+    },
+    "test_all_distinct": {
+      "distinct_pairs_by_class": {
+        "Normal": 249228,
+        "Denial of Service": 0,
+        "Port Scanning": 65
+      },
+      "binary_conflict_vectors": 32,
+      "source_rows": 26725246
+    }
+  },
+  "threshold": {
+    "threshold": 0.003195979440720362,
+    "rule": "min_threshold_within_max_fpr",
+    "max_fpr": 0.01,
+    "val_fpr": 0.009995022744898314,
+    "val_fnr": 0.2666666666666667
+  },
+  "validation_strict": {
+    "n_normal": 172786,
+    "n_attack": 75,
+    "tn": 171059,
+    "fp": 1727,
+    "fn": 20,
+    "tp": 55,
+    "alerts": 1782,
+    "fpr": 0.009995022744898314,
+    "fnr": 0.26666666666666666,
+    "recall": 0.7333333333333333,
+    "precision": 0.030864197530864196,
+    "fpr_wilson_95_row_level": [
+      0.009536761163515655,
+      0.01047507187960203
+    ]
+  },
+  "test_strict": {
+    "fp": 2077,
+    "fn": 30,
+    "tn": 171373,
+    "tp": 9,
+    "alerts": 2086,
+    "fpr": 0.01197463245892188,
+    "fnr": 0.7692307692307693,
+    "precision": 0.004314477468839885,
+    "recall": 0.23076923076923078,
+    "f1": 0.008470588235294117,
+    "roc_auc": 0.973283958282517,
+    "average_precision": 0.008209598524325606
+  },
+  "test_all_distinct": {
+    "fp": 6415,
+    "fn": 39,
+    "tn": 242813,
+    "tp": 26,
+    "alerts": 6441,
+    "fpr": 0.02573948352512559,
+    "fnr": 0.6,
+    "precision": 0.004036640273249495,
+    "recall": 0.4,
+    "f1": 0.007992622194897018,
+    "roc_auc": 0.9635797496515394,
+    "average_precision": 0.06489914881205558
+  },
+  "test_weighted_source": {
+    "fp": 24805940,
+    "fn": 89,
+    "tn": 1220135,
+    "tp": 699082,
+    "alerts": 25505022,
+    "fpr": 0.9531187472563574,
+    "fnr": 0.00012729360914568824,
+    "precision": 0.02740958231676883,
+    "recall": 0.9998727063908543,
+    "f1": 0.05335649909157668,
+    "roc_auc": 0.9925744405456742,
+    "average_precision": 0.6865701289097489
+  },
+  "limitations": [
+    "SIMARGL2021 public LABEL archive, not the SIMARGL2022 ALERT sensor files.",
+    "Strict temporal test support is small and contains no DoS; it is not an independent capture certification.",
+    "Metrics are unweighted over distinct strict-test vectors; source-weighted metrics are reported separately.",
+    "Offline feature CSV input only; no PCAP/live capture or SLA claim."
+  ]
+}

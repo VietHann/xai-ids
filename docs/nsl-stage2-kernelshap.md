@@ -109,8 +109,9 @@ CICIDS KernelSHAP đã được thêm trong [báo cáo riêng](cicids-stage2-ker
 phần pilot này ban đầu chưa có KernelSHAP toàn test và ghi nhận **119 test
 đạt tại thời điểm chạy pilot**. Sau đó, full census 5 seed đã chạy cho cả
 NSL/CICIDS; xem [báo cáo census và artifacts có hash](e5-kernelshap-census.md).
-Test suite mới nhất hiện có 252 passed, 4 warnings; receipt tại
-[test-suite-20261215-kernelshap.md](results/test-suite-20261215-kernelshap.md).
+Test suite tại thời điểm census có 252 passed, 4 warnings ([receipt](results/test-suite-20261215-kernelshap.md));
+suite mới nhất sau Core SIMARGL có **256 passed, 5 warnings**
+([receipt](results/test-suite-20261215-simargl-core.md)).
 
 ```sh
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \

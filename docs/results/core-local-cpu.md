@@ -103,13 +103,16 @@ Phép này mới xác nhận một seed cho mỗi bộ. Ma trận E1 đã đủ 
 35 lượt SIMARGL chạy trên archive public 2021 v1 `LABEL` theo quyết định
 ngày 13/12/2026. Xem [bảng E1, hash và giới hạn](../simargl-public-e1-full.md).
 Sensor SIMARGL2022 vẫn báo riêng. Đây chưa phải nghiệm thu P5/P6 đủ seed,
-chưa đánh giá KernelSHAP toàn cục cho TabNet, chưa có raw SIMARGL Core hoặc
-kiểm chuyển capture đủ lớp.
+chưa đánh giá KernelSHAP toàn cục cho TabNet, và chưa có kiểm chuyển capture
+đủ lớp.
 
 **Cập nhật sau lượt Core này:** câu “chưa đánh giá KernelSHAP toàn cục cho
 TabNet” ở trên phản ánh thời điểm chạy Core seed 42. Sau đó đã chạy full
 KernelSHAP ranking census trên toàn bộ alert theo từng gate, đủ seed 42–46
 cho NSL-KDD và CICIDS-2017; xem [báo cáo census và receipts](../e5-kernelshap-census.md).
+
+Core SIMARGL2021 public-LABEL Stage 1 được bổ sung sau đó; xem
+[runbook và kết quả riêng](../core-simargl-reproduce.md).
 Kết quả census không thay đổi phạm vi của lượt Core ở tài liệu này.
 
 Các timing ở mục “Trả kết quả phát hiện trước XAI” là benchmark **đồng bộ**

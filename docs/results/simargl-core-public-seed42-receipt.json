@@ -1,0 +1,32 @@
+{
+  "dataset": "SIMARGL2021 public v1",
+  "source_schema": "public-LABEL",
+  "source_archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40",
+  "training_code_sha256": "4c2d19165c27c07c1ee3f67af56a0e8aa147c6b112d72ce2849b602fe9a36e11",
+  "model_sha256": "8b4c690b30bd99fa369b4e0f534a45fd5e2b13014eb43b6e93c48596879128e6",
+  "evaluation_sha256": "0a2c32097a38a1efb42009d72acc4fed93377f45d46bb8b82550a9d0d90f7274",
+  "bundle_archive_sha256": "0b68d96d421a3dd5cc8496712140a7335474655b83cc50265923f1eeb30e50a2",
+  "runtime": {
+    "provider": "Google Colab",
+    "vm_gpu": "Tesla T4",
+    "training_device": "CPU LightGBM on Colab VM",
+    "python": "3.13.18",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.5.2",
+      "lightgbm": "4.7.0",
+      "joblib": "1.5.3"
+    },
+    "training_seed": 42,
+    "train_seconds": 14.346591711044312
+  },
+  "local_smoke": {
+    "python": "3.12 Docker Core image",
+    "input_rows": 2,
+    "alerts": 2,
+    "explained_alerts": 2,
+    "max_tree_shap_additivity_error": 4.440892098500626e-15,
+    "note": "Two genuine source rows used only to exercise bundle portability and the alert-to-TreeSHAP JSON/HTML path; not a performance estimate."
+  }
+}
