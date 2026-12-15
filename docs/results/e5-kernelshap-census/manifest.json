@@ -1,0 +1,1576 @@
+{
+  "datasets": {
+    "cicids-2017": {
+      "alerts_by_seed": {
+        "42": 25827,
+        "43": 25881,
+        "44": 25768,
+        "45": 25766,
+        "46": 25781
+      },
+      "elapsed_seconds_by_seed": {
+        "42": 2323.852904274,
+        "43": 2323.448949435,
+        "44": 2336.2762038559995,
+        "45": 2347.142166544998,
+        "46": 2350.6389519250006
+      },
+      "kernel_background_row_indices_sha256": "a1ab1c65b32e3a97265f39b306ae78150ab0e4b2e1b9971234e5e7cb905e0773",
+      "max_additivity_error_by_seed": {
+        "42": 4.440892098500626e-16,
+        "43": 5.551115123125783e-16,
+        "44": 7.771561172376096e-16,
+        "45": 4.440892098500626e-16,
+        "46": 5.551115123125783e-16
+      },
+      "predicted_class_support_by_seed": {
+        "42": {
+          "Bot": 653,
+          "Brute Force": 322,
+          "DoS/DDoS": 21607,
+          "Infiltration": 329,
+          "PortScan": 1494,
+          "Web Attack": 1422
+        },
+        "43": {
+          "Bot": 567,
+          "Brute Force": 297,
+          "DoS/DDoS": 21965,
+          "Infiltration": 219,
+          "PortScan": 1582,
+          "Web Attack": 1251
+        },
+        "44": {
+          "Bot": 537,
+          "Brute Force": 1572,
+          "DoS/DDoS": 21858,
+          "Infiltration": 632,
+          "PortScan": 446,
+          "Web Attack": 723
+        },
+        "45": {
+          "Bot": 865,
+          "Brute Force": 482,
+          "DoS/DDoS": 21972,
+          "Infiltration": 1159,
+          "PortScan": 1166,
+          "Web Attack": 122
+        },
+        "46": {
+          "Bot": 794,
+          "Brute Force": 616,
+          "DoS/DDoS": 21775,
+          "Infiltration": 563,
+          "PortScan": 1254,
+          "Web Attack": 779
+        }
+      },
+      "prepared_data_sha256": {
+        "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+        "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+        "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+        "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+        "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+      },
+      "runtime_by_seed": {
+        "42": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        },
+        "43": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        },
+        "44": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        },
+        "45": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        },
+        "46": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        }
+      },
+      "top5_feature_ranking_by_predicted_class_and_seed": {
+        "42": {
+          "Bot": {
+            "support": 653,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.23741836701119748
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.07258881140899151
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.06381972556694515
+              },
+              {
+                "feature": "Avg Bwd Segment Size",
+                "mean_abs": 0.05147046649448464
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.04143521199095129
+              }
+            ]
+          },
+          "Brute Force": {
+            "support": 322,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.3024412110929408
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.168899980610555
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_abs": 0.14058370359205827
+              },
+              {
+                "feature": "Max Packet Length",
+                "mean_abs": 0.08490026603039576
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.07678002284243719
+              }
+            ]
+          },
+          "DoS/DDoS": {
+            "support": 21607,
+            "top_features": [
+              {
+                "feature": "Avg Bwd Segment Size",
+                "mean_abs": 0.23809181990026232
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.20772594864403887
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_abs": 0.17507590135138842
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.09194638708085397
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.08985430217612599
+              }
+            ]
+          },
+          "Infiltration": {
+            "support": 329,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.3840741532180778
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.1525882502123418
+              },
+              {
+                "feature": "Max Packet Length",
+                "mean_abs": 0.1350060641799973
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.08792108642325058
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.039014022680060566
+              }
+            ]
+          },
+          "PortScan": {
+            "support": 1494,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.361143695626158
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.09562165754084803
+              },
+              {
+                "feature": "Avg Bwd Segment Size",
+                "mean_abs": 0.06834137620497097
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.056319082914847086
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.04403113989580803
+              }
+            ]
+          },
+          "Web Attack": {
+            "support": 1422,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.3048508835847676
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.12827907264911073
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_abs": 0.10297422756981298
+              },
+              {
+                "feature": "Max Packet Length",
+                "mean_abs": 0.07175026428209264
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.06798673311369409
+              }
+            ]
+          }
+        },
+        "43": {
+          "Bot": {
+            "support": 567,
+            "top_features": [
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.41887857476307283
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.15955172158049286
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.09059845804822089
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.0708240325217229
+              },
+              {
+                "feature": "Avg Bwd Segment Size",
+                "mean_abs": 0.0541825088029218
+              }
+            ]
+          },
+          "Brute Force": {
+            "support": 297,
+            "top_features": [
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.16763467378212532
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_abs": 0.13634573260978217
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.10671685341975565
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.09230568788592763
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.08590679746466648
+              }
+            ]
+          },
+          "DoS/DDoS": {
+            "support": 21965,
+            "top_features": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.26340003557671304
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_abs": 0.2624327721024981
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.09251542037327538
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.07856512191840366
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.04578636469884574
+              }
+            ]
+          },
+          "Infiltration": {
+            "support": 219,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.5679425461525234
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.17582277284272918
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.04758087518660963
+              },
+              {
+                "feature": "Avg Bwd Segment Size",
+                "mean_abs": 0.04218112507933543
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.03849538713837472
+              }
+            ]
+          },
+          "PortScan": {
+            "support": 1582,
+            "top_features": [
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.16914388968568775
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.15211290377672435
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.04391959876700449
+              },
+              {
+                "feature": "Avg Bwd Segment Size",
+                "mean_abs": 0.03444444595787064
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.03169442366078299
+              }
+            ]
+          },
+          "Web Attack": {
+            "support": 1251,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.57064933012177
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.09701686215067436
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.0855694212167485
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_abs": 0.058983410631206816
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.03815029985537838
+              }
+            ]
+          }
+        },
+        "44": {
+          "Bot": {
+            "support": 537,
+            "top_features": [
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.28598155943760445
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.13972044339493242
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.07931358687125646
+              },
+              {
+                "feature": "Max Packet Length",
+                "mean_abs": 0.0692951465929322
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.05133735311774513
+              }
+            ]
+          },
+          "Brute Force": {
+            "support": 1572,
+            "top_features": [
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.1354252524661315
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.08137479949833984
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.06480423234192055
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.058025737437228636
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.051247583285705264
+              }
+            ]
+          },
+          "DoS/DDoS": {
+            "support": 21858,
+            "top_features": [
+              {
+                "feature": "Avg Bwd Segment Size",
+                "mean_abs": 0.25883733293634853
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.21489345973552224
+              },
+              {
+                "feature": "Packet Length Variance",
+                "mean_abs": 0.18933785688311427
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.13771274272222456
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.07574583873623666
+              }
+            ]
+          },
+          "Infiltration": {
+            "support": 632,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.26172626487549855
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.09594091088255806
+              },
+              {
+                "feature": "Avg Bwd Segment Size",
+                "mean_abs": 0.07365048798700775
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.060463336414022545
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_abs": 0.05738184372059072
+              }
+            ]
+          },
+          "PortScan": {
+            "support": 446,
+            "top_features": [
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.3753359990077905
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.18493857801365607
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.09479458214002257
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.0884466140454403
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.050061074651018916
+              }
+            ]
+          },
+          "Web Attack": {
+            "support": 723,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.16380216357954394
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.14072793470938572
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.11169824523564859
+              },
+              {
+                "feature": "Max Packet Length",
+                "mean_abs": 0.08558384826906167
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.07332879668693616
+              }
+            ]
+          }
+        },
+        "45": {
+          "Bot": {
+            "support": 865,
+            "top_features": [
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.4475126070823866
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.18820820868994617
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.06553686515539102
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.06194534212027983
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.05055435779699165
+              }
+            ]
+          },
+          "Brute Force": {
+            "support": 482,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.4714787101735862
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.11182079261836804
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.10921131925126856
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.09937247413324578
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.08445883976118372
+              }
+            ]
+          },
+          "DoS/DDoS": {
+            "support": 21972,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.3547050116431231
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.15382273900519575
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.14078081596882236
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.056815040094239766
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.025025100174563254
+              }
+            ]
+          },
+          "Infiltration": {
+            "support": 1159,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.4108383913207333
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.13910544282557252
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.11432696138762435
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.033050672226201415
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.03074233820905428
+              }
+            ]
+          },
+          "PortScan": {
+            "support": 1166,
+            "top_features": [
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.23613490800232328
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.13478648471170943
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.11791313362604361
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.04231574091900988
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.02565311903595375
+              }
+            ]
+          },
+          "Web Attack": {
+            "support": 122,
+            "top_features": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.2592625377863657
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.22818277207369148
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.09967421001597972
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_abs": 0.09606984701242166
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.09142242591329235
+              }
+            ]
+          }
+        },
+        "46": {
+          "Bot": {
+            "support": 794,
+            "top_features": [
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.4503341357933338
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.13253837751408712
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.05764972366379516
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.04866459389680423
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.0459120637450267
+              }
+            ]
+          },
+          "Brute Force": {
+            "support": 616,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.27090255946218567
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.11308583506162054
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.11109673832209968
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.10104902829480769
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.0859265984697175
+              }
+            ]
+          },
+          "DoS/DDoS": {
+            "support": 21775,
+            "top_features": [
+              {
+                "feature": "Avg Bwd Segment Size",
+                "mean_abs": 0.2197588055436907
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.1909543278149329
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.18806573112431813
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.12673787799814687
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.08902020655426965
+              }
+            ]
+          },
+          "Infiltration": {
+            "support": 563,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.4288912518689308
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.10771127362539239
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.09201585534887
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.058411974080108536
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.04944585722642384
+              }
+            ]
+          },
+          "PortScan": {
+            "support": 1254,
+            "top_features": [
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.25191552463764855
+              },
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.15464260312209935
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.09332568919505427
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.0762472000363324
+              },
+              {
+                "feature": "Init_Win_bytes_forward",
+                "mean_abs": 0.056604404371856785
+              }
+            ]
+          },
+          "Web Attack": {
+            "support": 779,
+            "top_features": [
+              {
+                "feature": "Destination Port",
+                "mean_abs": 0.23301905824013078
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_abs": 0.1680608338293825
+              },
+              {
+                "feature": "Init_Win_bytes_backward",
+                "mean_abs": 0.09817129388277297
+              },
+              {
+                "feature": "Average Packet Size",
+                "mean_abs": 0.08971838267195721
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_abs": 0.0692868403008324
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nsl-kdd": {
+      "alerts_by_seed": {
+        "42": 11392,
+        "43": 11392,
+        "44": 11392,
+        "45": 11392,
+        "46": 11392
+      },
+      "elapsed_seconds_by_seed": {
+        "42": 1096.4904461770002,
+        "43": 1096.223833385,
+        "44": 1083.5651119539998,
+        "45": 1092.2068316129998,
+        "46": 1088.897841811
+      },
+      "kernel_background_row_indices_sha256": "e0eec3e0c4366e2cf657ca78af6fd093ca90a6301801d5da0f5620fde5e5eaa1",
+      "max_additivity_error_by_seed": {
+        "42": 6.661338147750939e-16,
+        "43": 5.551115123125783e-16,
+        "44": 5.551115123125783e-16,
+        "45": 4.440892098500626e-16,
+        "46": 6.661338147750939e-16
+      },
+      "predicted_class_support_by_seed": {
+        "42": {
+          "DoS": 6885,
+          "Probe": 2991,
+          "R2L": 1443,
+          "U2R": 73
+        },
+        "43": {
+          "DoS": 6747,
+          "Probe": 2828,
+          "R2L": 1777,
+          "U2R": 40
+        },
+        "44": {
+          "DoS": 6926,
+          "Probe": 3092,
+          "R2L": 1337,
+          "U2R": 37
+        },
+        "45": {
+          "DoS": 6752,
+          "Probe": 2932,
+          "R2L": 757,
+          "U2R": 951
+        },
+        "46": {
+          "DoS": 7136,
+          "Probe": 3231,
+          "R2L": 825,
+          "U2R": 200
+        }
+      },
+      "prepared_data_sha256": {
+        "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+        "X_train.pkl": "0aaa6273a1a55ed7b2cc554a90e572f2e2e60c5dc57bc978b845ce183758d144",
+        "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+        "Y_train.pkl": "34ae81f22cb9121c175dda2659b1200fab532089432c520d364c81dedd785d52",
+        "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+      },
+      "runtime_by_seed": {
+        "42": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        },
+        "43": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        },
+        "44": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        },
+        "45": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        },
+        "46": {
+          "cuda_version": "13.0",
+          "device": "cuda",
+          "gpu_name": "Tesla T4",
+          "numpy_version": "2.4.6",
+          "python_version": "3.13.18",
+          "pytorch_tabnet_version": "4.1.0",
+          "scikit_learn_version": "1.6.1",
+          "shap_version": "0.50.0",
+          "torch_version": "2.14.1+cu130"
+        }
+      },
+      "top5_feature_ranking_by_predicted_class_and_seed": {
+        "42": {
+          "DoS": {
+            "support": 6885,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.1051306445632313
+              },
+              {
+                "feature": "dst_host_same_src_port_rate",
+                "mean_abs": 0.04823936463385722
+              },
+              {
+                "feature": "dst_host_srv_count",
+                "mean_abs": 0.032799484394882554
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.0223664254933813
+              },
+              {
+                "feature": "Protocol_type",
+                "mean_abs": 0.01944500749392408
+              }
+            ]
+          },
+          "Probe": {
+            "support": 2991,
+            "top_features": [
+              {
+                "feature": "dst_host_diff_srv_rate",
+                "mean_abs": 0.30035019743632657
+              },
+              {
+                "feature": "service",
+                "mean_abs": 0.17743717719900926
+              },
+              {
+                "feature": "dst_host_same_src_port_rate",
+                "mean_abs": 0.11931664846375598
+              },
+              {
+                "feature": "diff_srv_rate",
+                "mean_abs": 0.07223034586179586
+              },
+              {
+                "feature": "dst_host_srv_count",
+                "mean_abs": 0.07168430134410818
+              }
+            ]
+          },
+          "R2L": {
+            "support": 1443,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.46652788864904016
+              },
+              {
+                "feature": "srv_serror_rate",
+                "mean_abs": 0.10427681562415303
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.09210065013065971
+              },
+              {
+                "feature": "flag",
+                "mean_abs": 0.07028556779738511
+              },
+              {
+                "feature": "Protocol_type",
+                "mean_abs": 0.03317320504374272
+              }
+            ]
+          },
+          "U2R": {
+            "support": 73,
+            "top_features": [
+              {
+                "feature": "root_shell",
+                "mean_abs": 0.09528814702888203
+              },
+              {
+                "feature": "num_root",
+                "mean_abs": 0.07032974544744806
+              },
+              {
+                "feature": "service",
+                "mean_abs": 0.06566787747397725
+              },
+              {
+                "feature": "dst_host_count",
+                "mean_abs": 0.05818699516615726
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.04194879772442745
+              }
+            ]
+          }
+        },
+        "43": {
+          "DoS": {
+            "support": 6747,
+            "top_features": [
+              {
+                "feature": "flag",
+                "mean_abs": 0.16024159848122263
+              },
+              {
+                "feature": "service",
+                "mean_abs": 0.12912035481613612
+              },
+              {
+                "feature": "dst_host_same_srv_rate",
+                "mean_abs": 0.09094295883060773
+              },
+              {
+                "feature": "Protocol_type",
+                "mean_abs": 0.0468733290400685
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.03683189426688441
+              }
+            ]
+          },
+          "Probe": {
+            "support": 2828,
+            "top_features": [
+              {
+                "feature": "dst_host_diff_srv_rate",
+                "mean_abs": 0.17362253896866592
+              },
+              {
+                "feature": "flag",
+                "mean_abs": 0.14835708079707513
+              },
+              {
+                "feature": "diff_srv_rate",
+                "mean_abs": 0.11710380210238681
+              },
+              {
+                "feature": "Protocol_type",
+                "mean_abs": 0.11226696840985319
+              },
+              {
+                "feature": "service",
+                "mean_abs": 0.1077800914413234
+              }
+            ]
+          },
+          "R2L": {
+            "support": 1777,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.3323658714255275
+              },
+              {
+                "feature": "flag",
+                "mean_abs": 0.13892407256820344
+              },
+              {
+                "feature": "dst_host_count",
+                "mean_abs": 0.07236106386348588
+              },
+              {
+                "feature": "Protocol_type",
+                "mean_abs": 0.062119496219957104
+              },
+              {
+                "feature": "diff_srv_rate",
+                "mean_abs": 0.055903744209994215
+              }
+            ]
+          },
+          "U2R": {
+            "support": 40,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.33112009341642334
+              },
+              {
+                "feature": "root_shell",
+                "mean_abs": 0.06548944647292432
+              },
+              {
+                "feature": "dst_host_srv_count",
+                "mean_abs": 0.055397531384614264
+              },
+              {
+                "feature": "num_file_creations",
+                "mean_abs": 0.05270106491954539
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.05144641863521062
+              }
+            ]
+          }
+        },
+        "44": {
+          "DoS": {
+            "support": 6926,
+            "top_features": [
+              {
+                "feature": "count",
+                "mean_abs": 0.1294248534022776
+              },
+              {
+                "feature": "service",
+                "mean_abs": 0.11820357142715122
+              },
+              {
+                "feature": "serror_rate",
+                "mean_abs": 0.04333917633664585
+              },
+              {
+                "feature": "rerror_rate",
+                "mean_abs": 0.018043557333756143
+              },
+              {
+                "feature": "flag",
+                "mean_abs": 0.01622442605473143
+              }
+            ]
+          },
+          "Probe": {
+            "support": 3092,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.23852624656542643
+              },
+              {
+                "feature": "serror_rate",
+                "mean_abs": 0.14994885621717904
+              },
+              {
+                "feature": "count",
+                "mean_abs": 0.13998779401100256
+              },
+              {
+                "feature": "diff_srv_rate",
+                "mean_abs": 0.09760717490852272
+              },
+              {
+                "feature": "dst_host_diff_srv_rate",
+                "mean_abs": 0.08655384849366467
+              }
+            ]
+          },
+          "R2L": {
+            "support": 1337,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.3950108691331743
+              },
+              {
+                "feature": "count",
+                "mean_abs": 0.1685145369546594
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.1357899384970881
+              },
+              {
+                "feature": "serror_rate",
+                "mean_abs": 0.062044671672543836
+              },
+              {
+                "feature": "dst_host_same_src_port_rate",
+                "mean_abs": 0.051070864335558415
+              }
+            ]
+          },
+          "U2R": {
+            "support": 37,
+            "top_features": [
+              {
+                "feature": "root_shell",
+                "mean_abs": 0.6903388390091105
+              },
+              {
+                "feature": "count",
+                "mean_abs": 0.2148305790774611
+              },
+              {
+                "feature": "serror_rate",
+                "mean_abs": 0.07686015054470068
+              },
+              {
+                "feature": "service",
+                "mean_abs": 0.0110693796041668
+              },
+              {
+                "feature": "logged_in",
+                "mean_abs": 0.01044358651811175
+              }
+            ]
+          }
+        },
+        "45": {
+          "DoS": {
+            "support": 6752,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.19571639492954407
+              },
+              {
+                "feature": "dst_host_rerror_rate",
+                "mean_abs": 0.0882480010318308
+              },
+              {
+                "feature": "flag",
+                "mean_abs": 0.08612473009245476
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.08124600332875946
+              },
+              {
+                "feature": "dst_host_serror_rate",
+                "mean_abs": 0.02516921049739553
+              }
+            ]
+          },
+          "Probe": {
+            "support": 2932,
+            "top_features": [
+              {
+                "feature": "dst_host_diff_srv_rate",
+                "mean_abs": 0.2739550770627073
+              },
+              {
+                "feature": "service",
+                "mean_abs": 0.22642216340087312
+              },
+              {
+                "feature": "flag",
+                "mean_abs": 0.0862597445621232
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.0763673005165782
+              },
+              {
+                "feature": "dst_host_srv_rerror_rate",
+                "mean_abs": 0.041573215468209364
+              }
+            ]
+          },
+          "R2L": {
+            "support": 757,
+            "top_features": [
+              {
+                "feature": "is_guest_login",
+                "mean_abs": 0.19500566729766017
+              },
+              {
+                "feature": "service",
+                "mean_abs": 0.1765867173350565
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.07725031401027421
+              },
+              {
+                "feature": "flag",
+                "mean_abs": 0.07132737609754033
+              },
+              {
+                "feature": "Protocol_type",
+                "mean_abs": 0.05701108626663299
+              }
+            ]
+          },
+          "U2R": {
+            "support": 951,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.454572920823089
+              },
+              {
+                "feature": "flag",
+                "mean_abs": 0.10414418927500436
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.03712651393580097
+              },
+              {
+                "feature": "count",
+                "mean_abs": 0.030531562617583614
+              },
+              {
+                "feature": "num_file_creations",
+                "mean_abs": 0.020055784605567718
+              }
+            ]
+          }
+        },
+        "46": {
+          "DoS": {
+            "support": 7136,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.1036480754756534
+              },
+              {
+                "feature": "count",
+                "mean_abs": 0.09535301592151843
+              },
+              {
+                "feature": "logged_in",
+                "mean_abs": 0.03178585018874069
+              },
+              {
+                "feature": "dst_host_same_src_port_rate",
+                "mean_abs": 0.030866947157931247
+              },
+              {
+                "feature": "dst_host_serror_rate",
+                "mean_abs": 0.016269492356767272
+              }
+            ]
+          },
+          "Probe": {
+            "support": 3231,
+            "top_features": [
+              {
+                "feature": "dst_host_diff_srv_rate",
+                "mean_abs": 0.2952458831623774
+              },
+              {
+                "feature": "diff_srv_rate",
+                "mean_abs": 0.18077185034259313
+              },
+              {
+                "feature": "count",
+                "mean_abs": 0.10056458622851297
+              },
+              {
+                "feature": "dst_host_same_src_port_rate",
+                "mean_abs": 0.07706028785454996
+              },
+              {
+                "feature": "dst_host_serror_rate",
+                "mean_abs": 0.058431664860694704
+              }
+            ]
+          },
+          "R2L": {
+            "support": 825,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.2042268804184892
+              },
+              {
+                "feature": "is_guest_login",
+                "mean_abs": 0.2023563117796329
+              },
+              {
+                "feature": "count",
+                "mean_abs": 0.19107887252784245
+              },
+              {
+                "feature": "logged_in",
+                "mean_abs": 0.12351632315430479
+              },
+              {
+                "feature": "flag",
+                "mean_abs": 0.04966085391339922
+              }
+            ]
+          },
+          "U2R": {
+            "support": 200,
+            "top_features": [
+              {
+                "feature": "service",
+                "mean_abs": 0.2985860518708861
+              },
+              {
+                "feature": "count",
+                "mean_abs": 0.1234429473367322
+              },
+              {
+                "feature": "dst_host_srv_count",
+                "mean_abs": 0.10821262043180653
+              },
+              {
+                "feature": "same_srv_rate",
+                "mean_abs": 0.054299713271207105
+              },
+              {
+                "feature": "logged_in",
+                "mean_abs": 0.047577801004558225
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Per-seed alert rows differ with each frozen Stage 1 gate; results are not pooled across rows.",
+    "The same previously used test split is summarized; this is not an independent holdout.",
+    "Only one KernelSHAP budget/seed is run for the census; stability comparisons stay on the stratified five-seed sample.",
+    "Grouped one-hot coalitions do not preserve all network flow dependencies.",
+    "Full coverage and additivity do not establish faithfulness, causality, or analyst usefulness."
+  ],
+  "method": {
+    "background_rows": 12,
+    "kernel_masks": 256,
+    "kernel_seed": 42,
+    "l1_reg": "num_features(12)",
+    "target": "TabNet conditional probability for its predicted attack type"
+  },
+  "model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "per_class_csv_sha256": "dddb9b8347b9448cd8a600c4a6df1f15b09f13a0df2bf483ff80308a41e9d792",
+  "per_seed_csv_sha256": "ae7acf2af5a37208193e96d6d719846451e097f9ef22969132712306f06f5a3b",
+  "run_receipts_sha256": {
+    "cicids-2017-seed42": "df31e3b9a9d3502a7ff09fb60472b2f721724df67fb0772982f0fe33bd80fba7",
+    "cicids-2017-seed43": "7f809144101cfbbfd8b1c53f843cf0d385a1ac1190693631d1112fe793ccf59c",
+    "cicids-2017-seed44": "873de96a0efbb9e9a5fbce7f85231a02a56135609559866f431e832873afcba9",
+    "cicids-2017-seed45": "053499e42ac4cab8383747c606773dc2cca6ade713455c96cc4b6e47550b72b0",
+    "cicids-2017-seed46": "2c3041c593ac78f7401f417e1e2d0773ad131c6ecef07b14a3ac577f298a926b",
+    "nsl-kdd-seed42": "00ec042072bdfd3b22f738b08f5e8c20cd454ef0448edd4bc27054f5921fb8b6",
+    "nsl-kdd-seed43": "e864bab81adc4e06f58db73267156907b6ea8e23daef143408dc899935207901",
+    "nsl-kdd-seed44": "705aa8c11f77410fe000d15910cacb5c899a2ca785be205402804b96324aa551",
+    "nsl-kdd-seed45": "2cb4bd04900c9fd4bd4fffbf7ab56099f4b29c47df4c864b8c355bf6d148601d",
+    "nsl-kdd-seed46": "c4715dce3f1ac1a9161b1e812d4282a0f09f99d2f3d1c08b8408d797df3d1668"
+  },
+  "schema_version": 1,
+  "scope": "Full census of test rows routed by each frozen Stage 1 gate, per model seed; descriptive Stage 2 KernelSHAP ranking only.",
+  "source_files_sha256": {
+    "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+    "colab_kernelshap_run.py": "3c170ded45c9575be43c5ce56eefa82894d38fc0d0c109e783bc46144935d6cd",
+    "e3_matched_fpr.py": "8300d94b1b5744e98a78101a69b9b05d4b895aecdcc36558acf105734c063da6",
+    "e5_kernelshap_census_report.py": "0c71c577110ad2403a46c24e8ee99b9b870b71498df13ef23d6afaf1345881a3",
+    "e6_explanation_audit.py": "e45e9abd4ff1dd9cff43b7da284552dae93ef1adabd1271254b16f228da904ce",
+    "nsl_core.py": "0fb9f8287418ac851a0d83c9a18cf8e1a0c33c53d62b752256f93a646f2d04a2",
+    "stage2_kernelshap_audit.py": "422fd8ab526d53b9f1fc95757074d046a58023fbb155ea5f4a637f0848926257",
+    "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  }
+}

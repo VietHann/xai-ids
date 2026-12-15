@@ -63,6 +63,44 @@ từng seed. Quy trình CICIDS đã chạy xong, có
 [kết quả 5 seed](nsl-stage2-kernelshap.md). Tải đủ artifact trước khi dừng
 session.
 
+### KernelSHAP full census
+
+Full census bổ sung chạy riêng một KernelSHAP ranking trên mọi hàng test mà
+từng frozen Stage 1 gate định tuyến, cho từng seed 42–46. Nó nạp lại các
+bundle Core đã có; không train model và không chạy LIME/masks trên từng alert.
+Mỗi alert dùng 256 masks, KernelSHAP seed 42, background 12 hàng train và
+đầu ra là xác suất TabNet cho lớp attack mà model dự đoán. So sánh độ ổn định
+vẫn dựa trên mẫu phân tầng KernelSHAP đã báo cáo trước đó.
+
+Đóng gói một dataset và tải lên runtime:
+
+```sh
+python scripts/package_colab_kernelshap.py --dataset cicids-2017 --out .local/runs/colab-kshap-cicids-census-input.tar.gz
+colab upload -s xaiids-kshap-census .local/runs/colab-kshap-cicids-census-input.tar.gz /content/xaiids-cicids-census-input.tar.gz
+colab ssh -s xaiids-kshap-census -- 'mkdir -p /content/xaiids-kernelshap && tar -xzf /content/xaiids-cicids-census-input.tar.gz -C /content/xaiids-kernelshap'
+colab exec -s xaiids-kshap-census --timeout 0 --env XAI_KERNELSHAP_CENSUS=1 --env XAI_KERNELSHAP_DATASET=cicids-2017 -f scripts/colab_kernelshap_run.py
+```
+
+Với archive lớn, `colab upload` có thể timeout. Có thể chia file thành các
+phần 8 MB rồi upload tuần tự:
+
+```sh
+mkdir -p .local/runs/cicids-upload-parts
+split -b 8m -d -a 3 .local/runs/colab-kshap-cicids-census-input.tar.gz .local/runs/cicids-upload-parts/part-
+for f in .local/runs/cicids-upload-parts/part-*; do colab upload -s xaiids-kshap-census "$f" "/content/$(basename "$f")" || exit; done
+colab ssh -s xaiids-kshap-census -- 'cat /content/part-* > /content/xaiids-cicids-census-input.tar.gz && tar -tzf /content/xaiids-cicids-census-input.tar.gz >/dev/null && tar -xzf /content/xaiids-cicids-census-input.tar.gz -C /content/xaiids-kernelshap && rm /content/part-* /content/xaiids-cicids-census-input.tar.gz'
+```
+
+Runner ghi receipt riêng sau mỗi model seed và resume
+chỉ khi route-row hash, bundle và fingerprint code còn khớp. Tải từng receipt
+ngay khi seed hoàn tất; chỉ dừng runtime sau khi đủ 5 receipt cùng aggregate.
+Với phiên census, lệnh dừng là `colab stop -s xaiids-kshap-census`.
+
+Các receipt cuối chỉ gồm số liệu aggregate, hash, support và runtime; không
+đưa vector attribution theo từng hàng vào repo. Kết quả là ranking mô tả trên
+test split đã sử dụng, không phải holdout độc lập hay bằng chứng faithfulness,
+nhân quả hoặc giá trị vận hành SOC.
+
 Khi client timeout hoặc mất kết nối, không chạy lại job ngay. Kiểm tra
 `colab status`, `colab log` và file remote qua `colab ls`; một tiến trình đã
 khởi chạy có thể vẫn tiếp tục. Dừng runtime bằng `colab stop -s xaiids-e6`

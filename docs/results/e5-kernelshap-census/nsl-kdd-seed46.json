@@ -1,0 +1,229 @@
+{
+  "dataset": "NSL-KDD",
+  "dataset_id": "nsl-kdd",
+  "attack_class_names": [
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R"
+  ],
+  "scope": "full gate-routed test census; offline Stage 2 only",
+  "model_seed": 46,
+  "sample_seed": 101,
+  "gate_threshold": 0.004701691526202992,
+  "alerts": 11392,
+  "inference_device": "cuda",
+  "requested_attacks_per_true_class": 25,
+  "sample_selection": "all rows routed by this seed's frozen Stage 1 gate",
+  "shared_sample_indices_sha256": "96b366d781ed74598b2faa5468fddc0113a5a8ba547d53d0ae55b497516eb34e",
+  "runtime": {
+    "device": "cuda",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "gpu_name": "Tesla T4",
+    "numpy_version": "2.4.6",
+    "scikit_learn_version": "1.6.1",
+    "shap_version": "0.50.0",
+    "pytorch_tabnet_version": "4.1.0"
+  },
+  "by_true_label": {
+    "Normal": {
+      "routed": 820,
+      "sampled": 820
+    },
+    "DoS": {
+      "routed": 7008,
+      "sampled": 7008
+    },
+    "Probe": {
+      "routed": 2396,
+      "sampled": 2396
+    },
+    "R2L": {
+      "routed": 1120,
+      "sampled": 1120
+    },
+    "U2R": {
+      "routed": 48,
+      "sampled": 48
+    }
+  },
+  "by_predicted_attack_class": {
+    "DoS": 7136,
+    "Probe": 3231,
+    "R2L": 825,
+    "U2R": 200
+  },
+  "target": "TabNet conditional probability for the predicted attack type; identity link",
+  "background_rows": 12,
+  "lime_background_rows": null,
+  "lime_samples": null,
+  "groups": 41,
+  "top_k": 5,
+  "requested_kernel_masks": [
+    256
+  ],
+  "kernel_seeds": [
+    42
+  ],
+  "kernel_l1_reg": "num_features(12)",
+  "tabnet_artifacts_sha256": {
+    "model.zip": "103dfcfebd1e04040a71b27493050175ba37166d012386458f8689ea92254bfe",
+    "model.json": "cbb2e028c6eaa28fcd921cd92ae5498718e3735f6265d9168e13c873c7197741",
+    "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+  },
+  "shap_version": "0.50.0",
+  "bundle_manifest_sha256": "849af497d53aeb723f9445c88405dedfbd9f5c4384e94dc5dd2b076039651a7f",
+  "source_artifact_sha256": {
+    "stage2_kernelshap_audit.py": "422fd8ab526d53b9f1fc95757074d046a58023fbb155ea5f4a637f0848926257",
+    "e6_explanation_audit.py": "e45e9abd4ff1dd9cff43b7da284552dae93ef1adabd1271254b16f228da904ce",
+    "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+    "e3_matched_fpr.py": "8300d94b1b5744e98a78101a69b9b05d4b895aecdcc36558acf105734c063da6",
+    "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+    "nsl_core.py": "0fb9f8287418ac851a0d83c9a18cf8e1a0c33c53d62b752256f93a646f2d04a2",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c",
+    "colab_kernelshap_run.py": "3c170ded45c9575be43c5ce56eefa82894d38fc0d0c109e783bc46144935d6cd"
+  },
+  "prepared_data_sha256": {
+    "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed",
+    "X_train.pkl": "0aaa6273a1a55ed7b2cc554a90e572f2e2e60c5dc57bc978b845ce183758d144",
+    "Y_train.pkl": "34ae81f22cb9121c175dda2659b1200fab532089432c520d364c81dedd785d52",
+    "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+    "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd"
+  },
+  "lime_background_row_indices_sha256": null,
+  "kernel_background_row_indices_sha256": "e0eec3e0c4366e2cf657ca78af6fd093ca90a6301801d5da0f5620fde5e5eaa1",
+  "local_explainer_numerical_warning_counts": {},
+  "conditional_probability_baseline_by_predicted_class": {
+    "DoS": 0.9989401698112488,
+    "Probe": 0.0009519486470814796,
+    "R2L": 9.860893118407432e-05,
+    "U2R": 9.249636490478903e-06
+  },
+  "max_additivity_error": 6.661338147750939e-16,
+  "kernel_ms_by_requested_budget": {
+    "256": {
+      "n": 11392,
+      "mean": 85.52943502335377,
+      "p50": 79.0082419994178,
+      "p95": 118.18088559998611
+    }
+  },
+  "top_k_jaccard_128_vs_256": null,
+  "top_k_jaccard_seed_42_vs_43_at_256": null,
+  "top_k_jaccard_vs_masks": null,
+  "top_k_jaccard_vs_lime": null,
+  "stage2_kernelshap_mean_abs_by_predicted_class": {
+    "DoS": {
+      "support": 7136,
+      "top_features": [
+        {
+          "feature": "service",
+          "mean_abs": 0.1036480754756534
+        },
+        {
+          "feature": "count",
+          "mean_abs": 0.09535301592151843
+        },
+        {
+          "feature": "logged_in",
+          "mean_abs": 0.03178585018874069
+        },
+        {
+          "feature": "dst_host_same_src_port_rate",
+          "mean_abs": 0.030866947157931247
+        },
+        {
+          "feature": "dst_host_serror_rate",
+          "mean_abs": 0.016269492356767272
+        }
+      ]
+    },
+    "Probe": {
+      "support": 3231,
+      "top_features": [
+        {
+          "feature": "dst_host_diff_srv_rate",
+          "mean_abs": 0.2952458831623774
+        },
+        {
+          "feature": "diff_srv_rate",
+          "mean_abs": 0.18077185034259313
+        },
+        {
+          "feature": "count",
+          "mean_abs": 0.10056458622851297
+        },
+        {
+          "feature": "dst_host_same_src_port_rate",
+          "mean_abs": 0.07706028785454996
+        },
+        {
+          "feature": "dst_host_serror_rate",
+          "mean_abs": 0.058431664860694704
+        }
+      ]
+    },
+    "R2L": {
+      "support": 825,
+      "top_features": [
+        {
+          "feature": "service",
+          "mean_abs": 0.2042268804184892
+        },
+        {
+          "feature": "is_guest_login",
+          "mean_abs": 0.2023563117796329
+        },
+        {
+          "feature": "count",
+          "mean_abs": 0.19107887252784245
+        },
+        {
+          "feature": "logged_in",
+          "mean_abs": 0.12351632315430479
+        },
+        {
+          "feature": "flag",
+          "mean_abs": 0.04966085391339922
+        }
+      ]
+    },
+    "U2R": {
+      "support": 200,
+      "top_features": [
+        {
+          "feature": "service",
+          "mean_abs": 0.2985860518708861
+        },
+        {
+          "feature": "count",
+          "mean_abs": 0.1234429473367322
+        },
+        {
+          "feature": "dst_host_srv_count",
+          "mean_abs": 0.10821262043180653
+        },
+        {
+          "feature": "same_srv_rate",
+          "mean_abs": 0.054299713271207105
+        },
+        {
+          "feature": "logged_in",
+          "mean_abs": 0.047577801004558225
+        }
+      ]
+    }
+  },
+  "lime_r2": null,
+  "limitations": [
+    "One locked 256-mask KernelSHAP seed is applied to every row routed by this seed's frozen Stage 1 gate.",
+    "Budget and explainer-seed stability are reported separately on the fixed stratified sample.",
+    "This census uses a previously evaluated test split and is not an independent holdout.",
+    "KernelSHAP coalitions preserve grouped one-hot exclusivity where groups exist, not all flow constraints.",
+    "Full coverage and additivity do not establish causal validity, explanation faithfulness, or SOC usefulness."
+  ],
+  "census_ranking_only": true,
+  "elapsed_seconds": 1088.897841811
+}
