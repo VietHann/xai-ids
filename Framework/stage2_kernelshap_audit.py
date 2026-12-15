@@ -60,6 +60,13 @@ def validate_fixed_rows(rows, y, scores, cutoff, class_names):
     return rows, support, digest
 
 
+def is_full_routed_census(rows, scores, cutoff):
+    scores = np.asarray(scores, dtype=float)
+    rows = np.asarray(rows, dtype=int)
+    return (scores.ndim == 1 and rows.ndim == 1 and np.isfinite(scores).all()
+            and np.array_equal(np.sort(rows), np.flatnonzero(scores >= cutoff)))
+
+
 def group_predictor(model, groups, columns, classes, target=None):
     if target is not None and not 0 <= target < classes:
         raise ValueError("Invalid TabNet class column")
@@ -106,6 +113,8 @@ def main():
                    help="Maximum routed test alerts sampled per true attack class (benign remains capped at 4)")
     p.add_argument("--row-indices-file", type=Path,
                    help="Optional JSON list of fixed test row indices shared across model seeds")
+    p.add_argument("--census-ranking", action="store_true",
+                   help="Run one locked 256-mask/seed-42 KernelSHAP ranking per row in a complete routed census")
     a = p.parse_args()
     if a.attacks_per_true_class < 1:
         p.error("--attacks-per-true-class must be positive")
@@ -137,6 +146,9 @@ def main():
             p.error(str(exc))
     else:
         rows, support = choose_rows(y, scores, cutoff, names, normal, rng, a.attacks_per_true_class)
+    full_routed_census = a.row_indices_file is not None and is_full_routed_census(rows, scores, cutoff)
+    if a.census_ranking and not full_routed_census:
+        p.error("--census-ranking requires every row routed by the frozen Stage 1 gate")
     if not support[names[normal]]["sampled"] or not any(support[c]["sampled"] for i,c in enumerate(names) if i != normal):
         raise ValueError("Pilot needs detected attacks and benign false positives")
     x = test.iloc[rows]
@@ -162,9 +174,12 @@ def main():
                         "shap_version": shap.__version__, "pytorch_tabnet_version": version("pytorch-tabnet")})
     q = validated_probs(model.predict_proba(x), len(x), len(ids))
     targets = q.argmax(axis=1)
-    masks = np.asarray(model.explain_masks(x), dtype=float)
-    if masks.shape != x.shape or not np.isfinite(masks).all() or (masks < 0).any():
-        raise ValueError("Invalid TabNet masks")
+    if a.census_ranking:
+        masks = None
+    else:
+        masks = np.asarray(model.explain_masks(x), dtype=float)
+        if masks.shape != x.shape or not np.isfinite(masks).all() or (masks < 0).any():
+            raise ValueError("Invalid TabNet masks")
     groups = dataset_groups(a.dataset, meta, train)
     dim_names = ([cols[g[0]] if len(g) == 1 else PREFIXES[i].rstrip("_")
                   for i, g in enumerate(groups)] if a.dataset == DATASET
@@ -179,9 +194,10 @@ def main():
     predict = group_predictor(model, groups, cols, len(attacks))
     if not np.allclose(predict(compact), q, atol=1e-7, rtol=1e-6):
         raise ValueError("Grouping changed TabNet probabilities on original alerts")
-    lime = LimeTabularExplainer(true_bg, feature_names=dim_names, class_names=attacks,
+    lime = (None if a.census_ranking else LimeTabularExplainer(
+             true_bg, feature_names=dim_names, class_names=attacks,
              categorical_features=cat, categorical_names={i:["unknown", *[cols[k] for k in groups[i]]] for i in cat},
-             mode="classification", random_state=42)
+             mode="classification", random_state=42))
     expl = {int(k):shap.KernelExplainer(group_predictor(model,groups,cols,len(attacks),int(k)), bg, link="identity")
             for k in np.unique(targets)}
     errors = []
@@ -190,12 +206,25 @@ def main():
     budget_rank, random_seed_rank, mask_rank, lime_rank, lime_r2 = [], [], [], [], []
     global_abs_by_predicted_class = {name: np.zeros(len(groups), dtype=np.float64) for name in attacks}
     global_support_by_predicted_class = Counter()
+    run_started = perf_counter()
     for row_i, row in enumerate(compact):
+        if row_i == 0 or (row_i + 1) % 500 == 0 or row_i + 1 == len(compact):
+            print(json.dumps({"kernelshap_progress": row_i + 1, "of": len(compact), "model_seed": seed}),
+                  flush=True)
         label = int(targets[row_i])
         q0 = float(q[row_i, label])
         # CUDA may differ slightly by batch shape; check local accuracy against the exact
         # same grouped predictor and one-row batch that KernelExplainer evaluates at the anchor.
         target_score = float(predict(row.reshape(1, -1))[0, label])
+        if a.census_ranking:
+            values, error, elapsed_ms = kernel_values(
+                expl[label], row, target_score, BUDGETS[1], KERNEL_SEEDS[0])
+            errors.append(error)
+            latencies[str(BUDGETS[1])].append(elapsed_ms)
+            global_abs_by_predicted_class[attacks[label]] += np.abs(values)
+            global_support_by_predicted_class[attacks[label]] += 1
+            base_scores[attacks[label]] = float(expl[label].expected_value)
+            continue
         k1, e1, t1 = kernel_values(expl[label], row, target_score, BUDGETS[0], KERNEL_SEEDS[0])
         k2, e2, t2 = kernel_values(expl[label], row, target_score, BUDGETS[1], KERNEL_SEEDS[0])
         k3, e3, t3 = kernel_values(expl[label], row, target_score, BUDGETS[1], KERNEL_SEEDS[1])
@@ -216,19 +245,26 @@ def main():
             raise ValueError("LIME comparison did not target the predicted TabNet class")
         lime_rank.append(jaccard(hi,top_groups(np.abs(lime_weight(lx,label,len(groups))),TOP_K)))
         lime_r2.append(float(lx.score))
+    full_routed_census = a.row_indices_file is not None and is_full_routed_census(rows, scores, cutoff)
     report = {
         "dataset":expected_dataset, "dataset_id":a.dataset,
         "attack_class_names":attacks,
-        "scope":"class-stratified gate-routed test sample; offline Stage 2 only",
+        "scope":"full gate-routed test census; offline Stage 2 only" if full_routed_census
+                else "class-stratified gate-routed test sample; offline Stage 2 only",
         "model_seed":seed, "sample_seed":SAMPLE_SEED, "gate_threshold":cutoff, "alerts":len(rows),
         "inference_device":a.device, "requested_attacks_per_true_class":a.attacks_per_true_class,
-        "sample_selection":"fixed shared test-row indices" if fixed_sample_hash else "seeded true-class stratified routed test sample",
+        "sample_selection":("all rows routed by this seed's frozen Stage 1 gate" if full_routed_census
+                            else "fixed shared test-row indices" if fixed_sample_hash
+                            else "seeded true-class stratified routed test sample"),
         "shared_sample_indices_sha256":fixed_sample_hash,
         "runtime":runtime,
         "by_true_label":support, "by_predicted_attack_class":dict(Counter(attacks[j] for j in targets)),
         "target":"TabNet conditional probability for the predicted attack type; identity link",
-        "background_rows":len(bg), "lime_background_rows":len(true_bg), "lime_samples":500,
-        "groups":len(groups), "top_k":TOP_K, "requested_kernel_masks":list(BUDGETS), "kernel_seeds":list(KERNEL_SEEDS),
+        "background_rows":len(bg), "lime_background_rows":None if a.census_ranking else len(true_bg),
+        "lime_samples":None if a.census_ranking else 500,
+        "groups":len(groups), "top_k":TOP_K,
+        "requested_kernel_masks":[BUDGETS[1]] if a.census_ranking else list(BUDGETS),
+        "kernel_seeds":[KERNEL_SEEDS[0]] if a.census_ranking else list(KERNEL_SEEDS),
         "kernel_l1_reg":L1, "tabnet_artifacts_sha256":fingerprints, "shap_version":shap.__version__,
         "bundle_manifest_sha256":file_sha256(root / "bundle.json"),
         "source_artifact_sha256": {
@@ -242,15 +278,19 @@ def main():
             name:file_sha256(prepared / name)
             for name in ("meta.json", "X_train.pkl", "Y_train.pkl", "X_test.pkl", "Y_test.pkl")
         },
-        "lime_background_row_indices_sha256":hashlib.sha256(
+        "lime_background_row_indices_sha256":None if a.census_ranking else hashlib.sha256(
             np.asarray(background_indices, dtype="<i8").tobytes()).hexdigest(),
         "kernel_background_row_indices_sha256":hashlib.sha256(
             np.asarray(background_indices[:BACKGROUND], dtype="<i8").tobytes()).hexdigest(),
         "local_explainer_numerical_warning_counts":dict(NUMERICAL_WARNINGS),
         "conditional_probability_baseline_by_predicted_class":base_scores,
-        "max_additivity_error":max(errors), "kernel_ms_by_requested_budget":{k:stats(v) for k,v in latencies.items()},
-        "top_k_jaccard_128_vs_256":stats(budget_rank), "top_k_jaccard_seed_42_vs_43_at_256":stats(random_seed_rank),
-        "top_k_jaccard_vs_masks":stats(mask_rank), "top_k_jaccard_vs_lime":stats(lime_rank),
+        "max_additivity_error":max(errors),
+        "kernel_ms_by_requested_budget":({str(BUDGETS[1]):stats(latencies[str(BUDGETS[1])])}
+                                          if a.census_ranking else {k:stats(v) for k,v in latencies.items()}),
+        "top_k_jaccard_128_vs_256":None if a.census_ranking else stats(budget_rank),
+        "top_k_jaccard_seed_42_vs_43_at_256":None if a.census_ranking else stats(random_seed_rank),
+        "top_k_jaccard_vs_masks":None if a.census_ranking else stats(mask_rank),
+        "top_k_jaccard_vs_lime":None if a.census_ranking else stats(lime_rank),
         "stage2_kernelshap_mean_abs_by_predicted_class": {
             name: {"support":int(global_support_by_predicted_class[name]),
                   "top_features":[{"feature":dim_names[j],
@@ -259,12 +299,25 @@ def main():
                                    for j in np.argsort(-global_abs_by_predicted_class[name], kind="stable")[:TOP_K]]}
             for name in attacks if global_support_by_predicted_class[name]
         },
-        "lime_r2":stats(lime_r2),
+        "lime_r2":None if a.census_ranking else stats(lime_r2),
         "limitations":["One model seed and one train background; rankings are descriptive for the fixed class-stratified test sample.",
                        "Coalitions preserve grouped one-hot exclusivity where groups exist, not other feature relationships or real flows.",
                        "Additivity is a bookkeeping check, not evidence of causal validity or stable feature rankings.",
                        "No changes to model, gate, or online alert path."],
     }
+    if a.census_ranking:
+        report.update({
+            "scope": "full gate-routed test census; offline Stage 2 only",
+            "census_ranking_only": True,
+            "elapsed_seconds": perf_counter() - run_started,
+            "limitations": [
+                "One locked 256-mask KernelSHAP seed is applied to every row routed by this seed's frozen Stage 1 gate.",
+                "Budget and explainer-seed stability are reported separately on the fixed stratified sample.",
+                "This census uses a previously evaluated test split and is not an independent holdout.",
+                "KernelSHAP coalitions preserve grouped one-hot exclusivity where groups exist, not all flow constraints.",
+                "Full coverage and additivity do not establish causal validity, explanation faithfulness, or SOC usefulness.",
+            ],
+        })
     atomic_write(a.out, json.dumps(report,indent=2,allow_nan=False) + "\n")
     print(json.dumps(report))
 

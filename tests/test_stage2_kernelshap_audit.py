@@ -4,7 +4,8 @@ import sys
 import numpy as np
 import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Framework"))
-from stage2_kernelshap_audit import choose_rows, group_predictor, kernel_values, validate_fixed_rows
+from stage2_kernelshap_audit import (choose_rows, group_predictor, is_full_routed_census,
+                                     kernel_values, validate_fixed_rows)
 from e6_explanation_audit import dataset_groups
 
 
@@ -39,6 +40,13 @@ def test_fixed_indices_are_unique_in_range_and_pass_the_gate():
         validate_fixed_rows([0, 1], [0, 1], [.9, .1], .5, ["normal", "A"])
     with pytest.raises(ValueError, match="unique in-range"):
         validate_fixed_rows([0, 0], [0], [.9], .5, ["normal"])
+
+
+def test_full_census_requires_exactly_all_gate_routed_rows():
+    scores = np.array([.9, .1, .8, .7, .2])
+    assert is_full_routed_census([3, 0, 2], scores, .5)
+    assert not is_full_routed_census([0, 2], scores, .5)
+    assert not is_full_routed_census([0, 2, 4], scores, .5)
 
 
 def test_predictor_expands_whole_onehot_group_and_fixes_target_column():

@@ -5,7 +5,8 @@ import tarfile
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from colab_kernelshap_run import aggregate_seed_reports
+from colab_kernelshap_run import (aggregate_census_reports, aggregate_seed_reports,
+                                  census_receipt_matches)
 from package_colab_kernelshap import main as package_kernelshap_input
 
 
@@ -61,6 +62,46 @@ def test_aggregator_rejects_different_attack_class_schemas():
     second["attack_class_names"] = ["PortScan"]
     with pytest.raises(ValueError, match="attack class names"):
         aggregate_seed_reports([first, second])
+
+
+def census_report(seed, alerts):
+    value = report(seed, ["a", "b", "c", "d", "e"], support=alerts)
+    value.update({"sample_selection": "all rows routed by this seed's frozen Stage 1 gate",
+                  "alerts": alerts, "runtime": {"gpu_name": "T4"},
+                  "census_ranking_only": True, "elapsed_seconds": 10.0,
+                  "lime_background_row_indices_sha256": "c" * 64,
+                  "kernel_background_row_indices_sha256": "d" * 64})
+    return value
+
+
+def test_full_census_aggregation_keeps_per_seed_routes_separate():
+    reports = [census_report(seed, 100 + seed) for seed in range(42, 47)]
+    combined = aggregate_census_reports(reports)
+    assert combined["alerts_by_seed"]["42"] == 142
+    assert combined["alerts_by_seed"]["46"] == 146
+    assert "alert sets may differ between gates" in combined["aggregation"]
+    assert set(combined["top5_feature_ranking_by_predicted_class_and_seed"]) == {"42", "43", "44", "45", "46"}
+
+
+def test_full_census_aggregation_rejects_sampled_or_missing_seed_reports():
+    reports = [census_report(seed, 100) for seed in range(42, 47)]
+    reports[0]["sample_selection"] = "fixed shared test-row indices"
+    with pytest.raises(ValueError, match="complete non-empty routed"):
+        aggregate_census_reports(reports)
+    with pytest.raises(ValueError, match="every model seed"):
+        aggregate_census_reports(reports[:-1])
+
+
+def test_census_resume_receipt_checks_bundle_and_source_fingerprints():
+    value = {"model_seed": 42, "alerts": 100,
+             "sample_selection": "all rows routed by this seed's frozen Stage 1 gate",
+             "census_ranking_only": True,
+             "shared_sample_indices_sha256": "d" * 64,
+             "bundle_manifest_sha256": "a" * 64,
+             "source_artifact_sha256": {"stage2_kernelshap_audit.py": "b" * 64,
+                                        "colab_kernelshap_run.py": "c" * 64}}
+    assert census_receipt_matches(value, 42, 100, "d" * 64, "a" * 64, "b" * 64, "c" * 64)
+    assert not census_receipt_matches(value, 42, 100, "e" * 64, "a" * 64, "b" * 64, "c" * 64)
 
 
 def test_input_packager_includes_source_and_five_requested_bundles(tmp_path, monkeypatch):

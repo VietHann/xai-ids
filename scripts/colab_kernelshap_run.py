@@ -1,5 +1,6 @@
 """Run the locked NSL-KDD Stage 2 KernelSHAP audit on a Colab GPU VM."""
 import json
+import hashlib
 from itertools import combinations
 import os
 import runpy
@@ -70,6 +71,61 @@ def aggregate_seed_reports(reports):
     }
 
 
+def aggregate_census_reports(reports):
+    if len(reports) != len(SEEDS) or sorted(r.get("model_seed") for r in reports) != list(SEEDS):
+        raise ValueError("Full census requires one receipt for every model seed 42–46")
+    datasets = {r.get("dataset_id") for r in reports}
+    if len(datasets) != 1 or any(r.get("sample_selection") != "all rows routed by this seed's frozen Stage 1 gate"
+                                  or not r.get("alerts", 0) or not r.get("census_ranking_only")
+                                  for r in reports):
+        raise ValueError("Census receipts must cover each seed's complete non-empty routed test set")
+    kernel_backgrounds = {r.get("kernel_background_row_indices_sha256") for r in reports}
+    if len(kernel_backgrounds) != 1 or None in kernel_backgrounds:
+        raise ValueError("Full-census seeds must use the same KernelSHAP train-background row indices")
+    return {
+        "schema_version": 1,
+        "dataset": reports[0]["dataset"],
+        "dataset_id": reports[0]["dataset_id"],
+        "scope": "Full per-seed census of test rows routed by each frozen Stage 1 gate; offline Stage 2 only",
+        "aggregation": "Per-seed reports use each model's own full routed alert set; alert sets may differ between gates, so rankings are reported per seed without pooling rows.",
+        "model_seeds": list(SEEDS),
+        "alerts_by_seed": {str(r["model_seed"]): r["alerts"] for r in reports},
+        "routed_true_label_support_by_seed": {str(r["model_seed"]): r["by_true_label"] for r in reports},
+        "predicted_attack_support_by_seed": {str(r["model_seed"]): r["by_predicted_attack_class"] for r in reports},
+        "top5_feature_ranking_by_predicted_class_and_seed": {
+            str(r["model_seed"]): r["stage2_kernelshap_mean_abs_by_predicted_class"] for r in reports},
+        "max_additivity_error_by_seed": {str(r["model_seed"]): r["max_additivity_error"] for r in reports},
+        "runtime_by_seed": {str(r["model_seed"]): r["runtime"] for r in reports},
+        "elapsed_seconds_by_seed": {str(r["model_seed"]): r["elapsed_seconds"] for r in reports},
+        "reports": [f"stage2-kernelshap-{reports[0]['dataset_id']}-census-seed{r['model_seed']}.json" for r in reports],
+        "limitations": [
+            "Each seed explains all test rows routed by its own frozen Stage 1 gate; row sets can differ by seed.",
+            "This is a full census of routed alerts on previously used test splits, not a new independent holdout.",
+            "KernelSHAP groups one-hot fields where applicable but does not preserve all network-flow dependencies.",
+            "Additivity and full coverage do not establish causal validity, explanation faithfulness, or SOC usefulness.",
+        ],
+    }
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def census_receipt_matches(report, seed, alert_count, row_hash, bundle_hash, audit_hash, runner_hash):
+    sources = report.get("source_artifact_sha256", {})
+    return (report.get("model_seed") == seed and report.get("alerts") == alert_count
+            and report.get("shared_sample_indices_sha256") == row_hash
+            and report.get("census_ranking_only") is True
+            and report.get("sample_selection") == "all rows routed by this seed's frozen Stage 1 gate"
+            and report.get("bundle_manifest_sha256") == bundle_hash
+            and sources.get("stage2_kernelshap_audit.py") == audit_hash
+            and sources.get("colab_kernelshap_run.py") == runner_hash)
+
+
 def main():
     if not ARCHIVE.is_file():
         raise SystemExit(f"Missing uploaded input archive: {ARCHIVE}")
@@ -114,47 +170,90 @@ def main():
     _, _, _, _, _, y = load_artifacts(ref_paths["prepared"])
     cutoff = json.loads((ref_paths["stage1"] / "threshold.json").read_text())["threshold"]
     scores = np.load(ref_paths["stage1"] / "p_attack_test.npy", allow_pickle=False)
-    common_route = scores >= float(cutoff)
-    for seed in SEEDS[1:]:
-        bundle = ROOT / ".local" / "runs" / f"{prefix}-seed{seed}"
-        current_seed = verify_bundle(bundle, dataset)
-        current = paths(bundle, current_seed, dataset)
-        verify_score_manifest(current["prepared"], current["stage1"])
-        _, _, _, _, _, current_y = load_artifacts(current["prepared"])
-        current_names, current_normal = load_dataset_meta(current["prepared"])
-        current_meta = json.loads((current["prepared"] / "meta.json").read_text())
+    census = os.environ.get("XAI_KERNELSHAP_CENSUS", "0").strip().lower() in {"1", "true", "yes"}
+    if census:
+        rows_by_seed = {}
         reference_meta = json.loads((ref_paths["prepared"] / "meta.json").read_text())
-        if (not np.array_equal(current_y, y) or current_names != names or current_normal != normal
-                or current_meta["feature_names"] != reference_meta["feature_names"]):
-            raise ValueError("Model-seed bundles do not share the same prepared split/schema")
-        current_cutoff = json.loads((current["stage1"] / "threshold.json").read_text())["threshold"]
-        current_scores = np.load(current["stage1"] / "p_attack_test.npy", allow_pickle=False)
-        common_route &= current_scores >= float(current_cutoff)
-    rows, support = choose_rows(y, common_route.astype(float), .5, names, normal, np.random.default_rng(101), 25)
-    if not support[names[normal]]["sampled"] or not all(support[name]["sampled"] for i, name in enumerate(names) if i != normal):
-        raise ValueError("Fixed sample must contain benign false positives and every attack class")
-    indices_file = ROOT / "shared-test-row-indices.json"
-    indices_file.write_text(json.dumps(rows) + "\n")
+        for seed in SEEDS:
+            bundle = ROOT / ".local" / "runs" / f"{prefix}-seed{seed}"
+            current_seed = verify_bundle(bundle, dataset)
+            current = paths(bundle, current_seed, dataset)
+            verify_score_manifest(current["prepared"], current["stage1"])
+            _, _, _, _, _, current_y = load_artifacts(current["prepared"])
+            current_names, current_normal = load_dataset_meta(current["prepared"])
+            current_meta = json.loads((current["prepared"] / "meta.json").read_text())
+            if (not np.array_equal(current_y, y) or current_names != names or current_normal != normal
+                    or current_meta["feature_names"] != reference_meta["feature_names"]):
+                raise ValueError("Model-seed bundles do not share the same prepared split/schema")
+            current_cutoff = float(json.loads((current["stage1"] / "threshold.json").read_text())["threshold"])
+            current_scores = np.load(current["stage1"] / "p_attack_test.npy", allow_pickle=False)
+            routed_rows = np.flatnonzero(current_scores >= current_cutoff).tolist()
+            if not routed_rows:
+                raise ValueError(f"Seed {seed} gate routed no test alerts")
+            rows_by_seed[seed] = (bundle, current, routed_rows)
+    else:
+        common_route = scores >= float(cutoff)
+        for seed in SEEDS[1:]:
+            bundle = ROOT / ".local" / "runs" / f"{prefix}-seed{seed}"
+            current_seed = verify_bundle(bundle, dataset)
+            current = paths(bundle, current_seed, dataset)
+            verify_score_manifest(current["prepared"], current["stage1"])
+            _, _, _, _, _, current_y = load_artifacts(current["prepared"])
+            current_names, current_normal = load_dataset_meta(current["prepared"])
+            current_meta = json.loads((current["prepared"] / "meta.json").read_text())
+            reference_meta = json.loads((ref_paths["prepared"] / "meta.json").read_text())
+            if (not np.array_equal(current_y, y) or current_names != names or current_normal != normal
+                    or current_meta["feature_names"] != reference_meta["feature_names"]):
+                raise ValueError("Model-seed bundles do not share the same prepared split/schema")
+            current_cutoff = json.loads((current["stage1"] / "threshold.json").read_text())["threshold"]
+            current_scores = np.load(current["stage1"] / "p_attack_test.npy", allow_pickle=False)
+            common_route &= current_scores >= float(current_cutoff)
+        rows, support = choose_rows(y, common_route.astype(float), .5, names, normal, np.random.default_rng(101), 25)
+        if not support[names[normal]]["sampled"] or not all(support[name]["sampled"] for i, name in enumerate(names) if i != normal):
+            raise ValueError("Fixed sample must contain benign false positives and every attack class")
+        indices_file = ROOT / "shared-test-row-indices.json"
+        indices_file.write_text(json.dumps(rows) + "\n")
 
     script = ROOT / "Framework" / "stage2_kernelshap_audit.py"
     reports = []
     for seed in SEEDS:
-        bundle = ROOT / ".local" / "runs" / f"{prefix}-seed{seed}"
-        output = ROOT / f"stage2-kernelshap-{dataset}-stratified-seed{seed}.json"
+        if census:
+            bundle, current, rows = rows_by_seed[seed]
+            indices_file = ROOT / f"census-row-indices-seed{seed}.json"
+            indices_file.write_text(json.dumps(rows) + "\n")
+            output = ROOT / f"stage2-kernelshap-{dataset}-census-seed{seed}.json"
+            if output.is_file():
+                prior = json.loads(output.read_text())
+                expected = (sha256(bundle / "bundle.json"),
+                            sha256(ROOT / "Framework" / "stage2_kernelshap_audit.py"),
+                            sha256(ROOT / "scripts" / "colab_kernelshap_run.py"))
+                row_hash = hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()
+                if census_receipt_matches(prior, seed, len(rows), row_hash, *expected):
+                    reports.append(prior)
+                    print(json.dumps({"seed": seed, "status": "verified receipt reused", "alerts": len(rows)}), flush=True)
+                    continue
+                raise ValueError(f"Existing census receipt for seed {seed} does not match current gate/bundle")
+        else:
+            bundle = ROOT / ".local" / "runs" / f"{prefix}-seed{seed}"
+            output = ROOT / f"stage2-kernelshap-{dataset}-stratified-seed{seed}.json"
         sys.argv = [str(script), "--bundle", str(bundle), "--out", str(output),
                     "--dataset", dataset, "--device", "cuda", "--attacks-per-true-class", "25",
                     "--row-indices-file", str(indices_file)]
+        if census:
+            sys.argv.append("--census-ranking")
         runpy.run_path(script, run_name="__main__")
         reports.append(json.loads(output.read_text()))
+        print(json.dumps({"seed": seed, "status": "complete", "alerts": reports[-1]["alerts"]}), flush=True)
         import gc, torch
         gc.collect()
         torch.cuda.empty_cache()
-    summary_path = ROOT / f"stage2-kernelshap-{dataset}-stratified-multiseed.json"
-    summary_path.write_text(json.dumps(aggregate_seed_reports(reports), indent=2) + "\n")
+    summary_path = ROOT / f"stage2-kernelshap-{dataset}-{'census' if census else 'stratified'}-multiseed.json"
+    aggregate = aggregate_census_reports(reports) if census else aggregate_seed_reports(reports)
+    summary_path.write_text(json.dumps(aggregate, indent=2) + "\n")
     print(json.dumps({"output": str(summary_path), "model_seeds": SEEDS,
-                      "alerts_per_seed": reports[0]["alerts"],
-                      "shared_rows_sha256": reports[0]["shared_sample_indices_sha256"],
-                      "runtime": reports[0]["runtime"]}))
+                      "alerts_per_seed": (aggregate["alerts_by_seed"] if census else reports[0]["alerts"]),
+                      "shared_rows_sha256": None if census else reports[0]["shared_sample_indices_sha256"],
+                      "runtime_by_seed": aggregate.get("runtime_by_seed") if census else reports[0]["runtime"]}))
 
 
 if __name__ == "__main__":
