@@ -1,0 +1,59 @@
+{
+  "scope": "SIMARGL2021 public-LABEL part4 distinct feature/label representatives; performance only",
+  "labels_used": false,
+  "rows": 249293,
+  "source_archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40",
+  "cache_member_sha256": "e643cac8e1962c5c37cd6a919c62c8eeaf08260a889da1b15fdbc9f59a1794d5",
+  "bundle_model_sha256": "8b4c690b30bd99fa369b4e0f534a45fd5e2b13014eb43b6e93c48596879128e6",
+  "benchmark_script_sha256": "c933abeb6c575aa54a2c9fbd7a1bf6b220c773e0227302d4c9eccd412c7229c5",
+  "core_code_sha256": "4c2d19165c27c07c1ee3f67af56a0e8aa147c6b112d72ce2849b602fe9a36e11",
+  "runtime": {
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "thread_limit_env": {
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2"
+    },
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.5.2",
+      "lightgbm": "4.7.0",
+      "joblib": "1.5.3",
+      "shap": "0.46.0"
+    }
+  },
+  "threshold_fixed_from_validation": 0.003195979440720362,
+  "routed_alerts_from_performance_input": 6441,
+  "score_including_transform": {
+    "runs": 5,
+    "p50_seconds": 0.37442642499999934,
+    "p95_seconds": 0.4187901875999998,
+    "rows_per_second_at_p50": 665799.6961619374
+  },
+  "tree_shap_explained_alerts_per_call": 2,
+  "tree_shap_with_explainer_construction": {
+    "runs": 5,
+    "p50_seconds": 0.0709681410000016,
+    "p95_seconds": 0.10856939639999971,
+    "rows_per_second_at_p50": 28.181659711221055
+  },
+  "max_tree_shap_additivity_error": 6.661338147750939e-15,
+  "full_cli": {
+    "max_explained": 2,
+    "wall_seconds": 8.030256752,
+    "score_call_ms": 318.95376499999986,
+    "rows_per_second_end_to_end": 31044.212868774288,
+    "alerts": 6441,
+    "explained": 2,
+    "json_bytes": 61196617,
+    "html_bytes": 25036134
+  },
+  "limitations": [
+    "The benchmark input consists of distinct vector/label representatives, not row-frequency-weighted traffic.",
+    "Part4 is an already-used research split; this is not a fresh quality evaluation.",
+    "The timed CSV is a public benchmark feature table, not live packet capture or a declared SOC workload.",
+    "Results are descriptive CPU runtime measurements, not a production SLA or capacity guarantee."
+  ]
+}

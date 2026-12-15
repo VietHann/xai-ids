@@ -110,7 +110,7 @@ phần pilot này ban đầu chưa có KernelSHAP toàn test và ghi nhận **11
 đạt tại thời điểm chạy pilot**. Sau đó, full census 5 seed đã chạy cho cả
 NSL/CICIDS; xem [báo cáo census và artifacts có hash](e5-kernelshap-census.md).
 Test suite tại thời điểm census có 252 passed, 4 warnings ([receipt](results/test-suite-20261215-kernelshap.md));
-suite mới nhất sau Core SIMARGL có **256 passed, 5 warnings**
+suite mới nhất sau Core SIMARGL và benchmark có **261 passed, 5 warnings**
 ([receipt](results/test-suite-20261215-simargl-core.md)).
 
 ```sh

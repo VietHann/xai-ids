@@ -72,9 +72,44 @@ hoặc vector raw.
 chạy hai feature row thật từ archive qua detect→TreeSHAP→JSON/HTML; cả hai được
 route thành alert trong smoke sample, SHAP raw-margin additivity error lớn nhất
 `4,44×10⁻¹⁵`. Đây chỉ là kiểm đường code, không phải benchmark hiệu năng hay
-ước lượng precision. Unit/integration tests riêng của adapter: **8 passed**;
-full suite sau khi thêm adapter đạt **256 passed, 5 warnings, 43,37 giây**
+ước lượng precision. Core, benchmark summary và forward-stage targeted tests:
+**13 passed**; full suite mới nhất đạt **261 passed, 5 warnings, 49,14 giây**
 ([receipt](results/test-suite-20261215-simargl-core.md)).
+
+## Benchmark Core trên batch feature công khai
+
+Runner `scripts/benchmark_simargl_core.py` lấy part 4 từ cache có receipt,
+bỏ nhãn và multiplicity khỏi input, rồi đo năm lần transform+score trên
+249.293 vector/label representatives. Docker Core giới hạn 2 thread; Python
+3.12, cùng bundle seed 42. Ngưỡng được giữ cố định từ validation.
+
+| Phép đo | Kết quả |
+|---|---:|
+| Transform + scoring, 249.293 hàng, p50 / p95 qua 5 lượt | 0,374 / 0,419 giây |
+| Throughput score tại p50 | ~665.800 hàng/giây |
+| TreeSHAP gồm khởi tạo explainer, 2 alert, p50 / p95 qua 5 lượt | 0,071 / 0,109 giây |
+| Full CLI: đọc CSV, score, giải thích tối đa 2 alert, JSON + HTML | 8,03 giây; ~31.044 hàng/giây end-to-end |
+| Output full CLI | JSON 61,2 MB; HTML 25,0 MB |
+
+Full CLI dự đoán 6.441 alert trong batch; chỉ **2** được giải thích theo cap,
+không phải census XAI. Additivity TreeSHAP tối đa `6,66×10⁻¹⁵`. Đây là đo runtime
+trên CPU Docker với feature rows benchmark, không đọc nhãn để đánh giá, không
+phải traffic replay, SOC workload hay SLA. Part 4 đã được dùng trong nghiên
+cứu và các vector là đại diện theo cặp feature/label, không cân theo tần suất
+dòng nguồn. Bảng/hash đầy đủ ở
+[benchmark JSON](results/simargl-core-public-perf-seed42.json); input, full
+JSON/HTML row-level ở `.local/runs/simargl-core-perf-full-cli/` và không commit.
+
+Chạy lại khi đã có bundle và cache part4:
+
+```sh
+XAI_THREADS=2 scripts/local.sh run python scripts/benchmark_simargl_core.py \
+  --bundle /work/simargl-core-public-lbl-result/simargl-core-bundle \
+  --cache-dir /work/simargl-core-verified-cache-v2 \
+  --work-dir /work/simargl-core-perf-full-cli \
+  --out /work/simargl-core-perf-full-cli/benchmark.json \
+  --runs 5 --max-explained 2
+```
 
 **Ranh giới bằng chứng:** đây là một model demo/core đã chạy được trên public
 SIMARGL2021 và giúp lấp khoảng trống Core dataset đã ghi trước đó. Nó không làm

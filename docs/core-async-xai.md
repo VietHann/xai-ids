@@ -72,7 +72,7 @@ input demo đã có:
   hay bằng chứng tăng throughput. Thời gian Docker startup và máy chủ không
   được tách riêng.
 - Input CSV sai schema tạo receipt `failed`; job không bị treo ở `running`.
-- Suite tại lượt benchmark ngày 14/12: **227 passed**, 4 warning SciPy/TabNet, 42,30 giây. Full suite ngày 15/12 đạt **238 passed, 4 warnings** trong 62,12 giây ([receipt lịch sử](results/test-suite-20261215.md)); sau census runner/report đạt **252 passed** ([receipt](results/test-suite-20261215-kernelshap.md)); sau adapter Core SIMARGL đạt **256 passed, 5 warnings** ([receipt mới nhất](results/test-suite-20261215-simargl-core.md)).
+- Suite tại lượt benchmark ngày 14/12: **227 passed**, 4 warning SciPy/TabNet, 42,30 giây. Full suite ngày 15/12 đạt **238 passed, 4 warnings** trong 62,12 giây ([receipt lịch sử](results/test-suite-20261215.md)); sau census runner/report đạt **252 passed** ([receipt](results/test-suite-20261215-kernelshap.md)); sau adapter và benchmark Core SIMARGL đạt **261 passed, 5 warnings** ([receipt mới nhất](results/test-suite-20261215-simargl-core.md)).
   Các lượt này dùng CPU. CUDA không khả dụng trong image Core local.
 
 Receipt, input demo mở rộng và report từng dòng nằm ở
