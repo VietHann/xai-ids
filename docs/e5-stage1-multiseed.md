@@ -23,7 +23,7 @@ Global mean absolute SHAP được tính trong nhóm alert qua gate theo lớp t
 |---|---|
 | [NSL-KDD aggregate JSON](results/e5-stage1-multiseed-nsl.json) | 5 seed, support/coverage, metric mean/SD, attribution toàn bộ feature theo lớp, hash manifest |
 | [CICIDS-2017 aggregate JSON](results/e5-stage1-multiseed-cicids.json) | 5 seed, support/coverage, metric mean/SD, attribution toàn bộ feature theo lớp, hash manifest |
-| [Runner](../Framework/e5_stage1_multiseed.py) | Parity check E1, TreeSHAP census, row-level JSONL gzip, HTML ví dụ, resume theo seed |
+| [Runner](../Framework/e5_stage1_multiseed.py) | E1 parity, TreeSHAP + Stage 1 LIME, JSONL gzip/HTML; có thể chạy từng seed trong cùng manifest và resume seed đã hoàn tất |
 
 Mỗi alert có JSONL gzip và HTML ví dụ chỉ trong `.local/runs/e5-nsl-stage1-multiseed` và `.local/runs/e5-cicids-stage1-multiseed`; không đưa dữ liệu theo dòng lên Git. E1 seed receipts tái lập đã lưu ở `.local/runs/e1-xai-stage1-nsl` và `.local/runs/e1-xai-stage1-cicids`. Runner xác minh receipt, SHA từng prepared file, coverage toàn test và TreeSHAP additivity trước khi viết summary.
 

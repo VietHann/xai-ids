@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Framework"))
-from e5_stage1_lime import Stage1LimeExplainer  # noqa: E402
+from e5_stage1_lime import Stage1LimeExplainer, select_execution_seeds  # noqa: E402
 from e5_stage1_multiseed import distribution  # noqa: E402
 
 
@@ -72,3 +72,12 @@ def test_stage1_lime_rejects_prediction_mismatch():
 def test_distribution_handles_no_routed_alerts_and_valid_values():
     assert distribution([]) == {"count": 0, "mean": None, "p50": None, "p95": None}
     assert distribution([1.0, 2.0, 3.0])["p50"] == 2.0
+
+
+def test_seed_subset_preserves_full_manifest_scope():
+    assert select_execution_seeds([42, 43, 44, 45, 46], [43]) == [43]
+    assert select_execution_seeds([42, 43]) == [42, 43]
+    with pytest.raises(ValueError, match="subset"):
+        select_execution_seeds([42, 43], [44])
+    with pytest.raises(ValueError, match="subset"):
+        select_execution_seeds([42, 43], [42, 42])

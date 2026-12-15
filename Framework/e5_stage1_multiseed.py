@@ -16,7 +16,7 @@ import numpy as np
 from All_models import build_and_train_model, load_artifacts, load_dataset_meta
 from e1_stage1_bench import attack_metrics, report_metrics, scores
 from e5_explain_alerts import shap_margin_parts, top_weights
-from e5_stage1_lime import Stage1LimeExplainer
+from e5_stage1_lime import Stage1LimeExplainer, select_execution_seeds
 from threshold_audit import file_sha256, select_threshold
 
 DATASETS = {"nsl-kdd": "NSL-KDD", "cicids-2017": "CICIDS-2017"}
@@ -338,6 +338,8 @@ def main():
                    help="E1 result root with <dataset>/lgbm/seed{42..46}.json receipts")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44, 45, 46])
+    p.add_argument("--execute-seeds", type=int, nargs="+", default=None,
+                   help="Run a subset while keeping the full --seeds list in the manifest")
     p.add_argument("--max-fpr", type=float, default=0.01)
     p.add_argument("--max-epochs", type=int, default=30)
     p.add_argument("--patience", type=int, default=5)
@@ -352,6 +354,10 @@ def main():
                    args.threads, args.max_epochs, args.patience) < 1
             or not 0 <= args.max_fpr <= 1):
         p.error("Invalid seed, threshold, batch or resource limit")
+    try:
+        execute_seeds = select_execution_seeds(args.seeds, args.execute_seeds)
+    except ValueError as error:
+        p.error(str(error))
     data, e1, out = args.data_dir.resolve(), args.e1_results.resolve(), args.out.resolve()
     meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
     if meta.get("dataset") != DATASETS[args.dataset] or meta.get("oversample") != "none":
@@ -405,8 +411,23 @@ def main():
         except BlockingIOError:
             p.error("Another E5 census is using this output directory")
         with threadpool_limits(limits=args.threads):
-            results = [run_seed(args, seed, data, names, normal, arrays, out,
-                                expected[seed], manifest_hash) for seed in args.seeds]
+            results = []
+            for seed in args.seeds:
+                seed_dir = out / f"seed{seed}"
+                complete = (seed_dir / "summary.json").is_file() and (seed_dir / "alerts.jsonl.gz").is_file()
+                if complete or seed in execute_seeds:
+                    results.append(run_seed(args, seed, data, names, normal, arrays, out,
+                                            expected[seed], manifest_hash))
+    if len(results) != len(args.seeds):
+        completed = [r["seed"] for r in results]
+        pending = [seed for seed in args.seeds if seed not in completed]
+        write_json(out / "progress.json", {"manifest_sha256": manifest_hash,
+                                            "configured_seeds": args.seeds,
+                                            "completed_seeds": completed,
+                                            "pending_seeds": pending})
+        print(json.dumps({"completed_seeds": completed, "pending_seeds": pending,
+                          "progress": str(out / "progress.json")}, indent=2), flush=True)
+        return
     summary = aggregate(results, names)
     summary["manifest_sha256"] = manifest_hash
     write_json(out / "summary.json", summary)

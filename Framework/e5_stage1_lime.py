@@ -8,6 +8,17 @@ from e3_matched_fpr import validated_probs
 from e6_explanation_audit import PREFIXES, compact_rows, dataset_groups, expand_rows, lime_weight
 
 
+def select_execution_seeds(configured, requested=None):
+    """Validate a per-invocation seed subset without changing manifest scope."""
+    configured = list(configured)
+    selected = configured if requested is None else list(requested)
+    if (not configured or len(set(configured)) != len(configured)
+            or not selected or len(set(selected)) != len(selected)
+            or not set(selected).issubset(configured)):
+        raise ValueError("Execution seeds must be a nonempty, unique subset of configured seeds")
+    return selected
+
+
 class Stage1LimeExplainer:
     """Explain P(Attack) with grouped categorical inputs and real train background."""
 
