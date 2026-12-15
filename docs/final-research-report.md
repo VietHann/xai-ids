@@ -47,7 +47,7 @@ Core chạy từ dữ liệu nguồn cho NSL/CICIDS, đóng gói transform/model
 - E6 hiện có real-neighbor fidelity và donor replacement stress test. Chẩn đoán proximity một seed cho thấy hybrid top-k vượt P95 local validation 40,8–51,9% ở NSL và 11,0–16,6% ở CICIDS; so sánh này chỉ là proxy khoảng cách, không xác nhận flow hợp lệ. Chưa có deletion/perturbation bảo toàn đầy đủ ràng buộc flow. Chưa có đánh giá chuyên gia SOC; [protocol/packet mù 13 case](e6-soc-review-protocol.md) và hai phiếu độc lập đã chuẩn bị, chưa có rating. Stage 2 SIMARGL nằm ngoài thiết kế gốc, nơi SIMARGL chỉ dùng cho Stage 1 và alert explanations.
 - Chưa có tích hợp live, throughput trên traffic thực, hoặc SLA nghiệm thu.
 - SIMARGL public-LABEL có curation dựa trên nhãn toàn archive trước split; metric unweighted trên vector duy nhất. Không gộp kết quả này với sensor SIMARGL2022 `ALERT`.
-- Test phần mềm là bằng chứng của code, không phải chất lượng mô hình. Full suite ngày 15/12/2026 đạt **235 passed, 4 warnings trong 39,06 giây** ([run receipt](results/test-suite-20261215.md)); kết quả nghiên cứu phải được đọc từ bảng/receipt tương ứng.
+- Test phần mềm là bằng chứng của code, không phải chất lượng mô hình. Full suite ngày 15/12/2026 đạt **238 passed, 4 warnings trong 62,12 giây** ([run receipt](results/test-suite-20261215.md)); kết quả nghiên cứu phải được đọc từ bảng/receipt tương ứng.
 
 ## Kết luận và điều kiện nghiệm thu
 
