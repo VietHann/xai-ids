@@ -92,3 +92,18 @@ tổng hợp qua seed.
    chạy tối đa một tiến trình train, giới hạn 2 luồng trên VM khoảng 7,8
    GiB, đo riêng KNN và SVM trước khi ước lượng thời gian 35 lượt. Giới
    hạn số dòng chỉ dùng khi đo thử và ghi riêng khỏi ma trận đầy đủ.
+
+## Kết quả holdout theo ngày
+
+Ma trận SIMARGL2022 v1 hoàn tất **35/35 lượt** (7 baseline × seed 42–46)
+ngày 15/12/2026 trên Colab T4. Split giữ 15–18/03 cho train, 19/03 cho
+validation, 20/03 cho test; không giới hạn dòng. Sau loại vector lặp giữa
+capture, validation có 165.238 Normal, 0 DoS, 15 Port Scanning; test có
+68.683 Normal, 0 DoS, 14 Port Scanning. Báo cáo FPR, FNR, AP, thời gian,
+per-class support và artifact từng seed ở [kết quả E1 riêng](simargl2022-e1-capture-day.md).
+
+KNN bắt được cả 14 Port Scanning với FPR 0,098% nhưng inference hết test
+mất trung bình 627 giây. LightGBM và Random Forest cũng bắt được 14/14,
+với FPR test lần lượt 1,378% và 1,431%. Không có DoS để đánh giá; 14 mẫu
+Port Scanning không đủ để khẳng định hiệu quả chuyển capture. Ma trận này
+không thay đổi mẫu số E1 SIMARGL2021 public-LABEL.

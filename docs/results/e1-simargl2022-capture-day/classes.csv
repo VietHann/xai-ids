@@ -1,0 +1,29 @@
+dataset,model,split,attack_class,support,seed_count,seeds,fn_mean,fn_sd,fnr_mean,fnr_sd,recall_mean,recall_sd
+simargl2022,ada,validation,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,ada,validation,Port Scanning,15,5,42 43 44 45 46,15,0.0,1.0,0.0,0.0,0.0
+simargl2022,ada,test,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,ada,test,Port Scanning,14,5,42 43 44 45 46,14,0.0,1.0,0.0,0.0,0.0
+simargl2022,dnn,validation,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,dnn,validation,Port Scanning,15,5,42 43 44 45 46,7.6,1.51657508881031,0.5066666666666666,0.10110500592068734,0.49333333333333335,0.10110500592068732
+simargl2022,dnn,test,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,dnn,test,Port Scanning,14,5,42 43 44 45 46,6.4,2.073644135332772,0.45714285714285713,0.14811743823805515,0.5428571428571428,0.14811743823805515
+simargl2022,knn,validation,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,knn,validation,Port Scanning,15,5,42 43 44 45 46,1,0.0,0.06666666666666667,0.0,0.9333333333333333,0.0
+simargl2022,knn,test,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,knn,test,Port Scanning,14,5,42 43 44 45 46,0,0.0,0.0,0.0,1.0,0.0
+simargl2022,lgbm,validation,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,lgbm,validation,Port Scanning,15,5,42 43 44 45 46,0,0.0,0.0,0.0,1.0,0.0
+simargl2022,lgbm,test,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,lgbm,test,Port Scanning,14,5,42 43 44 45 46,0,0.0,0.0,0.0,1.0,0.0
+simargl2022,mlp,validation,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,mlp,validation,Port Scanning,15,5,42 43 44 45 46,11.6,4.09878030638384,0.7733333333333333,0.2732520204255893,0.22666666666666666,0.27325202042558927
+simargl2022,mlp,test,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,mlp,test,Port Scanning,14,5,42 43 44 45 46,9.6,4.61519230368573,0.6857142857142857,0.32965659312040935,0.3142857142857143,0.3296565931204093
+simargl2022,rf,validation,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,rf,validation,Port Scanning,15,5,42 43 44 45 46,0,0.0,0.0,0.0,1.0,0.0
+simargl2022,rf,test,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,rf,test,Port Scanning,14,5,42 43 44 45 46,0,0.0,0.0,0.0,1.0,0.0
+simargl2022,svm,validation,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,svm,validation,Port Scanning,15,5,42 43 44 45 46,9,0.0,0.6,0.0,0.4,0.0
+simargl2022,svm,test,Denial of Service,0,5,42 43 44 45 46,0,0.0,,,,
+simargl2022,svm,test,Port Scanning,14,5,42 43 44 45 46,7,0.0,0.5,0.0,0.5,0.0

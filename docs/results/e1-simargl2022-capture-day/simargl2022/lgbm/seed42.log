@@ -1,0 +1,4 @@
+Dataset: SIMARGL2022 | feature set: top | classes: ['Normal', 'Denial of Service', 'Port Scanning']
+[LGBM] Early stopping on validation log-loss: best iteration 280
+[LGBM] Time taken for training: 57.08 seconds
+E1 SIMARGL2022 lgbm seed=42 test FPR=1.3846% FNR=0.0000%

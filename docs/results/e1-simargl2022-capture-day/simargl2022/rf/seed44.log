@@ -1,0 +1,3 @@
+Dataset: SIMARGL2022 | feature set: top | classes: ['Normal', 'Denial of Service', 'Port Scanning']
+[RF] Time taken for training: 265.28 seconds
+E1 SIMARGL2022 rf seed=44 test FPR=1.3875% FNR=0.0000%

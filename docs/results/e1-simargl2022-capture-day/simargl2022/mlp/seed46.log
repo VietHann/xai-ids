@@ -1,0 +1,4 @@
+Dataset: SIMARGL2022 | feature set: top | classes: ['Normal', 'Denial of Service', 'Port Scanning']
+[MLP] Early stopping on validation log-loss: best epoch 6 (val_loss=0.0010)
+[MLP] Time taken for training: 550.63 seconds
+E1 SIMARGL2022 mlp seed=46 test FPR=1.4429% FNR=100.0000%
