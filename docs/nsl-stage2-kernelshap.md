@@ -106,8 +106,11 @@ Stage 1 và TabNet masks theo lớp trên toàn test NSL/CICIDS seed 42
 Stage 2 phân tầng 104 alert NSL qua năm model seed trên T4](results/stage2-kernelshap-nsl-stratified-multiseed.json).
 Đây là global ranking mô tả trên mẫu test, không phải census toàn bộ alert.
 CICIDS KernelSHAP đã được thêm trong [báo cáo riêng](cicids-stage2-kernelshap.md);
-KernelSHAP toàn test vẫn chưa có. **119 test đạt ở
-thời điểm pilot.**
+phần pilot này ban đầu chưa có KernelSHAP toàn test và ghi nhận **119 test
+đạt tại thời điểm chạy pilot**. Sau đó, full census 5 seed đã chạy cho cả
+NSL/CICIDS; xem [báo cáo census và artifacts có hash](e5-kernelshap-census.md).
+Test suite mới nhất hiện có 252 passed, 4 warnings; receipt tại
+[test-suite-20261215-kernelshap.md](results/test-suite-20261215-kernelshap.md).
 
 ```sh
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \

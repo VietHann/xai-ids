@@ -33,8 +33,12 @@ perturbation trên feature đã biến đổi có thể không tạo mẫu hợp
 Ví dụ thời gian một lần trên CPU (không gồm load model/IO): Stage 1
 ~3,8 ms cho 16 dòng, Stage 2 ~18,0 ms cho 8 alert, TreeSHAP ~65,9 ms,
 masks ~4,1 ms, LIME ~297 ms. Chỉ là số chạy thăm dò, không phải SLA.
-**79 test tự động đạt.** Bước E6 cần đối chứng fidelity, độ ổn định nhiều
-seed và cách nhiễu hợp lệ trước khi chốt trình bày XAI.
+**79 test tự động đạt tại thời điểm prototype này.** Sau các bổ sung E5/E6,
+full suite mới nhất đạt **252 passed, 4 warnings** ([receipt hiện tại](results/test-suite-20261215-kernelshap.md)).
+KernelSHAP TabNet sau đó đã được mở rộng thành full census 5 seed trên
+NSL/CICIDS ([báo cáo](e5-kernelshap-census.md)). Bước E6 vẫn cần đánh giá
+faithfulness bằng perturbation giữ cấu trúc flow và review SOC độc lập trước
+khi tuyên bố chất lượng giải thích.
 
 ## Chạy từ repo
 Dùng môi trường CPU đã có LightGBM, TabNet và Torch; dùng SHAP 0.46.0,

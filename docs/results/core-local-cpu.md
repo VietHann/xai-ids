@@ -106,6 +106,12 @@ Sensor SIMARGL2022 vẫn báo riêng. Đây chưa phải nghiệm thu P5/P6 đ�
 chưa đánh giá KernelSHAP toàn cục cho TabNet, chưa có raw SIMARGL Core hoặc
 kiểm chuyển capture đủ lớp.
 
+**Cập nhật sau lượt Core này:** câu “chưa đánh giá KernelSHAP toàn cục cho
+TabNet” ở trên phản ánh thời điểm chạy Core seed 42. Sau đó đã chạy full
+KernelSHAP ranking census trên toàn bộ alert theo từng gate, đủ seed 42–46
+cho NSL-KDD và CICIDS-2017; xem [báo cáo census và receipts](../e5-kernelshap-census.md).
+Kết quả census không thay đổi phạm vi của lượt Core ở tài liệu này.
+
 Các timing ở mục “Trả kết quả phát hiện trước XAI” là benchmark **đồng bộ**
 ngày 13/12, trong đó JSON quyết định chỉ được ghi sớm hơn khi cùng process
 tiếp tục giải thích. Sau đó Core có tùy chọn detached Docker worker; xem
