@@ -1,6 +1,6 @@
 # Rà soát nghiệm thu XAI-IDS trên máy local
 
-Mốc kiểm tra tài liệu gốc 14/12/2026; trạng thái thực nghiệm được cập nhật 15/12/2026. Mã gốc đang ở `fab72c7` của repo chính.
+Mốc kiểm tra tài liệu gốc 14/12/2026; trạng thái thực nghiệm được cập nhật 16/12/2026. Mã gốc đang ở `fab72c7` của repo chính.
 Nguồn bàn giao là thư mục `X-IDS/` tại commit
 `52fd86f439347521724f0c74c802fbe034728667` của repo bàn giao. Năm tệp gốc
 được lưu nguyên byte tại `docs/handoff-original/` trên máy này. Repo bàn
