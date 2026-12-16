@@ -18,7 +18,7 @@
 ## Điều kiện còn cần để tuyên bố nghiệm thu toàn bộ
 
 1. Capture độc lập chưa dùng, có Normal và Attack, nhãn/provenance được kiểm và split theo session/capture. CICIDS2018 improved đã được chấm như một phép transfer bổ sung (7 đặc trưng, FNR 97,0894%) nên không còn là tập test chưa xem; kết quả này không phải xác nhận checkpoint E1 15 cột, Core sensor SIMARGL hay toàn phạm vi hệ thống.
-2. Nếu mở rộng nghiên cứu E6, cần protocol thay thế mẫu feature sao cho giữ ràng buộc flow, rồi chạy và báo support/ca thất bại. Donor replacement hiện tại là stress test; hybrid rows có thể không hợp lệ.
+2. Nếu mở rộng nghiên cứu E6, cần protocol thay thế mẫu feature sao cho giữ ràng buộc flow, rồi chạy và báo support/ca thất bại. Donor replacement hiện tại là stress test; hybrid rows có thể không hợp lệ. Pilot [CICIDS PCAP](results/e6-cicids-pcap-reproduction-pilot.md) xác minh file capture và chạy parser trên 50.000 packet, nhưng chưa xác lập được phép nối flow với feature CSV hoặc perturbation có nhãn bất biến.
 3. Nếu muốn thêm đánh giá hữu ích với analyst, cần reviewer IDS/SOC thực hiện [protocol mù tùy chọn](e6-soc-review-protocol.md); packet 13 case đã sẵn sàng nhưng chưa có rating. Đây không phải điều kiện của đề cương bàn giao gốc.
 4. SLA/throughput trên workload thực và phê duyệt nghiệm thu của bên phụ trách. Core SIMARGL2021 public đã có đường offline một tầng, nhưng chưa nhận sensor `ALERT` hay lưu lượng live.
 
