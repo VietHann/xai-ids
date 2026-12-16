@@ -213,7 +213,9 @@ Không có đánh giá SOC hay SLA. SIMARGL đã có E6 Stage 1 LIME trên 90 an
 đã dùng; xem [báo cáo SIMARGL Stage 1](e6-simargl-public-stage1.md). Stage 2
 SIMARGL không nằm trong thiết kế ban đầu: nguồn này được dành cho Stage 1 và
 giải thích cảnh báo do chỉ có hai nhóm tấn công; đây không phải thiếu sót so
-với phạm vi gốc. Các phương pháp/tầng E6 còn lại cũng chưa được phủ đầy đủ.
+với phạm vi gốc. Báo cáo E6 hiện có số liệu theo các phương pháp và tầng áp
+dụng trong thiết kế gốc; kết quả đối chứng còn trái chiều và không chứng minh
+operational faithfulness trên capture mới.
 
 ### E6 bổ sung: thay nhóm đặc trưng bằng donor thật
 

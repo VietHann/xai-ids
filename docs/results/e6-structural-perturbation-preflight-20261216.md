@@ -1,9 +1,12 @@
 # E6 structural perturbation preflight
 
-**Disposition: not run.** This audit checked whether the current pinned local
-data can support the remaining E6 requirement: a feature intervention whose
-perturbed example remains a valid, labeled flow and can be evaluated by
-attack family. It does not create perturbations or infer new model metrics.
+**Disposition: not run.** This audit checks whether the current pinned local
+data can support a stronger packet/flow-valid extension to E6: an intervention
+whose perturbed example remains a valid, labeled flow and can be evaluated by
+attack family. The faithfulness, agreement, stability, and runtime metrics in
+the original E6 plan have already been measured on real anchors and real
+neighbors; this preflight does not invalidate those results. It does not create
+perturbations or infer new model metrics.
 
 ## Available packet sources
 
@@ -48,11 +51,13 @@ vectors. Even when a hybrid falls within a local P95 distance, that does not
 show it obeys packet, protocol, temporal, or cross-feature constraints. The
 available captures also do not provide complete, verified per-flow labels for
 the original feature rows. Treating those hybrids or partial joins as valid
-flow interventions would overstate E6 evidence. The real-neighbor fidelity,
-agreement, stability and runtime results remain valid within their stated
-scope; this audit does not invalidate or replace them.
+flow interventions would overstate E6 evidence. The real-neighbor fidelity, agreement, stability and runtime results remain
+valid within their stated scope; this audit does not invalidate or replace
+them. Median/mode deletion and donor replacements are reported as sensitivity
+proxies when they can create hybrid rows, not as physical network-flow
+interventions.
 
-## Evidence needed to reopen
+## Evidence needed for the stronger extension
 
 Use either (a) the original raw captures plus verifiable session/attack labels
 and an extractor/feature version that can be run reproducibly, or (b) a
