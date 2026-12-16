@@ -16,6 +16,7 @@ REPORT_FILES = (
     "local-research-checklist.md",
     "project-status.md",
     "completion-audit.md",
+    "results/e6-cicids-pcap-reproduction-pilot.md",
     "experiment-plan.md",
     "data-provenance-and-holdout.md",
     "local-runtime.md",
@@ -85,6 +86,9 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
         "SOC chấm packet mù, capture mới đủ lớp, hoặc xác nhận SLA/live IDS. "
+        "PCAP CICIDS Tuesday đã được hash-verify và CICFlowMeter chạy trên mẫu "
+        "50.000 packet, nhưng chưa xác lập được flow mapping với CSV để dùng "
+        "perturbation có nhãn bất biến; xem E6 PCAP pilot trong report/. "
         "Đọc acceptance-checklist.md và data-provenance-and-holdout.md trước khi "
         "trích dẫn. CIC-ToN-IoT UQ bị loại vì inventory trong archive khác "
         "số UQ công bố; xem receipt trong report/. CICIDS→CIC-UNSW là transfer âm tính, FNR >95%; nhóm timestamp chưa xác minh capture/session split, xem report và receipt.\n\n"
