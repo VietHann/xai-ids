@@ -13,6 +13,7 @@ REPORT_FILES = (
     "final-research-report.md",
     "research-results-synthesis.md",
     "acceptance-checklist.md",
+    "local-research-checklist.md",
     "project-status.md",
     "completion-audit.md",
     "experiment-plan.md",
@@ -67,7 +68,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
     readme = (
         "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-16\n\n"
         "Nội dung: report/ chứa handoff, báo cáo tổng hợp, checklist nghiệm thu, "
-        "ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
+        "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
         "269 passed, 4 warnings, 58.84 giây.\n\n"

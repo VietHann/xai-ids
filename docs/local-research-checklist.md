@@ -7,6 +7,13 @@ Nguồn bàn giao là thư mục `X-IDS/` tại commit
 giao có quyền truy cập riêng, repo chính công khai. Bản sao local được loại
 khỏi Git bằng `.git/info/exclude`.
 
+Inventory tên và loại tệp trong `.local/data` ngày 16/12/2026 chỉ thấy NSL-KDD
+(2 tệp nguồn) và CICIDS-2017 (8 CSV cùng manifest); không thấy capture mới hay
+archive SIMARGL riêng chưa dùng ở đó. `.local/runs/` có các cache và kết quả
+SIMARGL đã dùng trong những phép đo đã báo cáo, không phải holdout mới. Việc
+kiểm tra này không quét các thư mục ngoài repo và `.local/`, cũng không đọc
+nội dung tệp raw.
+
 Đã kiểm tra trực tiếp danh sách thư mục Drive bàn giao ngày 14/12/2026; có
 đúng năm tài liệu nêu trên (`Tai_Lieu_Ban_Giao_XAI_NIDS.docx`,
 `ThachTuanCuong_Decuong.pdf`, `TWO_STAGE_PLAN.md`, `XAI-IDS.pdf`,
