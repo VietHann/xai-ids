@@ -1,0 +1,79 @@
+{
+  "capture_id": "CTU-IoT-Malware-Capture-8-1",
+  "code_sha256": {
+    "audit_iot23_cfm_join.py": "d7c6a07c6ded51d30e94c0021bafa5c851df7c54e693911551df9d9676df1ff1"
+  },
+  "dataset": "IoT-23 v1",
+  "extraction": {
+    "candidate_rows_before_uid_reuse_filter": 2498,
+    "candidate_rows_removed_due_to_reused_zeek_uid": 0,
+    "cfm_feature_count": 77,
+    "cfm_label_column_ignored": true,
+    "cfm_label_column_values_ignored": {
+      "NeedManualLabel": 4213
+    },
+    "cfm_rows": 4213,
+    "extractor": "CICFlowMeter 4.0",
+    "extractor_jar": {
+      "path": ".local/runs/e6-packet-testbed-20261216/cfm/CICFlowMeter-4.0/lib/CICFlowMeter-4.0.jar",
+      "sha256": "dcdf25f5ad920fceecde780b7a241eef746add2abe5483ebf1b45e0219e4e1e2"
+    },
+    "extractor_runtime": "Docker maven:3.9.9-eclipse-temurin-8, apt libpcap-dev installed, CICFlowMeter launched from /app/bin",
+    "mapped_binary_label_counts": {
+      "Benign": 1503,
+      "Malicious": 995
+    },
+    "mapped_csv": {
+      "bytes": 992836,
+      "path": ".local/runs/iot23-cfm-join-v2-20261217/CTU-IoT-Malware-Capture-8-1-mapped.csv",
+      "sha256": "6266a7ac97405be7fe08ecb0f836481bd9d669a41928ce81f3783e4e9770d1b9"
+    },
+    "mapped_detail_label_counts": {
+      "-": 1503,
+      "C&C": 995
+    },
+    "mapped_rows": 2498,
+    "maximum_zeek_connections_per_cfm_row": 3,
+    "mixed_label_or_detail_overlap": 0,
+    "native_jnetpcap_library": {
+      "path": ".local/runs/e6-packet-testbed-20261216/cfm/CICFlowMeter-4.0/lib/native/libjnetpcap.so",
+      "sha256": "93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49"
+    },
+    "no_interval_overlap": 654,
+    "over_maximum_zeek_connection_count": 1061,
+    "overlapping_zeek_uid_count_histogram": {
+      "1": 845,
+      "2": 659,
+      "3": 994
+    },
+    "protocol": "canonical bidirectional IP/port tuple + IP protocol and inclusive time interval overlap",
+    "timestamp_assumption": "CICFlowMeter second-resolution timestamp parsed as UTC; observed alignment with Zeek epoch time",
+    "timestamp_rounding_tolerance_seconds": 0.51,
+    "zeek_malformed_rows": 0,
+    "zeek_publisher_label_counts": {
+      "Benign|-": 2181,
+      "Malicious|C&C": 8222
+    },
+    "zeek_rows": 10403,
+    "zeek_unique_uid": 10403
+  },
+  "interpretation": "This is an exploratory label-homogeneous interval alignment, not a one-to-one reproduction of Zeek connections. A CICFlowMeter record may aggregate up to three publisher Zeek rows; only rows whose overlapping source labels agree and whose Zeek UIDs are not reused are kept. This auxiliary capture result cannot validate the project's existing CICIDS checkpoint or E1.",
+  "schema_version": 1,
+  "source_files": {
+    "cicflowmeter_csv": {
+      "bytes": 2137143,
+      "path": ".local/data/iot23-preflight-ctu8-20261217/cfm-output/capture.pcap_Flow.csv",
+      "sha256": "456b69adf92cb87d1cf79f805fdc8b8af6ee2817825a1049a4748af859e950ab"
+    },
+    "pcap": {
+      "bytes": 2098362,
+      "path": ".local/data/iot23-preflight-ctu8-20261217/capture.pcap",
+      "sha256": "80dcc2602519479ddcde889fa902fee19a76696630811452f8df38888af894f2"
+    },
+    "zeek_conn_log_labeled": {
+      "bytes": 1431000,
+      "path": ".local/data/iot23-preflight-ctu8-20261217/conn.log.labeled",
+      "sha256": "4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a"
+    }
+  }
+}

@@ -1,0 +1,752 @@
+{
+  "capture_id": "CTU-IoT-Malware-Capture-8-1",
+  "dataset": "IoT-23 v1",
+  "feature_shift": {
+    "limitation": "Descriptive distribution shift, not a causal attribution or inferential test.",
+    "method": "PSI with CICIDS source-training decile boundaries, 10 bins, half-count smoothing",
+    "ranking_descending": [
+      "Packet Length Mean",
+      "Total Length of Fwd Packets",
+      "Max Packet Length",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Max",
+      "Packet Length Std",
+      "Total Length of Bwd Packets"
+    ],
+    "values": {
+      "Bwd Packet Length Max": 4.480123437168723,
+      "Bwd Packet Length Mean": 4.56715112931215,
+      "Max Packet Length": 5.013261614111712,
+      "Packet Length Mean": 5.452566542335902,
+      "Packet Length Std": 4.31304184522155,
+      "Total Length of Bwd Packets": 2.8072016485521116,
+      "Total Length of Fwd Packets": 5.232677549091706
+    }
+  },
+  "inputs": {
+    "mapped_csv_sha256": "6266a7ac97405be7fe08ecb0f836481bd9d669a41928ce81f3783e4e9770d1b9",
+    "mapping_receipt_sha256": "eb982938cb5284d5639450f5e11f55507f6dc44ae22a14fcae297ca8cd8e9ac3",
+    "source_npz_sha256": "06ac1d468d89b01c4faaccb2a6894652f2f0d4ebaddb74abfc40a577bece1f04",
+    "transfer_json_sha256": "2dd51140820c9d59c6c151bdda810c240b500dcdcd030177c8b6befec50878bd"
+  },
+  "limitation": "TreeSHAP describes each frozen LightGBM model's score, including its false positives and missed attacks; explanations do not make the negative transfer operationally useful or establish causality.",
+  "per_seed": [
+    {
+      "model_sha256": "26ccc6bf5ef9c63c39338350a70fe96080c8c6097e03b3e4a8efceee92b2c71a",
+      "score_replay_parity": {
+        "average_precision": 0.39831865492393914,
+        "fn": 995,
+        "fp": 844,
+        "roc_auc": 0.0,
+        "tn": 659,
+        "tp": 0
+      },
+      "seed": 42,
+      "threshold_from_source_validation": 0.11210283027205285,
+      "tree_shap": {
+        "alert_false_positive": {
+          "rows": 844,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 3.5134077489386155,
+              "mean_signed_raw_margin": 3.5134077489386155
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 2.336360052661747,
+              "mean_signed_raw_margin": 2.336360052661747
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 2.325866441444053,
+              "mean_signed_raw_margin": 2.325866441444053
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 1.0697018676990928,
+              "mean_signed_raw_margin": 1.0697018676990928
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.3096196012774347,
+              "mean_signed_raw_margin": -0.3096196012774347
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.23154335993453085,
+              "mean_signed_raw_margin": 0.23154335993453085
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.16265791659420548,
+              "mean_signed_raw_margin": 0.16265791659420548
+            }
+          ]
+        },
+        "max_additivity_abs_error": 2.3092638912203256e-14,
+        "mean_additivity_abs_error": 1.0993607945523627e-14,
+        "missed_attack": {
+          "rows": 995,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 2.081814988064913,
+              "mean_signed_raw_margin": 2.081814988064913
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 1.9521717170581778,
+              "mean_signed_raw_margin": 1.9521717170581778
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 1.0079700833480914,
+              "mean_signed_raw_margin": -1.0079700833480914
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 0.7183380401409711,
+              "mean_signed_raw_margin": -0.7183380401409711
+            },
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 0.1932786127491851,
+              "mean_signed_raw_margin": 0.1932786127491851
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.10059155718429924,
+              "mean_signed_raw_margin": -0.10059155718429924
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.07103229144360726,
+              "mean_signed_raw_margin": -0.07103229144360726
+            }
+          ]
+        },
+        "output_space": "raw margin (log-odds)",
+        "true_negative": {
+          "rows": 659,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 1.9348974312692986,
+              "mean_signed_raw_margin": 1.9348974312692986
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 1.9140049474472884,
+              "mean_signed_raw_margin": 1.9140049474472884
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 0.5556399065652258,
+              "mean_signed_raw_margin": 0.5556399065652258
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.5017879303909499,
+              "mean_signed_raw_margin": -0.5017879303909499
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 0.43675498173838967,
+              "mean_signed_raw_margin": 0.43675498173838967
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.24934397973674866,
+              "mean_signed_raw_margin": -0.24934397973674866
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.16401661322130873,
+              "mean_signed_raw_margin": -0.16401661322130873
+            }
+          ]
+        },
+        "true_positive": {
+          "rows": 0,
+          "top_by_mean_abs_raw_margin": []
+        }
+      }
+    },
+    {
+      "model_sha256": "974313637a7d85b2e458f1981bcf76730d246367fe75d6e030ed44d4e547252d",
+      "score_replay_parity": {
+        "average_precision": 0.39831865492393914,
+        "fn": 995,
+        "fp": 844,
+        "roc_auc": 0.0,
+        "tn": 659,
+        "tp": 0
+      },
+      "seed": 43,
+      "threshold_from_source_validation": 0.11551952314387928,
+      "tree_shap": {
+        "alert_false_positive": {
+          "rows": 844,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 3.449632468101397,
+              "mean_signed_raw_margin": 3.449632468101397
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 2.6401149675577895,
+              "mean_signed_raw_margin": 2.6401149675577895
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 1.586192616707098,
+              "mean_signed_raw_margin": 1.586192616707098
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.9267522256380845,
+              "mean_signed_raw_margin": 0.9267522256380845
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.6182148566295124,
+              "mean_signed_raw_margin": -0.6182148566295124
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.5164930405565211,
+              "mean_signed_raw_margin": 0.5164930405565211
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 0.3178134080503039,
+              "mean_signed_raw_margin": 0.3178134080503039
+            }
+          ]
+        },
+        "max_additivity_abs_error": 1.4210854715202004e-14,
+        "mean_additivity_abs_error": 1.078863001960004e-14,
+        "missed_attack": {
+          "rows": 995,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 2.6984072627480753,
+              "mean_signed_raw_margin": 2.6984072627480753
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 1.1296530818373296,
+              "mean_signed_raw_margin": 1.1296530818373296
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 1.0168507006902063,
+              "mean_signed_raw_margin": -1.0168507006902063
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.9618560669368837,
+              "mean_signed_raw_margin": -0.9618560669368837
+            },
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 0.31379706284666437,
+              "mean_signed_raw_margin": -0.31379706284666437
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.2840351546318701,
+              "mean_signed_raw_margin": 0.2840351546318701
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.143835303111939,
+              "mean_signed_raw_margin": 0.143835303111939
+            }
+          ]
+        },
+        "output_space": "raw margin (log-odds)",
+        "true_negative": {
+          "rows": 659,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 1.1340660882858835,
+              "mean_signed_raw_margin": 1.1340660882858835
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 1.0927818217871934,
+              "mean_signed_raw_margin": 1.0927818217871934
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.7767540292468363,
+              "mean_signed_raw_margin": -0.7767540292468363
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.41494219423242573,
+              "mean_signed_raw_margin": 0.41494219423242573
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 0.2821700203777691,
+              "mean_signed_raw_margin": 0.2821700203777691
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.19961360203010653,
+              "mean_signed_raw_margin": 0.19961360203010653
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 0.03459880119498487,
+              "mean_signed_raw_margin": -0.03459880119498487
+            }
+          ]
+        },
+        "true_positive": {
+          "rows": 0,
+          "top_by_mean_abs_raw_margin": []
+        }
+      }
+    },
+    {
+      "model_sha256": "426bbcda448b86e4ca26ff7cc056d66e3626858039e0464ae5bd965aaa0920ce",
+      "score_replay_parity": {
+        "average_precision": 0.39831865492393914,
+        "fn": 995,
+        "fp": 844,
+        "roc_auc": 0.0,
+        "tn": 659,
+        "tp": 0
+      },
+      "seed": 44,
+      "threshold_from_source_validation": 0.11109073495824504,
+      "tree_shap": {
+        "alert_false_positive": {
+          "rows": 844,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 3.7139770384166857,
+              "mean_signed_raw_margin": 3.7139770384166857
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 2.138814835994282,
+              "mean_signed_raw_margin": 2.138814835994282
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 1.5944620323436869,
+              "mean_signed_raw_margin": 1.5944620323436869
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 0.7175801306212702,
+              "mean_signed_raw_margin": 0.7175801306212702
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.4586194316010309,
+              "mean_signed_raw_margin": 0.4586194316010309
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.3492096620372941,
+              "mean_signed_raw_margin": 0.3492096620372941
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.058389955027559844,
+              "mean_signed_raw_margin": -0.058389955027559844
+            }
+          ]
+        },
+        "max_additivity_abs_error": 7.105427357601002e-15,
+        "mean_additivity_abs_error": 4.790047906405159e-15,
+        "missed_attack": {
+          "rows": 995,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 1.9084294979468832,
+              "mean_signed_raw_margin": 1.9084294979468832
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 1.1920125050893748,
+              "mean_signed_raw_margin": 1.1920125050893748
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 0.7968697846980356,
+              "mean_signed_raw_margin": -0.7968697846980356
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.6289446004364238,
+              "mean_signed_raw_margin": -0.6289446004364238
+            },
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 0.27862005861452893,
+              "mean_signed_raw_margin": 0.27862005861452893
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.13531534095587983,
+              "mean_signed_raw_margin": 0.13531534095587983
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.1165322022780877,
+              "mean_signed_raw_margin": -0.1165322022780877
+            }
+          ]
+        },
+        "output_space": "raw margin (log-odds)",
+        "true_negative": {
+          "rows": 659,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 1.5406543421829293,
+              "mean_signed_raw_margin": 1.5406543421829293
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 1.0127006298163936,
+              "mean_signed_raw_margin": 1.0127006298163936
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 0.5900213594471101,
+              "mean_signed_raw_margin": 0.5900213594471101
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.29360514383982933,
+              "mean_signed_raw_margin": -0.29360514383982933
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.18817025057426615,
+              "mean_signed_raw_margin": 0.18817025057426615
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 0.04846743697695575,
+              "mean_signed_raw_margin": -0.04846743697695575
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.016556875439210802,
+              "mean_signed_raw_margin": -0.016556875439210802
+            }
+          ]
+        },
+        "true_positive": {
+          "rows": 0,
+          "top_by_mean_abs_raw_margin": []
+        }
+      }
+    },
+    {
+      "model_sha256": "99f140635d89bdff01194e3ae4cb6e5ed0c08bd5b104d6b9c3e5b3f6b8350163",
+      "score_replay_parity": {
+        "average_precision": 0.5410549211528004,
+        "fn": 995,
+        "fp": 844,
+        "roc_auc": 0.4384564204923487,
+        "tn": 659,
+        "tp": 0
+      },
+      "seed": 45,
+      "threshold_from_source_validation": 0.10773193596499532,
+      "tree_shap": {
+        "alert_false_positive": {
+          "rows": 844,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 3.0019569789965983,
+              "mean_signed_raw_margin": 3.0019569789965983
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 2.2232475113238936,
+              "mean_signed_raw_margin": 2.2232475113238936
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 1.6574921543486465,
+              "mean_signed_raw_margin": 1.6574921543486465
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 1.3780866162597791,
+              "mean_signed_raw_margin": 1.3780866162597791
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.6457279417440261,
+              "mean_signed_raw_margin": 0.6457279417440261
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.37494898489615014,
+              "mean_signed_raw_margin": 0.37494898489615014
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.0793997061094591,
+              "mean_signed_raw_margin": 0.0793997061094591
+            }
+          ]
+        },
+        "max_additivity_abs_error": 7.993605777301127e-15,
+        "mean_additivity_abs_error": 5.110403693494756e-15,
+        "missed_attack": {
+          "rows": 995,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 2.681803564116492,
+              "mean_signed_raw_margin": 2.681803564116492
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 1.4385999000201615,
+              "mean_signed_raw_margin": 1.4385999000201615
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 0.85382328279805,
+              "mean_signed_raw_margin": -0.85382328279805
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.829020079739255,
+              "mean_signed_raw_margin": -0.829020079739255
+            },
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 0.3132815769855072,
+              "mean_signed_raw_margin": -0.3132815769855072
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.24588575706125718,
+              "mean_signed_raw_margin": 0.24588575706125718
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.07910387581454326,
+              "mean_signed_raw_margin": -0.07910387581454326
+            }
+          ]
+        },
+        "output_space": "raw margin (log-odds)",
+        "true_negative": {
+          "rows": 659,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 0.9137908707204294,
+              "mean_signed_raw_margin": 0.9137908707204294
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 0.7563855692785334,
+              "mean_signed_raw_margin": 0.7563855692785334
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.24343884341957206,
+              "mean_signed_raw_margin": -0.24343884341957206
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.15476014962151166,
+              "mean_signed_raw_margin": 0.15476014962151166
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 0.15363453120548395,
+              "mean_signed_raw_margin": 0.15363453120548395
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.1048108635107602,
+              "mean_signed_raw_margin": -0.1048108635107602
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 0.033527182290618955,
+              "mean_signed_raw_margin": 0.033527182290618955
+            }
+          ]
+        },
+        "true_positive": {
+          "rows": 0,
+          "top_by_mean_abs_raw_margin": []
+        }
+      }
+    },
+    {
+      "model_sha256": "4a72e82c37d7f2e85eeed19d031514c490c759cde40616179d49422fffa22e18",
+      "score_replay_parity": {
+        "average_precision": 0.39831865492393914,
+        "fn": 995,
+        "fp": 844,
+        "roc_auc": 0.0,
+        "tn": 659,
+        "tp": 0
+      },
+      "seed": 46,
+      "threshold_from_source_validation": 0.10573939361595093,
+      "tree_shap": {
+        "alert_false_positive": {
+          "rows": 844,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 3.134845957099103,
+              "mean_signed_raw_margin": 3.134845957099103
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 1.9632786230131645,
+              "mean_signed_raw_margin": 1.9632786230131645
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 1.9259759719993672,
+              "mean_signed_raw_margin": 1.9259759719993672
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 1.7298632912052565,
+              "mean_signed_raw_margin": 1.7298632912052565
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 1.1562713484289924,
+              "mean_signed_raw_margin": 1.1562713484289924
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 0.6789307918435661,
+              "mean_signed_raw_margin": -0.6789307918435661
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.028664591721359985,
+              "mean_signed_raw_margin": -0.028664591721359985
+            }
+          ]
+        },
+        "max_additivity_abs_error": 1.1546319456101628e-14,
+        "mean_additivity_abs_error": 7.0552939880342616e-15,
+        "missed_attack": {
+          "rows": 995,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 2.4519767337944,
+              "mean_signed_raw_margin": 2.4519767337944
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 1.2544083451649175,
+              "mean_signed_raw_margin": -1.2544083451649175
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 1.027601547509048,
+              "mean_signed_raw_margin": 1.027601547509048
+            },
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 0.5408868037456278,
+              "mean_signed_raw_margin": 0.5408868037456278
+            },
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 0.44931838633735294,
+              "mean_signed_raw_margin": -0.44931838633735294
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.2493955697938276,
+              "mean_signed_raw_margin": -0.2493955697938276
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.15586464826401966,
+              "mean_signed_raw_margin": 0.15586464826401966
+            }
+          ]
+        },
+        "output_space": "raw margin (log-odds)",
+        "true_negative": {
+          "rows": 659,
+          "top_by_mean_abs_raw_margin": [
+            {
+              "feature": "Bwd Packet Length Mean",
+              "mean_abs_raw_margin": 1.190167950314754,
+              "mean_signed_raw_margin": 1.190167950314754
+            },
+            {
+              "feature": "Packet Length Std",
+              "mean_abs_raw_margin": 1.1584587750379927,
+              "mean_signed_raw_margin": 1.1584587750379927
+            },
+            {
+              "feature": "Packet Length Mean",
+              "mean_abs_raw_margin": 1.0422476181091813,
+              "mean_signed_raw_margin": -1.0422476181091813
+            },
+            {
+              "feature": "Bwd Packet Length Max",
+              "mean_abs_raw_margin": 0.9563824197306567,
+              "mean_signed_raw_margin": 0.9563824197306567
+            },
+            {
+              "feature": "Total Length of Bwd Packets",
+              "mean_abs_raw_margin": 0.39146536848452657,
+              "mean_signed_raw_margin": 0.39146536848452657
+            },
+            {
+              "feature": "Max Packet Length",
+              "mean_abs_raw_margin": 0.19045613802667788,
+              "mean_signed_raw_margin": -0.19045613802667788
+            },
+            {
+              "feature": "Total Length of Fwd Packets",
+              "mean_abs_raw_margin": 0.07558803586017195,
+              "mean_signed_raw_margin": 0.07558803586017195
+            }
+          ]
+        },
+        "true_positive": {
+          "rows": 0,
+          "top_by_mean_abs_raw_margin": []
+        }
+      }
+    }
+  ],
+  "purpose": "After-fit descriptive feature-shift and TreeSHAP audit; never used to fit, select seeds, or tune thresholds.",
+  "schema_version": 1,
+  "status": "completed_post_score_transfer_diagnostic",
+  "target_support": {
+    "Benign": 1503,
+    "Malicious": 995
+  }
+}

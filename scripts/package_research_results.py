@@ -24,6 +24,10 @@ REPORT_FILES = (
     "results/e6-cicids-pcap-reproduction-pilot.md",
     "results/e6-cicids-pcap-reproduction.json",
     "results/e6-iot23-preflight-20261217.md",
+    "results/iot23-ctu34-pcap-join-20261217.json",
+    "results/iot23-ctu8-pcap-join-20261217.json",
+    "results/iot23-ctu8-transfer-20261217.json",
+    "results/iot23-ctu8-diagnostic-20261217.json",
     "core-simargl-reproduce.md",
     "results/simargl-core-public-seed42.json",
     "results/simargl-core-public-seed42-receipt.json",
@@ -51,6 +55,7 @@ REPORT_FILES = (
     "results/test-suite-20261217-cicids-flowlint.md",
     "results/test-suite-20261217-trustlab-shift.md",
     "results/test-suite-20261217-trustlab-frontier.md",
+    "results/test-suite-20261217-iot23-audit.md",
     "results/cicids-flowlint-audit-20261217.json",
     "results/cicids-flowlint-labels-v4-20261217.txt",
     "results/cicids-flowlint-sensitivity-20261217.csv",
@@ -155,7 +160,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "306 passed, 4 warnings (31.82 seconds; see the latest 17 December suite receipt).\n\n"
+        "309 passed, 4 warnings (35.20 seconds; see the latest 17 December suite receipt).\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
@@ -166,7 +171,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "nghiên cứu độc lập ghi CSV CICIDS2017 gốc dùng extractor cũ không còn "
         "trong source công khai, nên không thể exact-reproduce từ PCAP bằng mã hiện có. "
         "Đã thêm controlled PCAP pipeline check riêng: 260 flow rows tạo sẵn, 60 biến thể nhãn-giữ-nguyên, 5 seed; classifier score không đổi. Runner không tính XAI trên flow tổng hợp; test chỉ kiểm pipeline, không phải faithfulness evidence. E6 feature deletion mới chạy đủ 5 seed trên real test anchors ở ba nguồn Stage 1 và hai nguồn Stage 2; top-5 có score sensitivity cao hơn random replacement controls. Vì feature replacement có thể tạo hybrid flow, đây không chứng minh operational faithfulness hoặc quan hệ nhân quả. "
-        "Chưa coi partial join CICIDS gốc là flow mapping ground truth. Xem E6 PCAP pilot, controlled-testbench report và JSON aggregate trong report/. "
+        "IoT-23 Capture 8 transfer exploratory trên 2.498 hàng (FNR 100%, FPR 56,15%) được đưa vào report cùng join receipts, nhưng không thuộc E1 và không đóng E6. Chưa coi partial join CICIDS gốc hoặc interval join IoT-23 là flow mapping ground truth. Xem E6 PCAP pilot, IoT-23 audit, controlled-testbench report và JSON aggregate trong report/. "
         "Đọc acceptance-checklist.md và data-provenance-and-holdout.md trước khi "
         "trích dẫn. CICIDS2017 improved→TRUST Lab đã chấm đủ 4.501.678 dòng "
         "trên 16 session, FNR 99.6417%, FPR 0.2168%, AUC 0.5951; đây là kết quả "

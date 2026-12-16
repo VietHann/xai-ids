@@ -1,52 +1,107 @@
-# IoT-23 PCAP source preflight (17/12/2026)
+# IoT-23 PCAP extraction, label alignment, and transfer audit (17/12/2026)
 
-## Decision
+## Scope and data source
 
-IoT-23 v1 is a viable *candidate source* for a separately scoped PCAP/XAI
-experiment. It does not extend the E1 denominator and it is not E6 evidence yet:
-the current attempt only verifies the paired source files and their label log.
-The repository's CICIDS model expects CICFlowMeter features, while the supplied
-labels are attached to Zeek connections; a separate extraction and model
-protocol would be required. Do not combine this source with SIMARGL2021 or
-describe it as validation of the existing checkpoint.
-
-## Source and local inventory
-
-The official [IoT-23 dataset page](https://www.stratosphereips.org/datasets-iot23)
-states that v1 provides original PCAPs and per-capture `conn.log.labeled` files;
-it describes manual analyst labeling and Flaber rules. The selected
-`CTU-IoT-Malware-Capture-34-1` capture is listed with 1,923 Benign, 6,706 C&C,
-14,394 DDoS, and 122 horizontal port scan connections. The publisher FAQ says
-permission is not required when the source is cited; Zenodo identifies the
-release as CC BY 4.0. Cite Garcia, Parmisano, and Erquiaga (2020),
+IoT-23 v1 is a supplemental external PCAP source. It does not change the three
+dataset E1 denominator. The [official dataset page](https://www.stratosphereips.org/datasets-iot23)
+says each scenario includes the original PCAP and `conn.log.labeled`; labels
+were assigned by an analyst using flow rules. The dataset [FAQ](https://www.stratosphereips.org/datasets-faq)
+says citation is sufficient for use, and the [Zenodo record](https://zenodo.org/records/4743746)
+identifies CC BY 4.0. Cite Garcia, Parmisano, and Erquiaga (2020),
 <https://doi.org/10.5281/zenodo.4743746>.
 
-Downloaded only the paired PCAP and Zeek label log to the ignored `.local/data`
-directory; no archive or malware binary was downloaded:
+Only two PCAP/log pairs were downloaded into ignored `.local/data`; no archive
+or malware binary was downloaded:
 
-| File | Bytes | SHA-256 |
-|---|---:|---|
-| `capture.pcap` | 126,317,980 | `92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699` |
-| `conn.log.labeled` | 2,926,718 | `d69e49b2aae8c1bd33286936531658202dec47d989f0439bad3f8be180467a6e` |
+| Capture | File | Bytes | SHA-256 |
+|---|---|---:|---|
+| CTU-IoT-Malware-Capture-34-1 | PCAP | 126,317,980 | `92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699` |
+| CTU-IoT-Malware-Capture-34-1 | Zeek labels | 2,926,718 | `d69e49b2aae8c1bd33286936531658202dec47d989f0439bad3f8be180467a6e` |
+| CTU-IoT-Malware-Capture-8-1 | PCAP | 2,098,362 | `80dcc2602519479ddcde889fa902fee19a76696630811452f8df38888af894f2` |
+| CTU-IoT-Malware-Capture-8-1 | Zeek labels | 1,431,000 | `4877ca8f0f01902fbd18d28b7d06cb3d0be082355b7f2c8862c9deef1782eb8a` |
 
-The downloaded log has 23,145 well-formed records and 23,145 unique connection
-UIDs. Its binary `label` counts are 1,923 Benign and 21,222 Malicious; detailed
-labels are 6,706 C&C, 14,394 DDoS, 122 PartOfAHorizontalPortScan, and 1,923
-unset (`-`) for benign rows. These counts match the official scenario table.
+The two publisher logs contain 23,145 and 10,403 well-formed rows respectively,
+with unique UIDs. The first capture has Benign, C&C, DDoS, and horizontal
+port-scan labels. The second contains 2,181 Benign and 8,222 C&C rows, matching
+the [publisher's scenario table](https://www.stratosphereips.org/datasets-iot23).
 
-## Extraction check and limits
+## Reproduced feature extraction and conservative label alignment
 
-An attempt to re-extract the original PCAP with the repository's pinned
-CICFlowMeter 4.0 package stopped at native initialization:
-`UnsatisfiedLinkError: com.slytechs.library.NativeLibrary.dlopen`. It failed
-under both the available Java 21 and Java 8 containers, before producing any
-flow rows. Therefore no independent PCAP-to-label join, feature parity, model
-score, or explanation was measured. The presence of publisher-supplied
-Zeek-labelled rows is useful provenance, but it cannot substitute for a
-reproduced extraction when evaluating packet-level changes.
+The first CICFlowMeter attempt failed because the container lacked `libpcap`
+and the launcher was invoked outside its `bin` directory. Installing
+`libpcap-dev` and launching from `/app/bin` fixed the environment. The tested
+extractor is CICFlowMeter 4.0; JAR SHA-256
+`dcdf25f5ad920fceecde780b7a241eef746add2abe5483ebf1b45e0219e4e1e2`, Linux
+`libjnetpcap.so` SHA-256
+`93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49`. It ran
+in `maven:3.9.9-eclipse-temurin-8` with `libpcap-dev`, launched from `bin`.
+It extracted 233,865 packets from capture 34 and 23,623 packets from capture 8;
+all were accepted by the extractor. The resulting CSVs contain 6,634 and 4,213
+rows. CICFlowMeter's `Label` column was `NeedManualLabel` throughout and was
+ignored.
 
-The next valid experiment would pin a compatible Zeek/CICFlowMeter environment,
-reproduce a per-flow mapping against the publisher log, and define a separate
-capture-held-out training/evaluation protocol. Until those checks pass, this
-preflight is context for future work only; it does not close the E6 structural
-perturbation gap.
+The [join audit script](../../scripts/audit_iot23_cfm_join.py) maps rows by a
+canonical bidirectional IP/port tuple, protocol, and time-interval overlap. It
+allows 0.51 seconds around interval edges because the CICFlowMeter timestamp is
+rounded to whole seconds. It keeps a row only if every overlapping publisher
+record has the same binary and detailed label, no Zeek UID is reused by another
+kept CICFlowMeter row, and at most three Zeek records overlap one CICFlowMeter
+row. This is an **exploratory label-homogeneous alignment**, not a one-to-one
+reproduction of publisher flows.
+
+| Capture | CICFlowMeter rows | Kept mapped rows | Benign | Malicious | Main detail |
+|---|---:|---:|---:|---:|---|
+| Capture 34-1 | 6,634 | 4,107 | 742 | 3,365 | 3,363 C&C; 1 DDoS; 1 port scan |
+| Capture 8-1 | 4,213 | 2,498 | 1,503 | 995 | 995 C&C |
+
+No kept row had conflicting labels. Capture 8 has 654 CICFlowMeter rows without
+an interval match and 1,061 rejected for overlapping more than three Zeek
+records; no Zeek UID was reused. Machine-readable join receipts:
+[capture 34](iot23-ctu34-pcap-join-20261217.json) and
+[capture 8](iot23-ctu8-pcap-join-20261217.json).
+
+## Independent-capture Stage 1 transfer
+
+I ran a source-only transfer to capture 8. The five LightGBM models use the
+existing CICIDS-2017 train/validation artifact and seven registered common
+CICFlowMeter features. Fit and early stopping use source train/validation;
+each seed's operating threshold is selected on CICIDS validation at FPR ≤ 1%.
+IoT-23 labels are used for post-fit metrics only. Capture 8 was selected after
+the data preflight established that it had both classes and a small PCAP, so
+this is exploratory evidence, not a preregistered confirmatory test.
+
+On 2,498 mapped flows (1,503 Benign, 995 C&C), all five seeds missed every C&C
+flow and raised 844 alerts, all false positives:
+
+- FNR **100%** (995/995), recall **0%**.
+- FPR **56.15%** (844/1,503).
+- ROC-AUC **0.0877 ± 0.1961** and average precision **0.4269 ± 0.0638**.
+- CICIDS validation FPR was 0.39–0.41% and FNR 1.16–1.20% across seeds.
+
+This is a sharply negative external transfer result. It does not evaluate the
+15-feature E1 checkpoint, Stage 2, or production. See the
+[per-seed transfer receipt](iot23-ctu8-transfer-20261217.json).
+
+## Post-score shift and TreeSHAP diagnostic
+
+All seven transfer features have high descriptive PSI against CICIDS source
+training: Packet Length Mean **5.45**, Total Length of Fwd Packets **5.23**,
+Max Packet Length **5.01**, Bwd Packet Length Mean **4.57**, Bwd Packet Length
+Max **4.48**, Packet Length Std **4.31**, and Total Length of Bwd Packets
+**2.81**. TreeSHAP raw-margin additivity error is at most **2.31×10⁻¹⁴**.
+Packet Length Std has the largest mean absolute contribution among the false
+positive explanations for every seed; byte/packet-length features dominate
+several missed-attack summaries. These describe the fitted models, not causes.
+
+The [post-score diagnostic JSON](iot23-ctu8-diagnostic-20261217.json) also
+replays the saved models and confirms their confusion counts, AUC, and average
+precision against the transfer receipt. PSI is descriptive and TreeSHAP is not
+causal. The published CICIDS CSV extractor was not available for exact
+reproduction in the earlier [CICIDS PCAP audit](e6-cicids-pcap-reproduction-pilot.md),
+so network shift and extractor-version shift remain confounded here.
+
+This result advances the external Stage 1 audit but does **not** close the E6
+structural-perturbation gap. Label-homogeneous interval mapping, capture
+selection after preflight, and extractor-version differences limit the claim;
+packet-level label-preserving perturbations and faithfulness evaluation remain
+open.
