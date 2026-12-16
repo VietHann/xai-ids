@@ -22,6 +22,18 @@ publisher CSV before attempting packet-level XAI perturbations.
   bundled jnetpcap 1.4.1 JAR and Linux native library. Its CLI uses a
   120-second flow timeout, 5-second activity timeout, IPv4 enabled, and IPv6
   disabled.
+- The observed mismatch is consistent with published CICIDS2017 provenance
+  findings, not evidence that a wider join tolerance is appropriate. Rosay et
+  al. report that the publisher's original `*_ISCX.csv` files came from an
+  earlier CICFlowMeter version unavailable in the released source, so those
+  files cannot be exactly regenerated from the supplied PCAP with the public
+  tool. Their comparison also found differences in feature calculations,
+  protocol detection, TCP flow termination, and labeling ([paper, §3.1–3.2](https://www.scitepress.org/PublishedPapers/2022/107740/107740.pdf#page=3)).
+  The CICFlowMeter fork used for the authors' improved release changes TCP
+  termination behavior and is paired with regenerated data/labels ([authors'
+  tool and dataset notes](https://intrusion-detection.distrinet-research.be/WTMC2021/tools_datasets.html)).
+  Re-extracting with that fork would define a new flow/label protocol; it would
+  not recreate the original `*_ISCX.csv` rows or validate this exploratory join.
 - The first 50,000 packets were used as a pilot to select a 38-feature
   comparison signature from 77 shared numeric fields. The 38 fields met at
   least 99.5% agreement among the 2,152 pilot flows with a unique six-field
@@ -89,10 +101,14 @@ denominator. It does not establish a packet-to-flow ground-truth mapping,
 label-invariant perturbations, or an independent capture/session holdout.
 Existing feature-space donor and dependency-block diagnostics must still be
 reported as exploratory proxies, not structure-preserving faithfulness.
-Before an E6 packet intervention, define a tuple/time-aware flow map, exclude
-ambiguous/reused matches, pin the exact publisher extractor configuration,
-and preregister packet operations with flow-splitting, label-change, and
-rejection rules. Tuesday contains only BENIGN, FTP-Patator, and SSH-Patator;
-it cannot serve as a multi-capture holdout. The temporary CPU runtime was
-stopped after extraction and comparison; the unrelated L4 session was left
-untouched.
+The original `*_ISCX.csv` extractor cannot be pinned from released source, so
+an exact packet-to-publisher-row intervention is not currently reproducible.
+If pursuing a new E6 packet experiment, use a paired, documented extractor
+and labeler release end to end: regenerate features from PCAP, train a new
+model on those regenerated features, then preregister packet operations with
+flow-splitting, label-change, and rejection rules. Report it as a new protocol,
+not as a reproduction or replacement for the main E1 denominator. A join to
+the existing original CSV must exclude ambiguous and reused rows and remain
+exploratory. Tuesday contains only BENIGN, FTP-Patator, and SSH-Patator; it
+cannot serve as a multi-capture holdout. The temporary CPU runtime was stopped
+after extraction and comparison; the unrelated L4 session was left untouched.
