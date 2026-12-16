@@ -79,6 +79,16 @@ Stage 1 LIME đạt **265 passed, 5 warnings, 42,09 giây**
 Suite tại thời điểm receipt Core SIMARGL đạt **280 passed, 4 warnings, 44,53 giây**
 ([receipt](results/test-suite-20261216-trustlab-transfer.md)).
 
+Đã tái kiểm tra ngày 17/12/2026 trên batch feature-only part4 **249.293 dòng**:
+copy nguyên bundle sang thư mục mới, nạp từ vị trí đó trong Docker CPU, xuất
+JSON và HTML. Model SHA trước/sau copy trùng; **6.441** dòng được route Attack,
+**2** alert có TreeSHAP theo giới hạn `--max-explained 2`; toàn bộ record, quyết
+định và giải thích giống từng dòng với output full-CLI đã có. Additivity error
+lớn nhất `6,66×10⁻¹⁵`; thời gian scoring **309,87 ms**. Đây là portability/e2e
+re-audit trên cùng benchmark đã nghiên cứu, không phải holdout mới, traffic live
+hay SLA. Hash input/output và giới hạn nằm trong [reaudit receipt](results/simargl-core-portability-reaudit-20261217.json);
+JSON/HTML row-level mới được giữ ngoài Git tại `.local/runs/simargl-portability-reaudit-20261217/`.
+
 ## Benchmark Core trên batch feature công khai
 
 Runner `scripts/benchmark_simargl_core.py` lấy part 4 từ cache có receipt,

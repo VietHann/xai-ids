@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "scope": "Full feature-CSV detect-and-explain rerun after copying the SIMARGL2021 public-LABEL bundle to a new directory; local Docker CPU only.",
+  "bundle": {
+    "dataset": "SIMARGL2021 public v1",
+    "source_schema": "public-LABEL",
+    "source_bundle_model_sha256": "8b4c690b30bd99fa369b4e0f534a45fd5e2b13014eb43b6e93c48596879128e6",
+    "copied_bundle_model_sha256": "8b4c690b30bd99fa369b4e0f534a45fd5e2b13014eb43b6e93c48596879128e6",
+    "copied_bundle_manifest_sha256": "7c2a5d38408ef56c9b8ac5561f5866ad1d3a47db0eab9ffb5a6733b140ea5a12",
+    "model_hash_equal_after_copy": true
+  },
+  "input": {
+    "path_description": "Existing part4 feature-only CSV; no labels read or required.",
+    "sha256": "5b7d28e0f2efb6f08183b52f32f8cc32921bf4f50608a9973d57f9632a0d1a38",
+    "rows": 249293
+  },
+  "execution": {
+    "command": "scripts/local.sh run python Framework/simargl_core.py detect-and-explain --bundle /work/simargl-portability-reaudit-20261217/bundle --input-csv /work/simargl-core-perf-full-cli/part4-features-only.csv --out-json /work/simargl-portability-reaudit-20261217/out/alerts.json --out-html /work/simargl-portability-reaudit-20261217/out/alerts.html --max-explained 2",
+    "host": "macOS x86_64; Docker Core Python 3.12; CPU execution",
+    "decision_latency_ms": 309.86971800302854,
+    "max_tree_shap_additivity_error": 6.661338147750939e-15,
+    "stage2": "not_applicable"
+  },
+  "result": {
+    "rows": 249293,
+    "alerts": 6441,
+    "explained_alerts": 2,
+    "record_for_record_equal_to_prior_full_cli_output": true,
+    "prior_output_sha256": "db855dd720400888bd6415195af7506e6523d09688e3e9712f6ad9d81e6aebb1",
+    "json_output_sha256": "68c1667c85ce8ed1a2f4a889ddde30993b7e0ae78d489114b5941c2c82e33c06",
+    "html_output_sha256": "7e5825776a63a72a3e5106e30c2340e3a34b75ca7242d642a9342f0df664c739",
+    "json_output_bytes": 61196617,
+    "html_output_bytes": 25036134
+  },
+  "limitations": [
+    "Input is a previously studied, unlabeled benchmark feature CSV, not a new holdout or live traffic.",
+    "SIMARGL public v1 LABEL schema only; this does not validate SIMARGL2022 ALERT or sensor ingestion.",
+    "Only two of 6,441 alerts were explained because the configured output cap is two.",
+    "Inference time is a local CPU measurement and not an SLA."
+  ]
+}
