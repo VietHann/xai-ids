@@ -177,14 +177,19 @@ def study_plan(args):
         "nsl-kdd": (args.nsl_bundle, args.nsl_test, "e5_full_nsl.py", "--official-test"),
         "cicids-2017": (args.cic_bundle, args.cic_raw, "e5_full_cic.py", "--raw-dir"),
     }
+    if args.simargl2021 is not None:
+        census["simargl2021-public-LABEL"] = (
+            args.simargl2021, args.simargl2021, "e5_simargl_public.py", "--data-dir")
     e5_inputs = {dataset: values for dataset, values in census.items() if any(values[:2])}
     selected = set(args.stages)
     if len(selected) != len(args.stages) or args.threads < 1:
         raise ValueError("Provide unique stages and a positive thread count")
     if selected & {"e2", "e3"} and len(prepared) != 2:
         raise ValueError("E2 and E3 require both --nsl-kdd and --cicids-2017 prepared directories")
-    if selected & {"e4", "e6"} and not prepared:
-        raise ValueError("E4 and E6 require a prepared NSL or CICIDS split")
+    if "e4" in selected and not prepared:
+        raise ValueError("E4 requires a prepared NSL or CICIDS split")
+    if "e6" in selected and not prepared and args.simargl2021 is None:
+        raise ValueError("E6 requires a prepared NSL, CICIDS or SIMARGL split")
     if "e1" in selected and not (prepared or args.simargl2021):
         raise ValueError("E1 requires at least one prepared dataset")
     if "e5" in selected and (not e5_inputs or any(not all(values[:2]) for values in e5_inputs.values())):
@@ -226,9 +231,16 @@ def study_plan(args):
     if "e5" in selected:
         for dataset, (bundle, source, script, source_flag) in e5_inputs.items():
             work = args.work / "e5" / dataset
-            jobs.append(command(script, "--bundle", bundle, source_flag, source, "--work", work,
-                                "--threads", args.threads, report=work / "full-summary.json",
-                                input_roots=(bundle, source)))
+            if dataset == "simargl2021-public-LABEL":
+                report = work / "summary.json"
+                jobs.append(command(
+                    script, "--data-dir", args.simargl2021, "--e1-results", args.work / "e1",
+                    "--out", work, "--threads", args.threads, report=report,
+                    input_roots=(args.simargl2021, args.work / "e1")))
+            else:
+                jobs.append(command(script, "--bundle", bundle, source_flag, source, "--work", work,
+                                    "--threads", args.threads, report=work / "full-summary.json",
+                                    input_roots=(bundle, source)))
     if "e6" in selected:
         for dataset, directory in prepared.items():
             stage1 = e3 / dataset / "stage1/seed42"
@@ -246,6 +258,14 @@ def study_plan(args):
                                     "--stage1-dir", core_gate, "--core-bundles-root", args.core_bundles_root,
                                     "--dataset", dataset, "--out", stage1_out, report=stage1_out,
                                     input_roots=(directory, bundle)))
+        if args.simargl2021 is not None:
+            out = args.work / "reports/e6-stage1/simargl2021-public-LABEL.json"
+            rebuild = args.work / "e6-stage1/simargl2021-public-LABEL-rebuild"
+            jobs.append(command(
+                "e6_stage1_real_neighbors.py", "--dataset", "simargl2021-public-LABEL",
+                "--prepared-dir", args.simargl2021, "--e1-results", args.work / "e1",
+                "--stage1-rebuild-dir", rebuild, "--out", out,
+                report=out, input_roots=(args.simargl2021, args.work / "e1")))
 
     inputs = []
     if selected - {"e5"}:
@@ -266,8 +286,16 @@ def study_plan(args):
                 stage1 = bundle / "experiment" / dataset / "stage1" / f"seed{seed}"
                 inputs.extend((bundle / "bundle.json", stage1 / "score_manifest.json"))
     if "e5" in selected:
-        for bundle, source, *_ in e5_inputs.values():
-            inputs.extend((bundle / "bundle.json", source))
+        for dataset, (bundle, source, *_rest) in e5_inputs.items():
+            if dataset == "simargl2021-public-LABEL":
+                if "e1" not in selected:
+                    inputs.extend(args.work / "e1" / "simargl2021" / "lgbm" / f"seed{seed}.json"
+                                  for seed in SEEDS)
+            else:
+                inputs.extend((bundle / "bundle.json", source))
+    if "e6" in selected and args.simargl2021 is not None and "e1" not in selected:
+        inputs.extend(args.work / "e1" / "simargl2021" / "lgbm" / f"seed{seed}.json"
+                      for seed in SEEDS)
     return jobs, inputs
 
 

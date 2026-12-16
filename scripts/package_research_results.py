@@ -56,6 +56,7 @@ REPORT_FILES = (
     "results/test-suite-20261217-trustlab-shift.md",
     "results/test-suite-20261217-trustlab-frontier.md",
     "results/test-suite-20261217-iot23-audit.md",
+    "results/test-suite-20261217-run-study-orchestration.md",
     "results/cicids-flowlint-audit-20261217.json",
     "results/cicids-flowlint-labels-v4-20261217.txt",
     "results/cicids-flowlint-sensitivity-20261217.csv",
@@ -160,7 +161,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "309 passed, 4 warnings (35.20 seconds; see the latest 17 December suite receipt).\n\n"
+        "311 passed, 4 warnings (see the latest 17 December suite receipt).\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "

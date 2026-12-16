@@ -74,7 +74,7 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python Framework/e1_matrix.py \
 
 ## Chạy các giai đoạn E1–E6 theo thứ tự
 
-`scripts/run_study.py` gọi các runner hiện có tuần tự và mặc định dùng seed 42–46 cho các ma trận. E1 có thể nhận riêng một hoặc nhiều split đã chuẩn bị; dùng `--simargl2021` khi chủ động cung cấp split SIMARGL theo protocol đã duyệt. E2 và E3 cần đủ hai split NSL/CICIDS. E4 và E6 có thể chạy trên từng bộ với artifact E2/E3 tương ứng. E5 chạy kiểm toàn bộ cảnh báo cho một Core bundle của mỗi bộ đã chỉ định và dùng cơ chế checkpoint theo shard.
+`scripts/run_study.py` gọi các runner hiện có tuần tự và mặc định dùng seed 42–46 cho các ma trận. E1 có thể nhận riêng một hoặc nhiều split đã chuẩn bị; dùng `--simargl2021` khi chủ động cung cấp split SIMARGL theo protocol đã duyệt. E2–E4 chỉ áp dụng NSL/CICIDS. Với SIMARGL, chuỗi này đưa cùng split public-LABEL vào E1, E5 TreeSHAP/LIME và E6 Stage 1 sau E1; E6 kiểm tra receipt E1, tái dựng mô hình cô lập và cần thư mục `e6-stage1/...-rebuild` mới/trống. E5 dùng checkpoint theo shard. SIMARGL không được đưa vào E2/E3 hoặc E6 Stage 2.
 
 ```sh
 XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python scripts/run_study.py \

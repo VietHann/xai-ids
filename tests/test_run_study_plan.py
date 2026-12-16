@@ -34,6 +34,35 @@ def test_e6_plan_keeps_stage2_only_when_core_bundles_are_not_provided(tmp_path):
     assert sum("e6_real_neighbors.py" in job.argv[1] for job in jobs) == 2
 
 
+def test_simargl_study_plan_adds_stage1_e6_after_e1(tmp_path):
+    value = args(tmp_path)
+    value.stages = ["e1", "e6"]
+    value.nsl_kdd = value.cicids_2017 = None
+    value.simargl2021 = tmp_path / "simargl-prepared"
+    jobs, _ = run_study.study_plan(value)
+    e1_index = next(i for i, job in enumerate(jobs) if "e1_matrix.py" in job.argv[1])
+    simargl_e6_index = next(i for i, job in enumerate(jobs)
+                            if "e6_stage1_real_neighbors.py" in job.argv[1])
+    job = jobs[simargl_e6_index]
+    assert e1_index < simargl_e6_index
+    assert "simargl2021-public-LABEL" in job.argv
+    assert "--e1-results" in job.argv and str(value.work / "e1") in job.argv
+    assert job.report == value.work / "reports/e6-stage1/simargl2021-public-LABEL.json"
+
+
+def test_simargl_e5_plan_uses_approved_e1_receipts(tmp_path):
+    value = args(tmp_path)
+    value.stages = ["e1", "e5"]
+    value.nsl_kdd = value.cicids_2017 = None
+    value.simargl2021 = tmp_path / "simargl-prepared"
+    jobs, _ = run_study.study_plan(value)
+    e1_index = next(i for i, job in enumerate(jobs) if "e1_matrix.py" in job.argv[1])
+    e5_index = next(i for i, job in enumerate(jobs) if "e5_simargl_public.py" in job.argv[1])
+    assert e1_index < e5_index
+    assert "--e1-results" in jobs[e5_index].argv
+    assert jobs[e5_index].report == value.work / "e5/simargl2021-public-LABEL/summary.json"
+
+
 def test_runner_reuses_only_receipted_reports_and_preserves_stale_artifacts(tmp_path, monkeypatch, capsys):
     script = tmp_path / "job.py"
     script.write_text("# stable job source\n", encoding="utf-8")
