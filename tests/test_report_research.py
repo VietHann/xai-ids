@@ -31,6 +31,35 @@ def test_benchmark_report_includes_all_three_e1_sources(tmp_path):
     assert {row["dataset"] for row in rows} == set(e1.dataset)
 
 
+def test_cicids_cross_source_transfer_receipt_reconciles_by_day(tmp_path):
+    frame = report_research.cicids_improved_transfer_tables(ROOT, tmp_path)
+    output = read_csv(tmp_path / "cicids-improved-transfer-daily-and-summary.csv")
+    assert len(output) == len(frame) == 11
+    daily = frame.query("cohort == 'daily'")
+    summary = frame.query("cohort == 'all_days'").iloc[0]
+    assert len(daily) == 10
+    assert daily.rows.sum() == 63_195_145
+    assert daily.fp.sum() == 20_564
+    assert daily.fn.sum() == 3_432_520
+    assert summary.fpr == pytest.approx(0.0003446881575363667)
+    assert summary.fnr == pytest.approx(0.9708939979442341)
+    assert set(daily.loc[daily.tp == 0, "member"]) == {
+        "Tuesday-20-02-2018.csv", "Wednesday-21-02-2018.csv", "Friday-02-03-2018.csv",
+    }
+
+
+def test_cicids_cross_source_transfer_crc_mismatch_fails_closed(tmp_path):
+    import json
+    source = ROOT / "cicids-improved-transfer-full.json"
+    receipt = json.loads(source.read_text())
+    receipt["days"][0]["crc32"] = "00000000"
+    (tmp_path / source.name).write_text(json.dumps(receipt))
+    output = tmp_path / "out"
+    output.mkdir()
+    with pytest.raises(ValueError, match="CRC differs from source manifest"):
+        report_research.cicids_improved_transfer_tables(tmp_path, output)
+
+
 def test_xai_report_exports_verified_e5_and_e6_tables(tmp_path):
     e5_classes, e6_overall = report_research.xai_tables(ROOT, tmp_path)
     assert len(read_csv(tmp_path / "e5-full-per-seed.csv")) == 10

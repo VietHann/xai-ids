@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from datetime import datetime
 
 import numpy as np
 import pandas as pd
@@ -154,6 +155,91 @@ def benchmark_tables(root, out):
     export_summary(classes, ["dataset", "system", "name"],
                    ["test_support", "test_recall", "test_f1", "gate_fnr"], out / "e3-test-by-class.csv")
     return confusion, e1
+
+
+def cicids_improved_transfer_tables(root, out):
+    """Validate the locked 2017-improved → 2018-improved transfer receipt."""
+    report = json.loads((root / "cicids-improved-transfer-full.json").read_text())
+    manifest = json.loads((Path(__file__).with_name("cic_improved_manifest.json")).read_text())
+    expected = manifest["2018"]
+    days = report.get("days", [])
+    freeze = report.get("freeze_sha256", "")
+    if (report.get("coverage") != "full" or report.get("scored_days") != len(expected)
+            or report.get("expected_days") != len(expected) or report.get("missing") != []
+            or len(freeze) != 64 or any(char not in "0123456789abcdef" for char in freeze)
+            or {row.get("member") for row in days} != set(expected)
+            or len(days) != len(expected)):
+        raise ValueError("CICIDS improved transfer receipt is incomplete or unbound")
+
+    rows = []
+    count_fields = ("tn", "fp", "fn", "tp")
+    slices = ("all", "without_attempted", "unseen_in_2017")
+    for item in sorted(days, key=lambda row: row["member"]):
+        member = item["member"]
+        source = expected[member]
+        if item.get("crc32") != source["crc32"]:
+            raise ValueError(f"CICIDS improved transfer CRC differs from source manifest: {member}")
+        metrics = item.get("metrics", {})
+        if set(metrics) != set(slices):
+            raise ValueError(f"CICIDS improved transfer sensitivity inventory mismatch: {member}")
+        full = metrics["all"]
+        if (full.get("normal") != source["benign"] + source["attempted"]
+                or full.get("attack") != source["rows"] - full["normal"]):
+            raise ValueError(f"CICIDS improved transfer label support mismatch: {member}")
+        day_token = "-".join(Path(member).stem.split("-")[-3:])
+        day = datetime.strptime(day_token, "%d-%m-%Y").date().isoformat()
+        seconds = item.get("seconds")
+        if not isinstance(seconds, (int, float)) or not np.isfinite(seconds) or seconds < 0:
+            raise ValueError(f"Invalid CICIDS improved transfer runtime: {member}")
+        row = {"cohort": "daily", "date": day, "member": member, "rows": source["rows"],
+               "crc32": source["crc32"], "freeze_sha256": freeze,
+               "seconds": seconds}
+        for slice_name in slices:
+            values = metrics[slice_name]
+            if any(type(values.get(name)) is not int or values[name] < 0 for name in count_fields):
+                raise ValueError(f"Invalid CICIDS improved transfer counts: {member}/{slice_name}")
+            if (values["tn"] + values["fp"] != values.get("normal")
+                    or values["fn"] + values["tp"] != values.get("attack")):
+                raise ValueError(f"CICIDS improved transfer confusion/support mismatch: {member}/{slice_name}")
+            fpr = values["fp"] / values["normal"] if values["normal"] else None
+            fnr = values["fn"] / values["attack"] if values["attack"] else None
+            if ((fpr is None) != (values.get("fpr") is None)
+                    or (fpr is not None and not np.isclose(fpr, values["fpr"], rtol=1e-10, atol=1e-12))
+                    or (fnr is None) != (values.get("fnr") is None)
+                    or (fnr is not None and not np.isclose(fnr, values["fnr"], rtol=1e-10, atol=1e-12))):
+                raise ValueError(f"CICIDS improved transfer rate mismatch: {member}/{slice_name}")
+            prefix = "" if slice_name == "all" else f"{slice_name}_"
+            row.update({f"{prefix}{name}": values.get(name) for name in (*count_fields, "normal", "attack", "fpr", "fnr")})
+        clean = metrics["without_attempted"]
+        if (clean["normal"] != source["benign"] or clean["attack"] != full["attack"]
+                or clean["fn"] != full["fn"] or clean["tp"] != full["tp"]):
+            raise ValueError(f"CICIDS improved transfer Attempted sensitivity mismatch: {member}")
+        rows.append(row)
+
+    for metric_slice in slices:
+        aggregate = report["micro"][metric_slice]
+        total_counts = {name: sum(day["metrics"][metric_slice][name] for day in days)
+                        for name in count_fields}
+        total = {"tn": aggregate["tn"], "fp": aggregate["fp"],
+                 "fn": aggregate["fn"], "tp": aggregate["tp"]}
+        if total != total_counts:
+            raise ValueError(f"CICIDS improved transfer aggregate counts mismatch: {metric_slice}")
+        if (aggregate["normal"] != aggregate["tn"] + aggregate["fp"]
+                or aggregate["attack"] != aggregate["fn"] + aggregate["tp"]
+                or not np.isclose(aggregate["fpr"], aggregate["fp"] / aggregate["normal"], rtol=1e-10)
+                or not np.isclose(aggregate["fnr"], aggregate["fn"] / aggregate["attack"], rtol=1e-10)):
+            raise ValueError(f"CICIDS improved transfer aggregate rates mismatch: {metric_slice}")
+    micro = report["micro"]["all"]
+    rows.append({"cohort": "all_days", "date": "", "member": "ALL_10_DAYS", "rows": micro["normal"] + micro["attack"],
+                 "crc32": "", "freeze_sha256": freeze, "seconds": sum(row["seconds"] for row in days),
+                 **micro,
+                 **{f"without_attempted_{key}": value
+                    for key, value in report["micro"]["without_attempted"].items()},
+                 **{f"unseen_in_2017_{key}": value
+                    for key, value in report["micro"]["unseen_in_2017"].items()}})
+    frame = pd.DataFrame(rows)
+    frame.to_csv(out / "cicids-improved-transfer-daily-and-summary.csv", index=False)
+    return frame
 
 
 def xai_tables(root, out):
@@ -641,6 +727,36 @@ def draw_e5_stage1_lime(summary, seeds, out):
     plt.close(fig)
 
 
+def draw_cicids_improved_transfer(frame, out):
+    """Plot per-day FPR/FNR for the separately locked 2017→2018 diagnostic."""
+    plt, _ = plotting()
+    daily = frame.loc[frame.cohort == "daily"].copy()
+    daily["date"] = pd.to_datetime(daily["date"])
+    daily = daily.sort_values("date")
+    if len(daily) != 10 or daily.date.nunique() != 10:
+        raise ValueError("CICIDS improved transfer plot requires all ten distinct days")
+    x = np.arange(len(daily))
+    labels = daily.date.dt.strftime("%d/%m").tolist()
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), layout="constrained")
+    panels = (
+        (axes[0], daily.fpr.to_numpy() * 100, "False positive rate (%)", "#3568a8"),
+        (axes[1], daily.fnr.to_numpy() * 100, "False negative rate (%)", "#b34545"),
+    )
+    for ax, values, ylabel, color in panels:
+        ax.plot(x, values, marker="o", markersize=5, linewidth=1.6, color=color)
+        ax.set_xticks(x, labels, rotation=45, ha="right")
+        ax.set_ylabel(ylabel)
+        ax.grid(axis="y", color="#dddddd", linewidth=.8)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylim(bottom=0, top=max(0.1, float(daily.fpr.max() * 100) * 1.15))
+    axes[1].set_ylim(0, 105)
+    fig.suptitle("CICIDS2017 improved → CICIDS2018 improved · 7 features · seed 42",
+                 fontsize=13, fontweight="bold")
+    fig.savefig(out / "cicids-cross-source-transfer.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
 def e6_stage1_tables(root, paths, out):
     """Validate and export Stage 1 real-neighbor LIME fidelity receipts."""
     from threshold_audit import file_sha256
@@ -946,9 +1062,11 @@ def main():
         p.error("Use a separate output directory for generated reports")
     a.out.mkdir(parents=True, exist_ok=False)
     confusion, e1 = benchmark_tables(a.archive, a.out)
+    cicids_transfer = cicids_improved_transfer_tables(a.archive, a.out)
     e5_classes, e6_overall = xai_tables(a.archive, a.out)
     e5_lime_summary, e5_lime_seeds, _ = e5_stage1_lime_tables(a.archive, a.out)
     draw_confusions(confusion, a.out)
+    draw_cicids_improved_transfer(cicids_transfer, a.out)
     draw_e4(a.archive, a.out)
     draw_e1(e1, a.out)
     draw_e5(e5_classes, a.out)
