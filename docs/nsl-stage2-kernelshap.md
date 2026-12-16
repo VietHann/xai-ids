@@ -112,8 +112,8 @@ NSL/CICIDS; xem [báo cáo census và artifacts có hash](e5-kernelshap-census.m
 Test suite tại thời điểm census có 252 passed, 4 warnings ([receipt](results/test-suite-20261215-kernelshap.md));
 suite Core SIMARGL trước runner E5 có **261 passed**; sau runner Stage 1 LIME đạt **265 passed, 5 warnings**
 ([receipt lịch sử](results/test-suite-20261216-e5-stage1-lime-resume.md)).
-Suite đầy đủ mới nhất sau tích hợp CICIDS transfer report đạt **277 passed, 4 warnings**
-([receipt](results/test-suite-20261216-cic-unsw-transfer.md)).
+Suite đầy đủ mới nhất sau runner TRUST Lab đạt **280 passed, 4 warnings**
+([receipt](results/test-suite-20261216-trustlab-transfer.md)).
 
 ```sh
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \

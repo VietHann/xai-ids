@@ -1,20 +1,48 @@
-# Tiền kiểm nguồn chuyển miền ngoài
+# TRUST Lab external-transfer preflight and disposition
 
-**Ngày kiểm tra:** 16/12/2026  
-**Kết luận:** Không đưa TRUST Lab vào phép chấm E1 hay mẫu số nghiệm thu.
+**Updated:** 16/12/2026. The initial preflight excluded TRUST Lab because the
+canonical `PortScan.csv.gz` at the pinned author commit is truncated. A
+subsequent check found the author's `PortScan_recovered.csv.zip` at that same
+commit. Its Git blob hash matches, ZIP CRC passes, and its recovered member
+contains 107,566 complete rows. The full 16-session collection therefore
+passed input preflight using that recovered member; the truncated gzip was not
+used. The completed transfer score is in
+[the result report](../trustlab-transfer-full.md) and
+[the aggregate JSON](trustlab-transfer-20261216.json).
 
-## Nguồn và phạm vi dự kiến
+## Pinned source and audit
 
-TRUST Lab là ứng viên cho một phép thử bổ sung CICIDS-2017 → capture testbed độc lập. Bài báo mô tả dữ liệu gồm 16 file theo lớp, khoảng 4,6 triệu bidirectional flow, trích bằng CICFlowMeter; mỗi capture session chứa benign hoặc một họ attack. Đây là capture từ testbed ảo hóa có kiểm soát, không phải lưu lượng production. Bài báo khuyến nghị chia theo file/session để tránh leakage ([bài báo, mục 3.1](https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1803271/full)); dữ liệu được công bố tại [DOI 10.82432/10317/21203](https://doi.org/10.82432/10317/21203).
+The source is `trustlabupct/trustlab_dataset` at commit
+`c207488ba85804d74ff82413122e9762b7a4c529`. The author paper reports 16
+single-class capture files, about 4.6 million bidirectional flows and
+CICFlowMeter 4.0 extraction, with capture/session boundaries relevant to
+splitting ([article, methods](https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1803271/full)).
+The institution lists dataset DOI 10.82432/10317/21203 and CC BY 4.0
+([metadata](https://portalinvestigacion.upct.es/documentos/69821f20df011a1efbe63b28?lang=en_US)).
 
-Đã khóa tham chiếu kho tác giả GitHub tại commit `c207488ba85804d74ff82413122e9762b7a4c529` (commit date `2026-09-04T09:00:50Z`). Preflight tải file canonical `Datasets/PortScan/PortScan.csv.gz`, không dùng bản `PortScan_recovered.csv.zip`. Git blob SHA-1 `fc126471eeb441674e47b56cafa5708e038b1a93` khớp chính xác nội dung tải về; SHA-256 nội dung là `8690f084767333bb01ce1e7ecd420c95631aaaa7c92caab59f27deca4c0a3c16`.
+The full audit verified Git blob SHA-1 and SHA-256 for every used archive
+member, decompression/ZIP integrity, row widths, label values, all seven
+registered transfer features, finiteness and row counts. It found 4,501,678
+rows across the 16 files: 2,572,388 Benign and 1,929,290 Attack. The seven
+mapped feature headers are consistent and finite. Some unused columns vary in
+spelling or presence, so this does not establish full-schema equivalence.
+Per-file hashes and supports are recorded in
+[the input manifest](trustlab-dataset-preflight-20261216.json).
 
-Header có 79 cột, gồm `Label` và các cột đo flow. Bảy đặc trưng trong protocol CICIDS improved có tên tương ứng trong schema TRUST Lab dưới các alias CICFlowMeter rút gọn (`Pkt Len Std`, `TotLen Bwd Pkts`, `Bwd Pkt Len Mean`, `Bwd Pkt Len Max`, `TotLen Fwd Pkts`, `Pkt Len Mean`, `Pkt Len Max`). Kiểm tên cột chỉ xác nhận khả năng ánh xạ ban đầu, không xác nhận tương đương build extractor hoặc phân phối.
+## Scoring disposition
 
-## Lý do loại
+A pre-score protocol locked the CICIDS2017 improved source training and
+validation policy, feature mapping, threshold rule, full target population and
+metrics. The recreated source model's freeze hash was recorded before target
+scoring. TRUST labels and scores did not select or change the model or cutoff.
+One pass scored all rows, with no exclusions. This is a supplementary binary
+Stage 1 transfer, outside the E1 sample denominator. It does not modify the
+SIMARGL2021 public `LABEL` denominator or the separately reported SIMARGL2022
+`ALERT` result.
 
-Archive `PortScan.csv.gz` không qua kiểm tra toàn vẹn gzip: `gzip -t` trả `unexpected end of file`; luồng giải nén dừng ở 33.361.601 byte, không có footer gzip (`eof=false`), trong khi ISIZE ở header khai báo `4.266.960.192` byte (modulo 2³²). Vì byte tải về khớp Git blob SHA của commit đã khóa, đây là lỗi trong artifact được công bố tại đường dẫn đó chứ không phải sai khác do tải nhầm commit.
-
-Không dùng dữ liệu lỗi để ước lượng số dòng, gán nhãn, train, chọn threshold hoặc chấm metric. Không có kết quả external-transfer từ TRUST Lab được tạo. Do cổng dữ liệu toàn vẹn thất bại, không tiếp tục suy diễn từ việc tên cột tương thích. Vì vậy mẫu số chính SIMARGL2021 public v1 `LABEL`, báo cáo riêng SIMARGL2022 v1 `ALERT`, cùng các kết quả E1 hiện có giữ nguyên; TRUST Lab không thay thế dữ liệu hoặc kết quả nào.
-
-Để mở lại phép thử này cần lấy archive hoàn chỉnh từ endpoint dữ liệu chính thức/được tác giả xác nhận, xác minh toàn vẹn và schema, rồi khóa rõ train/validation chỉ trên CICIDS-2017 và test theo toàn bộ capture/session TRUST trước khi xem score. Nếu nguồn không cung cấp artifact toàn vẹn, phép bổ sung bị loại khỏi deliverable.
+The result is strongly negative: FNR 99.6417%, recall 0.3583%, FPR 0.2168%,
+ROC-AUC 0.5951. The full per-category counts, exact-vector sensitivity and
+timing are in the linked report and JSON. This transfer metric is evidence
+against generalizing the frozen source model to this target; it is not a
+multiclass result, Stage 2 evaluation, packet-level faithfulness claim, or live
+IDS validation.

@@ -55,9 +55,12 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 2. **Khóa một bài kiểm chuyển nguồn trước khi chỉnh model.** Cố định nguồn,
    nhãn, session/capture grouping, xử lý trùng và chính sách FPR/FNR.
    Chọn cấu hình và ngưỡng từ train/validation; giữ tập mới chưa xem.
-   Nếu chưa có capture độc lập đủ Normal và Attack, ghi là thiếu bằng
-   chứng, không gọi lại fold đã xem là độc lập. Chốt mức FNR chấp nhận
-   được với bên nghiệm thu trước lượt xác nhận.
+   TRUST Lab đã được dùng như một external session-labeled collection có
+   Benign và 15 họ Attack, với transfer Stage 1 khóa trước score; kết quả
+   FNR 99,6417% là âm tính ([báo cáo](trustlab-transfer-full.md)). Điều đó
+   chưa xác nhận checkpoint E1 15 cột, Stage 2, sensor hoặc production. Không
+   gọi lại fold đã xem là độc lập; chốt mức FNR chấp nhận được với bên nghiệm
+   thu trước bất kỳ lượt xác nhận mới nào.
 3. **Khép các phép đo E6 còn thiếu và nhóm giải thích chưa được xác nhận.** E1
    đã đủ 105/105 lượt theo scope; dùng [runner đã kiểm định danh và resume](e1-e2-run-identity.md)
    khi cần phát lại. E6 Stage 1/2 đã có phép đo thật theo lớp trên NSL/CICIDS;
@@ -72,10 +75,11 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    nhưng test chỉ có 14 Port Scanning và không có DoS. SIMARGL2021 public
    `LABEL` vẫn giữ trong mẫu số chính; sensor `ALERT` năm 2021 và capture
    độc lập còn chưa được xác nhận. Xem [đối chiếu nguồn và ứng viên test
-   độc lập](data-provenance-and-holdout.md). Cần capture độc lập đủ Normal và
-   Attack để kết luận chuyển nguồn. Ứng viên CIC-ToN-IoT UQ không đạt đối
+   độc lập](data-provenance-and-holdout.md). TRUST Lab có đủ nhóm nhãn đơn
+   nhưng kết quả Stage 1 rất yếu; cần mức FNR chấp nhận được và đánh giá gắn
+   với cấu hình hai tầng/sensor trước khi kết luận phạm vi hệ thống. Ứng viên CIC-ToN-IoT UQ không đạt đối
    chiếu inventory sau khi xác minh archive, nên không có metric transfer
-   hợp lệ; xem [receipt](results/cic-ton-transfer-preflight-20261216.md). Đã bổ sung CICIDS→CIC-UNSW external flow-file transfer (5 seed, inventory khớp, FNR 95,7820%) nhưng timestamp có ba ngày lịch, chưa chứng minh session/capture partition; xem [báo cáo](cic-unsw-transfer-full.md). Đây là kết quả chuyển miền âm tính, chưa khép điều kiện holdout capture độc lập.
+   hợp lệ; xem [receipt](results/cic-ton-transfer-preflight-20261216.md). Đã bổ sung CICIDS→CIC-UNSW external flow-file transfer (5 seed, inventory khớp, FNR 95,7820%) nhưng timestamp có ba ngày lịch, chưa chứng minh session/capture partition; xem [báo cáo](cic-unsw-transfer-full.md). Các external transfer hiện có đều cho thấy recall rất yếu; chưa đủ để nghiệm thu toàn hệ thống.
 
 ## Chốt thêm sau rà soát độc lập
 

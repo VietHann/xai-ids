@@ -25,7 +25,12 @@ REPORT_FILES = (
     "results/test-suite-20261216-package-rebuild.md",
     "results/test-suite-20261216-class-id-audit.md",
     "results/test-suite-20261216-cic-unsw-transfer.md",
+    "results/test-suite-20261216-trustlab-transfer.md",
     "results/external-transfer-preflight-20261216.md",
+    "trustlab-transfer-full.md",
+    "cicids-trustlab-transfer-protocol.md",
+    "results/trustlab-dataset-preflight-20261216.json",
+    "results/trustlab-transfer-20261216.json",
     "results/cic-ton-transfer-preflight-20261216.md",
     "results/cic-ton-transfer-preflight-20261216.json",
     "cic-unsw-transfer-full.md",
@@ -82,7 +87,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "277 passed, 4 warnings, 60.02 giây.\n\n"
+        "280 passed, 4 warnings, 50.92 giây.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
@@ -95,7 +100,11 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "Chưa coi đây là flow mapping ground truth hay perturbation có nhãn đã xác nhận. "
         "Xem E6 PCAP pilot và JSON aggregate trong report/. "
         "Đọc acceptance-checklist.md và data-provenance-and-holdout.md trước khi "
-        "trích dẫn. CIC-ToN-IoT UQ bị loại vì inventory trong archive khác "
+        "trích dẫn. CICIDS2017 improved→TRUST Lab đã chấm đủ 4.501.678 dòng "
+        "trên 16 session, FNR 99.6417%, FPR 0.2168%, AUC 0.5951; đây là kết quả "
+        "external Stage 1 âm tính, không thuộc mẫu số E1 hay xác nhận live IDS. "
+        "Dùng PortScan recovered ZIP do tác giả phát hành; manifest và metric "
+        "chi tiết trong report/. CIC-ToN-IoT UQ bị loại vì inventory trong archive khác "
         "số UQ công bố; xem receipt trong report/. CICIDS→CIC-UNSW là transfer âm tính, FNR >95%; nhóm timestamp chưa xác minh capture/session split, xem report và receipt.\n\n"
         "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
         "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
