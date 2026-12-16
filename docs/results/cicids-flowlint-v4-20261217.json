@@ -1,0 +1,331 @@
+{
+ "dataset": "xaiids-cicids2017-local",
+ "lineage": "CICFlowMeter feature set (no Flow ID column)",
+ "mapped": {
+  "dst_port": "Destination Port",
+  "duration_us": "Flow Duration",
+  "fwd_pkts": "Total Fwd Packets",
+  "bwd_pkts": "Total Backward Packets",
+  "syn": "SYN Flag Count",
+  "fin": "FIN Flag Count",
+  "rst": "RST Flag Count",
+  "fwd_init_win": "Init_Win_bytes_forward",
+  "bwd_init_win": "Init_Win_bytes_backward",
+  "pkt_len_max": "Max Packet Length",
+  "pkt_len_min": "Min Packet Length",
+  "fwd_hdr_len": "Fwd Header Length",
+  "flow_iat_mean": "Flow IAT Mean",
+  "flow_iat_max": "Flow IAT Max",
+  "flow_iat_min": "Flow IAT Min",
+  "flow_bytes_s": "Flow Bytes/s",
+  "flow_pkts_s": "Flow Packets/s",
+  "idle_min": "Idle Min",
+  "active_max": "Active Max"
+ },
+ "results": [
+  {
+   "check": "timestamp_format",
+   "verdict": "n/a",
+   "affected": null,
+   "total": 0,
+   "detail": "no parseable Timestamp values",
+   "id": "F1"
+  },
+  {
+   "check": "time_and_length_units",
+   "verdict": "info",
+   "affected": null,
+   "total": 5579945,
+   "detail": "time: whole microseconds (0.0% fractional; Java CICFlowMeter-like); packet lengths: too few TCP rows",
+   "id": "F2"
+  },
+  {
+   "check": "inferred_flow_timeout",
+   "verdict": "info",
+   "affected": null,
+   "total": 2830743,
+   "detail": "max duration 120.0 s; 99.99th pct 120.0 s",
+   "id": "F3"
+  },
+  {
+   "check": "timestamp_resolution",
+   "verdict": "info",
+   "affected": null,
+   "total": 0,
+   "detail": "no parseable timestamps",
+   "id": "F4"
+  },
+  {
+   "check": "flow_id_order",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "F5"
+  },
+  {
+   "check": "offload_frames",
+   "verdict": "fire",
+   "affected": 463336,
+   "total": 2830743,
+   "detail": "packets longer than an Ethernet frame (the capturing host merged segments; packet counts and sizes depend on its offload settings), largest 24820 bytes",
+   "id": "C1"
+  },
+  {
+   "check": "disordered_input",
+   "verdict": "info",
+   "affected": 115,
+   "total": 2830743,
+   "detail": "115 flows with negative duration (0 of 1 ms or more), most negative -0.013 ms",
+   "id": "C2"
+  },
+  {
+   "check": "timestamps_out_of_range",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "C3"
+  },
+  {
+   "check": "file_boundaries",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "C4"
+  },
+  {
+   "check": "timeout_splits",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "D1"
+  },
+  {
+   "check": "split_syn_retries",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "D2"
+  },
+  {
+   "check": "ipv6_present",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": "no IPv6 rows at all: the extractor may have dropped them (stock CICFlowMeter reads IPv4 only unless readIP6 is set)",
+   "id": "V1"
+  },
+  {
+   "check": "icmp_missing",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": "0 rows with protocol 1 (ICMP), 0 with protocol 0, 0 with protocol 58 (ICMPv6)",
+   "id": "V2"
+  },
+  {
+   "check": "udp_present",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": "no UDP rows among 0: the extractor may read TCP only (NTLFlowLyzer does), or UDP was filtered out",
+   "id": "V3"
+  },
+  {
+   "check": "unsupported_traffic",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 2830743,
+   "detail": null,
+   "id": "V4"
+  },
+  {
+   "check": "single_packet_flows_missing",
+   "verdict": "fire",
+   "affected": 0,
+   "total": 2830743,
+   "detail": "0 one-packet flows (0.000%): flows of a single packet (unanswered SYNs, lone datagrams) are (almost) not in the data; real traffic has many",
+   "id": "V5"
+  },
+  {
+   "check": "ipv6_zero_flags",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": "TCP flags and window sizes all zero (the IPv6 TCP header was never read): IPv6 TCP 0.0%, IPv4 TCP 0.0%",
+   "id": "E1"
+  },
+  {
+   "check": "ipv6_protocol_0",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "E2"
+  },
+  {
+   "check": "ipv4_frames_as_ipv6",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "E3"
+  },
+  {
+   "check": "ipv6_milliseconds",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "E4"
+  },
+  {
+   "check": "ipv6_udp_header_length",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "E5"
+  },
+  {
+   "check": "tcp_flag_counts",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "E6"
+  },
+  {
+   "check": "split_after_first_fin",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "E7"
+  },
+  {
+   "check": "split_after_fin_exchange",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "E8"
+  },
+  {
+   "check": "first_packet_twice",
+   "verdict": "clean",
+   "affected": 1880,
+   "total": 337550,
+   "detail": "1880 of 337550 two-packet one-way flows have both packets at the same instant (a lone packet counted twice looks like this)",
+   "id": "E9"
+  },
+  {
+   "check": "infinite_rates",
+   "verdict": "fire",
+   "affected": 4340,
+   "total": 2830743,
+   "detail": "rates over a zero duration: NaN 1358, infinite 2867; negative placeholder on zero-duration rows 0; negative rate with a nonzero duration 115; duration 0 in 2867 rows",
+   "id": "E10"
+  },
+  {
+   "check": "iat_timestamp",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "E11"
+  },
+  {
+   "check": "time_in_features",
+   "verdict": "n/a",
+   "affected": 0,
+   "total": 0,
+   "detail": null,
+   "id": "E12"
+  },
+  {
+   "check": "post_processing",
+   "verdict": "fire",
+   "affected": 308381,
+   "total": 2830743,
+   "detail": "308381 exact duplicate rows; 0 empty rows; no address columns; no source-file column",
+   "id": "H1"
+  },
+  {
+   "check": "csv_format",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 8,
+   "detail": "Line endings by file: LF 8",
+   "id": "H2"
+  },
+  {
+   "check": "spreadsheet_row_cap",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 8,
+   "detail": "0 of 8 files have exactly 1048575 data rows, the most a spreadsheet holds (rows past it were cut off)",
+   "id": "H3"
+  },
+  {
+   "check": "rows_dropped_by_reader",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 2830743,
+   "detail": "2830743 data lines in the files, 2830743 rows read (0 blank lines)",
+   "id": "H4"
+  },
+  {
+   "check": "post_processing_tools",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 4,
+   "detail": "no trace of a spreadsheet, pandas, concatenation or deduplication",
+   "id": "H5"
+  },
+  {
+   "check": "pandas_index",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "no saved index column",
+   "id": "H6"
+  },
+  {
+   "check": "number_rewritten",
+   "verdict": "clean",
+   "affected": 0,
+   "total": 577740,
+   "detail": "doubles >= 1e7: 0 Java (2.9999E7), 0 Python (29999000.0), 560236 plain digits (29999000), 0 spreadsheet or printf (1.45E+07; 0 rounded to three or fewer significant digits), 17504 other decimals (can't say)",
+   "id": "H7"
+  },
+  {
+   "check": "address_family",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "n/a (no address column)",
+   "id": "G1"
+  },
+  {
+   "check": "split_gap",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "n/a (addresses [], ports ['Destination Port'], protocol [])",
+   "id": "G2"
+  },
+  {
+   "check": "ecn_order",
+   "verdict": "n/a",
+   "affected": null,
+   "total": null,
+   "detail": "cwr ['CWE Flag Count'], ece ['ECE Flag Count'], syn ['SYN Flag Count'], pkts ['Total Fwd Packets', 'Total Backward Packets'] | 2830743 rows, 0 handshake-only, 0 of them with ECN flags, 0 with CWR > ECE | verdict: n/a",
+   "id": "G3"
+  }
+ ]
+}

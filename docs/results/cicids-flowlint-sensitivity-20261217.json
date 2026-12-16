@@ -1,0 +1,233 @@
+{
+  "baseline_summary_sha256": "a1e30d39db01d24d5fc50bbf2104ec103f0a13a9848f5ca5d7fecf7abccca11f",
+  "framework_source_sha256": {
+    "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+    "e1_matrix.py": "5e5c5bd145f835de7160918fabfdecc65e515b6a8915077c6cb5139eb545a278",
+    "e1_stage1_bench.py": "926e9a72732c5a4e470e2bf897444a5b0c60b562228c1f1d7dbe8950b0c46dfc"
+  },
+  "interpretation_limits": [
+    "FlowLint reports potential capture/offload artifacts from this feature table; the oversized-frame flag is a proxy, not packet-level ground truth.",
+    "The local CSV source hashes differ from the FlowLint paper's CIC-IDS2017 files; this local rerun is exploratory.",
+    "The packet-size-family ablation leaves only destination port and two initial-window features; it is a diagnostic feature set, not the proposed final detector.",
+    "This is a feature sensitivity check on the already used row split and is not an independent capture holdout."
+  ],
+  "max_fpr": 0.01,
+  "model": "lgbm",
+  "run_identities": {
+    "drop-max-packet-length": {
+      "e1_manifest_sha256": "e5bc610e2f3471c0609032dfb26987229dcd8602579f8d1f3adc141a2646a09a",
+      "manifest": {
+        "code_sha256": {
+          "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+          "e1_matrix.py": "5e5c5bd145f835de7160918fabfdecc65e515b6a8915077c6cb5139eb545a278",
+          "e1_stage1_bench.py": "926e9a72732c5a4e470e2bf897444a5b0c60b562228c1f1d7dbe8950b0c46dfc",
+          "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+          "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+        },
+        "input_sha256": {
+          "cicids-2017": {
+            "X_test.pkl": "b7c9e446b4c3e62dd1858beedcf94c4aa954cc76bda7c88092858a40c882cb4c",
+            "X_train.pkl": "47a87371f6b0eeb49be60a6b48bca56115281e154e8f408ce20f4733cfb867a4",
+            "X_val.pkl": "5698c0f46582da09062fe124ad63452b513024d0c284756c9e7307f8a8879d81",
+            "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+            "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+            "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+            "meta.json": "ec9142c2899fe6135e6157404a0bc4e822b7205f3a1edf3dc018d6562d53fd3d"
+          }
+        },
+        "models": [
+          "lgbm"
+        ],
+        "options": {
+          "max_epochs": 30,
+          "max_fpr": 0.01,
+          "max_test_rows": null,
+          "max_train_rows": null,
+          "max_validation_rows": null,
+          "patience": 5,
+          "sample_seed": 42
+        },
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    "keep-port-and-initial-windows": {
+      "e1_manifest_sha256": "a7fffae04dd872400180fd5440c8dc452094bc2b3e0c05401f588f8e190caaf9",
+      "manifest": {
+        "code_sha256": {
+          "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+          "e1_matrix.py": "5e5c5bd145f835de7160918fabfdecc65e515b6a8915077c6cb5139eb545a278",
+          "e1_stage1_bench.py": "926e9a72732c5a4e470e2bf897444a5b0c60b562228c1f1d7dbe8950b0c46dfc",
+          "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+          "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+        },
+        "input_sha256": {
+          "cicids-2017": {
+            "X_test.pkl": "99f640954d87efde6792a948d3a1bc5e72bd5225e836ce816990b35ba8539bb6",
+            "X_train.pkl": "4bd745202ed0712f67911a788f8b2c1e7e4924f3fecdb2be956a8e30b6e28ebe",
+            "X_val.pkl": "58820834f2c2c8f0cf487d7104affbaa64125ef3a78cf4992bfd99b4033378d6",
+            "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+            "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+            "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+            "meta.json": "dbabc90513c807f534f0ef4de1b5188997d1d966ad107ebbf5031063c133dc93"
+          }
+        },
+        "models": [
+          "lgbm"
+        ],
+        "options": {
+          "max_epochs": 30,
+          "max_fpr": 0.01,
+          "max_test_rows": null,
+          "max_train_rows": null,
+          "max_validation_rows": null,
+          "patience": 5,
+          "sample_seed": 42
+        },
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    }
+  },
+  "runner_source_sha256": "b81a21d884de5f4adce772bd24806304582090dd9aa09cd05ea5280f4ac22c8a",
+  "schema_version": 1,
+  "scope": "exploratory CICIDS2017 E1 feature ablation; not a replacement for the registered E1 result",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "source_data_dir": "prepared/<variant>/",
+  "summary_sha256": "094451e70ec76e1726409c16100ec411023127f725fa68739cba6332643c45f3",
+  "threshold_selection": "validation only; per-run receipt in each run directory",
+  "variants": {
+    "drop-max-packet-length": {
+      "dataset": "CICIDS-2017",
+      "dropped_features": [
+        "Max Packet Length"
+      ],
+      "feature_names": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean"
+      ],
+      "parent_feature_set": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "parent_prepared_files_sha256": {
+        "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+        "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+        "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+        "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+        "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+        "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+        "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+      },
+      "schema_version": 1,
+      "variant_files_sha256": {
+        "X_test.pkl": "b7c9e446b4c3e62dd1858beedcf94c4aa954cc76bda7c88092858a40c882cb4c",
+        "X_train.pkl": "47a87371f6b0eeb49be60a6b48bca56115281e154e8f408ce20f4733cfb867a4",
+        "X_val.pkl": "5698c0f46582da09062fe124ad63452b513024d0c284756c9e7307f8a8879d81",
+        "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+        "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+        "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+        "meta.json": "ec9142c2899fe6135e6157404a0bc4e822b7205f3a1edf3dc018d6562d53fd3d"
+      }
+    },
+    "keep-port-and-initial-windows": {
+      "dataset": "CICIDS-2017",
+      "dropped_features": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "feature_names": [
+        "Destination Port",
+        "Init_Win_bytes_backward",
+        "Init_Win_bytes_forward"
+      ],
+      "parent_feature_set": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "parent_prepared_files_sha256": {
+        "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+        "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+        "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+        "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+        "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+        "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+        "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+      },
+      "schema_version": 1,
+      "variant_files_sha256": {
+        "X_test.pkl": "99f640954d87efde6792a948d3a1bc5e72bd5225e836ce816990b35ba8539bb6",
+        "X_train.pkl": "4bd745202ed0712f67911a788f8b2c1e7e4924f3fecdb2be956a8e30b6e28ebe",
+        "X_val.pkl": "58820834f2c2c8f0cf487d7104affbaa64125ef3a78cf4992bfd99b4033378d6",
+        "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+        "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+        "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+        "meta.json": "dbabc90513c807f534f0ef4de1b5188997d1d966ad107ebbf5031063c133dc93"
+      }
+    }
+  }
+}
