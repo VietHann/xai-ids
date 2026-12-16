@@ -1,0 +1,750 @@
+{
+  "code_sha256": {
+    "cic_ton_transfer.py": "1b14e831ebdfdcbb976edf805fc9b3abfb43df118840903d39d275e5049cd5ca",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  },
+  "dataset": "CIC-ToN-IoT",
+  "dataset_variant": "UQ CICFlowMeter-v4 artifact; 5,351,760-row official inventory",
+  "download_metadata": {
+    "accessType": "OPEN",
+    "canDownload": true,
+    "id": 267,
+    "packagingStatus": 0,
+    "uuid": "127784c0-ef9d-11ed-a964-b70596e96ad5"
+  },
+  "inventory_basis": {
+    "class_counts": {
+      "Backdoor": 27145,
+      "Benign": 2515236,
+      "DDoS": 202,
+      "DoS": 145,
+      "Injection": 277696,
+      "MITM": 517,
+      "Password": 340208,
+      "Ransomware": 5098,
+      "Scanning": 36205,
+      "XSS": 2149308
+    },
+    "dataset_record": "https://researchdata.edu.au/cic-ton-iot/3370539",
+    "inventory_match": true,
+    "legacy_page_with_different_inventory": "https://staff.itee.uq.edu.au/marius/NIDS_datasets/",
+    "publication_confirming_v4_inventory": "https://doi.org/10.1016/j.bdr.2022.100359",
+    "publisher_page": "https://www.cyber.uq.edu.au/project/machine-learning-based-nids-datasets",
+    "rows": 5351760
+  },
+  "limitations": [
+    "This is an external labeled flow-file transfer, not a verified session-independent capture holdout.",
+    "Target labels and the full target inventory were read only for post-fit evaluation; the cutoff was selected on source validation.",
+    "Only seven matched CICFlowMeter features were used; this does not validate the 15-column E1 model, Stage 2, or production operation.",
+    "DoS and DDoS target supports are only 145 and 202 rows, so their per-class rates are imprecise.",
+    "The legacy UQ staff page publishes a different inventory; this report binds to the exact SHA-verified archive and the current UQ Cyber Research Centre inventory matching its counts."
+  ],
+  "mean_sd_across_seeds": {
+    "average_precision": {
+      "mean": 0.3904218834418899,
+      "sd_sample": 0.0033049397404860768
+    },
+    "fnr": {
+      "mean": 0.9983118774951315,
+      "sd_sample": 0.000139650128512162
+    },
+    "fpr": {
+      "mean": 0.002355484733838097,
+      "sd_sample": 0.0008029201569154176
+    },
+    "recall": {
+      "mean": 0.001688122504868635,
+      "sd_sample": 0.00013965012851216237
+    },
+    "roc_auc": {
+      "mean": 0.21883099559295918,
+      "sd_sample": 0.003899682462383062
+    },
+    "target_inference_seconds": {
+      "mean": 61.132831945800014,
+      "sd_sample": 3.5807324861745533
+    },
+    "train_seconds": {
+      "mean": 20.87126684320001,
+      "sd_sample": 0.8672828180681463
+    }
+  },
+  "models": [
+    {
+      "best_iteration": 389,
+      "seed": 42,
+      "source_validation": {
+        "alerts": 7967,
+        "average_precision": 0.9935017682175789,
+        "fn": 91,
+        "fnr": 0.011772315653298835,
+        "fp": 328,
+        "fpr": 0.003865098630718107,
+        "fpr_wilson_95_row_level": [
+          0.003469486705827042,
+          0.004305625724312096
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.9588301744696874,
+        "recall": 0.9882276843467012,
+        "roc_auc": 0.9990493713208475,
+        "threshold": 0.11210283027205285,
+        "tn": 84534,
+        "tp": 7639
+      },
+      "target": {
+        "alerts": 8779,
+        "average_precision": 0.3897062459184078,
+        "fn": 2832113,
+        "fnr": 0.9984449276649872,
+        "fp": 4368,
+        "fpr": 0.0017366163652237801,
+        "fpr_wilson_95_row_level": [
+          0.0016859160922171523,
+          0.001788838607021251
+        ],
+        "n_attack": 2836524,
+        "n_normal": 2515236,
+        "per_attack_family": {
+          "Backdoor": {
+            "fn": 27048,
+            "fnr": 0.9964265979001657,
+            "recall": 0.0035734020998342236,
+            "support": 27145,
+            "true_positive": 97
+          },
+          "Benign": {
+            "false_positive": 4368,
+            "fpr": 0.0017366163652237801,
+            "support": 2515236
+          },
+          "DDoS": {
+            "fn": 202,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 202,
+            "true_positive": 0
+          },
+          "DoS": {
+            "fn": 145,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 145,
+            "true_positive": 0
+          },
+          "Injection": {
+            "fn": 276844,
+            "fnr": 0.9969318967504033,
+            "recall": 0.0030681032495966814,
+            "support": 277696,
+            "true_positive": 852
+          },
+          "MITM": {
+            "fn": 511,
+            "fnr": 0.988394584139265,
+            "recall": 0.01160541586073501,
+            "support": 517,
+            "true_positive": 6
+          },
+          "Password": {
+            "fn": 339740,
+            "fnr": 0.9986243709730518,
+            "recall": 0.0013756290269482199,
+            "support": 340208,
+            "true_positive": 468
+          },
+          "Ransomware": {
+            "fn": 5064,
+            "fnr": 0.9933307179285995,
+            "recall": 0.006669282071400549,
+            "support": 5098,
+            "true_positive": 34
+          },
+          "Scanning": {
+            "fn": 36161,
+            "fnr": 0.9987846982460986,
+            "recall": 0.0012153017539013949,
+            "support": 36205,
+            "true_positive": 44
+          },
+          "XSS": {
+            "fn": 2146398,
+            "fnr": 0.9986460758532514,
+            "recall": 0.0013539241467486278,
+            "support": 2149308,
+            "true_positive": 2910
+          }
+        },
+        "precision": 0.5024490260849755,
+        "recall": 0.0015550723350128538,
+        "roc_auc": 0.217829240984161,
+        "threshold": 0.11210283027205285,
+        "tn": 2510868,
+        "tp": 4411
+      },
+      "target_inference_seconds": 64.29508039600012,
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.11210283027205285,
+        "val_fnr": 0.011772315653298837,
+        "val_fpr": 0.003865098630718107
+      },
+      "threshold_selection_source": "CICIDS-2017 validation only",
+      "train_seconds": 21.692928618999986
+    },
+    {
+      "best_iteration": 345,
+      "seed": 43,
+      "source_validation": {
+        "alerts": 7976,
+        "average_precision": 0.993558764637142,
+        "fn": 90,
+        "fnr": 0.01164294954721863,
+        "fp": 336,
+        "fpr": 0.0039593693290283045,
+        "fpr_wilson_95_row_level": [
+          0.0035587201704838987,
+          0.00440492512193486
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.9578736208625878,
+        "recall": 0.9883570504527813,
+        "roc_auc": 0.9990657177745664,
+        "threshold": 0.11551952314387928,
+        "tn": 84526,
+        "tp": 7640
+      },
+      "target": {
+        "alerts": 14102,
+        "average_precision": 0.3934231918060744,
+        "fn": 2831331,
+        "fnr": 0.9981692381238445,
+        "fp": 8909,
+        "fpr": 0.003542013552605004,
+        "fpr_wilson_95_row_level": [
+          0.0034693480987867463,
+          0.0036161954605440235
+        ],
+        "n_attack": 2836524,
+        "n_normal": 2515236,
+        "per_attack_family": {
+          "Backdoor": {
+            "fn": 27040,
+            "fnr": 0.9961318843249217,
+            "recall": 0.0038681156750782833,
+            "support": 27145,
+            "true_positive": 105
+          },
+          "Benign": {
+            "false_positive": 8909,
+            "fpr": 0.003542013552605004,
+            "support": 2515236
+          },
+          "DDoS": {
+            "fn": 202,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 202,
+            "true_positive": 0
+          },
+          "DoS": {
+            "fn": 145,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 145,
+            "true_positive": 0
+          },
+          "Injection": {
+            "fn": 276770,
+            "fnr": 0.9966654182991472,
+            "recall": 0.003334581700852731,
+            "support": 277696,
+            "true_positive": 926
+          },
+          "MITM": {
+            "fn": 511,
+            "fnr": 0.988394584139265,
+            "recall": 0.01160541586073501,
+            "support": 517,
+            "true_positive": 6
+          },
+          "Password": {
+            "fn": 339690,
+            "fnr": 0.9984774020599163,
+            "recall": 0.0015225979400837134,
+            "support": 340208,
+            "true_positive": 518
+          },
+          "Ransomware": {
+            "fn": 4969,
+            "fnr": 0.9746959591996861,
+            "recall": 0.02530404080031385,
+            "support": 5098,
+            "true_positive": 129
+          },
+          "Scanning": {
+            "fn": 36150,
+            "fnr": 0.9984808728076232,
+            "recall": 0.0015191271923767435,
+            "support": 36205,
+            "true_positive": 55
+          },
+          "XSS": {
+            "fn": 2145854,
+            "fnr": 0.9983929711330345,
+            "recall": 0.0016070288669655535,
+            "support": 2149308,
+            "true_positive": 3454
+          }
+        },
+        "precision": 0.3682456389164657,
+        "recall": 0.0018307618761554635,
+        "roc_auc": 0.22284371492344696,
+        "threshold": 0.11551952314387928,
+        "tn": 2506327,
+        "tp": 5193
+      },
+      "target_inference_seconds": 57.88270154399993,
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.11551952314387928,
+        "val_fnr": 0.011642949547218673,
+        "val_fpr": 0.0039593693290283045
+      },
+      "threshold_selection_source": "CICIDS-2017 validation only",
+      "train_seconds": 20.141453484000067
+    },
+    {
+      "best_iteration": 348,
+      "seed": 44,
+      "source_validation": {
+        "alerts": 7989,
+        "average_precision": 0.9933895793162937,
+        "fn": 93,
+        "fnr": 0.012031047865459249,
+        "fp": 352,
+        "fpr": 0.0041479107256487,
+        "fpr_wilson_95_row_level": [
+          0.0037373653558608172,
+          0.004603345661117184
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.9559394166979597,
+        "recall": 0.9879689521345407,
+        "roc_auc": 0.9990403002052217,
+        "threshold": 0.11109073495824504,
+        "tn": 84510,
+        "tp": 7637
+      },
+      "target": {
+        "alerts": 11641,
+        "average_precision": 0.38581699623740384,
+        "fn": 2831727,
+        "fnr": 0.9983088456152671,
+        "fp": 6844,
+        "fpr": 0.002721017033789275,
+        "fpr_wilson_95_row_level": [
+          0.0026573947950742534,
+          0.0027861582343972928
+        ],
+        "n_attack": 2836524,
+        "n_normal": 2515236,
+        "per_attack_family": {
+          "Backdoor": {
+            "fn": 27041,
+            "fnr": 0.9961687235218272,
+            "recall": 0.003831276478172776,
+            "support": 27145,
+            "true_positive": 104
+          },
+          "Benign": {
+            "false_positive": 6844,
+            "fpr": 0.002721017033789275,
+            "support": 2515236
+          },
+          "DDoS": {
+            "fn": 202,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 202,
+            "true_positive": 0
+          },
+          "DoS": {
+            "fn": 145,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 145,
+            "true_positive": 0
+          },
+          "Injection": {
+            "fn": 276837,
+            "fnr": 0.9969066893293386,
+            "recall": 0.0030933106706614428,
+            "support": 277696,
+            "true_positive": 859
+          },
+          "MITM": {
+            "fn": 511,
+            "fnr": 0.988394584139265,
+            "recall": 0.01160541586073501,
+            "support": 517,
+            "true_positive": 6
+          },
+          "Password": {
+            "fn": 339645,
+            "fnr": 0.9983451300380943,
+            "recall": 0.0016548699619056578,
+            "support": 340208,
+            "true_positive": 563
+          },
+          "Ransomware": {
+            "fn": 4989,
+            "fnr": 0.97861906630051,
+            "recall": 0.021380933699489995,
+            "support": 5098,
+            "true_positive": 109
+          },
+          "Scanning": {
+            "fn": 36157,
+            "fnr": 0.9986742162684712,
+            "recall": 0.0013257837315287944,
+            "support": 36205,
+            "true_positive": 48
+          },
+          "XSS": {
+            "fn": 2146200,
+            "fnr": 0.9985539531793489,
+            "recall": 0.0014460468206511118,
+            "support": 2149308,
+            "true_positive": 3108
+          }
+        },
+        "precision": 0.41207800017180657,
+        "recall": 0.0016911543847328632,
+        "roc_auc": 0.2134117515873044,
+        "threshold": 0.11109073495824504,
+        "tn": 2508392,
+        "tp": 4797
+      },
+      "target_inference_seconds": 58.220014024999955,
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.11109073495824504,
+        "val_fnr": 0.012031047865459277,
+        "val_fpr": 0.0041479107256487
+      },
+      "threshold_selection_source": "CICIDS-2017 validation only",
+      "train_seconds": 21.517680361999965
+    },
+    {
+      "best_iteration": 390,
+      "seed": 45,
+      "source_validation": {
+        "alerts": 7977,
+        "average_precision": 0.9934864706931124,
+        "fn": 91,
+        "fnr": 0.011772315653298835,
+        "fp": 338,
+        "fpr": 0.003982937003605854,
+        "fpr_wilson_95_row_level": [
+          0.003581038011668705,
+          0.00442974049631996
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.9576281810204338,
+        "recall": 0.9882276843467012,
+        "roc_auc": 0.9990497691968542,
+        "threshold": 0.10773193596499532,
+        "tn": 84524,
+        "tp": 7639
+      },
+      "target": {
+        "alerts": 10754,
+        "average_precision": 0.39384822378197515,
+        "fn": 2831353,
+        "fnr": 0.9981769940955902,
+        "fp": 5583,
+        "fpr": 0.0022196724283526474,
+        "fpr_wilson_95_row_level": [
+          0.0021622682548976166,
+          0.0022785970950812014
+        ],
+        "n_attack": 2836524,
+        "n_normal": 2515236,
+        "per_attack_family": {
+          "Backdoor": {
+            "fn": 27047,
+            "fnr": 0.9963897587032603,
+            "recall": 0.003610241296739731,
+            "support": 27145,
+            "true_positive": 98
+          },
+          "Benign": {
+            "false_positive": 5583,
+            "fpr": 0.0022196724283526474,
+            "support": 2515236
+          },
+          "DDoS": {
+            "fn": 202,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 202,
+            "true_positive": 0
+          },
+          "DoS": {
+            "fn": 145,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 145,
+            "true_positive": 0
+          },
+          "Injection": {
+            "fn": 276810,
+            "fnr": 0.9968094607052316,
+            "recall": 0.00319053929476838,
+            "support": 277696,
+            "true_positive": 886
+          },
+          "MITM": {
+            "fn": 511,
+            "fnr": 0.988394584139265,
+            "recall": 0.01160541586073501,
+            "support": 517,
+            "true_positive": 6
+          },
+          "Password": {
+            "fn": 339803,
+            "fnr": 0.9988095518036025,
+            "recall": 0.001190448196397498,
+            "support": 340208,
+            "true_positive": 405
+          },
+          "Ransomware": {
+            "fn": 4602,
+            "fnr": 0.9027069438995684,
+            "recall": 0.09729305610043154,
+            "support": 5098,
+            "true_positive": 496
+          },
+          "Scanning": {
+            "fn": 36176,
+            "fnr": 0.9991990056622013,
+            "recall": 0.0008009943377986466,
+            "support": 36205,
+            "true_positive": 29
+          },
+          "XSS": {
+            "fn": 2146057,
+            "fnr": 0.998487420137086,
+            "recall": 0.001512579862914017,
+            "support": 2149308,
+            "true_positive": 3251
+          }
+        },
+        "precision": 0.48084433699088713,
+        "recall": 0.0018230059044097636,
+        "roc_auc": 0.22242851718947187,
+        "threshold": 0.10773193596499532,
+        "tn": 2509653,
+        "tp": 5171
+      },
+      "target_inference_seconds": 65.6111685809999,
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.10773193596499532,
+        "val_fnr": 0.011772315653298837,
+        "val_fpr": 0.003982937003605854
+      },
+      "threshold_selection_source": "CICIDS-2017 validation only",
+      "train_seconds": 19.756952490999993
+    },
+    {
+      "best_iteration": 371,
+      "seed": 46,
+      "source_validation": {
+        "alerts": 7991,
+        "average_precision": 0.9934935449358548,
+        "fn": 91,
+        "fnr": 0.011772315653298835,
+        "fp": 352,
+        "fpr": 0.0041479107256487,
+        "fpr_wilson_95_row_level": [
+          0.0037373653558608172,
+          0.004603345661117184
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.955950444249781,
+        "recall": 0.9882276843467012,
+        "roc_auc": 0.9990488934123105,
+        "threshold": 0.10573939361595093,
+        "tn": 84510,
+        "tp": 7639
+      },
+      "target": {
+        "alerts": 8289,
+        "average_precision": 0.389314759465588,
+        "fn": 2832154,
+        "fnr": 0.9984593819759677,
+        "fp": 3919,
+        "fpr": 0.001558104289219779,
+        "fpr_wilson_95_row_level": [
+          0.0015101159518843773,
+          0.0016076151406195025
+        ],
+        "n_attack": 2836524,
+        "n_normal": 2515236,
+        "per_attack_family": {
+          "Backdoor": {
+            "fn": 27044,
+            "fnr": 0.9962792411125437,
+            "recall": 0.0037207588874562532,
+            "support": 27145,
+            "true_positive": 101
+          },
+          "Benign": {
+            "false_positive": 3919,
+            "fpr": 0.001558104289219779,
+            "support": 2515236
+          },
+          "DDoS": {
+            "fn": 202,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 202,
+            "true_positive": 0
+          },
+          "DoS": {
+            "fn": 145,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 145,
+            "true_positive": 0
+          },
+          "Injection": {
+            "fn": 276863,
+            "fnr": 0.9970003168932934,
+            "recall": 0.0029996831067066144,
+            "support": 277696,
+            "true_positive": 833
+          },
+          "MITM": {
+            "fn": 511,
+            "fnr": 0.988394584139265,
+            "recall": 0.01160541586073501,
+            "support": 517,
+            "true_positive": 6
+          },
+          "Password": {
+            "fn": 339813,
+            "fnr": 0.9988389455862297,
+            "recall": 0.0011610544137703994,
+            "support": 340208,
+            "true_positive": 395
+          },
+          "Ransomware": {
+            "fn": 5031,
+            "fnr": 0.9868575912122401,
+            "recall": 0.013142408787759905,
+            "support": 5098,
+            "true_positive": 67
+          },
+          "Scanning": {
+            "fn": 36168,
+            "fnr": 0.9989780417069466,
+            "recall": 0.0010219582930534456,
+            "support": 36205,
+            "true_positive": 37
+          },
+          "XSS": {
+            "fn": 2146377,
+            "fnr": 0.9986363052666254,
+            "recall": 0.001363694733374649,
+            "support": 2149308,
+            "true_positive": 2931
+          }
+        },
+        "precision": 0.5272047291591265,
+        "recall": 0.001540618024032231,
+        "roc_auc": 0.2176417532804118,
+        "threshold": 0.10573939361595093,
+        "tn": 2511317,
+        "tp": 4370
+      },
+      "target_inference_seconds": 59.65519518300016,
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.10573939361595093,
+        "val_fnr": 0.011772315653298837,
+        "val_fpr": 0.0041479107256487
+      },
+      "threshold_selection_source": "CICIDS-2017 validation only",
+      "train_seconds": 21.24731926000004
+    }
+  ],
+  "runtime": {
+    "hardware": "Colab CPU; LightGBM GPU unused",
+    "lightgbm": "4.6.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1"
+  },
+  "schema_version": 1,
+  "scope": "supplementary external Stage 1 transfer; excluded from E1 denominator",
+  "source": {
+    "bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+    "dataset": "CICIDS-2017",
+    "features": {
+      "Bwd Packet Length Max": "Bwd Pkt Len Max",
+      "Bwd Packet Length Mean": "Bwd Pkt Len Mean",
+      "Max Packet Length": "Pkt Len Max",
+      "Packet Length Mean": "Pkt Len Mean",
+      "Packet Length Std": "Pkt Len Std",
+      "Total Length of Bwd Packets": "TotLen Bwd Pkts",
+      "Total Length of Fwd Packets": "TotLen Fwd Pkts"
+    },
+    "model": "LightGBM binary Normal/Attack",
+    "parameters": {
+      "class_weight": "balanced",
+      "deterministic": true,
+      "early_stopping_rounds": 50,
+      "force_col_wise": true,
+      "n_estimators": 1000,
+      "n_jobs": 2
+    },
+    "source_manifest_sha256": "88bb29509282a1e764061c2f3f3fef7dbe37e5e3677005bfe408ec5d2112755e",
+    "source_npz_sha256": "06ac1d468d89b01c4faaccb2a6894652f2f0d4ebaddb74abfc40a577bece1f04",
+    "split": "existing seed-42 CICIDS-2017 train/validation only; source test not loaded",
+    "threshold": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "validation_max_fpr": 0.01
+    }
+  },
+  "status": "completed_external_stage1_transfer",
+  "target_provenance": {
+    "archive_bytes": 565356342,
+    "archive_member": "a40a412453292fe6_MOHANAD_A4706/data/CIC-ToN-IoT.csv",
+    "archive_members": 7,
+    "archive_sha256": "d3f6b20242d1dbcedeb740f357bf4b231391548f45eb74872b4d261acaaf7245",
+    "csv_bagit_sha1": "5a1e5954512212b4511adbd60ba509bd5d19fc5c",
+    "csv_bytes": 2989504284,
+    "csv_crc32": "4d337eaf",
+    "csv_sha256": "545ce5ea0554c4dd7998df8bf2e84cd5a4139a4bff8af8b0f3b6a459d50610ba"
+  }
+}

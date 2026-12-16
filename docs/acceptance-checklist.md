@@ -77,9 +77,7 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    độc lập còn chưa được xác nhận. Xem [đối chiếu nguồn và ứng viên test
    độc lập](data-provenance-and-holdout.md). TRUST Lab có đủ nhóm nhãn đơn
    nhưng kết quả Stage 1 rất yếu; cần mức FNR chấp nhận được và đánh giá gắn
-   với cấu hình hai tầng/sensor trước khi kết luận phạm vi hệ thống. Ứng viên CIC-ToN-IoT UQ không đạt đối
-   chiếu inventory sau khi xác minh archive, nên không có metric transfer
-   hợp lệ; xem [receipt](results/cic-ton-transfer-preflight-20261216.md). Đã bổ sung CICIDS→CIC-UNSW external flow-file transfer (5 seed, inventory khớp, FNR 95,7820%) nhưng timestamp có ba ngày lịch, chưa chứng minh session/capture partition; xem [báo cáo](cic-unsw-transfer-full.md). Các external transfer hiện có đều cho thấy recall rất yếu; chưa đủ để nghiệm thu toàn hệ thống.
+   với cấu hình hai tầng/sensor trước khi kết luận phạm vi hệ thống. CICIDS→CIC-ToN-IoT UQ v4 đã chạy 5 seed sau khi đối chiếu archive với inventory UQ hiện hành; FNR 99,8312%, recall 0,1688%, AUC 0,2188. Đây là negative transfer Stage 1 ngoài E1, không phải capture holdout; xem [báo cáo](cic-ton-transfer-full.md). CICIDS→CIC-UNSW external flow-file transfer cũng có FNR 95,7820%, timestamp ba ngày chưa chứng minh session/capture partition; xem [báo cáo](cic-unsw-transfer-full.md). External transfer cho thấy recall rất yếu, chưa đủ để nghiệm thu toàn hệ thống.
 
 ## Chốt thêm sau rà soát độc lập
 

@@ -40,6 +40,7 @@ REPORT_FILES = (
     "results/test-suite-20261216-trustlab-transfer.md",
     "results/test-suite-20261216-packet-testbed.md",
     "results/test-suite-20261216-e6-deletion.md",
+    "results/test-suite-20261217-cic-ton-transfer.md",
     "results/p0-current-v2/summary.csv",
     "results/p0-current-v2/classes.csv",
     "results/p0-current-v2/per-seed.csv",
@@ -57,12 +58,14 @@ REPORT_FILES = (
     "results/trustlab-transfer-20261216.json",
     "results/cic-ton-transfer-preflight-20261216.md",
     "results/cic-ton-transfer-preflight-20261216.json",
+    "cic-ton-transfer-full.md",
+    "results/cic-ton-transfer-uq-v4-20261217.json",
     "cic-unsw-transfer-full.md",
     "results/cic-unsw-transfer-20261216.json",
     "results/cic-unsw-transfer-preflight-20261216.json",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
-FIXED_ZIP_TIMESTAMP = (2026, 12, 16, 0, 0, 0)
+FIXED_ZIP_TIMESTAMP = (2026, 12, 17, 0, 0, 0)
 
 
 def sha256(data: bytes) -> str:
@@ -128,13 +131,13 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         raise ValueError(f"Aggregate inventory mismatch: expected {EXPECTED_COUNTS}, got {counts}")
 
     readme = (
-        "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-16\n\n"
+        "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-17\n\n"
         "Nội dung: report/ chứa handoff, báo cáo tổng hợp, checklist nghiệm thu, "
         "báo cáo P0 đa lớp cùng bảng summary/per-seed/per-class/confusion/provenance, "
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "293 passed, 4 warnings.\n\n"
+        "295 passed, 4 warnings (32.11 seconds; see the 17 December suite receipt).\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
@@ -151,8 +154,11 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "trên 16 session, FNR 99.6417%, FPR 0.2168%, AUC 0.5951; đây là kết quả "
         "external Stage 1 âm tính, không thuộc mẫu số E1 hay xác nhận live IDS. "
         "Dùng PortScan recovered ZIP do tác giả phát hành; manifest và metric "
-        "chi tiết trong report/. CIC-ToN-IoT UQ bị loại vì inventory trong archive khác "
-        "số UQ công bố; xem receipt trong report/. CICIDS→CIC-UNSW là transfer âm tính, FNR >95%; nhóm timestamp chưa xác minh capture/session split, xem report và receipt.\n\n"
+        "chi tiết trong report/. CIC-ToN-IoT UQ CICFlowMeter-v4 đã chấm 5 seed trên "
+        "5.351.760 flow; FNR 99.8312%, recall 0.1688%, AUC 0.2188. Đây là negative "
+        "Stage 1 transfer ngoài E1; inventory khớp trang UQ hiện hành. Preflight legacy "
+        "được giữ và đánh dấu superseded trong report/. CICIDS→CIC-UNSW là transfer âm tính, "
+        "FNR >95%; nhóm timestamp chưa xác minh capture/session split, xem report và receipt.\n\n"
         "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
         "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
         "ngoài ghi hash ZIP.\n"
@@ -164,7 +170,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
     ).encode("utf-8")
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    archive_path = out_dir / "xai-ids-research-results-2026-12-16.zip"
+    archive_path = out_dir / "xai-ids-research-results-2026-12-17.zip"
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for name, content in members:
             add_member(archive, name, content)
@@ -189,11 +195,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--aggregate-dir", type=Path,
-        default=Path(".local/runs/published-audit-final-20261216-v5"),
+        default=Path(".local/runs/published-audit-final-20261217-repro"),
     )
     parser.add_argument(
         "--out-dir", type=Path,
-        default=Path(".local/runs/final-delivery-20261216"),
+        default=Path(".local/runs/final-delivery-20261217"),
     )
     parser.add_argument(
         "--report-source-commit", required=True,

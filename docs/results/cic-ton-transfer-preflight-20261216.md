@@ -1,4 +1,6 @@
-# CIC-ToN-IoT transfer preflight: excluded
+# CIC-ToN-IoT transfer preflight: historical decision (superseded for v4)
+
+> This records the 16 December decision made against the legacy UQ inventory available at that time. The hash-verified archive is the UQ CICFlowMeter-v4 artifact and its 5,351,760-row inventory matches the current UQ Cyber Research Centre page. A five-seed supplementary Stage 1 transfer was completed on 17 December; see [the versioned v4 report](../cic-ton-transfer-full.md) and [JSON receipt](cic-ton-transfer-uq-v4-20261217.json). The transfer remains outside the E1 denominator. The receipt below is retained unchanged as a historical preflight record.
 
 **Decision date: 16 December 2026.** CIC-ToN-IoT was evaluated as a possible supplementary external transfer check, outside the E1 denominator. It was excluded before producing any valid target metrics because the verified archive contents materially disagree with the University of Queensland's published inventory.
 
