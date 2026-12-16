@@ -39,6 +39,7 @@ import pandas as pd
 import shap
 from scipy.special import softmax
 from sklearn.model_selection import StratifiedShuffleSplit
+from class_selection import resolve_class_index
 
 DEFAULT_CLASS_NAMES = ["Normal", "DoS", "Probe", "R2L", "U2R"]
 
@@ -292,17 +293,30 @@ def shap_barplots(
     print(f"[SHAP] Saved global bar plot to {output_path}")
 
 
+def _resolve_plot_class_index(class_names, class_index, n_classes):
+    """Resolve a requested class against metadata names; default to the first attack."""
+    names = list(class_names)
+    if len(names) != n_classes:
+        raise ValueError(
+            f"class_names has {len(names)} entries but SHAP produced {n_classes} classes"
+        )
+    try:
+        return resolve_class_index(names, requested=class_index)
+    except ValueError as exc:
+        raise ValueError(str(exc).replace("Class index", "class_index")) from exc
+
+
 def shap_beeswarmplot(
     model,
     X_train: pd.DataFrame,
     X_test: pd.DataFrame,
-    class_index: int = 0,
+    class_index: Optional[int] = None,
     class_names: List[str] = DEFAULT_CLASS_NAMES,
     output_path: str = "shap_beeswarm.png",
     precomputed: Optional[Tuple[List[np.ndarray], np.ndarray, pd.DataFrame]] = None,
 ):
     shap_list, _, X_eval = precomputed or compute_shap_explanations(model, X_train, X_test)
-    cls_idx = min(class_index, len(shap_list) - 1)
+    cls_idx = _resolve_plot_class_index(class_names, class_index, len(shap_list))
     plt.figure(figsize=(10, 6))
     shap.summary_plot(
         shap_list[cls_idx],
@@ -322,7 +336,7 @@ def shap_waterfallplot(
     X_train: pd.DataFrame,
     X_test: pd.DataFrame,
     instance_index=0,
-    class_index: int = 0,
+    class_index: Optional[int] = None,
     class_names: List[str] = DEFAULT_CLASS_NAMES,
     output_path: str = "shap_waterfall.png",
     precomputed: Optional[Tuple[List[np.ndarray], np.ndarray, pd.DataFrame]] = None,
@@ -336,7 +350,7 @@ def shap_waterfallplot(
             f"Test row {instance_index} is not in the SHAP evaluation set; pass include_index={instance_index} "
             "to compute_shap_explanations."
         )
-    cls_idx = min(class_index, len(shap_list) - 1)
+    cls_idx = _resolve_plot_class_index(class_names, class_index, len(shap_list))
     pos = X_eval.index.get_loc(instance_index)
     base_val = float(expected_values[cls_idx]) if len(expected_values) > cls_idx else float(expected_values[0])
 

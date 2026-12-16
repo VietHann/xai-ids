@@ -42,8 +42,12 @@ E6_STAGE1_SIMARGL_SOURCES = {
     "e6_stage1_simargl_refit.py", "tabnet_model.py", "threshold_audit.py",
 }
 E6_STAGE1_RECORDED_SOURCE_HASHES = {
-    "All_models.py": ("861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
-                      "All_models-f394d44.py"),
+    "All_models.py": (
+        ("a93d8e21a352dd9a2b66775306b1559e91f3b23f206401b256110697857c6245",
+         "All_models-e9a8df6.py"),
+        ("861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+         "All_models-f394d44.py"),
+    ),
     "e5_explain_alerts.py": ("fa59381844cb94fbb8514bb896a9893acd9da285a1788d0a1706e04325edc70b",
                              "e5_explain_alerts-2657a68.py"),
     "e6_stage1_real_neighbors.py": ("6e795b63e96f21c87fe5587505b1c4be40d86e19352d53d1ea4f84362088e9b3",
@@ -90,9 +94,12 @@ def known_source_fingerprint(code_root, name, digest):
     recorded = E6_STAGE1_RECORDED_SOURCE_HASHES.get(name)
     if recorded is None:
         return False
-    expected_hash, snapshot_name = recorded
-    snapshot = code_root.parent / "docs" / "source-snapshots" / snapshot_name
-    return digest == expected_hash and snapshot.is_file() and file_sha256(snapshot) == digest
+    candidates = recorded if isinstance(recorded[0], tuple) else (recorded,)
+    for expected_hash, snapshot_name in candidates:
+        snapshot = code_root.parent / "docs" / "source-snapshots" / snapshot_name
+        if digest == expected_hash and snapshot.is_file() and file_sha256(snapshot) == digest:
+            return True
+    return False
 
 
 def benchmark_tables(root, out):

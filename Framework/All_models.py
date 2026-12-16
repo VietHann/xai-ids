@@ -34,6 +34,7 @@ import time
 
 import numpy as np
 import pandas as pd
+from class_selection import resolve_class_index
 from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.metrics import (
     accuracy_score,
@@ -82,17 +83,10 @@ def set_seed(seed: int = SEED) -> None:
 
 def resolve_explanation_class(class_names, normal_index, requested=None):
     """Choose a metadata class ID; default to the first non-normal class."""
-    names = list(class_names)
-    if not names or len(names) != len(set(names)):
-        raise ValueError("Class names must be non-empty and unique")
-    if not isinstance(normal_index, int) or not 0 <= normal_index < len(names):
-        raise ValueError("Normal class index is outside the metadata class order")
-    index = requested
-    if index is None:
-        index = next((i for i in range(len(names)) if i != normal_index), None)
-    if not isinstance(index, int) or not 0 <= index < len(names):
-        raise ValueError(f"Explanation class index must be in [0, {len(names) - 1}]")
-    return index
+    try:
+        return resolve_class_index(class_names, requested=requested, normal_index=normal_index)
+    except ValueError as exc:
+        raise ValueError(str(exc).replace("Class index", "Explanation class index")) from exc
     try:
         import tensorflow as tf
         tf.random.set_seed(seed)
