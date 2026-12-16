@@ -272,6 +272,8 @@ def study_plan(args):
         inputs.extend(directory / "meta.json" for directory in prepared.values())
     if "e1" in selected and args.simargl2021:
         inputs.append(args.simargl2021 / "meta.json")
+    if args.simargl2021 is not None and selected & {"e5", "e6"}:
+        inputs.append(args.simargl2021 / "meta.json")
     if "e2" not in selected and selected & {"e3", "e4", "e6"}:
         inputs.append(e2 / "manifest.json")
     if "e3" not in selected and selected & {"e4", "e6"}:
@@ -289,11 +291,13 @@ def study_plan(args):
         for dataset, (bundle, source, *_rest) in e5_inputs.items():
             if dataset == "simargl2021-public-LABEL":
                 if "e1" not in selected:
+                    inputs.append(args.work / "e1" / "manifest.json")
                     inputs.extend(args.work / "e1" / "simargl2021" / "lgbm" / f"seed{seed}.json"
                                   for seed in SEEDS)
             else:
                 inputs.extend((bundle / "bundle.json", source))
     if "e6" in selected and args.simargl2021 is not None and "e1" not in selected:
+        inputs.append(args.work / "e1" / "manifest.json")
         inputs.extend(args.work / "e1" / "simargl2021" / "lgbm" / f"seed{seed}.json"
                       for seed in SEEDS)
     return jobs, inputs

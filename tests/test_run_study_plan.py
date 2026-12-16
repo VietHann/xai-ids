@@ -72,6 +72,8 @@ def test_simargl_downstream_only_requires_all_existing_e1_receipts(tmp_path):
     expected = {value.work / "e1/simargl2021/lgbm" / f"seed{seed}.json"
                 for seed in (42, 43, 44, 45, 46)}
     assert expected.issubset(set(inputs))
+    assert value.work / "e1/manifest.json" in inputs
+    assert value.simargl2021 / "meta.json" in inputs
     assert sum("e5_simargl_public.py" in job.argv[1] for job in jobs) == 1
     assert sum("e6_stage1_real_neighbors.py" in job.argv[1] for job in jobs) == 1
 
