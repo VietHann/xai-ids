@@ -553,8 +553,6 @@ def main():
             a.lime_samples != 500, a.top_k != 5, a.sample_seed != 101,
         )):
             p.error("SIMARGL E6 parameters are locked: model seeds 42–46, LIME seeds 42–44, 30/class, 24 neighbors, 8192 pool, 512 background, 500 samples, top-5, sample seed 101")
-        if a.stage1_rebuild_dir.exists() and any(a.stage1_rebuild_dir.iterdir()):
-            p.error("SIMARGL --stage1-rebuild-dir must be new or empty")
     elif not a.stage1_dir or not a.core_bundles_root:
         p.error("NSL-KDD/CICIDS require --stage1-dir and --core-bundles-root")
     if a.out.exists():

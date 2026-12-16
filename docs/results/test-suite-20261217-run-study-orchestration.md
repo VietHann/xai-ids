@@ -1,6 +1,6 @@
 # Full software suite after SIMARGL study-plan integration
 
-- Result: **311 passed, 4 warnings**.
+- Result: **313 passed, 4 warnings, 34.14 seconds**.
 - Scope: full repository suite after connecting SIMARGL2021 public-LABEL E5 and E6 Stage 1 runners to `scripts/run_study.py` and updating the deterministic package receipt.
 - Targeted plan tests: **5 passed**.
 - The plan-only audit showed E1 first, then SIMARGL E5 and E6 Stage 1 using the same prepared public-LABEL split and E1 result directory.

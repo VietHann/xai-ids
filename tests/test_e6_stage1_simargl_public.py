@@ -12,6 +12,8 @@ from e6_explanation_audit import compact_rows, dataset_groups, expand_rows
 from e6_stage1_real_neighbors import (SIMARGL_ARTIFACTS, SIMARGL_E1_CODE, SIMARGL_SEEDS,
                                      SIMARGL_DATASET, compare_e1_value, feature_group_names,
                                      stage1_source_fingerprints, verify_simargl_inputs)
+from e6_stage1_simargl_refit import (prepare_output, preserve_incomplete_seed,
+                                    seed_receipt_matches)
 from threshold_audit import file_sha256
 
 
@@ -48,6 +50,43 @@ def test_simargl_protocol_one_hot_is_one_semantic_categorical_group():
 
 def write_json(path, value):
     path.write_text(json.dumps(value), encoding="utf-8")
+
+
+def test_simargl_e1_refit_resume_reuses_only_matching_seed_and_preserves_partial(tmp_path):
+    out = prepare_output(tmp_path / "refit", {
+        "input_sha256": {"meta.json": "input-hash"},
+        "e1_manifest_sha256": "manifest-hash",
+        "e1_receipt_sha256": {"42": "receipt-hash"},
+    })
+    seed_dir = out / "seed42"
+    seed_dir.mkdir()
+    model, val, test = (seed_dir / name for name in (
+        "model.joblib", "p_attack_val.npy", "p_attack_test.npy"))
+    model.write_bytes(b"model")
+    val.write_bytes(b"validation scores")
+    test.write_bytes(b"test scores")
+    receipt = {
+        "dataset": "RoEduNet-SIMARGL2021", "source_schema": "public-LABEL", "seed": 42,
+        "input_sha256": {"meta.json": "input-hash"},
+        "e1_manifest_sha256": "manifest-hash", "e1_receipt_sha256": "receipt-hash",
+        "model_sha256": file_sha256(model), "p_attack_val_sha256": file_sha256(val),
+        "p_attack_test_sha256": file_sha256(test),
+    }
+    write_json(seed_dir / "receipt.json", receipt)
+    assert seed_receipt_matches(seed_dir, 42, json.loads((out / "manifest.json").read_text()))
+    test.write_bytes(b"tampered scores")
+    assert not seed_receipt_matches(seed_dir, 42, json.loads((out / "manifest.json").read_text()))
+    with pytest.raises(ValueError, match="identity differs"):
+        prepare_output(out, {"different": "run"})
+
+    partial = out / "seed43"
+    partial.mkdir()
+    (partial / "interrupted.tmp").write_bytes(b"partial")
+    preserve_incomplete_seed(partial)
+    assert not partial.exists()
+    archived = list((out / ".recovery").glob("seed43-*"))
+    assert len(archived) == 1
+    assert (archived[0] / "interrupted.tmp").read_bytes() == b"partial"
 
 
 def test_simargl_input_receipts_bind_exact_e1_split_and_current_training_code(tmp_path):

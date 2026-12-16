@@ -7,9 +7,12 @@ for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "LOKY_
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
+from datetime import datetime, timezone
+import uuid
 
 import joblib
 import numpy as np
@@ -35,6 +38,72 @@ def atomic_npy(path, values):
     with temp.open("wb") as stream:
         np.save(stream, np.asarray(values, dtype="<f8"), allow_pickle=False)
     os.replace(temp, path)
+
+
+def _regular_file(path):
+    path = Path(path)
+    return path.is_file() and not path.is_symlink() and path.stat().st_nlink == 1
+
+
+def seed_receipt_matches(seed_dir, seed, manifest):
+    """Reuse only a complete refit seed bound to the exact E1/input identity."""
+    seed_dir = Path(seed_dir)
+    receipt_path = seed_dir / "receipt.json"
+    model_path, val_path, test_path = (seed_dir / name for name in (
+        "model.joblib", "p_attack_val.npy", "p_attack_test.npy"))
+    if (seed_dir.is_symlink() or not seed_dir.is_dir()
+            or not all(_regular_file(path) for path in (receipt_path, model_path, val_path, test_path))):
+        return False
+    try:
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        return (
+            receipt.get("dataset") == "RoEduNet-SIMARGL2021"
+            and receipt.get("source_schema") == "public-LABEL"
+            and receipt.get("seed") == seed
+            and receipt.get("input_sha256") == manifest["input_sha256"]
+            and receipt.get("e1_manifest_sha256") == manifest["e1_manifest_sha256"]
+            and receipt.get("e1_receipt_sha256") == manifest["e1_receipt_sha256"][str(seed)]
+            and receipt.get("model_sha256") == file_sha256(model_path)
+            and receipt.get("p_attack_val_sha256") == file_sha256(val_path)
+            and receipt.get("p_attack_test_sha256") == file_sha256(test_path)
+        )
+    except (OSError, ValueError, KeyError, json.JSONDecodeError):
+        return False
+
+
+def prepare_output(out, manifest):
+    """Create or validate a resumable directory; reject a different run identity."""
+    out = Path(out)
+    if out.is_symlink():
+        raise ValueError("Rebuild output must not be a symlink")
+    out.mkdir(parents=True, exist_ok=True)
+    manifest_path = out / "manifest.json"
+    if manifest_path.exists():
+        if not _regular_file(manifest_path):
+            raise ValueError("Rebuild manifest must be a regular, unlinked file")
+        try:
+            existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError("Existing rebuild manifest is invalid; preserve it and choose a new output") from exc
+        if existing != manifest:
+            raise ValueError("Rebuild identity differs; preserve existing output and choose a new path")
+    elif any(out.iterdir()):
+        raise ValueError("Nonempty rebuild output has no manifest; preserve it and choose a new path")
+    else:
+        atomic_json(manifest_path, manifest)
+    return out
+
+
+def preserve_incomplete_seed(seed_dir):
+    seed_dir = Path(seed_dir)
+    recovery = seed_dir.parent / ".recovery"
+    recovery.mkdir(exist_ok=True)
+    if recovery.is_symlink() or not recovery.is_dir():
+        raise ValueError("Rebuild recovery path must be a real directory")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+    target = recovery / f"{seed_dir.name}-{stamp}-{uuid.uuid4().hex[:8]}"
+    os.replace(seed_dir, target)
+    print(f"Preserved incomplete refit seed at {target}", flush=True)
 
 
 def main():
@@ -63,18 +132,25 @@ def main():
         "versions": {name: version(name) for name in ("numpy", "pandas", "scikit-learn", "lightgbm")},
     }
     out = args.out.resolve()
-    if out.exists() and any(out.iterdir()):
-        parser.error("Rebuild output must be new or empty; choose an isolated path")
-    out.mkdir(parents=True, exist_ok=True)
-    atomic_json(out / "manifest.json", manifest)
+    try:
+        prepare_output(out, manifest)
+    except ValueError as error:
+        parser.error(str(error))
     from All_models import load_artifacts
     arrays = load_artifacts(args.prepared_dir)
     for seed in args.model_seeds:
+        seed_dir = out / f"seed{seed}"
+        if seed_receipt_matches(seed_dir, seed, manifest):
+            print(f"Reusing verified E1 refit seed {seed}", flush=True)
+            continue
+        if seed_dir.exists() or seed_dir.is_symlink():
+            if seed_dir.is_symlink() or not seed_dir.is_dir():
+                parser.error(f"Unsafe existing refit seed path: {seed_dir}")
+            preserve_incomplete_seed(seed_dir)
         print(f"Rebuilding E1-verified LightGBM seed {seed}", flush=True)
         with threadpool_limits(limits=1):
             model, p_val, p_test, threshold, parity = reconstruct_simargl_seed(
                 seed, arrays, e1_receipts[seed])
-        seed_dir = out / f"seed{seed}"
         seed_dir.mkdir(parents=True, exist_ok=True)
         model_path, val_path, test_path = (seed_dir / name for name in (
             "model.joblib", "p_attack_val.npy", "p_attack_test.npy"))

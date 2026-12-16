@@ -63,6 +63,19 @@ def test_simargl_e5_plan_uses_approved_e1_receipts(tmp_path):
     assert jobs[e5_index].report == value.work / "e5/simargl2021-public-LABEL/summary.json"
 
 
+def test_simargl_downstream_only_requires_all_existing_e1_receipts(tmp_path):
+    value = args(tmp_path)
+    value.stages = ["e5", "e6"]
+    value.nsl_kdd = value.cicids_2017 = None
+    value.simargl2021 = tmp_path / "simargl-prepared"
+    jobs, inputs = run_study.study_plan(value)
+    expected = {value.work / "e1/simargl2021/lgbm" / f"seed{seed}.json"
+                for seed in (42, 43, 44, 45, 46)}
+    assert expected.issubset(set(inputs))
+    assert sum("e5_simargl_public.py" in job.argv[1] for job in jobs) == 1
+    assert sum("e6_stage1_real_neighbors.py" in job.argv[1] for job in jobs) == 1
+
+
 def test_runner_reuses_only_receipted_reports_and_preserves_stale_artifacts(tmp_path, monkeypatch, capsys):
     script = tmp_path / "job.py"
     script.write_text("# stable job source\n", encoding="utf-8")
