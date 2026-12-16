@@ -98,7 +98,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "291 passed, 4 warnings, 39.40 giây.\n\n"
+        "292 passed, 4 warnings, 39.37 giây.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
