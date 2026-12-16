@@ -13,6 +13,8 @@ nhãn; khả năng demo và kết luận nghiên cứu được kiểm riêng.
 | E6: Chất lượng XAI | Đo faithfulness với phương pháp đối chứng, agreement và stability theo mô hình/tầng/lớp, trên mẫu thật chưa dùng khi fit và perturbation hợp lệ. Kiểm additivity theo đúng output space, fidelity của LIME, p50/p95 và trường hợp thất bại. |
 | Core | Cố định model, ngưỡng, scaler/encoder đã fit, schema và provenance. CLI train, detect-and-explain trên CSV chưa có nhãn; bỏ Stage 2 khi Stage 1 không alert; xuất JSON/HTML versioned trên máy sạch. Tách giới hạn đầu vào flow CSV khỏi claim IDS thời gian thực. |
 
+**Phép bổ sung, ngoài mẫu số gốc:** grouped-vector E1 trên SIMARGL2021 public v1 giữ các nhóm nhãn xung đột, đưa feature hash trùng vào cùng partition và chạy đủ 7 mô hình × seed 42–46. Kết quả và giới hạn nằm ở [báo cáo riêng](simargl-public-grouped-vector.md); đây là split vector ngẫu nhiên, không capture/session holdout.
+
 - Thiết kế chính cần 105 lượt E1 và 40 lượt E2 trước tuning. Demo rút gọn, giới hạn epoch/dòng và
   dữ liệu SIMARGL public đã chuyển schema phải ghi riêng, không thay thế thực nghiệm chính.
 - NSL giữ test chuẩn; CICIDS bổ sung ngày thu thập giữ riêng vì chia từng dòng dễ lạc quan.

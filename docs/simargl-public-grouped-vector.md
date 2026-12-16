@@ -45,15 +45,55 @@ budget. MLP/DNN use at most 30 epochs with patience 5. All rows are scored once
 using the held-out test partition. This is a supplemental public-label result;
 SIMARGL2022 `ALERT` and the acceptance denominator are unchanged.
 
+### Test results
+
+Values are mean ± sample SD across five seeds. FPR/FNR are percentages; F1,
+ROC-AUC, and average precision are unit-scale. Test support is 345,102 Normal,
+35,442 DoS, and 415 Port Scanning vector/label pairs.
+
+| Model | FPR (%) | FNR (%) | F1 | ROC-AUC | Average precision | DoS recall (%) | Port Scanning recall (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LightGBM | 0.982 ± 0.017 | 0.014 ± 0.006 | 0.9548 ± 0.0008 | 0.9998 ± 0.0000 | 0.9980 ± 0.0000 | 100.00 ± 0.00 | 98.99 ± 0.31 |
+| Random Forest | 0.991 ± 0.016 | 0.022 ± 0.000 | 0.9544 ± 0.0007 | 0.9998 ± 0.0000 | 0.9978 ± 0.0001 | 100.00 ± 0.00 | 98.07 ± 0.00 |
+| KNN | 0.460 ± 0.000 | 0.195 ± 0.000 | 0.9774 ± 0.0000 | 0.9981 ± 0.0000 | 0.9815 ± 0.0000 | 99.94 ± 0.00 | 87.95 ± 0.00 |
+| AdaBoost | 0.908 ± 0.000 | 0.332 ± 0.000 | 0.9565 ± 0.0000 | 0.9994 ± 0.0000 | 0.9923 ± 0.0000 | 99.99 ± 0.00 | 71.81 ± 0.00 |
+| MLP | 0.976 ± 0.009 | 0.745 ± 0.225 | 0.9514 ± 0.0013 | 0.9989 ± 0.0002 | 0.9896 ± 0.0025 | 99.87 ± 0.23 | 47.13 ± 9.61 |
+| DNN | 0.983 ± 0.018 | 2.160 ± 3.773 | 0.9436 ± 0.0204 | 0.9984 ± 0.0009 | 0.9823 ± 0.0091 | 98.35 ± 3.63 | 54.27 ± 16.40 |
+| SVM | 0.994 ± 0.000 | 68.617 ± 0.000 | 0.4453 ± 0.0000 | 0.9519 ± 0.0000 | 0.6450 ± 0.0000 | 31.75 ± 0.00 | 0.00 ± 0.00 |
+
+Every validation-selected threshold met the 1% validation FPR budget; the
+largest observed validation FPR was 0.9991%. Test FPR is descriptive and was not
+used for threshold selection. The best aggregate scores do not remove the
+minority-class concern: SVM misses most DoS and all Port Scanning pairs, while
+MLP/DNN have substantially lower Port Scanning recall than the tree models.
+Port Scanning support is only 415 on test, so its estimates are less stable.
+
+The matrix ran on Colab G4 / NVIDIA RTX PRO 6000, Python 3.13.18, TensorFlow
+2.21.0, scikit-learn 1.6.1, and LightGBM 4.6.0, with an eight-thread limit.
+Elapsed matrix time was 1,708.64 seconds. Input and output manifest hashes are
+recorded in [`run-receipt.json`](results/e1-simargl2021-grouped-vector/run-receipt.json);
+all 35 per-seed JSON/log files, the run manifest, `summary.csv`, and `classes.csv`
+are under [`results/e1-simargl2021-grouped-vector/`](results/e1-simargl2021-grouped-vector/).
+
 The checked Colab T4 smoke run (DNN, seed 42 only; not part of the 35 runs)
 confirmed the runner, data/source hashes, and TensorFlow GPU visibility. It
 trained for 282.31 seconds and reported test FPR 1.0255% and FNR 9.2980%; its
-class-specific test FNR was 8.43% for DoS and 83.61% for Port Scanning. This is
-only a pipeline smoke result and is not included in the grouped-vector matrix.
+class-specific test FNR was 8.43% for DoS and 83.61% for Port Scanning. A second
+DNN seed-42 run on G4 / RTX PRO 6000 with the final eight-thread runtime exactly
+reproduced that matrix's seed-42 metrics and training info. T4 and G4 used the
+same data/code hashes but produced different seed-42 scores (G4 FPR 0.9838%,
+FNR 0.5689%); the T4 smoke used the earlier two-thread runner. This indicates
+runtime/thread configuration sensitivity across those two runs, so the T4
+smoke is retained only as a separate execution diagnostic and is not pooled
+into the grouped-vector matrix. These comparisons are preserved under
+[`results/e1-simargl2021-grouped-vector/runtimes/`](results/e1-simargl2021-grouped-vector/runtimes/).
 
-The full 35-run matrix is running on the same Colab T4. Results and the signed-off
-interpretation will be added after every per-run receipt and manifest has been
-downloaded and verified. No result is claimed complete until then.
+The full 35-run matrix is complete. Verification confirmed 5 receipts for each
+of seven models, identical input-data hashes in every run, expected train/val/test
+pair counts, attack support, validation FPR selection, all 7 aggregate rows and
+28 class/split rows, plus the result-manifest hash in the run receipt. The full
+software suite after adding this preparation code is **316 passed, 6 warnings**
+([receipt](results/test-suite-20261217-grouped-vector.md)).
 
 ## Reproducibility artifacts
 

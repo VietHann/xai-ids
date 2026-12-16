@@ -73,7 +73,9 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    để xác minh, nhưng ma trận P0 hiện tại đã rerun theo protocol mới và ghi
    rõ giới hạn. SIMARGL2022 v1 `ALERT` đã chạy 35 lượt riêng theo capture-day,
    nhưng test chỉ có 14 Port Scanning và không có DoS. SIMARGL2021 public
-   `LABEL` vẫn giữ trong mẫu số chính; sensor `ALERT` năm 2021 và capture
+   `LABEL` vẫn giữ trong mẫu số chính; grouped-vector sensitivity đã chạy
+   thêm 35/35 lượt và giữ lại các cặp nhãn xung đột, nhưng split vẫn ngẫu nhiên
+   theo feature hash chứ không theo capture/session. Sensor `ALERT` năm 2021 và capture
    độc lập còn chưa được xác nhận. Xem [đối chiếu nguồn và ứng viên test
    độc lập](data-provenance-and-holdout.md). TRUST Lab có đủ nhóm nhãn đơn
    nhưng kết quả Stage 1 rất yếu; cần mức FNR chấp nhận được và đánh giá gắn

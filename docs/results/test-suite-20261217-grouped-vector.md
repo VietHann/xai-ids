@@ -1,6 +1,6 @@
 # Full software suite after grouped SIMARGL preparation
 
-- Result: **316 passed, 6 warnings, 34.14 seconds**.
+- Result: **316 passed, 6 warnings, 32.90 seconds**.
 - Scope: full repository test suite after adding checksum-verified
   SIMARGL2021 grouped-vector preparation and Colab E1 packaging/runner support.
 - The three new preparation tests cover deterministic grouping, keeping

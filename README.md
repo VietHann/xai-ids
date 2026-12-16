@@ -29,7 +29,7 @@ keep that schema separate from the public archive and the separately reported
 SIMARGL2022 results.
 The supplementary [SIMARGL2021 grouped-vector E1 protocol](docs/simargl-public-grouped-vector.md)
 retains conflicting-label vectors and assigns identical vectors to one split;
-its full 35-run Colab matrix is in progress and will not change the primary
+its separate 35-run Colab matrix is complete and does not change the primary
 acceptance denominator.
 
 ---

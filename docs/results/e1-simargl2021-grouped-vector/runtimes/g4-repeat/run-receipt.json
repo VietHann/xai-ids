@@ -1,0 +1,20 @@
+{
+  "e1_output": "/content/xaiids-simargl-grouped-e1-g4-repeat-smoke/e1",
+  "elapsed_seconds": 200.88116819599963,
+  "input_manifest_sha256": "6c35151b2cdeed62651097c5bb8befe6e63aac9d81544a5db992d48b8716920d",
+  "protocol": "simargl2021-grouped-vector-e1-v1",
+  "result_manifest_sha256": "4f73c44414804c6d2bc2de90abeeda044991f1b36fd5b33f80770ef1093722be",
+  "runtime": {
+    "gpu_devices": [
+      "/physical_device:GPU:0"
+    ],
+    "lightgbm": "4.6.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "scikit_learn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "thread_limit": 8
+  }
+}

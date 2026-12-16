@@ -1,0 +1,20 @@
+{
+  "e1_output": "/content/xaiids-simargl-grouped-e1-g4-thread8/e1",
+  "elapsed_seconds": 1708.641532956004,
+  "input_manifest_sha256": "6c35151b2cdeed62651097c5bb8befe6e63aac9d81544a5db992d48b8716920d",
+  "protocol": "simargl2021-grouped-vector-e1-v1",
+  "result_manifest_sha256": "11dc427dde3d32dcb334f34bc9d7d746d28e0da8cafa9358c998f80b731824a1",
+  "runtime": {
+    "gpu_devices": [
+      "/physical_device:GPU:0"
+    ],
+    "lightgbm": "4.6.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "scikit_learn": "1.6.1",
+    "tensorflow": "2.21.0",
+    "thread_limit": 8
+  }
+}

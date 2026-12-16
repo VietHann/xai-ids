@@ -1,0 +1,4 @@
+Dataset: RoEduNet-SIMARGL2021 | feature set: - | classes: ['Normal', 'Denial of Service', 'Port Scanning']
+[MLP] Early stopping on validation log-loss: best epoch 20 (val_loss=0.0236)
+[MLP] Time taken for training: 25.91 seconds
+E1 RoEduNet-SIMARGL2021 mlp seed=44 test FPR=0.9774% FNR=1.1100%

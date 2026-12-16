@@ -89,6 +89,30 @@ REPORT_FILES = (
     "results/cic-unsw-transfer-20261216.json",
     "results/cic-unsw-transfer-preflight-20261216.json",
 )
+GROUPED_SIMARGL_MODELS = ("lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm")
+GROUPED_SIMARGL_RUN_FILES = tuple(
+    f"results/e1-simargl2021-grouped-vector/simargl2021/{model}/seed{seed}.{suffix}"
+    for model in GROUPED_SIMARGL_MODELS
+    for seed in (42, 43, 44, 45, 46)
+    for suffix in ("json", "log")
+)
+REPORT_FILES += (
+    "simargl-public-grouped-vector.md",
+    "results/test-suite-20261217-grouped-vector.md",
+    "results/e1-simargl2021-grouped-vector/manifest.json",
+    "results/e1-simargl2021-grouped-vector/summary.csv",
+    "results/e1-simargl2021-grouped-vector/classes.csv",
+    "results/e1-simargl2021-grouped-vector/run-receipt.json",
+    "results/e1-simargl2021-grouped-vector/runtimes/t4-smoke/manifest.json",
+    "results/e1-simargl2021-grouped-vector/runtimes/t4-smoke/run-receipt.json",
+    "results/e1-simargl2021-grouped-vector/runtimes/t4-smoke/seed42.json",
+    "results/e1-simargl2021-grouped-vector/runtimes/t4-smoke/seed42.log",
+    "results/e1-simargl2021-grouped-vector/runtimes/g4-repeat/manifest.json",
+    "results/e1-simargl2021-grouped-vector/runtimes/g4-repeat/run-receipt.json",
+    "results/e1-simargl2021-grouped-vector/runtimes/g4-repeat/seed42.json",
+    "results/e1-simargl2021-grouped-vector/runtimes/g4-repeat/seed42.log",
+    *GROUPED_SIMARGL_RUN_FILES,
+)
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 17, 0, 0, 0)
 
@@ -162,7 +186,9 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "313 passed, 4 warnings (31.86 seconds; see the latest 17 December suite receipt).\n\n"
+        "316 passed, 6 warnings (32.90 seconds; see the latest 17 December suite receipt). "
+        "Supplementary SIMARGL2021 grouped-vector E1 is complete at 35/35 model/seed runs; "
+        "it preserves conflicting-label vectors and does not replace the primary 105-run denominator.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
