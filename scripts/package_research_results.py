@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Create a checksummed, aggregate-only XAI-IDS research results bundle."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+from pathlib import Path
+import zipfile
+
+
+REPORT_FILES = (
+    "HANDOFF.md",
+    "final-research-report.md",
+    "research-results-synthesis.md",
+    "acceptance-checklist.md",
+    "project-status.md",
+    "completion-audit.md",
+    "experiment-plan.md",
+    "data-provenance-and-holdout.md",
+    "local-runtime.md",
+    "results/test-suite-20261216-cross-source-report.md",
+)
+EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
+FIXED_ZIP_TIMESTAMP = (2026, 12, 16, 0, 0, 0)
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def member_info(name: str) -> zipfile.ZipInfo:
+    info = zipfile.ZipInfo(name, date_time=FIXED_ZIP_TIMESTAMP)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.external_attr = 0o100644 << 16
+    return info
+
+
+def add_member(archive: zipfile.ZipFile, name: str, content: bytes) -> None:
+    archive.writestr(member_info(name), content, compress_type=zipfile.ZIP_DEFLATED)
+
+
+def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
+                 report_source_commit: str) -> tuple[Path, str, dict[str, int]]:
+    docs = repo / "docs"
+    aggregate_dir = aggregate_dir.resolve()
+    report_members: list[tuple[str, bytes]] = []
+    for relative in REPORT_FILES:
+        source = docs / relative
+        if not source.is_file():
+            raise FileNotFoundError(f"Required report file is missing: {source}")
+        report_members.append((f"report/{relative}", source.read_bytes()))
+
+    if not aggregate_dir.is_dir():
+        raise FileNotFoundError(f"Aggregate output directory is missing: {aggregate_dir}")
+    aggregate_members = [
+        (f"aggregate/{path.name}", path.read_bytes())
+        for path in sorted(aggregate_dir.iterdir())
+        if path.is_file()
+    ]
+    counts = {
+        extension: sum(name.endswith(extension) for name, _ in aggregate_members)
+        for extension in EXPECTED_COUNTS
+    }
+    if counts != EXPECTED_COUNTS:
+        raise ValueError(f"Aggregate inventory mismatch: expected {EXPECTED_COUNTS}, got {counts}")
+
+    readme = (
+        "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-16\n\n"
+        "Nội dung: report/ chứa handoff, báo cáo tổng hợp, checklist nghiệm thu, "
+        "ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
+        "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
+        f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
+        "269 passed, 4 warnings, 58.84 giây.\n\n"
+        "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
+        "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
+        "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
+        "SOC chấm packet mù, capture mới đủ lớp, hoặc xác nhận SLA/live IDS. "
+        "Đọc acceptance-checklist.md và data-provenance-and-holdout.md trước khi "
+        "trích dẫn.\n\n"
+        "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
+        "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
+        "ngoài ghi hash ZIP.\n"
+    ).encode("utf-8")
+    members = [("README.txt", readme), *report_members, *aggregate_members]
+    manifest = "".join(
+        f"{sha256(content)}  {name}\n"
+        for name, content in sorted(members, key=lambda item: item[0])
+    ).encode("utf-8")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    archive_path = out_dir / "xai-ids-research-results-2026-12-16.zip"
+    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        for name, content in members:
+            add_member(archive, name, content)
+        add_member(archive, "MANIFEST.sha256", manifest)
+
+    with zipfile.ZipFile(archive_path) as archive:
+        if archive.testzip() is not None:
+            raise ValueError("ZIP CRC validation failed")
+        for line in archive.read("MANIFEST.sha256").decode("utf-8").splitlines():
+            expected_hash, name = line.split("  ", 1)
+            if sha256(archive.read(name)) != expected_hash:
+                raise ValueError(f"ZIP member hash mismatch: {name}")
+
+    digest = sha256(archive_path.read_bytes())
+    archive_path.with_suffix(".zip.sha256").write_text(
+        f"{digest}  {archive_path.name}\n", encoding="utf-8"
+    )
+    return archive_path, digest, counts
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--aggregate-dir", type=Path,
+        default=Path(".local/runs/published-audit-final-20261216-v5"),
+    )
+    parser.add_argument(
+        "--out-dir", type=Path,
+        default=Path(".local/runs/final-delivery-20261216"),
+    )
+    parser.add_argument("--report-source-commit", default="80c996e")
+    args = parser.parse_args()
+    archive, digest, counts = build_bundle(
+        Path.cwd(), args.aggregate_dir, args.out_dir, args.report_source_commit
+    )
+    print(f"archive={archive.resolve()}")
+    print(f"aggregate_counts={counts}")
+    print(f"sha256={digest}")
+
+
+if __name__ == "__main__":
+    main()

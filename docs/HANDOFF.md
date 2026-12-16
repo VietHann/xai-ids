@@ -83,6 +83,8 @@ Kỳ vọng: mixed **4 dòng → 2 alert có giải thích**; clear **2 dòng �
 | Tái lập E3–E6 | [Replay E3 và manifest](e3-native-vs-matched.md), [E4](e4-review-flag.md), [E5](e5-alert-explanations.md), [E6 nhiều seed](e6-real-neighbors.md). Stage 1 E6 artifacts và fingerprints ở `docs/results/e6-stage1-real-neighbors-{nsl,cicids}.json`; report verifier so hash với source. Một số phép replay khác cần checkpoint/phân bố nền/điểm dự đoán đúng bản cục bộ. Nếu thiếu: train lại từ nguồn tin cậy với recipe đã khóa; ghi nhận **lần chạy mới**, không nhận là cùng checkpoint. Khi cần khớp hash mã E6 Stage 2 đã công bố, dùng [`da49c13`](https://github.com/VietHann/xai-ids/tree/da49c13cd230eae747f2b463d8d7734b3d4eeb83). Checksum không thay chữ ký; không deserialize artifact không tin cậy. |
 | Kiểm hồi quy phần mềm | [Receipt cũ](results/test-suite-20261215.md): **238 passed**; sau census report generator **252 passed** ([receipt](results/test-suite-20261215-kernelshap.md)); sau runner E5 Stage 1 LIME **265 passed** ([receipt](results/test-suite-20261216-e5-stage1-lime-resume.md)); suite mới nhất sau tích hợp transfer report đạt **269 passed, 4 warnings, 58,84 giây** ([receipt](results/test-suite-20261216-cross-source-report.md)). Đây là kiểm phần mềm, không phải điểm nghiên cứu. Core NSL/CICIDS resume ở ranh giới stage; chưa phục hồi giữa epoch TabNet. |
 
+Để tạo gói bàn giao có hash từ các báo cáo, bảng và hình tổng hợp hiện tại, chạy [script đóng gói](local-runtime.md#đóng-gói-kết-quả-để-bàn-giao). Gói nằm trong `.local/runs/final-delivery-20261216/`; không chứa dữ liệu raw hoặc artifact theo từng dòng.
+
 ## 4. Roadmap ưu tiên để nghiệm thu
 
 | Thứ tự | Công việc tiếp theo | Bằng chứng để đóng việc |
