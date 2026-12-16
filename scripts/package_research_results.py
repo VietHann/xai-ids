@@ -18,6 +18,7 @@ REPORT_FILES = (
     "completion-audit.md",
     "results/e6-cicids-pcap-reproduction-pilot.md",
     "results/e6-cicids-pcap-reproduction.json",
+    "results/e6-structural-perturbation-preflight-20261216.md",
     "experiment-plan.md",
     "data-provenance-and-holdout.md",
     "local-runtime.md",
