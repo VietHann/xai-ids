@@ -1,10 +1,10 @@
-# Test suite receipt · E6 deletion work
+# Test suite receipt · XAI scope policy
 
-- Command: `python3 -m pytest -q`
-- Runtime: Google Colab CPU, 2 vCPUs; Python 3.13.18; scikit-learn 1.6.1.
-- Result: **288 passed, 18 warnings, 99.55 seconds**.
-- Coverage includes the E6 feature-deletion helper, SIMARGL2021 public-LABEL receipt checks, Stage 1/2 report readers, and TabNet serialization.
-- TabNet save/load comparison uses `rtol=1e-5, atol=1e-6`; Colab CPU produced a maximum absolute probability difference of `4.1e-7` after reloading. This checks floating-point equivalence within tolerance rather than bitwise identity.
-- The run used the checked-out source archive with SHA256 `122297abaca8e819e653c3630a735afad66ce3e9fd9a0ca05ced19ab74ba7dc8`.
+- Command: `python -m pytest -q -p no:cacheprovider`
+- Runtime: Docker `xai-ids:benchmark`, CPU; Python 3.12.16, NumPy 1.26.4, pandas 2.2.3, scikit-learn 1.5.2, LightGBM 4.7.0.
+- Result: **289 passed, 4 warnings, 45.91 seconds**.
+- The suite includes a regression check that the controlled generated-packet runner does not import/call TreeSHAP or emit feature-attribution results.
+- TabNet serialization comparisons use `rtol=1e-5, atol=1e-6` to allow small platform-level floating-point differences.
+- Tested source commit: `09180f2`. The tested working tree matched this commit.
 
-This is software regression evidence, not a research metric or evidence of model quality. The E6 experiment receipts record their own run-time package versions and source fingerprints.
+This verifies software behavior only. The generated packet test is a pipeline/classifier check; it is excluded from alert-explanation evidence.

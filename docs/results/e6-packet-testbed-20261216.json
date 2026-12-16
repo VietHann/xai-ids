@@ -195,7 +195,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.03683201099920552,
+      "train_seconds": 0.06606751700019231,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -262,7 +262,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.014306913000837085,
+      "train_seconds": 0.013390936001087539,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -329,7 +329,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.01403504200061434,
+      "train_seconds": 0.013436481000098865,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -396,7 +396,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.014104268000664888,
+      "train_seconds": 0.014258442000937066,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -463,7 +463,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.014200163999703364,
+      "train_seconds": 0.012479357999836793,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -493,10 +493,10 @@
     }
   ],
   "runtime": {
-    "colab_cuda_available": false,
-    "colab_gpu": "CPU",
+    "accelerator": "CPU",
+    "cuda_available": false,
     "lightgbm": "4.7.0",
-    "model_execution": "LightGBM on Colab CPU; no XAI on generated flows",
+    "model_execution": "LightGBM on CPU; no XAI on generated flows",
     "numpy": "1.26.4",
     "pandas": "2.2.3",
     "python": "3.12.16",

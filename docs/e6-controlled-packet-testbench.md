@@ -65,11 +65,21 @@ python3 scripts/e6_packet_testbed_generate.py \
   --seed 42 --per-class 60 20 20
 ```
 
-Run the pinned CICFlowMeter build against the four PCAPs, then package its
-flow CSVs and the label manifest for the Colab runner in
-`scripts/e6_packet_testbed_run.py`. The exact hashes, extractor revision,
-runner hash, parameters, environment, support and metric receipts are in the
-JSON artifact.
+Run the pinned CICFlowMeter build against the four PCAPs, then score its flow
+CSVs with the CPU benchmark image. This command writes only under the mounted
+work directory and keeps generated rows out of XAI evaluation:
+
+```sh
+XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python \
+  scripts/e6_packet_testbed_run.py \
+  --root /work/e6-packet-testbed-20261216 \
+  --out /work/e6-packet-testbed-20261216/result-v2.json
+cp .local/runs/e6-packet-testbed-20261216/result-v2.json \
+  docs/results/e6-packet-testbed-20261216.json
+```
+
+The exact hashes, extractor revision, runner hash, parameters, environment,
+support and metric receipts are in the JSON artifact.
 
 The check uses generated DNS-like flows, one endpoint pair, 20 held-out flows
 per class, and generator-defined labels. Its classification result is expected
