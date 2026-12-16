@@ -1,4 +1,5 @@
 import csv
+import statistics
 import sys
 from pathlib import Path
 
@@ -46,6 +47,52 @@ def test_xai_report_exports_verified_e5_and_e6_tables(tmp_path):
     row = e6_overall[(e6_overall.dataset == "cicids-2017") &
                      (e6_overall.method == "standard") & (e6_overall.metric == "constant_mae")].iloc[0]
     assert row.mean_across_model_seeds == pytest.approx(0.1320, abs=0.0001)
+
+
+def test_stage1_lime_receipts_reconcile_and_export_all_three_sources(tmp_path):
+    summary, seeds, classes = report_research.e5_stage1_lime_tables(ROOT, tmp_path)
+    assert len(read_csv(tmp_path / "e5-stage1-lime-summary.csv")) == 3
+    assert len(read_csv(tmp_path / "e5-stage1-lime-per-seed.csv")) == 15
+    assert len(read_csv(tmp_path / "e5-stage1-lime-by-class-per-seed.csv")) == 75
+    assert len(read_csv(tmp_path / "e5-stage1-lime-by-class.csv")) == len(classes) == 15
+    assert summary.alerts_total.sum() == 376_936
+    assert set(seeds.seed) == {42, 43, 44, 45, 46}
+    assert seeds.selection_split.eq("validation").all()
+    assert seeds.max_validation_fpr.eq(0.01).all()
+    assert seeds.threshold.between(0, 1).all()
+    assert seeds.groupby("dataset").size().to_dict() == {
+        "cicids-2017": 5, "nsl-kdd": 5, "simargl2021-public-LABEL": 5,
+    }
+    assert summary.set_index("dataset").loc["nsl-kdd", "r2_mean_across_seeds"] == pytest.approx(0.2589689335)
+    assert summary.set_index("dataset").loc["cicids-2017", "r2_mean_across_seeds"] == pytest.approx(0.1188064093)
+    assert summary.set_index("dataset").loc["simargl2021-public-LABEL", "r2_mean_across_seeds"] == pytest.approx(0.1837399844)
+    assert classes.query("dataset == 'cicids-2017' and true_class == 'Infiltration'").test_support.unique().tolist() == [11]
+    infiltration = classes.query("dataset == 'cicids-2017' and true_class == 'Infiltration'").iloc[0]
+    assert infiltration.seed_count == 5
+    per_seed_class = [
+        float(row["r2_mean"])
+        for row in read_csv(tmp_path / "e5-stage1-lime-by-class-per-seed.csv")
+        if row["dataset"] == "cicids-2017" and row["true_class"] == "Infiltration"
+    ]
+    assert infiltration.r2_mean_mean_across_seeds == pytest.approx(statistics.mean(per_seed_class))
+    assert infiltration.r2_mean_sd_across_seeds == pytest.approx(statistics.stdev(per_seed_class))
+
+
+def test_stage1_lime_manifest_mismatch_fails_closed(tmp_path):
+    import json
+    import shutil
+
+    source = ROOT / "e5-stage1-lime"
+    copied = tmp_path / "e5-stage1-lime"
+    shutil.copytree(source, copied)
+    summary_path = copied / "simargl2021" / "summary.json"
+    summary = json.loads(summary_path.read_text())
+    summary["manifest_sha256"] = "0" * 64
+    summary_path.write_text(json.dumps(summary))
+    output = tmp_path / "out"
+    output.mkdir()
+    with pytest.raises(ValueError, match="manifest or seed inventory"):
+        report_research.e5_stage1_lime_tables(tmp_path, output)
 
 
 def test_stage1_real_neighbor_receipts_reconcile_and_export(tmp_path):

@@ -135,7 +135,15 @@
         }
       },
       "alerts_sha256": "1b9905d9dbc6d3f7c6f5aa2eb62a482e6022d5a75051624eb328c6d8e6dd4d14",
-      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8",
+      "threshold": {
+        "threshold": 0.0017242140531065488,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00996912634630341,
+        "val_fnr": 0.0001293661060801643
+      },
+      "selection_split": "validation"
     },
     {
       "seed": 43,
@@ -270,7 +278,15 @@
         }
       },
       "alerts_sha256": "42a6a7efead2ba258a9bc6a2996b24c4224c68f22d888187c18a42be8a44c946",
-      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8",
+      "threshold": {
+        "threshold": 0.0011864844013056287,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.009980910183592186,
+        "val_fnr": 0.0002587322121604396
+      },
+      "selection_split": "validation"
     },
     {
       "seed": 44,
@@ -405,7 +421,15 @@
         }
       },
       "alerts_sha256": "0d87c6d45629a4aa55766547cde0f448c34ef1312247dd8e54c39ff4f3b3386b",
-      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8",
+      "threshold": {
+        "threshold": 0.0018825626839919824,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0001293661060801643
+      },
+      "selection_split": "validation"
     },
     {
       "seed": 45,
@@ -540,7 +564,15 @@
         }
       },
       "alerts_sha256": "7cf9acffbee459fbf6e4ac239dfaed5c4909dbf34379ecbb4de5ebbe5c383ee8",
-      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8",
+      "threshold": {
+        "threshold": 0.0017993830970112104,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0001293661060801643
+      },
+      "selection_split": "validation"
     },
     {
       "seed": 46,
@@ -675,7 +707,15 @@
         }
       },
       "alerts_sha256": "a7c0de3c5dfe4868f9761a445bc5246596e4db878995b6837777b2a061f8645b",
-      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8",
+      "threshold": {
+        "threshold": 0.0013771249236262007,
+        "rule": "min_threshold_within_max_fpr",
+        "max_fpr": 0.01,
+        "val_fpr": 0.00999269402088096,
+        "val_fnr": 0.0001293661060801643
+      },
+      "selection_split": "validation"
     }
   ]
 }

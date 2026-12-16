@@ -21,6 +21,11 @@ E5_STAGE1_FILES = {
     "cicids-2017": "e5-stage1-multiseed-cicids.json",
     "simargl2021-public-LABEL": "e5-simargl-public.json",
 }
+E5_STAGE1_LIME_DIRS = {
+    "nsl-kdd": "nsl-kdd",
+    "cicids-2017": "cicids-2017",
+    "simargl2021-public-LABEL": "simargl2021",
+}
 E6_FILES = {
     "nsl-kdd": "e6-nsl-real-neighbors-30-per-class-multiseed.json",
     "cicids-2017": "e6-cicids-real-neighbors-30-per-class-multiseed.json",
@@ -377,6 +382,265 @@ def xai_tables(root, out):
     return pd.DataFrame(e5_class_rows), pd.DataFrame(e6_overall)
 
 
+def e5_stage1_lime_tables(root, out):
+    """Validate and export E5 Stage 1 LIME seed and true-class receipts."""
+    import hashlib
+
+    expected_seeds = sorted(SEEDS)
+    seed_rows, class_rows = [], []
+    summary_rows = []
+    fields = {
+        "r2_mean": ("r2", "mean"), "r2_p50": ("r2", "p50"),
+        "r2_p95": ("r2", "p95"), "lime_ms_mean": ("latency_ms", "mean"),
+        "lime_ms_p50": ("latency_ms", "p50"), "lime_ms_p95": ("latency_ms", "p95"),
+    }
+    metric_fields = ("fpr", "fnr", "f1", "roc_auc", "average_precision")
+    for dataset, directory in E5_STAGE1_LIME_DIRS.items():
+        dataset_root = root / "e5-stage1-lime" / directory
+        manifest = json.loads((dataset_root / "manifest.json").read_text())
+        aggregate = json.loads((dataset_root / "summary.json").read_text())
+        receipts = json.loads((dataset_root / "seed-receipts.json").read_text())
+        manifest_digest = hashlib.sha256(
+            json.dumps(manifest, sort_keys=True, allow_nan=False).encode()
+        ).hexdigest()
+        if (aggregate.get("dataset") != E5_DATASET_NAMES[dataset]
+                or aggregate.get("seeds") != expected_seeds
+                or aggregate.get("seed_count") != len(expected_seeds)
+                or manifest.get("seeds") != expected_seeds
+                or receipts.get("dataset") != aggregate.get("dataset")
+                or aggregate.get("manifest_sha256") != manifest_digest
+                or receipts.get("manifest_sha256") != manifest_digest
+                or receipts.get("seeds", []) != sorted(receipts.get("seeds", []),
+                                                       key=lambda row: row.get("seed", -1))):
+            raise ValueError(f"E5 Stage 1 LIME manifest or seed inventory mismatch: {dataset}")
+        if dataset == "simargl2021-public-LABEL":
+            if manifest.get("source_schema") != "public-LABEL" or aggregate.get("source_schema") != "public-LABEL":
+                raise ValueError("SIMARGL Stage 1 LIME must use the public-LABEL source")
+        elif aggregate.get("source_schema") not in (None, "public-LABEL"):
+            raise ValueError(f"Unexpected source schema for {dataset}")
+
+        rows = receipts["seeds"]
+        if [row.get("seed") for row in rows] != expected_seeds:
+            raise ValueError(f"E5 Stage 1 LIME seed receipts are incomplete: {dataset}")
+        if len({row.get("alerts_sha256") for row in rows}) != len(rows):
+            raise ValueError(f"E5 Stage 1 LIME alert hashes are duplicated: {dataset}")
+
+        by_metric = {name: [] for name in fields}
+        detection = {name: [] for name in metric_fields}
+        maximum_additivity = 0.0
+        total_alerts = 0
+        class_support = {}
+        for row in rows:
+            seed = row["seed"]
+            coverage = row.get("class_coverage", {})
+            lime = row.get("stage1_lime", {})
+            threshold = row.get("threshold", {})
+            if (row.get("manifest_sha256") != manifest_digest
+                    or row.get("input_rows") != aggregate.get("input_rows")
+                    or row.get("alerts") != row.get("explained_alerts", row.get("alerts"))
+                    or row.get("unexplained_alerts") != 0
+                    or row.get("selection_split") != "validation"
+                    or threshold.get("max_fpr") != manifest.get("max_fpr")
+                    or threshold.get("rule") != "min_threshold_within_max_fpr"
+                    or not (0 <= threshold.get("threshold", -1) <= 1)
+                    or threshold.get("val_fpr", threshold.get("max_fpr", 1) + 1) > threshold.get("max_fpr", 1) + 1e-12
+                    or not isinstance(row.get("alerts_sha256"), str)
+                    or len(row["alerts_sha256"]) != 64
+                    or lime.get("target") != "P(Attack)"
+                    or lime.get("background_rows") != manifest.get("background_rows")
+                    or lime.get("lime_samples_per_alert") != manifest.get("lime_samples")
+                    or not coverage or sum(item["routed"] for item in coverage.values()) != row["alerts"]):
+                raise ValueError(f"E5 Stage 1 LIME receipt/coverage mismatch: {dataset}/{seed}")
+            additivity = float(row["tree_shap_additivity_error_max"])
+            if not np.isfinite(additivity) or additivity < 0:
+                raise ValueError(f"Invalid TreeSHAP additivity error: {dataset}/{seed}")
+            maximum_additivity = max(maximum_additivity, additivity)
+            total_alerts += int(row["alerts"])
+            for name, (section, stat) in fields.items():
+                distribution = lime.get(section, {})
+                value = distribution.get(stat)
+                if (not isinstance(value, (int, float)) or not np.isfinite(value)
+                        or distribution.get("count") != row["alerts"]):
+                    raise ValueError(f"Invalid Stage 1 LIME {name}: {dataset}/{seed}")
+                by_metric[name].append(float(value))
+            for name in metric_fields:
+                value = row.get("test_metrics", {}).get(name)
+                if not isinstance(value, (int, float)) or not np.isfinite(value):
+                    raise ValueError(f"Invalid Stage 1 detection metric: {dataset}/{seed}/{name}")
+                detection[name].append(float(value))
+
+            seed_rows.append({
+                "dataset": dataset, "seed": seed, "input_rows": row["input_rows"],
+                "alerts": row["alerts"],
+                "explained_alerts": row.get("explained_alerts", row["alerts"]),
+                "selection_split": row["selection_split"],
+                "threshold": threshold["threshold"], "threshold_rule": threshold["rule"],
+                "max_validation_fpr": threshold["max_fpr"],
+                "validation_fpr": threshold["val_fpr"], "validation_fnr": threshold["val_fnr"],
+                **{name: row["test_metrics"].get(name) for name in metric_fields},
+                **{name: row["stage1_lime"][section][stat]
+                   for name, (section, stat) in fields.items()},
+                "tree_shap_ms_per_alert": row["tree_shap_ms_per_alert"],
+                "tree_shap_additivity_error_max": additivity,
+                "alerts_sha256": row["alerts_sha256"],
+                "manifest_sha256": manifest_digest,
+            })
+
+            class_lime = lime.get("r2_by_true_class", {})
+            if set(class_lime) != set(coverage):
+                raise ValueError(f"Stage 1 LIME class inventory differs from gate coverage: {dataset}/{seed}")
+            for label, class_result in class_lime.items():
+                if label not in class_support:
+                    class_support[label] = coverage[label]["support"]
+                if (coverage[label]["support"] != class_support[label]
+                        or class_result.get("count") != coverage[label]["routed"]):
+                    raise ValueError(f"Stage 1 LIME class support mismatch: {dataset}/{seed}/{label}")
+                class_rows.append({
+                    "dataset": dataset, "seed": seed, "true_class": label,
+                    "test_support": coverage[label]["support"],
+                    "routed_support": coverage[label]["routed"],
+                    "r2_mean": class_result["mean"], "r2_p50": class_result["p50"],
+                    "r2_p95": class_result["p95"],
+                })
+
+        if total_alerts != sum(row["alerts"] for row in rows):
+            raise ValueError(f"Stage 1 LIME total alerts do not reconcile: {dataset}")
+        if aggregate.get("max_additivity_error") != maximum_additivity:
+            raise ValueError(f"Stage 1 LIME aggregate additivity mismatch: {dataset}")
+        explained_summary = aggregate.get("explained_alerts", {})
+        if set(explained_summary) != set(class_support):
+            raise ValueError(f"Stage 1 LIME aggregate class inventory mismatch: {dataset}")
+        for label, support in class_support.items():
+            if explained_summary[label].get("support") != support:
+                raise ValueError(f"Stage 1 LIME aggregate test support mismatch: {dataset}/{label}")
+            routed_mean = float(np.mean([row["class_coverage"][label]["routed"] for row in rows]))
+            if not np.isclose(routed_mean, explained_summary[label]["mean"], rtol=1e-10, atol=1e-12):
+                raise ValueError(f"Stage 1 LIME aggregate routed support mismatch: {dataset}/{label}")
+
+        lime_summary = aggregate["stage1_lime"]
+        summary_fields = (
+            ("r2_mean", "r2_mean_by_seed", "r2_mean_across_seeds"),
+            ("r2_p50", "r2_p50_by_seed", "r2_p50_mean_across_seeds"),
+            ("lime_ms_mean", "latency_ms_mean_by_seed", "lime_ms_mean_across_seeds"),
+            ("lime_ms_p50", "latency_ms_p50_by_seed", "lime_ms_p50_mean_across_seeds"),
+        )
+        summary_row = {
+            "dataset": dataset, "seed_count": len(rows), "input_rows_per_seed": aggregate["input_rows"],
+            "alerts_total": total_alerts, "alerts_mean_per_seed": total_alerts / len(rows),
+            "alerts_sd_per_seed": float(np.std([row["alerts"] for row in rows], ddof=1)),
+            "max_tree_shap_additivity_error": maximum_additivity,
+            "manifest_sha256": manifest_digest,
+        }
+        for metric in metric_fields:
+            values = detection[metric]
+            stat = aggregate["metrics"][metric]
+            if (not np.isclose(np.mean(values), stat["mean"], rtol=1e-9, atol=1e-12)
+                    or not np.isclose(np.std(values, ddof=1), stat["sd"], rtol=1e-8, atol=1e-12)):
+                raise ValueError(f"Stage 1 LIME aggregate detection metric mismatch: {dataset}/{metric}")
+            summary_row[f"test_{metric}_mean"] = stat["mean"]
+            summary_row[f"test_{metric}_sd"] = stat["sd"]
+        for output_name, aggregate_name, column_name in summary_fields:
+            values = by_metric[output_name]
+            stat = lime_summary[aggregate_name]
+            if (not np.isclose(np.mean(values), stat["mean"], rtol=1e-9, atol=1e-12)
+                    or not np.isclose(np.std(values, ddof=1), stat["sd"], rtol=1e-8, atol=1e-12)):
+                raise ValueError(f"Stage 1 LIME aggregate metric mismatch: {dataset}/{output_name}")
+            summary_row[column_name] = stat["mean"]
+            summary_row[f"{column_name}_sd"] = stat["sd"]
+        summary_row["tree_shap_ms_mean_across_seeds"] = aggregate["tree_shap_ms_per_alert"]["mean"]
+        summary_row["tree_shap_ms_sd_across_seeds"] = aggregate["tree_shap_ms_per_alert"]["sd"]
+        shap_times = [row["tree_shap_ms_per_alert"] for row in rows]
+        if (not np.isclose(np.mean(shap_times), summary_row["tree_shap_ms_mean_across_seeds"],
+                           rtol=1e-9, atol=1e-12)
+                or not np.isclose(np.std(shap_times, ddof=1), summary_row["tree_shap_ms_sd_across_seeds"],
+                                  rtol=1e-8, atol=1e-12)):
+            raise ValueError(f"Stage 1 TreeSHAP latency aggregate mismatch: {dataset}")
+        summary_rows.append(summary_row)
+
+    seed_frame = pd.DataFrame(seed_rows)
+    class_seed_frame = pd.DataFrame(class_rows)
+    class_summary_rows = []
+    class_metrics = ("routed_support", "r2_mean", "r2_p50", "r2_p95")
+    for (dataset, label), group in class_seed_frame.groupby(["dataset", "true_class"], sort=True):
+        if sorted(group["seed"].tolist()) != expected_seeds:
+            raise ValueError(f"Stage 1 LIME class seed inventory is incomplete: {dataset}/{label}")
+        if group["test_support"].nunique() != 1:
+            raise ValueError(f"Stage 1 LIME class support differs across seeds: {dataset}/{label}")
+        summary = {
+            "dataset": dataset, "true_class": label,
+            "test_support": int(group["test_support"].iloc[0]),
+            "seed_count": len(group),
+        }
+        for metric in class_metrics:
+            values = group[metric].astype(float)
+            if not np.isfinite(values).all():
+                raise ValueError(f"Invalid Stage 1 LIME class metric: {dataset}/{label}/{metric}")
+            summary[f"{metric}_mean_across_seeds"] = float(values.mean())
+            summary[f"{metric}_sd_across_seeds"] = float(values.std(ddof=1))
+        class_summary_rows.append(summary)
+    class_frame = pd.DataFrame(class_summary_rows)
+    summary_frame = pd.DataFrame(summary_rows)
+    seed_frame.to_csv(out / "e5-stage1-lime-per-seed.csv", index=False)
+    class_seed_frame.to_csv(out / "e5-stage1-lime-by-class-per-seed.csv", index=False)
+    class_frame.to_csv(out / "e5-stage1-lime-by-class.csv", index=False)
+    summary_frame.to_csv(out / "e5-stage1-lime-summary.csv", index=False)
+    return summary_frame, seed_frame, class_frame
+
+
+def draw_e5_stage1_lime(summary, seeds, out):
+    """Plot the five seed-level LIME fit and runtime measurements."""
+    plt, _ = plotting()
+    labels = {
+        "nsl-kdd": "NSL-KDD",
+        "cicids-2017": "CICIDS-2017",
+        "simargl2021-public-LABEL": "SIMARGL2021\npublic LABEL",
+    }
+    colors = {
+        "nsl-kdd": "#3568a8",
+        "cicids-2017": "#d17c16",
+        "simargl2021-public-LABEL": "#38845b",
+    }
+    datasets = list(labels)
+    seed_offsets = np.linspace(-0.12, 0.12, len(SEEDS))
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.5), layout="constrained")
+    panels = (
+        (axes[0], "r2_mean", "r2_mean_across_seeds", "r2_mean_across_seeds_sd",
+         "Local surrogate fit", "LIME R², mean across alerts per seed"),
+        (axes[1], "lime_ms_mean", "lime_ms_mean_across_seeds", "lime_ms_mean_across_seeds_sd",
+         "Per-alert explanation time", "Milliseconds per alert, mean per seed"),
+    )
+    for ax, seed_metric, mean_metric, sd_metric, title, ylabel in panels:
+        means, errors = [], []
+        for index, dataset in enumerate(datasets):
+            record = summary.loc[summary.dataset == dataset].iloc[0]
+            per_seed = seeds.loc[seeds.dataset == dataset].sort_values("seed")
+            if len(per_seed) != len(SEEDS) or set(per_seed.seed) != SEEDS:
+                raise ValueError(f"Cannot plot incomplete Stage 1 LIME seed series: {dataset}")
+            ax.scatter(index + seed_offsets, per_seed[seed_metric].to_numpy(), s=36,
+                       color=colors[dataset], edgecolor="white", linewidth=0.6,
+                       zorder=3, label="Seed 42–46" if index == 0 else None)
+            means.append(record[mean_metric])
+            errors.append(record[sd_metric])
+        ax.errorbar(range(len(datasets)), means, yerr=errors, fmt="D", color="#222222",
+                    markersize=5.5, capsize=4, linewidth=1.4, zorder=4,
+                    label="Mean ± SD across seeds")
+        ax.set_xticks(range(len(datasets)), [labels[dataset] for dataset in datasets])
+        ax.set_title(title, fontsize=12, pad=10)
+        ax.set_ylabel(ylabel)
+        ax.grid(axis="y", color="#dddddd", linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.margins(x=0.18)
+    axes[0].set_ylim(0, 0.6)
+    axes[1].set_ylim(bottom=0)
+    axes[1].legend(frameon=False, loc="upper right", fontsize=8)
+    fig.suptitle("E5 Stage 1 LIME — five seeds per dataset", fontsize=14,
+                 fontweight="bold")
+    fig.savefig(out / "lime-r2-latency.png", dpi=300, bbox_inches="tight")
+    fig.savefig(out / "lime-r2-latency.svg", bbox_inches="tight")
+    plt.close(fig)
+
+
 def e6_stage1_tables(root, paths, out):
     """Validate and export Stage 1 real-neighbor LIME fidelity receipts."""
     from threshold_audit import file_sha256
@@ -683,10 +947,12 @@ def main():
     a.out.mkdir(parents=True, exist_ok=False)
     confusion, e1 = benchmark_tables(a.archive, a.out)
     e5_classes, e6_overall = xai_tables(a.archive, a.out)
+    e5_lime_summary, e5_lime_seeds, _ = e5_stage1_lime_tables(a.archive, a.out)
     draw_confusions(confusion, a.out)
     draw_e4(a.archive, a.out)
     draw_e1(e1, a.out)
     draw_e5(e5_classes, a.out)
+    draw_e5_stage1_lime(e5_lime_summary, e5_lime_seeds, a.out)
     draw_e6(e6_overall, a.out)
     supplied = (a.e6_stage1_nsl, a.e6_stage1_cicids)
     if any(supplied) and not all(supplied):

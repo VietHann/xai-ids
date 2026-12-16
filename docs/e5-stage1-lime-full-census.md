@@ -11,6 +11,10 @@
 | SIMARGL2021 public v1 (`LABEL`) | 379.274 | 38.190,6 ± 77,5 | 190.953 | 0,1837 ± 0,0914 | 0,2177 ± 0,1222 | 19,24 ± 1,48 | 6,31e-14 |
 | **Tổng** | — | — | **376.936** | — | — | — | — |
 
+![LIME R² trung bình và latency trung bình từng seed trên ba nguồn; dấu kim cương và thanh lỗi biểu diễn mean ± SD qua seed.](results/e5-stage1-lime/lime-r2-latency.png)
+
+[Tải biểu đồ SVG](results/e5-stage1-lime/lime-r2-latency.svg). Mỗi chấm là một seed; mean ± SD là độ phân tán giữa năm lần chạy.
+
 R² và latency được lấy từ từng alert, tóm tắt trong từng seed, rồi tính mean ± sample SD qua năm seed. Vì vậy độ lệch giữa seed phản ánh cả thay đổi seed/model và mẫu alert. Kết quả LIME có tính biến thiên đáng kể; R² thấp trên CICIDS và SIMARGL cho thấy không nên xem một lời giải thích tuyến tính cục bộ là surrogate tốt cho mọi alert. Additivity rất nhỏ của TreeSHAP chỉ xác nhận tính nhất quán số học của phép cộng attribution, không đo fidelity của LIME.
 
 Các lượt chạy đối chiếu lại ngưỡng, metric và receipt E1 trước khi tạo giải thích. Threshold được chọn trên validation theo mục tiêu max-FPR 1%; FPR test vẫn có thể lệch khỏi 1%. Alert là dự đoán qua gate, gồm cả false positive. Mẫu gate bỏ sót không có giải thích, và số hàng được nêu là split test E1 hiện hành, không phải capture độc lập mới. Job chạy trong Colab T4 để không tải compute lên máy local; manifest ghi phiên bản thư viện và giới hạn 2 thread. LightGBM/LIME trong cấu hình này chạy CPU, nên không xem các con số latency là benchmark tăng tốc GPU.
@@ -29,4 +33,19 @@ Các số đo latency chỉ tính phần giải thích trong tiến trình Colab
 | CICIDS-2017 | [JSON](results/e5-stage1-lime/cicids-2017/summary.json) | [manifest](results/e5-stage1-lime/cicids-2017/manifest.json) | [seed receipts](results/e5-stage1-lime/cicids-2017/seed-receipts.json) |
 | SIMARGL2021 public v1 | [JSON](results/e5-stage1-lime/simargl2021/summary.json) | [manifest](results/e5-stage1-lime/simargl2021/manifest.json) | [seed receipts](results/e5-stage1-lime/simargl2021/seed-receipts.json) |
 
+Các bảng CSV được xuất trực tiếp từ receipt đã xác thực: [tổng hợp](results/e5-stage1-lime/e5-stage1-lime-summary.csv), [15 lượt theo seed](results/e5-stage1-lime/e5-stage1-lime-per-seed.csv), [R² theo lớp thật, mean ± SD qua năm seed](results/e5-stage1-lime/e5-stage1-lime-by-class.csv), và [chi tiết R² từng lớp theo seed](results/e5-stage1-lime/e5-stage1-lime-by-class-per-seed.csv). CSV per-seed giữ ngưỡng validation, metric test, count alert, latency, additivity và SHA-256 từng output.
+
 Mỗi receipt giữ số alert, coverage/metric, R²/latency LIME và SHA-256 của gzip cùng manifest. File JSONL gzip từng alert không đưa vào Git; chúng được lưu tại `.local/runs/e5-colab-results/<dataset>/seed42..seed46/`, tổng dung lượng khoảng 130 MB. Số dòng gzip, SHA-256 từng file, SHA manifest, và tổng alert đã được xác minh trước khi ghi bảng này. Có thể chạy lại bằng runner resume trong [Framework/e5_stage1_multiseed.py](../Framework/e5_stage1_multiseed.py) và [Framework/e5_simargl_public.py](../Framework/e5_simargl_public.py), với input bundle, E1 receipts và cấu hình đúng manifest tương ứng.
+
+Tái sinh biểu đồ từ receipt đã lưu (Docker image benchmark có Matplotlib):
+
+```sh
+repo="$(pwd -P)"
+docker run --rm --network none --cpus 2 --memory 2g \
+  --user "$(id -u):$(id -g)" -e MPLCONFIGDIR=/tmp/mpl \
+  --mount "type=bind,source=$repo,target=/workspace,readonly" \
+  --mount "type=bind,source=$repo/docs/results/e5-stage1-lime,target=/out" \
+  --workdir /workspace xai-ids:benchmark \
+  python scripts/plot_e5_stage1_lime.py \
+  --results-dir /workspace/docs/results --output-dir /out
+```
