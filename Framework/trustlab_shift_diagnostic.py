@@ -105,6 +105,54 @@ def score_summary(probabilities: np.ndarray, threshold: float, positive: bool) -
     return result
 
 
+def retrospective_operating_frontier(labels: np.ndarray, scores: np.ndarray,
+                                     fpr_caps: tuple[float, ...] = (0.001, 0.01, 0.05, 0.10)) -> dict:
+    """Describe target ROC operating points after frozen scores; never selects a deployable cutoff."""
+    y = np.asarray(labels, dtype=np.uint8)
+    p = np.asarray(scores, dtype=np.float64)
+    if (y.ndim != 1 or p.shape != y.shape or not len(y) or not np.isfinite(p).all()
+            or not np.isin(y, (0, 1)).all() or not np.any(y == 0) or not np.any(y == 1)):
+        raise ValueError("Operating frontier requires aligned finite scores and both binary classes")
+    if any(not 0 <= cap <= 1 for cap in fpr_caps):
+        raise ValueError("FPR caps must be between zero and one")
+
+    order = np.argsort(-p, kind="mergesort")
+    sorted_scores = p[order]
+    sorted_labels = y[order]
+    ends = np.r_[np.flatnonzero(sorted_scores[:-1] != sorted_scores[1:]), len(y) - 1]
+    tp = np.cumsum(sorted_labels, dtype=np.int64)[ends]
+    fp = (ends + 1) - tp
+    positives = int(y.sum())
+    negatives = len(y) - positives
+    thresholds = sorted_scores[ends]
+    # Include the valid predict-none operating point, even when its FPR is zero.
+    tpr = np.r_[0.0, tp / positives]
+    fpr = np.r_[0.0, fp / negatives]
+    cutoffs = np.r_[np.nextafter(sorted_scores[0], np.inf), thresholds]
+
+    points = {}
+    for cap in fpr_caps:
+        feasible = np.flatnonzero(fpr <= cap)
+        best_recall = np.max(tpr[feasible])
+        tied = feasible[tpr[feasible] == best_recall]
+        # Among equal-recall points, report the least false-positive operating point.
+        best = tied[np.argmin(fpr[tied])]
+        points[f"{cap:.3f}"] = {
+            "fpr_cap": float(cap),
+            "threshold": float(cutoffs[best]),
+            "observed_fpr": float(fpr[best]),
+            "observed_attack_recall": float(tpr[best]),
+            "observed_fnr": float(1.0 - tpr[best]),
+            "tp": int(round(tpr[best] * positives)),
+            "fp": int(round(fpr[best] * negatives)),
+        }
+    return {
+        "purpose": "Retrospective target-label diagnostic after frozen scoring; not a selected or deployable threshold.",
+        "rows": int(len(y)), "attack_support": positives, "benign_support": negatives,
+        "points_by_target_fpr_cap": points,
+    }
+
+
 def top_contributions(model: lgb.Booster, X: np.ndarray, scores: np.ndarray,
                       threshold: float, *, attack: bool) -> dict:
     """Sampled TreeSHAP summaries in raw-margin space; never used for tuning."""
@@ -295,6 +343,10 @@ def run(*, archive: Path, bundle: Path, freeze_sha256: str,
             for name, (_X, probabilities) in category_data.items() if name != "Benign"
         },
     }
+    target_labels = np.r_[np.zeros(len(target_benign_p), dtype=np.uint8),
+                          np.ones(len(target_attack_p), dtype=np.uint8)]
+    target_scores = np.r_[target_benign_p, target_attack_p]
+    operating_frontier = retrospective_operating_frontier(target_labels, target_scores)
 
     rng = np.random.default_rng(42)
     shap_report = {"method": "LightGBM pred_contrib TreeSHAP; raw-margin (log-odds) space",
@@ -343,6 +395,7 @@ def run(*, archive: Path, bundle: Path, freeze_sha256: str,
         },
         "source_target_feature_shift": feature_report,
         "fixed_threshold_score_distributions": target_score_reports,
+        "retrospective_target_operating_frontier": operating_frontier,
         "tree_shap": shap_report,
         "runtime": {"python": platform.python_version(),
                     "lightgbm": lgb.__version__, "numpy": np.__version__,
@@ -353,6 +406,7 @@ def run(*, archive: Path, bundle: Path, freeze_sha256: str,
             "The target attack classes are single-class sessions and row-level supports are correlated.",
             "The source model uses seven mapped measurements; full extractor/schema equivalence is not established.",
             "The original frozen threshold and model were reproduced exactly; no target labels were used for fitting or threshold selection.",
+            "The target operating frontier uses labels only after frozen scoring to quantify the threshold-versus-ranking trade-off; it is retrospective and not an operational threshold recommendation.",
         ],
     }
     Path(out).parent.mkdir(parents=True, exist_ok=True)

@@ -45,6 +45,7 @@ REPORT_FILES = (
     "results/test-suite-20261217-cic-ton-transfer.md",
     "results/test-suite-20261217-cicids-flowlint.md",
     "results/test-suite-20261217-trustlab-shift.md",
+    "results/test-suite-20261217-trustlab-frontier.md",
     "results/cicids-flowlint-audit-20261217.json",
     "results/cicids-flowlint-labels-v4-20261217.txt",
     "results/cicids-flowlint-sensitivity-20261217.csv",
@@ -67,6 +68,7 @@ REPORT_FILES = (
     "results/trustlab-dataset-preflight-20261216.json",
     "results/trustlab-transfer-20261216.json",
     "results/trustlab-shift-diagnostic-20261217.json",
+    "results/trustlab-shift-diagnostic-v2-20261217.json",
     "results/cic-ton-transfer-preflight-20261216.md",
     "results/cic-ton-transfer-preflight-20261216.json",
     "cic-ton-transfer-full.md",
@@ -148,7 +150,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "304 passed, 4 warnings (34.51 seconds; see the latest 17 December suite receipt).\n\n"
+        "306 passed, 4 warnings (32.92 seconds; see the latest 17 December suite receipt).\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
@@ -176,7 +178,8 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "0.0448%. Không phải capture holdout; xem report/cicids-flowlint-sensitivity.md và receipt JSON. "
         "TRUST Lab shift diagnostic tái lập counts transfer và source Friday lock; source validation FNR "
         "đã là 62.6854%, target 99.6417%. PSI/TreeSHAP packet-length mô tả shift, không chứng minh nhân quả; "
-        "xem report/trustlab-shift-diagnostic.md và JSON receipt.\n\n"
+        "ROC frontier hậu kiểm chỉ cho recall 0.775% ở FPR cap 1% và 13.19% ở cap 10%; cutoff này không "
+        "dùng để chọn/deploy. Xem report/trustlab-shift-diagnostic.md và expanded JSON receipt.\n\n"
         "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
         "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
         "ngoài ghi hash ZIP.\n"

@@ -23,6 +23,29 @@ Trên TRUST Lab, score trung vị của Attack là **0,00115**, của Benign **0
 
 Ngay trước khi đổi nguồn, source Friday validation đã bỏ sót gần hai phần ba Attack ở ngưỡng được chọn. Do đó FNR 99,64% không thể quy hoàn toàn cho TRUST Lab; vấn đề nhạy cảm với ngày/phân phối đã xuất hiện trong đánh giá nguồn.
 
+### Kiểm tra hồi tưởng trade-off threshold và khả năng xếp hạng
+
+Sau khi tái lập điểm số với model/cutoff đóng băng, mình dùng nhãn target chỉ để
+tính operating frontier hậu kiểm. Bảng dưới trả lời câu hỏi “nếu cho phép FPR
+target tối đa X thì recall cao nhất quan sát được là bao nhiêu?”; các threshold
+này không được dùng để fit/chọn cấu hình hoặc đề xuất deploy. Vì dữ liệu có
+session đơn lớp và các flow trong session tương quan, đây là số đếm mô tả trên
+target, không phải ước lượng độc lập theo dòng.
+
+| FPR target tối đa | Cutoff hồi tưởng | FPR thực tế | Attack recall tối đa | FNR còn lại | TP / FP |
+|---:|---:|---:|---:|---:|---:|
+| 0,1% | 0,97296 | 0,0415% | 0,2975% | 99,7025% | 5.739 / 1.067 |
+| 1% | 0,35075 | 0,9041% | 0,7749% | 99,2251% | 14.950 / 23.256 |
+| 5% | 0,10116 | 4,9957% | 1,4282% | 98,5718% | 27.555 / 128.510 |
+| 10% | 0,03316 | 9,9929% | 13,1928% | 86,8072% | 254.528 / 257.055 |
+
+Điều này cho thấy hạ cutoff không đủ khắc phục transfer: ngay cả frontier dùng
+nhãn target hồi tưởng cũng chỉ bắt được **0,775% Attack ở mức FPR 1%** và
+**13,19% ở FPR 10%**. Vì đây là frontier tính trên cùng target đã chấm nên
+không được xem là kết quả xác nhận mới hoặc cutoff có thể triển khai. JSON mới
+ghi đầy đủ các điểm và provenance [ở đây](results/trustlab-shift-diagnostic-v2-20261217.json);
+JSON gốc giữ nguyên ở [receipt trước đó](results/trustlab-shift-diagnostic-20261217.json).
+
 ## Độ lệch feature quan sát được
 
 PSI Attack target so với source-train Attack cao nhất ở các thống kê packet length hai chiều:
@@ -62,4 +85,4 @@ scripts/local.sh run python Framework/trustlab_shift_diagnostic.py \
   --out /work/trustlab-shift-diagnostic-20261217/diagnostic.json
 ```
 
-JSON kết quả có hash archive/bundle/preflight/code, xác minh counts với receipt transfer, PSI/quantiles, score distribution theo lớp, SHAP theo mẫu và sai số additivity. Source archive, target files và model bundle không được chép vào Git.
+JSON kết quả phiên bản 2 có hash archive/bundle/preflight/code, xác minh counts với receipt transfer, PSI/quantiles, score distribution theo lớp, SHAP theo mẫu và sai số additivity, cùng operating frontier hậu kiểm; phiên bản đầu vẫn được giữ nguyên. Source archive, target files và model bundle không được chép vào Git.

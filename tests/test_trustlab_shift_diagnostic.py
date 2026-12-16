@@ -34,6 +34,26 @@ def test_score_summary_uses_fixed_threshold_and_counts_attack_misses():
     assert report["fnr"] == 2 / 3
 
 
+def test_retrospective_operating_frontier_respects_ties_and_reports_target_only_scope():
+    labels = np.array([1, 0, 1, 0], dtype=np.uint8)
+    scores = np.array([0.9, 0.8, 0.8, 0.1])
+    report = diagnostic.retrospective_operating_frontier(labels, scores, (0.0, 0.5))
+    assert report["purpose"].startswith("Retrospective target-label diagnostic")
+    strict = report["points_by_target_fpr_cap"]["0.000"]
+    assert strict["observed_fpr"] == 0.0
+    assert strict["observed_attack_recall"] == 0.5
+    capped = report["points_by_target_fpr_cap"]["0.500"]
+    assert capped["observed_fpr"] == 0.5
+    assert capped["observed_attack_recall"] == 1.0
+
+
+def test_retrospective_operating_frontier_rejects_missing_class_and_bad_caps():
+    with np.testing.assert_raises_regex(ValueError, "both binary classes"):
+        diagnostic.retrospective_operating_frontier(np.ones(3), np.array([0.2, 0.3, 0.4]))
+    with np.testing.assert_raises_regex(ValueError, "FPR caps"):
+        diagnostic.retrospective_operating_frontier(np.array([0, 1]), np.array([0.2, 0.8]), (1.1,))
+
+
 def test_tree_shap_contributions_reconstruct_raw_margin():
     rng = np.random.default_rng(42)
     X = rng.normal(size=(200, len(diagnostic.FEATURES)))
