@@ -72,3 +72,9 @@ chỉ ra cần ghi phiên bản và kiểm chất lượng nhãn; dị bản ch�
    benchmark, không gọi là chứng nhận production.
 
 [Kiểm ngữ nghĩa và định lượng trên các prefix](cicids-cross-version-preflight.md): chưa nạp checkpoint vì chưa xác nhận tương thích chính xác.
+
+Sau đó đã hoàn thành một phép transfer riêng trên cặp archive **improved**
+do nhóm tác giả phát hành, dùng mô hình Stage 1 7 đặc trưng được hiệu chỉnh
+trên 2017 và chấm đủ 10 ngày 2018. Kết quả FNR **97,0894%** được ghi ở
+[báo cáo theo ngày](cicids-improved-transfer-full.md). Nó không gỡ bỏ cảnh
+báo preflight cho CSV gốc/checkpoint 15 cột và không thay E1 chính.

@@ -1,9 +1,12 @@
 # Kiểm chuyển nguồn CICIDS: protocol trước thực nghiệm
 
-**Chưa chấm test, không đổi mô hình demo.** Không nạp checkpoint 2017 hiện hữu
-vào CSV 2018 gốc: [preflight](cicids-cross-version-preflight.md) chưa chứng
-minh tương thích ngữ nghĩa cho 15 cột. Các kết quả 2017 chia dòng và giữ
-ngày đã xem giữ nguyên làm đối chiếu, không dùng như test mới.
+**Protocol chuyển 15 đặc trưng chưa chấm test và không đổi mô hình demo.**
+Không nạp checkpoint CICIDS2017 gốc 15 cột vào CSV 2018 gốc:
+[preflight](cicids-cross-version-preflight.md) chưa chứng minh tương thích
+ngữ nghĩa cho 15 cột. Một phép khác đã hoàn tất trên hai archive *improved*
+của tác giả, với mô hình Stage 1 7 đặc trưng riêng; xem
+[kết quả 10 ngày](cicids-improved-transfer-full.md). Không gộp phép đó với
+protocol 15 đặc trưng này hoặc dùng kết quả 2017 đã xem làm test mới.
 
 ## Nguồn và phạm vi
 
@@ -160,8 +163,10 @@ theo manifest ZIP, không xác minh độc lập nhãn gốc.
   giảm phụ thuộc vào xử lý của extractor; bỏ variance, average packet
   size và Bwd segment avg để tránh tín hiệu dư hoặc khó đối chiếu. Các
   kiểm tính nhất quán không chứng minh cùng build extractor hay cùng phân bố.
-- **Chưa train/chấm CICIDS2018, không có FPR/FNR.** Nếu chạy tiếp, đóng
-  băng danh sách cột, cách ánh xạ nhãn và ngưỡng chọn trên validation 2017
-  trước khi đọc điểm 2018; đo FPR/FNR và số mẫu theo từng ngày, giữ đây
-  là phép thử ngoài nguồn bổ sung, không thay kết quả bắt buộc của đề án.
-  Không dùng lại checkpoint demo; cần đọc lại các member 2018 để chấm.
+- **Chưa train/chấm mô hình 15 đặc trưng của protocol này.** Phép thử riêng
+  7 đặc trưng đã train/hiệu chỉnh trên CICIDS2017 improved và chấm đủ 10
+  ngày CICIDS2018 improved; FPR gộp **0,0345%**, FNR **97,0894%**. Nếu tiếp
+  tục protocol 15 đặc trưng, phải khóa danh sách cột, mapping nhãn và ngưỡng
+  validation 2017 trước khi chấm; kết quả sẽ là phép thử ngoài nguồn bổ sung,
+  không thay kết quả bắt buộc. Không dùng lại checkpoint demo. Xem
+  [bảng và giới hạn của phép 7 đặc trưng](cicids-improved-transfer-full.md).
