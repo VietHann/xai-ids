@@ -79,14 +79,6 @@ def set_seed(seed: int = SEED) -> None:
     random.seed(seed)
     np.random.seed(seed)
     os.environ["PYTHONHASHSEED"] = str(seed)
-
-
-def resolve_explanation_class(class_names, normal_index, requested=None):
-    """Choose a metadata class ID; default to the first non-normal class."""
-    try:
-        return resolve_class_index(class_names, requested=requested, normal_index=normal_index)
-    except ValueError as exc:
-        raise ValueError(str(exc).replace("Class index", "Explanation class index")) from exc
     try:
         import tensorflow as tf
         tf.random.set_seed(seed)
@@ -96,6 +88,14 @@ def resolve_explanation_class(class_names, normal_index, requested=None):
             pass
     except Exception:
         pass
+
+
+def resolve_explanation_class(class_names, normal_index, requested=None):
+    """Choose a metadata class ID; default to the first non-normal class."""
+    try:
+        return resolve_class_index(class_names, requested=requested, normal_index=normal_index)
+    except ValueError as exc:
+        raise ValueError(str(exc).replace("Class index", "Explanation class index")) from exc
 
 
 def ACC(TP, TN, FP, FN):
