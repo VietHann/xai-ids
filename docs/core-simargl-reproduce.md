@@ -76,8 +76,8 @@ route thành alert trong smoke sample, SHAP raw-margin additivity error lớn nh
 **13 passed**; receipt Core trước đó đạt **261 passed**; suite sau runner E5
 Stage 1 LIME đạt **265 passed, 5 warnings, 42,09 giây**
 ([receipt lịch sử](results/test-suite-20261216-e5-stage1-lime-resume.md)).
-Suite đầy đủ mới nhất đạt **274 passed, 4 warnings, 55,90 giây**
-([receipt](results/test-suite-20261216-class-id-audit.md)).
+Suite đầy đủ mới nhất đạt **277 passed, 4 warnings, 60,02 giây**
+([receipt](results/test-suite-20261216-cic-unsw-transfer.md)).
 
 ## Benchmark Core trên batch feature công khai
 
