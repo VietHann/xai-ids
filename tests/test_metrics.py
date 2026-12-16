@@ -19,6 +19,7 @@ from All_models import (  # noqa: E402
     confusion_rates,
     evaluate_predictions,
     load_dataset_meta,
+    resolve_explanation_class,
 )
 
 CLASSES = ["Normal", "DoS", "Probe", "R2L"]
@@ -53,6 +54,14 @@ def test_per_class_fnr_and_support_by_hand():
     assert r["DoS_fnr"] == pytest.approx(10 / 50)
     assert r["Probe_fnr"] == pytest.approx(2 / 20)
     assert r["R2L_fnr"] == pytest.approx(6 / 10)
+
+
+def test_explanation_class_default_uses_metadata_order_and_skips_normal():
+    assert resolve_explanation_class(["AttackA", "BENIGN", "AttackB"], 1) == 0
+    assert resolve_explanation_class(["BENIGN", "AttackA", "AttackB"], 0) == 1
+    assert resolve_explanation_class(["AttackA", "BENIGN", "AttackB"], 1, requested=2) == 2
+    with pytest.raises(ValueError, match="outside the metadata"):
+        resolve_explanation_class(["AttackA", "BENIGN"], 2)
 
 
 def test_binary_view_by_hand():

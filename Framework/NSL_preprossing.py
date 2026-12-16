@@ -48,22 +48,34 @@ FEATURE_NAMES = [
 CATEGORICAL_COLUMNS = ["protocol_type", "service", "flag"]
 
 CLASS_NAMES = ["Normal", "DoS", "Probe", "R2L", "U2R"]
+CLASS_TO_ID = {name: index for index, name in enumerate(CLASS_NAMES)}
 
-ATTACK_MAP = {
-    "normal": 0,
-    # DoS (1)
-    "neptune": 1, "back": 1, "land": 1, "pod": 1, "smurf": 1, "teardrop": 1,
-    "mailbomb": 1, "apache2": 1, "processtable": 1, "udpstorm": 1, "worm": 1,
-    # Probe (2)
-    "ipsweep": 2, "nmap": 2, "portsweep": 2, "satan": 2, "mscan": 2, "saint": 2,
-    # R2L (3)
-    "ftp_write": 3, "guess_passwd": 3, "imap": 3, "multihop": 3, "phf": 3,
-    "spy": 3, "warezclient": 3, "warezmaster": 3, "sendmail": 3, "named": 3,
-    "snmpgetattack": 3, "snmpguess": 3, "xlock": 3, "xsnoop": 3, "httptunnel": 3,
-    # U2R (4)
-    "buffer_overflow": 4, "loadmodule": 4, "perl": 4, "rootkit": 4, "ps": 4,
-    "sqlattack": 4, "xterm": 4,
+ATTACKS_BY_CLASS = {
+    "DoS": ("neptune", "back", "land", "pod", "smurf", "teardrop", "mailbomb",
+            "apache2", "processtable", "udpstorm", "worm"),
+    "Probe": ("ipsweep", "nmap", "portsweep", "satan", "mscan", "saint"),
+    "R2L": ("ftp_write", "guess_passwd", "imap", "multihop", "phf", "spy",
+            "warezclient", "warezmaster", "sendmail", "named", "snmpgetattack",
+            "snmpguess", "xlock", "xsnoop", "httptunnel"),
+    "U2R": ("buffer_overflow", "loadmodule", "perl", "rootkit", "ps", "sqlattack", "xterm"),
 }
+ATTACK_MAP = {"normal": CLASS_TO_ID["Normal"]}
+ATTACK_MAP.update({attack: CLASS_TO_ID[class_name]
+                   for class_name, attacks in ATTACKS_BY_CLASS.items()
+                   for attack in attacks})
+
+
+def capped_oversampling_strategy(counts, class_names=CLASS_NAMES):
+    """Return class-count caps keyed by the current metadata class IDs."""
+    if len(class_names) != len(set(class_names)):
+        raise ValueError("Class names must be unique")
+    class_to_id = {name: index for index, name in enumerate(class_names)}
+    missing = set(("R2L", "U2R")) - set(class_to_id)
+    if missing:
+        raise ValueError(f"Capped NSL oversampling requires named classes: {sorted(missing)}")
+    caps = {class_to_id["R2L"]: 5000, class_to_id["U2R"]: 2000}
+    return {class_id: max(count, caps.get(class_id, count))
+            for class_id, count in counts.items()}
 
 
 def set_seed(seed: int = SEED) -> None:
@@ -162,12 +174,9 @@ def preprocess_nsl_kdd(
 
     # Handle class imbalance on training split only
     if oversample_mode == "capped":
-        # Moderate cap for rare R2L (class 3) and U2R (class 4) without 1,295x identical duplication
+        # Moderate named-class caps without 1,295x identical duplication.
         counts = Counter(y_train)
-        strategy = {
-            cls: max(cnt, 5000 if cls == 3 else (2000 if cls == 4 else cnt))
-            for cls, cnt in counts.items()
-        }
+        strategy = capped_oversampling_strategy(counts)
         ros = RandomOverSampler(sampling_strategy=strategy, random_state=seed)
         X_train, y_train = ros.fit_resample(X_train, y_train)
         print("Training class distribution (after capped oversampling):", dict(sorted(Counter(y_train).items())))

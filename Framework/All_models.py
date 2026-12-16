@@ -78,6 +78,21 @@ def set_seed(seed: int = SEED) -> None:
     random.seed(seed)
     np.random.seed(seed)
     os.environ["PYTHONHASHSEED"] = str(seed)
+
+
+def resolve_explanation_class(class_names, normal_index, requested=None):
+    """Choose a metadata class ID; default to the first non-normal class."""
+    names = list(class_names)
+    if not names or len(names) != len(set(names)):
+        raise ValueError("Class names must be non-empty and unique")
+    if not isinstance(normal_index, int) or not 0 <= normal_index < len(names):
+        raise ValueError("Normal class index is outside the metadata class order")
+    index = requested
+    if index is None:
+        index = next((i for i in range(len(names)) if i != normal_index), None)
+    if not isinstance(index, int) or not 0 <= index < len(names):
+        raise ValueError(f"Explanation class index must be in [0, {len(names) - 1}]")
+    return index
     try:
         import tensorflow as tf
         tf.random.set_seed(seed)
@@ -561,7 +576,8 @@ def main():
     parser.add_argument("--explain", action="store_true", help="Run SHAP and LIME explanations (first seed only).")
     parser.add_argument("--shap-samples", type=int, default=100, help="Number of stratified test samples for SHAP.")
     parser.add_argument("--row-index", type=int, default=0, help="Test row for local Waterfall/LIME plots (same row for both).")
-    parser.add_argument("--class-index", type=int, default=1, help="Target class index for beeswarm/waterfall (see meta.json class_names).")
+    parser.add_argument("--class-index", type=int, default=None,
+                        help="Target class index for beeswarm/waterfall (default: first non-normal class in meta.json).")
     parser.add_argument("--seed", type=int, default=SEED, help="Single seed (ignored if --seeds is given).")
     parser.add_argument("--seeds", type=int, nargs="+", default=None, help="Run each model for several seeds, e.g. --seeds 42 43 44 45 46.")
     parser.add_argument("--max-epochs", type=int, default=200, help="Max epochs for MLP/DNN (early stopping on validation).")
@@ -575,8 +591,12 @@ def main():
         args.output_dir = os.path.join(args.data_dir, "outputs")
 
     class_names, normal_index = load_dataset_meta(args.data_dir)
-    if not 0 <= args.class_index < len(class_names):
-        raise SystemExit(f"--class-index must be in [0, {len(class_names) - 1}] for this dataset")
+    try:
+        explanation_class_index = resolve_explanation_class(
+            class_names, normal_index, requested=args.class_index
+        )
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
 
     if args.model is None:
         model_keys = [prompt_model_choice()] if sys.stdin.isatty() else ["rf"]
@@ -683,15 +703,15 @@ def main():
                 )
                 shap_beeswarmplot(
                     model, X_train, X_test,
-                    class_index=args.class_index,
+                    class_index=explanation_class_index,
                     class_names=class_names,
-                    output_path=os.path.join(explain_dir, f"shap_beeswarm_cls{args.class_index}.png"),
+                    output_path=os.path.join(explain_dir, f"shap_beeswarm_cls{explanation_class_index}.png"),
                     precomputed=precomputed,
                 )
                 shap_waterfallplot(
                     model, X_train, X_test,
                     instance_index=row_label,
-                    class_index=args.class_index,
+                    class_index=explanation_class_index,
                     class_names=class_names,
                     output_path=os.path.join(explain_dir, f"shap_waterfall_row{args.row_index}.png"),
                     precomputed=precomputed,
