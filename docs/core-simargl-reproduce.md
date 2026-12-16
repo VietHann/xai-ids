@@ -73,8 +73,11 @@ chạy hai feature row thật từ archive qua detect→TreeSHAP→JSON/HTML; c�
 route thành alert trong smoke sample, SHAP raw-margin additivity error lớn nhất
 `4,44×10⁻¹⁵`. Đây chỉ là kiểm đường code, không phải benchmark hiệu năng hay
 ước lượng precision. Core, benchmark summary và forward-stage targeted tests:
-**13 passed**; receipt Core trước đó đạt **261 passed**; suite mới nhất đạt **265 passed, 5 warnings, 42,09 giây**
-([receipt](results/test-suite-20261216-e5-stage1-lime-resume.md)).
+**13 passed**; receipt Core trước đó đạt **261 passed**; suite sau runner E5
+Stage 1 LIME đạt **265 passed, 5 warnings, 42,09 giây**
+([receipt lịch sử](results/test-suite-20261216-e5-stage1-lime-resume.md)).
+Suite đầy đủ mới nhất đạt **269 passed, 4 warnings, 58,84 giây**
+([receipt](results/test-suite-20261216-cross-source-report.md)).
 
 ## Benchmark Core trên batch feature công khai
 
