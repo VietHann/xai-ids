@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
+import hashlib
 import json
 import warnings
 from pathlib import Path
@@ -17,6 +18,7 @@ from e3_matched_fpr import load_second, validated_probs
 from e5_explain_alerts import atomic_write
 from e6_explanation_audit import (compact_rows, dataset_groups, expand_rows, group_magnitudes,
                                   effects, jaccard, lime_weight, sample_routed, top_groups)
+from e6_deletion_faithfulness import deletion_faithfulness, training_reference
 from threshold_audit import file_sha256, verify_score_manifest, select_threshold
 
 FIELDS = ("mae", "constant_mae", "advantage", "neighbor_score_range", "anchor_abs_err",
@@ -112,6 +114,12 @@ def summarize_records(recs):
     return {f:summary(r[f] for r in recs) for f in FIELDS}
 
 
+def summarize_deletion_records(recs):
+    if not recs or any(set(record) != set(recs[0]) for record in recs):
+        raise ValueError("Deletion rows must have a consistent non-empty metric inventory")
+    return {field:summary(record[field] for record in recs) for field in recs[0]}
+
+
 def gate_ids(a, yv, yt, normal):
     gate=a.stage1_dir
     metrics=json.loads((gate/"metrics.json").read_text())
@@ -189,6 +197,8 @@ def audit(a):
     v_ids=pool_rng.permutation(v_ids)[:a.pool_cap]
     base=xt.iloc[bg_rng.choice(len(xt),min(a.background,len(xt)),replace=False)].to_numpy(dtype=float)
     compact_base=compact_rows(base,groups)
+    compact_train=compact_rows(xt.to_numpy(dtype=float),groups)
+    deletion_reference=training_reference(compact_train,groups)
     anchors=xe.iloc[anchor_ids].to_numpy(dtype=float)
     compact_anchor=compact_rows(anchors,groups)
     pool=xv.iloc[v_ids].to_numpy(dtype=float)
@@ -244,6 +254,12 @@ def audit(a):
         if mask.shape!=anchors.shape or not np.isfinite(mask).all():
             raise ValueError("Invalid mask output")
         rankings=[top_groups(group_magnitudes(row,groups),a.top_k) for row in mask]
+        mask_deletion=[]
+        for i,target in enumerate(targets):
+            score_target=lambda compact, target=target: inference(expand_rows(compact,groups))[:,int(target)]
+            mask_deletion.append(deletion_faithfulness(
+                compact_anchor[i],rankings[i],deletion_reference,score_target,
+                seed=a.sample_seed+ms*100003+int(anchor_ids[i])))
         seed_report={}
         for method in variants:
             records=[]; stability=[]; top_for_compare=[]; warning_counts=Counter(); novel_adv=[]
@@ -253,11 +269,12 @@ def audit(a):
                         categorical_features=cat if grouped else None,class_names=atac,random_state=ls)
                         for ls in a.lime_seeds}
             predict=(lambda x:inference(expand_rows(x,groups))) if grouped else inference
+            lime_deletion=[]
             for i,target in enumerate(targets):
                 row=compact_anchor[i] if grouped else anchors[i]
                 neighbors=(cp if grouped else pool)[nidx[i]]
                 # Match seeds, order of rows, and neighborhoods across all trained model seeds.
-                per_anchor=[]; ranks=[]; novel_values=[]
+                per_anchor=[]; ranks=[]; novel_values=[]; delete_values=[]
                 for ls,expl in explainers.items():
                     begin=perf_counter()
                     with warnings.catch_warnings(record=True) as caught:
@@ -269,6 +286,10 @@ def audit(a):
                     lval,l0,w=surrogate_values(expl,exp,int(target),row,neighbors)
                     ranked=top_groups(np.abs(w) if grouped else group_magnitudes(w,groups),a.top_k)
                     ranks.append(ranked)
+                    score_target=lambda compact, target=target: inference(expand_rows(compact,groups))[:,int(target)]
+                    delete_values.append(deletion_faithfulness(
+                        compact_anchor[i],ranked,deletion_reference,score_target,
+                        seed=a.sample_seed+ms*100003+int(anchor_ids[i])))
                     r=score_surrogate(lval,local_probs[i,:,target],l0,probs[i,target])
                     def fixed_target(x):
                         return inference(x)[:,target]
@@ -286,6 +307,8 @@ def audit(a):
                     per_anchor.append(r)
                 # Equal weight per anchor, not three independent test alerts.
                 records.append({f:summary(r[f] for r in per_anchor).get("mean") for f in FIELDS})
+                lime_deletion.append({key:float(np.mean([item[key] for item in delete_values]))
+                                      for key in delete_values[0]})
                 stab=summary(jaccard(u,v) for u,v in combinations(ranks,2)).get("mean")
                 stability.append(stab); top_for_compare.append(ranks[0])
                 if novel_values:
@@ -297,8 +320,27 @@ def audit(a):
             seed_report[method]={"overall":summarize_records(records),"by_true_class":per_class,
                     "by_predicted_attack":by_target,"novel_sensitivity_advantage":summary(novel_adv),
                     "within_model_lime_seed_topk_jaccard":summary(stability),
+                    "deletion_faithfulness": {
+                        "lime_mean_over_explainer_seeds_per_anchor": {
+                            "overall": summarize_deletion_records(lime_deletion),
+                            "by_true_class": {name:summarize_deletion_records([r for r,label in zip(lime_deletion,true_names) if label==name])
+                                              for name in names if name in true_names}},
+                        "reference": "numeric feature median and grouped one-hot mode computed from all training rows",
+                        "random_repeats_per_anchor_and_k": 20,
+                        "interpretation": "feature ablation on real test anchors; hybrid rows are not asserted to be valid network flows",
+                    },
                     "warning_counts":dict(warning_counts), "anchors_constant_lower_mae":sum(r["advantage"]<0 for r in records)}
-        seeds[ms]={"methods":seed_report,"target_class_counts":dict(zip(atac,np.bincount(targets,minlength=len(ids)).tolist()))}
+        seeds[ms]={"methods":seed_report,
+                   "mask_deletion_faithfulness": {
+                       "overall":summarize_deletion_records(mask_deletion),
+                       "by_true_class":{name:summarize_deletion_records([r for r,label in zip(mask_deletion,true_names) if label==name])
+                                        for name in names if name in true_names},
+                       "reference":"numeric feature median and grouped one-hot mode computed from all training rows",
+                       "reference_sha256":__import__("hashlib").sha256(deletion_reference.astype("<f8").tobytes()).hexdigest(),
+                       "random_repeats_per_anchor_and_k":20,
+                       "interpretation":"feature ablation on real test anchors; hybrid rows are not asserted to be valid network flows",
+                   },
+                   "target_class_counts":dict(zip(atac,np.bincount(targets,minlength=len(ids)).tolist()))}
         print(f"{a.dataset}: completed model seed {ms} on {len(anchor_ids)} test alerts",flush=True)
     cross={}
     for method,models in all_ranks.items():
@@ -307,13 +349,16 @@ def audit(a):
             pairs+=len(ta)
             agree.extend(jaccard(u,v) for i,(u,v) in enumerate(zip(ra,rb)) if ta[i]==tb[i])
         cross[method]={"anchor_model_pairs":pairs,"same_target_pairs":len(agree),"topk_jaccard_same_target":summary(agree)}
-    return {"dataset":a.dataset,"schema_version":2,"scope":"Stage 2 on test alerts routed by the fixed reference gate",
+    return {"dataset":a.dataset,"schema_version":3,"scope":"Stage 2 on test alerts routed by the fixed reference gate",
             "test_scope":"official KDDTest+" if a.dataset=="nsl-kdd" else "CICIDS2017 randomized row split, not day holdout",
             "stage2_artifact_source":"per-seed Core bundle with verified bundle manifest" if a.core_bundles_root is not None else "E2 experiment root",
             "reference_gate_seed":42,"reference_gate_threshold":t,"anchor_strata":strata,"anchors":len(anchor_ids),"validation_routed":int(sum(routed_val)),
             "validation_examined":len(v_ids),"validation_pool_distinct":len(cp),"neighbors_per_anchor":a.neighbors,
             "vector_overlap":overlap,"per_anchor_furthest_neighbor_distance":summary(max(v[1]) for v in knn),
             "background_rows":len(base),"sample_seed":a.sample_seed,"lime_seeds":a.lime_seeds,
+            "deletion_reference_rows":int(len(xt)),
+            "deletion_reference_sha256":hashlib.sha256(deletion_reference.astype("<f8").tobytes()).hexdigest(),
+            "deletion_k_values":[1,3,5],"deletion_random_repeats":20,
             "lime_samples":a.lime_samples,"top_k":a.top_k,"donors_per_anchor":a.donors,
             "donor_source":"nearest genuine routed validation neighbors; substitutions can violate cross-feature constraints",
             "model_seeds":a.model_seeds,"inference_device":a.device,
@@ -327,7 +372,8 @@ def audit(a):
 
 def source_fingerprints():
     files=("e6_real_neighbors.py","e6_explanation_audit.py","e3_matched_fpr.py",
-           "e5_explain_alerts.py","threshold_audit.py","All_models.py","tabnet_model.py")
+           "e5_explain_alerts.py","threshold_audit.py","All_models.py","tabnet_model.py",
+           "e6_deletion_faithfulness.py")
     return {f:file_sha256(Path(__file__).resolve().parent/f) for f in files}
 
 
@@ -346,6 +392,10 @@ def main():
     p.add_argument("--model-seeds",type=int,nargs="+",default=[42,43,44,45,46])
     p.add_argument("--lime-seeds",type=int,nargs="+",default=[42,43,44])
     a=p.parse_args()
+    for name in ("prepared_dir", "stage1_dir", "e2_root", "core_bundles_root", "out"):
+        value=getattr(a,name)
+        if value is not None:
+            setattr(a,name,value.resolve())
     if (min(a.per_class,a.neighbors,a.donors,a.pool_cap,a.background,a.lime_samples,a.top_k)<1 or a.sample_seed<0
             or any(len(set(v))!=len(v) or len(v)<2 for v in (a.model_seeds,a.lime_seeds))):
         p.error("Need positive sizes and at least two distinct seeds on each axis")

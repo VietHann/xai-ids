@@ -19,6 +19,12 @@ REPORT_FILES = (
     "results/e6-cicids-pcap-reproduction-pilot.md",
     "results/e6-cicids-pcap-reproduction.json",
     "results/e6-structural-perturbation-preflight-20261216.md",
+    "e6-deletion-ablation.md",
+    "results/e6-stage1-real-neighbors-nsl.json",
+    "results/e6-stage1-real-neighbors-cicids.json",
+    "results/e6-stage1-real-neighbors-simargl-public.json",
+    "results/e6-nsl-real-neighbors-30-per-class-multiseed.json",
+    "results/e6-cicids-real-neighbors-30-per-class-multiseed.json",
     "e6-controlled-packet-testbench.md",
     "results/e6-packet-testbed-20261216.json",
     "experiment-plan.md",
@@ -30,6 +36,7 @@ REPORT_FILES = (
     "results/test-suite-20261216-cic-unsw-transfer.md",
     "results/test-suite-20261216-trustlab-transfer.md",
     "results/test-suite-20261216-packet-testbed.md",
+    "results/test-suite-20261216-e6-deletion.md",
     "results/external-transfer-preflight-20261216.md",
     "trustlab-transfer-full.md",
     "cicids-trustlab-transfer-protocol.md",
@@ -91,7 +98,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "283 passed, 4 warnings, 58.98 giây.\n\n"
+        "288 passed, 18 warnings, 99.55 giây.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
@@ -101,7 +108,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "mơ hồ, 112.921 không có khóa và không dòng nào trùng đủ 77 feature; "
         "nghiên cứu độc lập ghi CSV CICIDS2017 gốc dùng extractor cũ không còn "
         "trong source công khai, nên không thể exact-reproduce từ PCAP bằng mã hiện có. "
-        "Đã thêm controlled PCAP testbench riêng: 260 flow rows tạo sẵn, 60 biến thể nhãn-giữ-nguyên, 5 seed; test hoàn hảo nhưng xác suất không đổi dưới các can thiệp, do đó chưa chứng minh faithfulness và không thay E6 trên nguồn thật. "
+        "Đã thêm controlled PCAP testbench riêng: 260 flow rows tạo sẵn, 60 biến thể nhãn-giữ-nguyên, 5 seed; test hoàn hảo nhưng xác suất không đổi dưới các can thiệp, do đó chưa chứng minh faithfulness. E6 feature deletion mới chạy đủ 5 seed trên real test anchors ở ba nguồn Stage 1 và hai nguồn Stage 2; top-5 có score sensitivity cao hơn random replacement controls. Vì feature replacement có thể tạo hybrid flow, đây không chứng minh operational faithfulness hoặc quan hệ nhân quả. "
         "Chưa coi partial join CICIDS gốc là flow mapping ground truth. Xem E6 PCAP pilot, controlled-testbench report và JSON aggregate trong report/. "
         "Đọc acceptance-checklist.md và data-provenance-and-holdout.md trước khi "
         "trích dẫn. CICIDS2017 improved→TRUST Lab đã chấm đủ 4.501.678 dòng "

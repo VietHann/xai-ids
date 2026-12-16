@@ -24,6 +24,7 @@ from e6_explanation_audit import (compact_rows, dataset_groups, expand_rows, gro
                                   jaccard, lime_weight, sample_routed, top_groups)
 from e6_real_neighbors import (gate_ids, in_training, nearest, score_surrogate, source_fingerprints,
                                train_scale, unique_pool, surrogate_values)
+from e6_deletion_faithfulness import deletion_faithfulness, training_reference
 from threshold_audit import file_sha256, verify_score_manifest
 
 
@@ -94,9 +95,20 @@ def verify_simargl_inputs(prepared_dir, e1_results, seeds):
                 "max_test_rows": None}):
         raise ValueError("SIMARGL E1 manifest is not the approved full 7-model × 5-seed protocol")
     expected_code = e1_manifest.get("code_sha256", {})
-    if any(expected_code.get(name) != file_sha256(Path(__file__).resolve().parent / name)
-           for name in SIMARGL_E1_CODE):
-        raise ValueError("Current E1 training/evaluation source differs from the E1 receipt")
+    source_root = Path(__file__).resolve().parent
+    snapshot_root = source_root.parent / "docs" / "source-snapshots"
+    for name in SIMARGL_E1_CODE:
+        expected = expected_code.get(name)
+        current = source_root / name
+        accepted = current.is_file() and file_sha256(current) == expected
+        if not accepted:
+            # The handoff keeps exact historical E1 sources under content-addressed
+            # snapshots. Accept only a byte-for-byte snapshot match; E6 still refits
+            # today's code and requires exact metric/threshold parity below.
+            candidates = snapshot_root.glob(f"{Path(name).stem}-*.py")
+            accepted = any(file_sha256(path) == expected for path in candidates if path.is_file())
+        if not accepted:
+            raise ValueError(f"E1 source receipt has no matching current file or verified snapshot: {name}")
     receipts, receipt_hashes = {}, {}
     for seed in seeds:
         path = e1_results / "simargl2021" / "lgbm" / f"seed{seed}.json"
@@ -119,6 +131,7 @@ def verify_simargl_inputs(prepared_dir, e1_results, seeds):
 def stage1_source_fingerprints(dataset):
     hashes = source_fingerprints()
     hashes["e6_stage1_real_neighbors.py"] = file_sha256(Path(__file__))
+    hashes["e6_deletion_faithfulness.py"] = file_sha256(Path(__file__).resolve().parent / "e6_deletion_faithfulness.py")
     if dataset == SIMARGL_DATASET:
         for name in ("e6_stage1_simargl_refit.py",
                      *SIMARGL_E1_CODE, "e6_explanation_audit.py", "e6_real_neighbors.py"):
@@ -296,6 +309,8 @@ def audit(a):
     background = xt.iloc[np.random.default_rng(a.sample_seed + 2).choice(
         len(xt), min(a.background, len(xt)), replace=False)].to_numpy(dtype=float)
     compact_background = compact_rows(background, groups)
+    compact_train = compact_rows(xt.to_numpy(dtype=float), groups)
+    deletion_reference = training_reference(compact_train, groups)
     scales = train_scale(compact_background)
     knn = [nearest(compact_pool, row, cat, scales, a.neighbors) for row in compact_anchors]
     neighbor_idx = np.stack([row[0] for row in knn])
@@ -383,6 +398,11 @@ def audit(a):
             shap_warning_counts[type(warning.message).__name__] += 1
         shap_elapsed_ms = (perf_counter() - shap_started) * 1000
         shap_rankings = [top_groups(group_magnitudes(row, groups), a.top_k) for row in shap_weights]
+        score_attack = lambda compact: predict(compact)[:, 1]
+        tree_deletion = [deletion_faithfulness(
+            compact_anchors[i], shap_rankings[i], deletion_reference, score_attack,
+            seed=a.sample_seed + seed * 100003 + int(anchor_ids[i]))
+            for i in range(len(anchor_ids))]
 
         variant = "grouped" if cat else "standard"
         categorical_names = None
@@ -395,9 +415,10 @@ def audit(a):
             mode="classification", random_state=ls,
         ) for ls in a.lime_seeds}
         records, stability, ranks_by_anchor, warnings_by_type = [], [], [], defaultdict(int)
+        lime_deletion = []
         per_class = defaultdict(list)
         for i, row in enumerate(compact_anchors):
-            vals, ranks = [], []
+            vals, ranks, delete_vals = [], [], []
             for lime_seed, explainer in explainers.items():
                 begin = perf_counter()
                 with warnings.catch_warnings(record=True) as caught:
@@ -415,6 +436,9 @@ def audit(a):
                 contributions = np.abs(weights) if cat else group_magnitudes(weights, groups)
                 ranking = top_groups(contributions, a.top_k)
                 ranks.append(ranking)
+                delete_vals.append(deletion_faithfulness(
+                    row, ranking, deletion_reference, score_attack,
+                    seed=a.sample_seed + seed * 100003 + int(anchor_ids[i])))
                 measured = score_surrogate(local_fit, neighbor_probs[i], anchor_fit, anchor_probs[i])
                 measured.update(synthetic_fit_r2=float(explanation.score), latency_ms=latency,
                                 tree_shap_agreement_jaccard=jaccard(ranking, shap_rankings[i]))
@@ -422,6 +446,8 @@ def audit(a):
             rec = {key: float(np.mean([v[key] for v in vals])) for key in vals[0]}
             records.append(rec)
             per_class[true_names[i]].append(rec)
+            lime_deletion.append({key: float(np.mean([item[key] for item in delete_vals]))
+                                  for key in delete_vals[0]})
             stability.append(float(np.mean([jaccard(x, y) for x, y in combinations(ranks, 2)])))
             ranks_by_anchor.append(ranks[0])
         rankings_by_seed.append(ranks_by_anchor)
@@ -438,6 +464,19 @@ def audit(a):
             "treeshap_warning_counts": dict(shap_warning_counts),
             "within_model_lime_seed_topk_jaccard": {"n": len(stability), "mean": float(np.mean(stability))},
             "cross_model_seed_topk_jaccard": {"n": len(cross_seed), "mean": float(np.mean(cross_seed)) if cross_seed else None},
+            "deletion_faithfulness": {
+                "reference": "numeric feature median and grouped one-hot mode computed from all training rows",
+                "reference_sha256": hashlib.sha256(deletion_reference.astype("<f8").tobytes()).hexdigest(),
+                "random_repeats_per_anchor_and_k": 20,
+                "tree_shap": {"overall": summarize(tree_deletion),
+                              "by_true_class": {name: summarize([r for r, label in zip(tree_deletion, true_names) if label == name])
+                                                for name in names if name in true_names}},
+                "lime_mean_over_explainer_seeds_per_anchor": {
+                    "overall": summarize(lime_deletion),
+                    "by_true_class": {name: summarize([r for r, label in zip(lime_deletion, true_names) if label == name])
+                                      for name in names if name in true_names}},
+                "interpretation": "feature ablation on real test anchors; hybrid rows are not asserted to be valid network flows",
+            },
             "warning_counts": dict(warnings_by_type),
         }
         print(f"{a.dataset}: completed Stage 1 model seed {seed} on {len(anchor_ids)} test alerts", flush=True)
@@ -445,7 +484,7 @@ def audit(a):
     if expected_source_hashes != stage1_source_fingerprints(a.dataset):
         raise RuntimeError("E6 source changed during execution")
     return {
-        "dataset": a.dataset, "schema_version": 1,
+        "dataset": a.dataset, "schema_version": 2,
         "scope": "Stage 1 LIME on routed test alerts; fidelity evaluated on genuine validation vectors",
         "test_scope": ("official KDDTest+" if a.dataset == "nsl-kdd" else
                        "SIMARGL2021 public-LABEL unique-vector stratified random split after full-archive label-conflict curation; not capture holdout"
@@ -457,6 +496,7 @@ def audit(a):
         "neighbors_per_anchor": a.neighbors, "per_anchor_furthest_neighbor_distance": {
             "n": len(knn), "mean": float(np.mean([np.max(dist) for _, dist in knn]))},
         "vector_overlap": vector_overlap, "background_rows": len(background),
+        "deletion_reference_rows": int(len(xt)), "deletion_k_values": [1, 3, 5],
         "sample_seed": a.sample_seed, "model_seeds": a.model_seeds,
         "model_artifacts": model_artifacts,
         "lime_seeds": a.lime_seeds, "lime_samples": a.lime_samples,
@@ -469,7 +509,8 @@ def audit(a):
            if a.dataset == SIMARGL_DATASET else {}),
         "runner_sha256": file_sha256(Path(__file__)),
         "source_files_sha256": {**expected_source_hashes,
-                                 "e6_stage1_real_neighbors.py": file_sha256(Path(__file__))},
+                                 "e6_stage1_real_neighbors.py": file_sha256(Path(__file__)),
+                                 "e6_deletion_faithfulness.py": file_sha256(Path(__file__).resolve().parent / "e6_deletion_faithfulness.py")},
         "versions": {p: version(p) for p in ("lime", "pytorch-tabnet", "torch", "numpy", "pandas", "scikit-learn")},
         "limitations": [
             "Stage 1 explains P(Attack); it does not explain the Stage 2 attack subtype.",
@@ -499,6 +540,11 @@ def main():
     p.add_argument("--model-seeds", type=int, nargs="+", default=[42, 43, 44, 45, 46])
     p.add_argument("--lime-seeds", type=int, nargs="+", default=[42, 43, 44])
     a = p.parse_args()
+    for name in ("prepared_dir", "stage1_dir", "core_bundles_root", "e1_results",
+                 "stage1_rebuild_dir", "out"):
+        value = getattr(a, name)
+        if value is not None:
+            setattr(a, name, value.resolve())
     if a.dataset == SIMARGL_DATASET:
         if not a.e1_results or not a.stage1_rebuild_dir:
             p.error("SIMARGL public-LABEL requires --e1-results and --stage1-rebuild-dir")

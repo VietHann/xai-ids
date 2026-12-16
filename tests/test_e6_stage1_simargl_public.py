@@ -97,6 +97,14 @@ def test_simargl_input_receipts_bind_exact_e1_split_and_current_training_code(tm
     assert set(receipts) == set(SIMARGL_SEEDS)
     assert all(len(value) == 64 for value in receipt_hashes.values())
 
+    # The locked E1 archive predates the current All_models.py. Its exact
+    # content-addressed snapshot is an acceptable provenance match; the later
+    # refit still has to pass the independent E1 metric/threshold parity gate.
+    old_all_models = Path(__file__).resolve().parents[1] / "docs" / "source-snapshots" / "All_models-f394d44.py"
+    e1_manifest["code_sha256"]["All_models.py"] = file_sha256(old_all_models)
+    write_json(e1_results / "manifest.json", e1_manifest)
+    verify_simargl_inputs(prepared, e1_results, SIMARGL_SEEDS)
+
     (prepared / "X_test.pkl").write_bytes(b"changed")
     with pytest.raises(ValueError, match="match the E1 manifest"):
         verify_simargl_inputs(prepared, e1_results, SIMARGL_SEEDS)
@@ -125,7 +133,8 @@ def test_report_ingests_simargl_e6_receipt_and_exports_seed_and_class_csv(tmp_pa
     metric_names = ("mae", "constant_mae", "advantage", "synthetic_fit_r2",
                     "tree_shap_agreement_jaccard", "out_of_bounds_rate", "latency_ms")
     result = {
-        "dataset": SIMARGL_DATASET, "schema_version": 1, "model_seeds": SIMARGL_SEEDS,
+        "dataset": SIMARGL_DATASET, "schema_version": 2, "model_seeds": SIMARGL_SEEDS,
+        "deletion_k_values": [1, 3, 5],
         "lime_seeds": [42, 43, 44], "anchors": 90, "anchor_strata": strata,
         "reference_gate_seed": 42,
         "reference_gate_provenance": {"kind": "simargl-public-LABEL-e1-refit-parity",
@@ -160,6 +169,19 @@ def test_report_ingests_simargl_e6_receipt_and_exports_seed_and_class_csv(tmp_pa
             "cross_model_seed_topk_jaccard": {"mean": 0.4},
             "tree_shap_ms_per_anchor": 0.02, "max_treeshap_additivity_error": 1e-14,
             "treeshap_warning_counts": {},
+                "deletion_faithfulness": {
+                    "random_repeats_per_anchor_and_k": 20,
+                    "tree_shap": {
+                        "overall": {"k1_top_minus_random_abs_change": {"n": 90, "mean": 0.1, "median": 0.1, "p95": 0.1}},
+                        "by_true_class": {label: {"k1_top_minus_random_abs_change": {"n": 30, "mean": 0.1, "median": 0.1, "p95": 0.1}}
+                                          for label in strata},
+                    },
+                    "lime_mean_over_explainer_seeds_per_anchor": {
+                        "overall": {"k1_top_minus_random_abs_change": {"n": 90, "mean": 0.1, "median": 0.1, "p95": 0.1}},
+                        "by_true_class": {label: {"k1_top_minus_random_abs_change": {"n": 30, "mean": 0.1, "median": 0.1, "p95": 0.1}}
+                                          for label in strata},
+                    },
+                },
         }
     receipt_path = tmp_path / "simargl-e6.json"
     write_json(receipt_path, result)

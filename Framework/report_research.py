@@ -36,11 +36,12 @@ E6_STAGE1_FILES = {
     "cicids-2017": "e6-stage1-real-neighbors-cicids.json",
 }
 E6_STAGE1_SIMARGL = "simargl2021-public-LABEL"
-E6_STAGE1_SIMARGL_SOURCES = {
+E6_STAGE1_SIMARGL_SOURCES_V1 = {
     "All_models.py", "e1_stage1_bench.py", "e3_matched_fpr.py", "e5_explain_alerts.py",
     "e6_explanation_audit.py", "e6_real_neighbors.py", "e6_stage1_real_neighbors.py",
     "e6_stage1_simargl_refit.py", "tabnet_model.py", "threshold_audit.py",
 }
+E6_STAGE1_SIMARGL_SOURCES = E6_STAGE1_SIMARGL_SOURCES_V1 | {"e6_deletion_faithfulness.py"}
 E6_STAGE1_RECORDED_SOURCE_HASHES = {
     "All_models.py": (
         ("a93d8e21a352dd9a2b66775306b1559e91f3b23f206401b256110697857c6245",
@@ -56,8 +57,20 @@ E6_STAGE1_RECORDED_SOURCE_HASHES = {
                                  "e6_explanation_audit-37f40bf.py"),
     "e3_matched_fpr.py": ("6fa9fe70c3ad0cb63a1a31ce80abc9d91d91d11c2559a717a0b12b8bb56d985e",
                           "e3_matched_fpr-024de2b.py"),
-    "e6_real_neighbors.py": ("0be7ea8dd7cf940a089fd2416ae7300e89c2c81aa25b1c9c1e925172b1818917",
-                             "e6_real_neighbors-024de2b.py"),
+    "e6_real_neighbors.py": (
+        ("643f3c5669f57322c8c4d9d8ac39424248b8d32b42413b521b38a0e91394b922",
+         "e6_real_neighbors-20261216-deletion.py"),
+        ("0be7ea8dd7cf940a089fd2416ae7300e89c2c81aa25b1c9c1e925172b1818917",
+         "e6_real_neighbors-024de2b.py"),
+        ("c30568ae5a23a4ed1bb91b619c883fb57f085853d3548a5969e028b5ac284c48",
+         "e6_real_neighbors-c30568a.py"),
+    ),
+    "e6_stage1_real_neighbors.py": (
+        ("ee31300c113ed69907e2f89961cb3f270b080fe5ecb4e38cf991bf4bce184acd",
+         "e6_stage1_real_neighbors-20261216-deletion.py"),
+        ("6e795b63e96f21c87fe5587505b1c4be40d86e19352d53d1ea4f84362088e9b3",
+         "e6_stage1_real_neighbors-37f40bf.py"),
+    ),
 }
 E5_DATASET_NAMES = {
     "nsl-kdd": "NSL-KDD",
@@ -402,13 +415,16 @@ def xai_tables(root, out):
 
     e6_overall, e6_classes = [], []
     from threshold_audit import file_sha256
-    e6_source_files = ("e6_real_neighbors.py", "e6_explanation_audit.py", "e3_matched_fpr.py",
-                       "e5_explain_alerts.py", "threshold_audit.py", "All_models.py", "tabnet_model.py")
-    expected_e6_sources = {name: file_sha256(Path(__file__).resolve().parent / name)
-                           for name in e6_source_files}
+    e6_source_files_v2 = ("e6_real_neighbors.py", "e6_explanation_audit.py", "e3_matched_fpr.py",
+                          "e5_explain_alerts.py", "threshold_audit.py", "All_models.py", "tabnet_model.py")
+    e6_source_files_v3 = (*e6_source_files_v2, "e6_deletion_faithfulness.py")
     for dataset, filename in E6_FILES.items():
         report = json.loads((root / filename).read_text())
-        if (report["dataset"] != dataset or report["schema_version"] != 2
+        schema_version = report.get("schema_version")
+        e6_source_files = e6_source_files_v2 if schema_version == 2 else e6_source_files_v3
+        expected_e6_sources = {name: file_sha256(Path(__file__).resolve().parent / name)
+                               for name in e6_source_files}
+        if (report["dataset"] != dataset or schema_version not in {2, 3}
                 or report["model_seeds"] != expected_seeds or report["anchors"] != sum(
                     row["sampled"] for row in report["anchor_strata"].values()
                 ) or set(report.get("source_files_sha256", {})) != set(expected_e6_sources)
@@ -419,6 +435,39 @@ def xai_tables(root, out):
                 or report.get("inference_device") not in {"cpu", "cuda"}
                 or not report.get("accelerator")):
             raise ValueError(f"E6 real-neighbor provenance or coverage mismatch: {dataset}")
+        if schema_version == 3:
+            deletion_reference_hash = report.get("deletion_reference_sha256")
+            if (report.get("deletion_k_values") != [1, 3, 5]
+                    or report.get("deletion_random_repeats") != 20
+                    or not isinstance(deletion_reference_hash, str) or len(deletion_reference_hash) != 64):
+                raise ValueError(f"E6 deletion protocol/reference fingerprint mismatch: {dataset}")
+            for seed in expected_seeds:
+                seed_report = report["models"][str(seed)]
+                mask_deletion = seed_report.get("mask_deletion_faithfulness", {})
+                if (not mask_deletion.get("overall")
+                        or set(seed_report.get("mask_deletion_faithfulness", {}).get("by_true_class", {}))
+                        != {label for label, row in report["anchor_strata"].items() if row["sampled"]}):
+                    raise ValueError(f"E6 mask deletion receipt inventory mismatch: {dataset}/{seed}")
+                if any(stat.get("n") != report["anchors"] or not np.isfinite(stat.get("mean", np.nan))
+                       for key, stat in mask_deletion["overall"].items()
+                       if key.endswith(("top_minus_random_abs_change", "top_minus_random_directed_drop",
+                                        "top_abs_change", "random_abs_change", "top_directed_drop",
+                                        "random_directed_drop"))):
+                    raise ValueError(f"E6 mask deletion support mismatch: {dataset}/{seed}")
+                for method, result in seed_report.get("methods", {}).items():
+                    deletion = result.get("deletion_faithfulness", {}).get(
+                        "lime_mean_over_explainer_seeds_per_anchor", {})
+                    if (not deletion.get("overall")
+                            or set(deletion.get("by_true_class", {}))
+                            != {label for label, row in report["anchor_strata"].items() if row["sampled"]}):
+                        raise ValueError(f"E6 LIME deletion receipt inventory mismatch: {dataset}/{seed}/{method}")
+                    lime_overall = deletion["overall"]
+                    if any(stat.get("n") != report["anchors"] or not np.isfinite(stat.get("mean", np.nan))
+                           for key, stat in lime_overall.items()
+                           if key.endswith(("top_minus_random_abs_change", "top_minus_random_directed_drop",
+                                            "top_abs_change", "random_abs_change", "top_directed_drop",
+                                            "random_directed_drop"))):
+                        raise ValueError(f"E6 LIME deletion support mismatch: {dataset}/{seed}/{method}")
         model_keys = {str(seed) for seed in expected_seeds}
         if set(report.get("models", {})) != model_keys:
             raise ValueError(f"E6 model seed inventory mismatch: {dataset}")
@@ -472,6 +521,56 @@ def xai_tables(root, out):
                         "sample_sd_across_model_seeds": float(vals.std(ddof=1)),
                         "min_model_seed_mean": float(vals.min()), "max_model_seed_mean": float(vals.max()),
                     })
+        if schema_version == 3:
+            deletion_methods = [("tabnet_mask_deletion", [report["models"][str(seed)][
+                "mask_deletion_faithfulness"] for seed in expected_seeds])]
+            for method in sorted(expected_methods):
+                deletion_methods.append((f"lime_{method}_deletion", [
+                    report["models"][str(seed)]["methods"][method]["deletion_faithfulness"][
+                        "lime_mean_over_explainer_seeds_per_anchor"] for seed in expected_seeds]))
+            for deletion_method, per_seed in deletion_methods:
+                expected_classes = {label for label, row in report["anchor_strata"].items() if row["sampled"]}
+                if any(set(item.get("by_true_class", {})) != expected_classes for item in per_seed):
+                    raise ValueError(f"E6 deletion class inventory mismatch: {dataset}/{deletion_method}")
+                metrics = set.intersection(*[
+                    {key for key in item["overall"] if key.endswith((
+                        "top_minus_random_abs_change", "top_minus_random_directed_drop",
+                        "top_abs_change", "random_abs_change", "top_directed_drop", "random_directed_drop"))}
+                    for item in per_seed
+                ])
+                for metric in sorted(metrics):
+                    stats = [item["overall"][metric] for item in per_seed]
+                    if any(stat.get("n") != report["anchors"] for stat in stats):
+                        raise ValueError(f"E6 deletion support mismatch: {dataset}/{deletion_method}/{metric}")
+                    values = np.asarray([stat["mean"] for stat in stats], dtype=float)
+                    e6_overall.append({
+                        "dataset": dataset, "method": deletion_method, "anchors": report["anchors"],
+                        "model_seed_count": len(expected_seeds), "metric": metric,
+                        "mean_across_model_seeds": float(values.mean()),
+                        "sample_sd_across_model_seeds": float(values.std(ddof=1)),
+                        "min_model_seed_mean": float(values.min()), "max_model_seed_mean": float(values.max()),
+                    })
+                for label, strata in report["anchor_strata"].items():
+                    if strata["sampled"] == 0:
+                        continue
+                    class_metrics = set.intersection(*[
+                        {key for key in item["by_true_class"][label] if key.endswith((
+                            "top_minus_random_abs_change", "top_minus_random_directed_drop",
+                            "top_abs_change", "random_abs_change", "top_directed_drop", "random_directed_drop"))}
+                        for item in per_seed
+                    ])
+                    for metric in sorted(class_metrics):
+                        stats = [item["by_true_class"][label][metric] for item in per_seed]
+                        if any(stat.get("n") != strata["sampled"] for stat in stats):
+                            raise ValueError(f"E6 deletion class support mismatch: {dataset}/{label}/{metric}")
+                        values = np.asarray([stat["mean"] for stat in stats], dtype=float)
+                        e6_classes.append({
+                            "dataset": dataset, "method": deletion_method, "true_class": label,
+                            "anchors": strata["sampled"], "routed_support": strata["routed"],
+                            "metric": metric, "mean_across_model_seeds": float(values.mean()),
+                            "sample_sd_across_model_seeds": float(values.std(ddof=1)),
+                            "min_model_seed_mean": float(values.min()), "max_model_seed_mean": float(values.max()),
+                        })
     pd.DataFrame(e6_overall).to_csv(out / "e6-real-neighbor-overall.csv", index=False)
     pd.DataFrame(e6_classes).to_csv(out / "e6-real-neighbor-by-class.csv", index=False)
     return pd.DataFrame(e5_class_rows), pd.DataFrame(e6_overall)
@@ -770,7 +869,7 @@ def e6_stage1_tables(root, paths, out):
     """Validate and export Stage 1 real-neighbor LIME fidelity receipts."""
     from threshold_audit import file_sha256
 
-    seed_rows, class_rows = [], []
+    seed_rows, class_rows, deletion_seed_rows = [], [], []
     expected_seeds = sorted(SEEDS)
     code_root = Path(__file__).resolve().parent
     for dataset in sorted(paths):
@@ -780,7 +879,8 @@ def e6_stage1_tables(root, paths, out):
         if path is None:
             raise ValueError(f"Missing Stage 1 E6 receipt path: {dataset}")
         report = json.loads(Path(path).read_text())
-        if (report.get("dataset") != dataset or report.get("schema_version") != 1
+        schema_version = report.get("schema_version")
+        if (report.get("dataset") != dataset or schema_version not in {1, 2}
                 or report.get("model_seeds") != expected_seeds
                 or report.get("anchors") != sum(row["sampled"] for row in report["anchor_strata"].values())
                 or report.get("reference_gate_seed") != 42
@@ -794,6 +894,8 @@ def e6_stage1_tables(root, paths, out):
                 raise ValueError(f"Stage 1 E6 source fingerprint mismatch: {dataset}/{name}")
         if set(report["models"]) != {str(seed) for seed in expected_seeds}:
             raise ValueError(f"Stage 1 E6 model seed inventory mismatch: {dataset}")
+        if schema_version == 2 and report.get("deletion_k_values") != [1, 3, 5]:
+            raise ValueError(f"Stage 1 E6 deletion protocol mismatch: {dataset}")
         artifact_keys = {"bundle_json_sha256", "stage1_score_manifest_sha256", "stage1_model_sha256",
                          "stage1_threshold_sha256", "stage1_test_scores_sha256"}
         model_artifacts = report.get("model_artifacts", {})
@@ -802,7 +904,9 @@ def e6_stage1_tables(root, paths, out):
         if dataset == E6_STAGE1_SIMARGL:
             input_hashes = report.get("prepared_input_sha256", {})
             receipt_hashes = report.get("e1_receipt_sha256", {})
-            if (set(source_hashes) != E6_STAGE1_SIMARGL_SOURCES
+            expected_simargl_sources = (E6_STAGE1_SIMARGL_SOURCES_V1 if schema_version == 1
+                                        else E6_STAGE1_SIMARGL_SOURCES)
+            if (set(source_hashes) != expected_simargl_sources
                     or "public-LABEL" not in report.get("test_scope", "")
                     or report.get("reference_gate_provenance", {}).get("kind") != "simargl-public-LABEL-e1-refit-parity"
                     or report.get("reference_gate_provenance", {}).get("e1_manifest_sha256") != report.get("e1_manifest_sha256")
@@ -852,6 +956,44 @@ def e6_stage1_tables(root, paths, out):
                 "max_treeshap_additivity_error": model["max_treeshap_additivity_error"],
                 "treeshap_warning_counts": json.dumps(model["treeshap_warning_counts"], sort_keys=True),
             })
+            if schema_version == 2:
+                deletion = model.get("deletion_faithfulness", {})
+                for method, key in (("tree_shap_deletion", "tree_shap"),
+                                    ("lime_deletion", "lime_mean_over_explainer_seeds_per_anchor")):
+                    section = deletion.get(key, {})
+                    overall_deletion = section.get("overall", {})
+                    by_class_deletion = section.get("by_true_class", {})
+                    expected_classes = {name for name, strata in report["anchor_strata"].items()
+                                        if strata["sampled"]}
+                    if (not overall_deletion or set(by_class_deletion) != expected_classes
+                            or deletion.get("random_repeats_per_anchor_and_k") != 20):
+                        raise ValueError(f"Stage 1 E6 deletion receipt mismatch: {dataset}/{seed}/{key}")
+                    for metric, stat in overall_deletion.items():
+                        if not metric.endswith(("top_minus_random_abs_change",
+                                                "top_minus_random_directed_drop",
+                                                "top_abs_change", "random_abs_change",
+                                                "top_directed_drop", "random_directed_drop")):
+                            continue
+                        if stat.get("n") != report["anchors"] or not np.isfinite(stat.get("mean", np.nan)):
+                            raise ValueError(f"Stage 1 E6 deletion support mismatch: {dataset}/{seed}/{metric}")
+                        deletion_seed_rows.append({"dataset": dataset, "method": method, "seed": seed,
+                                                   "metric": metric, "mean": stat["mean"]})
+                    for label, strata in report["anchor_strata"].items():
+                        if not strata["sampled"]:
+                            continue
+                        for metric, stat in by_class_deletion[label].items():
+                            if not metric.endswith(("top_minus_random_abs_change",
+                                                    "top_minus_random_directed_drop",
+                                                    "top_abs_change", "random_abs_change",
+                                                    "top_directed_drop", "random_directed_drop")):
+                                continue
+                            if stat.get("n") != strata["sampled"] or not np.isfinite(stat.get("mean", np.nan)):
+                                raise ValueError(f"Stage 1 E6 deletion class support mismatch: {dataset}/{seed}/{label}/{metric}")
+                            class_rows.append({"dataset": dataset, "seed": seed, "true_class": label,
+                                               "anchors": strata["sampled"],
+                                               "routed_test_support": strata["routed"],
+                                               "metric": f"{method}_{metric}", "mean": stat["mean"],
+                                               "median": stat.get("median"), "p95": stat.get("p95")})
             if set(model["by_true_class"]) != {name for name, row in report["anchor_strata"].items()
                                                  if row["sampled"]}:
                 raise ValueError(f"Stage 1 E6 class inventory mismatch: {dataset}/{seed}")
@@ -885,6 +1027,17 @@ def e6_stage1_tables(root, paths, out):
                                  "mean_across_model_seeds": float(values.mean()) if len(values) else None,
                                  "sample_sd_across_model_seeds": float(values.std(ddof=1)) if len(values) > 1 else None,
                                  "min_model_seed_mean": float(values.min()), "max_model_seed_mean": float(values.max())})
+    if deletion_seed_rows:
+        deletion_frame = pd.DataFrame(deletion_seed_rows)
+        for (dataset, method, metric), group in deletion_frame.groupby(
+                ["dataset", "method", "metric"], sort=True):
+            values = group["mean"].to_numpy(dtype=float)
+            summary_rows.append({"dataset": dataset, "method": method, "metric": metric,
+                                 "model_seed_count": len(values),
+                                 "mean_across_model_seeds": float(values.mean()),
+                                 "sample_sd_across_model_seeds": float(values.std(ddof=1)) if len(values) > 1 else None,
+                                 "min_model_seed_mean": float(values.min()),
+                                 "max_model_seed_mean": float(values.max())})
     overall = pd.DataFrame(summary_rows)
     overall.to_csv(out / "e6-stage1-real-neighbor-overall.csv", index=False)
     return overall, classes

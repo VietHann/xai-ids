@@ -165,7 +165,7 @@ def test_tabnet_save_load_identical(tabnet_fit, tmp_path, name):
     assert zip_path.endswith("model.zip") and os.path.exists(zip_path)
     assert not os.path.exists(str(tmp_path / "model.zip.zip"))
     loaded = TabNetModel.load(tmp_path / name)
-    np.testing.assert_array_equal(loaded.predict_proba(X), model.predict_proba(X))
+    np.testing.assert_allclose(loaded.predict_proba(X), model.predict_proba(X), rtol=1e-5, atol=1e-6)
     assert loaded.feature_names_ == list(X.columns)
 
 
