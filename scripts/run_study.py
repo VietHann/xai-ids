@@ -2,12 +2,16 @@
 import argparse
 from dataclasses import dataclass
 import fcntl
+from functools import lru_cache
+import hashlib
 from importlib.util import find_spec
+import json
 import os
 from pathlib import Path
 import shlex
 import subprocess
 import sys
+import tempfile
 
 CODE = Path(__file__).resolve().parents[1] / "Framework"
 PHASES = ("e1", "e2", "e3", "e4", "e5", "e6")
@@ -18,10 +22,151 @@ SEEDS = range(42, 47)
 class Job:
     argv: tuple[str, ...]
     report: Path | None = None
+    input_roots: tuple[Path, ...] = ()
 
 
-def command(script, *args, report=None):
-    return Job((sys.executable, str(CODE / script), *map(str, args)), report)
+def command(script, *args, report=None, input_roots=()):
+    return Job((sys.executable, str(CODE / script), *map(str, args)), report,
+               tuple(Path(path).absolute() for path in input_roots))
+
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def input_fingerprint(path):
+    """Hash a declared file/tree, rejecting links and special files."""
+    root = Path(path).absolute()
+    if root.is_symlink() or not root.exists():
+        raise ValueError(f"Missing or linked report input: {root}")
+    files = [root] if root.is_file() else sorted(root.rglob("*"))
+    digest = hashlib.sha256()
+    count = 0
+    for item in files:
+        if item.is_symlink():
+            raise ValueError(f"Linked report input: {item}")
+        if item.is_dir():
+            continue
+        if not item.is_file() or item.stat().st_nlink != 1:
+            raise ValueError(f"Unsafe report input: {item}")
+        relative = item.name if root.is_file() else item.relative_to(root).as_posix()
+        content_hash = file_sha256(item)
+        digest.update(relative.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(str(item.stat().st_size).encode("ascii"))
+        digest.update(b"\0")
+        digest.update(content_hash.encode("ascii"))
+        digest.update(b"\n")
+        count += 1
+    if count == 0:
+        raise ValueError(f"Empty report input: {root}")
+    return {"path": str(root), "files": count, "sha256": digest.hexdigest()}
+
+
+def report_receipt_path(report):
+    report = Path(report)
+    return report.with_name(report.name + ".receipt.json")
+
+
+def _safe_regular(path):
+    path = Path(path)
+    if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
+        raise ValueError(f"Expected a non-linked, single-link regular file: {path}")
+    return path
+
+
+def _preserve(path):
+    """Move a stale/unchecked report aside without destroying earlier evidence."""
+    path = _safe_regular(path)
+    digest = file_sha256(path)
+    recovery = path.parent / ".recovery"
+    recovery.mkdir(parents=True, exist_ok=True)
+    saved = recovery / f"{path.name}.{digest[:16]}.bak"
+    if saved.exists():
+        if _safe_regular(saved).stat().st_size != path.stat().st_size or file_sha256(saved) != digest:
+            raise ValueError(f"Recovery filename collision: {saved}")
+        path.unlink()
+    else:
+        os.replace(path, saved)
+    return saved
+
+
+def _write_receipt(path, payload):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     delete=False) as stream:
+        temp = Path(stream.name)
+        try:
+            json.dump(payload, stream, indent=2, sort_keys=True, allow_nan=False)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        except BaseException:
+            temp.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def _receipt_payload(job, fingerprints):
+    script = _safe_regular(job.argv[1])
+    return {
+        "schema_version": 1,
+        "argv": list(job.argv),
+        "runner_sha256": file_sha256(Path(__file__)),
+        "script_sha256": file_sha256(script),
+        "source_sha256": _python_source_fingerprint(),
+        "python": sys.version.split()[0],
+        "input_fingerprints": fingerprints,
+    }
+
+
+@lru_cache(maxsize=1)
+def _python_source_fingerprint():
+    roots = (CODE, Path(__file__).resolve().parent)
+    files = sorted({path for root in roots for path in root.rglob("*.py")})
+    digest = hashlib.sha256()
+    for path in files:
+        if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
+            raise ValueError(f"Unsafe Python source: {path}")
+        digest.update(str(path.relative_to(CODE.parent)).encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(file_sha256(path).encode("ascii"))
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
+def _verified_existing_report(job, fingerprints):
+    report = Path(job.report)
+    receipt = report_receipt_path(report)
+    if not report.exists() and not receipt.exists():
+        return False
+    if report.is_symlink() or receipt.is_symlink():
+        raise ValueError(f"Linked report or receipt path: {report}")
+    if report.is_file() and receipt.is_file():
+        try:
+            report = _safe_regular(report)
+            receipt = _safe_regular(receipt)
+            recorded = json.loads(receipt.read_text(encoding="utf-8"))
+            expected = _receipt_payload(job, fingerprints)
+            if (all(recorded.get(key) == value for key, value in expected.items())
+                    and recorded.get("report_sha256") == file_sha256(report)
+                    and recorded.get("report_bytes") == report.stat().st_size):
+                return True
+        except (OSError, ValueError, json.JSONDecodeError):
+            pass
+    if report.exists():
+        _preserve(report)
+    if receipt.exists():
+        _preserve(receipt)
+    return False
 
 
 def study_plan(args):
@@ -54,7 +199,8 @@ def study_plan(args):
     if "e1" in selected:
         simargl = ("--simargl2021", args.simargl2021) if args.simargl2021 else ()
         jobs.append(command("e1_matrix.py", *splits, *simargl, "--out", args.work / "e1",
-                            "--max-fpr", 0.01, "--max-epochs", 30, "--patience", 5))
+                            "--max-fpr", 0.01, "--max-epochs", 30, "--patience", 5,
+                            input_roots=(*prepared.values(), *((args.simargl2021,) if args.simargl2021 else ()))))
     if "e2" in selected:
         jobs.append(command("e2_budget_matrix.py", *splits, "--out", e2, "--workers", 1,
                             "--threads-per-worker", args.threads))
@@ -66,7 +212,8 @@ def study_plan(args):
                     out = args.work / "reports/e3" / dataset / f"seed{seed}-{kind}.json"
                     jobs.append(command("e3_matched_fpr.py", "--data-dir", directory, "--e2-root", e2,
                                         "--run-root", e3, "--dataset", dataset, "--kind", kind,
-                                        "--seed", seed, "--out", out, report=out))
+                                        "--seed", seed, "--out", out, report=out,
+                                        input_roots=(directory, e2, e3)))
     if "e4" in selected:
         for dataset, directory in prepared.items():
             for seed in SEEDS:
@@ -74,26 +221,31 @@ def study_plan(args):
                 out = args.work / "reports/e4" / dataset / f"seed{seed}.json"
                 jobs.append(command("e4_alert_review.py", "--data-dir", directory, "--e2-root", e2,
                                     "--stage1-dir", stage1, "--dataset", dataset, "--seed", seed,
-                                    "--out", out, report=out))
+                                    "--out", out, report=out,
+                                    input_roots=(directory, e2, stage1)))
     if "e5" in selected:
         for dataset, (bundle, source, script, source_flag) in e5_inputs.items():
             work = args.work / "e5" / dataset
             jobs.append(command(script, "--bundle", bundle, source_flag, source, "--work", work,
-                                "--threads", args.threads, report=work / "full-summary.json"))
+                                "--threads", args.threads, report=work / "full-summary.json",
+                                input_roots=(bundle, source)))
     if "e6" in selected:
         for dataset, directory in prepared.items():
             stage1 = e3 / dataset / "stage1/seed42"
             out = args.work / "reports/e6" / f"{dataset}.json"
             jobs.append(command("e6_real_neighbors.py", "--prepared-dir", directory, "--e2-root", e2,
-                                "--stage1-dir", stage1, "--dataset", dataset, "--out", out, report=out))
+                                "--stage1-dir", stage1, "--dataset", dataset, "--out", out, report=out,
+                                input_roots=(directory, e2, stage1)))
             if args.core_bundles_root is not None:
                 prefix = {"nsl-kdd": "nsl-seed", "cicids-2017": "cic-seed"}[dataset]
-                core_gate = (args.core_bundles_root / f"{prefix}42" / "experiment" / dataset /
+                bundle = args.core_bundles_root / f"{prefix}42"
+                core_gate = (bundle / "experiment" / dataset /
                              "stage1" / "seed42")
                 stage1_out = args.work / "reports/e6-stage1" / f"{dataset}.json"
                 jobs.append(command("e6_stage1_real_neighbors.py", "--prepared-dir", directory,
                                     "--stage1-dir", core_gate, "--core-bundles-root", args.core_bundles_root,
-                                    "--dataset", dataset, "--out", stage1_out, report=stage1_out))
+                                    "--dataset", dataset, "--out", stage1_out, report=stage1_out,
+                                    input_roots=(directory, bundle)))
 
     inputs = []
     if selected - {"e5"}:
@@ -134,19 +286,31 @@ def run_study(jobs, inputs, work, threads):
         except BlockingIOError as exc:
             raise ValueError(f"A study runner is already using {work}") from exc
         executed, retained = 0, 0
+        fingerprint_cache = {}
         for job in jobs:
-            if job.report is not None and (job.report.exists() or job.report.is_symlink()):
-                if not job.report.is_file():
-                    raise ValueError(f"Expected an existing regular report file at {job.report}")
-                print(f"Retained existing report without revalidation: {job.report}", flush=True)
+            fingerprints = []
+            for root in job.input_roots:
+                key = str(root)
+                if key not in fingerprint_cache:
+                    fingerprint_cache[key] = input_fingerprint(root)
+                fingerprints.append(fingerprint_cache[key])
+            receipt_payload = _receipt_payload(job, fingerprints) if job.report is not None else None
+            if job.report is not None and _verified_existing_report(job, fingerprints):
+                print(f"Reused verified report: {job.report}", flush=True)
                 retained += 1
                 continue
             print(shlex.join(job.argv), flush=True)
             subprocess.run(job.argv, env=env, check=True)
             if job.report is not None and (not job.report.is_file() or not job.report.stat().st_size):
                 raise ValueError(f"Early exit or missing report: {job.report}")
+            if job.report is not None:
+                report = _safe_regular(job.report)
+                receipt = dict(receipt_payload)
+                receipt["report_sha256"] = file_sha256(report)
+                receipt["report_bytes"] = report.stat().st_size
+                _write_receipt(report_receipt_path(report), receipt)
             executed += 1
-        print(f"{executed} commands finished, {retained} existing reports retained.")
+        print(f"{executed} commands finished, {retained} verified reports reused.")
 
 
 def main():

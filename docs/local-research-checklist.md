@@ -1,11 +1,12 @@
 # Rà soát nghiệm thu XAI-IDS trên máy local
 
-Mốc kiểm tra tài liệu gốc 14/12/2026; trạng thái thực nghiệm được cập nhật 16/12/2026. Mã gốc đang ở `fab72c7` của repo chính.
+Mốc kiểm tra tài liệu gốc 14/12/2026; trạng thái thực nghiệm được cập nhật 17/12/2026. Mã gốc gần nhất được rà là `a985ad2` của repo chính; receipt cho report E1–E6 đang được thêm sau mốc đó.
 Nguồn bàn giao là thư mục `X-IDS/` tại commit
 `52fd86f439347521724f0c74c802fbe034728667` của repo bàn giao. Năm tệp gốc
 được lưu nguyên byte tại `docs/handoff-original/` trên máy này. Repo bàn
-giao có quyền truy cập riêng, repo chính công khai. Bản sao local được loại
-khỏi Git bằng `.git/info/exclude`.
+giao có quyền truy cập riêng, repo chính công khai. Năm tài liệu gốc trong
+`docs/handoff-original/` được theo dõi trong Git và giữ nguyên byte/hash; không
+đưa dữ liệu raw, checkpoint hay output từng flow vào repo.
 
 Inventory tên và loại tệp trong `.local/data` ngày 16/12/2026 chỉ thấy NSL-KDD
 (2 tệp nguồn) và CICIDS-2017 (8 CSV cùng manifest); không thấy capture mới hay

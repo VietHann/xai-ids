@@ -32,3 +32,38 @@ def test_e6_plan_keeps_stage2_only_when_core_bundles_are_not_provided(tmp_path):
     jobs, _ = run_study.study_plan(args(tmp_path))
     assert sum("e6_stage1_real_neighbors.py" in job.argv[1] for job in jobs) == 0
     assert sum("e6_real_neighbors.py" in job.argv[1] for job in jobs) == 2
+
+
+def test_runner_reuses_only_receipted_reports_and_preserves_stale_artifacts(tmp_path, monkeypatch, capsys):
+    script = tmp_path / "job.py"
+    script.write_text("# stable job source\n", encoding="utf-8")
+    source = tmp_path / "input.csv"
+    source.write_text("source-v1\n", encoding="utf-8")
+    report = tmp_path / "report.json"
+    work = tmp_path / "study"
+    job = run_study.Job((sys.executable, str(script), "--out", str(report)), report, (source,))
+    calls = []
+
+    def fake_run(argv, env, check):
+        calls.append(tuple(argv))
+        Path(argv[argv.index("--out") + 1]).write_text('{"run": %d}\n' % len(calls), encoding="utf-8")
+
+    monkeypatch.setattr(run_study.subprocess, "run", fake_run)
+    run_study.run_study([job], [], work, 1)
+    first_report = report.read_text(encoding="utf-8")
+    run_study.run_study([job], [], work, 1)
+    assert len(calls) == 1
+    assert "Reused verified report" in capsys.readouterr().out
+
+    source.write_text("source-v2\n", encoding="utf-8")
+    run_study.run_study([job], [], work, 1)
+    assert len(calls) == 2
+    recovered = list((tmp_path / ".recovery").glob("report.json.*.bak"))
+    assert any(path.read_text(encoding="utf-8") == first_report for path in recovered)
+
+    report.write_text("tampered\n", encoding="utf-8")
+    run_study.run_study([job], [], work, 1)
+    assert len(calls) == 3
+    recovered = list((tmp_path / ".recovery").glob("report.json.*.bak"))
+    assert any(path.read_text(encoding="utf-8") == "tampered\n" for path in recovered)
+    assert run_study.report_receipt_path(report).is_file()
