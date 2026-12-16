@@ -1,0 +1,137 @@
+{
+  "audit": "exploratory_pilot_signature_join",
+  "common_feature_agreement": 0.85361913675586,
+  "counts": {
+    "ambiguous_signature_matches": 50128,
+    "common_numeric_features": 77,
+    "core_candidates_without_signature_match": 3988,
+    "core_key_candidates": 273925,
+    "extracted_flow_rows": 386846,
+    "flow_mappings_using_reused_rows": 1409,
+    "full_common_feature_exact_matches": 0,
+    "no_core_key_candidate": 112921,
+    "pilot_signature_features": 38,
+    "publisher_labels": {
+      "BENIGN": 432074,
+      "FTP-Patator": 7938,
+      "SSH-Patator": 5897
+    },
+    "publisher_rows": 445909,
+    "reused_publisher_rows": 150,
+    "signature_matches_including_ambiguous": 269937,
+    "unique_core_key_candidates": 212444,
+    "unique_publisher_rows": 218400,
+    "unique_signature_label_counts": {
+      "BENIGN": 212607,
+      "FTP-Patator": 4218,
+      "SSH-Patator": 2984
+    },
+    "unique_signature_matches": 219809
+  },
+  "extractor": {
+    "commit": "98a5ebad0df579cc8b43eedd3421b3ae87699901"
+  },
+  "inputs": {
+    "extracted_csv": {
+      "bytes": 207034166,
+      "path": ".local/data/cicids-2017/pcaps/Tuesday-WorkingHours.pcap_Flow.csv",
+      "sha256": "2d5395b3d606713f467cb31bbd442a80a461028feb709f00d28cba899f198142"
+    },
+    "publisher_csv": {
+      "bytes": 135078995,
+      "path": ".local/data/cicids-2017/Tuesday-WorkingHours.pcap_ISCX.csv",
+      "sha256": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851"
+    }
+  },
+  "interpretation": "Exploratory label join only. Ambiguous/unmatched rows are excluded. The signature is not a packet-level flow identifier, row-level labels are not independently confirmed, and nonzero differences across the common feature vectors prohibit claiming exact extractor reproduction.",
+  "pcap": {
+    "sha256": "080c2250154c5a174c03660ed0f75a3858d41a27511ba716e780d7bcb1ec4c57"
+  },
+  "signature_origin": "selected on first 50,000 PCAP packets before full-capture comparison",
+  "tolerance": {
+    "absolute": 1e-05,
+    "relative": 1e-06
+  },
+  "top_feature_mismatches": [
+    {
+      "feature": "Subflow Fwd Packets",
+      "rows": 201909
+    },
+    {
+      "feature": "Subflow Bwd Packets",
+      "rows": 200137
+    },
+    {
+      "feature": "Subflow Fwd Bytes",
+      "rows": 188950
+    },
+    {
+      "feature": "Subflow Bwd Bytes",
+      "rows": 187537
+    },
+    {
+      "feature": "Bwd Init Win Bytes",
+      "rows": 164458
+    },
+    {
+      "feature": "FWD Init Win Bytes",
+      "rows": 163748
+    },
+    {
+      "feature": "Fwd Header Length",
+      "rows": 163330
+    },
+    {
+      "feature": "Fwd Seg Size Min",
+      "rows": 163321
+    },
+    {
+      "feature": "Bwd Header Length",
+      "rows": 161603
+    },
+    {
+      "feature": "Bwd Bytes/Bulk Avg",
+      "rows": 133655
+    },
+    {
+      "feature": "Bwd Packet/Bulk Avg",
+      "rows": 133655
+    },
+    {
+      "feature": "Bwd Bulk Rate Avg",
+      "rows": 133655
+    },
+    {
+      "feature": "ACK Flag Count",
+      "rows": 55262
+    },
+    {
+      "feature": "PSH Flag Count",
+      "rows": 45898
+    },
+    {
+      "feature": "SYN Flag Count",
+      "rows": 45303
+    },
+    {
+      "feature": "FIN Flag Count",
+      "rows": 39663
+    },
+    {
+      "feature": "Bwd IAT Total",
+      "rows": 32467
+    },
+    {
+      "feature": "Fwd IAT Total",
+      "rows": 29508
+    },
+    {
+      "feature": "Bwd IAT Max",
+      "rows": 27172
+    },
+    {
+      "feature": "Idle Max",
+      "rows": 26826
+    }
+  ]
+}

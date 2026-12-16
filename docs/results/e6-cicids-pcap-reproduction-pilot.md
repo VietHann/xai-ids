@@ -1,62 +1,98 @@
 # E6 CICIDS packet capture reproduction pilot
 
-**Status: input verified; flow reproduction and label-preserving perturbation not validated.**
-This pilot checks whether the pinned CICFlowMeter can parse the CICIDS-2017
-Tuesday capture and whether its output can be joined to the feature CSV used in
-the study. It is an audit artifact, not a new model result or an E6 metric.
+**Status: full capture parsed; only an exploratory partial label join succeeded.**
+This is a data-provenance audit, not a new model result or E6 faithfulness
+metric. It tests the pinned CICFlowMeter against the CICIDS-2017 Tuesday
+publisher CSV before attempting packet-level XAI perturbations.
 
 ## Inputs and environment
 
-- The flow CSV came from the pinned
-  [`bencorn/CICIDS2017` snapshot](https://huggingface.co/datasets/bencorn/CICIDS2017/tree/811c007f08d693a8b4226c197c138391806ce6/csvs),
-  commit `811c007f08d693a8b4226c197c138391806ce6`. Its local source manifest
-  records `Tuesday-WorkingHours.pcap_ISCX.csv` as 135,078,995 bytes with
-  SHA-256 `52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851`.
-- The paired packet capture was downloaded from the `pcaps/` directory in the
-  same pinned dataset snapshot. It is 11,048,283,608 bytes with SHA-256
-  `080c2250154c5a174c03660ed0f75a3858d41a27511ba716e780d7bcb1ec4c57`.
-  `tcpdump` read it as PCAP-NG. The file remains under ignored `.local/` and is
-  not included in Git.
+- Publisher data came from the pinned
+  [`bencorn/CICIDS2017` snapshot](https://huggingface.co/datasets/bencorn/CICIDS2017/tree/811c007f08d693a8a8b4226c197c138391806ce6/csvs),
+  commit `811c007f08d693a8a8b4226c197c138391806ce6`. The Tuesday CSV is
+  135,078,995 bytes, SHA-256
+  `52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851`.
+- The paired PCAP from `pcaps/` in the same snapshot is 11,048,283,608 bytes,
+  SHA-256 `080c2250154c5a174c03660ed0f75a3858d41a27511ba716e780d7bcb1ec4c57`.
+  `tcpdump` read it as PCAP-NG. The full file remains in ignored `.local/`.
 - CICFlowMeter was built from
   [`ahlashkari/CICFlowMeter`](https://github.com/ahlashkari/CICFlowMeter/tree/98a5ebad0df579cc8b43eedd3421b3ae87699901)
   commit `98a5ebad0df579cc8b43eedd3421b3ae87699901` on a temporary standard
-  Colab CPU runtime (Java 21, Maven 3.8.7). The build succeeded after
-  installing the repository's bundled jnetpcap 1.4.1 JAR and Linux native
-  library. The CLI sets a 120-second flow timeout and a 5-second activity
-  timeout; its packet reader enables IPv4 and disables IPv6.
-- The pilot input was the first 50,000 packets extracted from the full PCAP
-  using `tcpdump -c 50000`. It is 23,501,984 bytes, SHA-256
-  `16fa0264d5e26561f2efaec64bb8ec672ac8541a85df32aefba39392368c85c5`.
-  The sample and its extracted flow CSV are retained under ignored `.local/`
-  for inspection; neither is a project deliverable in Git.
+  Colab CPU runtime (Java 21, Maven 3.8.7). Build used the source repository's
+  bundled jnetpcap 1.4.1 JAR and Linux native library. Its CLI uses a
+  120-second flow timeout, 5-second activity timeout, IPv4 enabled, and IPv6
+  disabled.
+- The first 50,000 packets were used as a pilot to select a 38-feature
+  comparison signature from 77 shared numeric fields. The 38 fields met at
+  least 99.5% agreement among the 2,152 pilot flows with a unique six-field
+  core key; 2,145/2,152 matched all 38. This signature was fixed before
+  applying it to the full capture, but it was selected after inspecting the
+  pilot and was not preregistered. The resulting join remains exploratory.
+  Pilot packet and flow files remain under ignored `.local/`.
 
-## Observed result
+## Full-capture extraction and join
 
-CICFlowMeter processed 50,000 packets: 46,977 were accepted by its packet
-reader and 3,023 were discarded. It emitted 3,807 flows. The first extracted
-flow and the first row of the publisher CSV share destination port 88, seven
-forward packets, and forward/backward byte totals of 440/358. They differ on
-flow duration (703 vs. 640) and backward packet count (7 vs. 4). The publisher
-CSV omits source/destination addresses, source port, and capture timestamp, so
-this apparent candidate pair cannot be joined deterministically or declared
-to be the same flow. No label was transferred and no model/XAI metric was
-computed.
+CICFlowMeter processed 11,551,954 packets: 11,503,512 accepted and 48,442
+discarded. It emitted 386,846 flows (386,847 CSV lines including the header).
+The extracted CSV is 207,034,166 bytes, SHA-256
+`2d5395b3d606713f467cb31bbd442a80a461028feb709f00d28cba899f198142`. The
+full CSV is also kept under ignored `.local/`; neither the PCAP nor the flow
+file is in Git.
 
-This does **not** establish that the PCAP or CSV is corrupt. It establishes
-that this pinned extractor and partial packet sample have not reproduced a
-verified row-level mapping to the publisher CSV. Therefore the existing
-feature-space E6 diagnostics must not be described as packet- or flow-valid,
-and this pilot cannot support label-invariant packet perturbations. The
-temporary Colab CPU runtime was stopped after the pilot; the unrelated L4
-session was left untouched.
+The publisher CSV has 445,909 rows: 432,074 BENIGN, 7,938 FTP-Patator, and
+5,897 SSH-Patator. The exploratory join first indexed six rounded core fields
+(destination port, duration, forward/backward packet counts and byte totals),
+then required all 38 pilot-signature features to match within relative
+tolerance `1e-6` and absolute tolerance `1e-5`.
 
-## Evidence required to resume E6
+| Join outcome | Flow rows |
+|---|---:|
+| Extracted flows | 386,846 |
+| A candidate on the six-field key | 273,925 |
+| No six-field key candidate | 112,921 |
+| Unique 38-field signature match | 219,809 |
+| Ambiguous signature match | 50,128 |
+| Key candidate without a signature match | 3,988 |
 
-Before computing a confirmatory structure-preserving faithfulness result,
-pin the exact publisher extraction build/configuration; reproduce a documented
-sample of the full capture into its CSV rows using a stable flow key; establish
-label mapping and capture/session isolation; then pre-register packet-level
-operations with explicit timeout, flow-splitting, label-change, and rejection
-rules. Report all rejected/invalid perturbations and preserve untouched
-held-out flows. A single Tuesday capture does not count as an independent
-capture holdout.
+The 219,809 unique signature matches inherit 212,607 BENIGN, 4,218
+FTP-Patator, and 2,984 SSH-Patator labels from the publisher CSV. However, 150
+publisher rows were reused by 1,409 flow mappings, so these are not a clean
+one-to-one flow correspondence. No row-level publisher identifier or packet
+tuple exists in its ML CSV to independently resolve those collisions.
+
+Most importantly, **zero** uniquely joined rows matched all 77 shared numeric
+features. Mean feature agreement on the unique signature joins was 85.3619%.
+The largest differences were Subflow Fwd/Bwd Packets and Bytes, initial TCP
+window fields, header lengths, and bulk statistics. This establishes a useful
+partial label join for audit, but it does not reproduce the publisher feature
+extractor exactly. The first 50,000-packet candidate discrepancy (duration 703
+vs. 640; backward packets 7 vs. 4) was therefore not evidence of a corrupt
+PCAP or CSV; the full comparison confirms broader extractor differences.
+
+Aggregate machine-readable output is in
+[`e6-cicids-pcap-reproduction.json`](e6-cicids-pcap-reproduction.json). The
+comparison can be rerun after acquiring the pinned PCAP and CICFlowMeter output:
+
+```sh
+python3 scripts/audit_cicids_pcap_reproduction.py \
+  .local/data/cicids-2017/Tuesday-WorkingHours.pcap_ISCX.csv \
+  .local/data/cicids-2017/pcaps/Tuesday-WorkingHours.pcap_Flow.csv \
+  --out .local/runs/cicids-pcap-audit/report.json \
+  --pcap-sha256 080c2250154c5a174c03660ed0f75a3858d41a27511ba716e780d7bcb1ec4c57 \
+  --extractor-commit 98a5ebad0df579cc8b43eedd3421b3ae87699901
+```
+
+## Research implication
+
+This audit does not compute a model or XAI metric and does not change the E1
+denominator. It does not establish a packet-to-flow ground-truth mapping,
+label-invariant perturbations, or an independent capture/session holdout.
+Existing feature-space donor and dependency-block diagnostics must still be
+reported as exploratory proxies, not structure-preserving faithfulness.
+Before an E6 packet intervention, define a tuple/time-aware flow map, exclude
+ambiguous/reused matches, pin the exact publisher extractor configuration,
+and preregister packet operations with flow-splitting, label-change, and
+rejection rules. Tuesday contains only BENIGN, FTP-Patator, and SSH-Patator;
+it cannot serve as a multi-capture holdout. The temporary CPU runtime was
+stopped after extraction and comparison; the unrelated L4 session was left
+untouched.
