@@ -32,6 +32,10 @@ retains conflicting-label vectors and assigns identical vectors to one split;
 its separate 35-run Colab matrix is complete and does not change the primary
 acceptance denominator.
 
+The exploratory [GeNIS PCAP transfer](docs/genis-cicids-transfer.md) scores
+frozen CICIDS-2017 Stage 1 models on two independently extracted scenarios.
+It is outside E1/E6 and reports the low cross-dataset attack recall directly.
+
 ---
 
 ## 2. Quickstart: Running the NSL-KDD Pipeline (`Framework/`)

@@ -28,6 +28,8 @@ REPORT_FILES = (
     "results/iot23-ctu8-pcap-join-20261217.json",
     "results/iot23-ctu8-transfer-20261217.json",
     "results/iot23-ctu8-diagnostic-20261217.json",
+    "genis-cicids-transfer.md",
+    "results/genis-cicids-transfer-20261217.json",
     "core-simargl-reproduce.md",
     "results/simargl-core-public-seed42.json",
     "results/simargl-core-public-seed42-receipt.json",
@@ -99,6 +101,7 @@ GROUPED_SIMARGL_RUN_FILES = tuple(
 REPORT_FILES += (
     "simargl-public-grouped-vector.md",
     "results/test-suite-20261217-grouped-vector.md",
+    "results/test-suite-20261217-genis.md",
     "results/e1-simargl2021-grouped-vector/manifest.json",
     "results/e1-simargl2021-grouped-vector/summary.csv",
     "results/e1-simargl2021-grouped-vector/classes.csv",
@@ -164,7 +167,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required report file is missing: {source}")
         report_members.append((f"report/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261217-grouped-vector.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261217-genis.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Latest rerun: \*\*(\d+ passed, \d+ warnings, [0-9.]+ seconds)\*\*", suite_receipt)
@@ -225,6 +228,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "đã là 62.6854%, target 99.6417%. PSI/TreeSHAP packet-length mô tả shift, không chứng minh nhân quả; "
         "ROC frontier hậu kiểm chỉ cho recall 0.775% ở FPR cap 1% và 13.19% ở cap 10%; cutoff này không "
         "dùng để chọn/deploy. Xem report/trustlab-shift-diagnostic.md và expanded JSON receipt.\n\n"
+        "GeNIS PCAP transfer đã chạy CICFlowMeter 4.0 với strict tuple/window label join trên hai scenario được chọn sau preflight: 6.753 benign và 47.728 Dos-Hulk flow. CICIDS Stage 1 5-seed FNR 84.12%, FPR 0.110%; đây là transfer khám phá ngoài E1, không phải XAI/production evidence. Chi tiết cùng receipt trong report/genis-cicids-transfer.md và JSON.\n\n"
         "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
         "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
         "ngoài ghi hash ZIP.\n"
