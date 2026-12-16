@@ -36,11 +36,14 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "299 passed, 4 warnings" in readme
+        assert "304 passed, 4 warnings" in readme
         assert "report/p0-current-rerun.md" in bundle.namelist()
         assert "report/cicids-flowlint-sensitivity.md" in bundle.namelist()
         assert "report/results/cicids-flowlint-audit-20261217.json" in bundle.namelist()
         assert "report/results/cicids-flowlint-sensitivity-20261217.csv" in bundle.namelist()
+        assert "report/trustlab-shift-diagnostic.md" in bundle.namelist()
+        assert "report/results/trustlab-shift-diagnostic-20261217.json" in bundle.namelist()
+        assert "report/results/test-suite-20261217-trustlab-shift.md" in bundle.namelist()
         assert "report/cic-ton-transfer-full.md" in bundle.namelist()
         assert "report/results/cic-ton-transfer-uq-v4-20261217.json" in bundle.namelist()
         assert "report/results/p0-current-v2/per-seed-classes.csv" in bundle.namelist()

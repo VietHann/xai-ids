@@ -90,3 +90,9 @@ extractor differ from the source. The full [TRUST Lab article](https://www.front
 [author dataset repository at the pinned commit](https://github.com/trustlabupct/trustlab_dataset/tree/c207488ba85804d74ff82413122e9762b7a4c529/Datasets)
 and [dataset DOI metadata](https://portalinvestigacion.upct.es/documentos/69821f20df011a1efbe63b28?lang=en_US)
 describe the release and collection method.
+
+The post-score [feature/score/TreeSHAP shift diagnostic](trustlab-shift-diagnostic.md)
+reproduces these counts exactly, also confirms the already high **62.6854%**
+FNR on source Friday validation, and finds large descriptive shifts in mapped
+packet-length features. It does not tune the model or threshold and does not
+establish causal explanations; see its [hash-bound JSON](results/trustlab-shift-diagnostic-20261217.json).

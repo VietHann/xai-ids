@@ -1,0 +1,2253 @@
+{
+  "date": "2026-12-17",
+  "fixed_threshold_reproduction": {
+    "counts": {
+      "fn": 1922377,
+      "fp": 5576,
+      "tn": 2566812,
+      "tp": 6913
+    },
+    "matches_registered_transfer_receipt": true,
+    "reference_receipt_primary_micro": {
+      "attack": 1929290,
+      "average_precision": 0.49626626170075366,
+      "f1": 0.007120274758353036,
+      "fn": 1922377,
+      "fnr": 0.9964168165490932,
+      "fp": 5576,
+      "fpr": 0.0021676356754890785,
+      "normal": 2572388,
+      "precision": 0.5535271038513893,
+      "recall": 0.0035831834509068104,
+      "roc_auc": 0.5950556078651237,
+      "specificity": 0.997832364324511,
+      "tn": 2566812,
+      "tp": 6913
+    },
+    "threshold": 0.8671401323482899
+  },
+  "fixed_threshold_score_distributions": {
+    "source_train_attack": {
+      "fixed_source_threshold": 0.8671401323482899,
+      "fn": 71514,
+      "fnr": 0.2855021258758009,
+      "mean_probability": 0.9595580525854622,
+      "predicted_attack_rate": 0.7144978741241991,
+      "predicted_attack_rows": 178971,
+      "probability_quantiles": {
+        "q01": 0.8636023860365215,
+        "q05": 0.8636023860365215,
+        "q25": 0.8636023860365215,
+        "q50": 0.9995875870456856,
+        "q75": 0.9995875870456856,
+        "q95": 0.9995875870456856,
+        "q99": 0.9995875870456856
+      },
+      "rows": 250485,
+      "tp": 178971
+    },
+    "source_train_normal": {
+      "fixed_source_threshold": 0.8671401323482899,
+      "fp": 106,
+      "fpr": 8.14173375916137e-05,
+      "mean_probability": 0.040501913116744975,
+      "predicted_attack_rate": 8.14173375916137e-05,
+      "predicted_attack_rows": 106,
+      "probability_quantiles": {
+        "q01": 0.00042880931250295493,
+        "q05": 0.00042880931250295493,
+        "q25": 0.00042880931250295493,
+        "q50": 0.0004420129780841849,
+        "q75": 0.0011157842368008087,
+        "q95": 0.053193726915931515,
+        "q99": 0.8636023860365215
+      },
+      "rows": 1301934,
+      "tn": 1301828
+    },
+    "source_validation_attack": {
+      "fixed_source_threshold": 0.8671401323482899,
+      "fn": 159814,
+      "fnr": 0.6268543142469386,
+      "mean_probability": 0.9107597811194238,
+      "predicted_attack_rate": 0.37314568575306145,
+      "predicted_attack_rows": 95132,
+      "probability_quantiles": {
+        "q01": 0.8636023860365215,
+        "q05": 0.8636023860365215,
+        "q25": 0.8636023860365215,
+        "q50": 0.8636023860365215,
+        "q75": 0.9995875870456856,
+        "q95": 0.9995875870456856,
+        "q99": 0.9995875870456856
+      },
+      "rows": 254946,
+      "tp": 95132
+    },
+    "source_validation_normal": {
+      "fixed_source_threshold": 0.8671401323482899,
+      "fp": 47,
+      "fpr": 0.0001606228063880032,
+      "mean_probability": 0.04527378519885894,
+      "predicted_attack_rate": 0.0001606228063880032,
+      "predicted_attack_rows": 47,
+      "probability_quantiles": {
+        "q01": 0.00042880931250295493,
+        "q05": 0.00042880931250295493,
+        "q25": 0.00042880931250295493,
+        "q50": 0.0004420129780841849,
+        "q75": 0.0010932871262762224,
+        "q95": 0.8636023860365215,
+        "q99": 0.8636023860365215
+      },
+      "rows": 292611,
+      "tn": 292564
+    },
+    "target_attack": {
+      "fixed_source_threshold": 0.8671401323482899,
+      "fn": 1922377,
+      "fnr": 0.9964168165490932,
+      "mean_probability": 0.019425068867334246,
+      "predicted_attack_rate": 0.0035831834509068104,
+      "predicted_attack_rows": 6913,
+      "probability_quantiles": {
+        "q01": 0.0004273828637245151,
+        "q05": 0.00042880931250295493,
+        "q25": 0.0004596015651627482,
+        "q50": 0.0011475241716932378,
+        "q75": 0.012556541313356099,
+        "q95": 0.07355470620033747,
+        "q99": 0.2335927828080356
+      },
+      "rows": 1929290,
+      "tp": 6913
+    },
+    "target_attack_by_category": {
+      "API": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 158575,
+        "fnr": 1.0,
+        "mean_probability": 0.03839756440610919,
+        "predicted_attack_rate": 0.0,
+        "predicted_attack_rows": 0,
+        "probability_quantiles": {
+          "q01": 0.00042880931250295493,
+          "q05": 0.001119671113998847,
+          "q25": 0.007140904129085961,
+          "q50": 0.024298252395573258,
+          "q75": 0.04562191014120316,
+          "q95": 0.10685635112433602,
+          "q99": 0.3184260187692512
+        },
+        "rows": 158575,
+        "tp": 0
+      },
+      "Bruteforce": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 105712,
+        "fnr": 1.0,
+        "mean_probability": 0.002061448704670281,
+        "predicted_attack_rate": 0.0,
+        "predicted_attack_rows": 0,
+        "probability_quantiles": {
+          "q01": 0.00042880931250295493,
+          "q05": 0.00042880931250295493,
+          "q25": 0.0012823714837088072,
+          "q50": 0.0014402030996937141,
+          "q75": 0.0016708012582369268,
+          "q95": 0.0045436338265704155,
+          "q99": 0.015170943107876466
+        },
+        "rows": 105712,
+        "tp": 0
+      },
+      "BufferOverflow": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 92261,
+        "fnr": 0.9992959729653619,
+        "mean_probability": 0.005963302804476881,
+        "predicted_attack_rate": 0.0007040270346381301,
+        "predicted_attack_rows": 65,
+        "probability_quantiles": {
+          "q01": 0.00042880931250295493,
+          "q05": 0.00042880931250295493,
+          "q25": 0.00042880931250295493,
+          "q50": 0.002179837815430936,
+          "q75": 0.004490627108601127,
+          "q95": 0.011044790081033094,
+          "q99": 0.07680832349959317
+        },
+        "rows": 92326,
+        "tp": 65
+      },
+      "C2Beaconing": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 118651,
+        "fnr": 1.0,
+        "mean_probability": 0.003359044527267806,
+        "predicted_attack_rate": 0.0,
+        "predicted_attack_rows": 0,
+        "probability_quantiles": {
+          "q01": 0.00042880931250295493,
+          "q05": 0.00042880931250295493,
+          "q25": 0.0004751957671179267,
+          "q50": 0.0014394286054033659,
+          "q75": 0.0027972515628253113,
+          "q95": 0.006471432535775553,
+          "q99": 0.020464997914800498
+        },
+        "rows": 118651,
+        "tp": 0
+      },
+      "DDoS": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 188820,
+        "fnr": 1.0,
+        "mean_probability": 0.03850242290135408,
+        "predicted_attack_rate": 0.0,
+        "predicted_attack_rows": 0,
+        "probability_quantiles": {
+          "q01": 0.015788768788263543,
+          "q05": 0.015788768788263543,
+          "q25": 0.019968729516657215,
+          "q50": 0.023075204765109488,
+          "q75": 0.07355470620033747,
+          "q95": 0.07355470620033747,
+          "q99": 0.07355470620033747
+        },
+        "rows": 188820,
+        "tp": 0
+      },
+      "DNS": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 168866,
+        "fnr": 1.0,
+        "mean_probability": 0.0006827269068048767,
+        "predicted_attack_rate": 0.0,
+        "predicted_attack_rows": 0,
+        "probability_quantiles": {
+          "q01": 0.0004273828637245151,
+          "q05": 0.0004273828637245151,
+          "q25": 0.00042880931250295493,
+          "q50": 0.00042880931250295493,
+          "q75": 0.0009918449774663812,
+          "q95": 0.0009918449774663812,
+          "q99": 0.0010207837762805994
+        },
+        "rows": 168866,
+        "tp": 0
+      },
+      "DoS": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 149999,
+        "fnr": 1.0,
+        "mean_probability": 0.00047582012057153855,
+        "predicted_attack_rate": 0.0,
+        "predicted_attack_rows": 0,
+        "probability_quantiles": {
+          "q01": 0.0004751957671179267,
+          "q05": 0.0004751957671179267,
+          "q25": 0.0004751957671179267,
+          "q50": 0.0004751957671179267,
+          "q75": 0.0004751957671179267,
+          "q95": 0.0004751957671179267,
+          "q99": 0.0004751957671179267
+        },
+        "rows": 149999,
+        "tp": 0
+      },
+      "Evasion": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 85420,
+        "fnr": 0.9999765868277493,
+        "mean_probability": 0.000468422205825487,
+        "predicted_attack_rate": 2.341317225070825e-05,
+        "predicted_attack_rows": 2,
+        "probability_quantiles": {
+          "q01": 0.00042880931250295493,
+          "q05": 0.00042880931250295493,
+          "q25": 0.00042880931250295493,
+          "q50": 0.00042880931250295493,
+          "q75": 0.00042880931250295493,
+          "q95": 0.00042880931250295493,
+          "q99": 0.00042880931250295493
+        },
+        "rows": 85422,
+        "tp": 2
+      },
+      "Exfiltration": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 111615,
+        "fnr": 0.9987740711575632,
+        "mean_probability": 0.0483802420731418,
+        "predicted_attack_rate": 0.0012259288424368243,
+        "predicted_attack_rows": 137,
+        "probability_quantiles": {
+          "q01": 0.0004441563720976085,
+          "q05": 0.0004463594885493851,
+          "q25": 0.0004947730810612383,
+          "q50": 0.0005108508976370352,
+          "q75": 0.001984446435532687,
+          "q95": 0.7278633598434036,
+          "q99": 0.8635640206665676
+        },
+        "rows": 111752,
+        "tp": 137
+      },
+      "Exploitation": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 150572,
+        "fnr": 0.9999734353416215,
+        "mean_probability": 0.0021887493511084924,
+        "predicted_attack_rate": 2.6564658378493252e-05,
+        "predicted_attack_rows": 4,
+        "probability_quantiles": {
+          "q01": 0.00042880931250295493,
+          "q05": 0.00042880931250295493,
+          "q25": 0.00042880931250295493,
+          "q50": 0.00042880931250295493,
+          "q75": 0.0008947935427776234,
+          "q95": 0.0036041667002414102,
+          "q99": 0.020668474272065217
+        },
+        "rows": 150576,
+        "tp": 4
+      },
+      "MITM": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 106147,
+        "fnr": 0.9999905791913177,
+        "mean_probability": 0.0006804881412498114,
+        "predicted_attack_rate": 9.420808682217281e-06,
+        "predicted_attack_rows": 1,
+        "probability_quantiles": {
+          "q01": 0.0004596015651627482,
+          "q05": 0.0004596015651627482,
+          "q25": 0.0004596015651627482,
+          "q50": 0.0004596015651627482,
+          "q75": 0.0004751957671179267,
+          "q95": 0.0004751957671179267,
+          "q99": 0.0004751957671179267
+        },
+        "rows": 106148,
+        "tp": 1
+      },
+      "PortScan": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 103142,
+        "fnr": 0.9588717624528197,
+        "mean_probability": 0.11514472187002162,
+        "predicted_attack_rate": 0.041128237547180334,
+        "predicted_attack_rows": 4424,
+        "probability_quantiles": {
+          "q01": 0.058521661692255256,
+          "q05": 0.07355470620033747,
+          "q25": 0.07355470620033747,
+          "q50": 0.07355470620033747,
+          "q75": 0.07355470620033747,
+          "q95": 0.09027690999892535,
+          "q99": 0.9870209906519017
+        },
+        "rows": 107566,
+        "tp": 4424
+      },
+      "Slowloris": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 108785,
+        "fnr": 1.0,
+        "mean_probability": 0.0004756534568561826,
+        "predicted_attack_rate": 0.0,
+        "predicted_attack_rows": 0,
+        "probability_quantiles": {
+          "q01": 0.0004751957671179267,
+          "q05": 0.0004751957671179267,
+          "q25": 0.0004751957671179267,
+          "q50": 0.0004751957671179267,
+          "q75": 0.0004751957671179267,
+          "q95": 0.0004751957671179267,
+          "q99": 0.0004751957671179267
+        },
+        "rows": 108785,
+        "tp": 0
+      },
+      "TLSSSL": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 122145,
+        "fnr": 1.0,
+        "mean_probability": 0.0029283437869005832,
+        "predicted_attack_rate": 0.0,
+        "predicted_attack_rows": 0,
+        "probability_quantiles": {
+          "q01": 0.00042880931250295493,
+          "q05": 0.0009783257775173868,
+          "q25": 0.0011475241716932378,
+          "q50": 0.0012387808847443102,
+          "q75": 0.0019740820445417334,
+          "q95": 0.004738882573446692,
+          "q99": 0.03254805009897331
+        },
+        "rows": 122145,
+        "tp": 0
+      },
+      "WebBased": {
+        "fixed_source_threshold": 0.8671401323482899,
+        "fn": 151667,
+        "fnr": 0.9851897081463101,
+        "mean_probability": 0.02676553991606282,
+        "predicted_attack_rate": 0.014810291853689907,
+        "predicted_attack_rows": 2280,
+        "probability_quantiles": {
+          "q01": 0.00042880931250295493,
+          "q05": 0.0012263709491919562,
+          "q25": 0.0029867202725355688,
+          "q50": 0.004490627108601127,
+          "q75": 0.0136621020473706,
+          "q95": 0.04611804790863062,
+          "q99": 0.9571479875599042
+        },
+        "rows": 153947,
+        "tp": 2280
+      }
+    },
+    "target_benign": {
+      "fixed_source_threshold": 0.8671401323482899,
+      "fp": 5576,
+      "fpr": 0.0021676356754890785,
+      "mean_probability": 0.01790245052919329,
+      "predicted_attack_rate": 0.0021676356754890785,
+      "predicted_attack_rows": 5576,
+      "probability_quantiles": {
+        "q01": 0.0004273828637245151,
+        "q05": 0.00042880931250295493,
+        "q25": 0.00042880931250295493,
+        "q50": 0.0004596015651627482,
+        "q75": 0.004253345438147801,
+        "q95": 0.10115276439610768,
+        "q99": 0.34932931041369875
+      },
+      "rows": 2572388,
+      "tn": 2566812
+    }
+  },
+  "interpretation_limits": [
+    "Feature-distribution distances and model TreeSHAP contributions are descriptive; they do not identify causal reasons for transfer failure.",
+    "PSI uses source-train decile boundaries; it is not an inferential test or a universal drift threshold.",
+    "The target attack classes are single-class sessions and row-level supports are correlated.",
+    "The source model uses seven mapped measurements; full extractor/schema equivalence is not established.",
+    "The original frozen threshold and model were reproduced exactly; no target labels were used for fitting or threshold selection."
+  ],
+  "provenance": {
+    "diagnostic_code_sha256": "fa140361475d17c8000ff4769d0132eb7ba8c0ce96e2bfc29a0eb7d4df548ae3",
+    "feature_order": [
+      "Packet Length Std",
+      "Total Length of Bwd Packet",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Max",
+      "Total Length of Fwd Packet",
+      "Packet Length Mean",
+      "Packet Length Max"
+    ],
+    "reference_transfer_receipt_sha256": "e3b08a1890003ec31e7a9f3bb54a275ba9e839e51773a66463d3327071a0d783",
+    "source_archive_sha256": "97fdb91d339e2d8cf5627f981b831e5e7e400b981c58181c451a38fd03c48883",
+    "source_model_lock_sha256": "6a2c6886dd64c4d112a45fb7b39dab98c7a4c9b0615b446aca6bbfc448d0093f",
+    "target_commit": "c207488ba85804d74ff82413122e9762b7a4c529",
+    "target_feature_mapping": {
+      "Bwd Packet Length Max": "Bwd Pkt Len Max",
+      "Bwd Packet Length Mean": "Bwd Pkt Len Mean",
+      "Packet Length Max": "Pkt Len Max",
+      "Packet Length Mean": "Pkt Len Mean",
+      "Packet Length Std": "Pkt Len Std",
+      "Total Length of Bwd Packet": "TotLen Bwd Pkts",
+      "Total Length of Fwd Packet": "TotLen Fwd Pkts"
+    },
+    "target_preflight_sha256": "3e013eb5ac0f2070c6a6790bbca5972305b5aaeeaa34a99693e7d2f1bf280d0d"
+  },
+  "runtime": {
+    "elapsed_seconds": 69.7194003370023,
+    "lightgbm": "4.7.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "python": "3.12.16"
+  },
+  "schema_version": 1,
+  "scope": "Post-score, descriptive diagnostic of the already frozen CICIDS2017 improved to TRUST Lab transfer; no target tuning.",
+  "source_target_feature_shift": {
+    "source_train_attack_vs_source_validation_attack": {
+      "Bwd Packet Length Max": {
+        "psi_source_quantile_bins": 0.38549169077707673,
+        "source_q01": 0.0,
+        "source_q99": 11584.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 4344.0,
+          "q75": 5792.0,
+          "q95": 8688.0,
+          "q99": 11584.0
+        },
+        "target_outside_source_q01_q99_share": 0.03970252524063919,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 0.0,
+          "q75": 5840.0,
+          "q95": 10135.0,
+          "q99": 11595.0
+        }
+      },
+      "Bwd Packet Length Mean": {
+        "psi_source_quantile_bins": 0.5675022305773906,
+        "source_q01": 0.0,
+        "source_q99": 2898.75,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 1656.4285714285716,
+          "q75": 1932.5,
+          "q95": 2319.0,
+          "q99": 2898.75
+        },
+        "target_outside_source_q01_q99_share": 0.0012237885669906569,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 0.0,
+          "q75": 1932.5,
+          "q95": 2898.75,
+          "q99": 2898.75
+        }
+      },
+      "Packet Length Max": {
+        "psi_source_quantile_bins": 0.5882127728657253,
+        "source_q01": 0.0,
+        "source_q99": 11584.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 4344.0,
+          "q75": 5792.0,
+          "q95": 8688.0,
+          "q99": 11584.0
+        },
+        "target_outside_source_q01_q99_share": 0.03982019721823445,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 0.0,
+          "q75": 5840.0,
+          "q95": 10135.0,
+          "q99": 11595.0
+        }
+      },
+      "Packet Length Mean": {
+        "psi_source_quantile_bins": 1.01952915408217,
+        "source_q01": 0.0,
+        "source_q99": 1086.5454545454545,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 794.9333333333333,
+          "q75": 855.1428571428572,
+          "q95": 996.0833333333331,
+          "q99": 1086.5454545454545
+        },
+        "target_outside_source_q01_q99_share": 0.0012159437684843065,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 0.0,
+          "q75": 829.6428571428572,
+          "q95": 967.9166666666669,
+          "q99": 1055.909090909091
+        }
+      },
+      "Packet Length Std": {
+        "psi_source_quantile_bins": 0.8279351809015465,
+        "source_q01": 0.0,
+        "source_q99": 3090.6077120509517,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 1498.3976227615406,
+          "q75": 1766.787503729108,
+          "q95": 2560.1940430129093,
+          "q99": 3090.6077120509517
+        },
+        "target_outside_source_q01_q99_share": 0.036780337797023686,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 0.0,
+          "q75": 1832.3952728321024,
+          "q95": 2917.157285575784,
+          "q99": 3346.668260669064
+        }
+      },
+      "Total Length of Bwd Packet": {
+        "psi_source_quantile_bins": 0.32434132439991514,
+        "source_q01": 0.0,
+        "source_q99": 11632.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 11595.0,
+          "q75": 11595.0,
+          "q95": 11595.0,
+          "q99": 11632.0
+        },
+        "target_outside_source_q01_q99_share": 0.017850839001200255,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 0.0,
+          "q75": 11595.0,
+          "q95": 11595.0,
+          "q99": 12970.0
+        }
+      },
+      "Total Length of Fwd Packet": {
+        "psi_source_quantile_bins": 7.200227829420998,
+        "source_q01": 0.0,
+        "source_q99": 2318.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 332.0,
+          "q75": 369.0,
+          "q95": 932.0,
+          "q99": 2318.0
+        },
+        "target_outside_source_q01_q99_share": 0.00018043036564605839,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 0.0,
+          "q75": 20.0,
+          "q95": 20.0,
+          "q99": 20.0
+        }
+      }
+    },
+    "source_train_attack_vs_target_attack": {
+      "Bwd Packet Length Max": {
+        "psi_source_quantile_bins": 9.507210929404469,
+        "source_q01": 0.0,
+        "source_q99": 11584.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 4344.0,
+          "q75": 5792.0,
+          "q95": 8688.0,
+          "q99": 11584.0
+        },
+        "target_outside_source_q01_q99_share": 0.0,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 60.0,
+          "q50": 85.0,
+          "q75": 265.0,
+          "q95": 834.0,
+          "q99": 3132.0
+        }
+      },
+      "Bwd Packet Length Mean": {
+        "psi_source_quantile_bins": 8.631551912063339,
+        "source_q01": 0.0,
+        "source_q99": 2898.75,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 1656.4285714285716,
+          "q75": 1932.5,
+          "q95": 2319.0,
+          "q99": 2898.75
+        },
+        "target_outside_source_q01_q99_share": 0.0,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 60.0,
+          "q50": 74.0,
+          "q75": 104.0,
+          "q95": 225.0,
+          "q99": 469.0
+        }
+      },
+      "Packet Length Max": {
+        "psi_source_quantile_bins": 9.040681951016646,
+        "source_q01": 0.0,
+        "source_q99": 11584.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 4344.0,
+          "q75": 5792.0,
+          "q95": 8688.0,
+          "q99": 11584.0
+        },
+        "target_outside_source_q01_q99_share": 0.0,
+        "target_quantiles": {
+          "q01": 54.0,
+          "q05": 58.0,
+          "q25": 60.0,
+          "q50": 100.0,
+          "q75": 453.0,
+          "q95": 3506.0,
+          "q99": 7306.0
+        }
+      },
+      "Packet Length Mean": {
+        "psi_source_quantile_bins": 8.380937420266637,
+        "source_q01": 0.0,
+        "source_q99": 1086.5454545454545,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 794.9333333333333,
+          "q75": 855.1428571428572,
+          "q95": 996.0833333333331,
+          "q99": 1086.5454545454545
+        },
+        "target_outside_source_q01_q99_share": 0.011503195476055958,
+        "target_quantiles": {
+          "q01": 54.0,
+          "q05": 58.0,
+          "q25": 60.0,
+          "q50": 77.0,
+          "q75": 146.87053571428572,
+          "q95": 447.6818333333327,
+          "q99": 1117.4166666666667
+        }
+      },
+      "Packet Length Std": {
+        "psi_source_quantile_bins": 2.9380593265658863,
+        "source_q01": 0.0,
+        "source_q99": 3090.6077120509517,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 1498.3976227615406,
+          "q75": 1766.787503729108,
+          "q95": 2560.1940430129093,
+          "q99": 3090.6077120509517
+        },
+        "target_outside_source_q01_q99_share": 1.1921484069269006e-05,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 9.899494936611664,
+          "q75": 125.33109151361248,
+          "q95": 1025.049182966359,
+          "q99": 2184.529587996769
+        }
+      },
+      "Total Length of Bwd Packet": {
+        "psi_source_quantile_bins": 3.989915178150011,
+        "source_q01": 0.0,
+        "source_q99": 11632.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 11595.0,
+          "q75": 11595.0,
+          "q95": 11595.0,
+          "q99": 11632.0
+        },
+        "target_outside_source_q01_q99_share": 0.004050194631185566,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 60.0,
+          "q50": 104.0,
+          "q75": 634.0,
+          "q95": 4068.0,
+          "q99": 7754.0
+        }
+      },
+      "Total Length of Fwd Packet": {
+        "psi_source_quantile_bins": 1.507878534881546,
+        "source_q01": 0.0,
+        "source_q99": 2318.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.0,
+          "q50": 332.0,
+          "q75": 369.0,
+          "q95": 932.0,
+          "q99": 2318.0
+        },
+        "target_outside_source_q01_q99_share": 0.19460112269280408,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 54.0,
+          "q50": 133.0,
+          "q75": 1318.0,
+          "q95": 11511.0,
+          "q99": 41558.0
+        }
+      }
+    },
+    "source_train_benign_vs_source_validation_benign": {
+      "Bwd Packet Length Max": {
+        "psi_source_quantile_bins": 0.003572611972198397,
+        "source_q01": 0.0,
+        "source_q99": 4344.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 77.0,
+          "q50": 127.0,
+          "q75": 695.0,
+          "q95": 2860.0,
+          "q99": 4344.0
+        },
+        "target_outside_source_q01_q99_share": 0.007716729719661941,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 73.0,
+          "q50": 123.0,
+          "q75": 333.0,
+          "q95": 2836.0,
+          "q99": 4344.0
+        }
+      },
+      "Bwd Packet Length Mean": {
+        "psi_source_quantile_bins": 0.003206080807648414,
+        "source_q01": 0.0,
+        "source_q99": 1585.9193244680837,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 68.0,
+          "q50": 114.0,
+          "q75": 207.0,
+          "q95": 778.0,
+          "q99": 1585.9193244680837
+        },
+        "target_outside_source_q01_q99_share": 0.009900516385235005,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 66.0,
+          "q50": 112.0,
+          "q75": 193.0,
+          "q95": 715.0,
+          "q99": 1583.0684193548395
+        }
+      },
+      "Packet Length Max": {
+        "psi_source_quantile_bins": 0.005193425081671016,
+        "source_q01": 0.0,
+        "source_q99": 4380.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 23.0,
+          "q25": 77.0,
+          "q50": 128.0,
+          "q75": 859.0,
+          "q95": 2896.0,
+          "q99": 4380.0
+        },
+        "target_outside_source_q01_q99_share": 0.004955384452395843,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 75.0,
+          "q50": 125.0,
+          "q75": 574.0,
+          "q95": 2896.0,
+          "q99": 4380.0
+        }
+      },
+      "Packet Length Mean": {
+        "psi_source_quantile_bins": 0.002267500111025428,
+        "source_q01": 0.0,
+        "source_q99": 954.622332455369,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 7.4,
+          "q25": 56.92307692307691,
+          "q50": 81.0,
+          "q75": 137.0,
+          "q95": 470.36177248677063,
+          "q99": 954.622332455369
+        },
+        "target_outside_source_q01_q99_share": 0.009941526463461728,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 55.5,
+          "q50": 79.5,
+          "q75": 130.84248120300754,
+          "q95": 445.8235294117648,
+          "q99": 953.4039272282004
+        }
+      },
+      "Packet Length Std": {
+        "psi_source_quantile_bins": 0.0030175131973908392,
+        "source_q01": 0.0,
+        "source_q99": 1105.1195330732207,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 22.516660498395403,
+          "q50": 50.20458146424488,
+          "q75": 244.13084254945568,
+          "q95": 744.9815765783461,
+          "q99": 1105.1195330732207
+        },
+        "target_outside_source_q01_q99_share": 0.011038546056026602,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 21.78174567027272,
+          "q50": 47.34272207354931,
+          "q75": 179.5559337179736,
+          "q95": 734.1134926789607,
+          "q99": 1119.4259634699415
+        }
+      },
+      "Total Length of Bwd Packet": {
+        "psi_source_quantile_bins": 0.004055280482695327,
+        "source_q01": 0.0,
+        "source_q99": 133145.8099999968,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 118.0,
+          "q50": 214.0,
+          "q75": 876.0,
+          "q95": 14866.0,
+          "q99": 133145.8099999968
+        },
+        "target_outside_source_q01_q99_share": 0.0098492537874516,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 116.0,
+          "q50": 204.0,
+          "q75": 614.0,
+          "q95": 12193.0,
+          "q99": 130853.90000000258
+        }
+      },
+      "Total Length of Fwd Packet": {
+        "psi_source_quantile_bins": 0.006434611982313765,
+        "source_q01": 0.0,
+        "source_q99": 8256.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 12.0,
+          "q25": 62.0,
+          "q50": 86.0,
+          "q75": 438.0,
+          "q95": 2465.0,
+          "q99": 8256.0
+        },
+        "target_outside_source_q01_q99_share": 0.012726794276360082,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 60.0,
+          "q50": 82.0,
+          "q75": 368.0,
+          "q95": 2493.0,
+          "q99": 10712.300000000163
+        }
+      }
+    },
+    "source_train_benign_vs_target_benign": {
+      "Bwd Packet Length Max": {
+        "psi_source_quantile_bins": 0.6098310321715534,
+        "source_q01": 0.0,
+        "source_q99": 4344.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 77.0,
+          "q50": 127.0,
+          "q75": 695.0,
+          "q95": 2860.0,
+          "q99": 4344.0
+        },
+        "target_outside_source_q01_q99_share": 0.021682576656398646,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 60.0,
+          "q50": 94.0,
+          "q75": 196.0,
+          "q95": 1602.0,
+          "q99": 7306.0
+        }
+      },
+      "Bwd Packet Length Mean": {
+        "psi_source_quantile_bins": 2.547457022288584,
+        "source_q01": 0.0,
+        "source_q99": 1585.9193244680837,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 68.0,
+          "q50": 114.0,
+          "q75": 207.0,
+          "q95": 778.0,
+          "q99": 1585.9193244680837
+        },
+        "target_outside_source_q01_q99_share": 0.0015211546625159191,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 60.0,
+          "q50": 85.33333333333333,
+          "q75": 96.75,
+          "q95": 212.6346153846154,
+          "q99": 802.2352941176471
+        }
+      },
+      "Packet Length Max": {
+        "psi_source_quantile_bins": 1.4399734184292174,
+        "source_q01": 0.0,
+        "source_q99": 4380.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 23.0,
+          "q25": 77.0,
+          "q50": 128.0,
+          "q75": 859.0,
+          "q95": 2896.0,
+          "q99": 4380.0
+        },
+        "target_outside_source_q01_q99_share": 0.06626799689626915,
+        "target_quantiles": {
+          "q01": 60.0,
+          "q05": 60.0,
+          "q25": 74.0,
+          "q50": 96.0,
+          "q75": 321.0,
+          "q95": 7306.0,
+          "q99": 7306.0
+        }
+      },
+      "Packet Length Mean": {
+        "psi_source_quantile_bins": 2.9377896442702713,
+        "source_q01": 0.0,
+        "source_q99": 954.622332455369,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 7.4,
+          "q25": 56.92307692307691,
+          "q50": 81.0,
+          "q75": 137.0,
+          "q95": 470.36177248677063,
+          "q99": 954.622332455369
+        },
+        "target_outside_source_q01_q99_share": 0.010994453402830366,
+        "target_quantiles": {
+          "q01": 57.0,
+          "q05": 57.0,
+          "q25": 67.0,
+          "q50": 93.0,
+          "q75": 124.0,
+          "q95": 343.90861264937274,
+          "q99": 1004.9166666666666
+        }
+      },
+      "Packet Length Std": {
+        "psi_source_quantile_bins": 1.8100762296749675,
+        "source_q01": 0.0,
+        "source_q99": 1105.1195330732207,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 22.516660498395403,
+          "q50": 50.20458146424488,
+          "q75": 244.13084254945568,
+          "q95": 744.9815765783461,
+          "q99": 1105.1195330732207
+        },
+        "target_outside_source_q01_q99_share": 0.05170720746636977,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 0.5,
+          "q50": 9.899494936611664,
+          "q75": 76.90513636942593,
+          "q95": 1119.1814035917994,
+          "q99": 2183.868089728254
+        }
+      },
+      "Total Length of Bwd Packet": {
+        "psi_source_quantile_bins": 0.8169667467341474,
+        "source_q01": 0.0,
+        "source_q99": 133145.8099999968,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 118.0,
+          "q50": 214.0,
+          "q75": 876.0,
+          "q95": 14866.0,
+          "q99": 133145.8099999968
+        },
+        "target_outside_source_q01_q99_share": 1.3606034548442925e-05,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 74.0,
+          "q50": 148.0,
+          "q75": 821.0,
+          "q95": 4869.0,
+          "q99": 15765.0
+        }
+      },
+      "Total Length of Fwd Packet": {
+        "psi_source_quantile_bins": 0.7801938910016165,
+        "source_q01": 0.0,
+        "source_q99": 8256.0,
+        "source_train_quantiles": {
+          "q01": 0.0,
+          "q05": 12.0,
+          "q25": 62.0,
+          "q50": 86.0,
+          "q75": 438.0,
+          "q95": 2465.0,
+          "q99": 8256.0
+        },
+        "target_outside_source_q01_q99_share": 0.05105567278342148,
+        "target_quantiles": {
+          "q01": 0.0,
+          "q05": 0.0,
+          "q25": 54.0,
+          "q50": 120.0,
+          "q75": 906.0,
+          "q95": 8850.0,
+          "q99": 23022.0
+        }
+      }
+    }
+  },
+  "source_validation_reproduction": {
+    "counts": {
+      "fn": 159814,
+      "fp": 47,
+      "tn": 292564,
+      "tp": 95132
+    },
+    "locked_threshold": 0.8671401323482899,
+    "matches_frozen_model_lock": true,
+    "rows": 547557
+  },
+  "tree_shap": {
+    "method": "LightGBM pred_contrib TreeSHAP; raw-margin (log-odds) space",
+    "sampling": "Uniform without replacement, at most 5000 rows per TRUST Lab category; seed 42",
+    "source_validation_by_class": {
+      "attack": {
+        "additivity_max_abs_error_raw_margin": 1.687538997430238e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.6257468144154809,
+              "Bwd Packet Length Mean": 0.896170543456546,
+              "Packet Length Max": 0.09796756079144583,
+              "Packet Length Mean": 0.16370397753124974,
+              "Packet Length Std": 7.987266412066532,
+              "Total Length of Bwd Packet": 1.5464021260804799,
+              "Total Length of Fwd Packet": 1.3490910556404794
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.6257468144154809,
+              "Bwd Packet Length Mean": 0.896170543456546,
+              "Packet Length Max": -0.09589299500082224,
+              "Packet Length Mean": 0.16370397753124974,
+              "Packet Length Std": 7.986971124287535,
+              "Total Length of Bwd Packet": 1.4104733416438262,
+              "Total Length of Fwd Packet": 1.3490910556404794
+            },
+            "rows": 7476,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 7.987266412066532
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 1.5464021260804799
+              },
+              {
+                "feature": "Total Length of Fwd Packet",
+                "mean_absolute": 1.3490910556404794
+              }
+            ]
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.42140900730770914,
+              "Bwd Packet Length Mean": 6.226664059872209,
+              "Packet Length Max": 0.35904001528986085,
+              "Packet Length Mean": 0.39557634932755137,
+              "Packet Length Std": 0.2043174148998567,
+              "Total Length of Bwd Packet": 0.5701634336560826,
+              "Total Length of Fwd Packet": 0.04347930180282523
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.419522243468803,
+              "Bwd Packet Length Mean": 6.224055802615553,
+              "Packet Length Max": 0.35891015391211223,
+              "Packet Length Mean": 0.39555000662338247,
+              "Packet Length Std": -0.1990015230715172,
+              "Total Length of Bwd Packet": -0.5692655212066875,
+              "Total Length of Fwd Packet": -0.04215488141090231
+            },
+            "rows": 12524,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 6.226664059872209
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.5701634336560826
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_absolute": 0.42140900730770914
+              }
+            ]
+          }
+        },
+        "rows": 20000
+      },
+      "normal": {
+        "additivity_max_abs_error_raw_margin": 2.1316282072803006e-14,
+        "groups": {
+          "benign_alert": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.4959301445870207,
+              "Bwd Packet Length Mean": 4.287005807290437,
+              "Packet Length Max": 0.59207098977023,
+              "Packet Length Mean": 0.22899825713538105,
+              "Packet Length Std": 2.2433327172278776,
+              "Total Length of Bwd Packet": 1.5500772160833796,
+              "Total Length of Fwd Packet": 0.6009787206683098
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.42989520167293327,
+              "Bwd Packet Length Mean": 3.811056319615183,
+              "Packet Length Max": 0.5138253720120373,
+              "Packet Length Mean": -0.023566188204585874,
+              "Packet Length Std": 2.2433327172278776,
+              "Total Length of Bwd Packet": 0.5373893126263242,
+              "Total Length of Fwd Packet": 0.3577947971598085
+            },
+            "rows": 9,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 4.287005807290437
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 2.2433327172278776
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 1.5500772160833796
+              }
+            ]
+          },
+          "benign_clear": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.23460205149061067,
+              "Bwd Packet Length Mean": 1.390644695564946,
+              "Packet Length Max": 0.15266686680395877,
+              "Packet Length Mean": 0.07141631682337894,
+              "Packet Length Std": 0.7743800751831502,
+              "Total Length of Bwd Packet": 0.6761513091604358,
+              "Total Length of Fwd Packet": 0.09616529493691697
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.16982728723137275,
+              "Bwd Packet Length Mean": -0.6603736793636498,
+              "Packet Length Max": -0.0010855940722407844,
+              "Packet Length Mean": -0.013396179875815654,
+              "Packet Length Std": -0.7319525936859498,
+              "Total Length of Bwd Packet": -0.43615952653871476,
+              "Total Length of Fwd Packet": -0.04643161726138377
+            },
+            "rows": 19991,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.390644695564946
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.7743800751831502
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.6761513091604358
+              }
+            ]
+          }
+        },
+        "rows": 20000
+      }
+    },
+    "target_by_category": {
+      "API": {
+        "additivity_max_abs_error_raw_margin": 7.105427357601002e-15,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.4485774733231441,
+              "Bwd Packet Length Mean": 0.7432808042512246,
+              "Packet Length Max": 0.6233034272878858,
+              "Packet Length Mean": 0.10399168584336746,
+              "Packet Length Std": 0.3451281532262992,
+              "Total Length of Bwd Packet": 0.9692140761376562,
+              "Total Length of Fwd Packet": 0.5297097808206512
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.4485774733231441,
+              "Bwd Packet Length Mean": -0.7405006839278412,
+              "Packet Length Max": 0.5214422124803234,
+              "Packet Length Mean": 0.029939783745078198,
+              "Packet Length Std": -0.09151723874483025,
+              "Total Length of Bwd Packet": 0.9088427507252894,
+              "Total Length of Fwd Packet": 0.4895378181073804
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.9692140761376562
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 0.7432808042512246
+              },
+              {
+                "feature": "Packet Length Max",
+                "mean_absolute": 0.6233034272878858
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "Benign": {
+        "additivity_max_abs_error_raw_margin": 2.3092638912203256e-14,
+        "groups": {
+          "benign_alert": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 1.105278943888998,
+              "Bwd Packet Length Mean": 2.616572302675524,
+              "Packet Length Max": 0.12028055832041369,
+              "Packet Length Mean": 0.09286188355175223,
+              "Packet Length Std": 5.647534305234226,
+              "Total Length of Bwd Packet": 0.8522106668192672,
+              "Total Length of Fwd Packet": 0.029312331743159725
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 1.105278943888998,
+              "Bwd Packet Length Mean": 2.1905797823645567,
+              "Packet Length Max": 0.12028055832041369,
+              "Packet Length Mean": -0.05086854540193861,
+              "Packet Length Std": 5.647534305234226,
+              "Total Length of Bwd Packet": -0.8522106668192672,
+              "Total Length of Fwd Packet": -0.01922115467554777
+            },
+            "rows": 13,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 5.647534305234226
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 2.616572302675524
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_absolute": 1.105278943888998
+              }
+            ]
+          },
+          "benign_clear": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.3251376193666909,
+              "Bwd Packet Length Mean": 1.2367854336284512,
+              "Packet Length Max": 0.24052413999354838,
+              "Packet Length Mean": 0.09725041587029226,
+              "Packet Length Std": 0.8937820841857804,
+              "Total Length of Bwd Packet": 0.9221467371589523,
+              "Total Length of Fwd Packet": 0.21524157683257533
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.2008812825678724,
+              "Bwd Packet Length Mean": -0.7324066354583797,
+              "Packet Length Max": -0.008439133715718286,
+              "Packet Length Mean": -0.07040383058613665,
+              "Packet Length Std": -0.4207368198359749,
+              "Total Length of Bwd Packet": -0.3521085864454458,
+              "Total Length of Fwd Packet": 0.11486359911634031
+            },
+            "rows": 4987,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.2367854336284512
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.9221467371589523
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.8937820841857804
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "Bruteforce": {
+        "additivity_max_abs_error_raw_margin": 1.7763568394002505e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.2747029552154422,
+              "Bwd Packet Length Mean": 1.0692408182413327,
+              "Packet Length Max": 0.1450936046928954,
+              "Packet Length Mean": 0.0957959796540115,
+              "Packet Length Std": 0.7416374765077548,
+              "Total Length of Bwd Packet": 0.601240471800788,
+              "Total Length of Fwd Packet": 0.17567884308884352
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.27123770416989346,
+              "Bwd Packet Length Mean": -1.067709103495159,
+              "Packet Length Max": -0.03174487409476714,
+              "Packet Length Mean": -0.07500992466245957,
+              "Packet Length Std": -0.7315443008785151,
+              "Total Length of Bwd Packet": 0.2143781277338834,
+              "Total Length of Fwd Packet": 0.12052543581623672
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.0692408182413327
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.7416374765077548
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.601240471800788
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "BufferOverflow": {
+        "additivity_max_abs_error_raw_margin": 2.930988785010413e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 1.560992696027448,
+              "Bwd Packet Length Mean": 0.19165887922354174,
+              "Packet Length Max": 0.0690709876150736,
+              "Packet Length Mean": 0.7126992101863451,
+              "Packet Length Std": 0.5192511310912924,
+              "Total Length of Bwd Packet": 5.468587085544411,
+              "Total Length of Fwd Packet": 0.04436106632170939
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 1.560992696027448,
+              "Bwd Packet Length Mean": -0.19165887922354174,
+              "Packet Length Max": -0.0690709876150736,
+              "Packet Length Mean": 0.7126992101863451,
+              "Packet Length Std": -0.5192511310912924,
+              "Total Length of Bwd Packet": 5.468587085544411,
+              "Total Length of Fwd Packet": -0.04436106632170939
+            },
+            "rows": 2,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 5.468587085544411
+              },
+              {
+                "feature": "Bwd Packet Length Max",
+                "mean_absolute": 1.560992696027448
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_absolute": 0.7126992101863451
+              }
+            ]
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.23468104106064133,
+              "Bwd Packet Length Mean": 1.8066325235488039,
+              "Packet Length Max": 0.21666032049980322,
+              "Packet Length Mean": 0.10947215052162104,
+              "Packet Length Std": 2.4492065617728356,
+              "Total Length of Bwd Packet": 1.6232404898565027,
+              "Total Length of Fwd Packet": 0.10742242755214368
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.025821966502330505,
+              "Bwd Packet Length Mean": -1.8066325235488039,
+              "Packet Length Max": -0.2083756121918984,
+              "Packet Length Mean": -0.030929074791178093,
+              "Packet Length Std": 1.4541042730651244,
+              "Total Length of Bwd Packet": -0.9171463474851006,
+              "Total Length of Fwd Packet": -0.00985334754859099
+            },
+            "rows": 4998,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 2.4492065617728356
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.8066325235488039
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 1.6232404898565027
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "C2Beaconing": {
+        "additivity_max_abs_error_raw_margin": 7.993605777301127e-15,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.20365650500371407,
+              "Bwd Packet Length Mean": 0.9342127089225453,
+              "Packet Length Max": 0.33846660894575936,
+              "Packet Length Mean": 0.10278438140600331,
+              "Packet Length Std": 0.7515063113143621,
+              "Total Length of Bwd Packet": 0.6807365719570133,
+              "Total Length of Fwd Packet": 0.1612597129361822
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.18937491761336792,
+              "Bwd Packet Length Mean": -0.9342127089225453,
+              "Packet Length Max": 0.07597240164429268,
+              "Packet Length Mean": -0.10267293285066956,
+              "Packet Length Std": -0.7505598985333609,
+              "Total Length of Bwd Packet": 0.026555361849146017,
+              "Total Length of Fwd Packet": 0.1050769307667925
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 0.9342127089225453
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.7515063113143621
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.6807365719570133
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "DDoS": {
+        "additivity_max_abs_error_raw_margin": 1.1102230246251565e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.2762242470858414,
+              "Bwd Packet Length Mean": 4.407808492626103,
+              "Packet Length Max": 1.187536389377045,
+              "Packet Length Mean": 0.7451731163983427,
+              "Packet Length Std": 0.7060962572723976,
+              "Total Length of Bwd Packet": 0.5930314334805854,
+              "Total Length of Fwd Packet": 0.28034198955162665
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.2762242470858414,
+              "Bwd Packet Length Mean": 4.407808492626103,
+              "Packet Length Max": -1.187536389377045,
+              "Packet Length Mean": -0.7451731163983427,
+              "Packet Length Std": -0.7060962572723976,
+              "Total Length of Bwd Packet": -0.5930314334805854,
+              "Total Length of Fwd Packet": -0.09175540795791631
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 4.407808492626103
+              },
+              {
+                "feature": "Packet Length Max",
+                "mean_absolute": 1.187536389377045
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_absolute": 0.7451731163983427
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "DNS": {
+        "additivity_max_abs_error_raw_margin": 9.769962616701378e-15,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.21306608187581946,
+              "Bwd Packet Length Mean": 0.8495861663639155,
+              "Packet Length Max": 0.135533287449514,
+              "Packet Length Mean": 0.04368187507325866,
+              "Packet Length Std": 0.780161362987172,
+              "Total Length of Bwd Packet": 0.9280863943860728,
+              "Total Length of Fwd Packet": 0.13929814998831555
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.10499819196521464,
+              "Bwd Packet Length Mean": -0.8386130623336996,
+              "Packet Length Max": 0.09973440170459401,
+              "Packet Length Mean": -0.0435666678094887,
+              "Packet Length Std": -0.7799422397154506,
+              "Total Length of Bwd Packet": -0.925443860510576,
+              "Total Length of Fwd Packet": -0.1360802386837433
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.9280863943860728
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 0.8495861663639155
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.780161362987172
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "DoS": {
+        "additivity_max_abs_error_raw_margin": 2.6645352591003757e-15,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.18408325168362752,
+              "Bwd Packet Length Mean": 1.0320539564539348,
+              "Packet Length Max": 0.03624527165349003,
+              "Packet Length Mean": 0.03053323761295851,
+              "Packet Length Std": 0.7886343488910177,
+              "Total Length of Bwd Packet": 0.9146981117474816,
+              "Total Length of Fwd Packet": 0.11090017602210485
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.18408325168362752,
+              "Bwd Packet Length Mean": -1.0320539564539348,
+              "Packet Length Max": -0.0359061022266055,
+              "Packet Length Mean": -0.03053323761295851,
+              "Packet Length Std": -0.7886343488910177,
+              "Total Length of Bwd Packet": -0.9143122655551557,
+              "Total Length of Fwd Packet": 0.11090017602210485
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.0320539564539348
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.9146981117474816
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.7886343488910177
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "Evasion": {
+        "additivity_max_abs_error_raw_margin": 2.6645352591003757e-15,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.23314469821761621,
+              "Bwd Packet Length Mean": 0.916431366451213,
+              "Packet Length Max": 0.025533020674080923,
+              "Packet Length Mean": 0.034719412885001674,
+              "Packet Length Std": 0.8005384522868947,
+              "Total Length of Bwd Packet": 0.9003942219755365,
+              "Total Length of Fwd Packet": 0.07090529200419955
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.23314469821761621,
+              "Bwd Packet Length Mean": -0.916431366451213,
+              "Packet Length Max": -0.023598785844741715,
+              "Packet Length Mean": -0.034550059907252524,
+              "Packet Length Std": -0.8005384522868947,
+              "Total Length of Bwd Packet": -0.8949488324162994,
+              "Total Length of Fwd Packet": -0.06741090942579174
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 0.916431366451213
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.9003942219755365
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.8005384522868947
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "Exfiltration": {
+        "additivity_max_abs_error_raw_margin": 1.4210854715202004e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.41002105770778685,
+              "Bwd Packet Length Mean": 5.6401632268458215,
+              "Packet Length Max": 0.5016976747272136,
+              "Packet Length Mean": 1.0250780798553938,
+              "Packet Length Std": 0.423830143155439,
+              "Total Length of Bwd Packet": 0.572371143452084,
+              "Total Length of Fwd Packet": 0.248423751118665
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.41002105770778685,
+              "Bwd Packet Length Mean": 5.6401632268458215,
+              "Packet Length Max": 0.5016976747272136,
+              "Packet Length Mean": 1.0250780798553938,
+              "Packet Length Std": -0.423830143155439,
+              "Total Length of Bwd Packet": -0.572371143452084,
+              "Total Length of Fwd Packet": 0.248423751118665
+            },
+            "rows": 8,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 5.6401632268458215
+              },
+              {
+                "feature": "Packet Length Mean",
+                "mean_absolute": 1.0250780798553938
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.572371143452084
+              }
+            ]
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.24888449635494211,
+              "Bwd Packet Length Mean": 1.4322698506786542,
+              "Packet Length Max": 0.2835953803870957,
+              "Packet Length Mean": 0.11409027502079852,
+              "Packet Length Std": 0.8694325704500755,
+              "Total Length of Bwd Packet": 0.6565142883210732,
+              "Total Length of Fwd Packet": 0.44715564518149464
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.20437020468184114,
+              "Bwd Packet Length Mean": -0.8430015929560022,
+              "Packet Length Max": 0.11881824219032179,
+              "Packet Length Mean": -0.006203737649439082,
+              "Packet Length Std": -0.5229962134465026,
+              "Total Length of Bwd Packet": -0.49933135334587736,
+              "Total Length of Fwd Packet": 0.3784248218850651
+            },
+            "rows": 4992,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.4322698506786542
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.8694325704500755
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.6565142883210732
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "Exploitation": {
+        "additivity_max_abs_error_raw_margin": 2.042810365310288e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.4609600129302943,
+              "Bwd Packet Length Mean": 6.25738178595559,
+              "Packet Length Max": 0.5866558255861688,
+              "Packet Length Mean": 0.1361159374936577,
+              "Packet Length Std": 2.023686253911563,
+              "Total Length of Bwd Packet": 0.5952724044236707,
+              "Total Length of Fwd Packet": 0.23820657096043413
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.4609600129302943,
+              "Bwd Packet Length Mean": 6.25738178595559,
+              "Packet Length Max": 0.5866558255861688,
+              "Packet Length Mean": -0.1361159374936577,
+              "Packet Length Std": 2.023686253911563,
+              "Total Length of Bwd Packet": -0.5952724044236707,
+              "Total Length of Fwd Packet": -0.23820657096043413
+            },
+            "rows": 1,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 6.25738178595559
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 2.023686253911563
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.5952724044236707
+              }
+            ]
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.2509435038839232,
+              "Bwd Packet Length Mean": 1.008828390043468,
+              "Packet Length Max": 0.14589917060885144,
+              "Packet Length Mean": 0.04023856140795612,
+              "Packet Length Std": 0.8207018558375825,
+              "Total Length of Bwd Packet": 0.8043819568117773,
+              "Total Length of Fwd Packet": 0.1369330720583217
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.2502053655495211,
+              "Bwd Packet Length Mean": -1.003627056083834,
+              "Packet Length Max": -0.0857378910102072,
+              "Packet Length Mean": -0.02913383822375981,
+              "Packet Length Std": -0.7351162434283955,
+              "Total Length of Bwd Packet": -0.4704225552138832,
+              "Total Length of Fwd Packet": 0.017122707513781157
+            },
+            "rows": 4999,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.008828390043468
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.8207018558375825
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.8043819568117773
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "MITM": {
+        "additivity_max_abs_error_raw_margin": 1.2212453270876722e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.1455540062080304,
+              "Bwd Packet Length Mean": 1.037374318998285,
+              "Packet Length Max": 0.07207420002131067,
+              "Packet Length Mean": 0.05402927289015055,
+              "Packet Length Std": 0.774485753705892,
+              "Total Length of Bwd Packet": 0.8964304696471942,
+              "Total Length of Fwd Packet": 0.0779999811944563
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.14528818637175994,
+              "Bwd Packet Length Mean": -1.0318638865696144,
+              "Packet Length Max": -0.07114606453417859,
+              "Packet Length Mean": -0.05285305584117637,
+              "Packet Length Std": -0.774485753705892,
+              "Total Length of Bwd Packet": -0.8959975138526752,
+              "Total Length of Fwd Packet": 0.0779999811944563
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.037374318998285
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.8964304696471942
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.774485753705892
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "PortScan": {
+        "additivity_max_abs_error_raw_margin": 2.042810365310288e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.5094242934375628,
+              "Bwd Packet Length Mean": 6.601849792772591,
+              "Packet Length Max": 0.6745786438320895,
+              "Packet Length Mean": 0.008707240858784736,
+              "Packet Length Std": 1.9125207554660226,
+              "Total Length of Bwd Packet": 0.5565136590840922,
+              "Total Length of Fwd Packet": 0.045214518139654
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.5094242934375628,
+              "Bwd Packet Length Mean": 6.601849792772591,
+              "Packet Length Max": 0.6745786438320895,
+              "Packet Length Mean": 0.007160209391883817,
+              "Packet Length Std": 1.9125207554660226,
+              "Total Length of Bwd Packet": -0.5565136590840922,
+              "Total Length of Fwd Packet": -0.03646878270623272
+            },
+            "rows": 189,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 6.601849792772591
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 1.9125207554660226
+              },
+              {
+                "feature": "Packet Length Max",
+                "mean_absolute": 0.6745786438320895
+              }
+            ]
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.3203560109393319,
+              "Bwd Packet Length Mean": 4.6958992725562,
+              "Packet Length Max": 1.343773434130587,
+              "Packet Length Mean": 0.4467932677454196,
+              "Packet Length Std": 0.6349856241135877,
+              "Total Length of Bwd Packet": 0.6024548951301341,
+              "Total Length of Fwd Packet": 0.2665273222052088
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.3203560109393319,
+              "Bwd Packet Length Mean": 4.6958992725562,
+              "Packet Length Max": -1.3417156859844672,
+              "Packet Length Mean": -0.44534946443963774,
+              "Packet Length Std": -0.6268833494891713,
+              "Total Length of Bwd Packet": -0.6024548951301341,
+              "Total Length of Fwd Packet": 0.26279372484746066
+            },
+            "rows": 4811,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 4.6958992725562
+              },
+              {
+                "feature": "Packet Length Max",
+                "mean_absolute": 1.343773434130587
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.6349856241135877
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "Slowloris": {
+        "additivity_max_abs_error_raw_margin": 1.7763568394002505e-15,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.1799315367869735,
+              "Bwd Packet Length Mean": 1.0114553761817922,
+              "Packet Length Max": 0.036065380757603654,
+              "Packet Length Mean": 0.03112167738675909,
+              "Packet Length Std": 0.7892624503986475,
+              "Total Length of Bwd Packet": 0.9364259014134659,
+              "Total Length of Fwd Packet": 0.10891969660268416
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.1799315367869735,
+              "Bwd Packet Length Mean": -1.0114553761817922,
+              "Packet Length Max": -0.036065380757603654,
+              "Packet Length Mean": -0.03112167738675909,
+              "Packet Length Std": -0.7892624503986475,
+              "Total Length of Bwd Packet": -0.9364259014134659,
+              "Total Length of Fwd Packet": 0.10891969660268416
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.0114553761817922
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.9364259014134659
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.7892624503986475
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "TLSSSL": {
+        "additivity_max_abs_error_raw_margin": 2.220446049250313e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {},
+            "mean_signed_contribution_raw_margin": {},
+            "rows": 0,
+            "top3_by_mean_absolute": []
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.30447255430621034,
+              "Bwd Packet Length Mean": 1.0464220691266863,
+              "Packet Length Max": 0.3297347204004579,
+              "Packet Length Mean": 0.040611194876491896,
+              "Packet Length Std": 0.770266190259285,
+              "Total Length of Bwd Packet": 0.5729356872914957,
+              "Total Length of Fwd Packet": 0.11147255027445285
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.30447255430621034,
+              "Bwd Packet Length Mean": -1.0464220691266863,
+              "Packet Length Max": -0.06674061249251503,
+              "Packet Length Mean": -0.02528883357329548,
+              "Packet Length Std": -0.6519548328300498,
+              "Total Length of Bwd Packet": 0.4589967754007299,
+              "Total Length of Fwd Packet": 0.0482922908288906
+            },
+            "rows": 5000,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.0464220691266863
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 0.770266190259285
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.5729356872914957
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      },
+      "WebBased": {
+        "additivity_max_abs_error_raw_margin": 1.9539925233402755e-14,
+        "groups": {
+          "detected_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.4883287631583435,
+              "Bwd Packet Length Mean": 6.411099848718575,
+              "Packet Length Max": 0.6006389263068126,
+              "Packet Length Mean": 0.13676205045236933,
+              "Packet Length Std": 1.8924205842637631,
+              "Total Length of Bwd Packet": 0.6875324627925609,
+              "Total Length of Fwd Packet": 0.09460263890789405
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.4883287631583435,
+              "Bwd Packet Length Mean": 6.411099848718575,
+              "Packet Length Max": 0.6006389263068126,
+              "Packet Length Mean": 0.01947458101001589,
+              "Packet Length Std": 1.8924205842637631,
+              "Total Length of Bwd Packet": -0.6875324627925609,
+              "Total Length of Fwd Packet": -0.013961380984808024
+            },
+            "rows": 77,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 6.411099848718575
+              },
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 1.8924205842637631
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 0.6875324627925609
+              }
+            ]
+          },
+          "missed_attack": {
+            "mean_absolute_contribution_raw_margin": {
+              "Bwd Packet Length Max": 0.30275433815241387,
+              "Bwd Packet Length Mean": 1.495065041037029,
+              "Packet Length Max": 0.31929371078121066,
+              "Packet Length Mean": 0.05704491512621082,
+              "Packet Length Std": 1.7478824417649919,
+              "Total Length of Bwd Packet": 1.4205103602744669,
+              "Total Length of Fwd Packet": 0.4270475670986136
+            },
+            "mean_signed_contribution_raw_margin": {
+              "Bwd Packet Length Max": -0.28944473593494546,
+              "Bwd Packet Length Mean": -1.3397040978587345,
+              "Packet Length Max": -0.039458864510396714,
+              "Packet Length Mean": 0.019606815905657615,
+              "Packet Length Std": 0.8176601190570789,
+              "Total Length of Bwd Packet": 0.028217771092394667,
+              "Total Length of Fwd Packet": 0.3754671797893104
+            },
+            "rows": 4923,
+            "top3_by_mean_absolute": [
+              {
+                "feature": "Packet Length Std",
+                "mean_absolute": 1.7478824417649919
+              },
+              {
+                "feature": "Bwd Packet Length Mean",
+                "mean_absolute": 1.495065041037029
+              },
+              {
+                "feature": "Total Length of Bwd Packet",
+                "mean_absolute": 1.4205103602744669
+              }
+            ]
+          }
+        },
+        "rows": 5000
+      }
+    }
+  }
+}
