@@ -23,6 +23,8 @@ REPORT_FILES = (
     "results/test-suite-20261216-package-rebuild.md",
     "results/test-suite-20261216-class-id-audit.md",
     "results/external-transfer-preflight-20261216.md",
+    "results/cic-ton-transfer-preflight-20261216.md",
+    "results/cic-ton-transfer-preflight-20261216.json",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 16, 0, 0, 0)
@@ -80,7 +82,8 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
         "SOC chấm packet mù, capture mới đủ lớp, hoặc xác nhận SLA/live IDS. "
         "Đọc acceptance-checklist.md và data-provenance-and-holdout.md trước khi "
-        "trích dẫn.\n\n"
+        "trích dẫn. CIC-ToN-IoT UQ bị loại vì inventory trong archive khác "
+        "số UQ công bố; xem receipt trong report/.\n\n"
         "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
         "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
         "ngoài ghi hash ZIP.\n"

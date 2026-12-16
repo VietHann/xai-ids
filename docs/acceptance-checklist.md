@@ -73,7 +73,9 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    `LABEL` vẫn giữ trong mẫu số chính; sensor `ALERT` năm 2021 và capture
    độc lập còn chưa được xác nhận. Xem [đối chiếu nguồn và ứng viên test
    độc lập](data-provenance-and-holdout.md). Cần capture độc lập đủ Normal và
-   Attack để kết luận chuyển nguồn.
+   Attack để kết luận chuyển nguồn. Ứng viên CIC-ToN-IoT UQ không đạt đối
+   chiếu inventory sau khi xác minh archive, nên không có metric transfer
+   hợp lệ; xem [receipt](results/cic-ton-transfer-preflight-20261216.md).
 
 ## Chốt thêm sau rà soát độc lập
 

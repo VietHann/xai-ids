@@ -23,6 +23,8 @@ SIMARGL public 2021 đã audit đủ **40.263.811** dòng. Ma trận public-LABE
 
 Kết quả trên khác phép strict theo thời gian: part 1–2 train, part 3 validation, part 4 test chỉ còn 39 vector Attack test mới và 75 vector Attack validation strict, toàn Port Scanning; DoS chỉ có ở train. Baseline LightGBM strict có FPR **1,1975%**, FNR **76,92%** trên vector test mới; nếu tính tần suất dòng nguồn, FPR lên **95,31%**. SIMARGL2022 v1 sensor `ALERT` cũng đã được chấm riêng bằng holdout ngày 15–18 train, 19 validation, 20 test. Phép đó không có DoS ở validation/test, chỉ 14 Port Scanning test; xem [ma trận 35 lượt và giới hạn](simargl2022-e1-capture-day.md). Preprocessing row split của 2022 khớp support kế hoạch (Normal 1.233.791, DoS 4.606, Port Scanning 118 trong train) nhưng không thay kết quả hai giao thức capture-day và 2021.
 
+Ứng viên chuyển nguồn CIC-ToN-IoT của UQ bị loại trước khi có metric hợp lệ: archive/BagIt hợp lệ nhưng CSV có 5.351.760 dòng so với inventory UQ công bố 1.846.373. Xem [receipt tiền kiểm](results/cic-ton-transfer-preflight-20261216.md); không cộng vào mẫu số E1.
+
 ### E2 · phân loại dạng tấn công, oracle
 
 Đủ **40/40** lượt: hai dataset × năm seed × bốn cấu hình. Macro-F1 test mean ± SD của TabNet+k-Means SMOTE là **0,5882 ± 0,0721** trên NSL và **0,6676 ± 0,0418** trên CICIDS; LightGBM attack-only lần lượt **0,7000** và **0,9815**. NSL U2R support 67: recall mean **56,72%** với TabNet+k-Means SMOTE, **46,27%** với LightGBM. CICIDS Infiltration support 11: các mean recall đều cao nhưng precision/F1 biến động mạnh do support nhỏ. Ghi rõ fallback SMOTE thực tế theo seed/lớp.
