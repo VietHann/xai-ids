@@ -159,7 +159,10 @@ def main() -> None:
         "--out-dir", type=Path,
         default=Path(".local/runs/final-delivery-20261216"),
     )
-    parser.add_argument("--report-source-commit", default="80c996e")
+    parser.add_argument(
+        "--report-source-commit", required=True,
+        help="Commit of Framework/report_research.py that generated the aggregate tables and plots.",
+    )
     args = parser.parse_args()
     archive, digest, counts = build_bundle(
         Path.cwd(), args.aggregate_dir, args.out_dir, args.report_source_commit
