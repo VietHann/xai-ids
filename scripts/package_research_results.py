@@ -23,6 +23,7 @@ REPORT_FILES = (
     "completion-audit.md",
     "results/e6-cicids-pcap-reproduction-pilot.md",
     "results/e6-cicids-pcap-reproduction.json",
+    "results/e6-iot23-preflight-20261217.md",
     "core-simargl-reproduce.md",
     "results/simargl-core-public-seed42.json",
     "results/simargl-core-public-seed42-receipt.json",
