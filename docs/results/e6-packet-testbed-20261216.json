@@ -195,7 +195,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.06606751700019231,
+      "train_seconds": 0.05176854700039257,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -262,7 +262,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.013390936001087539,
+      "train_seconds": 0.012769888999173418,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -329,7 +329,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.013436481000098865,
+      "train_seconds": 0.014401545999135124,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -396,7 +396,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.014258442000937066,
+      "train_seconds": 0.013201290999859339,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -463,7 +463,7 @@
         "val_fnr": 0.0,
         "val_fpr": 0.0
       },
-      "train_seconds": 0.012479357999836793,
+      "train_seconds": 0.0126424579993909,
       "variant_score_delta": {
         "cadence_110pct": {
           "mean": 0.0,
@@ -500,7 +500,7 @@
     "numpy": "1.26.4",
     "pandas": "2.2.3",
     "python": "3.12.16",
-    "runner_sha256": null,
+    "runner_sha256": "c72c69e8667b3626dd27784a6b0a962d0332b1be5c6f7926a87342c7f4ec5126",
     "scikit_learn": "1.5.2"
   },
   "scope_note": "Separate generator-labeled DNS-like benign versus query-burst pipeline test. Generated flows are not used as alert examples or for any XAI calculation. Not CICIDS-2017, not an E1 denominator, not a capture-independent deployment result."

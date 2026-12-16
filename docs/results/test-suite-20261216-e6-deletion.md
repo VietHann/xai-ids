@@ -2,7 +2,7 @@
 
 - Command: `python -m pytest -q -p no:cacheprovider`
 - Runtime: Docker `xai-ids:benchmark`, CPU; Python 3.12.16, NumPy 1.26.4, pandas 2.2.3, scikit-learn 1.5.2, LightGBM 4.7.0.
-- Result: **289 passed, 4 warnings, 45.91 seconds**.
+- Result: **289 passed, 4 warnings, 44.02 seconds**.
 - The suite includes a regression check that the controlled generated-packet runner does not import/call TreeSHAP or emit feature-attribution results.
 - TabNet serialization comparisons use `rtol=1e-5, atol=1e-6` to allow small platform-level floating-point differences.
 - Tested source commit: `09180f2`. The tested working tree matched this commit.

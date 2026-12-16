@@ -210,7 +210,7 @@ def main() -> None:
                     "lightgbm": lgb.__version__,
                     "cuda_available": cuda_available, "accelerator": accelerator,
                     "model_execution": "LightGBM on CPU; no XAI on generated flows",
-                    "runner_sha256": os.environ.get("E6_RUNNER_SHA256")},
+                    "runner_sha256": sha256(Path(__file__).resolve())},
         "runs": run_results,
         "limitations": ["controlled generated testbed; two synthetic scenarios and one endpoint pair",
                         "small supports (20 per class); do not generalize to CICIDS/SIMARGL/production",
