@@ -43,8 +43,8 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    Median R² LIME pilot E6 thường chỉ **0,243** trên NSL và **0,152** trên
    CICIDS; đây là fit cục bộ trên perturbations, khác nhau về tập/thiết
    lập và không phải kết luận nguyên nhân. Masks là trọng số vô hướng.
-   SIMARGL chỉ kiểm TreeSHAP cho cảnh báo đã qua gate; không cứu 30 mẫu
-   đã bị bỏ sót.
+   SIMARGL2021 public-LABEL đã đo TreeSHAP và LIME trên alert qua gate;
+   không phương pháp nào đánh giá được 30 mẫu bị gate bỏ sót.
 
 ## Thứ tự để hoàn thiện
 
@@ -80,7 +80,9 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 - **E1/E2:** đã tái xác nhận metadata của 105 lượt pilot E1 và 35 lượt
   NSL đầy đủ. [Runner mới](e1-e2-run-identity.md) chặn nhập nhầm dataset;
   E2 kiểm cấu hình và hàm băm artifact trước khi resume, không sửa kết quả
-  cũ. Chưa nâng hợp đồng kiểm receipt cho các lệnh downstream E3–E6.
+  cũ. Các bước downstream có verifier theo từng protocol (E3 kiểm nguồn
+  E2/score, E5 kiểm split và score, E6 kiểm bundle/receipt liên quan); chưa
+  có một hợp đồng danh tính và phục hồi thống nhất cho toàn chuỗi E3–E6.
   [E1 CICIDS2017 đủ 7 mô hình × 5 seed](e1-cic-uncapped.md) trên split
   chuẩn bị 925.918 dòng; 13/35 lượt vượt 1% FPR test dù đều đạt ở validation.
   Bộ SIMARGL public đã dùng không phải bộ sensor bàn giao.
@@ -95,6 +97,7 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
   trên cả hai. SIMARGL2021 public-LABEL Stage 1 cũng đã chạy 90 anchor × 5
   seed sau refit có parity E1; LIME MAE **0,449 ± 0,101** so với baseline
   **0,097 ± 0,006**. Không lấy độ khớp trên nhiễu tổng hợp làm bằng chứng
-  đủ; nêu support và giới hạn hàng xóm validation. Chưa có E6 Stage 2 SIMARGL
-  hoặc perturbation giữ cấu trúc. Để phát lại đúng mã băm E6 Stage 2 cũ, dùng
+  đủ; nêu support và giới hạn hàng xóm validation. Stage 2 SIMARGL nằm ngoài
+  thiết kế gốc; còn thiếu perturbation giữ cấu trúc và đánh giá SOC độc lập.
+  Để phát lại đúng mã băm E6 Stage 2 cũ, dùng
   [commit E6 gốc](https://github.com/VietHann/xai-ids/tree/da49c13cd230eae747f2b463d8d7734b3d4eeb83).
