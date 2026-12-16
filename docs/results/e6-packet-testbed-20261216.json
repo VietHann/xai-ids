@@ -1,0 +1,838 @@
+{
+  "extractor": {
+    "commit": "98a5ebad0df579cc8b43eedd3421b3ae87699901",
+    "feature_count": 77,
+    "features": [
+      "Dst Port",
+      "Flow Duration",
+      "Total Fwd Packet",
+      "Total Bwd packets",
+      "Total Length of Fwd Packet",
+      "Total Length of Bwd Packet",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd PSH Flags",
+      "Fwd URG Flags",
+      "Bwd URG Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Packet Length Min",
+      "Packet Length Max",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWR Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Fwd Segment Size Avg",
+      "Bwd Segment Size Avg",
+      "Fwd Bytes/Bulk Avg",
+      "Fwd Packet/Bulk Avg",
+      "Fwd Bulk Rate Avg",
+      "Bwd Bytes/Bulk Avg",
+      "Bwd Packet/Bulk Avg",
+      "Bwd Bulk Rate Avg",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "FWD Init Win Bytes",
+      "Bwd Init Win Bytes",
+      "Fwd Act Data Pkts",
+      "Fwd Seg Size Min",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min"
+    ],
+    "flow_label_join": "one-to-one by source port within each PCAP; no unmatched rows",
+    "flows": {
+      "perturbed": 60,
+      "test": 40,
+      "train": 120,
+      "validation": 40
+    },
+    "name": "CICFlowMeter"
+  },
+  "generation": {
+    "attack_definition": "at least 50 valid DNS queries in one UDP 5-tuple within 0.32 s; perturbations preserve this scenario label",
+    "benign_definition": "4-8 valid DNS query/response pairs per UDP 5-tuple at 0.25-0.45 s cadence",
+    "dst_ip": "192.0.2.53",
+    "flow_csv_sha256": {
+      "flows/perturbed.pcap_Flow.csv": "2dbe8b8366b0e69067bcc90eb2edd980da2972ac0a810fd004b9f76a3efdd5eb",
+      "flows/test.pcap_Flow.csv": "b6ba48eaa9b73324622d72d1ab6ec27a71e8eb60a10015adb379fc412b616a79",
+      "flows/train.pcap_Flow.csv": "b0b002a86c92a26999d8a30224961e0bd805a6e9408d06fa015d819918914211",
+      "flows/validation.pcap_Flow.csv": "82abba835c09cdc70c9778354d33c7ad3479c4abc0acda690c5a8c5d99b0b21e",
+      "labels.csv": "f771e50b243d13cfd61bfdfb96711c76328bbb830dccb87f3f251566a7ec351b"
+    },
+    "generator_sha256": "90d3ed6d34dd4fa012ad649f57ad9619e5f219e21333a1d975db6e528ff14d6b",
+    "label_source": "generator flow manifest, joined one-to-one by source port; CICFlowMeter Label field ignored",
+    "labels_sha256": "f771e50b243d13cfd61bfdfb96711c76328bbb830dccb87f3f251566a7ec351b",
+    "local_manifest_sha256": "384e8423845c4bae7455a1701ed4ff8e59f5317997bdbbd2b763ad9fc9e64e5a",
+    "pcap_sha256": {
+      "pcap/perturbed.pcap": "880b4492e36d46b2035a7ac21b7fd4bb73424bdcec3f14a9de8e89ae57d602f4",
+      "pcap/test.pcap": "7fb8fec29344a2c90c746a7d6316e6ad13f69b4f1b2d708644c30bff047bfd87",
+      "pcap/train.pcap": "8f603ff31f53f287d26308e2d42ea52b5c7c7d041e4486e136b06d3eb0f904d5",
+      "pcap/validation.pcap": "3cc03a7c72e66da30de60ee599300269828d94d0f66259fe9e18faad13a42ff0"
+    },
+    "per_class_train_validation_test": [
+      60,
+      20,
+      20
+    ],
+    "seed": 42,
+    "src_ip": "192.0.2.10",
+    "test_perturbations_per_attack": [
+      "cadence_90pct",
+      "cadence_110pct",
+      "volume_56"
+    ],
+    "traffic_sent": false
+  },
+  "limitations": [
+    "controlled generated testbed; two synthetic scenarios and one endpoint pair",
+    "small supports (20 per class); do not generalize to CICIDS/SIMARGL/production",
+    "packet operations have scenario-invariant labels by generator rule, not by an analyst adjudication",
+    "TreeSHAP rankings and score shifts are local mechanistic diagnostics, not causal or SOC utility evidence"
+  ],
+  "model": {
+    "name": "LightGBM binary",
+    "parameters": {
+      "deterministic": true,
+      "force_col_wise": true,
+      "learning_rate": 0.04,
+      "max_depth": 3,
+      "min_child_samples": 5,
+      "n_estimators": 160,
+      "n_jobs": 2,
+      "num_leaves": 7,
+      "verbosity": -1
+    },
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "threshold_selection": "1% empirical validation FPR, same <= and >= conventions as Stage 1",
+    "tree_shap_background": {
+      "count": 100,
+      "sampling": "50 per class, random_state=101",
+      "sha256_float64_c_order": "06f199b3784845f05a23651e6b22d945892b5b59624e962c4bf63ea032e7b105",
+      "source": "training flows only"
+    }
+  },
+  "protocol": "controlled_packet_testbed_e6_v1",
+  "runs": [
+    {
+      "attack_test_temporal_shap_share_mean": 0.9721352655075233,
+      "attack_test_top_features": [
+        {
+          "feature": "Flow Duration",
+          "group": "temporal_rate",
+          "mean_abs_shap": 0.4852712508121413,
+          "rank": 1
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.01390954020598983,
+          "rank": 2
+        },
+        {
+          "feature": "Flow IAT Max",
+          "group": "temporal_rate",
+          "mean_abs_shap": 1.8840993166713484e-11,
+          "rank": 3
+        },
+        {
+          "feature": "Dst Port",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 4
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 5
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 6
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 7
+        },
+        {
+          "feature": "Total Bwd packets",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 8
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 9
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 10
+        }
+      ],
+      "perturbed": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": null,
+        "n_attack": 60,
+        "n_benign": 0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 60
+      },
+      "prediction_range": {
+        "perturbed_max": 0.999180790849619,
+        "perturbed_min": 0.999180790849619,
+        "test_max": 0.999180790849619,
+        "test_min": 0.0008192091503809877
+      },
+      "seed": 42,
+      "shap_additivity_max_abs": 4.362105121558102e-10,
+      "test": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": 0.0,
+        "n_attack": 20,
+        "n_benign": 20,
+        "recall": 1.0,
+        "tn": 20,
+        "tp": 20
+      },
+      "test_average_precision": 1.0,
+      "test_roc_auc": 1.0,
+      "threshold": {
+        "budget": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.999180790849619,
+        "val_fnr": 0.0,
+        "val_fpr": 0.0
+      },
+      "train_seconds": 0.011024829999769281,
+      "tree_shap_seconds": 0.027828670000417333,
+      "variant_score_delta": {
+        "cadence_110pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "cadence_90pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "volume_56": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    {
+      "attack_test_temporal_shap_share_mean": 0.9721352655075233,
+      "attack_test_top_features": [
+        {
+          "feature": "Flow Duration",
+          "group": "temporal_rate",
+          "mean_abs_shap": 0.4852712508121413,
+          "rank": 1
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.01390954020598983,
+          "rank": 2
+        },
+        {
+          "feature": "Flow IAT Max",
+          "group": "temporal_rate",
+          "mean_abs_shap": 1.8840993166713484e-11,
+          "rank": 3
+        },
+        {
+          "feature": "Dst Port",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 4
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 5
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 6
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 7
+        },
+        {
+          "feature": "Total Bwd packets",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 8
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 9
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 10
+        }
+      ],
+      "perturbed": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": null,
+        "n_attack": 60,
+        "n_benign": 0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 60
+      },
+      "prediction_range": {
+        "perturbed_max": 0.999180790849619,
+        "perturbed_min": 0.999180790849619,
+        "test_max": 0.999180790849619,
+        "test_min": 0.0008192091503809877
+      },
+      "seed": 43,
+      "shap_additivity_max_abs": 4.362105121558102e-10,
+      "test": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": 0.0,
+        "n_attack": 20,
+        "n_benign": 20,
+        "recall": 1.0,
+        "tn": 20,
+        "tp": 20
+      },
+      "test_average_precision": 1.0,
+      "test_roc_auc": 1.0,
+      "threshold": {
+        "budget": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.999180790849619,
+        "val_fnr": 0.0,
+        "val_fpr": 0.0
+      },
+      "train_seconds": 0.01061851999929786,
+      "tree_shap_seconds": 0.024590689999968163,
+      "variant_score_delta": {
+        "cadence_110pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "cadence_90pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "volume_56": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    {
+      "attack_test_temporal_shap_share_mean": 0.9721352655075233,
+      "attack_test_top_features": [
+        {
+          "feature": "Flow Duration",
+          "group": "temporal_rate",
+          "mean_abs_shap": 0.4852712508121413,
+          "rank": 1
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.01390954020598983,
+          "rank": 2
+        },
+        {
+          "feature": "Flow IAT Max",
+          "group": "temporal_rate",
+          "mean_abs_shap": 1.8840993166713484e-11,
+          "rank": 3
+        },
+        {
+          "feature": "Dst Port",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 4
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 5
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 6
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 7
+        },
+        {
+          "feature": "Total Bwd packets",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 8
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 9
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 10
+        }
+      ],
+      "perturbed": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": null,
+        "n_attack": 60,
+        "n_benign": 0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 60
+      },
+      "prediction_range": {
+        "perturbed_max": 0.999180790849619,
+        "perturbed_min": 0.999180790849619,
+        "test_max": 0.999180790849619,
+        "test_min": 0.0008192091503809877
+      },
+      "seed": 44,
+      "shap_additivity_max_abs": 4.362105121558102e-10,
+      "test": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": 0.0,
+        "n_attack": 20,
+        "n_benign": 20,
+        "recall": 1.0,
+        "tn": 20,
+        "tp": 20
+      },
+      "test_average_precision": 1.0,
+      "test_roc_auc": 1.0,
+      "threshold": {
+        "budget": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.999180790849619,
+        "val_fnr": 0.0,
+        "val_fpr": 0.0
+      },
+      "train_seconds": 0.01062733999970078,
+      "tree_shap_seconds": 0.02602709000075265,
+      "variant_score_delta": {
+        "cadence_110pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "cadence_90pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "volume_56": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    {
+      "attack_test_temporal_shap_share_mean": 0.9721352655075233,
+      "attack_test_top_features": [
+        {
+          "feature": "Flow Duration",
+          "group": "temporal_rate",
+          "mean_abs_shap": 0.4852712508121413,
+          "rank": 1
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.01390954020598983,
+          "rank": 2
+        },
+        {
+          "feature": "Flow IAT Max",
+          "group": "temporal_rate",
+          "mean_abs_shap": 1.8840993166713484e-11,
+          "rank": 3
+        },
+        {
+          "feature": "Dst Port",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 4
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 5
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 6
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 7
+        },
+        {
+          "feature": "Total Bwd packets",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 8
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 9
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 10
+        }
+      ],
+      "perturbed": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": null,
+        "n_attack": 60,
+        "n_benign": 0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 60
+      },
+      "prediction_range": {
+        "perturbed_max": 0.999180790849619,
+        "perturbed_min": 0.999180790849619,
+        "test_max": 0.999180790849619,
+        "test_min": 0.0008192091503809877
+      },
+      "seed": 45,
+      "shap_additivity_max_abs": 4.362105121558102e-10,
+      "test": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": 0.0,
+        "n_attack": 20,
+        "n_benign": 20,
+        "recall": 1.0,
+        "tn": 20,
+        "tp": 20
+      },
+      "test_average_precision": 1.0,
+      "test_roc_auc": 1.0,
+      "threshold": {
+        "budget": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.999180790849619,
+        "val_fnr": 0.0,
+        "val_fpr": 0.0
+      },
+      "train_seconds": 0.010564420000264363,
+      "tree_shap_seconds": 0.02474255000015546,
+      "variant_score_delta": {
+        "cadence_110pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "cadence_90pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "volume_56": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    },
+    {
+      "attack_test_temporal_shap_share_mean": 0.9721352655075233,
+      "attack_test_top_features": [
+        {
+          "feature": "Flow Duration",
+          "group": "temporal_rate",
+          "mean_abs_shap": 0.4852712508121413,
+          "rank": 1
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.01390954020598983,
+          "rank": 2
+        },
+        {
+          "feature": "Flow IAT Max",
+          "group": "temporal_rate",
+          "mean_abs_shap": 1.8840993166713484e-11,
+          "rank": 3
+        },
+        {
+          "feature": "Dst Port",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 4
+        },
+        {
+          "feature": "Total Length of Fwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 5
+        },
+        {
+          "feature": "Total Length of Bwd Packet",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 6
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 7
+        },
+        {
+          "feature": "Total Bwd packets",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 8
+        },
+        {
+          "feature": "Fwd Packet Length Mean",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 9
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "group": "other",
+          "mean_abs_shap": 0.0,
+          "rank": 10
+        }
+      ],
+      "perturbed": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": null,
+        "n_attack": 60,
+        "n_benign": 0,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 60
+      },
+      "prediction_range": {
+        "perturbed_max": 0.999180790849619,
+        "perturbed_min": 0.999180790849619,
+        "test_max": 0.999180790849619,
+        "test_min": 0.0008192091503809877
+      },
+      "seed": 46,
+      "shap_additivity_max_abs": 4.362105121558102e-10,
+      "test": {
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 0,
+        "fpr": 0.0,
+        "n_attack": 20,
+        "n_benign": 20,
+        "recall": 1.0,
+        "tn": 20,
+        "tp": 20
+      },
+      "test_average_precision": 1.0,
+      "test_roc_auc": 1.0,
+      "threshold": {
+        "budget": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.999180790849619,
+        "val_fnr": 0.0,
+        "val_fpr": 0.0
+      },
+      "train_seconds": 0.010578479999821866,
+      "tree_shap_seconds": 0.02474514899950009,
+      "variant_score_delta": {
+        "cadence_110pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "cadence_90pct": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "volume_56": {
+          "mean": 0.0,
+          "mean_absolute": 0.0,
+          "n": 20,
+          "p05": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      }
+    }
+  ],
+  "runtime": {
+    "colab_cuda_available": true,
+    "colab_gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "lightgbm": "4.6.0",
+    "model_execution": "LightGBM and TreeSHAP on Colab CPU",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "python": "3.13.18",
+    "runner_sha256": "88dd8dd3195fa932c2816a4e01b5c36b52c59089bbd737cf64dbd5eb917979d3",
+    "scikit_learn": "1.6.1",
+    "shap": "0.54.1"
+  },
+  "scope_note": "Separate, generator-labeled DNS-like benign versus query-burst testbed. Not CICIDS-2017, not an E1 denominator, not a capture-independent deployment result."
+}
