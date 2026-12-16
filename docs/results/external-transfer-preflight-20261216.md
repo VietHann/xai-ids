@@ -41,8 +41,11 @@ SIMARGL2021 public `LABEL` denominator or the separately reported SIMARGL2022
 `ALERT` result.
 
 The result is strongly negative: FNR 99.6417%, recall 0.3583%, FPR 0.2168%,
-ROC-AUC 0.5951. The full per-category counts, exact-vector sensitivity and
-timing are in the linked report and JSON. This transfer metric is evidence
+ROC-AUC 0.5951. An initial score was followed by the same frozen run after
+adding a scorer source hash; the primary, per-category and exact-vector
+sensitivity metrics matched exactly. That rerun is only a provenance-bound
+re-execution, not an independent replication. Full per-category counts,
+exact-vector sensitivity and timing are in the linked report and JSON. This transfer metric is evidence
 against generalizing the frozen source model to this target; it is not a
 multiclass result, Stage 2 evaluation, packet-level faithfulness claim, or live
 IDS validation.

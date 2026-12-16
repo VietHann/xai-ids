@@ -7,7 +7,6 @@ import gzip
 import hashlib
 import io
 import json
-import math
 from pathlib import Path
 import platform
 import tempfile
@@ -21,10 +20,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 from cic_improved_transfer import (
     FEATURES,
-    COUNTS,
     confusion,
-    digest,
-    file_sha256,
     load_bundle,
     metrics,
     output,
@@ -278,6 +274,7 @@ def score(
             "commit": TRUST_COMMIT,
             "input_manifest_sha256": audit_sha256,
             "model_lock_sha256": freeze_sha256,
+            "scorer_sha256": sha256_file(Path(__file__).resolve()),
             "source_features": FEATURES,
             "target_features": mapped_names,
             "target_feature_mapping": TARGET_FEATURES,

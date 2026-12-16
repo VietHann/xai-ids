@@ -14,6 +14,13 @@ score. It does not change the E1 denominator, which keeps SIMARGL2021 public v1
   ≤1% rule. Threshold and features were not adjusted using TRUST Lab scores.
 - Freeze lock SHA-256:
   `6a2c6886dd64c4d112a45fb7b39dab98c7a4c9b0615b446aca6bbfc448d0093f`.
+- Scorer source SHA-256:
+  `ae65d4d192f66f846535f47797ae813778f96f2f9b55b26fd777fb987e94f6b1`.
+- Execution note: an initial full scoring pass preceded addition of the scorer
+  hash field. The same frozen configuration was then rerun solely to bind that
+  hash; primary, per-category and exact-vector sensitivity metrics match
+  exactly. The second pass is not an independent replication or another model
+  cell. This report uses its timing and code-hash-bound JSON.
 - Target: all 16 session files from author repository commit
   `c207488ba85804d74ff82413122e9762b7a4c529`; 4,501,678 rows (2,572,388
   Benign, 1,929,290 Attack), no row exclusions. The input inventory and every
@@ -67,9 +74,10 @@ An exact seven-feature-vector sensitivity slice contains 4,226,318 rows.
 Its FNR is 99.6334% and FPR is 0.2382%, close to the all-row primary result.
 This exact-vector absence check is not proof of flow/session independence.
 The target sessions are the split units; individual rows within each session
-are correlated. Offline processing took 49.43 seconds (91,068 rows/second),
-including file reads, hash verification and scoring; model-only inference took
-4.05 seconds (1.11 million rows/second). Neither is a live IDS/SOC latency SLA.
+are correlated. The final code-hash-bound rerun took 53.71 seconds (83,817
+rows/second), including file reads, hash verification and scoring; model-only
+inference took 4.70 seconds (958,452 rows/second). Neither is a live IDS/SOC
+latency SLA.
 
 ## Interpretation
 

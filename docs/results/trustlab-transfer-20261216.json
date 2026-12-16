@@ -713,6 +713,7 @@
     "input_manifest_sha256": "3e013eb5ac0f2070c6a6790bbca5972305b5aaeeaa34a99693e7d2f1bf280d0d",
     "model_lock_sha256": "6a2c6886dd64c4d112a45fb7b39dab98c7a4c9b0615b446aca6bbfc448d0093f",
     "repository": "trustlabupct/trustlab_dataset",
+    "scorer_sha256": "ae65d4d192f66f846535f47797ae813778f96f2f9b55b26fd777fb987e94f6b1",
     "source_cutoff": 0.8671401323482899,
     "source_features": [
       "Packet Length Std",
@@ -744,10 +745,10 @@
     "target_labels_used_for_fit_or_threshold": false
   },
   "timing": {
-    "model_inference_seconds": 4.047138111000031,
-    "read_and_score_seconds": 49.431874957999995,
-    "rows_per_second_model_only": 1112311.4350272703,
-    "rows_per_second_read_and_score": 91068.32390688943,
+    "model_inference_seconds": 4.696821102999991,
+    "read_and_score_seconds": 53.708503427,
+    "rows_per_second_model_only": 958452.0894620944,
+    "rows_per_second_read_and_score": 83816.85790442162,
     "runtime": {
       "numpy": "1.26.4",
       "pandas": "2.2.3",

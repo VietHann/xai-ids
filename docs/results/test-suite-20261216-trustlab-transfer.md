@@ -1,7 +1,7 @@
 # Full software suite after TRUST Lab transfer runner
 
 - Command: `scripts/local.sh run python -m pytest -q -p no:cacheprovider`
-- Result: **280 passed, 4 warnings, 50.92 seconds**.
+- Result: **280 passed, 4 warnings, 44.53 seconds**.
 - Environment: pinned `xai-ids:core` Docker image, CPU, network disabled.
 - Scope: full repository suite, including the new TRUST Lab preflight and
   single-class metric checks.
