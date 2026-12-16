@@ -1,4 +1,4 @@
-# Test receipt: full suite after reproducible results packaging
+# Historical test receipt: full suite after reproducible results packaging
 
 - Date: 2026-12-16
 - Source commit: `f0dc2708d5ffd22bad45f51e619f1a13ad386ca1`
@@ -15,3 +15,5 @@ SHA-256, and identical ZIP hash across consecutive builds.
 This receipt validates software behavior. It does not change the research
 results or establish capture-independent performance, SOC utility, flow-valid
 perturbations, or an operational SLA.
+
+Superseded as the latest suite receipt by [the class-ID audit receipt](test-suite-20261216-class-id-audit.md).
