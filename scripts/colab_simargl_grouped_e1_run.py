@@ -14,6 +14,9 @@ INPUT = Path("/content/xaiids-simargl-grouped-e1-input-v2.tar.gz")
 INPUT_ROOT = Path("/content/xaiids-simargl-grouped-e1-input-v2")
 OUTPUT_ROOT = Path("/content/xaiids-simargl-grouped-e1-output")
 EXPECTED_PROTOCOL = "simargl2021-grouped-vector-e1-v1"
+THREAD_LIMIT = int(os.environ.get("XAI_SIMARGL_GROUPED_THREADS", "8"))
+if THREAD_LIMIT < 1:
+    raise ValueError("XAI_SIMARGL_GROUPED_THREADS must be a positive integer")
 
 
 def digest(path):
@@ -68,7 +71,8 @@ def runtime_inventory():
         raise RuntimeError("This job requires a Colab GPU visible to TensorFlow")
     return {"python": sys.version, "platform": platform.platform(), "numpy": np.__version__,
             "pandas": pd.__version__, "scikit_learn": sklearn.__version__,
-            "tensorflow": tf.__version__, "lightgbm": lightgbm.__version__, "gpu_devices": gpus}
+            "tensorflow": tf.__version__, "lightgbm": lightgbm.__version__, "gpu_devices": gpus,
+            "thread_limit": THREAD_LIMIT}
 
 
 def run_streaming(command, env, log_path):
@@ -108,8 +112,10 @@ def main():
                "--max-fpr", os.environ.get("XAI_SIMARGL_GROUPED_MAX_FPR", "0.01"),
                "--max-epochs", os.environ.get("XAI_SIMARGL_GROUPED_MAX_EPOCHS", "30"),
                "--patience", os.environ.get("XAI_SIMARGL_GROUPED_PATIENCE", "5")]
-    env = dict(os.environ, OMP_NUM_THREADS="2", OPENBLAS_NUM_THREADS="2",
-               MKL_NUM_THREADS="2", TF_NUM_INTEROP_THREADS="1", TF_NUM_INTRAOP_THREADS="2")
+    thread_value = str(THREAD_LIMIT)
+    env = dict(os.environ, OMP_NUM_THREADS=thread_value, OPENBLAS_NUM_THREADS=thread_value,
+               MKL_NUM_THREADS=thread_value, TF_NUM_INTEROP_THREADS="1",
+               TF_NUM_INTRAOP_THREADS=thread_value)
     output_root.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()
     run_streaming(command, env, output_root / "e1.log")
