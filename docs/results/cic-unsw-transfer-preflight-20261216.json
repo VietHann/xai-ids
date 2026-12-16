@@ -1,0 +1,108 @@
+{
+  "actual_file_bytes": 1914305081,
+  "actual_sha256": "025a94239f29521e154be3a65d65268404d4c58600b66b94a4235eae87dbd8b5",
+  "attack": 89583,
+  "benign": 3450658,
+  "capture_day_count": 3,
+  "capture_days": {
+    "2015-01-22": {
+      "attack": 14480,
+      "benign": 1751442,
+      "class_counts": {
+        "Analysis": 54,
+        "Backdoor": 64,
+        "Benign": 1751442,
+        "DoS": 676,
+        "Exploits": 4538,
+        "Fuzzers": 5627,
+        "Generic": 680,
+        "Reconnaissance": 2489,
+        "Shellcode": 315,
+        "Worms": 37
+      },
+      "rows": 1765922
+    },
+    "2015-02-17": {
+      "attack": 20366,
+      "benign": 478524,
+      "class_counts": {
+        "Analysis": 52,
+        "Backdoor": 98,
+        "Benign": 478524,
+        "DoS": 1037,
+        "Exploits": 7268,
+        "Fuzzers": 6413,
+        "Generic": 1074,
+        "Reconnaissance": 3870,
+        "Shellcode": 489,
+        "Worms": 65
+      },
+      "rows": 498890
+    },
+    "2015-02-18": {
+      "attack": 54737,
+      "benign": 1220692,
+      "class_counts": {
+        "Analysis": 279,
+        "Backdoor": 290,
+        "Benign": 1220692,
+        "DoS": 2754,
+        "Exploits": 19145,
+        "Fuzzers": 17573,
+        "Generic": 2878,
+        "Reconnaissance": 10376,
+        "Shellcode": 1298,
+        "Worms": 144
+      },
+      "rows": 1275429
+    }
+  },
+  "chunk_count": 36,
+  "class_counts": {
+    "Analysis": 385,
+    "Backdoor": 452,
+    "Benign": 3450658,
+    "DoS": 4467,
+    "Exploits": 30951,
+    "Fuzzers": 29613,
+    "Generic": 4632,
+    "Reconnaissance": 16735,
+    "Shellcode": 2102,
+    "Worms": 246
+  },
+  "csv_columns": 84,
+  "dataset": "CIC-UNSW-NB15 CICFlowMeter_out.csv",
+  "expected_file_bytes": 1914305081,
+  "expected_publisher_inventory": {
+    "Analysis": 385,
+    "Backdoor": 452,
+    "Benign": 3450658,
+    "DoS": 4467,
+    "Exploits": 30951,
+    "Fuzzers": 29613,
+    "Generic": 4632,
+    "Reconnaissance": 16735,
+    "Shellcode": 2102,
+    "Worms": 246
+  },
+  "expected_sha256": "025a94239f29521e154be3a65d65268404d4c58600b66b94a4235eae87dbd8b5",
+  "inventory_only_no_model_scores": true,
+  "mirror_commit": "8b5e371bf1cfb32683a958f62acacc6be19b5c58",
+  "nonfinite_selected_features": {
+    "Bwd Packet Length Max": 0,
+    "Bwd Packet Length Mean": 0,
+    "Packet Length Max": 0,
+    "Packet Length Mean": 0,
+    "Packet Length Std": 0,
+    "Total Length of Bwd Packet": 0,
+    "Total Length of Fwd Packet": 0
+  },
+  "rows": 3540241,
+  "selected_features_present": true,
+  "sha256_match": true,
+  "timestamp_date_rows": {
+    "2015-01-22": 1765922,
+    "2015-02-17": 498890,
+    "2015-02-18": 1275429
+  }
+}

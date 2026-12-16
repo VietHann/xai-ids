@@ -23,7 +23,7 @@ SIMARGL public 2021 đã audit đủ **40.263.811** dòng. Ma trận public-LABE
 
 Kết quả trên khác phép strict theo thời gian: part 1–2 train, part 3 validation, part 4 test chỉ còn 39 vector Attack test mới và 75 vector Attack validation strict, toàn Port Scanning; DoS chỉ có ở train. Baseline LightGBM strict có FPR **1,1975%**, FNR **76,92%** trên vector test mới; nếu tính tần suất dòng nguồn, FPR lên **95,31%**. SIMARGL2022 v1 sensor `ALERT` cũng đã được chấm riêng bằng holdout ngày 15–18 train, 19 validation, 20 test. Phép đó không có DoS ở validation/test, chỉ 14 Port Scanning test; xem [ma trận 35 lượt và giới hạn](simargl2022-e1-capture-day.md). Preprocessing row split của 2022 khớp support kế hoạch (Normal 1.233.791, DoS 4.606, Port Scanning 118 trong train) nhưng không thay kết quả hai giao thức capture-day và 2021.
 
-Ứng viên chuyển nguồn CIC-ToN-IoT của UQ bị loại trước khi có metric hợp lệ: archive/BagIt hợp lệ nhưng CSV có 5.351.760 dòng so với inventory UQ công bố 1.846.373. Xem [receipt tiền kiểm](results/cic-ton-transfer-preflight-20261216.md); không cộng vào mẫu số E1.
+Ứng viên chuyển nguồn CIC-ToN-IoT của UQ bị loại trước khi có metric hợp lệ: archive/BagIt hợp lệ nhưng CSV có 5.351.760 dòng so với inventory UQ công bố 1.846.373. Xem [receipt tiền kiểm](results/cic-ton-transfer-preflight-20261216.md); không cộng vào mẫu số E1. Bổ sung CICIDS-2017→CIC-UNSW-NB15 đạt preflight inventory: 5 seed, 3.540.241 flow, FPR 0,1348% ± 0,0067%, FNR 95,7820% ± 0,6259%. CSV có ba timestamp calendar dates nhưng chúng chưa được xác nhận là session partitions; đây là transfer âm tính giữa dataset, ngoài mẫu số E1. Xem [báo cáo và receipt](cic-unsw-transfer-full.md).
 
 ### E2 · phân loại dạng tấn công, oracle
 

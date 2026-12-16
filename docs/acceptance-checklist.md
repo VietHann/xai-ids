@@ -75,7 +75,7 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
    độc lập](data-provenance-and-holdout.md). Cần capture độc lập đủ Normal và
    Attack để kết luận chuyển nguồn. Ứng viên CIC-ToN-IoT UQ không đạt đối
    chiếu inventory sau khi xác minh archive, nên không có metric transfer
-   hợp lệ; xem [receipt](results/cic-ton-transfer-preflight-20261216.md).
+   hợp lệ; xem [receipt](results/cic-ton-transfer-preflight-20261216.md). Đã bổ sung CICIDS→CIC-UNSW external flow-file transfer (5 seed, inventory khớp, FNR 95,7820%) nhưng timestamp có ba ngày lịch, chưa chứng minh session/capture partition; xem [báo cáo](cic-unsw-transfer-full.md). Đây là kết quả chuyển miền âm tính, chưa khép điều kiện holdout capture độc lập.
 
 ## Chốt thêm sau rà soát độc lập
 

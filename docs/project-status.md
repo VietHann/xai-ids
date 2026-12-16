@@ -7,7 +7,8 @@
 | Mốc | Bằng chứng và phần còn lại |
 |---|---|
 | P0–P3 | P0 lịch sử thiếu artifact xác minh; ma trận P0 hiện tại đã rerun 105/105 (7 model × 5 seed × 3 dataset) với receipt/hash đủ, dùng prepared splits theo protocol mới. Notebook CICIDS/RF cũ vẫn không đủ chuẩn dùng lại. Xem [audit lịch sử](p0-evidence-audit.md) và [bảng rerun P0](p0-current-rerun.md). E3 là phép so sánh riêng. |
-| E1 | [35 lượt NSL](e1-nsl-full.md), [35 lượt CICIDS](e1-cic-uncapped.md) và [35 lượt SIMARGL2021 public-LABEL](simargl-public-e1-full.md): **105/105 lượt trong mẫu số chính**; thêm [35/35 SIMARGL2022 v1 ALERT theo capture-day](simargl2022-e1-capture-day.md), báo riêng. SIMARGL2021 strict holdout chỉ có 39 vector Attack mới; SIMARGL2022 holdout chỉ có 14 Port Scanning và không có DoS. Không kết quả nào thay thế capture độc lập đủ lớp. |
+| E1 | [35 lượt NSL](e1-nsl-full.md), [35 lượt CICIDS](e1-cic-uncapped.md) và [35 lượt SIMARGL2021 public-LABEL](simargl-public-e1-full.md): **105/105 lượt trong mẫu số chính**; thêm [35/35 SIMARGL2022 v1 ALERT theo capture-day](simargl2022-e1-capture-day.md), báo riêng. SIMARGL2021 strict holdout chỉ có 39 vector Attack mới; SIMARGL2022 holdout chỉ có 14 Port Scanning và không có DoS. Bổ sung CICIDS→CIC-UNSW transfer 5 seed, nhưng timestamp chưa xác nhận session grouping; không thay capture holdout đủ lớp. |
+| External transfer | [CICIDS→CIC-UNSW](cic-unsw-transfer-full.md): 5 seed, 3.540.241 flow, FNR 95,7820%; inventory khớp UNB. Ba calendar dates chưa được xác minh là capture/session split. CIC-ToN-IoT UQ bị loại trước metric do inventory mismatch. |
 | E2 | [40 lượt attack-only](e2-matched-results.md), hai bộ đầy đủ sau tiền xử lý; CICIDS chia theo dòng. |
 | E3 | [40 đánh giá end-to-end](e3-matched-results.md) và [giao thức](e3-matched-fpr.md). Không gộp kết quả oracle Stage 2 với kết quả end-to-end. |
 | E4 | [Ngưỡng FPR](p4-threshold-audit.md) và [giữ riêng ngày thu thập CICIDS](cicids-day-holdout.md) và [cờ xem lại với 5 seed](e4-review-flag.md). |
@@ -22,7 +23,7 @@
 
 [Kiểm tương thích CICIDS 2017→2018](cicids-cross-version-preflight.md): không dùng checkpoint 15 cột để chấm 2018. [Phép chuyển nguồn improved 7 đặc trưng](cicids-improved-transfer-full.md) đã chấm đủ 10 ngày, 63.195.145 dòng, FPR 0,0345%, FNR 97,0894%; không cần chạy lại để đóng mốc này.
 
-[CIC-ToN-IoT transfer preflight](results/cic-ton-transfer-preflight-20261216.md): artifact UQ đã xác minh hash nhưng có 5.351.760 dòng, khác inventory công bố 1.846.373; phép transfer bị loại trước khi có metric hợp lệ.
+[CIC-ToN-IoT transfer preflight](results/cic-ton-transfer-preflight-20261216.md): artifact UQ đã xác minh hash nhưng có 5.351.760 dòng, khác inventory công bố 1.846.373; phép transfer bị loại trước khi có metric hợp lệ. [CICIDS→CIC-UNSW](cic-unsw-transfer-full.md) đã chạy 5 seed sau inventory khớp, nhưng FNR 95,7820% và date groups chưa xác nhận capture/session.
 
 ## Kiểm chứng lịch sử và môi trường local
 
