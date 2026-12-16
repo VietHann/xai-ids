@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 from pathlib import Path
+import re
+import subprocess
 import zipfile
 
 
@@ -78,8 +80,30 @@ def add_member(archive: zipfile.ZipFile, name: str, content: bytes) -> None:
     archive.writestr(member_info(name), content, compress_type=zipfile.ZIP_DEFLATED)
 
 
+def verify_report_source_commit(repo: Path, report_source_commit: str) -> None:
+    """Require the recorded commit to contain the exact report generator on disk."""
+    if not re.fullmatch(r"[0-9a-fA-F]{7,40}", report_source_commit):
+        raise ValueError("Report source commit must be a 7–40 character Git commit hash")
+    try:
+        committed = subprocess.run(
+            ["git", "show", f"{report_source_commit}:Framework/report_research.py"],
+            cwd=repo,
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ValueError("Report source commit does not contain Framework/report_research.py") from exc
+    current_path = repo / "Framework" / "report_research.py"
+    if not current_path.is_file() or sha256(committed) != sha256(current_path.read_bytes()):
+        raise ValueError(
+            "Report source commit does not match the Framework/report_research.py used for packaging"
+        )
+
+
 def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
                  report_source_commit: str) -> tuple[Path, str, dict[str, int]]:
+    verify_report_source_commit(repo, report_source_commit)
     docs = repo / "docs"
     aggregate_dir = aggregate_dir.resolve()
     report_members: list[tuple[str, bytes]] = []

@@ -9,8 +9,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import package_research_results as package  # noqa: E402
 
 
-def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tmp_path):
+def stub_git_show(monkeypatch, repo, matching_commit="abcdef0"):
+    report_source = (repo / "Framework" / "report_research.py").read_bytes()
+
+    def run(args, **kwargs):
+        requested = args[2].split(":", 1)[0]
+        return type("Completed", (), {"stdout": report_source if requested == matching_commit else b"stale"})()
+
+    monkeypatch.setattr(package.subprocess, "run", run)
+
+
+def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tmp_path, monkeypatch):
     repo = Path(__file__).resolve().parents[1]
+    report_source_commit = "abcdef0"
+    stub_git_show(monkeypatch, repo, report_source_commit)
     aggregate = tmp_path / "aggregate"
     aggregate.mkdir()
     for extension, count in package.EXPECTED_COUNTS.items():
@@ -18,12 +30,12 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
             (aggregate / f"plot-{index:02d}{extension}").write_bytes(f"{extension}-{index}".encode())
 
     archive, first_hash, counts = package.build_bundle(
-        repo, aggregate, tmp_path / "bundle", "9acd94c"
+        repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
-        assert "report_research.py tại mã 9acd94c" in readme
+        assert f"report_research.py tại mã {report_source_commit}" in readme
         assert "report/p0-current-rerun.md" in bundle.namelist()
         assert "report/results/p0-current-v2/per-seed-classes.csv" in bundle.namelist()
         assert bundle.testzip() is None
@@ -31,8 +43,17 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
             expected, name = line.split("  ", 1)
             assert hashlib.sha256(bundle.read(name)).hexdigest() == expected
 
-    _, second_hash, _ = package.build_bundle(repo, aggregate, tmp_path / "bundle", "9acd94c")
+    _, second_hash, _ = package.build_bundle(
+        repo, aggregate, tmp_path / "bundle", report_source_commit
+    )
     assert first_hash == second_hash
+
+
+def test_package_rejects_stale_report_source_commit(tmp_path, monkeypatch):
+    repo = Path(__file__).resolve().parents[1]
+    stub_git_show(monkeypatch, repo)
+    with pytest.raises(ValueError, match="does not match"):
+        package.build_bundle(repo, tmp_path / "missing", tmp_path / "bundle", "9acd94c")
 
 
 def test_package_cli_requires_report_source_commit(monkeypatch):

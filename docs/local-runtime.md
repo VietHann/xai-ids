@@ -91,13 +91,13 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python scripts/run_study.py \
 
 ### Đóng gói kết quả để bàn giao
 
-Từ gốc repo, truyền commit đã sinh aggregate rõ ràng vì thư mục bảng/hình không tự lưu provenance của runner. Ví dụ cho bộ aggregate đã kiểm ở đây:
+Từ gốc repo, truyền commit có đúng phiên bản `Framework/report_research.py` đã sinh bảng/hình. Script đóng gói đối chiếu source hiện tại với file trong commit và từ chối commit cũ hoặc không khớp. Ví dụ cho bộ aggregate đã kiểm ở đây:
 
 ```sh
 python3 scripts/package_research_results.py \
   --aggregate-dir .local/runs/published-audit-final-20261216-v5 \
   --out-dir .local/runs/final-delivery-20261216 \
-  --report-source-commit 9acd94c
+  --report-source-commit "$(git log -1 --format=%H -- Framework/report_research.py)"
 ```
 
 Script kiểm số lượng **21 CSV, 11 PNG, 1 SVG**, xác minh CRC cùng SHA-256 cho từng thành viên, rồi ghi ZIP và checksum. Gói chỉ có báo cáo tổng hợp, bảng và hình; không gồm dữ liệu raw, checkpoint, model bundle hay kết quả từng flow. Cùng input và source commit tạo ZIP có hash ổn định. Nếu aggregate được sinh bởi commit khác, hãy truyền đúng commit đó.
