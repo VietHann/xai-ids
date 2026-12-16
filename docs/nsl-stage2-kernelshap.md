@@ -113,7 +113,7 @@ Test suite tại thời điểm census có 252 passed, 4 warnings ([receipt](res
 suite Core SIMARGL trước runner E5 có **261 passed**; sau runner Stage 1 LIME đạt **265 passed, 5 warnings**
 ([receipt lịch sử](results/test-suite-20261216-e5-stage1-lime-resume.md)).
 Suite đầy đủ mới nhất sau tích hợp CICIDS transfer report đạt **269 passed, 4 warnings**
-([receipt](results/test-suite-20261216-cross-source-report.md)).
+([receipt](results/test-suite-20261216-package-rebuild.md)).
 
 ```sh
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \
