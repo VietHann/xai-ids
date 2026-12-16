@@ -29,6 +29,10 @@ attack family. It does not create perturbations or infer new model metrics.
   credential or alternate authorized download was available in this session.
   No account details were submitted, and no substitute mirror was treated as
   authoritative.
+  I also checked the legacy CIC host's published PCAP directory path; it
+  redirects through CICResearch and ends at the general UNB datasets page,
+  rather than serving a directory listing or capture file
+  ([legacy path](http://205.174.165.80/CICDataset/CIC-IDS-2017/PCAPs/)).
 - The earlier Tuesday full-capture extraction audit found no complete match
   against the publisher's 77-feature source rows; joins were partial and
   ambiguous. The cited CICIDS2017 reconstruction study explains that the
