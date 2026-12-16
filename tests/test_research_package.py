@@ -45,6 +45,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/trustlab-shift-diagnostic-20261217.json" in bundle.namelist()
         assert "report/results/trustlab-shift-diagnostic-v2-20261217.json" in bundle.namelist()
         assert "report/results/test-suite-20261217-trustlab-frontier.md" in bundle.namelist()
+        assert "report/source-snapshots/e6_stage1_simargl_refit-c507af8.py" in bundle.namelist()
         assert "report/core-simargl-reproduce.md" in bundle.namelist()
         assert "report/results/simargl-core-public-seed42-receipt.json" in bundle.namelist()
         assert "report/results/simargl-core-portability-reaudit-20261217.json" in bundle.namelist()

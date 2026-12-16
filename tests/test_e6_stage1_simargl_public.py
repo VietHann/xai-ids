@@ -161,6 +161,12 @@ def test_e1_parity_comparison_is_strict_and_supports_nan_free_exact_integer_coun
 def test_report_ingests_simargl_e6_receipt_and_exports_seed_and_class_csv(tmp_path):
     import report_research
 
+    historical_refit = Path(__file__).resolve().parents[1] / "docs/source-snapshots/e6_stage1_simargl_refit-c507af8.py"
+    historical_hash = "3926b1491ea8b174cd76c5104cd99afa255be23284d321aadd2fbd3af0b922dc"
+    assert file_sha256(historical_refit) == historical_hash
+    assert report_research.known_source_fingerprint(
+        Path(__file__).resolve().parents[1] / "Framework", "e6_stage1_simargl_refit.py", historical_hash)
+
     source_hashes = stage1_source_fingerprints(SIMARGL_DATASET)
     input_hashes = {name: hashlib.sha256(name.encode()).hexdigest() for name in SIMARGL_ARTIFACTS}
     receipt_hashes = {str(seed): hashlib.sha256(f"e1-{seed}".encode()).hexdigest() for seed in SIMARGL_SEEDS}

@@ -25,6 +25,8 @@ test FPR/FNR/F1/ROC-AUC/AP, cùng support/FN/FNR/recall của DoS và Port
 Scanning. So số thực dùng `rtol=1e-9`, `atol=1e-12`; không khớp thì dừng,
 không xuất E6 receipt. Checkpoint, xác suất val/test và parity receipt được
 ghi ở thư mục `--stage1-rebuild-dir` riêng, kèm hash source/dữ liệu/E1.
+Khi resume, runner tái sử dụng seed chỉ nếu manifest và toàn bộ receipt/hash
+khớp; seed dở hoặc sai được chuyển vào `.recovery` trước khi refit lại.
 
 Gate seed 42 và ngưỡng đã chọn trên validation cố định việc lấy mẫu: tối đa
 30 routed alert theo từng nhãn thật (Normal false alert, DoS, Port Scanning),

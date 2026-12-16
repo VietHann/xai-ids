@@ -73,6 +73,10 @@ E6_STAGE1_RECORDED_SOURCE_HASHES = {
         ("6e795b63e96f21c87fe5587505b1c4be40d86e19352d53d1ea4f84362088e9b3",
          "e6_stage1_real_neighbors-37f40bf.py"),
     ),
+    "e6_stage1_simargl_refit.py": (
+        "3926b1491ea8b174cd76c5104cd99afa255be23284d321aadd2fbd3af0b922dc",
+        "e6_stage1_simargl_refit-c507af8.py",
+    ),
 }
 E5_DATASET_NAMES = {
     "nsl-kdd": "NSL-KDD",
