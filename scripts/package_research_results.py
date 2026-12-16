@@ -22,6 +22,7 @@ REPORT_FILES = (
     "results/test-suite-20261216-cross-source-report.md",
     "results/test-suite-20261216-package-rebuild.md",
     "results/test-suite-20261216-class-id-audit.md",
+    "results/external-transfer-preflight-20261216.md",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 16, 0, 0, 0)

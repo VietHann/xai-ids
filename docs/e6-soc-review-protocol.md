@@ -1,6 +1,6 @@
 # E6: protocol review explanation bởi analyst
 
-**Trạng thái: protocol và phiếu trống đã chuẩn bị; chưa có reviewer thực hiện.** Không ghi đây là bằng chứng E6 hoàn tất. Review con người bổ sung cho phép đo fidelity, agreement, stability và runtime; không thay những phép đo đó.
+**Trạng thái: nghiên cứu bổ sung tùy chọn; protocol và phiếu trống đã chuẩn bị, chưa có reviewer thực hiện.** Đề cương bàn giao gốc yêu cầu đo fidelity, agreement, stability và runtime; các phép đo định lượng đó đã có báo cáo riêng. Chấm phiếu SOC không phải điều kiện để hoàn tất phần bàn giao hiện tại, và không được xem như đã có kết quả khi chưa có rating.
 
 ## Mục tiêu
 
@@ -43,4 +43,4 @@ Các explanation được tạo bằng `Framework/e5_explain_alerts.py` trên bu
 
 ## Điều kiện để đóng
 
-Protocol này chỉ chuẩn bị cách làm. E6 human review chỉ được đánh dấu xong khi có reviewer đủ chuyên môn, rating độc lập, support đầy đủ, agreement/inter-rater report và ca bất lợi. Nếu không có reviewer hoặc capture mới, giữ trạng thái thiếu bằng chứng; không suy diễn từ phiếu hoặc demo.
+Protocol này chỉ chuẩn bị cách làm cho một nghiên cứu tiếp nối tùy chọn. Nếu nhóm muốn công bố đánh giá analyst/SOC, chỉ đánh dấu hoàn tất khi có reviewer đủ chuyên môn, rating độc lập, support đầy đủ, agreement/inter-rater report và ca bất lợi. Hiện không có rating nên báo cáo không đưa ra kết luận về tính hữu ích với analyst; điều này không làm thay đổi các kết quả E6 định lượng đã báo cáo.
