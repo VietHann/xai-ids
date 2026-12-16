@@ -128,7 +128,9 @@ def _matching_windows(flow: dict, windows: list[dict]) -> list[dict]:
 
 
 def map_capture_rows(benign_csv: Path, attack_csv: Path,
-                     attack_windows: list[dict]) -> tuple[list[dict], dict]:
+                     attack_windows: list[dict], *,
+                     benign_capture_id: str = "benign-background-activity",
+                     attack_capture_id: str = "attack-dos-hulk") -> tuple[list[dict], dict]:
     mapped: list[dict] = []
     counts = {
         "benign_input_rows": 0,
@@ -142,11 +144,10 @@ def map_capture_rows(benign_csv: Path, attack_csv: Path,
         "attack_ambiguous_window_rows": 0,
     }
 
-    for source_path, capture, detail in (
-        (Path(benign_csv), "benign-background-activity", "Benign"),
-        (Path(attack_csv), "attack-dos-hulk", "dos-hulk"),
+    for source_path, capture, is_attack in (
+        (Path(benign_csv), benign_capture_id, False),
+        (Path(attack_csv), attack_capture_id, True),
     ):
-        is_attack = detail != "Benign"
         input_key = "attack_input_rows" if is_attack else "benign_input_rows"
         mapped_key = "attack_mapped_rows" if is_attack else "benign_mapped_rows"
         invalid_key = "attack_excluded_invalid_rows" if is_attack else "benign_excluded_invalid_rows"
@@ -181,6 +182,9 @@ def map_capture_rows(benign_csv: Path, attack_csv: Path,
                     if len(matches) != 1:
                         counts["attack_ambiguous_window_rows"] += 1
                         continue
+                    detail = matches[0]["label"]
+                else:
+                    detail = "Benign"
                 mapped.append({**{name: features[name] for name in TARGET_FEATURES},
                                "label": "Malicious" if is_attack else "Benign",
                                "detail_label": detail,
@@ -207,7 +211,11 @@ def write_csv_new(path: Path, rows: list[dict]) -> None:
 def build_receipt(*, ground_truth: Path, benign_pcap: Path, attack_pcap: Path,
                   benign_csv: Path, attack_csv: Path, mapped_csv: Path,
                   extractor_jar: Path, native_library: Path, counts: dict,
-                  elapsed_seconds: float) -> dict:
+                  elapsed_seconds: float,
+                  attack_detail_labels: list[str] | None = None,
+                  benign_capture_id: str = "benign-background-activity",
+                  attack_capture_id: str = "attack-dos-hulk") -> dict:
+    attack_detail_labels = attack_detail_labels or ["dos-hulk"]
     for path in (benign_pcap, attack_pcap):
         if path.read_bytes()[:4] != PCAPNG_MAGIC:
             raise ValueError(f"Not a PCAPNG input: {path}")
@@ -242,12 +250,15 @@ def build_receipt(*, ground_truth: Path, benign_pcap: Path, attack_pcap: Path,
         },
         "label_alignment": {
             "protocol": "CICFlowMeter 4.0 canonical flow tuple and second-resolution UTC timestamp",
-            "attack_capture_label": "dos-hulk",
-            "benign_capture_label": "benign-background-activity; capture-level publisher scenario name",
+            "attack_capture_id": attack_capture_id,
+            "attack_detail_labels": sorted(set(attack_detail_labels)),
+            "benign_capture_id": benign_capture_id,
+            "benign_capture_label": "capture-level publisher scenario name",
             "attack_join": "exact ground-truth source IP, destination IP, specified protocol/ports, and full CICFlowMeter flow interval contained inside the publisher attack window",
             "timestamp_rounding_tolerance_seconds": TIMESTAMP_ROUNDING_TOLERANCE_SECONDS,
             "cfm_Label_column_used": False,
-            "attack_windows": len(read_ground_truth(ground_truth, "dos-hulk")),
+            "attack_windows": sum(len(read_ground_truth(ground_truth, label))
+                                  for label in attack_detail_labels),
             "counts": counts,
             "mapped_support": {
                 "Benign": counts["benign_mapped_rows"],
@@ -259,9 +270,9 @@ def build_receipt(*, ground_truth: Path, benign_pcap: Path, attack_pcap: Path,
             "elapsed_seconds": elapsed_seconds,
         },
         "limitations": [
-            "Exploratory two-scenario transfer selected after data preflight; not preregistered or a confirmatory E1 result.",
+            "Exploratory GeNIS capture transfer selected after data preflight; not preregistered or a confirmatory E1 result.",
             "GeNIS ground-truth windows and capture-level benign scenario names are used; this does not reproduce publisher HERA flow labels one-to-one.",
-            "Only fully contained flows on an explicitly labeled Hulk tuple/window are mapped as attack; other attack-PCAP flows are excluded, not assumed benign.",
+            "Only fully contained flows on explicitly labeled attack tuple/windows are mapped as attack; other attack-PCAP flows are excluded, not assumed benign.",
             "CICFlowMeter 4.0 features are used, but feature-extractor implementation/version shift from CICIDS-2017 remains a confound.",
             "The saved CICIDS source models were trained on CICIDS-2017 only; no target fitting, threshold tuning, or model selection was performed.",
         ],
@@ -276,6 +287,9 @@ def main() -> None:
     parser.add_argument("--attack-pcap", type=Path, required=True)
     parser.add_argument("--benign-csv", type=Path, required=True)
     parser.add_argument("--attack-csv", type=Path, required=True)
+    parser.add_argument("--attack-detail-label", action="append", dest="attack_detail_labels")
+    parser.add_argument("--benign-capture-id", default="benign-background-activity")
+    parser.add_argument("--attack-capture-id", default="attack-dos-hulk")
     parser.add_argument("--extractor-jar", type=Path, required=True)
     parser.add_argument("--native-library", type=Path, required=True)
     parser.add_argument("--out-csv", type=Path, required=True)
@@ -284,8 +298,14 @@ def main() -> None:
     if args.out_json.exists():
         raise FileExistsError(f"Refusing to overwrite receipt: {args.out_json}")
     start = time.perf_counter()
-    windows = read_ground_truth(args.ground_truth, "dos-hulk")
-    mapped, counts = map_capture_rows(args.benign_csv, args.attack_csv, windows)
+    attack_detail_labels = args.attack_detail_labels or ["dos-hulk"]
+    windows = [window for label in attack_detail_labels
+               for window in read_ground_truth(args.ground_truth, label)]
+    mapped, counts = map_capture_rows(
+        args.benign_csv, args.attack_csv, windows,
+        benign_capture_id=args.benign_capture_id,
+        attack_capture_id=args.attack_capture_id,
+    )
     write_csv_new(args.out_csv, mapped)
     receipt = build_receipt(
         ground_truth=args.ground_truth, benign_pcap=args.benign_pcap,
@@ -293,6 +313,9 @@ def main() -> None:
         attack_csv=args.attack_csv, mapped_csv=args.out_csv,
         extractor_jar=args.extractor_jar, native_library=args.native_library,
         counts=counts, elapsed_seconds=time.perf_counter() - start,
+        attack_detail_labels=attack_detail_labels,
+        benign_capture_id=args.benign_capture_id,
+        attack_capture_id=args.attack_capture_id,
     )
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n",

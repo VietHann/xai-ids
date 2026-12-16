@@ -82,3 +82,25 @@ def test_invalid_features_are_excluded(tmp_path):
 
     assert len(rows) == 2
     assert counts["benign_excluded_invalid_rows"] == 1
+
+
+def test_capture_join_can_assign_multiple_attack_detail_labels(tmp_path):
+    benign_path = tmp_path / "benign.csv"
+    attack_path = tmp_path / "attack.csv"
+    first = flow_row(src="192.168.132.99", timestamp="12/02/2025 04:40:20 PM")
+    second = flow_row(src="192.168.141.99", timestamp="12/02/2025 04:40:36 PM")
+    write_csv(benign_path, [flow_row(src="10.0.0.1", dst="10.0.0.2")])
+    write_csv(attack_path, [first, second])
+    windows = [
+        {"start": 1739378420.3996346, "end": 1739378521.0211437,
+         "protocol": None, "src_ip": "192.168.132.99", "src_port": None,
+         "dst_ip": "192.168.128.40", "dst_port": 80, "label": "dos-hulk"},
+        {"start": 1739378435.8311606, "end": 1739378523.8858589,
+         "protocol": None, "src_ip": "192.168.141.99", "src_port": None,
+         "dst_ip": "192.168.128.40", "dst_port": 80, "label": "dos-slowloris"},
+    ]
+
+    rows, counts = genis.map_capture_rows(benign_path, attack_path, windows)
+
+    assert [row["detail_label"] for row in rows] == ["Benign", "dos-hulk", "dos-slowloris"]
+    assert counts["attack_mapped_rows"] == 2

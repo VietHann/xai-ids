@@ -80,7 +80,7 @@ ngưỡng đạt FPR tương tự trên traffic vận hành. Latency chỉ là �
 trên một batch đã trích xuất, không gồm capture, feature extraction hoặc SLA.
 
 JSON per-seed và summary là
-[`docs/results/genis-cicids-transfer-20261217.json`](results/genis-cicids-transfer-20261217.json).
+[`docs/results/genis-cicids-transfer-20261217.json`](results/genis-cicids-transfer-20261217.json). Phép multi-capture tiếp theo đã chấm thêm brute-force SMB/SSH/FTP và Slowloris; xem [báo cáo và receipts](genis-multicapture-transfer.md).
 Runner join và scoring: [`Framework/genis_cfm_join.py`](../Framework/genis_cfm_join.py),
 [`Framework/genis_cicids_transfer.py`](../Framework/genis_cicids_transfer.py).
 

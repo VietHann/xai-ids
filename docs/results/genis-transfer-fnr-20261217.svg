@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="600" viewBox="0 0 1320 600" role="img" aria-labelledby="title desc">
+  <title id="title">Frozen CICIDS Stage 1 false negative rate across GeNIS attack captures</title>
+  <desc id="desc">Mean and sample standard deviation of five seed-level attack false negative rates. Each scenario uses the same benign background capture.</desc>
+  <text x="40.0" y="42.0" font-size="23" text-anchor="start" font-weight="bold" fill="#17212b" font-family="Arial, Helvetica, sans-serif">CICIDS Stage 1 transfer to GeNIS PCAP scenarios</text>
+  <text x="40.0" y="70.0" font-size="13" text-anchor="start" font-weight="normal" fill="#52616d" font-family="Arial, Helvetica, sans-serif">FNR mean ± sample SD across seeds 42–46; source-validation thresholds frozen at max FPR 1%</text>
+  <line x1="330.0" y1="101" x2="330.0" y2="490" stroke="#d7dee5" stroke-width="1" />
+  <text x="330.0" y="515.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#52616d" font-family="Arial, Helvetica, sans-serif">0</text>
+  <line x1="492.0" y1="101" x2="492.0" y2="490" stroke="#d7dee5" stroke-width="1" />
+  <text x="492.0" y="515.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#52616d" font-family="Arial, Helvetica, sans-serif">20</text>
+  <line x1="654.0" y1="101" x2="654.0" y2="490" stroke="#d7dee5" stroke-width="1" />
+  <text x="654.0" y="515.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#52616d" font-family="Arial, Helvetica, sans-serif">40</text>
+  <line x1="816.0" y1="101" x2="816.0" y2="490" stroke="#d7dee5" stroke-width="1" />
+  <text x="816.0" y="515.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#52616d" font-family="Arial, Helvetica, sans-serif">60</text>
+  <line x1="978.0" y1="101" x2="978.0" y2="490" stroke="#d7dee5" stroke-width="1" />
+  <text x="978.0" y="515.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#52616d" font-family="Arial, Helvetica, sans-serif">80</text>
+  <line x1="1140.0" y1="101" x2="1140.0" y2="490" stroke="#d7dee5" stroke-width="1" />
+  <text x="1140.0" y="515.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#52616d" font-family="Arial, Helvetica, sans-serif">100</text>
+  <text x="735.0" y="542.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#17212b" font-family="Arial, Helvetica, sans-serif">False negative rate (%)</text>
+  <text x="312.0" y="146.8" font-size="13" text-anchor="end" font-weight="normal" fill="#17212b" font-family="Arial, Helvetica, sans-serif">Dos-Hulk (n=47,728)</text>
+  <rect x="330.0" y="130.3" width="681.3" height="23" rx="3" fill="#d18a36" />
+  <line x1="1008.8" y1="141.8" x2="1013.9" y2="141.8" stroke="#17212b" stroke-width="2" />
+  <line x1="1008.8" y1="135.8" x2="1008.8" y2="147.8" stroke="#17212b" stroke-width="2" />
+  <line x1="1013.9" y1="135.8" x2="1013.9" y2="147.8" stroke="#17212b" stroke-width="2" />
+  <text x="1021.3" y="146.8" font-size="12" text-anchor="start" font-weight="normal" fill="#34434f" font-family="Arial, Helvetica, sans-serif">84.1% ± 0.3</text>
+  <text x="312.0" y="200.4" font-size="13" text-anchor="end" font-weight="normal" fill="#17212b" font-family="Arial, Helvetica, sans-serif">Brute Force SMB (n=10,000)</text>
+  <rect x="330.0" y="183.9" width="810.0" height="23" rx="3" fill="#bd4b4b" />
+  <line x1="1140.0" y1="195.4" x2="1140.0" y2="195.4" stroke="#17212b" stroke-width="2" />
+  <line x1="1140.0" y1="189.4" x2="1140.0" y2="201.4" stroke="#17212b" stroke-width="2" />
+  <line x1="1140.0" y1="189.4" x2="1140.0" y2="201.4" stroke="#17212b" stroke-width="2" />
+  <text x="1150.0" y="200.4" font-size="12" text-anchor="start" font-weight="normal" fill="#34434f" font-family="Arial, Helvetica, sans-serif">100.0% ± 0.0</text>
+  <text x="312.0" y="253.9" font-size="13" text-anchor="end" font-weight="normal" fill="#17212b" font-family="Arial, Helvetica, sans-serif">Brute Force SSH (capture A) (n=3,989)</text>
+  <rect x="330.0" y="237.4" width="762.8" height="23" rx="3" fill="#bd4b4b" />
+  <line x1="1092.8" y1="248.9" x2="1092.9" y2="248.9" stroke="#17212b" stroke-width="2" />
+  <line x1="1092.8" y1="242.9" x2="1092.8" y2="254.9" stroke="#17212b" stroke-width="2" />
+  <line x1="1092.9" y1="242.9" x2="1092.9" y2="254.9" stroke="#17212b" stroke-width="2" />
+  <text x="1102.8" y="253.9" font-size="12" text-anchor="start" font-weight="normal" fill="#34434f" font-family="Arial, Helvetica, sans-serif">94.2% ± 0.0</text>
+  <text x="312.0" y="307.5" font-size="13" text-anchor="end" font-weight="normal" fill="#17212b" font-family="Arial, Helvetica, sans-serif">Brute Force FTP (n=6,009)</text>
+  <rect x="330.0" y="291.0" width="165.9" height="23" rx="3" fill="#35806f" />
+  <line x1="330.0" y1="302.5" x2="713.7" y2="302.5" stroke="#17212b" stroke-width="2" />
+  <line x1="330.0" y1="296.5" x2="330.0" y2="308.5" stroke="#17212b" stroke-width="2" />
+  <line x1="713.7" y1="296.5" x2="713.7" y2="308.5" stroke="#17212b" stroke-width="2" />
+  <text x="505.9" y="307.5" font-size="12" text-anchor="start" font-weight="normal" fill="#34434f" font-family="Arial, Helvetica, sans-serif">20.5% ± 26.9</text>
+  <text x="312.0" y="361.1" font-size="13" text-anchor="end" font-weight="normal" fill="#17212b" font-family="Arial, Helvetica, sans-serif">Brute Force SSH (capture B) (n=4,092)</text>
+  <rect x="330.0" y="344.6" width="722.8" height="23" rx="3" fill="#d18a36" />
+  <line x1="1052.5" y1="356.1" x2="1053.1" y2="356.1" stroke="#17212b" stroke-width="2" />
+  <line x1="1052.5" y1="350.1" x2="1052.5" y2="362.1" stroke="#17212b" stroke-width="2" />
+  <line x1="1053.1" y1="350.1" x2="1053.1" y2="362.1" stroke="#17212b" stroke-width="2" />
+  <text x="1062.8" y="361.1" font-size="12" text-anchor="start" font-weight="normal" fill="#34434f" font-family="Arial, Helvetica, sans-serif">89.2% ± 0.0</text>
+  <text x="312.0" y="414.6" font-size="13" text-anchor="end" font-weight="normal" fill="#17212b" font-family="Arial, Helvetica, sans-serif">DoS Slowloris (n=29,095)</text>
+  <rect x="330.0" y="398.1" width="762.4" height="23" rx="3" fill="#bd4b4b" />
+  <line x1="1091.4" y1="409.6" x2="1093.5" y2="409.6" stroke="#17212b" stroke-width="2" />
+  <line x1="1091.4" y1="403.6" x2="1091.4" y2="415.6" stroke="#17212b" stroke-width="2" />
+  <line x1="1093.5" y1="403.6" x2="1093.5" y2="415.6" stroke="#17212b" stroke-width="2" />
+  <text x="1102.4" y="414.6" font-size="12" text-anchor="start" font-weight="normal" fill="#34434f" font-family="Arial, Helvetica, sans-serif">94.1% ± 0.1</text>
+  <text x="312.0" y="468.2" font-size="13" text-anchor="end" font-weight="normal" fill="#17212b" font-family="Arial, Helvetica, sans-serif">DoS UDP (n=65,536)</text>
+  <rect x="330.0" y="451.7" width="810.0" height="23" rx="3" fill="#bd4b4b" />
+  <line x1="1140.0" y1="463.2" x2="1140.0" y2="463.2" stroke="#17212b" stroke-width="2" />
+  <line x1="1140.0" y1="457.2" x2="1140.0" y2="469.2" stroke="#17212b" stroke-width="2" />
+  <line x1="1140.0" y1="457.2" x2="1140.0" y2="469.2" stroke="#17212b" stroke-width="2" />
+  <text x="1150.0" y="468.2" font-size="12" text-anchor="start" font-weight="normal" fill="#34434f" font-family="Arial, Helvetica, sans-serif">100.0% ± 0.0</text>
+  <line x1="330" y1="101" x2="330" y2="490" stroke="#8796a3" stroke-width="1.4" />
+  <text x="40.0" y="560.0" font-size="12" text-anchor="start" font-weight="normal" fill="#52616d" font-family="Arial, Helvetica, sans-serif">FPR is reported per scenario against the same 6,753-flow benign-background capture; do not treat bars as independent benign tests.</text>
+  <text x="40.0" y="580.0" font-size="12" text-anchor="start" font-weight="normal" fill="#52616d" font-family="Arial, Helvetica, sans-serif">Exploratory, selected after preflight; CICFlowMeter 4.0 feature shift; not E1, E6 faithfulness, or production validation.</text>
+</svg>
