@@ -1,8 +1,8 @@
 # Chạy XAI-IDS trên máy local
 
-Máy kiểm tra ngày 16/12/2026 chạy macOS 26.7.3 trên MacBookPro16,2, Intel Core i5-1038NG7 4 lõi vật lý/8 luồng, RAM 16 GiB, Intel Iris Plus (không có CUDA) và còn khoảng **158 GiB** ổ đĩa trống. Docker context `kiri` (Docker 27.5.1) chạy Linux x86_64 trên máy này với 2 vCPU và 8.41 GB RAM khả dụng; wrapper giới hạn từng job ở 2 CPU và 7 GiB. Docker chạy mô hình với Python 3.12.16, PyTorch CPU 2.14.1, NumPy 1.26.4, pandas 2.2.3, scikit-learn 1.5.2 và LightGBM 4.7.0. Python có sẵn trên macOS là 3.9.6, không dùng làm môi trường chạy nghiên cứu. Bản PyTorch đã ghim thiếu wheel native cho macOS Intel.
+Kiểm tra lại ngày **17/12/2026**: macOS 26.7.3 (build 25G342), MacBookPro16,2, Intel Core i5-1038NG7 4 lõi vật lý/8 luồng, RAM 16 GiB, Intel Iris Plus Graphics (Metal 3, không có CUDA), còn **136 GiB** trên filesystem `/`. Docker context `kiri` (Docker 27.5.1) chạy Linux x86_64 với 2 vCPU và 8.41 GiB RAM khả dụng; wrapper giới hạn từng job ở 2 CPU và 7 GiB. Container nghiên cứu dùng Python 3.12.16, PyTorch CPU 2.14.1, NumPy 1.26.4, pandas 2.2.3, scikit-learn 1.5.2 và LightGBM 4.7.0. Python có sẵn trên macOS là 3.9.6, không dùng làm môi trường chạy nghiên cứu. Bản PyTorch đã ghim thiếu wheel native cho macOS Intel.
 
-Kiểm tra lại ngày 16/12/2026: Docker context `kiri`, container Python **3.12.16**, PyTorch `2.14.1+cpu`, `torch.cuda.is_available() == False`; GPU Intel Iris Plus không dùng CUDA. Mốc ổ đĩa khoảng 190 GiB ở lần đo ngày 13/12 đã thay đổi theo dung lượng đang sử dụng.
+Kiểm tra runtime ngày 17/12/2026: container Python **3.12.16**, PyTorch `2.14.1+cpu`, `torch.cuda.is_available() == False`; GPU Intel Iris Plus không dùng CUDA. Số dung lượng trống thay đổi theo mức sử dụng; mốc 158 GiB ngày 16/12 và 190 GiB ngày 13/12 là các lần đo lịch sử.
 
 Image `core` dùng cho test, hai CLI Core và các phép đo XAI. Image `benchmark` bổ sung TensorFlow CPU 2.16.2 cho MLP và DNN của E1. Image chứa dependency, còn mã nguồn được gắn vào lúc chạy. Các phiên bản trực tiếp của Core được ghim, các phụ thuộc gián tiếp được giải tại lúc build. Có thể lưu `pip freeze` và image ID cùng manifest của một lượt nghiên cứu.
 

@@ -92,7 +92,7 @@ The full 35-run matrix is complete. Verification confirmed 5 receipts for each
 of seven models, identical input-data hashes in every run, expected train/val/test
 pair counts, attack support, validation FPR selection, all 7 aggregate rows and
 28 class/split rows, plus the result-manifest hash in the run receipt. The full
-software suite after adding this preparation code is **316 passed, 6 warnings**
+software suite after adding this preparation code is **316 passed, 4 warnings**
 ([receipt](results/test-suite-20261217-grouped-vector.md)).
 
 ## Reproducibility artifacts

@@ -164,6 +164,13 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required report file is missing: {source}")
         report_members.append((f"report/{relative}", source.read_bytes()))
+    suite_receipt = (docs / "results/test-suite-20261217-grouped-vector.md").read_text(
+        encoding="utf-8"
+    )
+    suite_match = re.search(r"Latest rerun: \*\*(\d+ passed, \d+ warnings, [0-9.]+ seconds)\*\*", suite_receipt)
+    if suite_match is None:
+        raise ValueError("The latest full-suite receipt has no parseable result line")
+    suite_result = suite_match.group(1)
 
     if not aggregate_dir.is_dir():
         raise FileNotFoundError(f"Aggregate output directory is missing: {aggregate_dir}")
@@ -186,7 +193,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "316 passed, 6 warnings (32.90 seconds; see the latest 17 December suite receipt). "
+        f"{suite_result}; see the latest 17 December suite receipt. "
         "Supplementary SIMARGL2021 grouped-vector E1 is complete at 35/35 model/seed runs; "
         "it preserves conflicting-label vectors and does not replace the primary 105-run denominator.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
