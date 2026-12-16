@@ -14,6 +14,8 @@ REPORT_FILES = (
     "HANDOFF.md",
     "final-research-report.md",
     "research-results-synthesis.md",
+    "e1-cic-uncapped.md",
+    "cicids-flowlint-sensitivity.md",
     "p0-current-rerun.md",
     "acceptance-checklist.md",
     "local-research-checklist.md",
@@ -41,6 +43,12 @@ REPORT_FILES = (
     "results/test-suite-20261216-packet-testbed.md",
     "results/test-suite-20261216-e6-deletion.md",
     "results/test-suite-20261217-cic-ton-transfer.md",
+    "results/test-suite-20261217-cicids-flowlint.md",
+    "results/cicids-flowlint-audit-20261217.json",
+    "results/cicids-flowlint-labels-v4-20261217.txt",
+    "results/cicids-flowlint-sensitivity-20261217.csv",
+    "results/cicids-flowlint-sensitivity-20261217.json",
+    "results/cicids-flowlint-v4-20261217.json",
     "results/p0-current-v2/summary.csv",
     "results/p0-current-v2/classes.csv",
     "results/p0-current-v2/per-seed.csv",
@@ -137,7 +145,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "295 passed, 4 warnings (32.11 seconds; see the 17 December suite receipt).\n\n"
+        "299 passed, 4 warnings (32.50 seconds; see the latest 17 December suite receipt).\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
@@ -158,7 +166,11 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "5.351.760 flow; FNR 99.8312%, recall 0.1688%, AUC 0.2188. Đây là negative "
         "Stage 1 transfer ngoài E1; inventory khớp trang UQ hiện hành. Preflight legacy "
         "được giữ và đánh dấu superseded trong report/. CICIDS→CIC-UNSW là transfer âm tính, "
-        "FNR >95%; nhóm timestamp chưa xác minh capture/session split, xem report và receipt.\n\n"
+        "FNR >95%; nhóm timestamp chưa xác minh capture/session split, xem report và receipt. "
+        "Bổ sung FlowLint v4.0 exploratory audit trên CSV CICIDS local: cờ packet length >1514 "
+        "liên hệ label nhưng CSV local khác hash corpus paper. E1 LightGBM sensitivity cùng row split "
+        "gần như giữ nguyên FNR khi bỏ riêng Max Packet Length; bỏ nhóm packet-size/byte còn FNR "
+        "0.0448%. Không phải capture holdout; xem report/cicids-flowlint-sensitivity.md và receipt JSON.\n\n"
         "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
         "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
         "ngoài ghi hash ZIP.\n"

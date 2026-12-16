@@ -100,4 +100,4 @@ python3 scripts/package_research_results.py \
   --report-source-commit "$(git log -1 --format=%H -- Framework/report_research.py)"
 ```
 
-Script kiểm số lượng **21 CSV, 11 PNG, 1 SVG**, xác minh CRC cùng SHA-256 cho từng thành viên, rồi ghi ZIP và checksum. Gói chỉ có báo cáo tổng hợp, bảng và hình; không gồm dữ liệu raw, checkpoint, model bundle hay kết quả từng flow. Cùng input và source commit tạo ZIP có hash ổn định. Nếu aggregate được sinh bởi commit khác, hãy truyền đúng commit đó.
+Script đóng kèm báo cáo FlowLint/sensitivity CICIDS và suite receipt mới nhất, kiểm số lượng aggregate **21 CSV, 11 PNG, 1 SVG**, xác minh CRC cùng SHA-256 cho từng thành viên, rồi ghi ZIP và checksum. Gói chỉ có báo cáo tổng hợp, bảng và hình; không gồm dữ liệu raw, checkpoint, model bundle hay kết quả từng flow. Cùng input và source commit tạo ZIP có hash ổn định. Nếu aggregate được sinh bởi commit khác, hãy truyền đúng commit đó.
