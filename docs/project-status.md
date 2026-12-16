@@ -1,6 +1,6 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
-`main` là mốc tiếp quản hiện tại. Xem [bàn giao cập nhật 15/12/2026](HANDOFF.md) để biết bằng chứng và giới hạn. Các nhánh lịch sử chỉ dùng để truy vết.
+`main` là mốc tiếp quản hiện tại. Xem [bàn giao cập nhật 16/12/2026](HANDOFF.md) để biết bằng chứng và giới hạn. Các nhánh lịch sử chỉ dùng để truy vết.
 
 Đọc [bản tổng hợp kết quả hiện có](research-results-synthesis.md) trước; [audit theo 10 yêu cầu tiếp nhận](completion-audit.md) đối chiếu trạng thái và bằng chứng từng nhóm; tài liệu ghi rõ kết quả chính và phần chưa đủ điều kiện nghiệm thu.
 
