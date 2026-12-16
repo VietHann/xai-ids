@@ -1,0 +1,638 @@
+{
+  "dataset": "RoEduNet-SIMARGL2021",
+  "source_schema": "public-LABEL",
+  "model": "lgbm",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "seed_count": 5,
+  "input_rows": 379274,
+  "explained_alerts": {
+    "Normal": {
+      "mean": 2995.8,
+      "support": 344078
+    },
+    "Denial of Service": {
+      "mean": 34897,
+      "support": 34897
+    },
+    "Port Scanning": {
+      "mean": 297.8,
+      "support": 299
+    }
+  },
+  "metrics": {
+    "fpr": {
+      "mean": 0.008706746726033051,
+      "sd": 0.00022634226523356808
+    },
+    "fnr": {
+      "mean": 3.409478349812479e-05,
+      "sd": 2.377145205517887e-05
+    },
+    "f1": {
+      "mean": 0.9591623450859745,
+      "sd": 0.0010221152239602727
+    },
+    "roc_auc": {
+      "mean": 0.9999641802282293,
+      "sd": 1.623375698926206e-06
+    },
+    "average_precision": {
+      "mean": 0.9995930315849922,
+      "sd": 3.615256751353593e-05
+    }
+  },
+  "tree_shap_ms_per_alert": {
+    "mean": 1.0794385446182655,
+    "sd": 0.19456671923282917
+  },
+  "stage1_lime": {
+    "target": "P(Attack)",
+    "r2_mean_by_seed": {
+      "mean": 0.18373998442848127,
+      "sd": 0.09135887228994906
+    },
+    "r2_p50_by_seed": {
+      "mean": 0.21767750401454114,
+      "sd": 0.12220856092575458
+    },
+    "latency_ms_mean_by_seed": {
+      "mean": 19.24326464071961,
+      "sd": 1.4752374674907986
+    },
+    "latency_ms_p50_by_seed": {
+      "mean": 16.665686900159926,
+      "sd": 1.297815379872349
+    },
+    "lime_samples_per_alert": 500,
+    "background_rows": 512
+  },
+  "max_additivity_error": 6.306066779870889e-14,
+  "stage1_xai": [
+    "Tree-path-dependent TreeSHAP on binary Attack raw margin; LightGBM training cover",
+    "LIME probability surrogate for P(Attack)"
+  ],
+  "global_routed_alerts_by_true_class": {
+    "Normal": {
+      "routed_support": 2963,
+      "ranking": [
+        {
+          "feature": "TCP_WIN_MIN_OUT",
+          "mean_abs_shap": {
+            "mean": 1.5548809291168637,
+            "sd": 0.7527030111618896
+          },
+          "mean_signed_shap": {
+            "mean": 1.5169285351610213,
+            "sd": 0.7314273866536924
+          },
+          "rank_seed42": 1
+        },
+        {
+          "feature": "TCP_WIN_MAX_IN",
+          "mean_abs_shap": {
+            "mean": 1.7470128430843634,
+            "sd": 0.3265522105216613
+          },
+          "mean_signed_shap": {
+            "mean": 1.7207861697266573,
+            "sd": 0.3463961979454828
+          },
+          "rank_seed42": 2
+        },
+        {
+          "feature": "TCP_WIN_MIN_IN",
+          "mean_abs_shap": {
+            "mean": 1.5221430416190447,
+            "sd": 0.3430498279442798
+          },
+          "mean_signed_shap": {
+            "mean": -0.5216191115704958,
+            "sd": 0.21470339487064546
+          },
+          "rank_seed42": 3
+        },
+        {
+          "feature": "SRC_TOS",
+          "mean_abs_shap": {
+            "mean": 1.2694355134440367,
+            "sd": 0.11652336354318746
+          },
+          "mean_signed_shap": {
+            "mean": 1.2236614526039509,
+            "sd": 0.11069797994069867
+          },
+          "rank_seed42": 4
+        },
+        {
+          "feature": "TCP_WIN_MAX_OUT",
+          "mean_abs_shap": {
+            "mean": 1.1013086737750346,
+            "sd": 0.5776901509401592
+          },
+          "mean_signed_shap": {
+            "mean": 1.0396553817233145,
+            "sd": 0.5640914690916703
+          },
+          "rank_seed42": 5
+        },
+        {
+          "feature": "FLOW_DURATION_MILLISECONDS",
+          "mean_abs_shap": {
+            "mean": 0.7284414831890017,
+            "sd": 0.12397223250405494
+          },
+          "mean_signed_shap": {
+            "mean": 0.27580463086180185,
+            "sd": 0.048547685423891714
+          },
+          "rank_seed42": 6
+        },
+        {
+          "feature": "PROTOCOL_MAP_udp",
+          "mean_abs_shap": {
+            "mean": 0.645409621747919,
+            "sd": 0.04706257386209974
+          },
+          "mean_signed_shap": {
+            "mean": 0.6263016734655508,
+            "sd": 0.0503266106588503
+          },
+          "rank_seed42": 7
+        },
+        {
+          "feature": "TCP_FLAGS",
+          "mean_abs_shap": {
+            "mean": 0.4954618358796269,
+            "sd": 0.03269610885675017
+          },
+          "mean_signed_shap": {
+            "mean": 0.4205013883110876,
+            "sd": 0.05935980704299596
+          },
+          "rank_seed42": 8
+        },
+        {
+          "feature": "DST_TOS",
+          "mean_abs_shap": {
+            "mean": 0.4218293958886476,
+            "sd": 0.06954675097142331
+          },
+          "mean_signed_shap": {
+            "mean": 0.38677982635576263,
+            "sd": 0.05915642160152992
+          },
+          "rank_seed42": 9
+        },
+        {
+          "feature": "TCP_WIN_MSS_IN",
+          "mean_abs_shap": {
+            "mean": 0.25169119721171934,
+            "sd": 0.09753008027228607
+          },
+          "mean_signed_shap": {
+            "mean": 0.19847318031576275,
+            "sd": 0.14900675383324388
+          },
+          "rank_seed42": 10
+        },
+        {
+          "feature": "TCP_WIN_SCALE_IN",
+          "mean_abs_shap": {
+            "mean": 0.24889977039658376,
+            "sd": 0.10247812132127314
+          },
+          "mean_signed_shap": {
+            "mean": 0.23361838453296147,
+            "sd": 0.10125237457400169
+          },
+          "rank_seed42": 11
+        },
+        {
+          "feature": "TCP_WIN_SCALE_OUT",
+          "mean_abs_shap": {
+            "mean": 0.2506986426169902,
+            "sd": 0.056219711725396394
+          },
+          "mean_signed_shap": {
+            "mean": -0.22886343358291825,
+            "sd": 0.06272729360839166
+          },
+          "rank_seed42": 12
+        },
+        {
+          "feature": "PROTOCOL_MAP_icmp",
+          "mean_abs_shap": {
+            "mean": 0.11799249839760112,
+            "sd": 0.013577717850549452
+          },
+          "mean_signed_shap": {
+            "mean": 0.0637793816130942,
+            "sd": 0.03643264790175408
+          },
+          "rank_seed42": 13
+        },
+        {
+          "feature": "PROTOCOL_MAP_tcp",
+          "mean_abs_shap": {
+            "mean": 0.014457229048627347,
+            "sd": 0.011920447995014393
+          },
+          "mean_signed_shap": {
+            "mean": 0.012099454441260593,
+            "sd": 0.011784218344091118
+          },
+          "rank_seed42": 14
+        },
+        {
+          "feature": "PROTOCOL_MAP_gre",
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "rank_seed42": 15
+        }
+      ]
+    },
+    "Denial of Service": {
+      "routed_support": 34897,
+      "ranking": [
+        {
+          "feature": "TCP_WIN_MIN_IN",
+          "mean_abs_shap": {
+            "mean": 8.237451124837882,
+            "sd": 1.6363745706257649
+          },
+          "mean_signed_shap": {
+            "mean": 8.237451124837882,
+            "sd": 1.6363745706257649
+          },
+          "rank_seed42": 1
+        },
+        {
+          "feature": "TCP_WIN_MAX_IN",
+          "mean_abs_shap": {
+            "mean": 5.123998337232629,
+            "sd": 1.2890432915523695
+          },
+          "mean_signed_shap": {
+            "mean": 5.123998337232629,
+            "sd": 1.2890432915523695
+          },
+          "rank_seed42": 2
+        },
+        {
+          "feature": "TCP_WIN_MIN_OUT",
+          "mean_abs_shap": {
+            "mean": 2.5579952295206545,
+            "sd": 0.4931454774463004
+          },
+          "mean_signed_shap": {
+            "mean": 2.175310418692541,
+            "sd": 0.12819129679394345
+          },
+          "rank_seed42": 3
+        },
+        {
+          "feature": "TCP_WIN_MAX_OUT",
+          "mean_abs_shap": {
+            "mean": 2.428211160800845,
+            "sd": 0.27273438699066127
+          },
+          "mean_signed_shap": {
+            "mean": 2.428195516166699,
+            "sd": 0.27273414279053665
+          },
+          "rank_seed42": 4
+        },
+        {
+          "feature": "FLOW_DURATION_MILLISECONDS",
+          "mean_abs_shap": {
+            "mean": 1.114711610018352,
+            "sd": 0.15103649802100824
+          },
+          "mean_signed_shap": {
+            "mean": 0.520050138593431,
+            "sd": 0.08788437684310774
+          },
+          "rank_seed42": 5
+        },
+        {
+          "feature": "TCP_WIN_MSS_IN",
+          "mean_abs_shap": {
+            "mean": 0.6604038591388958,
+            "sd": 0.31586657569990684
+          },
+          "mean_signed_shap": {
+            "mean": 0.6526532349278151,
+            "sd": 0.32635960709872164
+          },
+          "rank_seed42": 6
+        },
+        {
+          "feature": "TCP_WIN_SCALE_OUT",
+          "mean_abs_shap": {
+            "mean": 0.33559455423299694,
+            "sd": 0.16467405369502008
+          },
+          "mean_signed_shap": {
+            "mean": 0.2505285720890279,
+            "sd": 0.17739872195656373
+          },
+          "rank_seed42": 7
+        },
+        {
+          "feature": "SRC_TOS",
+          "mean_abs_shap": {
+            "mean": 0.6013824145075963,
+            "sd": 0.12128365397783142
+          },
+          "mean_signed_shap": {
+            "mean": 0.6013824145075963,
+            "sd": 0.12128365397783142
+          },
+          "rank_seed42": 8
+        },
+        {
+          "feature": "DST_TOS",
+          "mean_abs_shap": {
+            "mean": 0.3480604778001654,
+            "sd": 0.08774437933793025
+          },
+          "mean_signed_shap": {
+            "mean": 0.3480604778001654,
+            "sd": 0.08774437933793025
+          },
+          "rank_seed42": 9
+        },
+        {
+          "feature": "TCP_FLAGS",
+          "mean_abs_shap": {
+            "mean": 0.22361744044895232,
+            "sd": 0.03726335783478293
+          },
+          "mean_signed_shap": {
+            "mean": 0.16452941865213896,
+            "sd": 0.029304933464933007
+          },
+          "rank_seed42": 10
+        },
+        {
+          "feature": "TCP_WIN_SCALE_IN",
+          "mean_abs_shap": {
+            "mean": 0.21262726076146019,
+            "sd": 0.07812681586285176
+          },
+          "mean_signed_shap": {
+            "mean": 0.21262726076146019,
+            "sd": 0.07812681586285176
+          },
+          "rank_seed42": 11
+        },
+        {
+          "feature": "PROTOCOL_MAP_udp",
+          "mean_abs_shap": {
+            "mean": 0.14434453618987647,
+            "sd": 0.08104882215784502
+          },
+          "mean_signed_shap": {
+            "mean": 0.14434436163248504,
+            "sd": 0.08104871008118761
+          },
+          "rank_seed42": 12
+        },
+        {
+          "feature": "PROTOCOL_MAP_icmp",
+          "mean_abs_shap": {
+            "mean": 0.0029308904952118375,
+            "sd": 0.0006709122015206852
+          },
+          "mean_signed_shap": {
+            "mean": -0.0014577299744458765,
+            "sd": 0.002306609888518666
+          },
+          "rank_seed42": 13
+        },
+        {
+          "feature": "PROTOCOL_MAP_tcp",
+          "mean_abs_shap": {
+            "mean": 0.002564958071006021,
+            "sd": 0.0014518155589762509
+          },
+          "mean_signed_shap": {
+            "mean": -0.002564958071006021,
+            "sd": 0.0014518155589762509
+          },
+          "rank_seed42": 14
+        },
+        {
+          "feature": "PROTOCOL_MAP_gre",
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "rank_seed42": 15
+        }
+      ]
+    },
+    "Port Scanning": {
+      "routed_support": 297,
+      "ranking": [
+        {
+          "feature": "TCP_WIN_MIN_IN",
+          "mean_abs_shap": {
+            "mean": 6.853938638466802,
+            "sd": 1.4079155886381658
+          },
+          "mean_signed_shap": {
+            "mean": 6.366160791648277,
+            "sd": 1.2664278045754573
+          },
+          "rank_seed42": 1
+        },
+        {
+          "feature": "TCP_WIN_MAX_IN",
+          "mean_abs_shap": {
+            "mean": 4.947273958401395,
+            "sd": 0.8957826183627325
+          },
+          "mean_signed_shap": {
+            "mean": 4.9435258266064155,
+            "sd": 0.8907410416060332
+          },
+          "rank_seed42": 2
+        },
+        {
+          "feature": "TCP_WIN_MSS_IN",
+          "mean_abs_shap": {
+            "mean": 1.1506187724056063,
+            "sd": 0.3533383005356746
+          },
+          "mean_signed_shap": {
+            "mean": 1.1444384913186054,
+            "sd": 0.3601106737947886
+          },
+          "rank_seed42": 3
+        },
+        {
+          "feature": "TCP_WIN_MAX_OUT",
+          "mean_abs_shap": {
+            "mean": 1.037332687645562,
+            "sd": 0.2534147515412585
+          },
+          "mean_signed_shap": {
+            "mean": 1.0154814910535575,
+            "sd": 0.24377116495583212
+          },
+          "rank_seed42": 4
+        },
+        {
+          "feature": "TCP_WIN_MIN_OUT",
+          "mean_abs_shap": {
+            "mean": 0.6253582601716919,
+            "sd": 0.2492462085639141
+          },
+          "mean_signed_shap": {
+            "mean": 0.39992276283835093,
+            "sd": 0.07283621008915019
+          },
+          "rank_seed42": 5
+        },
+        {
+          "feature": "TCP_WIN_SCALE_OUT",
+          "mean_abs_shap": {
+            "mean": 0.8940397084900638,
+            "sd": 0.05467854237945145
+          },
+          "mean_signed_shap": {
+            "mean": -0.6312323210747517,
+            "sd": 0.059527389093853675
+          },
+          "rank_seed42": 6
+        },
+        {
+          "feature": "FLOW_DURATION_MILLISECONDS",
+          "mean_abs_shap": {
+            "mean": 0.7907060000617885,
+            "sd": 0.07692080016267006
+          },
+          "mean_signed_shap": {
+            "mean": 0.11301499757836113,
+            "sd": 0.14465521260903014
+          },
+          "rank_seed42": 7
+        },
+        {
+          "feature": "SRC_TOS",
+          "mean_abs_shap": {
+            "mean": 0.8622047397801635,
+            "sd": 0.08086690872611271
+          },
+          "mean_signed_shap": {
+            "mean": 0.8622047397801635,
+            "sd": 0.08086690872611271
+          },
+          "rank_seed42": 8
+        },
+        {
+          "feature": "TCP_FLAGS",
+          "mean_abs_shap": {
+            "mean": 0.636089104661919,
+            "sd": 0.07392394226850103
+          },
+          "mean_signed_shap": {
+            "mean": 0.5709791584031125,
+            "sd": 0.08843775716099478
+          },
+          "rank_seed42": 9
+        },
+        {
+          "feature": "TCP_WIN_SCALE_IN",
+          "mean_abs_shap": {
+            "mean": 0.5463492066164867,
+            "sd": 0.1271681247702834
+          },
+          "mean_signed_shap": {
+            "mean": 0.5463492066164867,
+            "sd": 0.1271681247702834
+          },
+          "rank_seed42": 10
+        },
+        {
+          "feature": "DST_TOS",
+          "mean_abs_shap": {
+            "mean": 0.32720161047385293,
+            "sd": 0.0776847928422276
+          },
+          "mean_signed_shap": {
+            "mean": 0.30283820305883563,
+            "sd": 0.0693361728658721
+          },
+          "rank_seed42": 11
+        },
+        {
+          "feature": "PROTOCOL_MAP_udp",
+          "mean_abs_shap": {
+            "mean": 0.21096674430033313,
+            "sd": 0.025490920717876935
+          },
+          "mean_signed_shap": {
+            "mean": 0.20949324829719498,
+            "sd": 0.02499221226469309
+          },
+          "rank_seed42": 12
+        },
+        {
+          "feature": "PROTOCOL_MAP_icmp",
+          "mean_abs_shap": {
+            "mean": 0.026350032831032932,
+            "sd": 0.0036947122942527695
+          },
+          "mean_signed_shap": {
+            "mean": 0.01805448799913955,
+            "sd": 0.003532893685678642
+          },
+          "rank_seed42": 13
+        },
+        {
+          "feature": "PROTOCOL_MAP_tcp",
+          "mean_abs_shap": {
+            "mean": 0.0036744448816083924,
+            "sd": 0.002399786425898659
+          },
+          "mean_signed_shap": {
+            "mean": -0.0008780976532296022,
+            "sd": 0.0014918885160567282
+          },
+          "rank_seed42": 14
+        },
+        {
+          "feature": "PROTOCOL_MAP_gre",
+          "mean_abs_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "mean_signed_shap": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "rank_seed42": 15
+        }
+      ]
+    }
+  },
+  "manifest_sha256": "08e29921c11704f543d09b2af385ad0391952953ffc5c6c89cb5d0cae0e40ec3"
+}

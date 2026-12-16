@@ -1,0 +1,54 @@
+{
+  "dataset": "nsl-kdd",
+  "dataset_name": "NSL-KDD",
+  "model": "lgbm",
+  "source_schema": "official-prepared",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "max_fpr": 0.01,
+  "max_epochs": 30,
+  "patience": 5,
+  "batch_rows": 2048,
+  "top_k": 8,
+  "threads": 2,
+  "background_rows": 512,
+  "lime_samples": 500,
+  "input_sha256": {
+    "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed",
+    "X_train.pkl": "0aaa6273a1a55ed7b2cc554a90e572f2e2e60c5dc57bc978b845ce183758d144",
+    "Y_train.pkl": "34ae81f22cb9121c175dda2659b1200fab532089432c520d364c81dedd785d52",
+    "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+    "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+    "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+    "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd"
+  },
+  "e1_receipt_sha256": {
+    "42": "34466a674f272116ba8697f500888f504994a52d43b98fa7a8896e4ab50417b8",
+    "43": "a6adc50200bf6efb70a54e559346f4a58037e58b65715e7fb8e5dcfa0664763d",
+    "44": "d0f1ba79d1cac2aa64b6d592f8d1a3c22ffb6da15a799328be2607c57101f25f",
+    "45": "296c31fac53ed2702a183f66bf86d73c2792163fa37bd69db459349b00bb6f8f",
+    "46": "4ee61d2a68ead70ba9ae81e9d7f2b31567b4602707f101b5c15378a0d4334e0c"
+  },
+  "code_sha256": {
+    "e5_stage1_multiseed.py": "d70048b2dc6832216a8fd392a7222f3ce440e64293b2117e5b73bca2600e5efe",
+    "e5_stage1_lime.py": "efc7cbc54e032805e039c2329f09b82dcc3ccc5356252cba15bda6e3aa9ed953",
+    "e1_stage1_bench.py": "926e9a72732c5a4e470e2bf897444a5b0c60b562228c1f1d7dbe8950b0c46dfc",
+    "e5_explain_alerts.py": "b0eeaa5055d4b0957cb09fbb61453a7e73fe53fb894d61c966716404f901ac00",
+    "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c",
+    "e6_explanation_audit.py": "e45e9abd4ff1dd9cff43b7da284552dae93ef1adabd1271254b16f228da904ce",
+    "e6_stage1_real_neighbors.py": "c627ef89725c509951b0cde4814ba78503445edf33de58abd9e4367866fd8ed8"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "lime": "0.2.0.1"
+  }
+}

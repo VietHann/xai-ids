@@ -1,6 +1,6 @@
 # E5 đầy đủ trên NSL-KDD: năm seed
 
-**Trạng thái: hoàn tất 5/5 seed, 14/12/2026.** Phép census chạy trên toàn bộ 22.544 dòng `KDDTest+` cho từng bundle seed 42–46. Mỗi cảnh báo qua gate nhận TreeSHAP raw margin ở Stage 1, cùng TabNet masks và LIME cho lớp TabNet dự đoán ở Stage 2. Đây là coverage của receipt hiện hành; nó **chưa** có Stage 1 LIME toàn bộ alert. Bổ sung E6 Stage 1 LIME trước đây chỉ dùng mẫu anchor, không thay census E5. Mọi seed có manifest hiện hành xác thực bundle, mã, hash nguồn, shard và E1 receipt. Summary/checkpoint chi tiết nằm trong `.local/runs/`; repo chứa bảng số liệu tổng hợp tái sinh được bằng [JSON đa seed](results/e5-nsl-full-multiseed.json).
+**Trạng thái: hoàn tất 5/5 seed, 14/12/2026.** Phép census chạy trên toàn bộ 22.544 dòng `KDDTest+` cho từng bundle seed 42–46. Mỗi cảnh báo qua gate nhận TreeSHAP raw margin ở Stage 1, cùng TabNet masks và LIME cho lớp TabNet dự đoán ở Stage 2. Stage 1 LIME `P(Attack)` được chạy bổ sung sau đó trên cùng split; kết quả và receipt riêng nằm trong [census Stage 1 LIME ba nguồn](e5-stage1-lime-full-census.md). E6 Stage 1 LIME trước đây chỉ dùng mẫu anchor, là thí nghiệm khác. Mọi seed có manifest xác thực bundle, mã, hash nguồn, shard và E1 receipt. Summary/checkpoint chi tiết nằm trong `.local/runs/`; repo chứa bảng số liệu tổng hợp tái sinh được bằng [JSON đa seed](results/e5-nsl-full-multiseed.json).
 
 ## Cấu hình và kiểm chứng
 

@@ -1,0 +1,681 @@
+{
+  "dataset": "CICIDS-2017",
+  "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8",
+  "seeds": [
+    {
+      "seed": 42,
+      "input_rows": 277776,
+      "alerts": 25827,
+      "unexplained_alerts": 0,
+      "test_metrics": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251947,
+        "fp": 2640,
+        "fn": 2,
+        "tp": 23187,
+        "alerts": 25827,
+        "fpr": 0.010369736082360843,
+        "fnr": 8.62477899003838e-05,
+        "recall": 0.9999137522100996,
+        "precision": 0.8977813915669648,
+        "fpr_wilson_95_row_level": [
+          0.00998355256079609,
+          0.010770695426067723
+        ],
+        "f1": 0.9460992329035417,
+        "roc_auc": 0.9999834266883554,
+        "average_precision": 0.9998208648716183
+      },
+      "class_coverage": {
+        "BENIGN": {
+          "support": 254587,
+          "routed": 2640,
+          "missed": null,
+          "fnr": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "routed": 22018,
+          "missed": 1,
+          "fnr": 4.541532313002407e-05
+        },
+        "PortScan": {
+          "support": 671,
+          "routed": 671,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Brute Force": {
+          "support": 212,
+          "routed": 212,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Web Attack": {
+          "support": 41,
+          "routed": 40,
+          "missed": 1,
+          "fnr": 0.024390243902439025
+        },
+        "Bot": {
+          "support": 235,
+          "routed": 235,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Infiltration": {
+          "support": 11,
+          "routed": 11,
+          "missed": 0,
+          "fnr": 0.0
+        }
+      },
+      "tree_shap_additivity_error_max": 9.592326932761353e-14,
+      "tree_shap_ms_per_alert": 1.6522782531847395,
+      "stage1_lime": {
+        "target": "P(Attack)",
+        "background_rows": 512,
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 25827,
+          "mean": 0.11218735407863997,
+          "p50": 0.11554827975331927,
+          "p95": 0.15636580514267268
+        },
+        "latency_ms": {
+          "count": 25827,
+          "mean": 29.311490519068467,
+          "p50": 25.278567999976076,
+          "p95": 52.49673050007002
+        },
+        "r2_by_true_class": {
+          "BENIGN": {
+            "count": 2640,
+            "mean": 0.04865090273682268,
+            "p50": 0.043928381950085194,
+            "p95": 0.09295232598458253
+          },
+          "DoS/DDoS": {
+            "count": 22018,
+            "mean": 0.12123940901697731,
+            "p50": 0.1197020613139877,
+            "p95": 0.15835967275339038
+          },
+          "PortScan": {
+            "count": 671,
+            "mean": 0.0811558782660448,
+            "p50": 0.0799824929414652,
+            "p95": 0.11582249388647153
+          },
+          "Brute Force": {
+            "count": 212,
+            "mean": 0.09787573415461301,
+            "p50": 0.096839100051692,
+            "p95": 0.13530431300504972
+          },
+          "Web Attack": {
+            "count": 40,
+            "mean": 0.08264687332901385,
+            "p50": 0.08073258965226099,
+            "p95": 0.14539673507527864
+          },
+          "Bot": {
+            "count": 235,
+            "mean": 0.08627238872261306,
+            "p50": 0.08427493391090302,
+            "p95": 0.12540916173338976
+          },
+          "Infiltration": {
+            "count": 11,
+            "mean": 0.07181514434066666,
+            "p50": 0.07557508960752302,
+            "p95": 0.09798611386467626
+          }
+        }
+      },
+      "alerts_sha256": "1b9905d9dbc6d3f7c6f5aa2eb62a482e6022d5a75051624eb328c6d8e6dd4d14",
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+    },
+    {
+      "seed": 43,
+      "input_rows": 277776,
+      "alerts": 25881,
+      "unexplained_alerts": 0,
+      "test_metrics": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251894,
+        "fp": 2693,
+        "fn": 1,
+        "tp": 23188,
+        "alerts": 25881,
+        "fpr": 0.010577916390074906,
+        "fnr": 4.31238949501919e-05,
+        "recall": 0.9999568761050498,
+        "precision": 0.8959468335844828,
+        "fpr_wilson_95_row_level": [
+          0.010187841970296438,
+          0.010982760349632201
+        ],
+        "f1": 0.9450988383941308,
+        "roc_auc": 0.9999837810473299,
+        "average_precision": 0.9998240587891943
+      },
+      "class_coverage": {
+        "BENIGN": {
+          "support": 254587,
+          "routed": 2693,
+          "missed": null,
+          "fnr": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "routed": 22019,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "PortScan": {
+          "support": 671,
+          "routed": 671,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Brute Force": {
+          "support": 212,
+          "routed": 212,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Web Attack": {
+          "support": 41,
+          "routed": 40,
+          "missed": 1,
+          "fnr": 0.024390243902439025
+        },
+        "Bot": {
+          "support": 235,
+          "routed": 235,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Infiltration": {
+          "support": 11,
+          "routed": 11,
+          "missed": 0,
+          "fnr": 0.0
+        }
+      },
+      "tree_shap_additivity_error_max": 8.171241461241152e-14,
+      "tree_shap_ms_per_alert": 1.7956286172481237,
+      "stage1_lime": {
+        "target": "P(Attack)",
+        "background_rows": 512,
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 25881,
+          "mean": 0.10421108119235582,
+          "p50": 0.10697771127841604,
+          "p95": 0.14352319843497097
+        },
+        "latency_ms": {
+          "count": 25881,
+          "mean": 30.213427946641335,
+          "p50": 26.136892000067746,
+          "p95": 53.722214000117674
+        },
+        "r2_by_true_class": {
+          "BENIGN": {
+            "count": 2693,
+            "mean": 0.04487173049695547,
+            "p50": 0.0380868106325809,
+            "p95": 0.10150360942220203
+          },
+          "DoS/DDoS": {
+            "count": 22019,
+            "mean": 0.11196045683451862,
+            "p50": 0.11005486671292564,
+            "p95": 0.1453102499106769
+          },
+          "PortScan": {
+            "count": 671,
+            "mean": 0.09230617940677514,
+            "p50": 0.09372553298443309,
+            "p95": 0.12302617292149148
+          },
+          "Brute Force": {
+            "count": 212,
+            "mean": 0.10688927615857302,
+            "p50": 0.10743255701905058,
+            "p95": 0.14416140325618704
+          },
+          "Web Attack": {
+            "count": 40,
+            "mean": 0.08396553118117127,
+            "p50": 0.08235198731090237,
+            "p95": 0.1316895158838836
+          },
+          "Bot": {
+            "count": 235,
+            "mean": 0.09391473933956228,
+            "p50": 0.09429032771472223,
+            "p95": 0.1226161388690694
+          },
+          "Infiltration": {
+            "count": 11,
+            "mean": 0.08759683201699914,
+            "p50": 0.10385698518435993,
+            "p95": 0.11832198975171448
+          }
+        }
+      },
+      "alerts_sha256": "42a6a7efead2ba258a9bc6a2996b24c4224c68f22d888187c18a42be8a44c946",
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+    },
+    {
+      "seed": 44,
+      "input_rows": 277776,
+      "alerts": 25768,
+      "unexplained_alerts": 0,
+      "test_metrics": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252006,
+        "fp": 2581,
+        "fn": 2,
+        "tp": 23187,
+        "alerts": 25768,
+        "fpr": 0.010137988192641416,
+        "fnr": 8.62477899003838e-05,
+        "recall": 0.9999137522100996,
+        "precision": 0.8998370071406395,
+        "fpr_wilson_95_row_level": [
+          0.009756183700863185,
+          0.010534575500136013
+        ],
+        "f1": 0.9472394141797904,
+        "roc_auc": 0.9999827204265275,
+        "average_precision": 0.9998177480104816
+      },
+      "class_coverage": {
+        "BENIGN": {
+          "support": 254587,
+          "routed": 2581,
+          "missed": null,
+          "fnr": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "routed": 22018,
+          "missed": 1,
+          "fnr": 4.541532313002407e-05
+        },
+        "PortScan": {
+          "support": 671,
+          "routed": 671,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Brute Force": {
+          "support": 212,
+          "routed": 212,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Web Attack": {
+          "support": 41,
+          "routed": 40,
+          "missed": 1,
+          "fnr": 0.024390243902439025
+        },
+        "Bot": {
+          "support": 235,
+          "routed": 235,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Infiltration": {
+          "support": 11,
+          "routed": 11,
+          "missed": 0,
+          "fnr": 0.0
+        }
+      },
+      "tree_shap_additivity_error_max": 6.572520305780927e-14,
+      "tree_shap_ms_per_alert": 1.4680536735874181,
+      "stage1_lime": {
+        "target": "P(Attack)",
+        "background_rows": 512,
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 25768,
+          "mean": 0.14062360052385156,
+          "p50": 0.1454262355591895,
+          "p95": 0.19653608532690708
+        },
+        "latency_ms": {
+          "count": 25768,
+          "mean": 25.740098998990206,
+          "p50": 22.31208900002457,
+          "p95": 46.7049971500273
+        },
+        "r2_by_true_class": {
+          "BENIGN": {
+            "count": 2581,
+            "mean": 0.06397184160224736,
+            "p50": 0.059056855666712926,
+            "p95": 0.11903603090843617
+          },
+          "DoS/DDoS": {
+            "count": 22018,
+            "mean": 0.15258977326934983,
+            "p50": 0.15087896203013262,
+            "p95": 0.19912948080196793
+          },
+          "PortScan": {
+            "count": 671,
+            "mean": 0.06920643395488164,
+            "p50": 0.06600122045226375,
+            "p95": 0.11010110375512855
+          },
+          "Brute Force": {
+            "count": 212,
+            "mean": 0.13363686352419626,
+            "p50": 0.1311367314809319,
+            "p95": 0.17267870364796534
+          },
+          "Web Attack": {
+            "count": 40,
+            "mean": 0.11448291812367165,
+            "p50": 0.11024651341018954,
+            "p95": 0.15671756703253636
+          },
+          "Bot": {
+            "count": 235,
+            "mean": 0.07964768232833279,
+            "p50": 0.08045357601062275,
+            "p95": 0.11669097646892183
+          },
+          "Infiltration": {
+            "count": 11,
+            "mean": 0.06281208688196643,
+            "p50": 0.05186272824992477,
+            "p95": 0.09793559976378602
+          }
+        }
+      },
+      "alerts_sha256": "0d87c6d45629a4aa55766547cde0f448c34ef1312247dd8e54c39ff4f3b3386b",
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+    },
+    {
+      "seed": 45,
+      "input_rows": 277776,
+      "alerts": 25766,
+      "unexplained_alerts": 0,
+      "test_metrics": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 252007,
+        "fp": 2580,
+        "fn": 3,
+        "tp": 23186,
+        "alerts": 25766,
+        "fpr": 0.010134060262307188,
+        "fnr": 0.0001293716848505757,
+        "recall": 0.9998706283151494,
+        "precision": 0.8998680431576496,
+        "fpr_wilson_95_row_level": [
+          0.009752330433347957,
+          0.010530573025517945
+        ],
+        "f1": 0.9472372587069758,
+        "roc_auc": 0.9999829101407012,
+        "average_precision": 0.9998156942662522
+      },
+      "class_coverage": {
+        "BENIGN": {
+          "support": 254587,
+          "routed": 2580,
+          "missed": null,
+          "fnr": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "routed": 22018,
+          "missed": 1,
+          "fnr": 4.541532313002407e-05
+        },
+        "PortScan": {
+          "support": 671,
+          "routed": 671,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Brute Force": {
+          "support": 212,
+          "routed": 212,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Web Attack": {
+          "support": 41,
+          "routed": 39,
+          "missed": 2,
+          "fnr": 0.04878048780487805
+        },
+        "Bot": {
+          "support": 235,
+          "routed": 235,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Infiltration": {
+          "support": 11,
+          "routed": 11,
+          "missed": 0,
+          "fnr": 0.0
+        }
+      },
+      "tree_shap_additivity_error_max": 6.750155989720952e-14,
+      "tree_shap_ms_per_alert": 1.4440070706746373,
+      "stage1_lime": {
+        "target": "P(Attack)",
+        "background_rows": 512,
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 25766,
+          "mean": 0.14837256336479354,
+          "p50": 0.15408975875467323,
+          "p95": 0.20801655601261676
+        },
+        "latency_ms": {
+          "count": 25766,
+          "mean": 25.332745594001086,
+          "p50": 21.93444600015937,
+          "p95": 45.89970875019844
+        },
+        "r2_by_true_class": {
+          "BENIGN": {
+            "count": 2580,
+            "mean": 0.06665015240918538,
+            "p50": 0.06131089015153729,
+            "p95": 0.12445494083890986
+          },
+          "DoS/DDoS": {
+            "count": 22018,
+            "mean": 0.16146119870765174,
+            "p50": 0.15996760353436218,
+            "p95": 0.21070472292689243
+          },
+          "PortScan": {
+            "count": 671,
+            "mean": 0.06840865323524849,
+            "p50": 0.06548379933729132,
+            "p95": 0.11051077549890154
+          },
+          "Brute Force": {
+            "count": 212,
+            "mean": 0.12137049159370536,
+            "p50": 0.11924736868917907,
+            "p95": 0.15772972930668092
+          },
+          "Web Attack": {
+            "count": 39,
+            "mean": 0.12018962589040341,
+            "p50": 0.11548129345315405,
+            "p95": 0.1644288477720453
+          },
+          "Bot": {
+            "count": 235,
+            "mean": 0.08054469049718861,
+            "p50": 0.08018343053109689,
+            "p95": 0.120440128034448
+          },
+          "Infiltration": {
+            "count": 11,
+            "mean": 0.06447755283756867,
+            "p50": 0.06404648775354604,
+            "p95": 0.0922024202160796
+          }
+        }
+      },
+      "alerts_sha256": "7cf9acffbee459fbf6e4ac239dfaed5c4909dbf34379ecbb4de5ebbe5c383ee8",
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+    },
+    {
+      "seed": 46,
+      "input_rows": 277776,
+      "alerts": 25781,
+      "unexplained_alerts": 0,
+      "test_metrics": {
+        "n_normal": 254587,
+        "n_attack": 23189,
+        "tn": 251994,
+        "fp": 2593,
+        "fn": 1,
+        "tp": 23188,
+        "alerts": 25781,
+        "fpr": 0.010185123356652146,
+        "fnr": 4.31238949501919e-05,
+        "recall": 0.9999568761050498,
+        "precision": 0.8994220550017454,
+        "fpr_wilson_95_row_level": [
+          0.009802424070473773,
+          0.010582604036125008
+        ],
+        "f1": 0.9470287931386563,
+        "roc_auc": 0.9999841514134377,
+        "average_precision": 0.999827227134934
+      },
+      "class_coverage": {
+        "BENIGN": {
+          "support": 254587,
+          "routed": 2593,
+          "missed": null,
+          "fnr": null
+        },
+        "DoS/DDoS": {
+          "support": 22019,
+          "routed": 22019,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "PortScan": {
+          "support": 671,
+          "routed": 671,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Brute Force": {
+          "support": 212,
+          "routed": 212,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Web Attack": {
+          "support": 41,
+          "routed": 40,
+          "missed": 1,
+          "fnr": 0.024390243902439025
+        },
+        "Bot": {
+          "support": 235,
+          "routed": 235,
+          "missed": 0,
+          "fnr": 0.0
+        },
+        "Infiltration": {
+          "support": 11,
+          "routed": 11,
+          "missed": 0,
+          "fnr": 0.0
+        }
+      },
+      "tree_shap_additivity_error_max": 8.526512829121202e-14,
+      "tree_shap_ms_per_alert": 1.5454727820875713,
+      "stage1_lime": {
+        "target": "P(Attack)",
+        "background_rows": 512,
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 25781,
+          "mean": 0.08863744745539316,
+          "p50": 0.0923827334421875,
+          "p95": 0.11304686712868661
+        },
+        "latency_ms": {
+          "count": 25781,
+          "mean": 26.449770127652172,
+          "p50": 22.97248800005036,
+          "p95": 47.21285200002967
+        },
+        "r2_by_true_class": {
+          "BENIGN": {
+            "count": 2593,
+            "mean": 0.044165912107359144,
+            "p50": 0.03503541369504404,
+            "p95": 0.10618308711601628
+          },
+          "DoS/DDoS": {
+            "count": 22019,
+            "mean": 0.09321482486802488,
+            "p50": 0.09312271602741196,
+            "p95": 0.11203275272369681
+          },
+          "PortScan": {
+            "count": 671,
+            "mean": 0.09930581857306302,
+            "p50": 0.1016861311570385,
+            "p95": 0.11769954594870419
+          },
+          "Brute Force": {
+            "count": 212,
+            "mean": 0.11603311922162496,
+            "p50": 0.11820977914811254,
+            "p95": 0.1395807395598177
+          },
+          "Web Attack": {
+            "count": 40,
+            "mean": 0.08237803628063066,
+            "p50": 0.08874220836193764,
+            "p95": 0.11249509607323196
+          },
+          "Bot": {
+            "count": 235,
+            "mean": 0.09633452402059414,
+            "p50": 0.09776203965078245,
+            "p95": 0.11754111662763972
+          },
+          "Infiltration": {
+            "count": 11,
+            "mean": 0.08869398640854931,
+            "p50": 0.10086770252170485,
+            "p95": 0.11113109709092794
+          }
+        }
+      },
+      "alerts_sha256": "a7c0de3c5dfe4868f9761a445bc5246596e4db878995b6837777b2a061f8645b",
+      "manifest_sha256": "d28db28cd477cdd5e6a1281b9e63277251ef0e985719b2d132e792491a9fc6d8"
+    }
+  ]
+}

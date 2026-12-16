@@ -36,7 +36,7 @@ masks ~4,1 ms, LIME ~297 ms. Chỉ là số chạy thăm dò, không phải SLA.
 **79 test tự động đạt tại thời điểm prototype này.** Sau các bổ sung E5/E6,
 full suite sau census report đạt 252 passed ([receipt](results/test-suite-20261215-kernelshap.md));
 sau bổ sung runner Stage 1 LIME đạt **265 passed, 5 warnings**
-([receipt](results/test-suite-20261216-e5-stage1-lime-resume.md)). Đây là kiểm code, chưa có E5 full-alert Stage 1 LIME receipt.
+([receipt](results/test-suite-20261216-e5-stage1-lime-resume.md)). Đây là kiểm code. Census E5 Stage 1 LIME full-alert đã chạy sau đó trên năm seed cho NSL-KDD, CICIDS-2017 và SIMARGL2021 public-LABEL; xem [bảng kết quả và giới hạn](e5-stage1-lime-full-census.md).
 KernelSHAP TabNet sau đó đã được mở rộng thành full census 5 seed trên
 NSL/CICIDS ([báo cáo](e5-kernelshap-census.md)). Bước E6 vẫn cần đánh giá
 faithfulness bằng perturbation giữ cấu trúc flow và review SOC độc lập trước

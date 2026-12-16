@@ -9,4 +9,6 @@
 
 Tests cover grouped one-hot handling, probability-target parity, empty distributions, and seed-subset validation. The full seed list remains fixed in the run manifest while `--execute-seeds` runs selected seeds individually. Completed seed JSONL and summaries can be checked and reused after interruption; a partial run writes `progress.json` and does not publish an aggregate summary until every configured seed is complete.
 
-The five full-suite warnings are the existing SciPy sparse import deprecation, PyTorch TabNet best-weight/device notices, and pytest cache write warning in the read-only container. This receipt validates software only; no new full-alert E5 Stage 1 LIME census has completed yet.
+The five full-suite warnings are the existing SciPy sparse import deprecation, PyTorch TabNet best-weight/device notices, and pytest cache write warning in the read-only container. At the time of this software receipt, no new full-alert E5 Stage 1 LIME census had completed.
+
+**Follow-up, 2026-12-16:** The full census has since completed 15/15 dataset × seed runs on Colab. See [the research result, aggregate metrics, and data receipts](../e5-stage1-lime-full-census.md). This follow-up does not change the software test counts above.
