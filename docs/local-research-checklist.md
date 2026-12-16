@@ -1,6 +1,6 @@
 # Rà soát nghiệm thu XAI-IDS trên máy local
 
-Mốc kiểm tra tài liệu gốc 14/12/2026; trạng thái thực nghiệm được cập nhật 17/12/2026. Mã gốc gần nhất được rà là `a985ad2` của repo chính; receipt cho report E1–E6 đang được thêm sau mốc đó.
+Tài liệu bàn giao gốc được kiểm tra ngày 14/12/2026; checklist hiện được giữ cùng audit cập nhật đến 17/12/2026. Mốc code ban đầu lúc đối chiếu là `a985ad2`; audit hiện hành tiếp tục ở commit `f864377` và các receipt sau đó được dẫn trong [completion audit](completion-audit.md), [handoff](HANDOFF.md) và checklist nghiệm thu.
 Nguồn bàn giao là thư mục `X-IDS/` tại commit
 `52fd86f439347521724f0c74c802fbe034728667` của repo bàn giao. Năm tệp gốc
 được lưu nguyên byte tại `docs/handoff-original/` trên máy này. Repo bàn
