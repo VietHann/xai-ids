@@ -110,8 +110,10 @@ phần pilot này ban đầu chưa có KernelSHAP toàn test và ghi nhận **11
 đạt tại thời điểm chạy pilot**. Sau đó, full census 5 seed đã chạy cho cả
 NSL/CICIDS; xem [báo cáo census và artifacts có hash](e5-kernelshap-census.md).
 Test suite tại thời điểm census có 252 passed, 4 warnings ([receipt](results/test-suite-20261215-kernelshap.md));
-suite Core SIMARGL trước runner E5 có **261 passed**; suite mới nhất sau runner Stage 1 LIME đạt **265 passed, 5 warnings**
-([receipt](results/test-suite-20261216-e5-stage1-lime-resume.md)).
+suite Core SIMARGL trước runner E5 có **261 passed**; sau runner Stage 1 LIME đạt **265 passed, 5 warnings**
+([receipt lịch sử](results/test-suite-20261216-e5-stage1-lime-resume.md)).
+Suite đầy đủ mới nhất sau tích hợp CICIDS transfer report đạt **269 passed, 4 warnings**
+([receipt](results/test-suite-20261216-cross-source-report.md)).
 
 ```sh
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \
