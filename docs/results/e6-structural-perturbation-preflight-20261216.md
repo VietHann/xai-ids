@@ -19,6 +19,9 @@ attack family. It does not create perturbations or infer new model metrics.
   `Tuesday-WorkingHours.pcap` (10 GB), plus the existing 50,000-flow pilot
   capture. The other available artifacts are derived flow CSVs. They do not
   provide full capture coverage for all attack families and sessions.
+  A read-only search across the user home outside application/cache folders
+  found only those two `.pcap` files; no additional weekday captures were
+  available elsewhere on this machine.
 - UNB's [CICIDS2017 page](https://www.unb.ca/cic/datasets/ids-2017.html) lists
   the five weekday PCAP sizes and links to the official CICResearch download
   form. That form currently renders a server error and requires registration
