@@ -12,6 +12,7 @@ REPORT_FILES = (
     "HANDOFF.md",
     "final-research-report.md",
     "research-results-synthesis.md",
+    "p0-current-rerun.md",
     "acceptance-checklist.md",
     "local-research-checklist.md",
     "project-status.md",
@@ -37,6 +38,16 @@ REPORT_FILES = (
     "results/test-suite-20261216-trustlab-transfer.md",
     "results/test-suite-20261216-packet-testbed.md",
     "results/test-suite-20261216-e6-deletion.md",
+    "results/p0-current-v2/summary.csv",
+    "results/p0-current-v2/classes.csv",
+    "results/p0-current-v2/per-seed.csv",
+    "results/p0-current-v2/per-seed-classes.csv",
+    "results/p0-current-v2/confusion-matrices.csv",
+    "results/p0-current-v2/provenance.json",
+    "results/p0-current-v2/figures/macro-f1-test.png",
+    "results/p0-current-v2/figures/confusion-test-nsl-kdd.png",
+    "results/p0-current-v2/figures/confusion-test-cicids-2017.png",
+    "results/p0-current-v2/figures/confusion-test-simargl2021.png",
     "results/external-transfer-preflight-20261216.md",
     "trustlab-transfer-full.md",
     "cicids-trustlab-transfer-protocol.md",
@@ -95,10 +106,11 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
     readme = (
         "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-16\n\n"
         "Nội dung: report/ chứa handoff, báo cáo tổng hợp, checklist nghiệm thu, "
+        "báo cáo P0 đa lớp cùng bảng summary/per-seed/per-class/confusion/provenance, "
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        "292 passed, 4 warnings, 39.37 giây.\n\n"
+        "292 passed, 4 warnings, 39.49 giây.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "

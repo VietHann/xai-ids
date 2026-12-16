@@ -24,6 +24,8 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert "report_research.py tại mã 9acd94c" in readme
+        assert "report/p0-current-rerun.md" in bundle.namelist()
+        assert "report/results/p0-current-v2/per-seed-classes.csv" in bundle.namelist()
         assert bundle.testzip() is None
         for line in bundle.read("MANIFEST.sha256").decode().splitlines():
             expected, name = line.split("  ", 1)
