@@ -15,14 +15,12 @@ import time
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
-import shap
 import sklearn
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 
 SEEDS = (42, 43, 44, 45, 46)
 EXCLUDED_COLUMNS = {"Flow ID", "Src IP", "Src Port", "Dst IP", "Timestamp", "Label"}
-TIME_FEATURE_TOKENS = ("duration", "iat", "packets/s", "bytes/s", "active", "idle")
 PARAMS = {
     "n_estimators": 160, "learning_rate": 0.04, "num_leaves": 7,
     "max_depth": 3, "min_child_samples": 5, "verbosity": -1,
@@ -36,10 +34,6 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
-
-
-def array_sha256(array: np.ndarray) -> str:
-    return hashlib.sha256(np.ascontiguousarray(array, dtype="<f8").tobytes()).hexdigest()
 
 
 def read_json(path: Path) -> dict:
@@ -100,18 +94,6 @@ def select_threshold(y: np.ndarray, p: np.ndarray, budget: float = 0.01) -> dict
             "val_fpr": float(fpr[i]), "val_fnr": float(1 - tpr[i]), "budget": budget}
 
 
-def shap_values_probability(model, x_train: pd.DataFrame, x_test: pd.DataFrame):
-    explainer = shap.TreeExplainer(model, data=x_train,
-                                   feature_perturbation="interventional",
-                                   model_output="probability")
-    values = explainer.shap_values(x_test, check_additivity=True)
-    if isinstance(values, list):
-        values = values[-1]
-    values = np.asarray(values, dtype=np.float64)
-    expected = float(np.asarray(explainer.expected_value).reshape(-1)[-1])
-    return values, expected
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path,
@@ -140,10 +122,6 @@ def main() -> None:
     pert_x, pert_y, pert_join = assemble(root, labels, "perturbed", feature_columns)
     if not np.array_equal(np.unique(train_y), np.array([0, 1])):
         raise ValueError("Training split must include both classes")
-    benign_bg = train_x.loc[train_y == 0].sample(n=50, random_state=101)
-    attack_bg = train_x.loc[train_y == 1].sample(n=50, random_state=101)
-    background = pd.concat([benign_bg, attack_bg]).sort_index()
-
     # Every perturbation maps to a held-out attack anchor and keeps its generator label.
     test_by_id = {row["flow_id"]: int(row["sport"]) for _, row in test_join.iterrows()}
     test_ports = set(test_by_id.values())
@@ -174,25 +152,8 @@ def main() -> None:
         test_metrics = operating_point(test_y, test_p, selected["threshold"])
         variant_metrics = operating_point(pert_y, variants_p, selected["threshold"])
 
-        shap_start = time.perf_counter()
-        shap_matrix, expected = shap_values_probability(model, background, test_x)
-        shap_seconds = time.perf_counter() - shap_start
-        additivity = np.max(np.abs(expected + shap_matrix.sum(axis=1) - test_p))
-        mean_abs = np.mean(np.abs(shap_matrix[test_y == 1]), axis=0)
-        order = np.argsort(-mean_abs)
-        top = [{"feature": feature_columns[i], "mean_abs_shap": float(mean_abs[i]),
-                "rank": rank + 1,
-                "group": "temporal_rate" if any(token in feature_columns[i].lower()
-                                                   for token in TIME_FEATURE_TOKENS) else "other"}
-               for rank, i in enumerate(order[:10])]
-        temporal = np.array([any(token in name.lower() for token in TIME_FEATURE_TOKENS)
-                             for name in feature_columns])
-        total_abs = np.sum(np.abs(shap_matrix[test_y == 1]), axis=1)
-        temporal_share = np.divide(
-            np.sum(np.abs(shap_matrix[test_y == 1])[:, temporal], axis=1), total_abs,
-            out=np.zeros_like(total_abs), where=total_abs > 0)
-
-        # Pair observed feature scores with packet-generated, label-preserving variants.
+        # Pair generated-flow scores with label-preserving variants. This
+        # pipeline testbed is deliberately not an XAI sample set.
         test_score = dict(zip(test_join["flow_id"].astype(str), test_p.tolist()))
         test_idx = {str(fid): i for i, fid in enumerate(test_join["flow_id"].astype(str))}
         delta_by_variant = {}
@@ -204,7 +165,7 @@ def main() -> None:
             delta_by_variant.setdefault(variant_name, []).append(variant_score - original_score)
 
         run_results.append({
-            "seed": seed, "train_seconds": train_seconds, "tree_shap_seconds": shap_seconds,
+            "seed": seed, "train_seconds": train_seconds,
             "threshold": selected, "test": test_metrics,
             "test_roc_auc": float(roc_auc_score(test_y, test_p)),
             "test_average_precision": float(average_precision_score(test_y, test_p)),
@@ -214,8 +175,6 @@ def main() -> None:
                 "p05": float(np.quantile(values, 0.05)), "p50": float(np.quantile(values, 0.50)),
                 "p95": float(np.quantile(values, 0.95))}
                 for name, values in sorted(delta_by_variant.items())},
-            "attack_test_temporal_shap_share_mean": float(np.mean(temporal_share)),
-            "attack_test_top_features": top, "shap_additivity_max_abs": float(additivity),
             "prediction_range": {"test_min": float(test_p.min()), "test_max": float(test_p.max()),
                                  "perturbed_min": float(variants_p.min()), "perturbed_max": float(variants_p.max())},
         })
@@ -227,8 +186,8 @@ def main() -> None:
     except Exception:
         cuda_available, accelerator = False, "unknown"
     data = {
-        "protocol": "controlled_packet_testbed_e6_v1",
-        "scope_note": "Separate, generator-labeled DNS-like benign versus query-burst testbed. Not CICIDS-2017, not an E1 denominator, not a capture-independent deployment result.",
+        "protocol": "controlled_packet_pipeline_test_v2",
+        "scope_note": "Separate generator-labeled DNS-like benign versus query-burst pipeline test. Generated flows are not used as alert examples or for any XAI calculation. Not CICIDS-2017, not an E1 denominator, not a capture-independent deployment result.",
         "generation": {"seed": 42, "attack_definition": "at least 50 valid DNS queries in one UDP 5-tuple within 0.32 s; perturbations preserve this scenario label",
                        "benign_definition": "4-8 valid DNS query/response pairs per UDP 5-tuple at 0.25-0.45 s cadence",
                        "src_ip": "192.0.2.10", "dst_ip": "192.0.2.53", "traffic_sent": False,
@@ -245,20 +204,18 @@ def main() -> None:
                       "flow_label_join": "one-to-one by source port within each PCAP; no unmatched rows"},
         "model": {"name": "LightGBM binary", "seeds": list(SEEDS), "parameters": PARAMS,
                   "threshold_selection": "1% empirical validation FPR, same <= and >= conventions as Stage 1",
-                  "tree_shap_background": {"source": "training flows only", "count": len(background),
-                                           "sampling": "50 per class, random_state=101",
-                                           "sha256_float64_c_order": array_sha256(background.to_numpy())}},
+                  "xai": "not run on generated flows; explanatory models and metrics use real dataset anchors only"},
         "runtime": {"python": platform.python_version(), "numpy": np.__version__,
                     "pandas": pd.__version__, "scikit_learn": sklearn.__version__,
-                    "lightgbm": lgb.__version__, "shap": shap.__version__,
+                    "lightgbm": lgb.__version__,
                     "colab_cuda_available": cuda_available, "colab_gpu": accelerator,
-                    "model_execution": "LightGBM and TreeSHAP on Colab CPU",
+                    "model_execution": "LightGBM on Colab CPU; no XAI on generated flows",
                     "runner_sha256": os.environ.get("E6_RUNNER_SHA256")},
         "runs": run_results,
         "limitations": ["controlled generated testbed; two synthetic scenarios and one endpoint pair",
                         "small supports (20 per class); do not generalize to CICIDS/SIMARGL/production",
                         "packet operations have scenario-invariant labels by generator rule, not by an analyst adjudication",
-                        "TreeSHAP rankings and score shifts are local mechanistic diagnostics, not causal or SOC utility evidence"],
+                        "generated data are excluded from E1-E6 alert-explanation evidence and from XAI evaluation"],
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")

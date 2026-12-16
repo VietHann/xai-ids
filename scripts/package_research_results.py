@@ -108,7 +108,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "mơ hồ, 112.921 không có khóa và không dòng nào trùng đủ 77 feature; "
         "nghiên cứu độc lập ghi CSV CICIDS2017 gốc dùng extractor cũ không còn "
         "trong source công khai, nên không thể exact-reproduce từ PCAP bằng mã hiện có. "
-        "Đã thêm controlled PCAP testbench riêng: 260 flow rows tạo sẵn, 60 biến thể nhãn-giữ-nguyên, 5 seed; test hoàn hảo nhưng xác suất không đổi dưới các can thiệp, do đó chưa chứng minh faithfulness. E6 feature deletion mới chạy đủ 5 seed trên real test anchors ở ba nguồn Stage 1 và hai nguồn Stage 2; top-5 có score sensitivity cao hơn random replacement controls. Vì feature replacement có thể tạo hybrid flow, đây không chứng minh operational faithfulness hoặc quan hệ nhân quả. "
+        "Đã thêm controlled PCAP pipeline check riêng: 260 flow rows tạo sẵn, 60 biến thể nhãn-giữ-nguyên, 5 seed; classifier score không đổi. Runner không tính XAI trên flow tổng hợp; test chỉ kiểm pipeline, không phải faithfulness evidence. E6 feature deletion mới chạy đủ 5 seed trên real test anchors ở ba nguồn Stage 1 và hai nguồn Stage 2; top-5 có score sensitivity cao hơn random replacement controls. Vì feature replacement có thể tạo hybrid flow, đây không chứng minh operational faithfulness hoặc quan hệ nhân quả. "
         "Chưa coi partial join CICIDS gốc là flow mapping ground truth. Xem E6 PCAP pilot, controlled-testbench report và JSON aggregate trong report/. "
         "Đọc acceptance-checklist.md và data-provenance-and-holdout.md trước khi "
         "trích dẫn. CICIDS2017 improved→TRUST Lab đã chấm đủ 4.501.678 dòng "

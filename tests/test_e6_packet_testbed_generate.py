@@ -1,6 +1,15 @@
 import struct
+from pathlib import Path
 
 from scripts.e6_packet_testbed_generate import build_flows, write_capture
+
+
+def test_generated_packet_testbed_runner_does_not_run_xai_on_synthetic_flows():
+    runner = Path(__file__).resolve().parents[1] / "scripts" / "e6_packet_testbed_run.py"
+    source = runner.read_text(encoding="utf-8")
+    assert "import shap" not in source
+    assert "TreeExplainer" not in source
+    assert "shap_values" not in source
 
 
 def test_generator_emits_deterministic_splits_and_one_to_one_labels(tmp_path):

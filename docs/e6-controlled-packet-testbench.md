@@ -1,11 +1,13 @@
-# E6 supplement: controlled packet PCAP testbench
+# Supplement: controlled packet pipeline test
 
-**Status: completed, exploratory, and separate from the main E1–E6 denominator.**
-This small bench verifies that known packet sequences can be captured, passed
-through the pinned CICFlowMeter, assigned generator labels by an explicit
-one-to-one key, and evaluated after label-preserving packet changes. It does
-not replace CICIDS-2017 or SIMARGL results, and it does not close the remaining
-real-source E6 requirement.
+**Status: completed as a pipeline check; excluded from XAI evidence and the main
+E1–E6 denominator.** This small bench verifies that controlled packet
+sequences can be captured, passed through pinned CICFlowMeter, assigned
+generator labels by a one-to-one key, and scored after label-preserving packet
+changes. It does not use generated flows as alert examples or calculate
+explanations for them. Explanatory evidence comes from real dataset test
+anchors. This check does not replace CICIDS-2017 or SIMARGL results and does
+not close the remaining independent-capture limitation.
 
 ## Protocol
 
@@ -29,36 +31,29 @@ real-source E6 requirement.
   port, timestamp and the extractor label.
 - `scripts/e6_packet_testbed_run.py` trains fixed LightGBM binary models with
   seeds 42–46. It chooses a threshold from validation under the same 1% FPR
-  rule used in Stage 1. TreeSHAP uses 100 training flows as its fixed
-  background (50 per class); test rows are not used to fit models or select
-  the threshold.
+  rule used in Stage 1 and compares test scores with label-preserving variants.
+  It does not import or call an XAI method; no generated flow is explained.
 
 ## Results
 
 Across all five seeds, test ROC-AUC and average precision are **1.000**. Each
 model has **0/20 false positives and 0/20 false negatives** on the held-out
 test flows. The same validation-selected threshold classifies **60/60**
-label-preserving variants as Attack. This is a result on two simple generated
-scenarios and a single endpoint pair; it is not evidence of generalization to
-public network datasets.
+label-preserving variants as Attack. Test attack scores are saturated, so the
+variants have zero score change for all three interventions. This describes the
+deliberately separated generated scenarios only; it says nothing about feature
+attribution, faithfulness, operational traffic, or model quality on the research
+datasets.
 
-TreeSHAP ranks `Flow Duration` first on attack test rows, with mean absolute
-contribution 0.4853; the share of absolute attribution in the predefined
-temporal/rate feature group is 97.21%. The maximum probability-space additivity
-error is `4.37e-10`. Yet the model assigns every test attack and every packet
-variant the exact same probability, `0.9991807908`: mean absolute score change
-is **0.000000** for each of the three interventions. The model is saturated
-for these cases, so the experiment does **not** demonstrate that feature
-ranking predicts score change or establish explanation faithfulness. It
-documents that the controlled packet operations preserve the label and that
-the current small model is insensitive to them.
-
-The training/validation/test/perturbation CSVs, labels, and per-row predictions
-remain under ignored `.local/runs/e6-packet-testbed-20261216/`. The committed
-aggregate-only receipt is
+The generated training/validation/test/perturbation CSVs, labels, and per-row
+predictions remain under ignored `.local/runs/e6-packet-testbed-20261216/`.
+The current aggregate receipt contains no feature-attribution fields. The
+committed receipt is
 [`e6-packet-testbed-20261216.json`](results/e6-packet-testbed-20261216.json);
 PCAP and flow CSV hashes are recorded there. No generated PCAP, raw row table,
-or model bundle is included in Git or the delivery ZIP.
+or model bundle is included in Git or the delivery ZIP. The previous v1
+receipt included TreeSHAP results on generated flows; it is retained in Git
+history but is excluded from the current evidence and bundle.
 
 ## Reproduction and limits
 
@@ -76,11 +71,10 @@ flow CSVs and the label manifest for the Colab runner in
 runner hash, parameters, environment, support and metric receipts are in the
 JSON artifact.
 
-The experiment uses generated DNS-like flows, one endpoint pair, 20 held-out
-flows per class, and generator-defined labels. Its perfect classification is
-expected from the deliberately separated traffic scenarios and must not be
-compared with CICIDS/SIMARGL performance. The packet changes are limited to
-small cadence and volume variations. A broader, less separable scenario set
-and interventions that produce informative score variation are needed before
-this protocol can support an E6 faithfulness claim. SOC review remains
-optional under the handoff.
+The check uses generated DNS-like flows, one endpoint pair, 20 held-out flows
+per class, and generator-defined labels. Its classification result is expected
+from the deliberately separated scenarios and must not be compared with
+CICIDS/SIMARGL performance. The packet changes are limited to cadence and
+volume variations. The protocol is deliberately not used to evaluate XAI;
+real-source faithfulness still relies on the real-anchor E6 diagnostics and
+their stated limits. SOC review remains optional under the handoff.
