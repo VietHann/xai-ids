@@ -2,7 +2,7 @@
 
 - Command: `scripts/local.sh run python -m pytest -q -p no:cacheprovider`
 - Runtime: Docker `xai-ids:benchmark`, CPU; Python 3.12.16, NumPy 1.26.4, pandas 2.2.3, scikit-learn 1.5.2, LightGBM 4.7.0.
-- Result: **293 passed, 4 warnings, 36.81 seconds**.
+- Result: **293 passed, 4 warnings, 36.40 seconds**.
 - Tested source commit: `8c16308` (`Validate results bundle report provenance`).
 - The suite verifies TensorFlow seeding/determinism, archived E6 source fingerprints, generated-packet XAI exclusion, deterministic results packaging, and rejection of a stale report-source commit.
 - Additional TensorFlow runtime smoke on `xai-ids:benchmark` (TensorFlow 2.16.2): two 16-value `tf.random.uniform` calls after `set_seed(73)` were elementwise identical.

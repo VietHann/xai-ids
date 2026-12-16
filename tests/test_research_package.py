@@ -36,6 +36,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
+        assert "293 passed, 4 warnings" in readme
         assert "report/p0-current-rerun.md" in bundle.namelist()
         assert "report/results/p0-current-v2/per-seed-classes.csv" in bundle.namelist()
         assert bundle.testzip() is None
