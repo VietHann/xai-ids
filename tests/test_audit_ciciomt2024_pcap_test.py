@@ -9,7 +9,7 @@ import audit_ciciomt2024_pcap_test as audit  # noqa: E402
 
 
 def _test_root(tmp_path):
-    root = tmp_path / "WiFI_and_MQTT" / "attacks" / "pcap" / "test"
+    root = tmp_path / "WiFi_and_MQTT" / "attacks" / "pcap" / "test"
     root.mkdir(parents=True)
     names = (
         "Benign_test.pcap",
@@ -36,6 +36,14 @@ def test_inventory_hashes_only_test_capture_files_and_maps_capture_families(tmp_
     }
     assert all("sha256" in capture for capture in receipt["captures"])
     assert sum(capture["label"] == "Malicious" for capture in receipt["captures"]) == 5
+
+
+def test_inventory_rejects_symlinked_test_root(tmp_path):
+    root = _test_root(tmp_path)
+    link = tmp_path / "test-root-link"
+    link.symlink_to(root, target_is_directory=True)
+    with pytest.raises(ValueError, match="real directory"):
+        audit.inventory(link)
 
 
 def test_inventory_requires_official_test_partition(tmp_path):

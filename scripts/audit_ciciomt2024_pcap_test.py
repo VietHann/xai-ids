@@ -49,9 +49,10 @@ def _family(filename: str) -> str:
 
 
 def inventory(root: Path) -> dict:
-    root = Path(root).expanduser().resolve()
+    root = Path(root).expanduser()
     if root.is_symlink() or not root.is_dir():
         raise ValueError(f"PCAP test root must be a real directory: {root}")
+    root = root.resolve()
     if "test" not in {part.casefold() for part in root.parts}:
         raise ValueError("Input root must be inside the official test partition")
     if "train" in {part.casefold() for part in root.parts}:

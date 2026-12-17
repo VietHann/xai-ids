@@ -105,7 +105,7 @@ có thể chạy bằng:
 
 ```sh
 python3 scripts/audit_ciciomt2024_pcap_test.py \
-  --pcap-test-root .local/data/ciciomt2024/WiFI_and_MQTT/attacks/pcap/test \
+  --pcap-test-root .local/data/ciciomt2024/WiFi_and_MQTT/attacks/pcap/test \
   --out .local/runs/ciciomt2024-test-pcap-inventory.json
 ```
 
