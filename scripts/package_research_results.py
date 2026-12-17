@@ -159,6 +159,8 @@ SOURCE_FILES = (
     "scripts/score_cyberflow_stage1_transfer.py",
     "tests/test_cyberflow_cfm_join.py",
     "tests/test_cyberflow_stage1_transfer.py",
+    "scripts/audit_ciciomt2024_pcap_test.py",
+    "tests/test_audit_ciciomt2024_pcap_test.py",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 17, 0, 0, 0)

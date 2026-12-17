@@ -99,3 +99,18 @@ bị cắt về 128 byte; mirror đó không đáp ứng yêu cầu raw-data pro
 không được dùng. Cần archive test PCAP trực tiếp từ nguồn chính thức, kèm
 file list, sizes và SHA-256, trước khi chạy transfer. Dữ liệu chỉ được giữ
 trong `.local/data/ciciomt2024/`, không đưa vào Git hoặc ZIP bàn giao.
+
+Khi archive đã có, preflight hash-only (không trích feature hoặc score model)
+có thể chạy bằng:
+
+```sh
+python3 scripts/audit_ciciomt2024_pcap_test.py \
+  --pcap-test-root .local/data/ciciomt2024/WiFI_and_MQTT/attacks/pcap/test \
+  --out .local/runs/ciciomt2024-test-pcap-inventory.json
+```
+
+Script từ chối đường dẫn train, symlink, PCAP không hợp lệ hoặc không nhận diện,
+và inventory thiếu benign hay một trong năm nhóm tấn công. Nó gắn nhãn theo
+tên capture của nhà phát hành; đây là nhãn cấp capture, không phải adjudication
+packet-level. Sáu kiểm thử inventory dùng fixture để kiểm hành vi parser, không
+tạo hay báo kết quả nghiên cứu.
