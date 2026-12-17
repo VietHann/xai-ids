@@ -127,7 +127,7 @@ REPORT_FILES += (
     "results/e1-simargl2021-grouped-vector/runtimes/g4-repeat/seed42.log",
     *GROUPED_SIMARGL_RUN_FILES,
 )
-SOURCE_FILES = ("Framework/genis_cfm_join.py", "scripts/rebuild_e1_lgbm_checkpoints.py", "scripts/map_genis_e1_15.py", "scripts/score_genis_e1_15_transfer.py", "tests/test_genis_cfm_join.py")
+SOURCE_FILES = ("Framework/genis_cfm_join.py", "scripts/map_genis_e1_15.py", "scripts/score_genis_e1_15_transfer.py", "tests/test_genis_cfm_join.py")
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 17, 0, 0, 0)
 

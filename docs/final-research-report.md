@@ -98,3 +98,9 @@ Một phép transfer khám phá mới dùng hai GeNIS PCAPNG được xử lý b
 ## GeNIS multi-capture follow-up
 
 Năm PCAP bổ sung mở rộng transfer sang Brute Force SMB, SSH, FTP và DoS Slowloris. FNR mean ± SD qua năm seed là **100% ± 0%** trên SMB (10.000 flow), **94,179% ± 0,011%** trên SSH (capture riêng, 3.989 flow), **20,479% ± 26,886%** trên FTP (6.009 flow), **89,233% ± 0,033%** trên SSH trong capture SSH/FTP (4.092 flow), **94,128% ± 0,127%** trên Slowloris (29.095 flow), và **100% ± 0%** trên Dos-UDP (65.536 flow). FPR 0,110% dùng cùng 6.753 benign-background flow ở mỗi capture; các phép đo không độc lập ở phía benign và không được gộp. Đây là transfer khám phá sau preflight, không đổi mẫu số E1 và không đóng E6. Xem [báo cáo, giới hạn và per-seed receipts](genis-multicapture-transfer.md).
+
+## GeNIS với model Stage 1 lưu sẵn, đủ 15 feature E1
+
+Follow-up trên năm capture dùng các model CICIDS Core Stage 1 đã lưu thay vì dựng lại model. Hash model được đối chiếu với bundle; validation/test predictions replay bằng score arrays đã lưu với sai khác tối đa bằng 0. Threshold, best iteration và metrics nguồn từng seed khớp E1 receipt. Receipt E1 không lưu model SHA nên không kết luận đây là bitwise-identical với checkpoint E1 lịch sử.
+
+Dùng threshold E1 khóa, FNR mean ± SD là SMB **60,00% ± 54,77%** (10.000 flows), SSH **50,16% ± 0%** (3.989), capture SSH/FTP **0% ± 0%** (10.101), Slowloris **13,32% ± 1,30%** (29.095), UDP **0% ± 0%** (65.536). Benign FPR là **28,87% ± 14,78%** trên cùng 6.753 flow ở từng scenario; seed-level 45,06% (42–43) và 18,08% (44–46). Đây là transfer khám phá ngoài mẫu số E1/E6, không chứng nhận vận hành. Xem [báo cáo/protocol](genis-multicapture-transfer.md) và [JSON chứa per-seed model, bundle, score, join hashes](results/genis-e1-15-transfer-20261217.json).

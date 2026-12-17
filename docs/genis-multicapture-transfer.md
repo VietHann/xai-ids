@@ -87,15 +87,9 @@ full-row transfer metrics are unchanged.
 
 ## Follow-up với đủ 15 feature của checkpoint E1
 
-Phép này dùng cấu hình E1 CICIDS-2017 15 feature và năm LightGBM model seed
-42–46, tái dựng từ cùng train/validation inputs, seed và hàm train vì serialized
-checkpoint gốc không còn trong workspace. Cả năm model khớp threshold E1, best
-iteration, toàn bộ confusion counts và metrics validation/test trong receipt gốc
-(sai khác tối đa dưới dung sai số thực đã kiểm). Model tái dựng và receipt được
-kiểm SHA khi scoring. Đây là source-parity reconstruction, không phải xác nhận
-weights trùng bit với checkpoint gốc; hash giữa hai lần train đa luồng đã khác ở
-một số seed dù các metrics trên source trùng. Không fit hoặc chỉnh threshold trên GeNIS.
+Phép này dùng năm `model.joblib` Stage 1 đã lưu trong CICIDS Core bundles, không dựng model mới. Từng bundle khóa SHA model, validation/test score arrays và source data; replay inference trên đúng prepared rows khớp **từng giá trị score** trong arrays (max absolute difference 0). Với mỗi seed, feature width là 15; threshold và best iteration khớp E1 receipt, confusion counts cùng toàn bộ validation/test metrics khớp trong dung sai số thực. E1 receipt không lưu model hash để nối trực tiếp checkpoint E1 với Core bundle, nên kết luận đúng là **saved source models có E1 metric parity**; không khẳng định bitwise identity với checkpoint lịch sử. Không fit hay chỉnh threshold trên GeNIS.
 
+Audit đã thử dựng lại `n_jobs=1` để ổn định SHA, nhưng loại biến thể đó vì seed 43 đổi một benign validation decision (846 thành 847 FP). Transfer bên dưới dùng saved bundle models, không dùng bản dựng thử.
 Join dùng cùng strict tuple/window rule như phép 7 feature. Cùng support được giữ:
 benign 6.753 flow mỗi capture; attack support 10.000 SMB, 3.989 SSH, 10.101
 SSH/FTP, 29.095 Slowloris và 65.536 UDP. Các model nhận đủ 15 cột CICFlowMeter
@@ -116,12 +110,12 @@ seed 44–46. Vì vậy FNR thấp ở FTP/UDP đi kèm báo động giả lớn
 còn biến thiên mạnh giữa seed. Kết quả không chứng minh vận hành đạt yêu cầu.
 
 Đây là transfer bổ sung sau nghiệm thu E1, không đổi mẫu số, không phải
-preregistered confirmatory result. Model tái dựng khớp receipt E1
-trên source validation/test, nhưng sự khớp metric này không chứng minh checkpoint
-bitwise-identical và không khắc phục khác biệt
+preregistered confirmatory result. Saved source model khớp E1 receipt
+trên source validation/test, nhưng receipt E1 thiếu model hash để chứng minh
+bitwise identity và phép parity này không khắc phục khác biệt
 extractor/capture, việc chọn GeNIS sau preflight, hay khả năng lệch nhãn.
-[JSON per-seed với model, receipt, join và CSV hashes](results/genis-e1-15-transfer-20261217.json).
-Tái tạo model source-parity bằng `PYTHONPATH=Framework python scripts/rebuild_e1_lgbm_checkpoints.py` từ CICIDS prepared bundle và E1 receipts; script dừng nếu hash dữ liệu hoặc parity threshold/iteration/metrics không khớp. Tạo mapped CSV/receipt bằng `PYTHONPATH=Framework python scripts/map_genis_e1_15.py --prior-join-dir .local/runs/genis-multicapture-20261217/mapped --ground-truth .local/data/genis-preflight-20261217/info/0-info/genis-ground-truth.csv --benign-pcap .local/data/genis-preflight-20261217/captures/benign-background-activity.pcapng --benign-csv .local/runs/genis-preflight/cfm-output/benign-background.pcap_Flow.csv --cfm-output-dir .local/runs/genis-multicapture-20261217/cfm-output --extractor-jar .local/tools/CICFlowMeter/build/libs/CICFlowMeter-4.0.jar --native-library .local/tools/CICFlowMeter/jnetpcap/linux/jnetpcap-1.4.r1425/libjnetpcap.so --out-dir .local/runs/genis-multicapture-20261217/mapped-e1-15`, rồi scoring bằng Docker image `xai-ids:benchmark` với `PYTHONPATH=/work/Framework`.
+[JSON per-seed với model, Core bundle, score-manifest, E1 receipt, join và CSV hashes](results/genis-e1-15-transfer-20261217.json).
+Tạo mapped CSV/receipt bằng `PYTHONPATH=Framework python scripts/map_genis_e1_15.py --prior-join-dir .local/runs/genis-multicapture-20261217/mapped --ground-truth .local/data/genis-preflight-20261217/info/0-info/genis-ground-truth.csv --benign-pcap .local/data/genis-preflight-20261217/captures/benign-background-activity.pcapng --benign-csv .local/runs/genis-preflight/cfm-output/benign-background.pcap_Flow.csv --cfm-output-dir .local/runs/genis-multicapture-20261217/cfm-output --extractor-jar .local/tools/CICFlowMeter/build/libs/CICFlowMeter-4.0.jar --native-library .local/tools/CICFlowMeter/jnetpcap/linux/jnetpcap-1.4.r1425/libjnetpcap.so --out-dir .local/runs/genis-multicapture-20261217/mapped-e1-15`, rồi scoring bằng Docker image `xai-ids:benchmark` với `PYTHONPATH=/work/Framework`.
 
 Mapping hỗ trợ 15 feature qua `--e1-15-features` trong
 [`genis_cfm_join.py`](../Framework/genis_cfm_join.py); scoring script là

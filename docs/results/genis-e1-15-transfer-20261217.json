@@ -16,8 +16,6 @@
     "Packet Length Mean",
     "Max Packet Length"
   ],
-  "original_serialized_E1_checkpoints_available": false,
-  "reconstruction_limit": "The original serialized E1 model files were absent. These rebuilt models match each E1 receipt threshold, best iteration, and all validation/test metrics, but are source-parity reconstructions, not bitwise-verified copies of the original checkpoints; repeated multithreaded rebuilds changed serialized hashes for some seeds.",
   "runs": [
     {
       "capture_id": "attack-bruteforce-smb",
@@ -27,21 +25,26 @@
       "per_seed": [
         {
           "average_precision": 0.7665991880287305,
+          "best_iteration": 256,
           "fn": 9999,
           "fnr": 0.9999,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.09993830600433284,
-          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
-          "per_detail": {
+          "inference_seconds": 0.12469683800009079,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "n_attack": 10000,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-smb": {
-              "fn": 9999,
+              "false_negative": 9999,
               "fnr": 0.9999,
+              "label": "Malicious",
               "support": 10000
             }
           },
@@ -49,28 +52,35 @@
           "recall": 0.0001,
           "roc_auc": 0.5494095809269954,
           "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
           "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
           "threshold": 0.0017242140531065443,
           "tn": 3710,
           "tp": 1
         },
         {
           "average_precision": 0.766596004060978,
+          "best_iteration": 293,
           "fn": 9999,
           "fnr": 0.9999,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.08833802000299329,
-          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
-          "per_detail": {
+          "inference_seconds": 0.07183699500455987,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "n_attack": 10000,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-smb": {
-              "fn": 9999,
+              "false_negative": 9999,
               "fnr": 0.9999,
+              "label": "Malicious",
               "support": 10000
             }
           },
@@ -78,28 +88,35 @@
           "recall": 0.0001,
           "roc_auc": 0.5493741152080557,
           "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
           "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
           "threshold": 0.0011864844013057129,
           "tn": 3710,
           "tp": 1
         },
         {
           "average_precision": 0.8910081796200536,
+          "best_iteration": 257,
           "fn": 0,
           "fnr": 0.0,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.07310234300530283,
-          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
-          "per_detail": {
+          "inference_seconds": 0.06721729199489346,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "n_attack": 10000,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-smb": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 10000
             }
           },
@@ -107,28 +124,35 @@
           "recall": 1.0,
           "roc_auc": 0.8191920479786761,
           "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
           "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
           "threshold": 0.0018825626839917753,
           "tn": 5532,
           "tp": 10000
         },
         {
           "average_precision": 0.8910169376982924,
+          "best_iteration": 251,
           "fn": 1,
           "fnr": 0.0001,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.06702839100034907,
-          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
-          "per_detail": {
+          "inference_seconds": 0.05756070799543522,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "n_attack": 10000,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-smb": {
-              "fn": 1,
+              "false_negative": 1,
               "fnr": 0.0001,
+              "label": "Malicious",
               "support": 10000
             }
           },
@@ -136,28 +160,35 @@
           "recall": 0.9999,
           "roc_auc": 0.8191793721309049,
           "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
           "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
           "threshold": 0.0017993830970112104,
           "tn": 5532,
           "tp": 9999
         },
         {
           "average_precision": 0.7549079754169811,
+          "best_iteration": 283,
           "fn": 10000,
           "fnr": 1.0,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.09099921500455821,
-          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
-          "per_detail": {
+          "inference_seconds": 0.06321791500522522,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "n_attack": 10000,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-smb": {
-              "fn": 10000,
+              "false_negative": 10000,
               "fnr": 1.0,
+              "label": "Malicious",
               "support": 10000
             }
           },
@@ -165,7 +196,9 @@
           "recall": 0.0,
           "roc_auc": 0.51962108692433,
           "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
           "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
           "threshold": 0.0013771249236897796,
           "tn": 5532,
           "tp": 0
@@ -210,21 +243,26 @@
       "per_seed": [
         {
           "average_precision": 0.7398088367133017,
+          "best_iteration": 256,
           "fn": 2001,
           "fnr": 0.5016294810729506,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.0499560489988653,
-          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
-          "per_detail": {
+          "inference_seconds": 0.04215115200349828,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "n_attack": 3989,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ssh": {
-              "fn": 2001,
+              "false_negative": 2001,
               "fnr": 0.5016294810729506,
+              "label": "Malicious",
               "support": 3989
             }
           },
@@ -232,28 +270,35 @@
           "recall": 0.49837051892704937,
           "roc_auc": 0.7495795579113107,
           "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
           "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
           "threshold": 0.0017242140531065443,
           "tn": 3710,
           "tp": 1988
         },
         {
           "average_precision": 0.5315542820330139,
+          "best_iteration": 293,
           "fn": 2001,
           "fnr": 0.5016294810729506,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.0525349629970151,
-          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
-          "per_detail": {
+          "inference_seconds": 0.0574386250009411,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "n_attack": 3989,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ssh": {
-              "fn": 2001,
+              "false_negative": 2001,
               "fnr": 0.5016294810729506,
+              "label": "Malicious",
               "support": 3989
             }
           },
@@ -261,28 +306,35 @@
           "recall": 0.49837051892704937,
           "roc_auc": 0.6116457456287033,
           "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
           "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
           "threshold": 0.0011864844013057129,
           "tn": 3710,
           "tp": 1988
         },
         {
           "average_precision": 0.8399282307829754,
+          "best_iteration": 257,
           "fn": 2001,
           "fnr": 0.5016294810729506,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.04551236199768027,
-          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
-          "per_detail": {
+          "inference_seconds": 0.04450300500320736,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "n_attack": 3989,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ssh": {
-              "fn": 2001,
+              "false_negative": 2001,
               "fnr": 0.5016294810729506,
+              "label": "Malicious",
               "support": 3989
             }
           },
@@ -290,28 +342,35 @@
           "recall": 0.49837051892704937,
           "roc_auc": 0.8845596306472444,
           "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
           "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
           "threshold": 0.0018825626839917753,
           "tn": 5532,
           "tp": 1988
         },
         {
           "average_precision": 0.663603478786509,
+          "best_iteration": 251,
           "fn": 2001,
           "fnr": 0.5016294810729506,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.04226438199839322,
-          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
-          "per_detail": {
+          "inference_seconds": 0.04708766200201353,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "n_attack": 3989,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ssh": {
-              "fn": 2001,
+              "false_negative": 2001,
               "fnr": 0.5016294810729506,
+              "label": "Malicious",
               "support": 3989
             }
           },
@@ -319,28 +378,35 @@
           "recall": 0.49837051892704937,
           "roc_auc": 0.8048211732271149,
           "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
           "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
           "threshold": 0.0017993830970112104,
           "tn": 5532,
           "tp": 1988
         },
         {
           "average_precision": 0.7407955383752483,
+          "best_iteration": 283,
           "fn": 2001,
           "fnr": 0.5016294810729506,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.05670036999799777,
-          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
-          "per_detail": {
+          "inference_seconds": 0.04823312100052135,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "n_attack": 3989,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ssh": {
-              "fn": 2001,
+              "false_negative": 2001,
               "fnr": 0.5016294810729506,
+              "label": "Malicious",
               "support": 3989
             }
           },
@@ -348,7 +414,9 @@
           "recall": 0.49837051892704937,
           "roc_auc": 0.7474261831468494,
           "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
           "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
           "threshold": 0.0013771249236897796,
           "tn": 5532,
           "tp": 1988
@@ -393,26 +461,32 @@
       "per_seed": [
         {
           "average_precision": 0.9997468521117907,
+          "best_iteration": 256,
           "fn": 0,
           "fnr": 0.0,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.07613809100439539,
-          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
-          "per_detail": {
+          "inference_seconds": 0.07865398799913237,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "n_attack": 10101,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ftp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 6009
             },
             "bruteforce-ssh": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 4092
             }
           },
@@ -420,33 +494,41 @@
           "recall": 1.0,
           "roc_auc": 0.9996189529730178,
           "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
           "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
           "threshold": 0.0017242140531065443,
           "tn": 3710,
           "tp": 10101
         },
         {
           "average_precision": 0.9994668554407882,
+          "best_iteration": 293,
           "fn": 0,
           "fnr": 0.0,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.084981787003926,
-          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
-          "per_detail": {
+          "inference_seconds": 0.10763060900353594,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "n_attack": 10101,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ftp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 6009
             },
             "bruteforce-ssh": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 4092
             }
           },
@@ -454,33 +536,41 @@
           "recall": 1.0,
           "roc_auc": 0.9992044514478988,
           "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
           "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
           "threshold": 0.0011864844013057129,
           "tn": 3710,
           "tp": 10101
         },
         {
           "average_precision": 0.9999896288117506,
+          "best_iteration": 257,
           "fn": 0,
           "fnr": 0.0,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.15659030900133075,
-          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
-          "per_detail": {
+          "inference_seconds": 0.07361295899318065,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "n_attack": 10101,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ftp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 6009
             },
             "bruteforce-ssh": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 4092
             }
           },
@@ -488,33 +578,41 @@
           "recall": 1.0,
           "roc_auc": 0.9999826716841377,
           "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
           "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
           "threshold": 0.0018825626839917753,
           "tn": 5532,
           "tp": 10101
         },
         {
           "average_precision": 0.9998708341250191,
+          "best_iteration": 251,
           "fn": 0,
           "fnr": 0.0,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.0582452890012064,
-          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
-          "per_detail": {
+          "inference_seconds": 0.06586797099589603,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "n_attack": 10101,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ftp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 6009
             },
             "bruteforce-ssh": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 4092
             }
           },
@@ -522,33 +620,41 @@
           "recall": 1.0,
           "roc_auc": 0.9997836745948697,
           "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
           "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
           "threshold": 0.0017993830970112104,
           "tn": 5532,
           "tp": 10101
         },
         {
           "average_precision": 0.9999890056725896,
+          "best_iteration": 283,
           "fn": 0,
           "fnr": 0.0,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.07940040000539739,
-          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
-          "per_detail": {
+          "inference_seconds": 0.0762423550040694,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "n_attack": 10101,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "bruteforce-ftp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 6009
             },
             "bruteforce-ssh": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 4092
             }
           },
@@ -556,7 +662,9 @@
           "recall": 1.0,
           "roc_auc": 0.9999833900322572,
           "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
           "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
           "threshold": 0.0013771249236897796,
           "tn": 5532,
           "tp": 10101
@@ -601,21 +709,26 @@
       "per_seed": [
         {
           "average_precision": 0.9808546198727036,
+          "best_iteration": 256,
           "fn": 3261,
           "fnr": 0.11208111359340092,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.15275220399780665,
-          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
-          "per_detail": {
+          "inference_seconds": 0.1629106359978323,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "n_attack": 29095,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "dos-slowloris": {
-              "fn": 3261,
+              "false_negative": 3261,
               "fnr": 0.11208111359340092,
+              "label": "Malicious",
               "support": 29095
             }
           },
@@ -623,28 +736,35 @@
           "recall": 0.8879188864065991,
           "roc_auc": 0.9097844046933676,
           "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
           "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
           "threshold": 0.0017242140531065443,
           "tn": 3710,
           "tp": 25834
         },
         {
           "average_precision": 0.9247681999421349,
+          "best_iteration": 293,
           "fn": 4185,
           "fnr": 0.14383914761986596,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.21029324900155189,
-          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
-          "per_detail": {
+          "inference_seconds": 0.21628092900209595,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "n_attack": 29095,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "dos-slowloris": {
-              "fn": 4185,
+              "false_negative": 4185,
               "fnr": 0.14383914761986596,
+              "label": "Malicious",
               "support": 29095
             }
           },
@@ -652,28 +772,35 @@
           "recall": 0.8561608523801341,
           "roc_auc": 0.7212041814135066,
           "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
           "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
           "threshold": 0.0011864844013057129,
           "tn": 3710,
           "tp": 24910
         },
         {
           "average_precision": 0.9570301509959007,
+          "best_iteration": 257,
           "fn": 3941,
           "fnr": 0.1354528269462107,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.41215019000082975,
-          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
-          "per_detail": {
+          "inference_seconds": 0.7198723690016777,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "n_attack": 29095,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "dos-slowloris": {
-              "fn": 3941,
+              "false_negative": 3941,
               "fnr": 0.1354528269462107,
+              "label": "Malicious",
               "support": 29095
             }
           },
@@ -681,28 +808,35 @@
           "recall": 0.8645471730537894,
           "roc_auc": 0.842118183546106,
           "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
           "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
           "threshold": 0.0018825626839917753,
           "tn": 5532,
           "tp": 25154
         },
         {
           "average_precision": 0.9837257055475253,
+          "best_iteration": 251,
           "fn": 3823,
           "fnr": 0.13139714727616428,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.21609777100093197,
-          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
-          "per_detail": {
+          "inference_seconds": 0.48964321600215044,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "n_attack": 29095,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "dos-slowloris": {
-              "fn": 3823,
+              "false_negative": 3823,
               "fnr": 0.13139714727616428,
+              "label": "Malicious",
               "support": 29095
             }
           },
@@ -710,28 +844,35 @@
           "recall": 0.8686028527238357,
           "roc_auc": 0.9273679386911147,
           "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
           "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
           "threshold": 0.0017993830970112104,
           "tn": 5532,
           "tp": 25272
         },
         {
           "average_precision": 0.984666397856016,
+          "best_iteration": 283,
           "fn": 4174,
           "fnr": 0.14346107578621756,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.24214261500310386,
-          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
-          "per_detail": {
+          "inference_seconds": 0.311138707002101,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "n_attack": 29095,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "dos-slowloris": {
-              "fn": 4174,
+              "false_negative": 4174,
               "fnr": 0.14346107578621756,
+              "label": "Malicious",
               "support": 29095
             }
           },
@@ -739,7 +880,9 @@
           "recall": 0.8565389242137824,
           "roc_auc": 0.9264611831516354,
           "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
           "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
           "threshold": 0.0013771249236897796,
           "tn": 5532,
           "tp": 24921
@@ -784,21 +927,26 @@
       "per_seed": [
         {
           "average_precision": 0.9998779445868424,
+          "best_iteration": 256,
           "fn": 0,
           "fnr": 0.0,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.3147870159955346,
-          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
-          "per_detail": {
+          "inference_seconds": 0.27632318000542,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "n_attack": 65536,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "dos-udp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 65536
             }
           },
@@ -806,28 +954,35 @@
           "recall": 1.0,
           "roc_auc": 0.9988153413297793,
           "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
           "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
           "threshold": 0.0017242140531065443,
           "tn": 3710,
           "tp": 65536
         },
         {
           "average_precision": 1.0,
+          "best_iteration": 293,
           "fn": 0,
           "fnr": 0.0,
           "fp": 3043,
           "fpr": 0.45061454168517695,
-          "inference_seconds": 0.3680876599973999,
-          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
-          "per_detail": {
+          "inference_seconds": 0.5771101799982716,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "n_attack": 65536,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 3710,
-              "fnr": 0.549385458314823,
+              "false_positive": 3043,
+              "fpr": 0.45061454168517695,
+              "label": "Benign",
               "support": 6753
             },
             "dos-udp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 65536
             }
           },
@@ -835,28 +990,35 @@
           "recall": 1.0,
           "roc_auc": 0.9999999999999999,
           "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
           "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
           "threshold": 0.0011864844013057129,
           "tn": 3710,
           "tp": 65536
         },
         {
           "average_precision": 1.0,
+          "best_iteration": 257,
           "fn": 0,
           "fnr": 0.0,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.32363306100160116,
-          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
-          "per_detail": {
+          "inference_seconds": 0.40249985700211255,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "n_attack": 65536,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "dos-udp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 65536
             }
           },
@@ -864,28 +1026,35 @@
           "recall": 1.0,
           "roc_auc": 1.0,
           "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
           "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
           "threshold": 0.0018825626839917753,
           "tn": 5532,
           "tp": 65536
         },
         {
           "average_precision": 0.9998779445868424,
+          "best_iteration": 251,
           "fn": 0,
           "fnr": 0.0,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.3014267749967985,
-          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
-          "per_detail": {
+          "inference_seconds": 0.34683191499789245,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "n_attack": 65536,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "dos-udp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 65536
             }
           },
@@ -893,28 +1062,35 @@
           "recall": 1.0,
           "roc_auc": 0.9988153413297793,
           "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
           "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
           "threshold": 0.0017993830970112104,
           "tn": 5532,
           "tp": 65536
         },
         {
           "average_precision": 1.0,
+          "best_iteration": 283,
           "fn": 0,
           "fnr": 0.0,
           "fp": 1221,
           "fpr": 0.1808085295424256,
-          "inference_seconds": 0.3910829689993989,
-          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
-          "per_detail": {
+          "inference_seconds": 0.3247780669989879,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "n_attack": 65536,
+          "n_benign": 6753,
+          "per_detail_label": {
             "Benign": {
-              "fn": 5532,
-              "fnr": 0.8191914704575745,
+              "false_positive": 1221,
+              "fpr": 0.1808085295424256,
+              "label": "Benign",
               "support": 6753
             },
             "dos-udp": {
-              "fn": 0,
+              "false_negative": 0,
               "fnr": 0.0,
+              "label": "Malicious",
               "support": 65536
             }
           },
@@ -922,7 +1098,9 @@
           "recall": 1.0,
           "roc_auc": 1.0,
           "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
           "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
           "threshold": 0.0013771249236897796,
           "tn": 5532,
           "tp": 65536
@@ -960,10 +1138,57 @@
       }
     }
   ],
-  "schema_version": 1,
-  "scope": "Source-parity reconstruction of CICIDS-2017 E1 15-feature LightGBM binary models; excluded from E1 denominator. Thresholds taken from original E1 validation receipts; no GeNIS fitting or threshold tuning.",
+  "schema_version": 2,
+  "scope": "Saved CICIDS Core Stage 1 LightGBM artifacts with verified 15-feature inputs and exact score-array replay; each seed's source threshold, best_iteration, and validation/test metrics match its E1 receipt. Excluded from E1 denominator; no GeNIS fitting or threshold tuning.",
+  "source_artifact_origin": "Saved Stage 1 binary models inside the hash-verified CICIDS Core two-stage experiment bundles; model predictions replay exactly from their stored validation/test score arrays. E1 receipts do not contain model hashes, so bitwise identity with the historical E1 checkpoints cannot be asserted. These are saved source models whose E1 thresholds, best_iteration, and validation/test metrics were verified.",
   "source_dataset": "CICIDS-2017",
-  "source_models_reconstructed_from_exact_E1_training_inputs_and_verified_for_threshold_best_iteration_and_all_validation_test_metrics": true,
+  "source_models": [
+    {
+      "best_iteration": 256,
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "seed": 42,
+      "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "source_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+      "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+      "threshold": 0.0017242140531065443
+    },
+    {
+      "best_iteration": 293,
+      "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "seed": 43,
+      "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+      "source_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+      "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+      "threshold": 0.0011864844013057129
+    },
+    {
+      "best_iteration": 257,
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "seed": 44,
+      "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+      "source_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+      "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+      "threshold": 0.0018825626839917753
+    },
+    {
+      "best_iteration": 251,
+      "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "seed": 45,
+      "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+      "source_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+      "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+      "threshold": 0.0017993830970112104
+    },
+    {
+      "best_iteration": 283,
+      "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "seed": 46,
+      "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+      "source_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+      "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+      "threshold": 0.0013771249236897796
+    }
+  ],
   "status": "completed_supplementary_external_stage1_transfer",
   "target_dataset": "GeNIS GECAD v1.0.0",
   "transform_sha256": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4"
