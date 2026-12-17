@@ -32,7 +32,7 @@ retains conflicting-label vectors and assigns identical vectors to one split;
 its separate 35-run Colab matrix is complete and does not change the primary
 acceptance denominator.
 
-The exploratory [GeNIS PCAP transfers](docs/genis-cicids-transfer.md) score frozen CICIDS-2017 Stage 1 models across multiple independently extracted attack scenarios. They remain outside E1/E6 and report the cross-dataset miss rates directly.
+The exploratory [GeNIS PCAP transfers](docs/genis-cicids-transfer.md) score frozen CICIDS-2017 Stage 1 models across multiple independently extracted attack scenarios. The [post-score shift diagnostic](docs/genis-shift-diagnostic.md) compares the mapped attack/benign flows with CICIDS training rows and reports sampled TreeSHAP summaries; both remain outside E1/E6 and make no causal claim.
 
 ---
 

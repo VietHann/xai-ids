@@ -30,6 +30,7 @@ REPORT_FILES = (
     "results/iot23-ctu8-diagnostic-20261217.json",
     "genis-cicids-transfer.md",
     "genis-multicapture-transfer.md",
+    "genis-shift-diagnostic.md",
     "results/genis-transfer-summary-20261217.csv",
     "results/genis-transfer-fnr-20261217.svg",
     "results/genis-cicids-transfer-20261217.json",
@@ -38,6 +39,7 @@ REPORT_FILES = (
     "results/genis-cicids-transfer-bruteforce-ssh-ftp-20261217.json",
     "results/genis-cicids-transfer-dos-slowloris-20261217.json",
     "results/genis-cicids-transfer-dos-udp-20261217.json",
+    "results/genis-shift-diagnostic-20261217.json",
     "core-simargl-reproduce.md",
     "results/simargl-core-public-seed42.json",
     "results/simargl-core-public-seed42-receipt.json",
@@ -236,7 +238,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "đã là 62.6854%, target 99.6417%. PSI/TreeSHAP packet-length mô tả shift, không chứng minh nhân quả; "
         "ROC frontier hậu kiểm chỉ cho recall 0.775% ở FPR cap 1% và 13.19% ở cap 10%; cutoff này không "
         "dùng để chọn/deploy. Xem report/trustlab-shift-diagnostic.md và expanded JSON receipt.\n\n"
-        "GeNIS PCAP transfer đã chạy CICFlowMeter 4.0 với strict tuple/window label join trên nhiều scenario được chọn sau preflight. Transfer Stage 1 gồm Dos-Hulk/UDP/Slowloris và Brute Force SMB/SSH/FTP; SMB và UDP có FNR 100%, Slowloris và SSH khoảng 94%, FTP biến thiên mạnh qua seed. Đây là transfer khám phá ngoài E1/E6, không phải XAI/production evidence. Xem report/genis-cicids-transfer.md, report/genis-multicapture-transfer.md và per-seed JSON.\n\n"
+        "GeNIS PCAP transfer đã chạy CICFlowMeter 4.0 với strict tuple/window label join trên nhiều scenario được chọn sau preflight. Transfer Stage 1 gồm Dos-Hulk/UDP/Slowloris và Brute Force SMB/SSH/FTP; SMB và UDP có FNR 100%, Slowloris và SSH khoảng 94%, FTP biến thiên mạnh qua seed. PSI train-only và TreeSHAP post-score trên sáu capture cho thấy shift lớn ở byte/packet-size; đây là chẩn đoán mô tả, không causal evidence. GeNIS vẫn là transfer khám phá ngoài E1/E6 và không phải production evidence. Xem report/genis-cicids-transfer.md, report/genis-multicapture-transfer.md, report/genis-shift-diagnostic.md và per-seed JSON.\n\n"
         "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
         "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
         "ngoài ghi hash ZIP.\n"

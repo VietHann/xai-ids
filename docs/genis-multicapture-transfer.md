@@ -75,6 +75,16 @@ là [SVG FNR](results/genis-transfer-fnr-20261217.svg). Có thể tái tạo b�
 Join code: [`Framework/genis_cfm_join.py`](../Framework/genis_cfm_join.py).
 Scoring code: [`Framework/genis_cicids_transfer.py`](../Framework/genis_cicids_transfer.py).
 
+The transfer JSONs record `capture_ids` derived from the mapped rows. The
+runner now rejects a scoring input unless it contains exactly one benign
+capture and one attack capture. A post-score comparison against the frozen
+CICIDS train rows found attack-conditional PSI of **10.647–13.239** for
+`Total Length of Bwd Packet` across the six attack details, with the extractor
+and capture limitations described separately in the
+[shift diagnostic](genis-shift-diagnostic.md). The corresponding TreeSHAP
+summary uses at most 2,000 actual mapped rows per decision group and seed;
+full-row transfer metrics are unchanged.
+
 ## Giới hạn
 
 - Các PCAP được chọn sau preflight, không preregister; đây là phân tích khám

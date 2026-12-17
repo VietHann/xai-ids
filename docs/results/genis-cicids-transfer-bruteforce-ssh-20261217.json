@@ -1,12 +1,14 @@
 {
+  "attack_capture_id": "attack-bruteforce-ssh",
+  "benign_capture_id": "benign-background-activity",
   "capture_ids": [
-    "benign-background-activity",
-    "attack-dos-hulk"
+    "attack-bruteforce-ssh",
+    "benign-background-activity"
   ],
-  "created_at_utc": "2026-12-16T23:12:39.705197+00:00",
+  "created_at_utc": "2026-12-17T01:23:07.737308+00:00",
   "dataset": "GeNIS: GECAD Network Intrusion Scenarios, Zenodo v1.0.0",
   "doi": "10.5281/zenodo.14919237",
-  "elapsed_seconds": 0.5432186170000932,
+  "elapsed_seconds": 0.8327484930050559,
   "license": "CC BY 4.0",
   "limitations": [
     "Exploratory GeNIS capture transfer selected after data preflight; not preregistered or a confirmatory E1 result.",
@@ -29,8 +31,8 @@
       "sd_sample": 0.0001324488658373932
     },
     "milliseconds_per_flow": {
-      "mean": 0.006453573990095325,
-      "sd_sample": 0.0005606785457562191
+      "mean": 0.009358012716439256,
+      "sd_sample": 0.0014333114362082475
     },
     "precision": {
       "mean": 0.9691279051247923,
@@ -48,8 +50,8 @@
   "runs": [
     {
       "best_iteration": 389,
-      "inference_seconds": 0.07607041000301251,
-      "milliseconds_per_flow": 0.007081587227984781,
+      "inference_seconds": 0.1236709000004339,
+      "milliseconds_per_flow": 0.011512837460476067,
       "model_sha256": "26ccc6bf5ef9c63c39338350a70fe96080c8c6097e03b3e4a8efceee92b2c71a",
       "seed": 42,
       "test": {
@@ -84,8 +86,8 @@
     },
     {
       "best_iteration": 345,
-      "inference_seconds": 0.06255042400152888,
-      "milliseconds_per_flow": 0.005822977471749104,
+      "inference_seconds": 0.08694730600109324,
+      "milliseconds_per_flow": 0.00809414503826971,
       "model_sha256": "974313637a7d85b2e458f1981bcf76730d246367fe75d6e030ed44d4e547252d",
       "seed": 43,
       "test": {
@@ -120,8 +122,8 @@
     },
     {
       "best_iteration": 348,
-      "inference_seconds": 0.06514993799646618,
-      "milliseconds_per_flow": 0.006064972816651106,
+      "inference_seconds": 0.08683256899530534,
+      "milliseconds_per_flow": 0.008083463879659778,
       "model_sha256": "426bbcda448b86e4ca26ff7cc056d66e3626858039e0464ae5bd965aaa0920ce",
       "seed": 44,
       "test": {
@@ -156,8 +158,8 @@
     },
     {
       "best_iteration": 390,
-      "inference_seconds": 0.07512989800306968,
-      "milliseconds_per_flow": 0.006994032582672657,
+      "inference_seconds": 0.10659506599768065,
+      "milliseconds_per_flow": 0.00992320480335884,
       "model_sha256": "99f140635d89bdff01194e3ae4cb6e5ed0c08bd5b104d6b9c3e5b3f6b8350163",
       "seed": 45,
       "test": {
@@ -192,8 +194,8 @@
     },
     {
       "best_iteration": 371,
-      "inference_seconds": 0.06772078900394263,
-      "milliseconds_per_flow": 0.006304299851418975,
+      "inference_seconds": 0.09857302200543927,
+      "milliseconds_per_flow": 0.009176412400431882,
       "model_sha256": "4a72e82c37d7f2e85eeed19d031514c490c759cde40616179d49422fffa22e18",
       "seed": 46,
       "test": {

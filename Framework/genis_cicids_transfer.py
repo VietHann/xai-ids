@@ -69,14 +69,14 @@ def _load_source_recipe(source_receipt_path: Path, model_dir: Path) -> tuple[dic
 
 
 def _read_mapped_target(mapped_csv: Path, join_receipt_path: Path,
-                        scales: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+                        scales: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, int]:
     join_receipt = json.loads(join_receipt_path.read_text(encoding="utf-8"))
     mapped_meta = join_receipt.get("label_alignment", {}).get("mapped_csv", {})
     if (join_receipt.get("dataset") != "GeNIS: GECAD Network Intrusion Scenarios, Zenodo v1.0.0"
             or mapped_meta.get("sha256") != sha256(mapped_csv)
             or mapped_meta.get("bytes") != Path(mapped_csv).stat().st_size):
         raise ValueError("Mapped GeNIS CSV does not match its join receipt")
-    xs, ys, details = [], [], []
+    xs, ys, details, capture_ids = [], [], [], []
     with Path(mapped_csv).open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         required = set(TARGET_FEATURES) | {"label", "detail_label", "capture_id"}
@@ -95,21 +95,26 @@ def _read_mapped_target(mapped_csv: Path, join_receipt_path: Path,
             xs.append(values)
             ys.append(label == "Malicious")
             details.append(row["detail_label"].strip())
+            capture_id = row["capture_id"].strip()
+            if not capture_id:
+                raise ValueError("Mapped GeNIS target has an empty capture ID")
+            capture_ids.append(capture_id)
     x = np.asarray(xs, dtype=np.float32)
     y = np.asarray(ys, dtype=np.uint8)
     detail = np.asarray(details, dtype=object)
+    capture_ids_array = np.asarray(capture_ids, dtype=object)
     if (x.ndim != 2 or x.shape[1] != len(TARGET_FEATURES) or len(y) == 0
             or set(np.unique(y)) != {0, 1}):
         raise ValueError("Mapped GeNIS target must have both labels and seven features")
     x = (x / scales.astype(np.float32)).astype(np.float32, copy=False)
     if not np.isfinite(x).all():
         raise ValueError("Scaled GeNIS target contains a non-finite feature")
-    if not (len(x) == len(detail)):
+    if not (len(x) == len(detail) == len(capture_ids_array)):
         raise ValueError("Mapped target arrays have inconsistent length")
     if len(x) != int(join_receipt["label_alignment"]["mapped_support"]["Benign"]
                      + join_receipt["label_alignment"]["mapped_support"]["Malicious"]):
         raise ValueError("Mapped target row count differs from the join receipt")
-    return x, y, detail, len(x)
+    return x, y, detail, capture_ids_array, len(x)
 
 
 def _metrics(y: np.ndarray, score: np.ndarray, threshold: float,
@@ -149,6 +154,21 @@ def _metrics(y: np.ndarray, score: np.ndarray, threshold: float,
     }
 
 
+def _capture_summary(capture_ids: np.ndarray, y: np.ndarray) -> tuple[list[str], str, str]:
+    capture_ids = np.asarray(capture_ids, dtype=object)
+    y = np.asarray(y, dtype=np.uint8)
+    if (capture_ids.ndim != 1 or y.shape != capture_ids.shape
+            or set(np.unique(y)) != {0, 1}):
+        raise ValueError("GeNIS capture IDs and binary labels must be aligned")
+    unique_capture_ids = sorted(set(capture_ids.tolist()))
+    attack_capture_ids = sorted(set(capture_ids[y == 1].tolist()))
+    benign_capture_ids = sorted(set(capture_ids[y == 0].tolist()))
+    if (len(unique_capture_ids) != 2 or len(attack_capture_ids) != 1
+            or len(benign_capture_ids) != 1 or attack_capture_ids[0] == benign_capture_ids[0]):
+        raise ValueError("Each GeNIS scoring input must map one benign and one attack capture")
+    return unique_capture_ids, benign_capture_ids[0], attack_capture_ids[0]
+
+
 def run_transfer(mapped_csv: Path, join_receipt_path: Path,
                  source_receipt_path: Path, model_dir: Path,
                  out_json: Path) -> dict:
@@ -162,7 +182,8 @@ def run_transfer(mapped_csv: Path, join_receipt_path: Path,
                         dtype=np.float64)
     if not np.isfinite(scales).all() or (scales <= 0).any():
         raise ValueError("Invalid source-only maximum-absolute scales")
-    x, y, details, rows = _read_mapped_target(mapped_csv, join_receipt_path, scales)
+    x, y, details, capture_ids, rows = _read_mapped_target(mapped_csv, join_receipt_path, scales)
+    unique_capture_ids, benign_capture_id, attack_capture_id = _capture_summary(capture_ids, y)
     runs = []
     for item in models:
         start = time.perf_counter()
@@ -195,7 +216,9 @@ def run_transfer(mapped_csv: Path, join_receipt_path: Path,
         "dataset": "GeNIS: GECAD Network Intrusion Scenarios, Zenodo v1.0.0",
         "doi": "10.5281/zenodo.14919237",
         "license": "CC BY 4.0",
-        "capture_ids": ["benign-background-activity", "attack-dos-hulk"],
+        "capture_ids": unique_capture_ids,
+        "benign_capture_id": benign_capture_id,
+        "attack_capture_id": attack_capture_id,
         "scope": "source-only CICIDS-2017 Stage 1 transfer; excluded from E1 denominator",
         "source": {
             "dataset": "CICIDS-2017",

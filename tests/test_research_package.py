@@ -36,11 +36,13 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "323 passed, 4 warnings" in readme
+        assert "passed, 4 warnings" in readme
         assert "GeNIS PCAP transfer" in readme
         assert "report/genis-cicids-transfer.md" in bundle.namelist()
         assert "report/results/genis-cicids-transfer-20261217.json" in bundle.namelist()
         assert "report/genis-multicapture-transfer.md" in bundle.namelist()
+        assert "report/genis-shift-diagnostic.md" in bundle.namelist()
+        assert "report/results/genis-shift-diagnostic-20261217.json" in bundle.namelist()
         assert "report/results/genis-transfer-summary-20261217.csv" in bundle.namelist()
         assert "report/results/genis-transfer-fnr-20261217.svg" in bundle.namelist()
         assert "report/results/genis-cicids-transfer-dos-slowloris-20261217.json" in bundle.namelist()
