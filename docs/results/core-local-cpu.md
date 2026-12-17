@@ -1,5 +1,10 @@
 # Tái lập Core CPU local và kiểm XAI toàn cục
 
+Rerun clean-room tiếp theo ngày 17/12/2026 dùng bundle mới và xác nhận
+train→detect-and-explain trên cả hai nhánh. Xem
+[receipt source/code/runtime/bundle hash](core-nsl-handoff-rerun-20261217.json)
+để tách lượt kiểm chứng này khỏi lần chạy seed 42 ngày 13/12 bên dưới.
+
 Chạy ngày 13/12/2026 trong Docker CPU local; máy và cấu hình xem
 [local runtime](../local-runtime.md). Đây là bổ sung seed 42 để xác nhận
 đường Core, không cộng vào mẫu số các ma trận E1/E2/E3 nhiều seed. Model,

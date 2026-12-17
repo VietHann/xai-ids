@@ -1,0 +1,190 @@
+{
+  "run_id": "nsl-kdd-clean-room-handoff-rerun-20261217",
+  "purpose": "End-to-end Core reproduction from source benchmark files into a newly created bundle, followed by both detect-and-explain branches. This is not a new E1/E3 sample.",
+  "source_commit": "9574ab4",
+  "commands": [
+    "XAI_IMAGE=xai-ids:core XAI_THREADS=2 scripts/local.sh run python Framework/nsl_core.py train --train-file /data/nsl-kdd/KDDTrain+.txt --test-file /data/nsl-kdd/KDDTest+.txt --out /work/demo/bundle --seed 42 --threads 2",
+    "XAI_IMAGE=xai-ids:core XAI_THREADS=2 scripts/local.sh run python scripts/nsl_demo.py --bundle /work/demo/bundle --test-file /data/nsl-kdd/KDDTest+.txt --out /work/demo-reports --threads 2"
+  ],
+  "data_sha256": {
+    "train": "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95",
+    "test": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+  },
+  "bundle_json_sha256": "f593639469287ae1c959a2578a2b2d8b3038ef30a0f3efd932e025bf680923fb",
+  "core_run_sha256": "e3fe05141c00d21a7619f3cb2f8402f1fb3885d591bc9d6e55029a2f93df24c8",
+  "code_sha256": {
+    "Framework/nsl_core.py": "0fb9f8287418ac851a0d83c9a18cf8e1a0c33c53d62b752256f93a646f2d04a2",
+    "Framework/core_resume.py": "8ae38a10f1db29138f218073757299d7849a5812ff3c11bbe59476ac1fb9e84b",
+    "Framework/NSL_preprossing.py": "2698530de723e58799d8b91ef8196e010c15910b823cb9b23f87c1970178e6f1",
+    "CICIDS-2017/cicids_preprocessing.py": "2e03a1acc6a06262cdd310c684b10c293553b55b971147caf8d11d6fba64473a",
+    "Framework/nsl_csv_transform.py": "536cf38a60acb0d8946c7f8cba1735b6e2441467cc9973902e507377c232b4b7",
+    "Framework/cic_csv_transform.py": "ff37ffd7ba280b39c11bcbb05b40ac789be06e445fa1644a3052958cc1231b4c",
+    "Framework/prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+    "Framework/two_stage.py": "74977cc268cf85e3e7c14d74bdf3f463275c100741077fa8b6b831119370db0c",
+    "Framework/All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+    "Framework/threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c",
+    "Framework/e2_budget_matrix.py": "172c51807fdc0ef37dd4a551cf044bda4c2fca52f3de2278a6491b2186223352",
+    "Framework/experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+    "Framework/core_job.py": "933c9f71b4e37a41f6276bfcb180ca1c4452b6b4a236d444efe5d3393e597663",
+    "Framework/stage2.py": "b34bd2789f2b8468c8c6aaae6684157456ca5c3db7c21c58ae22c6e951dac52c",
+    "Framework/tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+    "Framework/e3_matched_fpr.py": "8300d94b1b5744e98a78101a69b9b05d4b895aecdcc36558acf105734c063da6",
+    "Framework/e2_artifacts.py": "8668d6fedc587d036bcab5b4bdbb9e96a7d98f6e82957548d37e4c45702fcc1a",
+    "Framework/core_review_policy.py": "62400b4301ab1c611bce4cddada94944c1c349e748883233f8bf0d35c2e4a5d4"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.58-x86_64-with-glibc2.41",
+    "threads": 2,
+    "device": "CPU",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.5.2",
+      "scipy": "1.14.1",
+      "imbalanced-learn": "0.12.4",
+      "joblib": "1.5.3",
+      "lightgbm": "4.7.0",
+      "torch": "2.14.1+cpu",
+      "pytorch-tabnet": "4.1.0",
+      "shap": "0.46.0",
+      "lime": "0.2.0.1"
+    }
+  },
+  "stage1": {
+    "threshold": 0.004701691526202992,
+    "max_validation_fpr": 0.01,
+    "validation": {
+      "support_normal": 6735,
+      "support_attack": 5863,
+      "fp": 67,
+      "fn": 1,
+      "fpr": 0.009948032665181886,
+      "fnr": 0.00017056114617090227,
+      "recall": 0.9998294388538291,
+      "roc_auc": 0.9999850078398614
+    },
+    "test": {
+      "support_normal": 9711,
+      "support_attack": 12833,
+      "fp": 820,
+      "fn": 2261,
+      "fpr": 0.08444032540418082,
+      "fnr": 0.17618639445180395,
+      "recall": 0.823813605548196,
+      "roc_auc": 0.9608628224222058
+    }
+  },
+  "two_stage_test": {
+    "macro_f1": 0.6254872106906345,
+    "mcc": 0.71121558551987,
+    "wrong_attack_type": 1318,
+    "gate": {
+      "n_normal": 9711,
+      "n_attack": 12833,
+      "tn": 8891,
+      "fp": 820,
+      "fn": 2261,
+      "tp": 10572,
+      "alerts": 11392,
+      "fpr": 0.08444032540418082,
+      "fnr": 0.17618639445180395,
+      "recall": 0.823813605548196,
+      "precision": 0.9280196629213483,
+      "fpr_wilson_95_row_level": [
+        0.07907318101070315,
+        0.09013611239759545
+      ],
+      "roc_auc": 0.9608628224222058,
+      "average_precision": 0.9659924992913553
+    },
+    "classes": {
+      "Normal": {
+        "support": 9711,
+        "correct": 8891,
+        "recall": 0.9155596745958192,
+        "f1": 0.8523222930546901,
+        "missed_at_gate": null
+      },
+      "DoS": {
+        "support": 7460,
+        "correct": 6323,
+        "recall": 0.8475871313672922,
+        "f1": 0.8815615196932729,
+        "missed_at_gate": 452
+      },
+      "Probe": {
+        "support": 2421,
+        "correct": 1967,
+        "recall": 0.8124741842213962,
+        "f1": 0.7269031781226903,
+        "missed_at_gate": 25
+      },
+      "R2L": {
+        "support": 2885,
+        "correct": 948,
+        "recall": 0.32859618717504335,
+        "f1": 0.43807763401109057,
+        "missed_at_gate": 1765
+      },
+      "U2R": {
+        "support": 67,
+        "correct": 16,
+        "recall": 0.23880597014925373,
+        "f1": 0.22857142857142856,
+        "missed_at_gate": 19
+      }
+    }
+  },
+  "fit_times_s": {
+    "lightgbm": 8.258533239364624,
+    "tabnet_kmeans_smote": 397.495,
+    "tabnet_estimated_updates": 1449
+  },
+  "demo": {
+    "counts": {
+      "mixed": {
+        "rows": 4,
+        "alerts": 2,
+        "non_alerts": 2,
+        "explained": 2,
+        "flagged_for_review": null
+      },
+      "clear": {
+        "rows": 2,
+        "alerts": 0,
+        "non_alerts": 2,
+        "explained": 0,
+        "flagged_for_review": null
+      }
+    },
+    "mixed_timings_ms": {
+      "stage1_ms": 2.2254600044107065,
+      "stage2_ms": 16.14436499949079,
+      "detection_ready_ms": 5190.461039994261,
+      "tree_shap_ms": 193.72516599833034,
+      "tabnet_masks_ms": 11.89237300422974,
+      "lime_ms": 229.91702699800953,
+      "explanations_ready_ms": 3585.56929200131
+    },
+    "clear_timings_ms": {
+      "stage1_ms": 2.23615400318522,
+      "stage2_ms": 0.0,
+      "detection_ready_ms": 402.2075630055042,
+      "explanations_ready_ms": 0.0
+    },
+    "html_sha256": {
+      "mixed": "f30da4fe163c286a9f7d0ba550731eff4b9f2af7162bd6e455b3ea5be23f2b5e",
+      "clear": "9e83fb27adddfd0b2fb1f6f4e56f4d4bbac5cd26b487d13f9d284b82e471fefe"
+    },
+    "json_sha256": {
+      "mixed": "7414cfab568986ffe01402901cf21f035949e8f39fc1cb8a19a2bddd5097be8b",
+      "clear": "c21d3cbc2c73916ba19fae43e3bbf5a97015d459b3a447116f1dbcf60c3ac4d6"
+    }
+  },
+  "limits": [
+    "One seed and the standard NSL-KDD split; this does not replace multi-seed E1/E3 or provide independent capture evidence.",
+    "The fit times are model-reported CPU fit times, not total pipeline wall time.",
+    "The model still exceeds the 1% test FPR budget and misses 17.62% of attacks; not for deployment or an SLA."
+  ]
+}

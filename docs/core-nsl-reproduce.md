@@ -100,3 +100,20 @@ chỉnh bằng `--max-explained`). Nhánh không có cảnh báo không khởi t
 - Chuyển riêng 19 file được liệt kê cùng `bundle.json` sang thư mục mới và
   chạy CLI: 4/4 cảnh báo mẫu có JSON/HTML; file 3 dòng không cảnh báo
   không tải checkpoint TabNet vào bộ nhớ. **99 tests pass**.
+
+## Rerun clean-room bàn giao ngày 17/12/2026
+
+Sau checklist tiếp nhận, train seed 42 thêm một lần từ `KDDTrain+`/
+`KDDTest+` trong thư mục bundle mới bằng `scripts/local.sh`, image
+`xai-ids:core`, Docker CPU 2 luồng. Tiếp đó `scripts/nsl_demo.py` nạp đúng
+bundle và tự dựng CSV minh họa từ score đã lưu, sau khi xác minh hash và số
+dòng test. Mixed xuất **4 dòng, 2 alert, 2 explanation**; clear xuất **2
+dòng, 0 alert, 0 explanation**, không gọi Stage 2. Receipt có source/code/
+runtime/bundle/report hashes và per-class supports tại
+[core-nsl-handoff-rerun-20261217.json](results/core-nsl-handoff-rerun-20261217.json).
+
+Run này không đọc checkpoint cũ và không cộng vào E1/E3. Fit time do model
+báo là LightGBM **8,26 giây**, TabNet k-Means SMOTE **397,495 giây** với
+1.449 updates dự kiến; đây là máy Docker CPU hiện tại, không thay số đo
+trên máy kiểm chứng trước đó và không phải latency/SLA. Test vẫn có FPR
+**8,444%**, FNR **17,619%**, và hai tầng macro-F1 **0,62549**.

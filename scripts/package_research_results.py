@@ -42,6 +42,7 @@ REPORT_FILES = (
     "results/genis-cicids-transfer-dos-udp-20261217.json",
     "results/genis-shift-diagnostic-20261217.json",
     "core-simargl-reproduce.md",
+    "results/core-nsl-handoff-rerun-20261217.json",
     "results/simargl-core-public-seed42.json",
     "results/simargl-core-public-seed42-receipt.json",
     "results/simargl-core-portability-reaudit-20261217.json",
