@@ -4,9 +4,11 @@ from dataclasses import dataclass
 import fcntl
 from functools import lru_cache
 import hashlib
+from importlib import metadata
 from importlib.util import find_spec
 import json
 import os
+import platform
 from pathlib import Path
 import shlex
 import subprocess
@@ -118,13 +120,32 @@ def _write_receipt(path, payload):
 def _receipt_payload(job, fingerprints):
     script = _safe_regular(job.argv[1])
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "argv": list(job.argv),
         "runner_sha256": file_sha256(Path(__file__)),
         "script_sha256": file_sha256(script),
         "source_sha256": _python_source_fingerprint(),
-        "python": sys.version.split()[0],
+        "runtime": _runtime_environment(),
         "input_fingerprints": fingerprints,
+    }
+
+
+@lru_cache(maxsize=1)
+def _runtime_environment():
+    """Capture OS, ABI, and installed distribution versions for report reuse."""
+    distributions = []
+    for distribution in metadata.distributions():
+        name = distribution.metadata.get("Name")
+        if name:
+            distributions.append({"name": name, "version": distribution.version})
+    distributions.sort(key=lambda item: (item["name"].casefold(), item["version"]))
+    uname = os.uname()
+    return {
+        "python": sys.version,
+        "os": {"system": uname.sysname, "release": uname.release,
+               "version": uname.version, "machine": uname.machine},
+        "libc": list(platform.libc_ver()),
+        "distributions": distributions,
     }
 
 

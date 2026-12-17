@@ -159,6 +159,8 @@ SOURCE_FILES = (
     "scripts/score_cyberflow_stage1_transfer.py",
     "tests/test_cyberflow_cfm_join.py",
     "tests/test_cyberflow_stage1_transfer.py",
+    "scripts/run_study.py",
+    "tests/test_run_study_plan.py",
     "scripts/audit_ciciomt2024_pcap_test.py",
     "tests/test_audit_ciciomt2024_pcap_test.py",
 )
@@ -249,6 +251,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
         f"{suite_result}; see the latest 17 December suite receipt. "
+        "source/ includes the E1–E6 study orchestrator and its receipt-validation tests. "
         "Supplementary SIMARGL2021 grouped-vector E1 is complete at 35/35 model/seed runs; "
         "it preserves conflicting-label vectors and does not replace the primary 105-run denominator.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "

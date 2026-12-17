@@ -111,3 +111,30 @@ def test_runner_reuses_only_receipted_reports_and_preserves_stale_artifacts(tmp_
     recovered = list((tmp_path / ".recovery").glob("report.json.*.bak"))
     assert any(path.read_text(encoding="utf-8") == "tampered\n" for path in recovered)
     assert run_study.report_receipt_path(report).is_file()
+
+
+def test_runner_invalidates_report_when_runtime_identity_changes(tmp_path, monkeypatch):
+    script = tmp_path / "job.py"
+    script.write_text("# stable job source\n", encoding="utf-8")
+    source = tmp_path / "input.csv"
+    source.write_text("source-v1\n", encoding="utf-8")
+    report = tmp_path / "report.json"
+    job = run_study.Job((sys.executable, str(script), "--out", str(report)), report, (source,))
+    calls = []
+    runtime = {"python": "3.12", "platform": "linux-test", "distributions": []}
+
+    def fake_run(argv, env, check):
+        calls.append(tuple(argv))
+        Path(argv[argv.index("--out") + 1]).write_text('{"run": %d}\n' % len(calls), encoding="utf-8")
+
+    monkeypatch.setattr(run_study.subprocess, "run", fake_run)
+    monkeypatch.setattr(run_study, "_runtime_environment", lambda: dict(runtime))
+    run_study.run_study([job], [], tmp_path / "study", 1)
+    run_study.run_study([job], [], tmp_path / "study", 1)
+    assert len(calls) == 1
+
+    runtime["platform"] = "different-linux-test"
+    run_study.run_study([job], [], tmp_path / "study", 1)
+    assert len(calls) == 2
+    recovered = list((tmp_path / ".recovery").glob("report.json.*.bak"))
+    assert any(path.read_text(encoding="utf-8") == '{"run": 1}\n' for path in recovered)
