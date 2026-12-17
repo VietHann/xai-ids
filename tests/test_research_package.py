@@ -91,3 +91,25 @@ def test_package_cli_requires_report_source_commit(monkeypatch):
     with pytest.raises(SystemExit) as error:
         package.main()
     assert error.value.code == 2
+
+
+def test_package_cli_defaults_to_full_verified_aggregate(tmp_path, monkeypatch):
+    captured = {}
+
+    def fake_build_bundle(repo, aggregate_dir, out_dir, report_source_commit):
+        captured["aggregate_dir"] = aggregate_dir
+        captured["report_source_commit"] = report_source_commit
+        return tmp_path / "bundle.zip", "abc123", package.EXPECTED_COUNTS
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(package, "build_bundle", fake_build_bundle)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["package_research_results.py", "--report-source-commit", "abcdef0"],
+    )
+
+    package.main()
+
+    assert captured["aggregate_dir"] == package.DEFAULT_AGGREGATE_DIR
+    assert captured["report_source_commit"] == "abcdef0"

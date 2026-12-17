@@ -1,9 +1,9 @@
-# Full software suite after GeNIS E1 15-feature mapping
+# Full software suite after package CLI default fix
 
-- Latest rerun: **330 passed, 4 warnings, 47.19 seconds** on 17 December 2026.
+- Latest rerun: **331 passed, 4 warnings, 72.95 seconds** on 17 December 2026.
 - Command: `docker run --rm -e PYTHONPATH=/work:/work/Framework -v "$PWD:/work" -w /work xai-ids:benchmark pytest -q`.
 - Runtime: Docker Linux x86_64, Python 3.12.16, CPU.
-- Covers the multi-label GeNIS conservative CICFlowMeter tuple/window join, E1 15-feature CFM aliases and output column order, frozen CICIDS transfer metrics, derived capture-ID provenance, deterministic bounded TreeSHAP sampling, and GeNIS CSV/SVG summary output alongside the existing repository suite. The new 15-feature mapper and unchanged 7-feature transfer path have dedicated regression coverage.
+- Covers the package CLI default pointing at the full verified aggregate inventory, plus the multi-label GeNIS conservative CICFlowMeter tuple/window join, E1 15-feature CFM aliases and output column order, frozen CICIDS transfer metrics, derived capture-ID provenance, deterministic bounded TreeSHAP sampling, and GeNIS CSV/SVG summary output alongside the existing repository suite. The new 15-feature mapper and unchanged 7-feature transfer path have dedicated regression coverage.
 - An independent scoring replay on the original IoT-23 Capture 8 mapped CSV also matched all five per-seed metrics exactly against its prior transfer receipt.
 
 The software suite verifies code behavior. It does not establish GeNIS capture representativeness, confirmatory external validity, XAI faithfulness, analyst utility, production performance, or an operational SLA.

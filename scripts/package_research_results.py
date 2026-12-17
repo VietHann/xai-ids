@@ -130,6 +130,7 @@ REPORT_FILES += (
 SOURCE_FILES = ("Framework/genis_cfm_join.py", "scripts/map_genis_e1_15.py", "scripts/score_genis_e1_15_transfer.py", "tests/test_genis_cfm_join.py")
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 17, 0, 0, 0)
+DEFAULT_AGGREGATE_DIR = Path(".local/runs/published-audit-final-20261217-repro-full")
 
 
 def sha256(data: bytes) -> str:
@@ -282,7 +283,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--aggregate-dir", type=Path,
-        default=Path(".local/runs/published-audit-final-20261217-repro"),
+        default=DEFAULT_AGGREGATE_DIR,
     )
     parser.add_argument(
         "--out-dir", type=Path,
