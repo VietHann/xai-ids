@@ -11,7 +11,7 @@
     "Packet Length Variance": -6003.431640625
   },
   "code_sha256": {
-    "packetization_module": "f2c9cb4521404b21da539853eb2d1bdc6c8909bc57dd52f5984ed8336ebbc5ce",
+    "packetization_module": "7a144cd08a304c9b9b9b120892d7270b4207bece28c302d2991c9cbd9e82f9e6",
     "scoring_runner": "e286916f8e2252eb10d026a7bb350a468d063618899af6ddbcbb83f80ddd7c60"
   },
   "dataset": "GeNIS GECAD v1.0.0; attack-bruteforce-smb",
@@ -81,7 +81,7 @@
     "full_attack_cfm_csv": "76e2f9827e396a26f2ad044dfb8c02e515906579deb4fdf58f79b4fa99d89a2a",
     "ground_truth": "2c45c27bd84c98788a91f3909e653a7f1e949f894a4806f7324e1c0432acb19e",
     "isolated_original_cfm_csv": "6ff702d97ff5f09c4312094359ef69208a843023473cc31feff55390b578eef0",
-    "packet_extraction_receipt": "eaea849e284d5aaa21f37dcd3d233913c67915a55d35a69a6242b76e9fad76eb",
+    "packet_extraction_receipt": "f9e0f323b920bb524091267806ff6406ad3bd2e5a40ee91d41ae23210036a210",
     "packetized_variant_cfm_csv": "fdd260a3906064444e7f3b7757c2a37ed65e58d682710141daa1ab3588264f61",
     "source_transform": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4"
   },
@@ -111,8 +111,8 @@
   },
   "packetization_receipt": {
     "code_sha256": {
-      "packetization_module": "f2c9cb4521404b21da539853eb2d1bdc6c8909bc57dd52f5984ed8336ebbc5ce",
-      "runner": "269cee6129e3d745687d8a68cb1d97da73b843b1f5bde07cc4b9455e6d4b50e3"
+      "packetization_module": "7a144cd08a304c9b9b9b120892d7270b4207bece28c302d2991c9cbd9e82f9e6",
+      "runner": "adbb6492d9cfaec8cff40eca60d767c284d7f643069487276ec0f8572e4c2f86"
     },
     "operation": "Split each nonempty TCP payload into contiguous sequence ranges. Preserve packet order and payload bytes; recompute IP/TCP checksums; set PSH only on the final segment; leave at least the configured inter-segment gap.",
     "original_pcap": {
@@ -126,6 +126,11 @@
       "sha256": "a2833f85d9744939d8738bc94fdaeafcb55612d5ac3c2987a83f2a841d297c81",
       "start_seconds": 1739196620.248795,
       "timestamp_resolution": "microsecond output"
+    },
+    "requested_time_window": {
+      "end_seconds": null,
+      "start_seconds": null,
+      "tolerance_seconds": 0.0
     },
     "schema_version": 1,
     "scope": "Paired packet trace preparation for an exploratory GeNIS E6 pilot. Generated variant is a perturbation input only; it is never used as an alert explanation sample.",
@@ -147,8 +152,8 @@
       "path": ".local/runs/e6-genis-packet-preflight-20261217/reproduced-segmented.pcap",
       "payload_packets_segmented": 2,
       "payload_sha256_by_direction": {
-        "192.168.130.10|445|192.168.132.99|42534": "b68312bdc5a15b3259c87699a1e0ab1e19ef10d18474a88558a54e0111977de1",
-        "192.168.132.99|42534|192.168.130.10|445": "9d4cbb0ae26417c6cc8899e389d91dcfabc7fe73a2df3ab143885827184a48e9"
+        "192.168.130.10|445|192.168.132.99|42534": "b2771304cdcd2a046347657bcc9e6dc947f05eb18abc9e03b0f2a2330f543648",
+        "192.168.132.99|42534|192.168.130.10|445": "73ed27dac4503268d124a387e9638f92415b4ad87d118e831a4b9a95dc4ed064"
       },
       "segments_per_payload": 2,
       "sha256": "554b0a7c744a3719932321a945a016edf60bd24c9d094d0d7e1ff2aa93cd8adf",

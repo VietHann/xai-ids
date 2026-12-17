@@ -17,6 +17,9 @@ def main() -> None:
     parser.add_argument("--src-port", type=int, required=True)
     parser.add_argument("--dst-ip", required=True)
     parser.add_argument("--dst-port", type=int, required=True)
+    parser.add_argument("--start-seconds", type=float)
+    parser.add_argument("--end-seconds", type=float)
+    parser.add_argument("--time-tolerance-seconds", type=float, default=0.0)
     parser.add_argument("--original-pcap", type=Path, required=True)
     parser.add_argument("--variant-pcap", type=Path, required=True)
     parser.add_argument("--segments-per-payload", type=int, default=2)
@@ -27,6 +30,8 @@ def main() -> None:
         args.pcapng, args.original_pcap,
         src_ip=args.src_ip, src_port=args.src_port,
         dst_ip=args.dst_ip, dst_port=args.dst_port,
+        start_seconds=args.start_seconds, end_seconds=args.end_seconds,
+        time_tolerance_seconds=args.time_tolerance_seconds,
     )
     segmentation = segment_tcp_payload_pcap(
         args.original_pcap, args.variant_pcap,
@@ -45,6 +50,11 @@ def main() -> None:
         "tuple": {"src_ip": args.src_ip, "src_port": args.src_port,
                   "dst_ip": args.dst_ip, "dst_port": args.dst_port,
                   "protocol": "TCP"},
+        "requested_time_window": {
+            "start_seconds": args.start_seconds,
+            "end_seconds": args.end_seconds,
+            "tolerance_seconds": args.time_tolerance_seconds,
+        },
         "source_pcapng": {"path": str(args.pcapng), "sha256": sha256(args.pcapng)},
         "original_pcap": {"path": str(args.original_pcap),
                           "sha256": sha256(args.original_pcap), **extraction},

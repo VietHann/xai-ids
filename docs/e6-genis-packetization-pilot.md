@@ -7,6 +7,11 @@ streams. The original PCAP-derived flow is the only XAI anchor. The altered
 trace is scored only as a perturbation; no explanation is generated for it and
 it is not presented as an alert example.
 
+The follow-up expands this to **20 flows across four GeNIS attack captures**
+and records extractor byte-count changes and per-seed decisions in
+[`e6-genis-packetization-multiflow.md`](e6-genis-packetization-multiflow.md).
+Both analyses remain exploratory and outside the E6 acceptance denominator.
+
 ## Flow provenance and operation
 
 The source is GeNIS `attack-bruteforce-smb`, license CC BY 4.0, with publisher

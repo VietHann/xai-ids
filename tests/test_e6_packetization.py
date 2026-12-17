@@ -12,6 +12,7 @@ from scapy.utils import rdpcap, wrpcap  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Framework"))
 from e6_packetization import (  # noqa: E402
+    _payload_hashes,
     extract_pcapng_tcp_tuple,
     segment_tcp_payload_pcap,
 )
@@ -86,6 +87,24 @@ def test_extract_pcapng_respects_nanosecond_interface_resolution(tmp_path):
     assert float(packets[1].time) == pytest.approx(1_739_196_620.249530, abs=1e-6)
 
 
+def test_extract_pcapng_can_isolate_tuple_inside_cfm_time_window(tmp_path):
+    source = tmp_path / "source.pcapng"
+    output = tmp_path / "window.pcap"
+    _pcapng_with_two_packets(source)
+
+    result = extract_pcapng_tcp_tuple(
+        source, output,
+        src_ip="192.0.2.10", src_port=42534,
+        dst_ip="192.0.2.53", dst_port=445,
+        start_seconds=1_739_196_620.2494,
+        end_seconds=1_739_196_620.2496,
+    )
+
+    packets = rdpcap(str(output))
+    assert result["selected_packets"] == 1
+    assert float(packets[0].time) == pytest.approx(1_739_196_620.249530, abs=1e-6)
+
+
 def test_tcp_payload_segmentation_preserves_byte_stream_and_tuple(tmp_path):
     source = tmp_path / "source.pcap"
     output = tmp_path / "segmented.pcap"
@@ -137,3 +156,22 @@ def test_tcp_segmentation_rejects_time_reordering(tmp_path):
             dst_ip="192.0.2.53", dst_port=445,
             intersegment_microseconds=2,
         )
+
+
+def test_payload_stream_fingerprint_reassembles_retransmission_and_checks_overlap():
+    first = Ether() / IP(src="192.0.2.10", dst="192.0.2.53") / TCP(sport=1, dport=2, seq=100) / Raw(b"abc")
+    duplicate = first.copy()
+    second = first.copy()
+    second[TCP].seq = 103
+    second[TCP].remove_payload()
+    second.add_payload(Raw(b"def"))
+
+    canonical = _payload_hashes([first, second])
+    with_retransmission = _payload_hashes([first, duplicate, second])
+    assert with_retransmission == canonical
+
+    conflicting = first.copy()
+    conflicting[TCP].remove_payload()
+    conflicting.add_payload(Raw(b"xyz"))
+    with pytest.raises(ValueError, match="overlapping TCP payload"):
+        _payload_hashes([first, conflicting])

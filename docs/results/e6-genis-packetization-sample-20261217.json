@@ -1,0 +1,687 @@
+{
+  "boundary_margin_seconds": 2.0,
+  "candidate_pool_manifest_sha256": "35135a98ff0e84172d7760b85b70e87ddd35def87113063e408d2bb31b1cb992",
+  "cases": [
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-smb.pcap",
+      "capture_sha256": "3895bd463bce4863642ed53924c66c53c7f475bebe042b0356fb21924847fc6c",
+      "case_id": "bruteforce-smb-01",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-smb.pcap_Flow.csv",
+      "cfm_csv_sha256": "76e2f9827e396a26f2ad044dfb8c02e515906579deb4fdf58f79b4fa99d89a2a",
+      "cfm_timestamp": "10/02/2025 02:11:45 PM",
+      "flow_duration_microseconds": 3602.0,
+      "flow_end_seconds": 1739196705.003602,
+      "flow_start_seconds": 1739196705.0,
+      "label": "bruteforce-smb",
+      "label_window": {
+        "detail_label": "bruteforce-smb",
+        "end_margin_seconds": 17.28709650039673,
+        "end_seconds": 1739196722.2906985,
+        "start_margin_seconds": 84.75120520591736,
+        "start_seconds": 1739196620.2487948
+      },
+      "selection_key_sha256": "00017242b7ea0515731f9b7dbf0317a0c6d4115e175f716b2833a3cb09caa053",
+      "source_flow_id": "192.168.132.99-192.168.130.10-44988-445-6",
+      "tuple": {
+        "dst_ip": "192.168.130.10",
+        "dst_port": 445,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 44988
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-smb.pcap",
+      "capture_sha256": "3895bd463bce4863642ed53924c66c53c7f475bebe042b0356fb21924847fc6c",
+      "case_id": "bruteforce-smb-02",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-smb.pcap_Flow.csv",
+      "cfm_csv_sha256": "76e2f9827e396a26f2ad044dfb8c02e515906579deb4fdf58f79b4fa99d89a2a",
+      "cfm_timestamp": "10/02/2025 02:11:43 PM",
+      "flow_duration_microseconds": 1908.0,
+      "flow_end_seconds": 1739196703.001908,
+      "flow_start_seconds": 1739196703.0,
+      "label": "bruteforce-smb",
+      "label_window": {
+        "detail_label": "bruteforce-smb",
+        "end_margin_seconds": 19.288790464401245,
+        "end_seconds": 1739196722.2906985,
+        "start_margin_seconds": 82.75120520591736,
+        "start_seconds": 1739196620.2487948
+      },
+      "selection_key_sha256": "000b7867ef6c4c8e5f0abbc848bd71c0d065801a9b8457d0375e45a8980eb305",
+      "source_flow_id": "192.168.132.99-192.168.130.10-43686-445-6",
+      "tuple": {
+        "dst_ip": "192.168.130.10",
+        "dst_port": 445,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 43686
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-smb.pcap",
+      "capture_sha256": "3895bd463bce4863642ed53924c66c53c7f475bebe042b0356fb21924847fc6c",
+      "case_id": "bruteforce-smb-03",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-smb.pcap_Flow.csv",
+      "cfm_csv_sha256": "76e2f9827e396a26f2ad044dfb8c02e515906579deb4fdf58f79b4fa99d89a2a",
+      "cfm_timestamp": "10/02/2025 02:11:37 PM",
+      "flow_duration_microseconds": 1918.0,
+      "flow_end_seconds": 1739196697.001918,
+      "flow_start_seconds": 1739196697.0,
+      "label": "bruteforce-smb",
+      "label_window": {
+        "detail_label": "bruteforce-smb",
+        "end_margin_seconds": 25.288780450820923,
+        "end_seconds": 1739196722.2906985,
+        "start_margin_seconds": 76.75120520591736,
+        "start_seconds": 1739196620.2487948
+      },
+      "selection_key_sha256": "00164f2ccf0738d213618d6e0f81cbd0f8e5d4502486d9e9382b0a34c707d796",
+      "source_flow_id": "192.168.132.99-192.168.130.10-37862-445-6",
+      "tuple": {
+        "dst_ip": "192.168.130.10",
+        "dst_port": 445,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 37862
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-smb.pcap",
+      "capture_sha256": "3895bd463bce4863642ed53924c66c53c7f475bebe042b0356fb21924847fc6c",
+      "case_id": "bruteforce-smb-04",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-smb.pcap_Flow.csv",
+      "cfm_csv_sha256": "76e2f9827e396a26f2ad044dfb8c02e515906579deb4fdf58f79b4fa99d89a2a",
+      "cfm_timestamp": "10/02/2025 02:11:37 PM",
+      "flow_duration_microseconds": 1939.0,
+      "flow_end_seconds": 1739196697.001939,
+      "flow_start_seconds": 1739196697.0,
+      "label": "bruteforce-smb",
+      "label_window": {
+        "detail_label": "bruteforce-smb",
+        "end_margin_seconds": 25.288759469985962,
+        "end_seconds": 1739196722.2906985,
+        "start_margin_seconds": 76.75120520591736,
+        "start_seconds": 1739196620.2487948
+      },
+      "selection_key_sha256": "001da71934ab8552a57b29dc74a6a18d7bf7cc53744a3f02fa3464e15b9bf424",
+      "source_flow_id": "192.168.132.99-192.168.130.10-37898-445-6",
+      "tuple": {
+        "dst_ip": "192.168.130.10",
+        "dst_port": 445,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 37898
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-smb.pcap",
+      "capture_sha256": "3895bd463bce4863642ed53924c66c53c7f475bebe042b0356fb21924847fc6c",
+      "case_id": "bruteforce-smb-05",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-smb.pcap_Flow.csv",
+      "cfm_csv_sha256": "76e2f9827e396a26f2ad044dfb8c02e515906579deb4fdf58f79b4fa99d89a2a",
+      "cfm_timestamp": "10/02/2025 02:11:15 PM",
+      "flow_duration_microseconds": 1547.0,
+      "flow_end_seconds": 1739196675.001547,
+      "flow_start_seconds": 1739196675.0,
+      "label": "bruteforce-smb",
+      "label_window": {
+        "detail_label": "bruteforce-smb",
+        "end_margin_seconds": 47.289151430130005,
+        "end_seconds": 1739196722.2906985,
+        "start_margin_seconds": 54.75120520591736,
+        "start_seconds": 1739196620.2487948
+      },
+      "selection_key_sha256": "00327a4a8e16d717abe01a6e7d56706145d665698a3824f3fb47e573131a7af3",
+      "source_flow_id": "192.168.132.99-192.168.130.10-41654-445-6",
+      "tuple": {
+        "dst_ip": "192.168.130.10",
+        "dst_port": 445,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 41654
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh.pcap",
+      "capture_sha256": "20497f24d492aa936ce44fcdfdeed1ee2413ab5cbf7f58dbb2144bad9b00c658",
+      "case_id": "bruteforce-ssh-01",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh.pcap_Flow.csv",
+      "cfm_csv_sha256": "dfb561252cee117cf277c1f743a84f09b0ed30d4131c3d6d995f9cc12a21cba9",
+      "cfm_timestamp": "10/02/2025 10:30:08 AM",
+      "flow_duration_microseconds": 12791151.0,
+      "flow_end_seconds": 1739183420.791151,
+      "flow_start_seconds": 1739183408.0,
+      "label": "bruteforce-ssh",
+      "label_window": {
+        "detail_label": "bruteforce-ssh",
+        "end_margin_seconds": 1174.7843549251556,
+        "end_seconds": 1739184595.575506,
+        "start_margin_seconds": 4800.878516674042,
+        "start_seconds": 1739178607.1214833
+      },
+      "selection_key_sha256": "00036d72aac777ca9bef9687299002576312a2383b7fae742af428704e7829bf",
+      "source_flow_id": "192.168.141.99-192.168.128.40-50180-22-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "src_ip": "192.168.141.99",
+        "src_port": 50180
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh.pcap",
+      "capture_sha256": "20497f24d492aa936ce44fcdfdeed1ee2413ab5cbf7f58dbb2144bad9b00c658",
+      "case_id": "bruteforce-ssh-02",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh.pcap_Flow.csv",
+      "cfm_csv_sha256": "dfb561252cee117cf277c1f743a84f09b0ed30d4131c3d6d995f9cc12a21cba9",
+      "cfm_timestamp": "10/02/2025 10:35:14 AM",
+      "flow_duration_microseconds": 12781673.0,
+      "flow_end_seconds": 1739183726.781673,
+      "flow_start_seconds": 1739183714.0,
+      "label": "bruteforce-ssh",
+      "label_window": {
+        "detail_label": "bruteforce-ssh",
+        "end_margin_seconds": 868.7938330173492,
+        "end_seconds": 1739184595.575506,
+        "start_margin_seconds": 5106.878516674042,
+        "start_seconds": 1739178607.1214833
+      },
+      "selection_key_sha256": "000c4c9942d583524c38d157894f154ede1290ebd5026403cd947d1080dd14c4",
+      "source_flow_id": "192.168.141.99-192.168.128.40-36674-22-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "src_ip": "192.168.141.99",
+        "src_port": 36674
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh.pcap",
+      "capture_sha256": "20497f24d492aa936ce44fcdfdeed1ee2413ab5cbf7f58dbb2144bad9b00c658",
+      "case_id": "bruteforce-ssh-03",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh.pcap_Flow.csv",
+      "cfm_csv_sha256": "dfb561252cee117cf277c1f743a84f09b0ed30d4131c3d6d995f9cc12a21cba9",
+      "cfm_timestamp": "10/02/2025 09:31:10 AM",
+      "flow_duration_microseconds": 13193111.0,
+      "flow_end_seconds": 1739179883.193111,
+      "flow_start_seconds": 1739179870.0,
+      "label": "bruteforce-ssh",
+      "label_window": {
+        "detail_label": "bruteforce-ssh",
+        "end_margin_seconds": 4712.382395029068,
+        "end_seconds": 1739184595.575506,
+        "start_margin_seconds": 1262.8785166740417,
+        "start_seconds": 1739178607.1214833
+      },
+      "selection_key_sha256": "001c820a0777c8f1d9d63d001365911ad98b70418e1d74737be2d7e1459b8f09",
+      "source_flow_id": "192.168.141.99-192.168.128.40-55872-22-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "src_ip": "192.168.141.99",
+        "src_port": 55872
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh.pcap",
+      "capture_sha256": "20497f24d492aa936ce44fcdfdeed1ee2413ab5cbf7f58dbb2144bad9b00c658",
+      "case_id": "bruteforce-ssh-04",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh.pcap_Flow.csv",
+      "cfm_csv_sha256": "dfb561252cee117cf277c1f743a84f09b0ed30d4131c3d6d995f9cc12a21cba9",
+      "cfm_timestamp": "10/02/2025 10:43:42 AM",
+      "flow_duration_microseconds": 12539758.0,
+      "flow_end_seconds": 1739184234.539758,
+      "flow_start_seconds": 1739184222.0,
+      "label": "bruteforce-ssh",
+      "label_window": {
+        "detail_label": "bruteforce-ssh",
+        "end_margin_seconds": 361.03574800491333,
+        "end_seconds": 1739184595.575506,
+        "start_margin_seconds": 5614.878516674042,
+        "start_seconds": 1739178607.1214833
+      },
+      "selection_key_sha256": "00391076c8e3e54b2975ee306c6ec6ac4aa5cf900cd7e6afabf0bc9bb832bddd",
+      "source_flow_id": "192.168.141.99-192.168.128.40-57258-22-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "src_ip": "192.168.141.99",
+        "src_port": 57258
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh.pcap",
+      "capture_sha256": "20497f24d492aa936ce44fcdfdeed1ee2413ab5cbf7f58dbb2144bad9b00c658",
+      "case_id": "bruteforce-ssh-05",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh.pcap_Flow.csv",
+      "cfm_csv_sha256": "dfb561252cee117cf277c1f743a84f09b0ed30d4131c3d6d995f9cc12a21cba9",
+      "cfm_timestamp": "10/02/2025 10:02:13 AM",
+      "flow_duration_microseconds": 12054590.0,
+      "flow_end_seconds": 1739181745.05459,
+      "flow_start_seconds": 1739181733.0,
+      "label": "bruteforce-ssh",
+      "label_window": {
+        "detail_label": "bruteforce-ssh",
+        "end_margin_seconds": 2850.5209159851074,
+        "end_seconds": 1739184595.575506,
+        "start_margin_seconds": 3125.8785166740417,
+        "start_seconds": 1739178607.1214833
+      },
+      "selection_key_sha256": "004191da85e3f57be46d5b43e1d2b55577703fbb2172119171b770394bcd4bc7",
+      "source_flow_id": "192.168.141.99-192.168.128.40-40302-22-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 22,
+        "protocol": "TCP",
+        "src_ip": "192.168.141.99",
+        "src_port": 40302
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh-ftp.pcap",
+      "capture_sha256": "438ad2779972904c5e75be8c626d4b32ec618e23a1c9261223ef8c2f1faad7b9",
+      "case_id": "bruteforce-ftp-04",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh-ftp.pcap_Flow.csv",
+      "cfm_csv_sha256": "eaa695490536dc0e5f93357a756726ad09ec2116bf0b1caf1c5c2f7514bd75e8",
+      "cfm_timestamp": "10/02/2025 12:13:35 PM",
+      "flow_duration_microseconds": 100648.0,
+      "flow_end_seconds": 1739189615.100648,
+      "flow_start_seconds": 1739189615.0,
+      "label": "bruteforce-ftp",
+      "label_window": {
+        "detail_label": "bruteforce-ftp",
+        "end_margin_seconds": 2207.8706057071686,
+        "end_seconds": 1739191822.9712536,
+        "start_margin_seconds": 138.60550451278687,
+        "start_seconds": 1739189476.3944955
+      },
+      "selection_key_sha256": "002f89d399eb4be8241cfe03caa49352f424de1baa26446f085a3e56420b6f50",
+      "source_flow_id": "192.168.132.99-192.168.128.50-60362-21-6",
+      "tuple": {
+        "dst_ip": "192.168.128.50",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 60362
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh-ftp.pcap",
+      "capture_sha256": "438ad2779972904c5e75be8c626d4b32ec618e23a1c9261223ef8c2f1faad7b9",
+      "case_id": "bruteforce-ftp-06",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh-ftp.pcap_Flow.csv",
+      "cfm_csv_sha256": "eaa695490536dc0e5f93357a756726ad09ec2116bf0b1caf1c5c2f7514bd75e8",
+      "cfm_timestamp": "10/02/2025 12:22:35 PM",
+      "flow_duration_microseconds": 3870379.0,
+      "flow_end_seconds": 1739190158.870379,
+      "flow_start_seconds": 1739190155.0,
+      "label": "bruteforce-ftp",
+      "label_window": {
+        "detail_label": "bruteforce-ftp",
+        "end_margin_seconds": 1664.1008746623993,
+        "end_seconds": 1739191822.9712536,
+        "start_margin_seconds": 678.6055045127869,
+        "start_seconds": 1739189476.3944955
+      },
+      "selection_key_sha256": "00448c48eb50b8847ecaf3b45625e8b19dc39915dd11f7ee004401748b34491b",
+      "source_flow_id": "192.168.132.99-192.168.128.50-54818-21-6",
+      "tuple": {
+        "dst_ip": "192.168.128.50",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 54818
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh-ftp.pcap",
+      "capture_sha256": "438ad2779972904c5e75be8c626d4b32ec618e23a1c9261223ef8c2f1faad7b9",
+      "case_id": "bruteforce-ftp-07",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh-ftp.pcap_Flow.csv",
+      "cfm_csv_sha256": "eaa695490536dc0e5f93357a756726ad09ec2116bf0b1caf1c5c2f7514bd75e8",
+      "cfm_timestamp": "10/02/2025 12:22:59 PM",
+      "flow_duration_microseconds": 3866369.0,
+      "flow_end_seconds": 1739190182.866369,
+      "flow_start_seconds": 1739190179.0,
+      "label": "bruteforce-ftp",
+      "label_window": {
+        "detail_label": "bruteforce-ftp",
+        "end_margin_seconds": 1640.1048846244812,
+        "end_seconds": 1739191822.9712536,
+        "start_margin_seconds": 702.6055045127869,
+        "start_seconds": 1739189476.3944955
+      },
+      "selection_key_sha256": "004664a5f03b6af439c56644ef52af121d877c26af3ab834c08379e8e1fac6c9",
+      "source_flow_id": "192.168.132.99-192.168.128.50-43568-21-6",
+      "tuple": {
+        "dst_ip": "192.168.128.50",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 43568
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh-ftp.pcap",
+      "capture_sha256": "438ad2779972904c5e75be8c626d4b32ec618e23a1c9261223ef8c2f1faad7b9",
+      "case_id": "bruteforce-ftp-08",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh-ftp.pcap_Flow.csv",
+      "cfm_csv_sha256": "eaa695490536dc0e5f93357a756726ad09ec2116bf0b1caf1c5c2f7514bd75e8",
+      "cfm_timestamp": "10/02/2025 12:13:07 PM",
+      "flow_duration_microseconds": 3872536.0,
+      "flow_end_seconds": 1739189590.872536,
+      "flow_start_seconds": 1739189587.0,
+      "label": "bruteforce-ftp",
+      "label_window": {
+        "detail_label": "bruteforce-ftp",
+        "end_margin_seconds": 2232.098717689514,
+        "end_seconds": 1739191822.9712536,
+        "start_margin_seconds": 110.60550451278687,
+        "start_seconds": 1739189476.3944955
+      },
+      "selection_key_sha256": "00699bd90222e63324d43e03a320151e65c4e23e3a32d7a491a67507cb24e625",
+      "source_flow_id": "192.168.132.99-192.168.128.50-53384-21-6",
+      "tuple": {
+        "dst_ip": "192.168.128.50",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 53384
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh-ftp.pcap",
+      "capture_sha256": "438ad2779972904c5e75be8c626d4b32ec618e23a1c9261223ef8c2f1faad7b9",
+      "case_id": "bruteforce-ftp-10",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh-ftp.pcap_Flow.csv",
+      "cfm_csv_sha256": "eaa695490536dc0e5f93357a756726ad09ec2116bf0b1caf1c5c2f7514bd75e8",
+      "cfm_timestamp": "10/02/2025 12:18:25 PM",
+      "flow_duration_microseconds": 100552.0,
+      "flow_end_seconds": 1739189905.100552,
+      "flow_start_seconds": 1739189905.0,
+      "label": "bruteforce-ftp",
+      "label_window": {
+        "detail_label": "bruteforce-ftp",
+        "end_margin_seconds": 1917.8707015514374,
+        "end_seconds": 1739191822.9712536,
+        "start_margin_seconds": 428.60550451278687,
+        "start_seconds": 1739189476.3944955
+      },
+      "selection_key_sha256": "00adbba0012d666533f30f564c5fe4938c77e3d2eb85c896b5e8a52986d22b9e",
+      "source_flow_id": "192.168.132.99-192.168.128.50-46116-21-6",
+      "tuple": {
+        "dst_ip": "192.168.128.50",
+        "dst_port": 21,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 46116
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-dos-slowloris.pcap",
+      "capture_sha256": "aaa2ef54330989a83e702b4005a8c3d05bd2cb7e6b29df210c9ba48840918acf",
+      "case_id": "dos-slowloris-01",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-dos-slowloris.pcap_Flow.csv",
+      "cfm_csv_sha256": "d31f123bcb4adf1bd03b2bf8f0084091a47bd452685f79fc69a3e27eeca3477c",
+      "cfm_timestamp": "11/02/2025 11:15:31 AM",
+      "flow_duration_microseconds": 110974795.0,
+      "flow_end_seconds": 1739272641.974795,
+      "flow_start_seconds": 1739272531.0,
+      "label": "dos-slowloris",
+      "label_window": {
+        "detail_label": "dos-slowloris",
+        "end_margin_seconds": 5334.368005990982,
+        "end_seconds": 1739277976.342801,
+        "start_margin_seconds": 7491.521243572235,
+        "start_seconds": 1739265039.4787564
+      },
+      "selection_key_sha256": "0003b4c8e70c3ef758127add35f10ec58b0d1a1d2ab52c44dc856774d3202eb0",
+      "source_flow_id": "192.168.132.99-192.168.128.40-39842-80-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 39842
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-dos-slowloris.pcap",
+      "capture_sha256": "aaa2ef54330989a83e702b4005a8c3d05bd2cb7e6b29df210c9ba48840918acf",
+      "case_id": "dos-slowloris-02",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-dos-slowloris.pcap_Flow.csv",
+      "cfm_csv_sha256": "d31f123bcb4adf1bd03b2bf8f0084091a47bd452685f79fc69a3e27eeca3477c",
+      "cfm_timestamp": "11/02/2025 01:26:26 PM",
+      "flow_duration_microseconds": 115018882.0,
+      "flow_end_seconds": 1739280501.018882,
+      "flow_start_seconds": 1739280386.0,
+      "label": "dos-slowloris",
+      "label_window": {
+        "detail_label": "dos-slowloris",
+        "end_margin_seconds": 716.710521697998,
+        "end_seconds": 1739281217.7294037,
+        "start_margin_seconds": 9966.66705274582,
+        "start_seconds": 1739270419.3329473
+      },
+      "selection_key_sha256": "000853f21522e5209f27b116166d1bfe5bdd2014b7b632ab9fcbff596ae35450",
+      "source_flow_id": "192.168.141.99-192.168.128.40-43050-80-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "src_ip": "192.168.141.99",
+        "src_port": 43050
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-dos-slowloris.pcap",
+      "capture_sha256": "aaa2ef54330989a83e702b4005a8c3d05bd2cb7e6b29df210c9ba48840918acf",
+      "case_id": "dos-slowloris-03",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-dos-slowloris.pcap_Flow.csv",
+      "cfm_csv_sha256": "d31f123bcb4adf1bd03b2bf8f0084091a47bd452685f79fc69a3e27eeca3477c",
+      "cfm_timestamp": "11/02/2025 12:59:09 PM",
+      "flow_duration_microseconds": 110951830.0,
+      "flow_end_seconds": 1739278859.95183,
+      "flow_start_seconds": 1739278749.0,
+      "label": "dos-slowloris",
+      "label_window": {
+        "detail_label": "dos-slowloris",
+        "end_margin_seconds": 2357.777573823929,
+        "end_seconds": 1739281217.7294037,
+        "start_margin_seconds": 8329.66705274582,
+        "start_seconds": 1739270419.3329473
+      },
+      "selection_key_sha256": "00098fd43c5cbcc841ad20034ba0aecc8b3c3cbad37caf21ec262989e0033075",
+      "source_flow_id": "192.168.141.99-192.168.128.40-46500-80-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "src_ip": "192.168.141.99",
+        "src_port": 46500
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-dos-slowloris.pcap",
+      "capture_sha256": "aaa2ef54330989a83e702b4005a8c3d05bd2cb7e6b29df210c9ba48840918acf",
+      "case_id": "dos-slowloris-04",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-dos-slowloris.pcap_Flow.csv",
+      "cfm_csv_sha256": "d31f123bcb4adf1bd03b2bf8f0084091a47bd452685f79fc69a3e27eeca3477c",
+      "cfm_timestamp": "11/02/2025 01:06:32 PM",
+      "flow_duration_microseconds": 112755700.0,
+      "flow_end_seconds": 1739279304.7557,
+      "flow_start_seconds": 1739279192.0,
+      "label": "dos-slowloris",
+      "label_window": {
+        "detail_label": "dos-slowloris",
+        "end_margin_seconds": 1912.973703622818,
+        "end_seconds": 1739281217.7294037,
+        "start_margin_seconds": 8772.66705274582,
+        "start_seconds": 1739270419.3329473
+      },
+      "selection_key_sha256": "000a30b721929b6316b4fe3fc0174cf4092e0c81465e9e2bb8e54c83320ee107",
+      "source_flow_id": "192.168.141.99-192.168.128.40-34698-80-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "src_ip": "192.168.141.99",
+        "src_port": 34698
+      }
+    },
+    {
+      "capture_file": ".local/data/genis-preflight-20261217/multicapture/attack-dos-slowloris.pcap",
+      "capture_sha256": "aaa2ef54330989a83e702b4005a8c3d05bd2cb7e6b29df210c9ba48840918acf",
+      "case_id": "dos-slowloris-05",
+      "cfm_csv": ".local/runs/genis-multicapture-20261217/cfm-output/attack-dos-slowloris.pcap_Flow.csv",
+      "cfm_csv_sha256": "d31f123bcb4adf1bd03b2bf8f0084091a47bd452685f79fc69a3e27eeca3477c",
+      "cfm_timestamp": "11/02/2025 10:35:57 AM",
+      "flow_duration_microseconds": 117189900.0,
+      "flow_end_seconds": 1739270274.1899,
+      "flow_start_seconds": 1739270157.0,
+      "label": "dos-slowloris",
+      "label_window": {
+        "detail_label": "dos-slowloris",
+        "end_margin_seconds": 7702.152901172638,
+        "end_seconds": 1739277976.342801,
+        "start_margin_seconds": 5117.521243572235,
+        "start_seconds": 1739265039.4787564
+      },
+      "selection_key_sha256": "000a36cc6f36300b0305e26cc91446b040ce4822cb7e6303c062bd6819798d89",
+      "source_flow_id": "192.168.132.99-192.168.128.40-40538-80-6",
+      "tuple": {
+        "dst_ip": "192.168.128.40",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "src_ip": "192.168.132.99",
+        "src_port": 40538
+      }
+    }
+  ],
+  "dataset": "GeNIS GECAD v1.0.0, CC BY 4.0",
+  "ground_truth": {
+    "path": ".local/data/genis-preflight-20261217/info/0-info/genis-ground-truth.csv",
+    "sha256": "2c45c27bd84c98788a91f3909e653a7f1e949f894a4806f7324e1c0432acb19e"
+  },
+  "per_label": 20,
+  "reconstruction_preflight": {
+    "candidate_pool_per_label": 20,
+    "ftp_selected_case_ids": [
+      "bruteforce-ftp-04",
+      "bruteforce-ftp-06",
+      "bruteforce-ftp-07",
+      "bruteforce-ftp-08",
+      "bruteforce-ftp-10"
+    ],
+    "method": "CICFlowMeter 4.0 on isolated original PCAP; strict directional five-tuple and publisher-window join; exact equality of all 15 features after float32 conversion",
+    "model_scoring_used_for_selection": false,
+    "note": "FTP selection uses first five hash-ordered candidates that passed original-flow feature parity because not every candidate could be uniquely reconstructed; the chosen FTP variant pairs later have two matching strict-window rows for two cases, resolved by closest original duration.",
+    "reconstruction_pass_counts": {
+      "bruteforce-ftp": 5,
+      "bruteforce-smb": 5,
+      "bruteforce-ssh": 5,
+      "dos-slowloris": 5
+    }
+  },
+  "sampling_protocol": "e6-genis-packetization-multiflow-v2",
+  "schema_version": 1,
+  "selection": "Within each four predefined TCP attack labels, sort the first 20 candidates by the deterministic SHA-256 key from label/tuple/CFM start, requiring positive payload bytes, one publisher-window match, and >=2s window-boundary margin. Before scoring, require the original isolated PCAP CFM vector to match exactly one full-capture strict-joined row. For SMB, SSH and Slowloris take the first five candidates after this check; for FTP take the first five passing candidates in the first-20 hash pool. No model scores or decisions are used.",
+  "selection_counts": {
+    "bruteforce-ftp": {
+      "candidate_pool_rows": 20,
+      "eligible_rows": 5993,
+      "input_rows": 15210,
+      "inside_boundary_margin_rows": 5993,
+      "payload_rows": 8798,
+      "selected_rows": 5,
+      "unique_window_rows": 6009,
+      "valid_tcp_rows": 14864
+    },
+    "bruteforce-smb": {
+      "candidate_pool_rows": 20,
+      "eligible_rows": 9651,
+      "input_rows": 10088,
+      "inside_boundary_margin_rows": 9651,
+      "payload_rows": 10001,
+      "selected_rows": 5,
+      "unique_window_rows": 10000,
+      "valid_tcp_rows": 10015
+    },
+    "bruteforce-ssh": {
+      "candidate_pool_rows": 20,
+      "eligible_rows": 2215,
+      "input_rows": 4144,
+      "inside_boundary_margin_rows": 2215,
+      "payload_rows": 2247,
+      "selected_rows": 5,
+      "unique_window_rows": 2234,
+      "valid_tcp_rows": 4058
+    },
+    "dos-slowloris": {
+      "candidate_pool_rows": 20,
+      "eligible_rows": 28662,
+      "input_rows": 29336,
+      "inside_boundary_margin_rows": 28662,
+      "payload_rows": 28833,
+      "selected_rows": 5,
+      "unique_window_rows": 28831,
+      "valid_tcp_rows": 29133
+    }
+  },
+  "sources": [
+    {
+      "capture": {
+        "path": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-smb.pcap",
+        "sha256": "3895bd463bce4863642ed53924c66c53c7f475bebe042b0356fb21924847fc6c"
+      },
+      "cfm_csv": {
+        "path": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-smb.pcap_Flow.csv",
+        "sha256": "76e2f9827e396a26f2ad044dfb8c02e515906579deb4fdf58f79b4fa99d89a2a"
+      },
+      "label": "bruteforce-smb",
+      "label_windows": 1
+    },
+    {
+      "capture": {
+        "path": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh.pcap",
+        "sha256": "20497f24d492aa936ce44fcdfdeed1ee2413ab5cbf7f58dbb2144bad9b00c658"
+      },
+      "cfm_csv": {
+        "path": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh.pcap_Flow.csv",
+        "sha256": "dfb561252cee117cf277c1f743a84f09b0ed30d4131c3d6d995f9cc12a21cba9"
+      },
+      "label": "bruteforce-ssh",
+      "label_windows": 2
+    },
+    {
+      "capture": {
+        "path": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-ssh-ftp.pcap",
+        "sha256": "438ad2779972904c5e75be8c626d4b32ec618e23a1c9261223ef8c2f1faad7b9"
+      },
+      "cfm_csv": {
+        "path": ".local/runs/genis-multicapture-20261217/cfm-output/attack-bruteforce-ssh-ftp.pcap_Flow.csv",
+        "sha256": "eaa695490536dc0e5f93357a756726ad09ec2116bf0b1caf1c5c2f7514bd75e8"
+      },
+      "label": "bruteforce-ftp",
+      "label_windows": 1
+    },
+    {
+      "capture": {
+        "path": ".local/data/genis-preflight-20261217/multicapture/attack-dos-slowloris.pcap",
+        "sha256": "aaa2ef54330989a83e702b4005a8c3d05bd2cb7e6b29df210c9ba48840918acf"
+      },
+      "cfm_csv": {
+        "path": ".local/runs/genis-multicapture-20261217/cfm-output/attack-dos-slowloris.pcap_Flow.csv",
+        "sha256": "d31f123bcb4adf1bd03b2bf8f0084091a47bd452685f79fc69a3e27eeca3477c"
+      },
+      "label": "dos-slowloris",
+      "label_windows": 2
+    }
+  ],
+  "status": "selected_before_model_scoring"
+}

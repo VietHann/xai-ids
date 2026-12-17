@@ -103,6 +103,9 @@ REPORT_FILES = (
     "results/cic-unsw-transfer-preflight-20261216.json",
     "e6-genis-packetization-pilot.md",
     "results/e6-genis-packetization-20261217.json",
+    "e6-genis-packetization-multiflow.md",
+    "results/e6-genis-packetization-multiflow-20261217.json",
+    "results/e6-genis-packetization-sample-20261217.json",
 )
 GROUPED_SIMARGL_MODELS = ("lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm")
 GROUPED_SIMARGL_RUN_FILES = tuple(
@@ -135,7 +138,10 @@ SOURCE_FILES = (
     "scripts/map_genis_e1_15.py",
     "scripts/score_genis_e1_15_transfer.py",
     "scripts/e6_genis_packetization.py",
+    "scripts/select_e6_genis_packetization_sample.py",
+    "scripts/prepare_e6_genis_packetization_sample.py",
     "scripts/score_e6_genis_packetization_pair.py",
+    "scripts/score_e6_genis_packetization_sample.py",
     "requirements-e6-packet.txt",
     "tests/test_genis_cfm_join.py",
     "tests/test_e6_packetization.py",
@@ -258,7 +264,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "đã là 62.6854%, target 99.6417%. PSI/TreeSHAP packet-length mô tả shift, không chứng minh nhân quả; "
         "ROC frontier hậu kiểm chỉ cho recall 0.775% ở FPR cap 1% và 13.19% ở cap 10%; cutoff này không "
         "dùng để chọn/deploy. Xem report/trustlab-shift-diagnostic.md và expanded JSON receipt.\n\n"
-        "E6 bổ sung một packetization pilot trên một SMB TCP flow thật của GeNIS: 7 packet thành 9, giữ nguyên TCP byte stream, tuple và cửa sổ nhãn; hai trên năm quyết định model seed đổi dưới ngưỡng E1 khóa. TreeSHAP chỉ tính trên flow gốc. Đây là score-sensitivity observation một mẫu, không phải E6 faithfulness metric hay validation tổng quát; report/e6-genis-packetization-pilot.md và JSON aggregate lưu giới hạn/hash.\n\n"
+        "E6 bổ sung hai packetization sensitivity analyses trên GeNIS. Pilot SMB đơn luồng tạo 2/5 decision flips. Follow-up trên 20 flow/4 attack capture tạo 15/100 frozen decision flips (10 SMB Attack→Normal, 5 SSH Normal→Attack); ở 8/20 flow, CICFlowMeter total backward bytes tăng 3 dù sequence-aware payload fingerprints khớp. Không chạy XAI trên variants; đây là packetization→extractor→model sensitivity ngoài E6 denominator, không phải faithfulness estimate hay capture holdout. Reports, aggregate receipts, protocol/code/input/model hashes nằm trong report/.\n\n"
         "GeNIS PCAP transfer dùng CICFlowMeter 4.0 và strict tuple/window join trên capture chọn sau preflight. Phép 7 feature cũ cho FNR 100% ở SMB/UDP. Follow-up dùng 15 feature với saved CICIDS Core Stage 1 models có E1 metric parity: model khớp bundle và score-array hashes, replay dự đoán chính xác; threshold, best iteration và metrics validation/test nguồn khớp receipt E1. Receipt không lưu model SHA nên không xác nhận được bitwise identity với checkpoint E1 lịch sử. FNR transfer trung bình 0% ở FTP/UDP nhưng benign FPR 18,1–45,1% theo seed; SMB có độ biến thiên cao. Đây là transfer khám phá ngoài E1/E6, không evidence production. Xem report/genis-multicapture-transfer.md và JSON bổ sung.\n\n"
         "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
         "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "

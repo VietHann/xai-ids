@@ -60,6 +60,9 @@ def extract_pcapng_tcp_tuple(
     src_port: int,
     dst_ip: str,
     dst_port: int,
+    start_seconds: float | None = None,
+    end_seconds: float | None = None,
+    time_tolerance_seconds: float = 0.0,
 ) -> dict:
     """Extract one IPv4/TCP five-tuple from pcapng into microsecond classic PCAP.
 
@@ -67,6 +70,14 @@ def extract_pcapng_tcp_tuple(
     resolution and offset. This avoids relabeling nanosecond ticks as microseconds.
     """
     source, destination = Path(source), Path(destination)
+    if (start_seconds is None) != (end_seconds is None):
+        raise ValueError("start_seconds and end_seconds must be supplied together")
+    if (start_seconds is not None and
+            (not math.isfinite(start_seconds) or not math.isfinite(end_seconds)
+             or end_seconds < start_seconds)):
+        raise ValueError("packet time window must be finite and ordered")
+    if not math.isfinite(time_tolerance_seconds) or time_tolerance_seconds < 0:
+        raise ValueError("time_tolerance_seconds must be finite and nonnegative")
     wanted = {
         (str(ipaddress.IPv4Address(src_ip)), int(src_port),
          str(ipaddress.IPv4Address(dst_ip)), int(dst_port)),
@@ -137,6 +148,11 @@ def extract_pcapng_tcp_tuple(
                 raise ValueError("selected TCP flow is not Ethernet encapsulated")
             ticks = (high << 32) | low
             timestamp = iface["ts_offset"] + ticks / iface["ts_resolution"]
+            if (start_seconds is not None and
+                    not (start_seconds - time_tolerance_seconds <= timestamp
+                         <= end_seconds + time_tolerance_seconds)):
+                offset += block_len
+                continue
             seconds = math.floor(timestamp)
             microseconds = round((timestamp - seconds) * 1_000_000)
             if microseconds >= 1_000_000:
@@ -174,14 +190,57 @@ def _tuple(packet: Packet) -> tuple[str, int, str, int]:
 
 
 def _payload_hashes(packets: Iterable[Packet]) -> dict[str, str]:
-    streams: dict[tuple[str, int, str, int], bytearray] = {}
+    streams: dict[tuple[str, int, str, int], list[tuple[int, bytes]]] = {}
     for packet in packets:
         tcp = packet[TCP]
         payload = bytes(tcp.payload)
         if payload:
-            streams.setdefault(_tuple(packet), bytearray()).extend(payload)
-    return {"|".join(map(str, key)): hashlib.sha256(value).hexdigest()
-            for key, value in sorted(streams.items())}
+            streams.setdefault(_tuple(packet), []).append((int(tcp.seq), payload))
+    fingerprints = {}
+    for key, segments in sorted(streams.items()):
+        origin = segments[0][0]
+        relative = []
+        for sequence, payload in segments:
+            offset = (sequence - origin) & 0xFFFFFFFF
+            if offset >= 0x80000000:
+                offset -= 0x100000000
+            relative.append((offset, payload))
+        shift = min(offset for offset, _payload in relative)
+        ordered = sorted((offset - shift, payload) for offset, payload in relative)
+        chunks: list[tuple[int, bytes]] = []
+        chunk_start: int | None = None
+        stream = bytearray()
+        cursor = 0
+        for offset, payload in ordered:
+            if chunk_start is None:
+                chunk_start = offset
+                stream.extend(payload)
+                cursor = offset + len(payload)
+                continue
+            if offset > cursor:
+                chunks.append((chunk_start, bytes(stream)))
+                chunk_start = offset
+                stream = bytearray(payload)
+                cursor = offset + len(payload)
+                continue
+            overlap = cursor - offset
+            if overlap > 0:
+                overlap_len = min(overlap, len(payload))
+                existing_start = offset - chunk_start
+                if stream[existing_start:existing_start + overlap_len] != payload[:overlap_len]:
+                    raise ValueError("overlapping TCP payload sequence ranges contain different bytes")
+            if len(payload) > overlap:
+                stream.extend(payload[max(overlap, 0):])
+                cursor = offset + len(payload)
+        if chunk_start is not None:
+            chunks.append((chunk_start, bytes(stream)))
+        digest = hashlib.sha256()
+        for offset, payload in chunks:
+            digest.update(struct.pack("!Q", offset))
+            digest.update(struct.pack("!Q", len(payload)))
+            digest.update(payload)
+        fingerprints["|".join(map(str, key))] = digest.hexdigest()
+    return fingerprints
 
 
 def segment_tcp_payload_pcap(

@@ -68,6 +68,13 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/e1-simargl2021-grouped-vector/simargl2021/dnn/seed42.json" in bundle.namelist()
         assert "report/results/e1-simargl2021-grouped-vector/simargl2021/svm/seed46.log" in bundle.namelist()
         assert "report/results/e1-simargl2021-grouped-vector/runtimes/t4-smoke/seed42.json" in bundle.namelist()
+        assert "report/e6-genis-packetization-pilot.md" in bundle.namelist()
+        assert "report/e6-genis-packetization-multiflow.md" in bundle.namelist()
+        assert "report/results/e6-genis-packetization-multiflow-20261217.json" in bundle.namelist()
+        assert "report/results/e6-genis-packetization-sample-20261217.json" in bundle.namelist()
+        assert "source/scripts/select_e6_genis_packetization_sample.py" in bundle.namelist()
+        assert "source/scripts/prepare_e6_genis_packetization_sample.py" in bundle.namelist()
+        assert "source/scripts/score_e6_genis_packetization_sample.py" in bundle.namelist()
         assert bundle.testzip() is None
         for line in bundle.read("MANIFEST.sha256").decode().splitlines():
             expected, name = line.split("  ", 1)
