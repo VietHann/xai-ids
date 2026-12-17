@@ -5,7 +5,8 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "CICIDS-2017"))
-from capture_audit import DAYS, EXPECTED, capture_manifest, holdout_folds  # noqa: E402
+from capture_audit import BASELINES, DAYS, EXPECTED, capture_manifest, holdout_folds  # noqa: E402
+from All_models import PAPER_MODELS  # noqa: E402
 
 
 def test_holdouts_cover_mixed_days_and_never_cross_split():
@@ -16,6 +17,10 @@ def test_holdouts_cover_mixed_days_and_never_cross_split():
         assert f["validation"] != f["test"]
         assert set(f["train"]) == set(DAYS) - {f["validation"], f["test"]}
         assert "monday" in f["train"]
+
+
+def test_capture_matrix_exposes_all_primary_e1_models():
+    assert list(BASELINES) == PAPER_MODELS
 
 
 def test_capture_manifest_rejects_incomplete_or_unexpected_files(tmp_path):
@@ -67,18 +72,69 @@ def test_checkpoint_replays_completed_folds_and_checks_provenance(monkeypatch, t
     fold = next(module.holdout_folds())
     monkeypatch.setattr(module, "holdout_folds", lambda: iter([fold]))
     trained = []
-    def fit(frames, hashes, picked, seed, fpr, kind):
-        trained.append(kind)
-        return {"model": kind, "days": picked, "test": {"fpr": .0, "fnr": .2}}
+    def fit(frames, hashes, picked, seed, fpr, kind, **kwargs):
+        trained.append((kind, seed, kwargs))
+        return {"model": kind, "seed": seed, "days": picked,
+                "max_epochs": kwargs["max_epochs"], "patience": kwargs["patience"],
+                "test": {"n_normal": 1, "n_attack": 1, "fpr": .0, "fnr": .2,
+                         "recall": .8},
+                "test_roc_auc": .9, "test_average_precision": .7}
     monkeypatch.setattr(module, "fold_audit", fit)
     args = ["capture_audit.py", "--raw-dir", str(tmp_path), "--out", str(tmp_path/"out.json"),
             "--model", "ada", "--checkpoint-dir", str(tmp_path/"checkpoints")]
     monkeypatch.setattr(sys, "argv", args)
     module.main()
     module.main()
-    assert trained == ["ada"]
+    assert trained == [("ada", 42, {"max_epochs": 200, "patience": 10})]
     assert json.loads((tmp_path/"out.json").read_text())["folds"][0]["model"] == "ada"
     # A different seed cannot accidentally read the previous fold files.
     monkeypatch.setattr(sys, "argv", args + ["--seed", "43"])
     with pytest.raises(SystemExit):
         module.main()
+
+
+def test_summary_reports_seed_mean_and_sample_sd():
+    from capture_audit import summarize_runs
+
+    fold = {"model": "lgbm", "days": {"test": "tuesday"}}
+    rows = [
+        {**fold, "seed": 42, "test": {"n_normal": 100, "n_attack": 10,
+                                         "fpr": .01, "fnr": .2, "recall": .8},
+         "test_roc_auc": .9, "test_average_precision": .7},
+        {**fold, "seed": 43, "test": {"n_normal": 100, "n_attack": 10,
+                                         "fpr": .03, "fnr": .4, "recall": .6},
+         "test_roc_auc": .8, "test_average_precision": .5},
+    ]
+
+    result = summarize_runs(rows)
+
+    assert result[0]["support"] == {"normal": 100, "attack": 10}
+    assert result[0]["metrics"]["fpr"] == {"mean": .02, "sd_sample": pytest.approx(.0141421356)}
+    assert result[0]["metrics"]["average_precision"] == {"mean": .6, "sd_sample": pytest.approx(.1414213562)}
+
+
+def test_positive_probability_reads_tensorflow_dnn_output_without_classes_attribute():
+    import numpy as np
+    from capture_audit import positive_probability
+
+    class FakeDNN:
+        def predict(self, values, verbose=0):
+            assert values.dtype == np.float32
+            assert verbose == 0
+            return np.array([[.8, .2], [.1, .9]], dtype=np.float32)
+
+    result = positive_probability(FakeDNN(), "dnn", __import__("pandas").DataFrame({"x": [1, 2]}))
+
+    assert result.tolist() == pytest.approx([.2, .9])
+
+
+def test_positive_probability_rejects_invalid_dnn_class_order_shape():
+    import numpy as np
+    from capture_audit import positive_probability
+
+    class FakeDNN:
+        def predict(self, values, verbose=0):
+            return np.ones((len(values), 1), dtype=np.float32)
+
+    with pytest.raises(ValueError, match="two-column"):
+        positive_probability(FakeDNN(), "dnn", __import__("pandas").DataFrame({"x": [1]}))

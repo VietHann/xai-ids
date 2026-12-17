@@ -1,11 +1,11 @@
-# Full software suite after sequence-aware packetization checks
+# Full software suite after capture-day E1 matrix support
 
-- Latest rerun: **336 passed, 4 warnings, 70.56 seconds** on 17 December 2026 (after final package-manifest assertion).
+- Latest rerun: **340 passed, 4 warnings, 52.66 seconds** on 17 December 2026 (after capture-day E1 matrix/checkpoint summary coverage).
 - Command: `docker run --rm -e PYTHONPATH=/work:/work/Framework:/work/.local/tools/scapy-2.8.0 -v "$PWD:/work" -w /work xai-ids:benchmark pytest -q`.
 - Runtime: Docker Linux x86_64, Python 3.12.16, CPU.
-- Includes 5 packetization tests for pcapng timestamp resolution and filtering, TCP payload segmentation, retransmission-aware sequence-stream fingerprints, and packet-order safeguards. Also covers the package CLI default pointing at the full verified aggregate inventory, plus the multi-label GeNIS conservative CICFlowMeter tuple/window join, E1 15-feature CFM aliases and output column order, frozen CICIDS transfer metrics, derived capture-ID provenance, deterministic bounded TreeSHAP sampling, and GeNIS CSV/SVG summary output alongside the existing repository suite. The new 15-feature mapper and unchanged 7-feature transfer path have dedicated regression coverage.
+- Includes 9 CICIDS capture-day audit tests, including DNN two-class probability validation for four disjoint day folds, all seven E1 models, seed-level checkpoint/resume provenance, and mean/sample-SD aggregation; 5 packetization tests for pcapng timestamp resolution and filtering, TCP payload segmentation, retransmission-aware sequence-stream fingerprints, and packet-order safeguards; plus the package CLI, GeNIS join, E1 15-feature mapper, frozen transfer, TreeSHAP sampling, and report generation regressions.
 - An independent scoring replay on the original IoT-23 Capture 8 mapped CSV also matched all five per-seed metrics exactly against its prior transfer receipt.
 
 The software suite verifies code behavior. It does not establish GeNIS capture representativeness, confirmatory external validity, XAI faithfulness, analyst utility, production performance, or an operational SLA.
 
-- Previous full run before manifest publication and final package assertion: **336 passed, 4 warnings, 62.26 seconds**.
+- Previous full run after capture-day E1 matrix support but before DNN inference adapter coverage: **338 passed, 4 warnings, 43.71 seconds**. The preceding full run had 336 passed, 4 warnings, 70.56 seconds.
