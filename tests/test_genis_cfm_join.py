@@ -104,3 +104,61 @@ def test_capture_join_can_assign_multiple_attack_detail_labels(tmp_path):
 
     assert [row["detail_label"] for row in rows] == ["Benign", "dos-hulk", "dos-slowloris"]
     assert counts["attack_mapped_rows"] == 2
+
+
+def test_e1_15_feature_aliases_map_to_cicids_names_without_changing_join(tmp_path):
+    names = list(genis.E1_15_TARGET_FEATURES)
+    columns = [genis.E1_15_CFM_COLUMNS.get(name, name) for name in names]
+    fields = list(dict.fromkeys([*columns, "Src IP", "Src Port", "Dst IP", "Dst Port",
+                                 "Protocol", "Timestamp", "Flow Duration"]))
+
+    def row(src, base):
+        result = {name: str(base + index) for index, name in enumerate(names)}
+        result.update({"Src IP": src, "Src Port": "50000", "Dst IP": "192.168.128.40",
+                       "Dst Port": "80", "Protocol": "6",
+                       "Timestamp": "12/02/2025 04:40:20 PM", "Flow Duration": "500000"})
+        return {genis.E1_15_CFM_COLUMNS.get(name, name): value
+                for name, value in result.items()}
+
+    benign_path, attack_path = tmp_path / "benign.csv", tmp_path / "attack.csv"
+    for path, rows in ((benign_path, [row("10.0.0.1", 100)]),
+                       (attack_path, [row("192.168.132.99", 200)])):
+        with path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+    window = {"start": 1739378420.3996346, "end": 1739378521.0211437,
+              "protocol": None, "src_ip": "192.168.132.99", "src_port": None,
+              "dst_ip": "192.168.128.40", "dst_port": 80, "label": "dos-hulk"}
+
+    mapped, counts = genis.map_capture_rows(
+        benign_path, attack_path, [window], feature_names=names,
+        input_columns=genis.E1_15_CFM_COLUMNS,
+    )
+
+    assert counts["benign_mapped_rows"] == counts["attack_mapped_rows"] == 1
+    assert list(mapped[0])[:15] == names
+    assert list(mapped[1])[:15] == names
+    assert mapped[0]["Total Length of Bwd Packets"] == 101.0
+    assert mapped[1]["Total Length of Bwd Packets"] == 201.0
+    assert mapped[1]["Destination Port"] == 80.0
+    assert mapped[1]["Avg Bwd Segment Size"] == 206.0
+    assert mapped[1]["Init_Win_bytes_backward"] == 208.0
+    assert mapped[1]["Total Length of Fwd Packets"] == 209.0
+    assert mapped[1]["Init_Win_bytes_forward"] == 211.0
+    assert mapped[1]["Max Packet Length"] == 214.0
+    assert mapped[1]["detail_label"] == "dos-hulk"
+
+
+def test_write_csv_new_uses_requested_feature_order(tmp_path):
+    features = list(genis.E1_15_TARGET_FEATURES)
+    row = {name: float(index) for index, name in enumerate(features)}
+    row.update({"label": "Benign", "detail_label": "Benign", "capture_id": "background"})
+    output = tmp_path / "mapped.csv"
+
+    genis.write_csv_new(output, [row], features)
+
+    with output.open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        assert reader.fieldnames == [*features, "label", "detail_label", "capture_id"]
+        assert next(reader)["Max Packet Length"] == "14.0"

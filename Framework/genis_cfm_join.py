@@ -23,6 +23,32 @@ TARGET_FEATURES = (
     "Packet Length Mean",
     "Packet Length Max",
 )
+E1_15_TARGET_FEATURES = (
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length",
+)
+E1_15_CFM_COLUMNS = {
+    "Total Length of Bwd Packets": "Total Length of Bwd Packet",
+    "Destination Port": "Dst Port",
+    "Avg Bwd Segment Size": "Bwd Segment Size Avg",
+    "Init_Win_bytes_backward": "Bwd Init Win Bytes",
+    "Total Length of Fwd Packets": "Total Length of Fwd Packet",
+    "Init_Win_bytes_forward": "FWD Init Win Bytes",
+    "Max Packet Length": "Packet Length Max",
+}
 CFM_TIMESTAMP_FORMAT = "%d/%m/%Y %I:%M:%S %p"
 TIMESTAMP_ROUNDING_TOLERANCE_SECONDS = 0.51
 PCAPNG_MAGIC = bytes.fromhex("0a0d0d0a")
@@ -79,11 +105,12 @@ def read_ground_truth(path: Path, detail_label: str) -> list[dict]:
     return windows
 
 
-def _valid_flow_features(row: dict[str, str]) -> tuple[dict[str, float] | None, str | None]:
+def _valid_flow_features(row: dict[str, str], feature_names=TARGET_FEATURES,
+                         input_columns=None) -> tuple[dict[str, float] | None, str | None]:
     values = {}
-    for name in TARGET_FEATURES:
+    for name in feature_names:
         try:
-            value = float(row[name])
+            value = float(row[(input_columns or {}).get(name, name)])
         except (KeyError, TypeError, ValueError):
             return None, "invalid_feature"
         if not math.isfinite(value):
@@ -130,7 +157,9 @@ def _matching_windows(flow: dict, windows: list[dict]) -> list[dict]:
 def map_capture_rows(benign_csv: Path, attack_csv: Path,
                      attack_windows: list[dict], *,
                      benign_capture_id: str = "benign-background-activity",
-                     attack_capture_id: str = "attack-dos-hulk") -> tuple[list[dict], dict]:
+                     attack_capture_id: str = "attack-dos-hulk",
+                     feature_names=TARGET_FEATURES,
+                     input_columns=None) -> tuple[list[dict], dict]:
     mapped: list[dict] = []
     counts = {
         "benign_input_rows": 0,
@@ -153,7 +182,7 @@ def map_capture_rows(benign_csv: Path, attack_csv: Path,
         invalid_key = "attack_excluded_invalid_rows" if is_attack else "benign_excluded_invalid_rows"
         with source_path.open(newline="", encoding="utf-8-sig") as stream:
             reader = csv.DictReader(stream)
-            required = set(TARGET_FEATURES) | {
+            required = { (input_columns or {}).get(name, name) for name in feature_names } | {
                 "Src IP", "Src Port", "Dst IP", "Dst Port", "Protocol",
                 "Timestamp", "Flow Duration",
             }
@@ -161,7 +190,7 @@ def map_capture_rows(benign_csv: Path, attack_csv: Path,
                 raise ValueError(f"Unexpected CICFlowMeter schema in {source_path}")
             for row in reader:
                 counts[input_key] += 1
-                features, invalid_reason = _valid_flow_features(row)
+                features, invalid_reason = _valid_flow_features(row, feature_names, input_columns)
                 if invalid_reason:
                     counts[invalid_key] += 1
                     continue
@@ -185,7 +214,7 @@ def map_capture_rows(benign_csv: Path, attack_csv: Path,
                     detail = matches[0]["label"]
                 else:
                     detail = "Benign"
-                mapped.append({**{name: features[name] for name in TARGET_FEATURES},
+                mapped.append({**{name: features[name] for name in feature_names},
                                "label": "Malicious" if is_attack else "Benign",
                                "detail_label": detail,
                                "capture_id": capture})
@@ -196,13 +225,14 @@ def map_capture_rows(benign_csv: Path, attack_csv: Path,
     return mapped, counts
 
 
-def write_csv_new(path: Path, rows: list[dict]) -> None:
+def write_csv_new(path: Path, rows: list[dict], feature_names=None) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         raise FileExistsError(f"Refusing to overwrite mapped dataset: {path}")
     with path.open("x", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=[*TARGET_FEATURES, "label",
+        fields = tuple(feature_names or TARGET_FEATURES)
+        writer = csv.DictWriter(stream, fieldnames=[*fields, "label",
                                                     "detail_label", "capture_id"])
         writer.writeheader()
         writer.writerows(rows)
@@ -214,7 +244,8 @@ def build_receipt(*, ground_truth: Path, benign_pcap: Path, attack_pcap: Path,
                   elapsed_seconds: float,
                   attack_detail_labels: list[str] | None = None,
                   benign_capture_id: str = "benign-background-activity",
-                  attack_capture_id: str = "attack-dos-hulk") -> dict:
+                  attack_capture_id: str = "attack-dos-hulk",
+                  feature_names=TARGET_FEATURES) -> dict:
     attack_detail_labels = attack_detail_labels or ["dos-hulk"]
     for path in (benign_pcap, attack_pcap):
         if path.read_bytes()[:4] != PCAPNG_MAGIC:
@@ -264,7 +295,7 @@ def build_receipt(*, ground_truth: Path, benign_pcap: Path, attack_pcap: Path,
                 "Benign": counts["benign_mapped_rows"],
                 "Malicious": counts["attack_mapped_rows"],
             },
-            "features": list(TARGET_FEATURES),
+            "features": list(feature_names),
             "mapped_csv": {"path": str(mapped_csv), "bytes": mapped_csv.stat().st_size,
                            "sha256": sha256(mapped_csv)},
             "elapsed_seconds": elapsed_seconds,
@@ -288,6 +319,8 @@ def main() -> None:
     parser.add_argument("--benign-csv", type=Path, required=True)
     parser.add_argument("--attack-csv", type=Path, required=True)
     parser.add_argument("--attack-detail-label", action="append", dest="attack_detail_labels")
+    parser.add_argument("--e1-15-features", action="store_true",
+                        help="map the fifteen CICIDS Stage 1 source features using CFM aliases")
     parser.add_argument("--benign-capture-id", default="benign-background-activity")
     parser.add_argument("--attack-capture-id", default="attack-dos-hulk")
     parser.add_argument("--extractor-jar", type=Path, required=True)
@@ -299,14 +332,18 @@ def main() -> None:
         raise FileExistsError(f"Refusing to overwrite receipt: {args.out_json}")
     start = time.perf_counter()
     attack_detail_labels = args.attack_detail_labels or ["dos-hulk"]
+    feature_names = E1_15_TARGET_FEATURES if args.e1_15_features else TARGET_FEATURES
+    input_columns = E1_15_CFM_COLUMNS if args.e1_15_features else None
     windows = [window for label in attack_detail_labels
                for window in read_ground_truth(args.ground_truth, label)]
     mapped, counts = map_capture_rows(
         args.benign_csv, args.attack_csv, windows,
         benign_capture_id=args.benign_capture_id,
         attack_capture_id=args.attack_capture_id,
+        feature_names=feature_names,
+        input_columns=input_columns,
     )
-    write_csv_new(args.out_csv, mapped)
+    write_csv_new(args.out_csv, mapped, feature_names)
     receipt = build_receipt(
         ground_truth=args.ground_truth, benign_pcap=args.benign_pcap,
         attack_pcap=args.attack_pcap, benign_csv=args.benign_csv,
@@ -316,6 +353,7 @@ def main() -> None:
         attack_detail_labels=attack_detail_labels,
         benign_capture_id=args.benign_capture_id,
         attack_capture_id=args.attack_capture_id,
+        feature_names=feature_names,
     )
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n",

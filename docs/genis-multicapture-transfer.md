@@ -85,6 +85,48 @@ and capture limitations described separately in the
 summary uses at most 2,000 actual mapped rows per decision group and seed;
 full-row transfer metrics are unchanged.
 
+## Follow-up với đủ 15 feature của checkpoint E1
+
+Phép này dùng cấu hình E1 CICIDS-2017 15 feature và năm LightGBM model seed
+42–46, tái dựng từ cùng train/validation inputs, seed và hàm train vì serialized
+checkpoint gốc không còn trong workspace. Cả năm model khớp threshold E1, best
+iteration, toàn bộ confusion counts và metrics validation/test trong receipt gốc
+(sai khác tối đa dưới dung sai số thực đã kiểm). Model tái dựng và receipt được
+kiểm SHA khi scoring. Đây là source-parity reconstruction, không phải xác nhận
+weights trùng bit với checkpoint gốc; hash giữa hai lần train đa luồng đã khác ở
+một số seed dù các metrics trên source trùng. Không fit hoặc chỉnh threshold trên GeNIS.
+
+Join dùng cùng strict tuple/window rule như phép 7 feature. Cùng support được giữ:
+benign 6.753 flow mỗi capture; attack support 10.000 SMB, 3.989 SSH, 10.101
+SSH/FTP, 29.095 Slowloris và 65.536 UDP. Các model nhận đủ 15 cột CICFlowMeter
+đã alias sang tên CICIDS, sau đó áp dụng đúng source-only max-absolute scales
+từ CICIDS train.
+
+| Capture | Attack support | FNR mean ± SD | FPR trên cùng benign mean ± SD | AUC mean ± SD |
+|---|---:|---:|---:|---:|
+| Brute Force SMB | 10.000 | 60,00% ± 54,77% | 28,87% ± 14,78% | 0,6514 ± 0,1537 |
+| Brute Force SSH | 3.989 | 50,16% ± 0,00% | 28,87% ± 14,78% | 0,7596 ± 0,0997 |
+| Brute Force SSH/FTP (gộp capture) | 10.101 | 0,00% ± 0,00% | 28,87% ± 14,78% | 0,9997 ± 0,0003 |
+| DoS Slowloris | 29.095 | 13,32% ± 1,30% | 28,87% ± 14,78% | 0,8654 ± 0,0879 |
+| DoS UDP | 65.536 | 0,00% ± 0,00% | 28,87% ± 14,78% | 0,9995 ± 0,0006 |
+
+Benign FPR bị lặp vì cùng capture dùng cho từng scenario; nó không phải năm
+đánh giá benign độc lập. FPR seed-level là 45,06% ở seed 42–43 và 18,08% ở
+seed 44–46. Vì vậy FNR thấp ở FTP/UDP đi kèm báo động giả lớn trên benign; SMB
+còn biến thiên mạnh giữa seed. Kết quả không chứng minh vận hành đạt yêu cầu.
+
+Đây là transfer bổ sung sau nghiệm thu E1, không đổi mẫu số, không phải
+preregistered confirmatory result. Model tái dựng khớp receipt E1
+trên source validation/test, nhưng sự khớp metric này không chứng minh checkpoint
+bitwise-identical và không khắc phục khác biệt
+extractor/capture, việc chọn GeNIS sau preflight, hay khả năng lệch nhãn.
+[JSON per-seed với model, receipt, join và CSV hashes](results/genis-e1-15-transfer-20261217.json).
+Tái tạo model source-parity bằng `PYTHONPATH=Framework python scripts/rebuild_e1_lgbm_checkpoints.py` từ CICIDS prepared bundle và E1 receipts; script dừng nếu hash dữ liệu hoặc parity threshold/iteration/metrics không khớp. Tạo mapped CSV/receipt bằng `PYTHONPATH=Framework python scripts/map_genis_e1_15.py --prior-join-dir .local/runs/genis-multicapture-20261217/mapped --ground-truth .local/data/genis-preflight-20261217/info/0-info/genis-ground-truth.csv --benign-pcap .local/data/genis-preflight-20261217/captures/benign-background-activity.pcapng --benign-csv .local/runs/genis-preflight/cfm-output/benign-background.pcap_Flow.csv --cfm-output-dir .local/runs/genis-multicapture-20261217/cfm-output --extractor-jar .local/tools/CICFlowMeter/build/libs/CICFlowMeter-4.0.jar --native-library .local/tools/CICFlowMeter/jnetpcap/linux/jnetpcap-1.4.r1425/libjnetpcap.so --out-dir .local/runs/genis-multicapture-20261217/mapped-e1-15`, rồi scoring bằng Docker image `xai-ids:benchmark` với `PYTHONPATH=/work/Framework`.
+
+Mapping hỗ trợ 15 feature qua `--e1-15-features` trong
+[`genis_cfm_join.py`](../Framework/genis_cfm_join.py); scoring script là
+[`score_genis_e1_15_transfer.py`](../scripts/score_genis_e1_15_transfer.py).
+
 ## Giới hạn
 
 - Các PCAP được chọn sau preflight, không preregister; đây là phân tích khám
@@ -96,5 +138,5 @@ full-row transfer metrics are unchanged.
   timestamp rounding.
 - CICFlowMeter 4.0 khác extractor của CICIDS-2017; extractor/feature shift
   vẫn có thể gây ra một phần lỗi.
-- Chỉ đánh giá CICIDS Stage 1 transfer. Không xác nhận E1 checkpoint 15
-  feature, Stage 2, XAI faithfulness, sensor `ALERT`, hoặc production SLA.
+- Chỉ đánh giá CICIDS Stage 1 transfer. Không xác nhận bitwise identity với E1 checkpoint 15 feature gốc, Stage 2, XAI
+  faithfulness, sensor `ALERT`, hoặc production SLA.

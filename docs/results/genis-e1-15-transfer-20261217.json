@@ -1,0 +1,970 @@
+{
+  "feature_order": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "original_serialized_E1_checkpoints_available": false,
+  "reconstruction_limit": "The original serialized E1 model files were absent. These rebuilt models match each E1 receipt threshold, best iteration, and all validation/test metrics, but are source-parity reconstructions, not bitwise-verified copies of the original checkpoints; repeated multithreaded rebuilds changed serialized hashes for some seeds.",
+  "runs": [
+    {
+      "capture_id": "attack-bruteforce-smb",
+      "join_receipt": "bruteforce-smb-e1-15.json",
+      "join_sha256": "dbc3d96feb3d5292911c7ea636f877ced9ae9785f9a599fdccbcdc246eedfb3e",
+      "mapped_csv_sha256": "06beeb370472d8efa7d08282ccc4a44426b84f9c307b867dd69110a9fea18e88",
+      "per_seed": [
+        {
+          "average_precision": 0.7665991880287305,
+          "fn": 9999,
+          "fnr": 0.9999,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.09993830600433284,
+          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "bruteforce-smb": {
+              "fn": 9999,
+              "fnr": 0.9999,
+              "support": 10000
+            }
+          },
+          "precision": 0.000328515111695138,
+          "recall": 0.0001,
+          "roc_auc": 0.5494095809269954,
+          "seed": 42,
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "threshold": 0.0017242140531065443,
+          "tn": 3710,
+          "tp": 1
+        },
+        {
+          "average_precision": 0.766596004060978,
+          "fn": 9999,
+          "fnr": 0.9999,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.08833802000299329,
+          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "bruteforce-smb": {
+              "fn": 9999,
+              "fnr": 0.9999,
+              "support": 10000
+            }
+          },
+          "precision": 0.000328515111695138,
+          "recall": 0.0001,
+          "roc_auc": 0.5493741152080557,
+          "seed": 43,
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "threshold": 0.0011864844013057129,
+          "tn": 3710,
+          "tp": 1
+        },
+        {
+          "average_precision": 0.8910081796200536,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.07310234300530283,
+          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "bruteforce-smb": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 10000
+            }
+          },
+          "precision": 0.8911861687906604,
+          "recall": 1.0,
+          "roc_auc": 0.8191920479786761,
+          "seed": 44,
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "threshold": 0.0018825626839917753,
+          "tn": 5532,
+          "tp": 10000
+        },
+        {
+          "average_precision": 0.8910169376982924,
+          "fn": 1,
+          "fnr": 0.0001,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.06702839100034907,
+          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "bruteforce-smb": {
+              "fn": 1,
+              "fnr": 0.0001,
+              "support": 10000
+            }
+          },
+          "precision": 0.8911764705882353,
+          "recall": 0.9999,
+          "roc_auc": 0.8191793721309049,
+          "seed": 45,
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "threshold": 0.0017993830970112104,
+          "tn": 5532,
+          "tp": 9999
+        },
+        {
+          "average_precision": 0.7549079754169811,
+          "fn": 10000,
+          "fnr": 1.0,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.09099921500455821,
+          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "bruteforce-smb": {
+              "fn": 10000,
+              "fnr": 1.0,
+              "support": 10000
+            }
+          },
+          "precision": 0.0,
+          "recall": 0.0,
+          "roc_auc": 0.51962108692433,
+          "seed": 46,
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "threshold": 0.0013771249236897796,
+          "tn": 5532,
+          "tp": 0
+        }
+      ],
+      "summary": {
+        "average_precision": {
+          "mean": 0.8140256569650072,
+          "sd_sample": 0.07044094744049868
+        },
+        "fnr": {
+          "mean": 0.5999800000000001,
+          "sd_sample": 0.5476586592029747
+        },
+        "fpr": {
+          "mean": 0.28873093439952613,
+          "sd_sample": 0.14777883900109767
+        },
+        "precision": {
+          "mean": 0.3566039339204572,
+          "sd_sample": 0.4880001733044025
+        },
+        "recall": {
+          "mean": 0.40002000000000004,
+          "sd_sample": 0.5476586592029747
+        },
+        "roc_auc": {
+          "mean": 0.6513552406337924,
+          "sd_sample": 0.15368888032498143
+        }
+      },
+      "support": {
+        "Benign": 6753,
+        "Malicious": 10000
+      }
+    },
+    {
+      "capture_id": "attack-bruteforce-ssh",
+      "join_receipt": "bruteforce-ssh-e1-15.json",
+      "join_sha256": "d9ca0b9caee1401bb7e951918eee70f95cda49df3f4f566d77686909b971e3e5",
+      "mapped_csv_sha256": "e91da1a652ea0b74d6d081c7ac0f876d8dcd3e160608a9fd9dbd933c22373ab8",
+      "per_seed": [
+        {
+          "average_precision": 0.7398088367133017,
+          "fn": 2001,
+          "fnr": 0.5016294810729506,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.0499560489988653,
+          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "bruteforce-ssh": {
+              "fn": 2001,
+              "fnr": 0.5016294810729506,
+              "support": 3989
+            }
+          },
+          "precision": 0.3951500695686742,
+          "recall": 0.49837051892704937,
+          "roc_auc": 0.7495795579113107,
+          "seed": 42,
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "threshold": 0.0017242140531065443,
+          "tn": 3710,
+          "tp": 1988
+        },
+        {
+          "average_precision": 0.5315542820330139,
+          "fn": 2001,
+          "fnr": 0.5016294810729506,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.0525349629970151,
+          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "bruteforce-ssh": {
+              "fn": 2001,
+              "fnr": 0.5016294810729506,
+              "support": 3989
+            }
+          },
+          "precision": 0.3951500695686742,
+          "recall": 0.49837051892704937,
+          "roc_auc": 0.6116457456287033,
+          "seed": 43,
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "threshold": 0.0011864844013057129,
+          "tn": 3710,
+          "tp": 1988
+        },
+        {
+          "average_precision": 0.8399282307829754,
+          "fn": 2001,
+          "fnr": 0.5016294810729506,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.04551236199768027,
+          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "bruteforce-ssh": {
+              "fn": 2001,
+              "fnr": 0.5016294810729506,
+              "support": 3989
+            }
+          },
+          "precision": 0.6195076347771892,
+          "recall": 0.49837051892704937,
+          "roc_auc": 0.8845596306472444,
+          "seed": 44,
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "threshold": 0.0018825626839917753,
+          "tn": 5532,
+          "tp": 1988
+        },
+        {
+          "average_precision": 0.663603478786509,
+          "fn": 2001,
+          "fnr": 0.5016294810729506,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.04226438199839322,
+          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "bruteforce-ssh": {
+              "fn": 2001,
+              "fnr": 0.5016294810729506,
+              "support": 3989
+            }
+          },
+          "precision": 0.6195076347771892,
+          "recall": 0.49837051892704937,
+          "roc_auc": 0.8048211732271149,
+          "seed": 45,
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "threshold": 0.0017993830970112104,
+          "tn": 5532,
+          "tp": 1988
+        },
+        {
+          "average_precision": 0.7407955383752483,
+          "fn": 2001,
+          "fnr": 0.5016294810729506,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.05670036999799777,
+          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "bruteforce-ssh": {
+              "fn": 2001,
+              "fnr": 0.5016294810729506,
+              "support": 3989
+            }
+          },
+          "precision": 0.6195076347771892,
+          "recall": 0.49837051892704937,
+          "roc_auc": 0.7474261831468494,
+          "seed": 46,
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "threshold": 0.0013771249236897796,
+          "tn": 5532,
+          "tp": 1988
+        }
+      ],
+      "summary": {
+        "average_precision": {
+          "mean": 0.7031380733382097,
+          "sd_sample": 0.11454077695118439
+        },
+        "fnr": {
+          "mean": 0.5016294810729506,
+          "sd_sample": 0.0
+        },
+        "fpr": {
+          "mean": 0.28873093439952613,
+          "sd_sample": 0.14777883900109767
+        },
+        "precision": {
+          "mean": 0.5297646086937832,
+          "sd_sample": 0.12288569941163989
+        },
+        "recall": {
+          "mean": 0.4983705189270494,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.7596064581122446,
+          "sd_sample": 0.09974835343752497
+        }
+      },
+      "support": {
+        "Benign": 6753,
+        "Malicious": 3989
+      }
+    },
+    {
+      "capture_id": "attack-bruteforce-ssh-ftp",
+      "join_receipt": "bruteforce-ssh-ftp-e1-15.json",
+      "join_sha256": "feeafa34c08e7d7007acb034193813666af0f85b5dc9775f282ad7d07a7dae84",
+      "mapped_csv_sha256": "19fb0d9da8920fc680b46713110060695895b2b57ebad5c7c9d57d20c2117cb1",
+      "per_seed": [
+        {
+          "average_precision": 0.9997468521117907,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.07613809100439539,
+          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "bruteforce-ftp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 6009
+            },
+            "bruteforce-ssh": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 4092
+            }
+          },
+          "precision": 0.7684875228241023,
+          "recall": 1.0,
+          "roc_auc": 0.9996189529730178,
+          "seed": 42,
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "threshold": 0.0017242140531065443,
+          "tn": 3710,
+          "tp": 10101
+        },
+        {
+          "average_precision": 0.9994668554407882,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.084981787003926,
+          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "bruteforce-ftp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 6009
+            },
+            "bruteforce-ssh": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 4092
+            }
+          },
+          "precision": 0.7684875228241023,
+          "recall": 1.0,
+          "roc_auc": 0.9992044514478988,
+          "seed": 43,
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "threshold": 0.0011864844013057129,
+          "tn": 3710,
+          "tp": 10101
+        },
+        {
+          "average_precision": 0.9999896288117506,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.15659030900133075,
+          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "bruteforce-ftp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 6009
+            },
+            "bruteforce-ssh": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 4092
+            }
+          },
+          "precision": 0.8921568627450981,
+          "recall": 1.0,
+          "roc_auc": 0.9999826716841377,
+          "seed": 44,
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "threshold": 0.0018825626839917753,
+          "tn": 5532,
+          "tp": 10101
+        },
+        {
+          "average_precision": 0.9998708341250191,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.0582452890012064,
+          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "bruteforce-ftp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 6009
+            },
+            "bruteforce-ssh": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 4092
+            }
+          },
+          "precision": 0.8921568627450981,
+          "recall": 1.0,
+          "roc_auc": 0.9997836745948697,
+          "seed": 45,
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "threshold": 0.0017993830970112104,
+          "tn": 5532,
+          "tp": 10101
+        },
+        {
+          "average_precision": 0.9999890056725896,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.07940040000539739,
+          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "bruteforce-ftp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 6009
+            },
+            "bruteforce-ssh": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 4092
+            }
+          },
+          "precision": 0.8921568627450981,
+          "recall": 1.0,
+          "roc_auc": 0.9999833900322572,
+          "seed": 46,
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "threshold": 0.0013771249236897796,
+          "tn": 5532,
+          "tp": 10101
+        }
+      ],
+      "summary": {
+        "average_precision": {
+          "mean": 0.9998126352323876,
+          "sd_sample": 0.0002177793916158734
+        },
+        "fnr": {
+          "mean": 0.0,
+          "sd_sample": 0.0
+        },
+        "fpr": {
+          "mean": 0.28873093439952613,
+          "sd_sample": 0.14777883900109767
+        },
+        "precision": {
+          "mean": 0.8426891267766997,
+          "sd_sample": 0.06773648714650357
+        },
+        "recall": {
+          "mean": 1.0,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.9997146281464362,
+          "sd_sample": 0.0003233735084828428
+        }
+      },
+      "support": {
+        "Benign": 6753,
+        "Malicious": 10101
+      }
+    },
+    {
+      "capture_id": "attack-dos-slowloris",
+      "join_receipt": "dos-slowloris-e1-15.json",
+      "join_sha256": "cc65b4ef30d7bc5511e5953735b25a10388bf9278ea497d037a51ad47c98ad71",
+      "mapped_csv_sha256": "ca0a96f492bce725a4ac7d180aec1e22bbf3e4235880b7b1e89c3f1c4947f36a",
+      "per_seed": [
+        {
+          "average_precision": 0.9808546198727036,
+          "fn": 3261,
+          "fnr": 0.11208111359340092,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.15275220399780665,
+          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "dos-slowloris": {
+              "fn": 3261,
+              "fnr": 0.11208111359340092,
+              "support": 29095
+            }
+          },
+          "precision": 0.8946220175225958,
+          "recall": 0.8879188864065991,
+          "roc_auc": 0.9097844046933676,
+          "seed": 42,
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "threshold": 0.0017242140531065443,
+          "tn": 3710,
+          "tp": 25834
+        },
+        {
+          "average_precision": 0.9247681999421349,
+          "fn": 4185,
+          "fnr": 0.14383914761986596,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.21029324900155189,
+          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "dos-slowloris": {
+              "fn": 4185,
+              "fnr": 0.14383914761986596,
+              "support": 29095
+            }
+          },
+          "precision": 0.8911386970987014,
+          "recall": 0.8561608523801341,
+          "roc_auc": 0.7212041814135066,
+          "seed": 43,
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "threshold": 0.0011864844013057129,
+          "tn": 3710,
+          "tp": 24910
+        },
+        {
+          "average_precision": 0.9570301509959007,
+          "fn": 3941,
+          "fnr": 0.1354528269462107,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.41215019000082975,
+          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "dos-slowloris": {
+              "fn": 3941,
+              "fnr": 0.1354528269462107,
+              "support": 29095
+            }
+          },
+          "precision": 0.9537061611374408,
+          "recall": 0.8645471730537894,
+          "roc_auc": 0.842118183546106,
+          "seed": 44,
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "threshold": 0.0018825626839917753,
+          "tn": 5532,
+          "tp": 25154
+        },
+        {
+          "average_precision": 0.9837257055475253,
+          "fn": 3823,
+          "fnr": 0.13139714727616428,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.21609777100093197,
+          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "dos-slowloris": {
+              "fn": 3823,
+              "fnr": 0.13139714727616428,
+              "support": 29095
+            }
+          },
+          "precision": 0.9539123542067716,
+          "recall": 0.8686028527238357,
+          "roc_auc": 0.9273679386911147,
+          "seed": 45,
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "threshold": 0.0017993830970112104,
+          "tn": 5532,
+          "tp": 25272
+        },
+        {
+          "average_precision": 0.984666397856016,
+          "fn": 4174,
+          "fnr": 0.14346107578621756,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.24214261500310386,
+          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "dos-slowloris": {
+              "fn": 4174,
+              "fnr": 0.14346107578621756,
+              "support": 29095
+            }
+          },
+          "precision": 0.9532935506082166,
+          "recall": 0.8565389242137824,
+          "roc_auc": 0.9264611831516354,
+          "seed": 46,
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "threshold": 0.0013771249236897796,
+          "tn": 5532,
+          "tp": 24921
+        }
+      ],
+      "summary": {
+        "average_precision": {
+          "mean": 0.9662090148428562,
+          "sd_sample": 0.02580501825607086
+        },
+        "fnr": {
+          "mean": 0.1332462622443719,
+          "sd_sample": 0.01296922614923283
+        },
+        "fpr": {
+          "mean": 0.28873093439952613,
+          "sd_sample": 0.14777883900109767
+        },
+        "precision": {
+          "mean": 0.9293345561147452,
+          "sd_sample": 0.03330150405408831
+        },
+        "recall": {
+          "mean": 0.866753737755628,
+          "sd_sample": 0.01296922614923284
+        },
+        "roc_auc": {
+          "mean": 0.865387178299146,
+          "sd_sample": 0.08785349330950022
+        }
+      },
+      "support": {
+        "Benign": 6753,
+        "Malicious": 29095
+      }
+    },
+    {
+      "capture_id": "attack-dos-udp",
+      "join_receipt": "dos-udp-e1-15.json",
+      "join_sha256": "31572f19470abf8d3fc5472895d64c0b02d4b17363d45a69bcdb9ff040d72d66",
+      "mapped_csv_sha256": "080701023efe244e36a3aa61a0051205783610d1b806895468b9bf877e1676fe",
+      "per_seed": [
+        {
+          "average_precision": 0.9998779445868424,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.3147870159955346,
+          "model_sha256": "1c1e05e628b7fd891c2bfb362560ae863139e2924ed099ccd13f8e1aea920f4f",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "dos-udp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 65536
+            }
+          },
+          "precision": 0.9556278160953061,
+          "recall": 1.0,
+          "roc_auc": 0.9988153413297793,
+          "seed": 42,
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "threshold": 0.0017242140531065443,
+          "tn": 3710,
+          "tp": 65536
+        },
+        {
+          "average_precision": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 3043,
+          "fpr": 0.45061454168517695,
+          "inference_seconds": 0.3680876599973999,
+          "model_sha256": "4e07c4c768897b2105f843f94e521e22fe090f46e142057bef889344b7a2cabe",
+          "per_detail": {
+            "Benign": {
+              "fn": 3710,
+              "fnr": 0.549385458314823,
+              "support": 6753
+            },
+            "dos-udp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 65536
+            }
+          },
+          "precision": 0.9556278160953061,
+          "recall": 1.0,
+          "roc_auc": 0.9999999999999999,
+          "seed": 43,
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "threshold": 0.0011864844013057129,
+          "tn": 3710,
+          "tp": 65536
+        },
+        {
+          "average_precision": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.32363306100160116,
+          "model_sha256": "ac35fba6222f690be06ceeef9335901a103a0b0eb74f30eae2000b6cd729cbb5",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "dos-udp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 65536
+            }
+          },
+          "precision": 0.9817097832437047,
+          "recall": 1.0,
+          "roc_auc": 1.0,
+          "seed": 44,
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "threshold": 0.0018825626839917753,
+          "tn": 5532,
+          "tp": 65536
+        },
+        {
+          "average_precision": 0.9998779445868424,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.3014267749967985,
+          "model_sha256": "211b76ec70d96d740bf4bbc8685d5a2ecd80c6bf2f24dc0c5b1ebc74431eeb1d",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "dos-udp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 65536
+            }
+          },
+          "precision": 0.9817097832437047,
+          "recall": 1.0,
+          "roc_auc": 0.9988153413297793,
+          "seed": 45,
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "threshold": 0.0017993830970112104,
+          "tn": 5532,
+          "tp": 65536
+        },
+        {
+          "average_precision": 1.0,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 1221,
+          "fpr": 0.1808085295424256,
+          "inference_seconds": 0.3910829689993989,
+          "model_sha256": "a16c98681bd2e74f09c00d873029e06b0c426b81d134ef5db932974bda022139",
+          "per_detail": {
+            "Benign": {
+              "fn": 5532,
+              "fnr": 0.8191914704575745,
+              "support": 6753
+            },
+            "dos-udp": {
+              "fn": 0,
+              "fnr": 0.0,
+              "support": 65536
+            }
+          },
+          "precision": 0.9817097832437047,
+          "recall": 1.0,
+          "roc_auc": 1.0,
+          "seed": 46,
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "threshold": 0.0013771249236897796,
+          "tn": 5532,
+          "tp": 65536
+        }
+      ],
+      "summary": {
+        "average_precision": {
+          "mean": 0.9999511778347369,
+          "sd_sample": 6.685250305201587e-05
+        },
+        "fnr": {
+          "mean": 0.0,
+          "sd_sample": 0.0
+        },
+        "fpr": {
+          "mean": 0.28873093439952613,
+          "sd_sample": 0.14777883900109767
+        },
+        "precision": {
+          "mean": 0.9712769963843453,
+          "sd_sample": 0.01428568175128661
+        },
+        "recall": {
+          "mean": 1.0,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.9995261365319117,
+          "sd_sample": 0.0006488642766239098
+        }
+      },
+      "support": {
+        "Benign": 6753,
+        "Malicious": 65536
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Source-parity reconstruction of CICIDS-2017 E1 15-feature LightGBM binary models; excluded from E1 denominator. Thresholds taken from original E1 validation receipts; no GeNIS fitting or threshold tuning.",
+  "source_dataset": "CICIDS-2017",
+  "source_models_reconstructed_from_exact_E1_training_inputs_and_verified_for_threshold_best_iteration_and_all_validation_test_metrics": true,
+  "status": "completed_supplementary_external_stage1_transfer",
+  "target_dataset": "GeNIS GECAD v1.0.0",
+  "transform_sha256": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4"
+}
