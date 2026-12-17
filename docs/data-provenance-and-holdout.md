@@ -78,3 +78,24 @@ do nhóm tác giả phát hành, dùng mô hình Stage 1 7 đặc trưng đượ
 trên 2017 và chấm đủ 10 ngày 2018. Kết quả FNR **97,0894%** được ghi ở
 [báo cáo theo ngày](cicids-improved-transfer-full.md). Nó không gỡ bỏ cảnh
 báo preflight cho CSV gốc/checkpoint 15 cột và không thay E1 chính.
+
+## Ứng viên PCAP test theo capture: CICIoMT2024
+
+Trang [UNB CICIoMT2024](https://www.unb.ca/cic/datasets/iomt-dataset-2024.html)
+mô tả 18 kịch bản tấn công trên 40 thiết bị (25 thiết bị thật, 15 mô phỏng)
+thuộc các nhóm DDoS, DoS, Recon, MQTT và Spoofing; PCAP Wi-Fi/MQTT được chia
+theo thư mục `train` và `test`. CSV đi kèm dùng bộ trích đặc trưng của nhà
+phát hành; không ghép các cột đó trực tiếp với checkpoint CICIDS. Nếu có
+archive PCAP chính thức, phép transfer có thể trích lại test captures bằng
+CICFlowMeter 4.0, khóa 15 feature/transform/threshold từ CICIDS E1, và chỉ
+chấm các capture trong partition test. Kết quả này sẽ là phép transfer
+ngoài mẫu số E1, không thay SIMARGL2021.
+
+Trạng thái tiền kiểm 17/12/2026: trang download chính thức
+[`cicresearch.ca/IOTDataset/CICIoMT2024`](https://cicresearch.ca/IOTDataset/CICIoMT2024/)
+hiển thị form đăng ký, nhưng hiện báo lỗi server. Một mirror công khai được
+tìm thấy chỉ có capture train và nghiên cứu độc lập ghi nhận các gói có thể
+bị cắt về 128 byte; mirror đó không đáp ứng yêu cầu raw-data provenance nên
+không được dùng. Cần archive test PCAP trực tiếp từ nguồn chính thức, kèm
+file list, sizes và SHA-256, trước khi chạy transfer. Dữ liệu chỉ được giữ
+trong `.local/data/ciciomt2024/`, không đưa vào Git hoặc ZIP bàn giao.
