@@ -1,0 +1,4 @@
+Dataset: RoEduNet-SIMARGL2021 | feature set: - | classes: ['Normal', 'Denial of Service', 'Port Scanning']
+[LGBM] Early stopping on validation log-loss: best iteration 114
+[LGBM] Time taken for training: 16.53 seconds
+E1 RoEduNet-SIMARGL2021 lgbm seed=44 test FPR=1.1709% FNR=76.9231%

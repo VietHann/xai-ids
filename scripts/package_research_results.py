@@ -121,6 +121,13 @@ GROUPED_SIMARGL_RUN_FILES = tuple(
     for seed in (42, 43, 44, 45, 46)
     for suffix in ("json", "log")
 )
+STRICT_SIMARGL_MODELS = ("lgbm", "rf", "ada", "mlp", "dnn", "svm")
+STRICT_SIMARGL_RUN_FILES = tuple(
+    f"results/e1-simargl2021-strict-forward/simargl2021/{model}/seed{seed}.{suffix}"
+    for model in STRICT_SIMARGL_MODELS
+    for seed in (42, 43, 44, 45, 46)
+    for suffix in ("json", "log")
+)
 REPORT_FILES += (
     "simargl-public-grouped-vector.md",
     "results/test-suite-20261217-grouped-vector.md",
@@ -139,6 +146,14 @@ REPORT_FILES += (
     "results/e1-simargl2021-grouped-vector/runtimes/g4-repeat/seed42.json",
     "results/e1-simargl2021-grouped-vector/runtimes/g4-repeat/seed42.log",
     *GROUPED_SIMARGL_RUN_FILES,
+    "simargl-public-e1-strict-forward.md",
+    "results/e1-simargl2021-strict-forward/manifest.json",
+    "results/e1-simargl2021-strict-forward/summary.csv",
+    "results/e1-simargl2021-strict-forward/classes.csv",
+    "results/e1-simargl2021-strict-forward/runtime.json",
+    "results/e1-simargl2021-strict-forward/strict-preparation.json",
+    "results/e1-simargl2021-strict-forward/run-receipt.json",
+    *STRICT_SIMARGL_RUN_FILES,
 )
 SOURCE_FILES = (
     "Framework/genis_cfm_join.py",
@@ -163,9 +178,18 @@ SOURCE_FILES = (
     "tests/test_run_study_plan.py",
     "scripts/audit_ciciomt2024_pcap_test.py",
     "tests/test_audit_ciciomt2024_pcap_test.py",
+    "RoEduNet-SIMARGL2021/public_forward_e1_prepare.py",
+    "RoEduNet-SIMARGL2021/public_archive_audit.py",
+    "RoEduNet-SIMARGL2021/public_forward_stage1.py",
+    "Framework/e1_matrix.py",
+    "Framework/e1_stage1_bench.py",
+    "Framework/All_models.py",
+    "Framework/experiment_identity.py",
+    "Framework/threshold_audit.py",
+    "scripts/verify_simargl_strict_e1.py",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
-FIXED_ZIP_TIMESTAMP = (2026, 12, 17, 0, 0, 0)
+FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)
 DEFAULT_AGGREGATE_DIR = Path(".local/runs/published-audit-final-20261217-repro-full")
 
 
@@ -244,7 +268,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         raise ValueError(f"Aggregate inventory mismatch: expected {EXPECTED_COUNTS}, got {counts}")
 
     readme = (
-        "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-17\n\n"
+        "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-18\n\n"
         "Nội dung: report/ chứa handoff, báo cáo tổng hợp, checklist nghiệm thu, "
         "báo cáo P0 đa lớp cùng bảng summary/per-seed/per-class/confusion/provenance, "
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
@@ -252,8 +276,10 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
         f"{suite_result}; see the latest 17 December suite receipt. "
         "source/ includes the E1–E6 study orchestrator and its receipt-validation tests. "
-        "Supplementary SIMARGL2021 grouped-vector E1 is complete at 35/35 model/seed runs; "
-        "it preserves conflicting-label vectors and does not replace the primary 105-run denominator.\n\n"
+        "Supplementary SIMARGL2021 grouped-vector E1 has 35/35 runs. A strict-forward temporal sensitivity "
+        "adds 30 runs across six models and five seeds; LightGBM detected 9/39 novel test attacks while "
+        "the other five models detected none. KNN strict scoring was stopped before completion and is excluded. "
+        "Both SIMARGL sensitivities preserve conflicting-label vectors and do not replace the primary 105-run denominator.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
@@ -297,7 +323,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
     ).encode("utf-8")
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    archive_path = out_dir / "xai-ids-research-results-2026-12-17.zip"
+    archive_path = out_dir / "xai-ids-research-results-2026-12-18.zip"
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for name, content in members:
             add_member(archive, name, content)

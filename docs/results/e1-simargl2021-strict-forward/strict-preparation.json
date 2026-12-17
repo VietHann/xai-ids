@@ -1,0 +1,38 @@
+{
+  "protocol": "part1+part2 train; part3 strict-new validation; part4 strict-new test",
+  "novelty_key": "12 top input fields before scaling; feature hashes compared without labels",
+  "conflicting_labels": "Retained as distinct feature/label pairs; no archive-wide label curation",
+  "source_rows": {
+    "train": 12207873,
+    "validation_strict": 277115,
+    "test_strict": 849262
+  },
+  "unique_label_pairs": {
+    "train": 923449,
+    "validation_strict": 172861,
+    "test_strict": 173489
+  },
+  "attack_support": {
+    "train": 120162,
+    "validation_strict": 75,
+    "test_strict": 39
+  },
+  "input_sha256": {
+    "cache_manifest.json": "4978376867e438a4f7fc065d64c8dd08c076c645cb51beb19edeced6dfd70d18",
+    "archive_audit.json": "f599ebf841e8ecab2c20959578f84fadb573243b644a4cf62740ba6879dabf7b",
+    "dataset-part1.csv.npz": "e79a15bc66703928dff7ef33bd778fda9250eaf14d27c2a4e6a4fef75560025e",
+    "dataset-part2.csv.npz": "89b1e5c743e681f1062a1bcf152c7a3b397a1fa48bec39a09dc24aa8a81d9a05",
+    "dataset-part3.csv.npz": "5d30df3e4afad9b400f96965434d02fa8ae476795ed6ac78c779476926bd6d80",
+    "dataset-part4.csv.npz": "e643cac8e1962c5c37cd6a919c62c8eeaf08260a889da1b15fdbc9f59a1794d5"
+  },
+  "prepared_sha256": {
+    "meta.json": "f247205f6220a6b90e560507ce2c70e71cd42bb828d55a0534ffacca9ed6ba7a",
+    "X_train.pkl": "f9c8589ed0b8fe90895d3d7a072ad1b6850a339f68fbc54a2cfa480e0aa30775",
+    "Y_train.pkl": "6421265b7f26d837eee625aec606931e49bdff350ef5927aa79271a620b054f5",
+    "X_val.pkl": "5436c80042c6d6dfd54f8823bdc8f63521c0c69b55b4211ad9a78e43b0251d21",
+    "Y_val.pkl": "e03440a3569a4d691818209424e7173ffd77f41e6c72aadab7fc505fbf9d31a2",
+    "X_test.pkl": "a7da6efed265bc440f5d1c1991dace5b49fecf58572408c774e57e6a1e954b45",
+    "Y_test.pkl": "418008fdc17e1d30d825a9a9713e729ac4f2436740fb8934b02bff907757d3bf"
+  },
+  "preparation_code_sha256": "1fa1224496b5c4616177285d89daaf9a08058841e819482a43e9b251a5c4cf2d"
+}

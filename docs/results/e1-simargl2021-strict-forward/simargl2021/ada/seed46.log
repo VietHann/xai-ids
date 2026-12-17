@@ -1,0 +1,3 @@
+Dataset: RoEduNet-SIMARGL2021 | feature set: - | classes: ['Normal', 'Denial of Service', 'Port Scanning']
+[ADA] Time taken for training: 27.29 seconds
+E1 RoEduNet-SIMARGL2021 ada seed=46 test FPR=0.7178% FNR=100.0000%

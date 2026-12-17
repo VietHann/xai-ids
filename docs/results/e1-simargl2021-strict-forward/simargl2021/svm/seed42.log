@@ -1,0 +1,3 @@
+Dataset: RoEduNet-SIMARGL2021 | feature set: - | classes: ['Normal', 'Denial of Service', 'Port Scanning']
+[SVM] Time taken for training: 12.09 seconds
+E1 RoEduNet-SIMARGL2021 svm seed=42 test FPR=0.9720% FNR=100.0000%

@@ -1,0 +1,14 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1"
+  },
+  "gpu": "Tesla T4",
+  "input_archive_sha256": "7963d7fca071f8755351c9c9eb68e518bc7423f9a61de506bd7e01e59712aad2"
+}

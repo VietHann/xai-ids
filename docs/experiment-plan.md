@@ -15,6 +15,8 @@ nhãn; khả năng demo và kết luận nghiên cứu được kiểm riêng.
 
 **Phép bổ sung, ngoài mẫu số gốc:** grouped-vector E1 trên SIMARGL2021 public v1 giữ các nhóm nhãn xung đột, đưa feature hash trùng vào cùng partition và chạy đủ 7 mô hình × seed 42–46. Kết quả và giới hạn nằm ở [báo cáo riêng](simargl-public-grouped-vector.md); đây là split vector ngẫu nhiên, không capture/session holdout.
 
+**Phép bổ sung strict-forward, ngoài mẫu số gốc:** train SIMARGL2021 parts 1–2, validation/test chỉ gồm vector feature mới theo thời gian, ngưỡng chọn trên validation. Sáu mô hình × seed 42–46 hoàn tất; KNN exact không được tính do lần chấm chưa hoàn tất sau 12:37. Chỉ LightGBM nhận 9/39 Port Scanning vector mới ở test; không có DoS. [Báo cáo](simargl-public-e1-strict-forward.md) và per-seed receipts giữ giới hạn rõ; kết quả không thay 35 lượt SIMARGL2021 E1 chính.
+
 - Thiết kế chính cần 105 lượt E1 và 40 lượt E2 trước tuning. Demo rút gọn, giới hạn epoch/dòng và
   dữ liệu SIMARGL public đã chuyển schema phải ghi riêng, không thay thế thực nghiệm chính.
 - NSL giữ test chuẩn; CICIDS bổ sung ngày thu thập giữ riêng vì chia từng dòng dễ lạc quan.

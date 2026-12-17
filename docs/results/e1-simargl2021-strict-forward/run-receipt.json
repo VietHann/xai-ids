@@ -1,0 +1,123 @@
+{
+  "status": "complete",
+  "model_runs": 30,
+  "models": [
+    "lgbm",
+    "rf",
+    "ada",
+    "mlp",
+    "dnn",
+    "svm"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "strict_support": {
+    "train_pairs": 923449,
+    "validation_pairs": 172861,
+    "test_pairs": 173489,
+    "validation_normal": 172786,
+    "validation_attack": 75,
+    "test_normal": 173450,
+    "test_attack": 39
+  },
+  "test_mean": {
+    "lgbm": {
+      "test_fnr_mean": 0.7692307692307693,
+      "test_fpr_mean": 0.011749783799365813
+    },
+    "rf": {
+      "test_fnr_mean": 1.0,
+      "test_fpr_mean": 0.006578264629576247
+    },
+    "ada": {
+      "test_fnr_mean": 1.0,
+      "test_fpr_mean": 0.007177861055059095
+    },
+    "mlp": {
+      "test_fnr_mean": 1.0,
+      "test_fpr_mean": 0.012417411357739983
+    },
+    "dnn": {
+      "test_fnr_mean": 1.0,
+      "test_fpr_mean": 0.012853271836264052
+    },
+    "svm": {
+      "test_fnr_mean": 1.0,
+      "test_fpr_mean": 0.009720380513116172
+    }
+  },
+  "runtime_sha256": "68ff5830b532170eff200c3cc04d32a40db3b5d4cada049b9fad02514f0dda06",
+  "manifest_sha256": "72b43d1d8e0ebd6b1ff245a0a55bfa86736c415229448d89d8c81282757b5aac",
+  "summary_sha256": "1cfbf348a3151e1024cf5d143ac48d06f9a1b5663654c6055a82143eae003168",
+  "classes_sha256": "72e6dd1d775a52d6890c1d330ef1d28df9af898d0c7d0a7b9229c51060f38f91",
+  "preparation_receipt_sha256": "97d02513cf555595ca7a44d5129a20a1d4f4dd88c21fceb0002c341c6ecf7005",
+  "input_package_sha256": "7963d7fca071f8755351c9c9eb68e518bc7423f9a61de506bd7e01e59712aad2",
+  "run_files_sha256": {
+    "lgbm/seed42.json": "b14c47f372084e320e9057d3755f1a137692477e117223f667dd96d059c24d45",
+    "lgbm/seed42.log": "26a12a58d2fd82b3379d042ec85d3a10cecf491afd325cc55b31a9f818a4d256",
+    "lgbm/seed43.json": "26a5b7632810950efdded08f34484c4ce6a24b59607b0b80ef87b9559ba2a2fd",
+    "lgbm/seed43.log": "3f67e6f43b9aabeadc1ce4dede11d96f2a2e6ae5266c716144fe071a1a43bf14",
+    "lgbm/seed44.json": "56aa6c449471bb37802925982c1c6bc754dec66d0021808ffd14b7c074985d17",
+    "lgbm/seed44.log": "136e9feb46a2e89f3d05b8ccb6338052376b4ae7a5baa896e93d8f5e86b10f81",
+    "lgbm/seed45.json": "3e5333cf8da9c7dd51db5c9feb4f7b487c12687b5b7b0237bd68cf1201ca9b4d",
+    "lgbm/seed45.log": "72952334910863a80dbd80c4e6a0ab47be2525bb774dffef8a6eca5f85ce0227",
+    "lgbm/seed46.json": "713283f34ead2433ffea614251171f147dc68bde305291f185db1e22fbbb6a4b",
+    "lgbm/seed46.log": "9a76bb4e1d737be7015fdfbaef4a1c88eb323ce8e3eb0b7711537e851d61b893",
+    "rf/seed42.json": "02e3fed4f2de1253b739b570903a94e4b429a4432cbfcbba2f83b21817955b85",
+    "rf/seed42.log": "1eecad3c5938c05ab60ec4edb9fcd73421ffbf80b0bd371506b42c185bffcfd0",
+    "rf/seed43.json": "c43eb17dc17bf6f9f6cf82e40a23685717efabebf2c227ac5a0ee11f54ef48b6",
+    "rf/seed43.log": "0605f9621bb7d67aa6ee62571ceb315a257235b436572c7d6c6d963096de0532",
+    "rf/seed44.json": "ba13bd8d058bfb71a381b7f3e9c288ffb93c7fe1c1898664223c80cfbb7d9fed",
+    "rf/seed44.log": "72f43abecf2e260e32a2185aa1784947417e520d6452f24b63d57c962b00f049",
+    "rf/seed45.json": "0b71a1c52eaf12eb25cd5b4fe6dd1e0f5d0b76dc828aa462741a1c8d302fb602",
+    "rf/seed45.log": "6272d462f5d7a74dbcea0f8d296d57dfea78115f3d13b2afe95a4f139ec73f01",
+    "rf/seed46.json": "6cb9192243c4357e25981dba28289ad1535c5dac241aaa48ccabd50ef6879406",
+    "rf/seed46.log": "fb0680a11d12149a212ae65e81d41200df9555b5dbe1634655fb32959d69c09a",
+    "ada/seed42.json": "f852f2c9b68f8f04c05abfcc5b5d0e1f4f40f3f977d3610b5c3aaa8bd95369cb",
+    "ada/seed42.log": "391c5df821562685f7c7b34277a65b9aee2f8a58d6c1f662ef953e2208c12d42",
+    "ada/seed43.json": "572b3a93a16b5f47b717546d59b8b9cbab2a116579d08d4616fbd3c79062d23e",
+    "ada/seed43.log": "6ef0250f2a510b9fbc9d4bd596df15742a54631c17d4e39992ccea0e8c2bcd5c",
+    "ada/seed44.json": "87023622e73f7538b24305ddf8302a0b6c86eef30138db5e315727e1ec08eba0",
+    "ada/seed44.log": "5c04a017f64a32a6db1396df0e7ee2b0f9f95b66a7f633f02c7d4ebbd6a77133",
+    "ada/seed45.json": "6e3f7e2481b9ec7c6ada8666358ed859c256191fd7278912d5cadd8994e97e60",
+    "ada/seed45.log": "a50080d844290749e583f65b62931b26f20cae96504298d74ff7d6e45040dd0d",
+    "ada/seed46.json": "ddbefe53b5fac501afbe11efb21f6ca3247eb211f24eb189f324322e9aec1722",
+    "ada/seed46.log": "ebc941b7a12cb6c14925618804de6bfe9f5cf55e5405e6b7895947c5c4e7a401",
+    "mlp/seed42.json": "f823a5e30f5d67ec65896301a48010f47989cd39eaae84cff0f071f9443be5d9",
+    "mlp/seed42.log": "0a4dd1565a5b6bc38543f4caedf9d2ff5c9e7c253d5c270bb4eaae2e88280e6a",
+    "mlp/seed43.json": "32a552260d8724712997681b0c7c61d1a4b20bb658685cd1c32f640bbcb190d8",
+    "mlp/seed43.log": "5e57c96e65998a55f3555c8058ea251b33c22db205badbee581b89f8f2fb02c3",
+    "mlp/seed44.json": "30d5b1e40b7c42284dad8a331e5297f5793d4488088271a529749588cc27950c",
+    "mlp/seed44.log": "832375ba8718dc89c50e7f1e356ce42252101c761a75e39449b22bb148cc1b5d",
+    "mlp/seed45.json": "206fd302f82cd5d69d0b961ec20b58ddb8f0bbda9c0b64c0ab73cf5da8104679",
+    "mlp/seed45.log": "9d2f50c6a0d2e14218887dbbcdef6a723560be756af90ca7cdb7e0ca2e8287f9",
+    "mlp/seed46.json": "1c4f493d30544f4ed837101367d1e74e69754ac8f3aa8b6b1ec072e10b6a363e",
+    "mlp/seed46.log": "c221e6bdc611648a1c1f7f3b3704aec6a26d0c38380ca5a6c668acb177be5bb6",
+    "dnn/seed42.json": "e07af98a9fc810e0633155bb5e20bb4db6d45b9e9cc102a43150bb6e4cea4c19",
+    "dnn/seed42.log": "05e0e1cfe8216511cffbef45f7bb271ba864758a9b79a8d7f56bafdf8a179405",
+    "dnn/seed43.json": "9fa73976c5611892de15cf88fc258658be06bba528514fdecfd3fe8ad8c09127",
+    "dnn/seed43.log": "b6f7a0b9bcbe42aaca1aa721f99c3656b66fb4d9b80f1d87fb8c88436b22f4ee",
+    "dnn/seed44.json": "20fe6e1f5f4535c0ce94d293d12d76b3e9dd8644e622fdfc7f2eb99d0c05afa0",
+    "dnn/seed44.log": "c82e7d37f844e95da875819aa9856ea43205bbf9ee3d51e35a859b49cad5e85f",
+    "dnn/seed45.json": "7ae16a92aad4d4bd5267d71e4bba2a2b18c9ebe1bda2b4a1ddca38453cbc5be5",
+    "dnn/seed45.log": "38394fb56f6039fc1cb4aa9f4f9830ec04774bafe4599b80556ab6fbb6bd4847",
+    "dnn/seed46.json": "c24b8f14e470f18019a17eea55824e06a375dc1ebf36e80969c11a0559e54cbc",
+    "dnn/seed46.log": "a9ed2ac11837e85ac19b73525fb3fda8ef1c40c97d1b0ebf4aa9f2b15c716805",
+    "svm/seed42.json": "332d02d2f51732ee4bb139193e0fb4c3d19ba44011526308b9b62652e6bf4f4a",
+    "svm/seed42.log": "1b0687d8c5d441b761c1088b94dac5277107dfb9d0c170ad3d319546fd843e68",
+    "svm/seed43.json": "7dd6135c2e58faec64f9d39aaa75ae77ab1f94ddafea67d8f3684d74d02b751c",
+    "svm/seed43.log": "49aa7938d9c854eb73318b5e1f29162b361405954e064514ccb407a020de6077",
+    "svm/seed44.json": "78bcf551948492816f104c2ff3d9fc62338bb94b48373b6b03fc65c5ee218c18",
+    "svm/seed44.log": "51140894c434520f2d7077b41224e136b08c8de6a5576f8f09877c2ecd76b805",
+    "svm/seed45.json": "1302aa5a47d52447f7700be2165879c684af579f62dee6ae1da752375af0be9c",
+    "svm/seed45.log": "d755bd213b224a027a326fafe559a277443b7a17deacb47cc02684c89bd052af",
+    "svm/seed46.json": "31eee3a8c1176417aa8954db4921f320e3e91a73066721f0588c0234fac79bb9",
+    "svm/seed46.log": "15ebde96d497783d8dab3573a3a3c869dc068221557c479b9d21301fc26a27f4"
+  },
+  "scope_note": "KNN exact strict score was stopped after 12m37s in an unfinished seed-42 run; no KNN metric included. All other six models have five complete seeds."
+}
