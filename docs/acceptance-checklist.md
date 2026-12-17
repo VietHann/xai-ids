@@ -27,6 +27,8 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 | P7 mở rộng | Tùy chọn | CICIDS 15 nhãn và UNSW-NB15 nằm ngoài đường găng hiện tại | Không mở rộng trước khi chốt kiểm chứng chính. |
 | P8 viết báo cáo | Có bằng chứng để viết; bản luận văn ngoài phạm vi checklist | Trang này và [ma trận đề án](experiment-plan.md) | Tách phương pháp, kết quả âm tính, giới hạn và những thứ chưa kiểm. |
 
+E6 follow-up GeNIS ngoài mẫu số: TreeSHAP trên 20 original capture flows × 5 seed đạt additivity tối đa 3,45×10⁻¹⁴; feature names thay đổi sau packetization nằm trong top-5 TreeSHAP của flow gốc ở 100/100 cặp. Không giải thích biến thể sinh và không tính đây là stability/faithfulness; xem [báo cáo cùng receipt](e6-genis-packetization-xai.md).
+
 ## Ba điểm phải nói rõ khi bảo vệ
 
 1. **Validation không phải test.** Ngân sách FPR chọn ngưỡng là **1% trên

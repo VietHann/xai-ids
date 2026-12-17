@@ -32,6 +32,8 @@ This sample shows that packetization and its interaction with CICFlowMeter can a
 
 This is not an XAI faithfulness score, not an explanation stability estimate, and not evidence of analyst utility. No XAI was run on generated variants. Publisher-window membership is a candidate flow label, not independent adjudication of each event. The 20 flows cluster within only four captures and must not be treated as 20 independent capture replicates. A preregistered multi-capture protocol with independently verified flow labels, broader attack families, exact extractor behavior, and independent review is still needed to make an operational faithfulness claim.
 
+A follow-up now computes TreeSHAP **only on the 20 original real capture flows**, never on their generated variants. The 100 original-anchor explanations all pass additivity, and changed packetization feature names overlap the original top-five explanation in 100/100 model-anchor pairs. This descriptive overlap is not a paired stability or faithfulness estimate; see [the separate report and receipt](e6-genis-packetization-xai.md).
+
 The aggregate-only result and code/input/model hashes are in [the JSON receipt](results/e6-genis-packetization-multiflow-20261217.json). The frozen, feature-value-free case selection is published as [the sample manifest](results/e6-genis-packetization-sample-20261217.json), SHA-256 `4bf9508c113f60c72e08dfbfd41faf32cc03e85e67521aa16313f44db60ab12b`. Raw/re-extracted per-flow feature CSVs and PCAPs remain under `.local/` and are not placed in the delivery archive.
 
 ## Reproduction

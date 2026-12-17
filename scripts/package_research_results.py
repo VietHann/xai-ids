@@ -106,6 +106,8 @@ REPORT_FILES = (
     "results/e6-genis-packetization-20261217.json",
     "e6-genis-packetization-multiflow.md",
     "results/e6-genis-packetization-multiflow-20261217.json",
+    "e6-genis-packetization-xai.md",
+    "results/e6-genis-packetization-tree-shap-anchors-20261217.json",
     "results/e6-genis-packetization-sample-20261217.json",
 )
 GROUPED_SIMARGL_MODELS = ("lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm")
@@ -119,6 +121,7 @@ REPORT_FILES += (
     "simargl-public-grouped-vector.md",
     "results/test-suite-20261217-grouped-vector.md",
     "results/test-suite-20261217-genis.md",
+    "results/test-suite-20261217-genis-xai-packetization.md",
     "results/e1-simargl2021-grouped-vector/manifest.json",
     "results/e1-simargl2021-grouped-vector/summary.csv",
     "results/e1-simargl2021-grouped-vector/classes.csv",
@@ -143,9 +146,11 @@ SOURCE_FILES = (
     "scripts/prepare_e6_genis_packetization_sample.py",
     "scripts/score_e6_genis_packetization_pair.py",
     "scripts/score_e6_genis_packetization_sample.py",
+    "scripts/explain_e6_genis_packetization_anchors.py",
     "requirements-e6-packet.txt",
     "tests/test_genis_cfm_join.py",
     "tests/test_e6_packetization.py",
+    "tests/test_e6_genis_packetization_anchors.py",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 17, 0, 0, 0)

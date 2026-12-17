@@ -1,0 +1,2547 @@
+{
+  "by_detail_label": {
+    "bruteforce-ftp": {
+      "changed_packetization_feature_overlap_with_top5": {
+        "anchor_seed_pairs": 25,
+        "mean_changed_features_in_top5": 1.72,
+        "pairs_with_overlap": 25
+      },
+      "per_seed_explanations": 25,
+      "real_original_flows": 5,
+      "top5_feature_frequency_across_anchor_seed_pairs": {
+        "Average Packet Size": 4,
+        "Bwd Packet Length Mean": 15,
+        "Destination Port": 25,
+        "Init_Win_bytes_backward": 25,
+        "Init_Win_bytes_forward": 12,
+        "Max Packet Length": 4,
+        "Packet Length Mean": 6,
+        "Packet Length Std": 4,
+        "Total Length of Bwd Packets": 25,
+        "Total Length of Fwd Packets": 5
+      }
+    },
+    "bruteforce-smb": {
+      "changed_packetization_feature_overlap_with_top5": {
+        "anchor_seed_pairs": 25,
+        "mean_changed_features_in_top5": 1.2,
+        "pairs_with_overlap": 25
+      },
+      "per_seed_explanations": 25,
+      "real_original_flows": 5,
+      "top5_feature_frequency_across_anchor_seed_pairs": {
+        "Bwd Packet Length Mean": 5,
+        "Destination Port": 25,
+        "Init_Win_bytes_backward": 20,
+        "Init_Win_bytes_forward": 25,
+        "Total Length of Bwd Packets": 25,
+        "Total Length of Fwd Packets": 25
+      }
+    },
+    "bruteforce-ssh": {
+      "changed_packetization_feature_overlap_with_top5": {
+        "anchor_seed_pairs": 25,
+        "mean_changed_features_in_top5": 2.12,
+        "pairs_with_overlap": 25
+      },
+      "per_seed_explanations": 25,
+      "real_original_flows": 5,
+      "top5_feature_frequency_across_anchor_seed_pairs": {
+        "Average Packet Size": 3,
+        "Bwd Packet Length Max": 25,
+        "Bwd Packet Length Mean": 25,
+        "Destination Port": 25,
+        "Init_Win_bytes_forward": 15,
+        "Total Length of Bwd Packets": 20,
+        "Total Length of Fwd Packets": 12
+      }
+    },
+    "dos-slowloris": {
+      "changed_packetization_feature_overlap_with_top5": {
+        "anchor_seed_pairs": 25,
+        "mean_changed_features_in_top5": 1.84,
+        "pairs_with_overlap": 25
+      },
+      "per_seed_explanations": 25,
+      "real_original_flows": 5,
+      "top5_feature_frequency_across_anchor_seed_pairs": {
+        "Destination Port": 25,
+        "Init_Win_bytes_backward": 10,
+        "Init_Win_bytes_forward": 5,
+        "Max Packet Length": 25,
+        "Packet Length Std": 16,
+        "Total Length of Bwd Packets": 25,
+        "Total Length of Fwd Packets": 19
+      }
+    }
+  },
+  "cases": [
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-smb-01",
+      "detail_label": "bruteforce-smb",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Total Length of Bwd Packets"
+      ],
+      "isolated_original_cfm_csv_sha256": "a6819c9ff6c627a22d084158a028ac4621169d45f5e9668f824502cab40a950b",
+      "original_flow_id_sha256": "88dd9a841ddf694a98be54a14e095217d34749581d281d6481d1ebaa3ee965fc",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -2.6645352591003757e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00169327982873731,
+          "raw_margin": -6.379393188714028,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 3.3598759586877,
+            "Init_Win_bytes_backward": 0.7022231471161827,
+            "Init_Win_bytes_forward": -1.3130341461673634,
+            "Total Length of Bwd Packets": 1.8838913070242558,
+            "Total Length of Fwd Packets": -0.8711305896624978
+          }
+        },
+        {
+          "additivity_error": -1.7763568394002505e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0010624613182753922,
+          "raw_margin": -6.8461040380270735,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 3.6915478457235094,
+            "Init_Win_bytes_backward": 0.9780408407745655,
+            "Init_Win_bytes_forward": -1.2937937411746514,
+            "Total Length of Bwd Packets": 1.9564296866662143,
+            "Total Length of Fwd Packets": -0.6344984869232926
+          }
+        },
+        {
+          "additivity_error": -8.881784197001252e-15,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.0025186932314094743,
+          "raw_margin": -5.9814932004461685,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 4.065564124121648,
+            "Init_Win_bytes_backward": 0.7363972521510722,
+            "Init_Win_bytes_forward": -1.1282228149702243,
+            "Total Length of Bwd Packets": 1.8350365701271332,
+            "Total Length of Fwd Packets": -1.1152134627169816
+          }
+        },
+        {
+          "additivity_error": 1.0658141036401503e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.002789313663554712,
+          "raw_margin": -5.879166501089472,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.7666573845557064,
+            "Destination Port": 3.9210779124445,
+            "Init_Win_bytes_forward": -1.3622457541539077,
+            "Total Length of Bwd Packets": 1.6450705282935911,
+            "Total Length of Fwd Packets": -0.6957178007643188
+          }
+        },
+        {
+          "additivity_error": 5.329070518200751e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 7.618267669349197e-05,
+          "raw_margin": -9.482300275519004,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 3.41320292842612,
+            "Init_Win_bytes_backward": 0.9427288480249391,
+            "Init_Win_bytes_forward": -1.3016365945736097,
+            "Total Length of Bwd Packets": 0.8731747328951541,
+            "Total Length of Fwd Packets": -0.8707383505987113
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-smb-02",
+      "detail_label": "bruteforce-smb",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Total Length of Bwd Packets"
+      ],
+      "isolated_original_cfm_csv_sha256": "18402b78089383e70f35b2d4e6729a20a0113980c0f262051004fa0cdcb6c7b0",
+      "original_flow_id_sha256": "899179b14dce855252a7f09fe3ce2740d5f9a28011f27555750a5c0e1e3037a7",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -2.6645352591003757e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00169327982873731,
+          "raw_margin": -6.379393188714028,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 3.3598759586877,
+            "Init_Win_bytes_backward": 0.7022231471161827,
+            "Init_Win_bytes_forward": -1.3130341461673634,
+            "Total Length of Bwd Packets": 1.8838913070242558,
+            "Total Length of Fwd Packets": -0.8711305896624978
+          }
+        },
+        {
+          "additivity_error": -1.7763568394002505e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0010624613182753922,
+          "raw_margin": -6.8461040380270735,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 3.6915478457235094,
+            "Init_Win_bytes_backward": 0.9780408407745655,
+            "Init_Win_bytes_forward": -1.2937937411746514,
+            "Total Length of Bwd Packets": 1.9564296866662143,
+            "Total Length of Fwd Packets": -0.6344984869232926
+          }
+        },
+        {
+          "additivity_error": -8.881784197001252e-15,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.0025186932314094743,
+          "raw_margin": -5.9814932004461685,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 4.065564124121648,
+            "Init_Win_bytes_backward": 0.7363972521510722,
+            "Init_Win_bytes_forward": -1.1282228149702243,
+            "Total Length of Bwd Packets": 1.8350365701271332,
+            "Total Length of Fwd Packets": -1.1152134627169816
+          }
+        },
+        {
+          "additivity_error": 1.0658141036401503e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.002789313663554712,
+          "raw_margin": -5.879166501089472,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.7666573845557064,
+            "Destination Port": 3.9210779124445,
+            "Init_Win_bytes_forward": -1.3622457541539077,
+            "Total Length of Bwd Packets": 1.6450705282935911,
+            "Total Length of Fwd Packets": -0.6957178007643188
+          }
+        },
+        {
+          "additivity_error": 5.329070518200751e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 7.618267669349197e-05,
+          "raw_margin": -9.482300275519004,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 3.41320292842612,
+            "Init_Win_bytes_backward": 0.9427288480249391,
+            "Init_Win_bytes_forward": -1.3016365945736097,
+            "Total Length of Bwd Packets": 0.8731747328951541,
+            "Total Length of Fwd Packets": -0.8707383505987113
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-smb-03",
+      "detail_label": "bruteforce-smb",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Total Length of Bwd Packets"
+      ],
+      "isolated_original_cfm_csv_sha256": "946a3890773d96805c488a99c0d1daa7fe3d534ab1d0f356ec84709fbe0011d7",
+      "original_flow_id_sha256": "f697a030ad9c08ca74e888dda4c3808fecc17579f8cc613f14559eb7595e66f4",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -2.6645352591003757e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00169327982873731,
+          "raw_margin": -6.379393188714028,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 3.3598759586877,
+            "Init_Win_bytes_backward": 0.7022231471161827,
+            "Init_Win_bytes_forward": -1.3130341461673634,
+            "Total Length of Bwd Packets": 1.8838913070242558,
+            "Total Length of Fwd Packets": -0.8711305896624978
+          }
+        },
+        {
+          "additivity_error": -1.7763568394002505e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0010624613182753922,
+          "raw_margin": -6.8461040380270735,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 3.6915478457235094,
+            "Init_Win_bytes_backward": 0.9780408407745655,
+            "Init_Win_bytes_forward": -1.2937937411746514,
+            "Total Length of Bwd Packets": 1.9564296866662143,
+            "Total Length of Fwd Packets": -0.6344984869232926
+          }
+        },
+        {
+          "additivity_error": -8.881784197001252e-15,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.0025186932314094743,
+          "raw_margin": -5.9814932004461685,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 4.065564124121648,
+            "Init_Win_bytes_backward": 0.7363972521510722,
+            "Init_Win_bytes_forward": -1.1282228149702243,
+            "Total Length of Bwd Packets": 1.8350365701271332,
+            "Total Length of Fwd Packets": -1.1152134627169816
+          }
+        },
+        {
+          "additivity_error": 1.0658141036401503e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.002789313663554712,
+          "raw_margin": -5.879166501089472,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.7666573845557064,
+            "Destination Port": 3.9210779124445,
+            "Init_Win_bytes_forward": -1.3622457541539077,
+            "Total Length of Bwd Packets": 1.6450705282935911,
+            "Total Length of Fwd Packets": -0.6957178007643188
+          }
+        },
+        {
+          "additivity_error": 5.329070518200751e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 7.618267669349197e-05,
+          "raw_margin": -9.482300275519004,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 3.41320292842612,
+            "Init_Win_bytes_backward": 0.9427288480249391,
+            "Init_Win_bytes_forward": -1.3016365945736097,
+            "Total Length of Bwd Packets": 0.8731747328951541,
+            "Total Length of Fwd Packets": -0.8707383505987113
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-smb-04",
+      "detail_label": "bruteforce-smb",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Total Length of Bwd Packets"
+      ],
+      "isolated_original_cfm_csv_sha256": "bb3161ba5991b649e249e1887ff2cb6c860083a75d9c5767d3b31d20855b0e33",
+      "original_flow_id_sha256": "84b411ab69ed72f4b3cdb0472687b62f69cf7e863ed58bdb65d144eab4f1d50a",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -2.6645352591003757e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00169327982873731,
+          "raw_margin": -6.379393188714028,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 3.3598759586877,
+            "Init_Win_bytes_backward": 0.7022231471161827,
+            "Init_Win_bytes_forward": -1.3130341461673634,
+            "Total Length of Bwd Packets": 1.8838913070242558,
+            "Total Length of Fwd Packets": -0.8711305896624978
+          }
+        },
+        {
+          "additivity_error": -1.7763568394002505e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0010624613182753922,
+          "raw_margin": -6.8461040380270735,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 3.6915478457235094,
+            "Init_Win_bytes_backward": 0.9780408407745655,
+            "Init_Win_bytes_forward": -1.2937937411746514,
+            "Total Length of Bwd Packets": 1.9564296866662143,
+            "Total Length of Fwd Packets": -0.6344984869232926
+          }
+        },
+        {
+          "additivity_error": -8.881784197001252e-15,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.0025186932314094743,
+          "raw_margin": -5.9814932004461685,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 4.065564124121648,
+            "Init_Win_bytes_backward": 0.7363972521510722,
+            "Init_Win_bytes_forward": -1.1282228149702243,
+            "Total Length of Bwd Packets": 1.8350365701271332,
+            "Total Length of Fwd Packets": -1.1152134627169816
+          }
+        },
+        {
+          "additivity_error": 1.0658141036401503e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.002789313663554712,
+          "raw_margin": -5.879166501089472,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.7666573845557064,
+            "Destination Port": 3.9210779124445,
+            "Init_Win_bytes_forward": -1.3622457541539077,
+            "Total Length of Bwd Packets": 1.6450705282935911,
+            "Total Length of Fwd Packets": -0.6957178007643188
+          }
+        },
+        {
+          "additivity_error": 5.329070518200751e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 7.618267669349197e-05,
+          "raw_margin": -9.482300275519004,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 3.41320292842612,
+            "Init_Win_bytes_backward": 0.9427288480249391,
+            "Init_Win_bytes_forward": -1.3016365945736097,
+            "Total Length of Bwd Packets": 0.8731747328951541,
+            "Total Length of Fwd Packets": -0.8707383505987113
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-smb-05",
+      "detail_label": "bruteforce-smb",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Total Length of Bwd Packets"
+      ],
+      "isolated_original_cfm_csv_sha256": "40fd034f7cdce537db6bf988938c85ef1aae6eccc0e089c408bc6de1e916fde8",
+      "original_flow_id_sha256": "5e600283b2d9a018369254614b4b492ef44b1113075e07aaea6247c5c6315f8a",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -2.6645352591003757e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00169327982873731,
+          "raw_margin": -6.379393188714028,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 3.3598759586877,
+            "Init_Win_bytes_backward": 0.7022231471161827,
+            "Init_Win_bytes_forward": -1.3130341461673634,
+            "Total Length of Bwd Packets": 1.8838913070242558,
+            "Total Length of Fwd Packets": -0.8711305896624978
+          }
+        },
+        {
+          "additivity_error": -1.7763568394002505e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0010624613182753922,
+          "raw_margin": -6.8461040380270735,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 3.6915478457235094,
+            "Init_Win_bytes_backward": 0.9780408407745655,
+            "Init_Win_bytes_forward": -1.2937937411746514,
+            "Total Length of Bwd Packets": 1.9564296866662143,
+            "Total Length of Fwd Packets": -0.6344984869232926
+          }
+        },
+        {
+          "additivity_error": -8.881784197001252e-15,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.0025186932314094743,
+          "raw_margin": -5.9814932004461685,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 4.065564124121648,
+            "Init_Win_bytes_backward": 0.7363972521510722,
+            "Init_Win_bytes_forward": -1.1282228149702243,
+            "Total Length of Bwd Packets": 1.8350365701271332,
+            "Total Length of Fwd Packets": -1.1152134627169816
+          }
+        },
+        {
+          "additivity_error": 1.0658141036401503e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.002789313663554712,
+          "raw_margin": -5.879166501089472,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.7666573845557064,
+            "Destination Port": 3.9210779124445,
+            "Init_Win_bytes_forward": -1.3622457541539077,
+            "Total Length of Bwd Packets": 1.6450705282935911,
+            "Total Length of Fwd Packets": -0.6957178007643188
+          }
+        },
+        {
+          "additivity_error": 5.329070518200751e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 7.618267669349197e-05,
+          "raw_margin": -9.482300275519004,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 3.41320292842612,
+            "Init_Win_bytes_backward": 0.9427288480249391,
+            "Init_Win_bytes_forward": -1.3016365945736097,
+            "Total Length of Bwd Packets": 0.8731747328951541,
+            "Total Length of Fwd Packets": -0.8707383505987113
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ssh-01",
+      "detail_label": "bruteforce-ssh",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "c82db03274b686d5f7f69f8a8204c58b15f17cc1247f1d6a9a87d2e11d5249c8",
+      "original_flow_id_sha256": "4fbc61916e2541ec28f0e9ab92d4003c9bffaa43d705f15b02c0fc4f55bc0c13",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": 1.3322676295501878e-14,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0005321660278999517,
+          "raw_margin": -7.538022727113046,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.6281819081360174,
+            "Bwd Packet Length Mean": -0.7284856761039329,
+            "Destination Port": 5.764795635067846,
+            "Init_Win_bytes_forward": -0.5084497095996978,
+            "Total Length of Fwd Packets": -0.8446745521645243
+          }
+        },
+        {
+          "additivity_error": 1.2434497875801753e-14,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 6.759880484574132e-05,
+          "raw_margin": -9.601852653778623,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5883218497062398,
+            "Bwd Packet Length Mean": -0.9284167663270724,
+            "Destination Port": 5.783643209055991,
+            "Init_Win_bytes_forward": -0.908816951851137,
+            "Total Length of Bwd Packets": -0.7678639353068556
+          }
+        },
+        {
+          "additivity_error": -1.5987211554602254e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0009085501712167908,
+          "raw_margin": -7.002751484265542,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5776749699982351,
+            "Bwd Packet Length Mean": -0.8181003958426307,
+            "Destination Port": 6.348796272951645,
+            "Total Length of Bwd Packets": -0.6431991726545562,
+            "Total Length of Fwd Packets": -0.4840011644910048
+          }
+        },
+        {
+          "additivity_error": 2.7533531010703882e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.000782632985180598,
+          "raw_margin": -7.152063761474834,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.3709554289276184,
+            "Bwd Packet Length Mean": -0.6580312565215365,
+            "Destination Port": 5.434635908433022,
+            "Total Length of Bwd Packets": -0.43863853294054117,
+            "Total Length of Fwd Packets": -0.5261947328617176
+          }
+        },
+        {
+          "additivity_error": 2.6645352591003757e-14,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00015959350530067202,
+          "raw_margin": -8.742720961139685,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.868487285462773,
+            "Bwd Packet Length Mean": -1.0176158955231396,
+            "Destination Port": 5.519304856691596,
+            "Init_Win_bytes_forward": -0.503897008581684,
+            "Total Length of Bwd Packets": -1.0505927113973477
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ssh-02",
+      "detail_label": "bruteforce-ssh",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "d09765a16c1d92fb46625e8e6c3e29a21cc1b37e943f3f8e10502c40c09cbf0c",
+      "original_flow_id_sha256": "13c76b8143fea6c145266738a0a5230b8ec423e1919edfe4f885e87a657ad4bf",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": 1.509903313490213e-14,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0007794120876286484,
+          "raw_margin": -7.156190940303057,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5732590487433457,
+            "Bwd Packet Length Mean": -0.7134229199673947,
+            "Destination Port": 5.727914519790375,
+            "Init_Win_bytes_forward": -0.5769048496535153,
+            "Total Length of Fwd Packets": -0.864110933395332
+          }
+        },
+        {
+          "additivity_error": 8.881784197001252e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00015223991784319693,
+          "raw_margin": -8.78990062312221,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5863329258716996,
+            "Bwd Packet Length Mean": -0.8845273208032878,
+            "Destination Port": 5.785992439007793,
+            "Init_Win_bytes_forward": -0.8893158180412454,
+            "Total Length of Bwd Packets": -0.667933388491595
+          }
+        },
+        {
+          "additivity_error": -1.5987211554602254e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Average Packet Size",
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.001051915734644518,
+          "raw_margin": -6.856089798636305,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Average Packet Size": 0.49789918552513723,
+            "Bwd Packet Length Max": 0.5781986115733073,
+            "Bwd Packet Length Mean": -0.8157275201137324,
+            "Destination Port": 6.347915661416019,
+            "Total Length of Bwd Packets": -0.7249001272360648
+          }
+        },
+        {
+          "additivity_error": 2.842170943040401e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.000782632985180598,
+          "raw_margin": -7.152063761474834,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.37097557667506503,
+            "Bwd Packet Length Mean": -0.6579541946412668,
+            "Destination Port": 5.4302028591801985,
+            "Total Length of Bwd Packets": -0.4406872966449366,
+            "Total Length of Fwd Packets": -0.5288723414051189
+          }
+        },
+        {
+          "additivity_error": 2.4868995751603507e-14,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00015959350530067202,
+          "raw_margin": -8.742720961139685,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.8738149789008846,
+            "Bwd Packet Length Mean": -1.0175183324667725,
+            "Destination Port": 5.530951539789288,
+            "Init_Win_bytes_forward": -0.5003997808689064,
+            "Total Length of Bwd Packets": -1.1015781690686235
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ssh-03",
+      "detail_label": "bruteforce-ssh",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "5769d0f8fc842ebb6e70ff26d85bf1846e4818be4daac386e0c60f0ff292719c",
+      "original_flow_id_sha256": "3754d6cfa5971f1b6a4e31d82e2161840fc70e61d4816a3bae470b7650435f96",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": 1.509903313490213e-14,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0007794120876286484,
+          "raw_margin": -7.156190940303057,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5578738131157931,
+            "Bwd Packet Length Mean": -0.7134229199673947,
+            "Destination Port": 5.727914519790375,
+            "Init_Win_bytes_forward": -0.56148005915479,
+            "Total Length of Fwd Packets": -0.8641306284633946
+          }
+        },
+        {
+          "additivity_error": 8.881784197001252e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00015223991784319693,
+          "raw_margin": -8.78990062312221,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5863329258716996,
+            "Bwd Packet Length Mean": -0.8845273208032878,
+            "Destination Port": 5.785992439007793,
+            "Init_Win_bytes_forward": -0.8893158180412454,
+            "Total Length of Bwd Packets": -0.667933388491595
+          }
+        },
+        {
+          "additivity_error": -1.865174681370263e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Average Packet Size",
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.001051915734644518,
+          "raw_margin": -6.856089798636305,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Average Packet Size": 0.5339426939024855,
+            "Bwd Packet Length Max": 0.5671548224261616,
+            "Bwd Packet Length Mean": -0.8133787965559954,
+            "Destination Port": 6.34999064167286,
+            "Total Length of Bwd Packets": -0.7797859496759542
+          }
+        },
+        {
+          "additivity_error": 3.108624468950438e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.000782632985180598,
+          "raw_margin": -7.152063761474834,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.37103489252287597,
+            "Bwd Packet Length Mean": -0.6578787298162447,
+            "Destination Port": 5.377537537249789,
+            "Total Length of Bwd Packets": -0.4403228625341135,
+            "Total Length of Fwd Packets": -0.526671888460567
+          }
+        },
+        {
+          "additivity_error": 2.6645352591003757e-14,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00015959350530067202,
+          "raw_margin": -8.742720961139685,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.8729590094306746,
+            "Bwd Packet Length Mean": -1.0175408982922722,
+            "Destination Port": 5.532265419975364,
+            "Init_Win_bytes_forward": -0.5019310556046536,
+            "Total Length of Bwd Packets": -1.1233154934113723
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ssh-04",
+      "detail_label": "bruteforce-ssh",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "dc45679945934471b094b3655bb08799d7ab6ce05bffef09a818ef08c7486112",
+      "original_flow_id_sha256": "f5cbeaae0b842be728c47c56903e152c407cf15ab3ceeefeb235ea853a105ef0",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": 1.509903313490213e-14,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0007794120876286484,
+          "raw_margin": -7.156190940303057,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5732590487433457,
+            "Bwd Packet Length Mean": -0.7134229199673947,
+            "Destination Port": 5.727914519790375,
+            "Init_Win_bytes_forward": -0.5769048496535153,
+            "Total Length of Fwd Packets": -0.864110933395332
+          }
+        },
+        {
+          "additivity_error": 8.881784197001252e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00015223991784319693,
+          "raw_margin": -8.78990062312221,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5863329258716996,
+            "Bwd Packet Length Mean": -0.8845273208032878,
+            "Destination Port": 5.785992439007793,
+            "Init_Win_bytes_forward": -0.8893158180412454,
+            "Total Length of Bwd Packets": -0.667933388491595
+          }
+        },
+        {
+          "additivity_error": -1.5987211554602254e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Average Packet Size",
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.001051915734644518,
+          "raw_margin": -6.856089798636305,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Average Packet Size": 0.49789918552513723,
+            "Bwd Packet Length Max": 0.5781986115733073,
+            "Bwd Packet Length Mean": -0.8157275201137324,
+            "Destination Port": 6.347915661416019,
+            "Total Length of Bwd Packets": -0.7249001272360648
+          }
+        },
+        {
+          "additivity_error": 2.842170943040401e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.000782632985180598,
+          "raw_margin": -7.152063761474834,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.37097557667506503,
+            "Bwd Packet Length Mean": -0.6579541946412668,
+            "Destination Port": 5.4302028591801985,
+            "Total Length of Bwd Packets": -0.4406872966449366,
+            "Total Length of Fwd Packets": -0.5288723414051189
+          }
+        },
+        {
+          "additivity_error": 2.4868995751603507e-14,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00015959350530067202,
+          "raw_margin": -8.742720961139685,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.8738149789008846,
+            "Bwd Packet Length Mean": -1.0175183324667725,
+            "Destination Port": 5.530951539789288,
+            "Init_Win_bytes_forward": -0.5003997808689064,
+            "Total Length of Bwd Packets": -1.1015781690686235
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ssh-05",
+      "detail_label": "bruteforce-ssh",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "77e76ca4b0941f00dcf8b909f95cee9ebd607b348d28e7371c6ffa74820ee8e6",
+      "original_flow_id_sha256": "21f7a983b0030423e6fc811f7610e7de5d3c67ae7f0bd78ce717b24df24a0e4e",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": 1.3322676295501878e-14,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0005321660278999517,
+          "raw_margin": -7.538022727113046,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.6281819081360174,
+            "Bwd Packet Length Mean": -0.7284856761039329,
+            "Destination Port": 5.764795635067846,
+            "Init_Win_bytes_forward": -0.5084497095996978,
+            "Total Length of Fwd Packets": -0.8446745521645243
+          }
+        },
+        {
+          "additivity_error": 1.2434497875801753e-14,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 6.759880484574132e-05,
+          "raw_margin": -9.601852653778623,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5883218497062398,
+            "Bwd Packet Length Mean": -0.9284167663270724,
+            "Destination Port": 5.783643209055991,
+            "Init_Win_bytes_forward": -0.908816951851137,
+            "Total Length of Bwd Packets": -0.7678639353068556
+          }
+        },
+        {
+          "additivity_error": -1.5987211554602254e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.0009085501712167908,
+          "raw_margin": -7.002751484265542,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.5776749699982351,
+            "Bwd Packet Length Mean": -0.8181003958426307,
+            "Destination Port": 6.348796272951645,
+            "Total Length of Bwd Packets": -0.6431991726545562,
+            "Total Length of Fwd Packets": -0.4840011644910048
+          }
+        },
+        {
+          "additivity_error": 2.7533531010703882e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.000782632985180598,
+          "raw_margin": -7.152063761474834,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.3709554289276184,
+            "Bwd Packet Length Mean": -0.6580312565215365,
+            "Destination Port": 5.434635908433022,
+            "Total Length of Bwd Packets": -0.43863853294054117,
+            "Total Length of Fwd Packets": -0.5261947328617176
+          }
+        },
+        {
+          "additivity_error": 2.6645352591003757e-14,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Max",
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Normal",
+          "p_attack_original": 0.00015959350530067202,
+          "raw_margin": -8.742720961139685,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Max": 0.868487285462773,
+            "Bwd Packet Length Mean": -1.0176158955231396,
+            "Destination Port": 5.519304856691596,
+            "Init_Win_bytes_forward": -0.503897008581684,
+            "Total Length of Bwd Packets": -1.0505927113973477
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ftp-04",
+      "detail_label": "bruteforce-ftp",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Total Length of Bwd Packets"
+      ],
+      "isolated_original_cfm_csv_sha256": "e0846f70fd5437ad397b3aff562c21b109fea860cbd3ad1969c92d7154d384d8",
+      "original_flow_id_sha256": "df876eef2f46a6df3b354adf29607940508151e7637564c628015e0ded31869f",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -3.3306690738754696e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Average Packet Size",
+            "Max Packet Length",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.36558069219246186,
+          "raw_margin": -0.5512230777152161,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Average Packet Size": -0.9814533007800265,
+            "Destination Port": 6.34755057451377,
+            "Init_Win_bytes_backward": 1.0613969461875075,
+            "Max Packet Length": 1.1837393057307335,
+            "Total Length of Bwd Packets": 1.4009125974685697
+          }
+        },
+        {
+          "additivity_error": 1.1324274851176597e-14,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Average Packet Size",
+            "Packet Length Mean",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.17037018040027252,
+          "raw_margin": -1.5830059993902335,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Average Packet Size": -0.8907103064080192,
+            "Destination Port": 6.421921321326445,
+            "Init_Win_bytes_backward": 1.1123010293541564,
+            "Packet Length Mean": 1.0222830362890913,
+            "Total Length of Bwd Packets": 2.0280439648187722
+          }
+        },
+        {
+          "additivity_error": -1.0880185641326534e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Packet Length Std",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.6357724547519343,
+          "raw_margin": 0.5570619271401045,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 7.00984789042823,
+            "Init_Win_bytes_backward": 1.2895484673015207,
+            "Packet Length Std": 0.5224907401295832,
+            "Total Length of Bwd Packets": 1.6573069331214108,
+            "Total Length of Fwd Packets": 0.5040308275444453
+          }
+        },
+        {
+          "additivity_error": 2.220446049250313e-16,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Mean",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.19944725049686188,
+          "raw_margin": -1.3897526331290726,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Destination Port": 5.12134929938713,
+            "Init_Win_bytes_backward": 0.862902514687497,
+            "Max Packet Length": 0.4118090701227404,
+            "Packet Length Mean": 0.9843755772339804,
+            "Total Length of Bwd Packets": 1.6411588170972822
+          }
+        },
+        {
+          "additivity_error": 4.3298697960381105e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Packet Length Mean",
+            "Packet Length Std",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.6222732461720233,
+          "raw_margin": 0.499208238051824,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 7.035368487066968,
+            "Init_Win_bytes_backward": 1.3601124381108998,
+            "Packet Length Mean": 0.7453956639985196,
+            "Packet Length Std": 0.6548533860413962,
+            "Total Length of Bwd Packets": 1.4828074194213607
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ftp-06",
+      "detail_label": "bruteforce-ftp",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "2f40bcf9a3997680a7efff34d75301d04ef51a275dfc5d7467f74c495162d6c5",
+      "original_flow_id_sha256": "76faec9ab5cade0b58a6954916394960f68347090b81aa2fbe584d0cacf9238c",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -2.1649348980190553e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.4416210416249243,
+          "raw_margin": -0.23458572631022673,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.9787434976625561,
+            "Destination Port": 6.741676142713357,
+            "Init_Win_bytes_backward": 2.7598720598278015,
+            "Init_Win_bytes_forward": -1.5181292074278525,
+            "Total Length of Bwd Packets": 1.2147694996462868
+          }
+        },
+        {
+          "additivity_error": 2.6645352591003757e-14,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.16456986819446356,
+          "raw_margin": -1.6246115094305207,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.6664730359547889,
+            "Destination Port": 6.3210631013161604,
+            "Init_Win_bytes_backward": 2.6820217291737496,
+            "Init_Win_bytes_forward": -1.8416078213127482,
+            "Total Length of Bwd Packets": 1.6736893410839124
+          }
+        },
+        {
+          "additivity_error": -3.441691376337985e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.8356778228908326,
+          "raw_margin": 1.6264141641935506,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 1.2009808920408254,
+            "Destination Port": 7.3027231971997875,
+            "Init_Win_bytes_backward": 2.334010809540146,
+            "Init_Win_bytes_forward": -0.7285966421091741,
+            "Total Length of Bwd Packets": 1.9527219054858702
+          }
+        },
+        {
+          "additivity_error": 1.8762769116165146e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.6689081718406567,
+          "raw_margin": 0.703251025519596,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.6957502165504275,
+            "Destination Port": 6.385842282198157,
+            "Init_Win_bytes_backward": 2.928184618133965,
+            "Total Length of Bwd Packets": 1.3343788317893541,
+            "Total Length of Fwd Packets": 0.4306016837115571
+          }
+        },
+        {
+          "additivity_error": 1.3156142841808105e-14,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.4076923696702386,
+          "raw_margin": -0.3735132516421629,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.8116492746404433,
+            "Destination Port": 6.934376051392776,
+            "Init_Win_bytes_backward": 2.07151748973355,
+            "Init_Win_bytes_forward": -1.5589178643581,
+            "Total Length of Bwd Packets": 2.4340036291033673
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ftp-07",
+      "detail_label": "bruteforce-ftp",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "1af517707b406f1064c1ebbefba86574080dc83bffec0e55776ffacdbd617804",
+      "original_flow_id_sha256": "7e44e179bc9dc004cb715e5daab46605fe02a7448c418f92f3a7773ce0dd8c71",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -2.1649348980190553e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.4416210416249243,
+          "raw_margin": -0.23458572631022673,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.9787434976625561,
+            "Destination Port": 6.741676142713357,
+            "Init_Win_bytes_backward": 2.7598720598278015,
+            "Init_Win_bytes_forward": -1.5181292074278525,
+            "Total Length of Bwd Packets": 1.2147694996462868
+          }
+        },
+        {
+          "additivity_error": 2.6645352591003757e-14,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.16456986819446356,
+          "raw_margin": -1.6246115094305207,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.6664730359547889,
+            "Destination Port": 6.3210631013161604,
+            "Init_Win_bytes_backward": 2.6820217291737496,
+            "Init_Win_bytes_forward": -1.8416078213127482,
+            "Total Length of Bwd Packets": 1.6736893410839124
+          }
+        },
+        {
+          "additivity_error": -3.441691376337985e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.8356778228908326,
+          "raw_margin": 1.6264141641935506,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 1.2009808920408254,
+            "Destination Port": 7.3027231971997875,
+            "Init_Win_bytes_backward": 2.334010809540146,
+            "Init_Win_bytes_forward": -0.7285966421091741,
+            "Total Length of Bwd Packets": 1.9527219054858702
+          }
+        },
+        {
+          "additivity_error": 1.8762769116165146e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.6689081718406567,
+          "raw_margin": 0.703251025519596,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.6957502165504275,
+            "Destination Port": 6.385842282198157,
+            "Init_Win_bytes_backward": 2.928184618133965,
+            "Total Length of Bwd Packets": 1.3343788317893541,
+            "Total Length of Fwd Packets": 0.4306016837115571
+          }
+        },
+        {
+          "additivity_error": 1.3156142841808105e-14,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.4076923696702386,
+          "raw_margin": -0.3735132516421629,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.8116492746404433,
+            "Destination Port": 6.934376051392776,
+            "Init_Win_bytes_backward": 2.07151748973355,
+            "Init_Win_bytes_forward": -1.5589178643581,
+            "Total Length of Bwd Packets": 2.4340036291033673
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ftp-08",
+      "detail_label": "bruteforce-ftp",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "80d6cb3037baba41c8dfcf72ff417aaa380e83a5d14390f738ec37a10e2e0b59",
+      "original_flow_id_sha256": "f90d1b2f10eaa9f032b7a79d4acacb5b7e49d9ba1e59c7f12a36f930b4f37295",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -2.1649348980190553e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.4416210416249243,
+          "raw_margin": -0.23458572631022673,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.9787434976625561,
+            "Destination Port": 6.741676142713357,
+            "Init_Win_bytes_backward": 2.7598720598278015,
+            "Init_Win_bytes_forward": -1.5181292074278525,
+            "Total Length of Bwd Packets": 1.2147694996462868
+          }
+        },
+        {
+          "additivity_error": 2.6645352591003757e-14,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.14851028182151108,
+          "raw_margin": -1.7463332313767594,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.6664730359547889,
+            "Destination Port": 6.287488413162246,
+            "Init_Win_bytes_backward": 2.6820217291737496,
+            "Init_Win_bytes_forward": -1.8416078213127482,
+            "Total Length of Bwd Packets": 1.6736893410839124
+          }
+        },
+        {
+          "additivity_error": -3.441691376337985e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.7770053172666617,
+          "raw_margin": 1.248299266742548,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 1.2009808920408254,
+            "Destination Port": 7.177390418625089,
+            "Init_Win_bytes_backward": 2.334010809540146,
+            "Init_Win_bytes_forward": -0.7278003686897723,
+            "Total Length of Bwd Packets": 1.9527219054858702
+          }
+        },
+        {
+          "additivity_error": 1.8762769116165146e-14,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.6689081718406567,
+          "raw_margin": 0.703251025519596,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.6957502165504275,
+            "Destination Port": 6.385842282198157,
+            "Init_Win_bytes_backward": 2.928184618133965,
+            "Total Length of Bwd Packets": 1.3343788317893541,
+            "Total Length of Fwd Packets": 0.4306016837115571
+          }
+        },
+        {
+          "additivity_error": 1.3156142841808105e-14,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Bwd Packet Length Mean"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.4076923696702386,
+          "raw_margin": -0.3735132516421629,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Bwd Packet Length Mean": 0.8116492746404433,
+            "Destination Port": 6.934376051392776,
+            "Init_Win_bytes_backward": 2.07151748973355,
+            "Init_Win_bytes_forward": -1.5469670963942435,
+            "Total Length of Bwd Packets": 2.434292454660068
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "bruteforce-ftp-10",
+      "detail_label": "bruteforce-ftp",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Total Length of Bwd Packets"
+      ],
+      "isolated_original_cfm_csv_sha256": "da82401a5bd4aaf83ad07d40396bbe1955ab4240d8964861ae8460cfe9b1af83",
+      "original_flow_id_sha256": "7d7570a58fabfc29fff9d295167c7996c3e805d5f3dda387ee194793fa725d3a",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -3.3306690738754696e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Average Packet Size",
+            "Max Packet Length",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.36558069219246186,
+          "raw_margin": -0.5512230777152161,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Average Packet Size": -0.9814533007800265,
+            "Destination Port": 6.34755057451377,
+            "Init_Win_bytes_backward": 1.0613969461875075,
+            "Max Packet Length": 1.1837393057307335,
+            "Total Length of Bwd Packets": 1.4009125974685697
+          }
+        },
+        {
+          "additivity_error": 1.1324274851176597e-14,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Average Packet Size",
+            "Packet Length Mean",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.17037018040027252,
+          "raw_margin": -1.5830059993902335,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Average Packet Size": -0.8907103064080192,
+            "Destination Port": 6.421921321326445,
+            "Init_Win_bytes_backward": 1.1123010293541564,
+            "Packet Length Mean": 1.0222830362890913,
+            "Total Length of Bwd Packets": 2.0280439648187722
+          }
+        },
+        {
+          "additivity_error": -1.0880185641326534e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Packet Length Std",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.6357724547519343,
+          "raw_margin": 0.5570619271401045,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 7.00984789042823,
+            "Init_Win_bytes_backward": 1.2895484673015207,
+            "Packet Length Std": 0.5224907401295832,
+            "Total Length of Bwd Packets": 1.6573069331214108,
+            "Total Length of Fwd Packets": 0.5040308275444453
+          }
+        },
+        {
+          "additivity_error": 2.220446049250313e-16,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Mean",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.19944725049686188,
+          "raw_margin": -1.3897526331290726,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Destination Port": 5.12134929938713,
+            "Init_Win_bytes_backward": 0.862902514687497,
+            "Max Packet Length": 0.4118090701227404,
+            "Packet Length Mean": 0.9843755772339804,
+            "Total Length of Bwd Packets": 1.6411588170972822
+          }
+        },
+        {
+          "additivity_error": 4.3298697960381105e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Packet Length Mean",
+            "Packet Length Std",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.6222732461720233,
+          "raw_margin": 0.499208238051824,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 7.035368487066968,
+            "Init_Win_bytes_backward": 1.3601124381108998,
+            "Packet Length Mean": 0.7453956639985196,
+            "Packet Length Std": 0.6548533860413962,
+            "Total Length of Bwd Packets": 1.4828074194213607
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "dos-slowloris-01",
+      "detail_label": "dos-slowloris",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Total Length of Bwd Packets"
+      ],
+      "isolated_original_cfm_csv_sha256": "18f120981986da59721ef13d8feffc6436148e7724d06c031f8fc5975f4aa530",
+      "original_flow_id_sha256": "ef6ee68f746086de6ae8d4dfa09e001f6b59b6399238aed9e105a16c49019553",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": 1.199040866595169e-14,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.023634892643180264,
+          "raw_margin": -3.721112479913637,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 3.9602470725114047,
+            "Init_Win_bytes_forward": -1.8592328503019802,
+            "Max Packet Length": 1.3850702484337178,
+            "Packet Length Std": 1.582292422539336,
+            "Total Length of Bwd Packets": 2.130940032442633
+          }
+        },
+        {
+          "additivity_error": 0.0,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.010639407449588937,
+          "raw_margin": -4.532494076821974,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 3.8406629860045878,
+            "Init_Win_bytes_forward": -1.9926527916779597,
+            "Max Packet Length": 1.3386389813484971,
+            "Packet Length Std": 1.1821026870816553,
+            "Total Length of Bwd Packets": 2.37702634900559
+          }
+        },
+        {
+          "additivity_error": -8.881784197001252e-15,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.0167528119562913,
+          "raw_margin": -4.072294429280218,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 3.8697596794974385,
+            "Init_Win_bytes_backward": 1.0532078515875738,
+            "Init_Win_bytes_forward": -1.5929721575914846,
+            "Max Packet Length": 1.1741901836097877,
+            "Total Length of Bwd Packets": 2.271650543067443
+          }
+        },
+        {
+          "additivity_error": -8.881784197001252e-16,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.006974147727072334,
+          "raw_margin": -4.958546567646195,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Destination Port": 3.4738733871201584,
+            "Init_Win_bytes_forward": -1.78026307037134,
+            "Max Packet Length": 1.1774281677775411,
+            "Packet Length Std": 0.6460492280026571,
+            "Total Length of Bwd Packets": 2.3236758580820287
+          }
+        },
+        {
+          "additivity_error": 1.1546319456101628e-14,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Total Length of Bwd Packets"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.009572325257943434,
+          "raw_margin": -4.639260694921396,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 4.151724775670871,
+            "Init_Win_bytes_backward": 1.1121446405020394,
+            "Init_Win_bytes_forward": -2.1982495860216202,
+            "Max Packet Length": 1.143656140297484,
+            "Total Length of Bwd Packets": 2.1521400852643158
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "dos-slowloris-02",
+      "detail_label": "dos-slowloris",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "b04e60d37decf9a1c237078da4a64c9c72fef4eb876e36fe1f8a32818610a477",
+      "original_flow_id_sha256": "3f1a19cd3b751b54ecfa8fa1fda2547b189f0361eb5ca304d79eccd9985a533b",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -3.1086244689504383e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.02278058583145583,
+          "raw_margin": -3.758802531716395,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 4.502852601006185,
+            "Max Packet Length": 1.735642663544427,
+            "Packet Length Std": 0.6886608131980265,
+            "Total Length of Bwd Packets": 1.9319520198578877,
+            "Total Length of Fwd Packets": -0.6588412841880964
+          }
+        },
+        {
+          "additivity_error": -7.105427357601002e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.0020087455155574376,
+          "raw_margin": -6.208234107618628,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 4.410608299807557,
+            "Init_Win_bytes_backward": -0.5177056578565545,
+            "Max Packet Length": 0.864801497045018,
+            "Total Length of Bwd Packets": 2.4233833788705432,
+            "Total Length of Fwd Packets": -0.9882384705964459
+          }
+        },
+        {
+          "additivity_error": -2.1316282072803006e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.005295381771203738,
+          "raw_margin": -5.235610750207386,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 4.315295570528881,
+            "Max Packet Length": 0.8780847406850283,
+            "Packet Length Std": 0.2893421817668427,
+            "Total Length of Bwd Packets": 2.17071642406526,
+            "Total Length of Fwd Packets": -0.9064429168510993
+          }
+        },
+        {
+          "additivity_error": 9.769962616701378e-15,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.017510589912014613,
+          "raw_margin": -4.027283729412115,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Destination Port": 4.266377698252823,
+            "Init_Win_bytes_backward": -0.4593659983262917,
+            "Max Packet Length": 0.9875918259909925,
+            "Total Length of Bwd Packets": 2.2595892069616337,
+            "Total Length of Fwd Packets": -0.48310105615134386
+          }
+        },
+        {
+          "additivity_error": -3.552713678800501e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.01018404963352434,
+          "raw_margin": -4.5766962822047255,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 4.533431678227835,
+            "Max Packet Length": 0.8156324794493208,
+            "Packet Length Std": 0.6879035434634894,
+            "Total Length of Bwd Packets": 2.221505001778343,
+            "Total Length of Fwd Packets": -0.7944273035404096
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "dos-slowloris-03",
+      "detail_label": "dos-slowloris",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "9cccb4dafa94c8140fd3b733f3d60db75d8d47ded14e8e3f6839a7fd268145a0",
+      "original_flow_id_sha256": "bf764fe2c99134eede5e68cdbddfc47b3cc2222a17d5c71f31227da9d9a2778b",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -4.884981308350689e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.02278058583145583,
+          "raw_margin": -3.758802531716395,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 4.502865518986403,
+            "Max Packet Length": 1.7310904114883652,
+            "Packet Length Std": 0.7820714454380704,
+            "Total Length of Bwd Packets": 1.9339135632751079,
+            "Total Length of Fwd Packets": -0.73763957125187
+          }
+        },
+        {
+          "additivity_error": -8.881784197001252e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.0020087455155574376,
+          "raw_margin": -6.208234107618628,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 4.4099406191085615,
+            "Init_Win_bytes_backward": -0.5224980779183915,
+            "Max Packet Length": 0.8650101964851332,
+            "Total Length of Bwd Packets": 2.4233190402058664,
+            "Total Length of Fwd Packets": -1.0024397642637373
+          }
+        },
+        {
+          "additivity_error": -1.9539925233402755e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.005295381771203738,
+          "raw_margin": -5.235610750207386,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 4.314971760131294,
+            "Max Packet Length": 0.8780847406850283,
+            "Packet Length Std": 0.28935560145511724,
+            "Total Length of Bwd Packets": 2.169598792934046,
+            "Total Length of Fwd Packets": -0.907250539597637
+          }
+        },
+        {
+          "additivity_error": 9.769962616701378e-15,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.017510589912014613,
+          "raw_margin": -4.027283729412115,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Destination Port": 4.266377698252823,
+            "Init_Win_bytes_backward": -0.4593659983262917,
+            "Max Packet Length": 0.9875918259909925,
+            "Total Length of Bwd Packets": 2.2595892069616337,
+            "Total Length of Fwd Packets": -0.48310105615134386
+          }
+        },
+        {
+          "additivity_error": -5.329070518200751e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.01018404963352434,
+          "raw_margin": -4.5766962822047255,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 4.533347201995633,
+            "Max Packet Length": 0.8179059066892251,
+            "Packet Length Std": 0.6879035434634894,
+            "Total Length of Bwd Packets": 2.2257567744900193,
+            "Total Length of Fwd Packets": -0.8134591440180673
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "dos-slowloris-04",
+      "detail_label": "dos-slowloris",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "ec22412c11807f367c206c4fb0acb3880a59d592ca15637e8962869ea68fb969",
+      "original_flow_id_sha256": "d7103fbaf16a9a8d41c578c67d4432494a5f89f601ae2783668b357e99594509",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -7.549516567451064e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.04262377664233251,
+          "raw_margin": -3.1117842073352207,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 4.505191066141426,
+            "Max Packet Length": 1.737755812568885,
+            "Packet Length Std": 0.7045796467117863,
+            "Total Length of Bwd Packets": 2.1583209327441537,
+            "Total Length of Fwd Packets": -0.43530027551954537
+          }
+        },
+        {
+          "additivity_error": -6.217248937900877e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.002305608368795596,
+          "raw_margin": -6.070102432580266,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 4.4556889558396335,
+            "Init_Win_bytes_backward": -0.5172907642877358,
+            "Max Packet Length": 0.8680577230018369,
+            "Total Length of Bwd Packets": 2.4247618874066923,
+            "Total Length of Fwd Packets": -0.8734609079362065
+          }
+        },
+        {
+          "additivity_error": -2.3092638912203256e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.006513441396457566,
+          "raw_margin": -5.027352583691218,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 4.37218839970064,
+            "Max Packet Length": 0.8975096373049279,
+            "Packet Length Std": 0.3326816431684049,
+            "Total Length of Bwd Packets": 2.215964477761301,
+            "Total Length of Fwd Packets": -0.8391636761635675
+          }
+        },
+        {
+          "additivity_error": 9.325873406851315e-15,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.019629473954478265,
+          "raw_margin": -3.910898378119516,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Destination Port": 4.272410955279113,
+            "Init_Win_bytes_backward": -0.4663065894502913,
+            "Max Packet Length": 0.996592297612086,
+            "Packet Length Std": 0.4255255136498973,
+            "Total Length of Bwd Packets": 2.261137697677475
+          }
+        },
+        {
+          "additivity_error": -3.552713678800501e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.010138381223945524,
+          "raw_margin": -4.5812368115346755,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 4.584947862230757,
+            "Max Packet Length": 0.8221115662813805,
+            "Packet Length Std": 0.7021282587870048,
+            "Total Length of Bwd Packets": 2.3160574900455417,
+            "Total Length of Fwd Packets": -0.7476812587715652
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    },
+    {
+      "anchor_source": "real original capture flow; exact full-capture 15-feature parity",
+      "case_id": "dos-slowloris-05",
+      "detail_label": "dos-slowloris",
+      "features_changed_by_packetization_extractor": [
+        "Average Packet Size",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance"
+      ],
+      "isolated_original_cfm_csv_sha256": "43b058a4713737ee87c34708aa6ee00b411a919ea15fecf2ecc2ce200af111f9",
+      "original_flow_id_sha256": "93b6125848e20237e30b19009434f7fbf93ce0a301e68d88cf5197098670b3cb",
+      "per_seed_original_anchor_tree_shap": [
+        {
+          "additivity_error": -4.884981308350689e-15,
+          "base_value": -11.411723493479988,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.02278058583145583,
+          "raw_margin": -3.758802531716395,
+          "seed": 42,
+          "source_threshold": 0.0017242140531065443,
+          "top5_signed_contributions": {
+            "Destination Port": 4.502852601006185,
+            "Max Packet Length": 1.735642663544427,
+            "Packet Length Std": 0.6885684048512503,
+            "Total Length of Bwd Packets": 1.9339135632751079,
+            "Total Length of Fwd Packets": -0.6665127936974449
+          }
+        },
+        {
+          "additivity_error": -7.105427357601002e-15,
+          "base_value": -12.419062753888506,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.0020087455155574376,
+          "raw_margin": -6.208234107618628,
+          "seed": 43,
+          "source_threshold": 0.0011864844013057129,
+          "top5_signed_contributions": {
+            "Destination Port": 4.410608299807557,
+            "Init_Win_bytes_backward": -0.5177056578565545,
+            "Max Packet Length": 0.864801497045018,
+            "Total Length of Bwd Packets": 2.4233833788705432,
+            "Total Length of Fwd Packets": -0.9882384705964459
+          }
+        },
+        {
+          "additivity_error": -2.042810365310288e-14,
+          "base_value": -11.51716686036699,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.005295381771203738,
+          "raw_margin": -5.235610750207386,
+          "seed": 44,
+          "source_threshold": 0.0018825626839917753,
+          "top5_signed_contributions": {
+            "Destination Port": 4.315285348646315,
+            "Max Packet Length": 0.8780847406850283,
+            "Packet Length Std": 0.2893421817668427,
+            "Total Length of Bwd Packets": 2.169598792934046,
+            "Total Length of Fwd Packets": -0.9078618860489359
+          }
+        },
+        {
+          "additivity_error": 9.769962616701378e-15,
+          "base_value": -11.370570406785104,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.017510589912014613,
+          "raw_margin": -4.027283729412115,
+          "seed": 45,
+          "source_threshold": 0.0017993830970112104,
+          "top5_signed_contributions": {
+            "Destination Port": 4.266377698252823,
+            "Init_Win_bytes_backward": -0.4593659983262917,
+            "Max Packet Length": 0.9875918259909925,
+            "Total Length of Bwd Packets": 2.2595892069616337,
+            "Total Length of Fwd Packets": -0.48310105615134386
+          }
+        },
+        {
+          "additivity_error": -5.329070518200751e-15,
+          "base_value": -12.085153574173203,
+          "changed_features_present_in_original_top5": [
+            "Max Packet Length",
+            "Packet Length Std"
+          ],
+          "original_decision": "Attack",
+          "p_attack_original": 0.01018404963352434,
+          "raw_margin": -4.5766962822047255,
+          "seed": 46,
+          "source_threshold": 0.0013771249236897796,
+          "top5_signed_contributions": {
+            "Destination Port": 4.533347201995633,
+            "Max Packet Length": 0.8179059066892251,
+            "Packet Length Std": 0.6879035434634894,
+            "Total Length of Bwd Packets": 2.2257567744900193,
+            "Total Length of Fwd Packets": -0.8134591440180673
+          }
+        }
+      ],
+      "variant_explanations_computed": false,
+      "variant_used_as_explanation_anchor": false
+    }
+  ],
+  "code_sha256": {
+    "explanation_runner": "1d819d6975a06be97ec057aa69cb29760dff96c43de8faf81f2c5febb02ee868",
+    "packetization_score_runner": "03f43091788f4c9c4e0db7239ce736e040438e8f9c7eac9be7a6be1c05032250",
+    "strict_join_module": "01c8cf67b9f3f00fbb19e8e239f8f796382999d87e55659adae7920964714ab8"
+  },
+  "counts": {
+    "model_seeds": 5,
+    "real_anchor_explanations": 100,
+    "real_original_flows": 20
+  },
+  "dataset": "GeNIS GECAD v1.0.0, four previously examined attack captures",
+  "ground_truth_sha256": "2c45c27bd84c98788a91f3909e653a7f1e949f894a4806f7324e1c0432acb19e",
+  "limitations": [
+    "The four captures were previously examined for transfer; this is exploratory, not a new holdout.",
+    "Publisher-window membership remains a candidate per-flow label, not independent adjudication.",
+    "CICFlowMeter 4.0 differs from the CICIDS source extractor, and packetization changed some derived vectors.",
+    "TreeSHAP is evaluated only on real original anchors; no XAI explanation or attribution is computed for generated variants.",
+    "Top-feature overlap is descriptive and does not establish causal or operational faithfulness."
+  ],
+  "max_absolute_tree_shap_additivity_error": 3.441691376337985e-14,
+  "packet_preparation_receipt_sha256": "6de168e762ae5272b13612682479947e9261b05e0916079c34d0d36777feacea",
+  "packetization_score_receipt_sha256": "b394ca1358cd08d9247b0bd9e18b304812b545d51a727819c78673b120d323a7",
+  "schema_version": 1,
+  "scope": "TreeSHAP is computed only for the 20 original, real GeNIS capture flows, each with exact full-capture feature parity. Packetized variants are never explanation anchors; their previously computed score/decision sensitivity is only used to identify changed feature names. Exploratory transfer diagnostic, outside E1/E6 acceptance denominators.",
+  "selection_manifest_sha256": "4bf9508c113f60c72e08dfbfd41faf32cc03e85e67521aa16313f44db60ab12b",
+  "source_models": [
+    {
+      "best_iteration": 256,
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "seed": 42,
+      "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "source_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+      "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+      "threshold": 0.0017242140531065443
+    },
+    {
+      "best_iteration": 293,
+      "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "seed": 43,
+      "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+      "source_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+      "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+      "threshold": 0.0011864844013057129
+    },
+    {
+      "best_iteration": 257,
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "seed": 44,
+      "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+      "source_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+      "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+      "threshold": 0.0018825626839917753
+    },
+    {
+      "best_iteration": 251,
+      "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "seed": 45,
+      "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+      "source_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+      "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+      "threshold": 0.0017993830970112104
+    },
+    {
+      "best_iteration": 283,
+      "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "seed": 46,
+      "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+      "source_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+      "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+      "threshold": 0.0013771249236897796
+    }
+  ],
+  "source_transform_sha256": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4",
+  "status": "completed_exploratory_real_anchor_tree_shap_packetization_diagnostic",
+  "versions": {
+    "lightgbm": "4.7.0",
+    "python": "3.12.16",
+    "shap": "0.46.0"
+  }
+}
