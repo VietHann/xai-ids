@@ -1,0 +1,2 @@
+# Optional dependency for packet-level E6 perturbation pilots only.
+scapy==2.8.0

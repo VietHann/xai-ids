@@ -1,0 +1,321 @@
+{
+  "attack_detail_label": "bruteforce-smb",
+  "changed_features": {
+    "Average Packet Size": -12.793651580810547,
+    "Avg Bwd Segment Size": -34.833335876464844,
+    "Bwd Packet Length Max": -104.0,
+    "Bwd Packet Length Mean": -34.833335876464844,
+    "Max Packet Length": -104.0,
+    "Packet Length Mean": -10.075000762939453,
+    "Packet Length Std": -41.27484893798828,
+    "Packet Length Variance": -6003.431640625
+  },
+  "code_sha256": {
+    "packetization_module": "f2c9cb4521404b21da539853eb2d1bdc6c8909bc57dd52f5984ed8336ebbc5ce",
+    "scoring_runner": "e286916f8e2252eb10d026a7bb350a468d063618899af6ddbcbb83f80ddd7c60"
+  },
+  "dataset": "GeNIS GECAD v1.0.0; attack-bruteforce-smb",
+  "explanations_of_real_anchor_only": {
+    "42": {
+      "additivity_error": 7.105427357601002e-15,
+      "anchor": "original real PCAP-derived flow only",
+      "base_value": -11.411723493479988,
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "raw_margin": -8.159565755856946,
+      "seed": 42,
+      "top5_signed_contributions": {
+        "Bwd Packet Length Mean": -1.6124121991523803,
+        "Destination Port": 3.7549713634249207,
+        "Init_Win_bytes_backward": 0.8863277594292807,
+        "Init_Win_bytes_forward": -1.1571995913099702,
+        "Total Length of Bwd Packets": 1.2732414822252784
+      }
+    },
+    "44": {
+      "additivity_error": -2.398081733190338e-14,
+      "anchor": "original real PCAP-derived flow only",
+      "base_value": -11.51716686036699,
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "raw_margin": -5.022232309124294,
+      "seed": 44,
+      "top5_signed_contributions": {
+        "Bwd Packet Length Mean": -1.3587721537370703,
+        "Destination Port": 5.189845248880514,
+        "Init_Win_bytes_backward": 1.5789956554949858,
+        "Init_Win_bytes_forward": -0.6515020004195582,
+        "Total Length of Bwd Packets": 1.6626854015555086
+      }
+    }
+  },
+  "feature_order": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "ground_truth_windows": [
+    {
+      "dst_ip": "192.168.130.10",
+      "dst_port": 445,
+      "end": 1739196722.2906985,
+      "label": "bruteforce-smb",
+      "protocol": null,
+      "src_ip": "192.168.132.99",
+      "src_port": null,
+      "start": 1739196620.2487948
+    }
+  ],
+  "input_sha256": {
+    "benign_cfm_csv": "059a82b1858042d39883588af62cd72b9255ccc111dc3791382a13ab10e0e2b4",
+    "full_attack_cfm_csv": "76e2f9827e396a26f2ad044dfb8c02e515906579deb4fdf58f79b4fa99d89a2a",
+    "ground_truth": "2c45c27bd84c98788a91f3909e653a7f1e949f894a4806f7324e1c0432acb19e",
+    "isolated_original_cfm_csv": "6ff702d97ff5f09c4312094359ef69208a843023473cc31feff55390b578eef0",
+    "packet_extraction_receipt": "eaea849e284d5aaa21f37dcd3d233913c67915a55d35a69a6242b76e9fad76eb",
+    "packetized_variant_cfm_csv": "fdd260a3906064444e7f3b7757c2a37ed65e58d682710141daa1ab3588264f61",
+    "source_transform": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4"
+  },
+  "limitations": [
+    "Single TCP flow; no estimate of prevalence or stability across captures.",
+    "Packetization variant preserves the captured TCP application-byte streams, five-tuple and attack window, but was generated offline and is a candidate label-preserving intervention, not an independently analyst-verified event.",
+    "Two of five frozen source-seed decisions changed in this one paired example. This is a sensitivity observation, not an E6 faithfulness estimate or evidence of general operational behavior.",
+    "CICFlowMeter 4.0 differs from the source CICIDS extractor; model scores are external transfer diagnostics.",
+    "TreeSHAP was computed only for the original real PCAP-derived flow; no explanation was calculated on the packetized variant."
+  ],
+  "original_feature_vector": {
+    "Average Packet Size": 57.57143020629883,
+    "Avg Bwd Segment Size": 104.5,
+    "Bwd Packet Length Max": 209.0,
+    "Bwd Packet Length Mean": 104.5,
+    "Destination Port": 445.0,
+    "Init_Win_bytes_backward": 1029.0,
+    "Init_Win_bytes_forward": 64240.0,
+    "Max Packet Length": 209.0,
+    "Packet Length Mean": 50.375,
+    "Packet Length Std": 93.36248779296875,
+    "Packet Length Variance": 8716.5537109375,
+    "Subflow Bwd Bytes": 0.0,
+    "Subflow Fwd Bytes": 0.0,
+    "Total Length of Bwd Packets": 209.0,
+    "Total Length of Fwd Packets": 194.0
+  },
+  "packetization_receipt": {
+    "code_sha256": {
+      "packetization_module": "f2c9cb4521404b21da539853eb2d1bdc6c8909bc57dd52f5984ed8336ebbc5ce",
+      "runner": "269cee6129e3d745687d8a68cb1d97da73b843b1f5bde07cc4b9455e6d4b50e3"
+    },
+    "operation": "Split each nonempty TCP payload into contiguous sequence ranges. Preserve packet order and payload bytes; recompute IP/TCP checksums; set PSH only on the final segment; leave at least the configured inter-segment gap.",
+    "original_pcap": {
+      "end_seconds": 1739196620.54992,
+      "linktype": 1,
+      "output_bytes": 1017,
+      "packet_span_seconds": 0.301125,
+      "path": ".local/runs/e6-genis-packet-preflight-20261217/reproduced-original.pcap",
+      "pcapng_blocks": 112748,
+      "selected_packets": 7,
+      "sha256": "a2833f85d9744939d8738bc94fdaeafcb55612d5ac3c2987a83f2a841d297c81",
+      "start_seconds": 1739196620.248795,
+      "timestamp_resolution": "microsecond output"
+    },
+    "schema_version": 1,
+    "scope": "Paired packet trace preparation for an exploratory GeNIS E6 pilot. Generated variant is a perturbation input only; it is never used as an alert explanation sample.",
+    "source_pcapng": {
+      "path": ".local/data/genis-preflight-20261217/multicapture/attack-bruteforce-smb.pcap",
+      "sha256": "3895bd463bce4863642ed53924c66c53c7f475bebe042b0356fb21924847fc6c"
+    },
+    "tuple": {
+      "dst_ip": "192.168.130.10",
+      "dst_port": 445,
+      "protocol": "TCP",
+      "src_ip": "192.168.132.99",
+      "src_port": 42534
+    },
+    "variant_pcap": {
+      "intersegment_microseconds": 1,
+      "output_bytes": 1181,
+      "output_packets": 9,
+      "path": ".local/runs/e6-genis-packet-preflight-20261217/reproduced-segmented.pcap",
+      "payload_packets_segmented": 2,
+      "payload_sha256_by_direction": {
+        "192.168.130.10|445|192.168.132.99|42534": "b68312bdc5a15b3259c87699a1e0ab1e19ef10d18474a88558a54e0111977de1",
+        "192.168.132.99|42534|192.168.130.10|445": "9d4cbb0ae26417c6cc8899e389d91dcfabc7fe73a2df3ab143885827184a48e9"
+      },
+      "segments_per_payload": 2,
+      "sha256": "554b0a7c744a3719932321a945a016edf60bd24c9d094d0d7e1ff2aa93cd8adf",
+      "source_packets": 7
+    }
+  },
+  "per_seed": [
+    {
+      "decision_changed": false,
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "original_decision": "Normal",
+      "p_attack_original": 0.00028590479089777475,
+      "p_attack_variant": 2.858699812665764e-05,
+      "score_delta_variant_minus_original": -0.0002573177927711171,
+      "seed": 42,
+      "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+      "threshold": 0.0017242140531065443,
+      "variant_decision": "Normal"
+    },
+    {
+      "decision_changed": false,
+      "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "original_decision": "Normal",
+      "p_attack_original": 0.00019096903504799031,
+      "p_attack_variant": 2.350645580004653e-05,
+      "score_delta_variant_minus_original": -0.00016746257924794378,
+      "seed": 43,
+      "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+      "threshold": 0.0011864844013057129,
+      "variant_decision": "Normal"
+    },
+    {
+      "decision_changed": true,
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "original_decision": "Attack",
+      "p_attack_original": 0.006546658637861171,
+      "p_attack_variant": 0.0001573613466610835,
+      "score_delta_variant_minus_original": -0.006389297291200088,
+      "seed": 44,
+      "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+      "threshold": 0.0018825626839917753,
+      "variant_decision": "Normal"
+    },
+    {
+      "decision_changed": false,
+      "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "original_decision": "Normal",
+      "p_attack_original": 8.961414240186988e-05,
+      "p_attack_variant": 3.328675804183497e-05,
+      "score_delta_variant_minus_original": -5.632738436003491e-05,
+      "seed": 45,
+      "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+      "threshold": 0.0017993830970112104,
+      "variant_decision": "Normal"
+    },
+    {
+      "decision_changed": true,
+      "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "original_decision": "Normal",
+      "p_attack_original": 0.00012622128899209752,
+      "p_attack_variant": 0.004023420307500652,
+      "score_delta_variant_minus_original": 0.003897199018508555,
+      "seed": 46,
+      "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+      "threshold": 0.0013771249236897796,
+      "variant_decision": "Attack"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Exploratory paired perturbation of one captured GeNIS SMB TCP flow. The original real flow is the only alert explanation anchor; the packetized variant is scored only as a perturbation, never as an alert/explanation example. Not an E6 denominator or confirmatory result.",
+  "source_models": [
+    {
+      "best_iteration": 256,
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "seed": 42,
+      "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "source_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+      "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+      "threshold": 0.0017242140531065443
+    },
+    {
+      "best_iteration": 293,
+      "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "seed": 43,
+      "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+      "source_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+      "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+      "threshold": 0.0011864844013057129
+    },
+    {
+      "best_iteration": 257,
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "seed": 44,
+      "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+      "source_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+      "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+      "threshold": 0.0018825626839917753
+    },
+    {
+      "best_iteration": 251,
+      "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "seed": 45,
+      "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+      "source_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+      "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+      "threshold": 0.0017993830970112104
+    },
+    {
+      "best_iteration": 283,
+      "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "seed": 46,
+      "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+      "source_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+      "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+      "threshold": 0.0013771249236897796
+    }
+  ],
+  "status": "completed_single_real_flow_packetization_pilot",
+  "strict_join": {
+    "original": {
+      "attack_ambiguous_window_rows": 0,
+      "attack_excluded_invalid_rows": 0,
+      "attack_input_rows": 1,
+      "attack_mapped_rows": 1,
+      "attack_outside_or_crossing_window_rows": 0,
+      "attack_tuple_candidate_rows": 1,
+      "benign_excluded_invalid_rows": 216,
+      "benign_input_rows": 6969,
+      "benign_mapped_rows": 6753
+    },
+    "original_detail_label": "bruteforce-smb",
+    "original_matches_full_capture_features_exactly": true,
+    "variant": {
+      "attack_ambiguous_window_rows": 0,
+      "attack_excluded_invalid_rows": 0,
+      "attack_input_rows": 1,
+      "attack_mapped_rows": 1,
+      "attack_outside_or_crossing_window_rows": 0,
+      "attack_tuple_candidate_rows": 1,
+      "benign_excluded_invalid_rows": 216,
+      "benign_input_rows": 6969,
+      "benign_mapped_rows": 6753
+    },
+    "variant_detail_label": "bruteforce-smb"
+  },
+  "tuple": {
+    "dst_ip": "192.168.130.10",
+    "dst_port": 445,
+    "protocol": "TCP",
+    "src_ip": "192.168.132.99",
+    "src_port": 42534
+  },
+  "variant_feature_vector": {
+    "Average Packet Size": 44.77777862548828,
+    "Avg Bwd Segment Size": 69.66666412353516,
+    "Bwd Packet Length Max": 105.0,
+    "Bwd Packet Length Mean": 69.66666412353516,
+    "Destination Port": 445.0,
+    "Init_Win_bytes_backward": 1029.0,
+    "Init_Win_bytes_forward": 64240.0,
+    "Max Packet Length": 105.0,
+    "Packet Length Mean": 40.29999923706055,
+    "Packet Length Std": 52.08763885498047,
+    "Packet Length Variance": 2713.122314453125,
+    "Subflow Bwd Bytes": 0.0,
+    "Subflow Fwd Bytes": 0.0,
+    "Total Length of Bwd Packets": 209.0,
+    "Total Length of Fwd Packets": 194.0
+  }
+}
