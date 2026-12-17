@@ -109,6 +109,10 @@ REPORT_FILES = (
     "e6-genis-packetization-xai.md",
     "results/e6-genis-packetization-tree-shap-anchors-20261217.json",
     "results/e6-genis-packetization-sample-20261217.json",
+    "e6-cyberflow-external-transfer.md",
+    "results/e6-cyberflow-cfm-join-20261217.json",
+    "results/e6-cyberflow-stage1-transfer-20261217.json",
+    "results/test-suite-20261217-cyberflow.md",
 )
 GROUPED_SIMARGL_MODELS = ("lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm")
 GROUPED_SIMARGL_RUN_FILES = tuple(
@@ -151,6 +155,10 @@ SOURCE_FILES = (
     "tests/test_genis_cfm_join.py",
     "tests/test_e6_packetization.py",
     "tests/test_e6_genis_packetization_anchors.py",
+    "scripts/audit_cyberflow_cfm_join.py",
+    "scripts/score_cyberflow_stage1_transfer.py",
+    "tests/test_cyberflow_cfm_join.py",
+    "tests/test_cyberflow_stage1_transfer.py",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 17, 0, 0, 0)
@@ -209,10 +217,10 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261217-genis.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261217-cyberflow.md").read_text(
         encoding="utf-8"
     )
-    suite_match = re.search(r"Latest rerun: \*\*(\d+ passed, \d+ warnings, [0-9.]+ seconds)\*\*", suite_receipt)
+    suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
     if suite_match is None:
         raise ValueError("The latest full-suite receipt has no parseable result line")
     suite_result = suite_match.group(1)
@@ -272,6 +280,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "dùng để chọn/deploy. Xem report/trustlab-shift-diagnostic.md và expanded JSON receipt.\n\n"
         "E6 bổ sung hai packetization sensitivity analyses trên GeNIS. Pilot SMB đơn luồng tạo 2/5 decision flips. Follow-up trên 20 flow/4 attack capture tạo 15/100 frozen decision flips (10 SMB Attack→Normal, 5 SSH Normal→Attack); ở 8/20 flow, CICFlowMeter total backward bytes tăng 3 dù sequence-aware payload fingerprints khớp. Không chạy XAI trên variants; đây là packetization→extractor→model sensitivity ngoài E6 denominator, không phải faithfulness estimate hay capture holdout. Reports, aggregate receipts, protocol/code/input/model hashes nằm trong report/.\n\n"
         "GeNIS PCAP transfer dùng CICFlowMeter 4.0 và strict tuple/window join trên capture chọn sau preflight. Phép 7 feature cũ cho FNR 100% ở SMB/UDP. Follow-up dùng 15 feature với saved CICIDS Core Stage 1 models có E1 metric parity: model khớp bundle và score-array hashes, replay dự đoán chính xác; threshold, best iteration và metrics validation/test nguồn khớp receipt E1. Receipt không lưu model SHA nên không xác nhận được bitwise identity với checkpoint E1 lịch sử. FNR transfer trung bình 0% ở FTP/UDP nhưng benign FPR 18,1–45,1% theo seed; SMB có độ biến thiên cao. Đây là transfer khám phá ngoài E1/E6, không evidence production. Xem report/genis-multicapture-transfer.md và JSON bổ sung.\n\n"
+        "CyberFlowIoT-GICAP exploratory Stage 1 transfer: strict CICFlowMeter-to-publisher join mapped 4,660 benign and 1,002 Nmap Recon flows from two selected captures. Five frozen CICIDS models had mean FNR 67.625% (SD 24.399 pp), FPR 0.850% (SD 1.806 pp), and AUC 0.9845 (SD 0.0183). High ranking AUC did not produce stable thresholded recall. NFStream-to-CICFlowMeter extractor shift, capture selection, and label provenance limit inference. This result is outside E1/E6 denominators. See report/e6-cyberflow-external-transfer.md and aggregate receipts.\n\n"
         "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
         "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
         "ngoài ghi hash ZIP.\n"

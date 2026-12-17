@@ -1,0 +1,169 @@
+{
+  "captures": {
+    "attack": {
+      "capture_id": "NMAP_28_20251217_232227_31178",
+      "cfm_candidate_rows_before_reuse_filter": 1345,
+      "cfm_conflicting_publisher_label_rows": 0,
+      "cfm_csv": {
+        "bytes": 703000,
+        "path": "cfm.csv",
+        "sha256": "bbe425002040b48fe5573c6704ab4a3ae900afff9c1a0b7101a61ac6d001a396"
+      },
+      "cfm_header_sha256": "fbab4e0e3be06629a21c27c733c495dc26a48df098663e5548474f607c54100b",
+      "cfm_input_rows": 1624,
+      "cfm_invalid_rows": 0,
+      "cfm_no_tuple_time_match_rows": 279,
+      "cfm_rows_removed_for_reused_publisher_rows": 216,
+      "mapped_detail_counts": {
+        "Benign": 127,
+        "Nmap_Recon": 1002
+      },
+      "mapped_label_counts": {
+        "Benign": 127,
+        "Malicious": 1002
+      },
+      "mapped_rows": 1129,
+      "publisher_header_sha256": "4aef1033858c22b83348af402e3be852560a5800c8b5235655d66b053cb6c945",
+      "publisher_input_rows": 1530,
+      "publisher_label_counts": {
+        "0": 525,
+        "1": 1005
+      },
+      "publisher_labelled_csv": {
+        "bytes": 814255,
+        "path": "publisher-labeled-flows.csv",
+        "sha256": "181dfaa8fc02dc3ca1b53eb1be393837704181e4443b223fe017f2efc56a2dfa"
+      },
+      "publisher_rows_used_by_multiple_cfm_rows": 108
+    },
+    "benign": {
+      "capture_id": "cyberflow-benign-00001",
+      "cfm_candidate_rows_before_reuse_filter": 16256,
+      "cfm_conflicting_publisher_label_rows": 0,
+      "cfm_csv": {
+        "bytes": 15121272,
+        "path": "cfm-benign.csv",
+        "sha256": "b35fb1942ec8a85765ecee5e6b5a73278954ba64bfad07587ad7c0b9fc4544cb"
+      },
+      "cfm_header_sha256": "fbab4e0e3be06629a21c27c733c495dc26a48df098663e5548474f607c54100b",
+      "cfm_input_rows": 27721,
+      "cfm_invalid_rows": 0,
+      "cfm_no_tuple_time_match_rows": 11465,
+      "cfm_rows_removed_for_reused_publisher_rows": 11723,
+      "mapped_detail_counts": {
+        "Benign": 4533
+      },
+      "mapped_label_counts": {
+        "Benign": 4533,
+        "Malicious": 0
+      },
+      "mapped_rows": 4533,
+      "publisher_header_sha256": "691b0c115e199b1e71d814b2844d391e9ba8bc46b6756ea053e4aad30418e650",
+      "publisher_input_rows": 22353,
+      "publisher_label_counts": {
+        "0": 22353
+      },
+      "publisher_labelled_csv": {
+        "bytes": 14315459,
+        "path": "publisher-benign-flows.csv",
+        "sha256": "0ea23f78fa2fe8bd2d7bd72137507012a02ab8a124436bfbbfbdadc102a78878"
+      },
+      "publisher_rows_used_by_multiple_cfm_rows": 5862
+    }
+  },
+  "dataset": "CyberFlowIoT-GICAP v1 (2026)",
+  "elapsed_seconds": 2.4074948369999998,
+  "extractor": "CICFlowMeter 4.0",
+  "feature_names": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "join_protocol": {
+    "cfm_flow_duration_unit": "microseconds, converted to seconds",
+    "interval": "Inclusive overlap of CICFlowMeter [timestamp, timestamp + duration] and publisher [first_seen, last_seen]",
+    "multi_publisher_rows_per_cfm": "Allowed only when all overlapping publisher rows have the same binary and detail label",
+    "publisher_source_row_reuse": "Every CICFlowMeter row referencing a publisher row used by multiple CICFlowMeter rows is excluded",
+    "rounding_tolerance_seconds": 0.51,
+    "timestamp_format": "%d/%m/%Y %I:%M:%S %p",
+    "timestamp_timezone": "UTC, as used in the published marker/flow manifests",
+    "tuple": "IP protocol and canonical bidirectional (IP, port) endpoints"
+  },
+  "mapped_csv": {
+    "bytes": 1073809,
+    "path": "mapped.csv (local only; row-level data omitted from handoff)",
+    "sha256": "f7eebd6a5863d7775b1923152db4b19ce6ddcfc4b50a45ef66bba9fa9483e6f7"
+  },
+  "provenance": {
+    "archive_bytes_at_preflight": 18126534532,
+    "archive_method": "HTTP ranged reads; selected member extraction only",
+    "archive_url": "https://ss3.scayle.es/riubu-1/GICAP/UBUGICAP_AI4SECIOT_v1-2026.zip",
+    "archive_zip_entries": 819,
+    "attack_metadata": {
+      "argv": "-sS --top-ports 1000 -T3",
+      "attack_type": "NMAP_SYN_SCADA_TOP1000_T3",
+      "attacker_ip": "192.168.8.120",
+      "capture_id": "NMAP_28_20251217_232227_31178",
+      "marker_window_ms": [
+        1766010146934,
+        1766010147217
+      ]
+    },
+    "cfm_distribution_sha256": "e3d25252801acf39b667560bef573208d01258431a9a777ce3eabc2f3878c303",
+    "cfm_jar_sha256": "dcdf25f5ad920fceecde780b7a241eef746add2abe5483ebf1b45e0219e4e1e2",
+    "cfm_native_library_sha256": "93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49",
+    "cfm_settings": {
+      "active_timeout_seconds": 5,
+      "flow_timeout_seconds": 120,
+      "ipv4": true,
+      "ipv6": false
+    },
+    "dataset_record": "https://doi.org/10.71486/DYXT-2R24",
+    "packet_stats": {
+      "benign": {
+        "discarded": 643,
+        "total": 418764,
+        "valid": 418121
+      },
+      "nmap": {
+        "discarded": 17,
+        "total": 11029,
+        "valid": 11012
+      }
+    },
+    "paper": "https://doi.org/10.1016/j.dib.2026.112717",
+    "raw_capture_sha256": {
+      "benign_pcap": "a7c318b12555c821792c97b060edd12dd28a71c9a19df3b358b96f9018be880f",
+      "benign_raw_pcapng": "8028e5a038058385acf1c83d15a6520514997972cc0c7bfe8e8b26772644aafe",
+      "nmap_pcap": "c3ca6585620cc3ed77ed12364919de72b40759c812ff606de69a88156b2a8d41",
+      "nmap_raw_pcapng": "f925d88cda48a56f9801abcfc59a94e19a1d7761318a4ca1fef19f6b656c4266"
+    }
+  },
+  "runtime": {
+    "python": "3.9.6"
+  },
+  "schema_version": 1,
+  "scope": "Selected benign and Nmap Recon capture files only. CICFlowMeter v4 rows are joined to publisher-labelled NFStream rows using canonical bidirectional endpoint tuples and interval overlap with a 0.51 second tolerance for CICFlowMeter second-resolution timestamps. Conflicting labels and any CICFlowMeter row that reuses a publisher row are dropped. The joined rows are exploratory and are outside the three-dataset E1 denominator.",
+  "status": "completed_exploratory_cyberflow_cfm_publisher_flow_join",
+  "support": {
+    "Benign": 4660,
+    "Malicious": 1002,
+    "by_detail_label": {
+      "Benign": 4660,
+      "Nmap_Recon": 1002
+    },
+    "total": 5662
+  }
+}
