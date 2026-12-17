@@ -86,3 +86,32 @@ FP và FN trên cả validation lẫn test so với lần kiểm trước.
   Stage 1, chưa xác nhận mô hình hai tầng hay E5/E6 trên CICIDS.
 
 **102 test phần mềm đạt**, gồm kiểm split, đếm các nhóm nhãn và resume.
+
+## Hỗ trợ mở rộng ma trận nhiều mô hình/seed
+
+Runner nay chấp nhận đủ bảy model E1 và có thể chạy từng seed trong một
+lần gọi trong khi giữ manifest khai báo đủ năm seed. Cách này giúp đóng gói
+checkpoint theo seed trước khi tiếp tục, rồi chạy lại lệnh đầy đủ để lắp
+aggregate từ checkpoint. Ví dụ bên dưới là **giao thức chạy**, chưa phải kết
+quả đã hoàn tất; nó không làm thay đổi 12/12 lượt ở bảng trên hay mẫu số E1.
+
+```sh
+python CICIDS-2017/capture_audit.py \
+  --raw-dir /path/to/eight-csvs --seeds 42 43 44 45 46 --run-seeds 42 \
+  --max-fpr 0.01 --max-epochs 30 --patience 5 \
+  --model ada --model knn --model mlp --model rf --model dnn --model lgbm --model svm \
+  --checkpoint-dir /path/to/cicids-day-checkpoints --out /tmp/seed42.json
+# Archive/download the completed rows; repeat with --run-seeds 43, ..., 46.
+# Omit --run-seeds on the final invocation to assemble all cached seed rows.
+python CICIDS-2017/capture_audit.py \
+  --raw-dir /path/to/eight-csvs --seeds 42 43 44 45 46 \
+  --max-fpr 0.01 --max-epochs 30 --patience 5 \
+  --model ada --model knn --model mlp --model rf --model dnn --model lgbm --model svm \
+  --checkpoint-dir /path/to/cicids-day-checkpoints --out /tmp/cicids-day-e1.json
+```
+
+Mỗi lần gọi phải dùng cùng dữ liệu, phiên bản runtime, mô hình, ngưỡng và
+ngân sách epoch/patience để manifest không đổi. `--run-seeds` chỉ chia cách
+thực thi, không thay split hay quy tắc chọn threshold. Nếu khôi phục checkpoint
+từ code cũ hơn, lưu riêng manifest gốc và ghi rõ hash code thay đổi; không
+ghi đè provenance lịch sử bằng manifest mới.

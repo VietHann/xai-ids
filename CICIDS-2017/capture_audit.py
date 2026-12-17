@@ -183,6 +183,8 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--seeds", type=int, nargs="+", help="Run several model seeds (42–46 for the full E1 sensitivity)")
+    p.add_argument("--run-seeds", type=int, nargs="+",
+                   help="Run only a subset of --seeds now; useful for seed-level checkpoint exports")
     p.add_argument("--max-fpr", type=float, default=0.01)
     p.add_argument("--max-epochs", type=int, default=200)
     p.add_argument("--patience", type=int, default=10)
@@ -192,8 +194,11 @@ def main():
     args = p.parse_args()
     models = args.model or ["lgbm"]
     seeds = args.seeds or [args.seed]
-    if len(set(models)) != len(models) or not seeds or len(set(seeds)) != len(seeds):
-        p.error("Models and seeds must be nonempty and unique")
+    run_seeds = args.run_seeds or seeds
+    if (len(set(models)) != len(models) or not seeds or len(set(seeds)) != len(seeds)
+            or not run_seeds or len(set(run_seeds)) != len(run_seeds)
+            or not set(run_seeds).issubset(seeds)):
+        p.error("Models and seeds must be unique; --run-seeds must be a nonempty subset of --seeds")
     if not 0 <= args.max_fpr <= 1 or args.max_epochs < 1 or args.patience < 1:
         p.error("FPR, epoch, or patience value is invalid")
     manifest = capture_manifest(args.raw_dir)
@@ -226,7 +231,7 @@ def main():
                 p.error("Cannot resume: input or runtime provenance differs")
         else:
             write_json(manifest, provenance)
-    for seed in seeds:
+    for seed in run_seeds:
         for fold in holdout_folds():
             for kind in models:
                 key = f"seed{seed}-{fold['test']}-{kind}.json"

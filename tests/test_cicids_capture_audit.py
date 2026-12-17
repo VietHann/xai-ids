@@ -81,14 +81,28 @@ def test_checkpoint_replays_completed_folds_and_checks_provenance(monkeypatch, t
                 "test_roc_auc": .9, "test_average_precision": .7}
     monkeypatch.setattr(module, "fold_audit", fit)
     args = ["capture_audit.py", "--raw-dir", str(tmp_path), "--out", str(tmp_path/"out.json"),
-            "--model", "ada", "--checkpoint-dir", str(tmp_path/"checkpoints")]
-    monkeypatch.setattr(sys, "argv", args)
+            "--seeds", "42", "43", "--model", "ada", "--checkpoint-dir",
+            str(tmp_path/"checkpoints")]
+    monkeypatch.setattr(sys, "argv", args + ["--run-seeds", "42"])
     module.main()
     module.main()
     assert trained == [("ada", 42, {"max_epochs": 200, "patience": 10})]
-    assert json.loads((tmp_path/"out.json").read_text())["folds"][0]["model"] == "ada"
-    # A different seed cannot accidentally read the previous fold files.
-    monkeypatch.setattr(sys, "argv", args + ["--seed", "43"])
+    first = json.loads((tmp_path/"out.json").read_text())
+    assert first["seeds"] == [42, 43]
+    assert [row["seed"] for row in first["folds"]] == [42]
+
+    # Per-seed export batches preserve one manifest and resume independently.
+    monkeypatch.setattr(sys, "argv", args + ["--run-seeds", "43"])
+    module.main()
+    assert trained[-1] == ("ada", 43, {"max_epochs": 200, "patience": 10})
+    monkeypatch.setattr(sys, "argv", args)
+    module.main()
+    complete = json.loads((tmp_path/"out.json").read_text())
+    assert [row["seed"] for row in complete["folds"]] == [42, 43]
+    assert [row["model"] for row in complete["folds"]] == ["ada", "ada"]
+
+    # A seed outside the manifest cannot be trained into this checkpoint set.
+    monkeypatch.setattr(sys, "argv", args + ["--run-seeds", "44"])
     with pytest.raises(SystemExit):
         module.main()
 
