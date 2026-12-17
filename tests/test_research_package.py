@@ -33,10 +33,13 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
+    suite_receipt = (repo / "docs/results/test-suite-20261218-post-strict-forward.md").read_text()
+    expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "353 passed, 1 skipped, 4 warnings, 56.32 seconds" in readme
+        assert expected_suite_result in readme
+        assert "latest 18 December suite receipt" in readme
         assert "GeNIS PCAP transfer" in readme
         assert "report/genis-cicids-transfer.md" in bundle.namelist()
         assert "report/results/genis-cicids-transfer-20261217.json" in bundle.namelist()
@@ -76,6 +79,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/e6-cyberflow-cfm-join-20261217.json" in bundle.namelist()
         assert "report/results/e6-cyberflow-stage1-transfer-20261217.json" in bundle.namelist()
         assert "report/results/test-suite-20261217-cyberflow.md" in bundle.namelist()
+        assert "report/results/test-suite-20261218-post-strict-forward.md" in bundle.namelist()
         assert "source/scripts/audit_cyberflow_cfm_join.py" in bundle.namelist()
         assert "source/scripts/score_cyberflow_stage1_transfer.py" in bundle.namelist()
         assert "source/tests/test_cyberflow_cfm_join.py" in bundle.namelist()

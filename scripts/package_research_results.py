@@ -113,6 +113,7 @@ REPORT_FILES = (
     "results/e6-cyberflow-cfm-join-20261217.json",
     "results/e6-cyberflow-stage1-transfer-20261217.json",
     "results/test-suite-20261217-cyberflow.md",
+    "results/test-suite-20261218-post-strict-forward.md",
 )
 GROUPED_SIMARGL_MODELS = ("lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm")
 GROUPED_SIMARGL_RUN_FILES = tuple(
@@ -245,7 +246,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261217-cyberflow.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-post-strict-forward.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
@@ -274,7 +275,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        f"{suite_result}; see the latest 17 December suite receipt. "
+        f"{suite_result}; see the latest 18 December suite receipt. "
         "source/ includes the E1–E6 study orchestrator and its receipt-validation tests. "
         "Supplementary SIMARGL2021 grouped-vector E1 has 35/35 runs. A strict-forward temporal sensitivity "
         "adds 30 runs across six models and five seeds; LightGBM detected 9/39 novel test attacks while "
@@ -352,7 +353,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--out-dir", type=Path,
-        default=Path(".local/runs/final-delivery-20261217"),
+        default=Path(".local/runs/final-delivery-20261218"),
     )
     parser.add_argument(
         "--report-source-commit", required=True,
