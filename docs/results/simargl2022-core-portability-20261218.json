@@ -1,0 +1,18 @@
+{
+  "dataset": "SIMARGL2022 sensor v1",
+  "source_schema": "ALERT",
+  "tested_working_tree_commit": "1544d212ea3c6d1be4528247bf6b6c3982ccd4bf",
+  "model_sha256": "ea924431fab89384cb42b2e82f2c4063059f90abb17b934f2958f222e37c2cea",
+  "validation": {
+    "bundle_copied_to_new_directory": true,
+    "relocated_bundle_loaded": true,
+    "input_rows": 2,
+    "alerts": 1,
+    "decision_arrays_identical": true,
+    "score_arrays_identical": true,
+    "tree_shap_values_identical": true,
+    "max_tree_shap_additivity_error": 1.2434497875801753e-14
+  },
+  "scope": "Same Docker image and runtime, new bundle directory; unlabeled feature CSV.",
+  "limitation": "This verifies directory portability, not cross-platform or cross-version joblib portability."
+}

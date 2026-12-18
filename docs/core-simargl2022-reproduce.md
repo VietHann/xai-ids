@@ -46,6 +46,12 @@ additivity error `1.24×10⁻¹⁴`. Mẫu có IDs và không được đưa và
 Inference chỉ hỗ trợ offline feature CSV; chưa đọc PCAP/live traffic, không có
 Stage 2, reviewer validation hay SLA.
 
+Đã copy bundle sang thư mục mới rồi chạy lại cùng input: decisions, scores và
+TreeSHAP values trùng chính xác. Receipt aggregate ghi tại
+[portability check](results/simargl2022-core-portability-20261218.json). Đây
+là kiểm tra di chuyển thư mục trong cùng Docker runtime, chưa phải kiểm tra
+chéo hệ điều hành hoặc phiên bản thư viện.
+
 ## Chạy lại
 
 Với Docker image `xai-ids:packet`, inventory/raw directory đã kiểm ở

@@ -38,9 +38,9 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "383 passed, 0 skipped, 4 warnings" in expected_suite_result
+        assert "384 passed, 0 skipped, 4 warnings" in expected_suite_result
         assert expected_suite_result in readme
-        assert "working tree based on 104f381" in readme
+        assert "working tree based on 1544d21" in readme
         assert "included suite receipt" in readme
         assert "focused package regression" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
@@ -74,6 +74,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/core-simargl-reproduce.md" in bundle.namelist()
         assert "report/core-simargl2022-reproduce.md" in bundle.namelist()
         assert "report/results/simargl2022-core-alert-seed42.json" in bundle.namelist()
+        assert "report/results/simargl2022-core-portability-20261218.json" in bundle.namelist()
         assert "report/results/simargl2022-sensor-inventory.json" in bundle.namelist()
         assert "source/Framework/simargl2022_core.py" in bundle.namelist()
         assert "source/tests/test_simargl2022_core.py" in bundle.namelist()

@@ -72,3 +72,14 @@ def test_simargl2022_core_report_keeps_alert_source_and_sparse_holdout_separate(
     assert report["test_operating_point"]["fn"] == 0
     assert report["test_operating_point"]["fp"] == 951
     assert any("does not replace SIMARGL2021" in item for item in report["limitations"])
+
+
+def test_simargl2022_core_portability_receipt_requires_exact_cli_parity():
+    receipt = json.loads((Path(__file__).resolve().parents[1] / "docs/results/simargl2022-core-portability-20261218.json").read_text())
+
+    assert receipt["validation"]["bundle_copied_to_new_directory"] is True
+    assert receipt["validation"]["relocated_bundle_loaded"] is True
+    assert receipt["validation"]["decision_arrays_identical"] is True
+    assert receipt["validation"]["score_arrays_identical"] is True
+    assert receipt["validation"]["tree_shap_values_identical"] is True
+    assert receipt["validation"]["max_tree_shap_additivity_error"] < 1e-10
