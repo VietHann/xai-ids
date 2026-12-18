@@ -1,0 +1,266 @@
+{
+  "cases": [
+    {
+      "capture_file": "bruteforce-ftp-04.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ftp-04.pcap_Flow.csv",
+      "original_cfm_sha256": "e0846f70fd5437ad397b3aff562c21b109fea860cbd3ad1969c92d7154d384d8",
+      "original_pcap_sha256": "1c849be6afc82a322d41bba333c6decf68a15d360e02168fc2edf3bd45e3fd32",
+      "packet_count": 14,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "e0846f70fd5437ad397b3aff562c21b109fea860cbd3ad1969c92d7154d384d8",
+      "roundtrip_pcap_sha256": "938276503565fa8db6615dcb5d8a6b68d62165b719d3c9215a66c3e742428189"
+    },
+    {
+      "capture_file": "bruteforce-ftp-06.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ftp-06.pcap_Flow.csv",
+      "original_cfm_sha256": "2f40bcf9a3997680a7efff34d75301d04ef51a275dfc5d7467f74c495162d6c5",
+      "original_pcap_sha256": "48c1dddacb57831d7d8e1cdfe97dea885baf2710aef3130d82b4cff8777284ec",
+      "packet_count": 35,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "2f40bcf9a3997680a7efff34d75301d04ef51a275dfc5d7467f74c495162d6c5",
+      "roundtrip_pcap_sha256": "d6e024b5c02837424fa9b5b6ce71b576164cdab5fdca97b40ed42f18992af163"
+    },
+    {
+      "capture_file": "bruteforce-ftp-07.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ftp-07.pcap_Flow.csv",
+      "original_cfm_sha256": "1af517707b406f1064c1ebbefba86574080dc83bffec0e55776ffacdbd617804",
+      "original_pcap_sha256": "e5e4b8e227626482e4d91dc1ef7e940331d61793da41ff012e27f6750093ae39",
+      "packet_count": 35,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "1af517707b406f1064c1ebbefba86574080dc83bffec0e55776ffacdbd617804",
+      "roundtrip_pcap_sha256": "e5819a2b2aa9b04d7aa408a81634ac0f8f8d6410e1e60e917878b813a132d7e7"
+    },
+    {
+      "capture_file": "bruteforce-ftp-08.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ftp-08.pcap_Flow.csv",
+      "original_cfm_sha256": "80d6cb3037baba41c8dfcf72ff417aaa380e83a5d14390f738ec37a10e2e0b59",
+      "original_pcap_sha256": "53809e77fe7e24294af54c84261d6b67218983231c743a0823761feec3558070",
+      "packet_count": 35,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "80d6cb3037baba41c8dfcf72ff417aaa380e83a5d14390f738ec37a10e2e0b59",
+      "roundtrip_pcap_sha256": "e5860e49e1d19149469e1595bd7fc6a6fca3f8faa476aa3bd204fc9d488e9469"
+    },
+    {
+      "capture_file": "bruteforce-ftp-10.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ftp-10.pcap_Flow.csv",
+      "original_cfm_sha256": "da82401a5bd4aaf83ad07d40396bbe1955ab4240d8964861ae8460cfe9b1af83",
+      "original_pcap_sha256": "7b80952340db97bf0a4d23a09dee76abf82a38b33f6da20e9cdf73746f2194d6",
+      "packet_count": 10,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "da82401a5bd4aaf83ad07d40396bbe1955ab4240d8964861ae8460cfe9b1af83",
+      "roundtrip_pcap_sha256": "b4456c5effb3bcb1d601b04f1eca26c0e86dc88d5718703b6e82d28c0e69c505"
+    },
+    {
+      "capture_file": "bruteforce-smb-01.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-smb-01.pcap_Flow.csv",
+      "original_cfm_sha256": "a6819c9ff6c627a22d084158a028ac4621169d45f5e9668f824502cab40a950b",
+      "original_pcap_sha256": "d38df48285d8bcd65dbc3d438d0168c613436c8b4e88dcd953538619eb4cf923",
+      "packet_count": 11,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "a6819c9ff6c627a22d084158a028ac4621169d45f5e9668f824502cab40a950b",
+      "roundtrip_pcap_sha256": "22c9b8b781e6b7d22f0d922c461c51dcc9bf5d4546b54e74ae2d2b9459dfceb1"
+    },
+    {
+      "capture_file": "bruteforce-smb-02.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-smb-02.pcap_Flow.csv",
+      "original_cfm_sha256": "18402b78089383e70f35b2d4e6729a20a0113980c0f262051004fa0cdcb6c7b0",
+      "original_pcap_sha256": "649d2ad664a466cf78fefdc26c9236ea2cf85c2b26835858315d10bec92590f1",
+      "packet_count": 11,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "18402b78089383e70f35b2d4e6729a20a0113980c0f262051004fa0cdcb6c7b0",
+      "roundtrip_pcap_sha256": "454703d8fec3a4b98370ef66fc807f5fe91000de4cd6066d76be72059a7a27cd"
+    },
+    {
+      "capture_file": "bruteforce-smb-03.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-smb-03.pcap_Flow.csv",
+      "original_cfm_sha256": "946a3890773d96805c488a99c0d1daa7fe3d534ab1d0f356ec84709fbe0011d7",
+      "original_pcap_sha256": "21b8f923e25028d54bffd3b07bb765365512199c4bda9a21915df076096bb5af",
+      "packet_count": 11,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "946a3890773d96805c488a99c0d1daa7fe3d534ab1d0f356ec84709fbe0011d7",
+      "roundtrip_pcap_sha256": "d34a8592e3efd06659cb99d41d0af3eb221fcb27a112b751d9f75d6ac9a80825"
+    },
+    {
+      "capture_file": "bruteforce-smb-04.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-smb-04.pcap_Flow.csv",
+      "original_cfm_sha256": "bb3161ba5991b649e249e1887ff2cb6c860083a75d9c5767d3b31d20855b0e33",
+      "original_pcap_sha256": "d0a5ae5c554e8f11c9d29ed9bb7aaaeabed3d8d9dcef4d16ca476348c680053b",
+      "packet_count": 11,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "bb3161ba5991b649e249e1887ff2cb6c860083a75d9c5767d3b31d20855b0e33",
+      "roundtrip_pcap_sha256": "aa2f1050ac49044149983280d6ff90dcdc89bfb58b399bc49341d222cc6bd0df"
+    },
+    {
+      "capture_file": "bruteforce-smb-05.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-smb-05.pcap_Flow.csv",
+      "original_cfm_sha256": "40fd034f7cdce537db6bf988938c85ef1aae6eccc0e089c408bc6de1e916fde8",
+      "original_pcap_sha256": "00faec9a8fba8f699b9d7c3e1f1501a0703c934e56e01ae95648fe9829fcd055",
+      "packet_count": 11,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "40fd034f7cdce537db6bf988938c85ef1aae6eccc0e089c408bc6de1e916fde8",
+      "roundtrip_pcap_sha256": "976d1eeb148254df56e32299b0f7774ded1fd400e9573e63e39e00c2616ac882"
+    },
+    {
+      "capture_file": "bruteforce-ssh-01.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ssh-01.pcap_Flow.csv",
+      "original_cfm_sha256": "c82db03274b686d5f7f69f8a8204c58b15f17cc1247f1d6a9a87d2e11d5249c8",
+      "original_pcap_sha256": "458f3967c1b2285614a8debb1b4e4188486a96856c4cb29208611a7ccbfad4d1",
+      "packet_count": 43,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "c82db03274b686d5f7f69f8a8204c58b15f17cc1247f1d6a9a87d2e11d5249c8",
+      "roundtrip_pcap_sha256": "dc6b1246950e5c0cc50b8b4d29544b0d5687601aa1dc22ecc60dbc399c82767a"
+    },
+    {
+      "capture_file": "bruteforce-ssh-02.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ssh-02.pcap_Flow.csv",
+      "original_cfm_sha256": "d09765a16c1d92fb46625e8e6c3e29a21cc1b37e943f3f8e10502c40c09cbf0c",
+      "original_pcap_sha256": "ec02dba1d1103447809d0948f583d61e0223a6354f12c07ec366621907541897",
+      "packet_count": 41,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "d09765a16c1d92fb46625e8e6c3e29a21cc1b37e943f3f8e10502c40c09cbf0c",
+      "roundtrip_pcap_sha256": "b12f502fecd2910542c839818e0752f6081ba17ce64651df4a18fe1e6610eb56"
+    },
+    {
+      "capture_file": "bruteforce-ssh-03.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ssh-03.pcap_Flow.csv",
+      "original_cfm_sha256": "5769d0f8fc842ebb6e70ff26d85bf1846e4818be4daac386e0c60f0ff292719c",
+      "original_pcap_sha256": "ac941a37df332c711ef57c4e7566a5a35dff6291b0d31b0485b80c22177c34d2",
+      "packet_count": 42,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "5769d0f8fc842ebb6e70ff26d85bf1846e4818be4daac386e0c60f0ff292719c",
+      "roundtrip_pcap_sha256": "3336120886db266eb46af37e53e0928961504663f105ef383dfc7ae58a9d1713"
+    },
+    {
+      "capture_file": "bruteforce-ssh-04.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ssh-04.pcap_Flow.csv",
+      "original_cfm_sha256": "dc45679945934471b094b3655bb08799d7ab6ce05bffef09a818ef08c7486112",
+      "original_pcap_sha256": "d062754c9d56278f5d4083e95bc12cbbab24ac5164fdfed4ccef40d6f58fb906",
+      "packet_count": 41,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "dc45679945934471b094b3655bb08799d7ab6ce05bffef09a818ef08c7486112",
+      "roundtrip_pcap_sha256": "024b93c5dfef044329d6358d28eeb833d176ec9a7e85157f9303dccdad06f9b6"
+    },
+    {
+      "capture_file": "bruteforce-ssh-05.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "bruteforce-ssh-05.pcap_Flow.csv",
+      "original_cfm_sha256": "77e76ca4b0941f00dcf8b909f95cee9ebd607b348d28e7371c6ffa74820ee8e6",
+      "original_pcap_sha256": "0ce65b7321587140a79cb02beb5cfa06eca8cbbed61fcb1dcb26b31d0b9e37a8",
+      "packet_count": 43,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "77e76ca4b0941f00dcf8b909f95cee9ebd607b348d28e7371c6ffa74820ee8e6",
+      "roundtrip_pcap_sha256": "b9572db7c163c0ccd276fee950687f9de46e9899d739ff002728950c87828301"
+    },
+    {
+      "capture_file": "dos-slowloris-01.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "dos-slowloris-01.pcap_Flow.csv",
+      "original_cfm_sha256": "18f120981986da59721ef13d8feffc6436148e7724d06c031f8fc5975f4aa530",
+      "original_pcap_sha256": "74172c998b9584ba74d636a843017b75951c1e3d029a02ab2a39d01f82faa40e",
+      "packet_count": 28,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "18f120981986da59721ef13d8feffc6436148e7724d06c031f8fc5975f4aa530",
+      "roundtrip_pcap_sha256": "09146641c8f79bd6f90312274c41a8d709b5b55aaaac0e6c54ffb4fd33334e75"
+    },
+    {
+      "capture_file": "dos-slowloris-02.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "dos-slowloris-02.pcap_Flow.csv",
+      "original_cfm_sha256": "b04e60d37decf9a1c237078da4a64c9c72fef4eb876e36fe1f8a32818610a477",
+      "original_pcap_sha256": "33ea6dfcd263fb3888c8b7f3c980a0902b7041cc05390a7ac3489fa3e743d3ce",
+      "packet_count": 34,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "b04e60d37decf9a1c237078da4a64c9c72fef4eb876e36fe1f8a32818610a477",
+      "roundtrip_pcap_sha256": "dbeac1c34101c540ec2dbca7aefc27886ec67310efdb1f2ec503640f055295de"
+    },
+    {
+      "capture_file": "dos-slowloris-03.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "dos-slowloris-03.pcap_Flow.csv",
+      "original_cfm_sha256": "9cccb4dafa94c8140fd3b733f3d60db75d8d47ded14e8e3f6839a7fd268145a0",
+      "original_pcap_sha256": "f50aed291e305377f9c5a5f60dbf21103d36a4ef2f2ce694df52819a68f5d8c8",
+      "packet_count": 34,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "9cccb4dafa94c8140fd3b733f3d60db75d8d47ded14e8e3f6839a7fd268145a0",
+      "roundtrip_pcap_sha256": "9439cdab11aa62b349fd2c063d4fe1d3403b1a0f2832e1d5136e789453ba33fb"
+    },
+    {
+      "capture_file": "dos-slowloris-04.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "dos-slowloris-04.pcap_Flow.csv",
+      "original_cfm_sha256": "ec22412c11807f367c206c4fb0acb3880a59d592ca15637e8962869ea68fb969",
+      "original_pcap_sha256": "5faa58f36bd6a5551a155a8e5651d272770e459867495600949c10fb6682d170",
+      "packet_count": 38,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "ec22412c11807f367c206c4fb0acb3880a59d592ca15637e8962869ea68fb969",
+      "roundtrip_pcap_sha256": "9e2a445d195003d5293f5110210a20ca3f41990fb9e11118f0a7bc738b16a792"
+    },
+    {
+      "capture_file": "dos-slowloris-05.pcap",
+      "cfm_output_bytes_identical": true,
+      "cfm_output_file": "dos-slowloris-05.pcap_Flow.csv",
+      "original_cfm_sha256": "43b058a4713737ee87c34708aa6ee00b411a919ea15fecf2ecc2ce200af111f9",
+      "original_pcap_sha256": "17a8f63713db531dc712cdb8b1be0e5184e839507404ab9c8c55b6aca17d9538",
+      "packet_count": 32,
+      "packet_records_identical": true,
+      "roundtrip_cfm_sha256": "43b058a4713737ee87c34708aa6ee00b411a919ea15fecf2ecc2ce200af111f9",
+      "roundtrip_pcap_sha256": "099e301b11aabeb5745fd1a5d248b55e6888b102216b04c9d5c86725996c7175"
+    }
+  ],
+  "code_sha256": {
+    "audit_e6_genis_packetization_noop.py": "59797a661d9db8dee6987ebec204f274b011d4556ab0e5fd19db76c18018e4b9",
+    "create_e6_genis_packetization_noop_control.py": "2213bdf11fc85521156621cbf839e7aa478a50f27453db4efdfc2fa4b6814788"
+  },
+  "counts": {
+    "byte_identical_cfm_output_pairs": 20,
+    "identical_packet_record_pairs": 560,
+    "packet_records": 560,
+    "pcap_pairs": 20
+  },
+  "interpretation": "Scapy read/write roundtrip preserved every packet record byte and timestamp, and CICFlowMeter 4.0 produced byte-identical CSVs for all no-op inputs. The roundtrip changed the global snaplen header from 262144 to 65535 bytes; the largest captured packet was smaller than both limits. This rules out the no-op serialization path as the source of the +3-byte deltas in the separate segmented-payload variants; it does not establish why CICFlowMeter reports those deltas after segmentation.",
+  "limitations": [
+    "This control only tests the selected 20 already-examined GeNIS flows.",
+    "Publisher-window membership is not independent flow-level label adjudication.",
+    "It does not isolate packetization from CICFlowMeter's treatment of changed segment boundaries.",
+    "It is supplementary pipeline evidence, outside the E6 denominator and not an operational faithfulness claim."
+  ],
+  "pcap_metadata": {
+    "maximum_captured_packet_bytes": 1194,
+    "original": {
+      "linktype": 1,
+      "snaplen": 262144,
+      "timestamp_precision": "microsecond",
+      "version": "2.4"
+    },
+    "roundtrip": {
+      "linktype": 1,
+      "snaplen": 65535,
+      "timestamp_precision": "microsecond",
+      "version": "2.4"
+    },
+    "snaplen_header_equal": false
+  },
+  "schema_version": 1,
+  "scope": "GeNIS packetization read-write no-op control; not an explanation-faithfulness result",
+  "status": "passed_noop_pcap_and_cfm_identity",
+  "toolchain": {
+    "cicflowmeter_jar_sha256": "dcdf25f5ad920fceecde780b7a241eef746add2abe5483ebf1b45e0219e4e1e2",
+    "container_image_id": "sha256:ac9b11da889cbbb2cfc508530639867749a9c8f1d4fcbaa4482f4e8393902b88",
+    "java_version": "Temurin OpenJDK 1.8.0_452",
+    "jnetpcap_native_sha256": "93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49"
+  }
+}

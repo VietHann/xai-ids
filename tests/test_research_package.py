@@ -33,14 +33,14 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261218-iot23-v2-capture21.md").read_text()
+    suite_receipt = (repo / "docs/results/test-suite-20261218-e6-noop-control.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "368 passed, 0 skipped, 4 warnings" in expected_suite_result
+        assert "371 passed, 0 skipped, 4 warnings" in expected_suite_result
         assert expected_suite_result in readme
-        assert "working tree based on ce9eae8" in readme
+        assert "working tree based on 345acde" in readme
         assert "included suite receipt" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
         assert "do not replace the primary 105-run denominator" not in readme
@@ -81,6 +81,8 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/e6-genis-packetization-pilot.md" in bundle.namelist()
         assert "report/e6-genis-packetization-multiflow.md" in bundle.namelist()
         assert "report/results/e6-genis-packetization-multiflow-20261217.json" in bundle.namelist()
+        assert "report/e6-genis-packetization-noop-control.md" in bundle.namelist()
+        assert "report/results/e6-genis-packetization-noop-control-20261218.json" in bundle.namelist()
         assert "report/results/e6-genis-packetization-sample-20261217.json" in bundle.namelist()
         assert "report/e6-cyberflow-external-transfer.md" in bundle.namelist()
         assert "report/results/e6-cyberflow-cfm-join-20261217.json" in bundle.namelist()
@@ -97,6 +99,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/test-suite-20261218-iot23-capture34.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-iot23-capture8.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-iot23-v2-capture21.md" in bundle.namelist()
+        assert "report/results/test-suite-20261218-e6-noop-control.md" in bundle.namelist()
         assert "report/results/iot23-ctu34-e1-15feature-join-20261218.json" in bundle.namelist()
         assert "report/results/iot23-ctu34-e1-15feature-transfer-20261218.json" in bundle.namelist()
         assert "report/results/iot23-ctu8-e1-15feature-join-20261218.json" in bundle.namelist()
@@ -113,6 +116,9 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "source/Framework/iot23_e1_checkpoint_transfer.py" in bundle.namelist()
         assert "source/CICIDS-2017/cicids_preprocessing.py" in bundle.namelist()
         assert "source/scripts/audit_iot23_cfm_join.py" in bundle.namelist()
+        assert "source/scripts/audit_e6_genis_packetization_noop.py" in bundle.namelist()
+        assert "source/scripts/create_e6_genis_packetization_noop_control.py" in bundle.namelist()
+        assert "source/tests/test_e6_packetization_noop_audit.py" in bundle.namelist()
         assert "source/tests/test_iot23_e1_checkpoint_transfer.py" in bundle.namelist()
         assert "source/scripts/local.sh" in bundle.namelist()
         assert "report/results/e1-simargl2021-strict-forward/knn-exact.json" in bundle.namelist()
