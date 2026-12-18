@@ -13,3 +13,8 @@ FROM core AS benchmark
 COPY requirements-benchmark.txt /opt/xai-ids/
 RUN python -m pip install --no-cache-dir -r /opt/xai-ids/requirements-benchmark.txt \
     && python -m pip check
+
+FROM core AS packet
+COPY requirements-e6-packet.txt /opt/xai-ids/
+RUN python -m pip install --no-cache-dir -r /opt/xai-ids/requirements-e6-packet.txt \
+    && python -m pip check

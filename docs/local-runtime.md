@@ -4,7 +4,7 @@ Kiểm tra lại ngày **17/12/2026**: macOS 26.7.3 (build 25G342, Darwin kernel
 
 Kiểm tra runtime ngày 17/12/2026: container Python **3.12.16**, PyTorch `2.14.1+cpu`, `torch.cuda.is_available() == False`; GPU Intel Iris Plus không dùng CUDA. Số dung lượng trống thay đổi theo mức sử dụng; mốc 158 GiB ngày 16/12 và 190 GiB ngày 13/12 là các lần đo lịch sử.
 
-Kiểm tra lại ngày 18/12/2026: máy vẫn là Darwin x86_64, 8 luồng CPU, 16 GiB RAM; volume dữ liệu còn 126 GiB. Docker context `kiri` báo Docker 27.5.1, Linux container 2 vCPU và 8.41 GiB RAM khả dụng. Python host vẫn 3.9.6; nghiên cứu chạy trong Docker. Full suite gần nhất trên main tại `d83d4cc` đạt **355 passed, 1 skipped, 4 warnings trong 67,33 giây**; pytest bỏ qua một module do thiếu Scapy. Receipt trước đó ghi `pip check` sạch. Receipt mới nhất trên main: [full suite sau sửa nội dung gói](results/test-suite-20261218-knn-supplement.md); suite grouped E5/E6 trước đó được giữ riêng ([receipt](results/test-suite-20261218-grouped-e5e6.md)). Suite trước trên `175716b` được giữ làm lịch sử.
+Kiểm tra lại ngày 18/12/2026: máy vẫn là Darwin x86_64, 8 luồng CPU, 16 GiB RAM; volume dữ liệu còn 126 GiB. Docker context `kiri` báo Docker 27.5.1, Linux container 2 vCPU và 8.41 GiB RAM khả dụng. Python host vẫn 3.9.6; nghiên cứu chạy trong Docker. Suite Core gần nhất trên main tại `d83d4cc` đạt **355 passed, 1 skipped, 4 warnings trong 67,33 giây**; pytest bỏ qua module packetization do thiếu Scapy. Image `packet` kế thừa Core và cài dependency E6 PCAP để chạy cả module này; sau khi build, đặt `XAI_IMAGE=xai-ids:packet` khi chạy suite. Receipt trước đó ghi `pip check` sạch. Receipt gần nhất trước image packet: [full suite sau sửa nội dung gói](results/test-suite-20261218-knn-supplement.md); suite grouped E5/E6 trước đó được giữ riêng ([receipt](results/test-suite-20261218-grouped-e5e6.md)). Suite trước trên `175716b` được giữ làm lịch sử.
 
 Image `core` dùng cho test, hai CLI Core và các phép đo XAI. Image `benchmark` bổ sung TensorFlow CPU 2.16.2 cho MLP và DNN của E1. Image chứa dependency, còn mã nguồn được gắn vào lúc chạy. Các phiên bản trực tiếp của Core được ghim, các phụ thuộc gián tiếp được giải tại lúc build. Có thể lưu `pip freeze` và image ID cùng manifest của một lượt nghiên cứu.
 
@@ -12,6 +12,10 @@ Image `core` dùng cho test, hai CLI Core và các phép đo XAI. Image `benchma
 scripts/local.sh build core
 scripts/local.sh run python -m pip check
 scripts/local.sh run python -m pytest -q -p no:cacheprovider
+
+# Full suite including optional PCAP packetization tests
+scripts/local.sh build packet
+XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider
 
 # Chỉ cần cho E1 có MLP hoặc DNN
 scripts/local.sh build benchmark

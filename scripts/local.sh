@@ -6,12 +6,13 @@ repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 usage() {
     cat <<'EOF'
 Usage:
-  scripts/local.sh build [core|benchmark]
+  scripts/local.sh build [core|benchmark|packet]
   scripts/local.sh run COMMAND [ARG ...]
   scripts/local.sh xai-status /work/JOB.json
   scripts/local.sh xai-stop /work/JOB.json
 
-The default image is xai-ids:core. Use XAI_IMAGE=xai-ids:benchmark for E1 neural models.
+The default image is xai-ids:core. Use XAI_IMAGE=xai-ids:benchmark for E1 neural models,
+or XAI_IMAGE=xai-ids:packet to run the full suite including optional PCAP packetization tests.
 XAI_DATA_DIR and XAI_WORK_DIR select host directories mounted at /data and /work.
 XAI_THREADS and XAI_MEMORY default to 2 and 7g.
 EOF
@@ -20,7 +21,7 @@ EOF
 case "${1:-}" in
     build)
         target=${2:-core}
-        if [[ $# -gt 2 || ( "$target" != core && "$target" != benchmark ) ]]; then
+        if [[ $# -gt 2 || ( "$target" != core && "$target" != benchmark && "$target" != packet ) ]]; then
             usage >&2
             exit 2
         fi
