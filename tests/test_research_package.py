@@ -33,7 +33,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261218-post-strict-forward.md").read_text()
+    suite_receipt = (repo / "docs/results/test-suite-20261218-final-delivery.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
@@ -81,6 +81,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/e6-cyberflow-stage1-transfer-20261217.json" in bundle.namelist()
         assert "report/results/test-suite-20261217-cyberflow.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-post-strict-forward.md" in bundle.namelist()
+        assert "report/results/test-suite-20261218-final-delivery.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-grouped-p0.md" in bundle.namelist()
         assert "report/results/p0-simargl2021-grouped-v1/summary.csv" in bundle.namelist()
         assert "report/results/p0-simargl2021-grouped-v1/classes.csv" in bundle.namelist()

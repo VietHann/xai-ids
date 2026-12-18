@@ -114,6 +114,7 @@ REPORT_FILES = (
     "results/e6-cyberflow-stage1-transfer-20261217.json",
     "results/test-suite-20261217-cyberflow.md",
     "results/test-suite-20261218-post-strict-forward.md",
+    "results/test-suite-20261218-final-delivery.md",
     "results/test-suite-20261218-grouped-p0.md",
     "results/p0-simargl2021-grouped-v1/summary.csv",
     "results/p0-simargl2021-grouped-v1/classes.csv",
@@ -257,7 +258,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-post-strict-forward.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-final-delivery.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
