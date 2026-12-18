@@ -163,8 +163,12 @@ REPORT_FILES = (
     "results/e6-genis-packetization-paired-tree-shap-stability-20261218.json",
     "results/e6-genis-packetization-sample-20261217.json",
     "e6-cyberflow-external-transfer.md",
+    "cyberflow-cross-capture-protocol-20261219.md",
+    "e6-cyberflow-cross-capture-followup.md",
     "results/e6-cyberflow-cfm-join-20261217.json",
     "results/e6-cyberflow-stage1-transfer-20261217.json",
+    "results/e6-cyberflow-cfm-join-20261219.json",
+    "results/e6-cyberflow-stage1-transfer-20261219.json",
     "results/test-suite-20261217-cyberflow.md",
     "results/test-suite-20261218-post-strict-forward.md",
     "results/test-suite-20261218-final-delivery.md",
@@ -532,6 +536,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "E6 GeNIS packetization đã được rerun sau khi sửa lỗi đếm Ethernet padding như TCP payload. Không dùng kết quả cũ +3 byte/Jaccard 0.785. Bản sửa có 835 variant packets, 0 byte/window feature deltas, 15/100 frozen decision flips, paired TreeSHAP top-5 Jaccard 0.769, Spearman 0.927 và signed cosine 0.987. No-op control giữ 560/560 packet records và 20/20 original CSV byte-identical nhưng không tự phát hiện padding bug. Đây là sensitivity diagnostic khám phá ngoài E6 denominator, không phải faithfulness estimate, capture holdout hay vận hành thực tế. Reports, corrected receipts, protocol/code/input/model hashes nằm trong report/.\n\n"
         "GeNIS PCAP transfer dùng CICFlowMeter 4.0 và strict tuple/window join trên capture chọn sau preflight. Phép 7 feature cũ cho FNR 100% ở SMB/UDP. Follow-up dùng 15 feature với saved CICIDS Core Stage 1 models có E1 metric parity: model khớp bundle và score-array hashes, replay dự đoán chính xác; threshold, best iteration và metrics validation/test nguồn khớp receipt E1. Receipt không lưu model SHA nên không xác nhận được bitwise identity với checkpoint E1 lịch sử. FNR transfer trung bình 0% ở FTP/UDP nhưng benign FPR 18,1–45,1% theo seed; SMB có độ biến thiên cao. Đây là transfer khám phá ngoài E1/E6, không evidence production. Xem report/genis-multicapture-transfer.md và JSON bổ sung.\n\n"
         "CyberFlowIoT-GICAP exploratory Stage 1 transfer: strict CICFlowMeter-to-publisher join mapped 4,660 benign and 1,002 Nmap Recon flows from two selected captures. Five frozen CICIDS models had mean FNR 67.625% (SD 24.399 pp), FPR 0.850% (SD 1.806 pp), and AUC 0.9845 (SD 0.0183). High ranking AUC did not produce stable thresholded recall. NFStream-to-CICFlowMeter extractor shift, capture selection, and label provenance limit inference. This result is outside E1/E6 denominators. See report/e6-cyberflow-external-transfer.md and aggregate receipts.\n\n"
+        "CyberFlowIoT second-session follow-up used the score-blind protocol locked before reading target rows/scores. Five frozen CICIDS E1 models scored 7,956 strict-joined flows (4,955 benign, 3,001 Nmap malicious) from one additional benign and one Nmap session. Mean FNR was 52.209% (SD 28.477 pp), FPR 0.783% (SD 1.471 pp), recall 47.791% (SD 28.477 pp), and AUC 0.9941 (SD 0.0095). Per-seed recall varied sharply. This is post-hoc within-dataset evidence with NFStream-to-CICFlowMeter shift, outside E1/E6; it does not establish independent capture replication or operational fitness. See report/cyberflow-cross-capture-protocol-20261219.md and report/e6-cyberflow-cross-capture-followup.md.\n\n"
         "Không chứa PCAP thô, checkpoint, model bundle hoặc full per-flow "
         "CICFlowMeter CSV. Một số receipts có per-case score/delta summaries "
         "và hashes. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "

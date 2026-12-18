@@ -205,9 +205,10 @@ def _capture_mapping(cfm_path: Path, publisher_path: Path, *, capture_id: str,
 
 def build_dataset(benign_cfm: Path, benign_publisher: Path,
                   attack_cfm: Path, attack_publisher: Path,
-                  attack_capture_id: str) -> tuple[list[dict], dict]:
+                  attack_capture_id: str,
+                  benign_capture_id: str = "cyberflow-benign-00001") -> tuple[list[dict], dict]:
     benign_rows, benign_stats = _capture_mapping(
-        benign_cfm, benign_publisher, capture_id="cyberflow-benign-00001",
+        benign_cfm, benign_publisher, capture_id=benign_capture_id,
         expected_label="0",
     )
     attack_rows, attack_stats = _capture_mapping(
@@ -243,7 +244,7 @@ def build_dataset(benign_cfm: Path, benign_publisher: Path,
         },
         "captures": {
             "benign": {
-                "capture_id": "cyberflow-benign-00001",
+                "capture_id": benign_capture_id,
                 "cfm_csv": {"path": str(benign_cfm), "bytes": benign_cfm.stat().st_size,
                             "sha256": sha256(benign_cfm)},
                 "publisher_labelled_csv": {"path": str(benign_publisher),
@@ -294,6 +295,7 @@ def main() -> None:
     parser.add_argument("--attack-cfm", type=Path, required=True)
     parser.add_argument("--attack-publisher", type=Path, required=True)
     parser.add_argument("--attack-capture-id", required=True)
+    parser.add_argument("--benign-capture-id", default="cyberflow-benign-00001")
     parser.add_argument("--out-csv", type=Path, required=True)
     parser.add_argument("--out-json", type=Path, required=True)
     args = parser.parse_args()
@@ -301,7 +303,7 @@ def main() -> None:
     rows, receipt = build_dataset(
         args.benign_cfm, args.benign_publisher,
         args.attack_cfm, args.attack_publisher,
-        args.attack_capture_id,
+        args.attack_capture_id, args.benign_capture_id,
     )
     write_csv_new(args.out_csv, rows)
     receipt["mapped_csv"] = {"path": str(args.out_csv), "bytes": args.out_csv.stat().st_size,
