@@ -27,7 +27,7 @@ nghiên cứu. Không nhúng tài liệu bàn giao hoặc dữ liệu riêng và
 | P7 mở rộng | Tùy chọn | CICIDS 15 nhãn và UNSW-NB15 nằm ngoài đường găng hiện tại | Không mở rộng trước khi chốt kiểm chứng chính. |
 | P8 viết báo cáo | Có bằng chứng để viết; bản luận văn ngoài phạm vi checklist | Trang này và [ma trận đề án](experiment-plan.md) | Tách phương pháp, kết quả âm tính, giới hạn và những thứ chưa kiểm. |
 
-E6 follow-up GeNIS ngoài mẫu số: TreeSHAP trên 20 original capture flows × 5 seed đạt additivity tối đa 3,45×10⁻¹⁴; feature names thay đổi sau packetization nằm trong top-5 TreeSHAP của flow gốc ở 100/100 cặp. Không giải thích biến thể sinh và không tính đây là stability/faithfulness; xem [báo cáo cùng receipt](e6-genis-packetization-xai.md).
+E6 follow-up GeNIS ngoài mẫu số: paired TreeSHAP trên 20 flow gốc và packetized variants × 5 seed đạt mean top-5 Jaccard 0,785 (SSH 0,543), Spearman rank 0,928, signed cosine 0,987; 15/100 cặp đổi quyết định và additivity tối đa 3,84×10⁻¹⁴. Đây là stability diagnostic khám phá, không phải faithfulness hay operational evidence; xem [báo cáo và receipt](e6-genis-packetization-xai.md).
 
 ## Ba điểm phải nói rõ khi bảo vệ
 
@@ -66,7 +66,7 @@ E6 follow-up GeNIS ngoài mẫu số: TreeSHAP trên 20 original capture flows �
 3. **Khép các phép đo E6 còn thiếu và nhóm giải thích chưa được xác nhận.** E1
    đã đủ 105/105 lượt theo scope; dùng [runner đã kiểm định danh và resume](e1-e2-run-identity.md)
    khi cần phát lại. E6 Stage 1/2 đã có phép đo thật theo lớp trên NSL/CICIDS;
-   SIMARGL public-LABEL đã có E6 Stage 1 theo E1 receipt. Các chỉ số fidelity, agreement, stability và runtime trong kế hoạch gốc đã có bảng/receipt ở phạm vi này. Đã có GeNIS packetization sensitivity trên 20 flow/4 capture với 15/100 frozen decision changes (10 SMB Attack→Normal; 5 SSH Normal→Attack); ở 8/20 flow CICFlowMeter total backward bytes tăng 3 dù sequence-aware payload fingerprints khớp. Hai FTP variant flows cần duration tie-break. Đây là exploratory pipeline sensitivity, ngoài mẫu số E6; không chạy XAI trên variants. Structural packet-level đánh giá trên capture mới với nhãn flow được adjudicate độc lập vẫn mở; không đồng nhất với metric E6 hiện có. KernelSHAP TabNet
+   SIMARGL public-LABEL đã có E6 Stage 1 theo E1 receipt. Các chỉ số fidelity, agreement, stability và runtime trong kế hoạch gốc đã có bảng/receipt ở phạm vi này. Đã có GeNIS packetization sensitivity trên 20 flow/4 capture với 15/100 frozen decision changes (10 SMB Attack→Normal; 5 SSH Normal→Attack); ở 8/20 flow CICFlowMeter total backward bytes tăng 3 dù sequence-aware payload fingerprints khớp. Hai FTP variant flows cần duration tie-break. Đây là exploratory pipeline sensitivity, ngoài mẫu số E6; paired TreeSHAP stability trên variants đã được đo riêng và cũng không tính vào mẫu số. Structural packet-level đánh giá trên capture mới với nhãn flow được adjudicate độc lập vẫn mở; không đồng nhất với metric E6 hiện có. KernelSHAP TabNet
    đã được mở rộng từ mẫu phân tầng sang full census 5 seed trên NSL/CICIDS
    ([báo cáo và artifacts](e5-kernelshap-census.md)). Tiếp tục perturbation
    giữ cấu trúc và đánh giá SOC độc lập; ghi coverage, support theo lớp,
