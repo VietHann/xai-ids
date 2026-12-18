@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from simargl2022_core import (
-    CLASS_NAMES, EXPECTED_SUPPORT, TOP_FEATURES, _read_input, _support,
+    CLASS_NAMES, EXPECTED_SUPPORT, TOP_FEATURES, _read_input, _support, wilson_95,
 )
 
 
@@ -73,6 +73,10 @@ def test_simargl2022_core_report_keeps_alert_source_and_sparse_holdout_separate(
     }
     assert report["test_operating_point"]["fn"] == 0
     assert report["test_operating_point"]["fp"] == 951
+    assert report["validation_operating_point"]["fnr_wilson_95_row_level"] == wilson_95(0, 15)
+    assert report["test_operating_point"]["fnr_wilson_95_row_level"] == wilson_95(0, 14)
+    assert report["attack_class_gate_support"]["Port Scanning"]["fnr_wilson_95_row_level"] == wilson_95(0, 14)
+    assert report["attack_class_gate_support"]["Denial of Service"]["fnr_wilson_95_row_level"] is None
     assert any("does not replace SIMARGL2021" in item for item in report["limitations"])
     assert report["validation_threshold"]["threshold"] == e1["threshold"]["threshold"]
     for actual, expected in ((report["validation_operating_point"], e1["validation"]),

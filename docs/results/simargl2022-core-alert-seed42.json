@@ -177,7 +177,7 @@
       "DST_TOS"
     ],
     "code_sha256": {
-      "simargl2022_core.py": "d52e713b1625e5bbe0bb0d680e7e7b8f41fe289fc562f0e9eb8c795ace37b602",
+      "simargl2022_core.py": "c1a871f43672a18f82385c7b48c6bc5513ccbc05fce66ea86b4099ca22df63e4",
       "simargl_preprocessing.py": "df20e11fc17983fce87b388de511eeb38b50acee3ccbdab9b1dadf45df42ce8a",
       "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
       "simargl_core.py": "4c2d19165c27c07c1ee3f67af56a0e8aa147c6b112d72ce2849b602fe9a36e11",
@@ -246,7 +246,7 @@
       "joblib": "1.5.3"
     }
   },
-  "train_seconds": 27.73574924468994,
+  "train_seconds": 32.45777463912964,
   "validation_threshold": {
     "threshold": 0.00042784080016329735,
     "rule": "min_threshold_within_max_fpr",
@@ -305,6 +305,10 @@
     "fpr_wilson_95_row_level": [
       0.009505639372816047,
       0.010464129964588944
+    ],
+    "fnr_wilson_95_row_level": [
+      0.0,
+      0.20388330103584862
     ]
   },
   "test_operating_point": {
@@ -322,28 +326,38 @@
     "fpr_wilson_95_row_level": [
       0.012999112456115522,
       0.014747708016962851
+    ],
+    "fnr_wilson_95_row_level": [
+      1.3877787807814457e-17,
+      0.2153108027376358
     ]
   },
   "test_auc": 0.9996557684267888,
   "test_average_precision": 0.24335000274902768,
-  "test_inference_seconds": 0.4218523580057081,
-  "test_inference_rows_per_second": 162846.0732678196,
+  "test_inference_seconds": 0.470479558018269,
+  "test_inference_rows_per_second": 146014.8455532524,
   "attack_class_gate_support": {
     "Denial of Service": {
       "support": 0,
       "missed": 0,
-      "fnr": null
+      "fnr": null,
+      "fnr_wilson_95_row_level": null
     },
     "Port Scanning": {
       "support": 14,
       "missed": 0,
-      "fnr": 0.0
+      "fnr": 0.0,
+      "fnr_wilson_95_row_level": [
+        1.3877787807814457e-17,
+        0.2153108027376358
+      ]
     }
   },
   "limitations": [
     "SIMARGL2022 ALERT is a separate sensor version; it does not replace SIMARGL2021 public LABEL in the primary denominator.",
     "Validation and test contain no DoS and only 15 and 14 novel Port Scanning vectors respectively.",
     "Capture days come from the same released sensor collection; this is not an external-site holdout.",
+    "Wilson intervals for observed FNR/FPR are descriptive row-level intervals and assume independent rows; capture-level dependence can make them too narrow.",
     "Offline raw feature CSV inference only; no PCAP/live capture or SLA claim."
   ]
 }

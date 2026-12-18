@@ -26,7 +26,7 @@ from simargl_preprocessing import (  # noqa: E402
     CAPTURE_DAY, CATEGORICAL, TOP_FEATURES, load_simargl, strict_capture_split,
 )
 from simargl_core import _fitted_transform, _read_input, _sha256, _json_write  # noqa: E402
-from threshold_audit import operating_point, select_threshold  # noqa: E402
+from threshold_audit import operating_point, select_threshold, wilson_95  # noqa: E402
 
 DATASET = "SIMARGL2022 sensor v1"
 CLASS_NAMES = ("Normal", "Denial of Service", "Port Scanning")
@@ -42,6 +42,12 @@ THREAD_ENV = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUM
 def _support(y):
     return {name: int(np.count_nonzero(np.asarray(y) == index))
             for index, name in enumerate(CLASS_NAMES)}
+
+
+def _operating_point_with_fnr_interval(y, scores, threshold):
+    result = operating_point(y, scores, threshold)
+    result["fnr_wilson_95_row_level"] = wilson_95(result["fn"], result["n_attack"])
+    return result
 
 
 def _source_manifest(raw_dir, identity, members):
@@ -144,8 +150,8 @@ def train(args):
                            "binary": {"normal": int((y_multi == 0).sum()),
                                       "attack": int((y_multi != 0).sum())}}
                     for name, (_, y_multi) in splits.items()},
-        "validation_operating_point": operating_point(y_val, val_prob, threshold),
-        "test_operating_point": operating_point(y_test, test_prob, threshold),
+        "validation_operating_point": _operating_point_with_fnr_interval(y_val, val_prob, threshold),
+        "test_operating_point": _operating_point_with_fnr_interval(y_test, test_prob, threshold),
         "test_auc": float(roc_auc_score(y_test, test_prob)),
         "test_average_precision": float(average_precision_score(y_test, test_prob)),
         "test_inference_seconds": inference_seconds,
@@ -155,13 +161,18 @@ def train(args):
                          "missed": int(np.count_nonzero((y_test_multi == index) & (test_prob < threshold))),
                          "fnr": (float(np.count_nonzero((y_test_multi == index) & (test_prob < threshold)) /
                                        np.count_nonzero(y_test_multi == index))
-                                 if np.count_nonzero(y_test_multi == index) else None)}
+                                 if np.count_nonzero(y_test_multi == index) else None),
+                         "fnr_wilson_95_row_level": (
+                             wilson_95(int(np.count_nonzero((y_test_multi == index) & (test_prob < threshold))),
+                                       int(np.count_nonzero(y_test_multi == index)))
+                             if np.count_nonzero(y_test_multi == index) else None)}
             for index, class_name in enumerate(CLASS_NAMES) if index != 0
         },
         "limitations": [
             "SIMARGL2022 ALERT is a separate sensor version; it does not replace SIMARGL2021 public LABEL in the primary denominator.",
             "Validation and test contain no DoS and only 15 and 14 novel Port Scanning vectors respectively.",
             "Capture days come from the same released sensor collection; this is not an external-site holdout.",
+            "Wilson intervals for observed FNR/FPR are descriptive row-level intervals and assume independent rows; capture-level dependence can make them too narrow.",
             "Offline raw feature CSV inference only; no PCAP/live capture or SLA claim.",
         ],
     }

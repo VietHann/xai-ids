@@ -31,8 +31,18 @@ là TN 67.732, FP 951, FN 0, TP 14; ROC-AUC `0.99966`, average precision
 quan sát được là 14/14. Mười bốn Port Scanning là toàn bộ support attack ở
 test; validation/test không có DoS, nên không thể kết luận recall cho DoS hay
 độ ổn định trên capture khác. FPR test cũng vượt budget 1% đã đặt ở validation.
+FNR Wilson 95% row-level là `0–20,39%` trên validation (0/15 misses) và
+`0–21,53%` trên test (0/14). Đây là interval mô tả, giả định các dòng độc lập;
+nhiều dòng cùng capture có thể tương quan nên không xem đây là khoảng tin cậy
+theo capture hay holdout độc lập.
 
-LightGBM fit trong 27,74 giây trên Docker CPU local, 2 thread. Không dùng GPU:
+Ma trận E1 LightGBM cùng split có đủ seed 42–46: test FPR trung bình
+`1,3782% ± 0,0171%`, FNR `0/14` ở cả 5 seed (`0 ± 0`), precision
+`1,4576% ± 0,0179 pp`, ROC-AUC `0,999603 ± 0,000038`, AP
+`0,218996 ± 0,017253`. Năm seed chấm lặp trên cùng 14 attack rows, không phải
+70 mẫu độc lập. Xem [E1 results và receipts](simargl2022-e1-capture-day.md).
+
+LightGBM fit trong 32,46 giây trên Docker CPU local, 2 thread. Không dùng GPU:
 đoạn train này ngắn và cấu hình LightGBM hiện tại chạy CPU. Evaluation report
 ghi runtime, support, source identities, capture split, package versions và
 hash của source/model. Bản JSON aggregate là
