@@ -122,6 +122,10 @@ REPORT_FILES = (
     "results/test-suite-20261218-package-fix.md",
     "results/test-suite-20261218-knn-supplement.md",
     "results/test-suite-20261218-packet-image.md",
+    "results/test-suite-20261218-report-audit.md",
+    "results/report-generator-audit-20261218.md",
+    "e6-real-neighbors.md",
+    "e6-simargl-public-stage1.md",
     "results/run-study-plan-20261218.md",
     "results/test-suite-20261218-grouped-p0.md",
     "results/p0-simargl2021-grouped-v1/summary.csv",
@@ -248,7 +252,7 @@ SOURCE_FILES = (
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)
-DEFAULT_AGGREGATE_DIR = Path(".local/runs/published-e6-simargl-grouped-20261218-v7")
+DEFAULT_AGGREGATE_DIR = Path(".local/runs/published-e6-simargl-grouped-20261218-v8")
 
 
 def sha256(data: bytes) -> str:
@@ -303,7 +307,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-packet-image.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-report-audit.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
