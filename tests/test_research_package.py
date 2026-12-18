@@ -80,6 +80,19 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/e2-matched-budget.md" in bundle.namelist()
         assert "report/e1-e2-run-identity.md" in bundle.namelist()
         assert "source/Framework/tabnet_model.py" in bundle.namelist()
+        for source_file in (
+            "source/Framework/nsl_core.py",
+            "source/Framework/cic_core.py",
+            "source/Framework/e5_explain_alerts.py",
+            "source/Framework/nsl_csv_transform.py",
+            "source/Framework/cic_csv_transform.py",
+            "source/scripts/nsl_demo.py",
+            "source/requirements-core.txt",
+            "source/tests/test_nsl_core.py",
+            "source/tests/test_cic_core.py",
+            "source/tests/test_e5_explain_alerts.py",
+        ):
+            assert source_file in bundle.namelist()
         assert "source/Framework/stage2.py" in bundle.namelist()
         assert "source/Framework/e2_budget_matrix.py" in bundle.namelist()
         assert "source/tests/test_tabnet_resume.py" in bundle.namelist()
@@ -97,12 +110,18 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/core-simargl-reproduce.md" in bundle.namelist()
         assert "report/core-simargl2022-reproduce.md" in bundle.namelist()
         assert "report/core-nsl-reproduce.md" in bundle.namelist()
+        assert "report/core-cicids-reproduce.md" in bundle.namelist()
         assert "report/demo-nsl-runbook.md" in bundle.namelist()
         assert "report/results/core-nsl-cli-post-audit-20261219.json" in bundle.namelist()
+        assert "report/results/core-cicids-cli-post-audit-20261219.json" in bundle.namelist()
         cli_receipt = json.loads(bundle.read("report/results/core-nsl-cli-post-audit-20261219.json"))
         assert cli_receipt["status"] == "passed"
         assert cli_receipt["results"]["mixed"]["counts"]["alerts"] == 2
         assert cli_receipt["results"]["clear"]["timings_ms"]["stage2_ms"] == 0
+        cic_cli_receipt = json.loads(bundle.read("report/results/core-cicids-cli-post-audit-20261219.json"))
+        assert cic_cli_receipt["status"] == "passed"
+        assert cic_cli_receipt["results"]["mixed"]["counts"]["alerts"] == 2
+        assert cic_cli_receipt["results"]["clear"]["timings_ms"]["stage2_ms"] == 0
         assert "report/results/simargl2022-core-alert-seed42.json" in bundle.namelist()
         assert "report/results/simargl2022-core-portability-20261218.json" in bundle.namelist()
         assert "report/results/simargl2022-sensor-inventory.json" in bundle.namelist()

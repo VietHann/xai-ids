@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "run_id": "cicids-cli-post-audit-20261219",
+  "purpose": "CPU end-to-end detect-and-explain smoke test using a verified copy of an existing CICIDS-2017 seed-42 bundle; no model refit, threshold selection, or label-based row selection.",
+  "command_template": "XAI_IMAGE=xai-ids:core XAI_THREADS=2 scripts/local.sh run python Framework/cic_core.py detect-and-explain --bundle /work/cic-cli-post-audit-bundle-20261219 --input-csv /work/cic-mixed.csv --out-json /work/cic-cli-post-audit-20261219/mixed.json --out-html /work/cic-cli-post-audit-20261219/mixed.html --max-explained 2 --threads 2",
+  "clear_command_template": "Same CLI with --input-csv /work/cic-cli-post-audit-20261219/clear.csv and clear.json/clear.html outputs.",
+  "environment": {
+    "container_image": "xai-ids:core",
+    "python": "3.12.16",
+    "device": "CPU",
+    "threads": 2
+  },
+  "source_commit": "01529aa6892600618e274c5ba4170cf30c9c3a41",
+  "inputs": {
+    "mixed_csv_sha256": "1ac06baaea75b003f33410989dc8f6675c97adc8707c8686107aaa54125799e5",
+    "bundle_manifest_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+    "code_sha256": {
+      "Framework/cic_core.py": "249ca675e6dc1a2690253f4326963c3d82ad3e8e1f41ef1471368dcbe4a2deba",
+      "Framework/nsl_core.py": "0fb9f8287418ac851a0d83c9a18cf8e1a0c33c53d62b752256f93a646f2d04a2",
+      "Framework/e5_explain_alerts.py": "b0eeaa5055d4b0957cb09fbb61453a7e73fe53fb894d61c966716404f901ac00"
+    },
+    "clear_input_selection": "Two rows selected from the 2 non-alert rows in the mixed CLI output using frozen decision indices; no labels were read.",
+    "clear_csv_sha256": "5ec1e3b3cc918ea87cb93cef2cd7ca7b4c496a840ca789159502c31a68209496",
+    "alerted_row_indices_in_mixed_demo": [
+      0,
+      1
+    ]
+  },
+  "results": {
+    "mixed": {
+      "counts": {
+        "rows": 4,
+        "alerts": 2,
+        "non_alerts": 2,
+        "explained": 2,
+        "flagged_for_review": 0
+      },
+      "timings_ms": {
+        "stage1_ms": 2.6059880037792027,
+        "stage2_ms": 23.57492400915362,
+        "detection_ready_ms": 2228.449286019895,
+        "tree_shap_ms": 220.50169800058939,
+        "tabnet_masks_ms": 7.692737010074779,
+        "lime_ms": 66.95683402358554,
+        "explanations_ready_ms": 2283.664544025669
+      },
+      "json_sha256": "4b9d2341b1dabbd38ddd47daf586dc494d263487c940de10bb379e0739d12385",
+      "html_sha256": "fffdc012af872007e253f043c32ef9c00cfd4368abaae8858d0c95bf9816602b"
+    },
+    "clear": {
+      "counts": {
+        "rows": 2,
+        "alerts": 0,
+        "non_alerts": 2,
+        "explained": 0,
+        "flagged_for_review": 0
+      },
+      "timings_ms": {
+        "stage1_ms": 4.996304982341826,
+        "stage2_ms": 0.0,
+        "detection_ready_ms": 331.65220700902864,
+        "explanations_ready_ms": 0.0
+      },
+      "json_sha256": "3b98c0a84340208a4167a0f94ac63cfc617f4726a79fcfc931062133d2ac0a0c",
+      "html_sha256": "6fdd1fc6e3e3205c2ed86999bc66917ff7f06c81bbe4f5efd3e875aa63aa03cf"
+    }
+  },
+  "bundle_handling": {
+    "source_bundle": ".local/runs/cic-seed42",
+    "run_copy": ".local/runs/cic-cli-post-audit-bundle-20261219",
+    "copy_verified_no_hardlinks_or_symlinks": true,
+    "copy_method": "shutil.copytree/copy2; original bundle left unchanged"
+  },
+  "limitations": [
+    "The four mixed rows and two clear rows are demonstration inputs, not quality estimates or new test metrics.",
+    "This verifies offline CSV inference and explanation, not raw-PCAP input, live IDS, SLA, or capture independence."
+  ],
+  "local_output_dir": ".local/runs/cic-cli-post-audit-20261219",
+  "commands": {
+    "mixed": "XAI_IMAGE=xai-ids:core XAI_THREADS=2 scripts/local.sh run python Framework/cic_core.py detect-and-explain --bundle /work/cic-cli-post-audit-bundle-20261219 --input-csv /work/cic-mixed.csv --out-json /work/cic-cli-post-audit-20261219/mixed.json --out-html /work/cic-cli-post-audit-20261219/mixed.html --max-explained 2 --threads 2",
+    "clear": "XAI_IMAGE=xai-ids:core XAI_THREADS=2 scripts/local.sh run python Framework/cic_core.py detect-and-explain --bundle /work/cic-cli-post-audit-bundle-20261219 --input-csv /work/cic-cli-post-audit-20261219/clear.csv --out-json /work/cic-cli-post-audit-20261219/clear.json --out-html /work/cic-cli-post-audit-20261219/clear.html --max-explained 2 --threads 2"
+  }
+}

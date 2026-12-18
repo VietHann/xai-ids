@@ -62,3 +62,13 @@ không phải chữ ký xác thực pickle hoặc checkpoint từ bên ngoài.
 
 [Số liệu kiểm chứng tổng hợp](results/core-cicids-reproduce.json). Không
 công bố model, dữ liệu CSV demo hay alert IDs.
+
+## Kiểm lại CLI từ bundle đã có ngày 19/12/2026
+
+`Framework/cic_core.py detect-and-explain` chạy trong Docker CPU trên CICIDS
+seed 42 bằng bundle đã copy không hard link. Mixed 4 dòng cho 2 alert, 2
+giải thích JSON/HTML; clear 2 dòng cho 0 alert, 0 explanation và
+`stage2_ms=0`. Hai tệp demo được chọn theo quyết định gate, không đọc nhãn.
+Đây là kiểm tra luồng CLI, không phải đánh giá mô hình. Hash bundle, input,
+mã và output cùng lệnh đầy đủ ở
+[receipt](results/core-cicids-cli-post-audit-20261219.json).

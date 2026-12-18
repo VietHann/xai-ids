@@ -82,7 +82,9 @@ REPORT_FILES = (
     "results/simargl2022-core-portability-20261218.json",
     "results/core-nsl-handoff-rerun-20261217.json",
     "results/core-nsl-cli-post-audit-20261219.json",
+    "results/core-cicids-cli-post-audit-20261219.json",
     "core-nsl-reproduce.md",
+    "core-cicids-reproduce.md",
     "demo-nsl-runbook.md",
     "results/simargl-core-public-seed42.json",
     "results/simargl-core-public-seed42-receipt.json",
@@ -289,6 +291,31 @@ SOURCE_FILES = (
     "Dockerfile.local",
     "requirements-cicids-day-e1-lock.txt",
     "scripts/local.sh",
+    "requirements-core.txt",
+    "Framework/nsl_core.py",
+    "Framework/cic_core.py",
+    "Framework/core_resume.py",
+    "Framework/NSL_preprossing.py",
+    "Framework/nsl_csv_transform.py",
+    "Framework/cic_csv_transform.py",
+    "Framework/prep_utils.py",
+    "Framework/two_stage.py",
+    "Framework/core_job.py",
+    "Framework/e3_matched_fpr.py",
+    "Framework/e2_artifacts.py",
+    "Framework/core_review_policy.py",
+    "Framework/e5_explain_alerts.py",
+    "scripts/nsl_demo.py",
+    "scripts/core_xai_jobs.py",
+    "tests/test_nsl_core.py",
+    "tests/test_cic_core.py",
+    "tests/test_nsl_csv_transform.py",
+    "tests/test_cic_csv_transform.py",
+    "tests/test_e5_explain_alerts.py",
+    "tests/test_core_resume.py",
+    "tests/test_core_review_policy.py",
+    "tests/test_two_stage.py",
+    "tests/test_core_async_xai.py",
     "Framework/genis_cfm_join.py",
     "Framework/iot23_e1_checkpoint_transfer.py",
     "CICIDS-2017/cicids_preprocessing.py",
@@ -460,9 +487,9 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
         f"{suite_result} on the working tree based on {suite_commit}; see the included suite receipt. "
-        "The NSL-KDD CPU CLI was re-exercised from an existing clean-room bundle: mixed returned 2/4 alerts with 2 explanations and clear returned 0/2 alerts with Stage 2 skipped; see report/results/core-nsl-cli-post-audit-20261219.json and the included reproduction runbooks. "
+        "The NSL-KDD and CICIDS-2017 CPU CLIs were re-exercised from existing clean-room bundles: each mixed demo returned 2/4 alerts with 2 explanations, and each clear demo returned 0/2 alerts with Stage 2 skipped; see the two hash-bound receipts and included reproduction runbooks. "
         "The focused package and CICIDS audit regression suite passed 9 tests; the IoT-23 selector suite passed 4 tests. "
-        "Source/ includes the E1–E6 study orchestrator, TabNet epoch-resume implementation, CICIDS day-audit verifier, and receipt-validation tests. "
+        "Source/ includes the offline NSL/CICIDS Core CLIs, train-only CSV transforms, E1–E6 study orchestrator, TabNet epoch-resume implementation, CICIDS day-audit verifier, and receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
         "supplemental results. The part-2 SIMARGL2021 file/date holdout trained on part 1 and tested 118,718 new DoS plus 576,076 Normal feature/label pairs. Across five repeated model seeds, source-row-weighted FNR was 46.6280% and distinct-pair FNR was 23.8700%; this is not five independent holdouts and the CSV has no validated session ID/raw PCAP provenance. See report/simargl-public-part2-holdout.md and its hash-bound receipt. Strict-forward adds 30 seeded runs across six models plus one deterministic exact "
