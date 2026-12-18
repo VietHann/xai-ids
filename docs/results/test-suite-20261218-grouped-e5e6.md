@@ -1,7 +1,7 @@
 # Full software suite after grouped-vector E5/E6 integration
 
 - Date: 2026-12-18
-- Base revision: `200f823` plus the grouped-vector E5/E6 handoff changes; source tree contents tested are the contents committed for this handoff.
+- Commit under test: `58b12f7` (`Finalize grouped SIMARGL E5 E6 handoff`). The tested source tree matches that commit.
 - Command: `scripts/local.sh run python -m pytest -q -p no:cacheprovider`
 - Runtime: Docker `xai-ids:core`, Python 3.12, CPU, 2 vCPU.
 - Result: **354 passed, 1 skipped, 4 warnings, 53.72 seconds**.
