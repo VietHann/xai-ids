@@ -4,6 +4,8 @@
 
 **Bổ sung tiền kiểm E6 IoT-23 v2 18/12/2026:** Capture 48 có 0 Normal; Capture 7 có 3 Normal/19 Attack; Capture 60 có 0 Normal/51 Attack sau bộ lọc TCP/có byte/duration≤120s. Cả ba dừng trước packet extraction và model scoring theo protocol khóa trước. Capture 60 v1 dừng ở header thiếu cột nhãn; v2 dùng file publisher đánh dấu labeled trước khi đọc flow rows. Xem [Capture 48](results/e6-iot23-capture48-preflight-20261218.md), [Capture 7](results/e6-iot23-capture7-preflight-20261218.md) và [Capture 60](results/e6-iot23-capture60-preflight-20261218.md); không tính vào mẫu số E1/E6.
 
+**Bổ sung tiền kiểm Capture 34-1 19/12/2026:** parser nhận schema CTU cũ `det_label`; preflight score-blind có 12 Normal và 1.633 Attack đủ TCP payload, nhưng không đạt tối thiểu 20 mẫu mỗi lớp. Dừng trước packet extraction/scoring ([biên bản](results/e6-iot23-capture34-preflight-20261219.md), [receipt](results/e6-iot23-capture34-preflight-20261219.json)). Không thay protocol hay mẫu số E1/E6.
+
 **Có thể demo học thuật ngay trên NSL-KDD, chưa đủ căn cứ nghiệm thu toàn
 bộ đề án hay triển khai như IDS thực tế.** Demo chứng minh một người khác có
 thể train và nhận báo cáo cảnh báo từ CSV đặc trưng. Nó không chứng minh mô

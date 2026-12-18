@@ -54,9 +54,9 @@ def _read_zeek_rows(path: Path):
                 break
         if fields is None:
             raise ValueError("Zeek log has no #fields header")
-        # IoT-23 v2 logs use the unhyphenated field name `detailedlabel`;
-        # fixtures and some older exports use `detailed-label`.
-        fields = ["detailed-label" if field == "detailedlabel" else field
+        # IoT-23 v2 logs use `detailedlabel`; older CTU exports use
+        # `det_label`; fixtures and some exports use `detailed-label`.
+        fields = ["detailed-label" if field in {"detailedlabel", "det_label"} else field
                   for field in fields]
         required = {"ts", "id.orig_h", "id.orig_p", "id.resp_h", "id.resp_p",
                     "proto", "duration", "orig_bytes", "resp_bytes", "label",

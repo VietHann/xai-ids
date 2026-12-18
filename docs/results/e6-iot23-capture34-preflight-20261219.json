@@ -1,0 +1,46 @@
+{
+  "candidate_pool_size_per_class": 100,
+  "counts": {
+    "ambiguous_tuple_time_candidates_excluded": 0,
+    "rows_binary_attack": 1633,
+    "rows_binary_normal": 12,
+    "rows_duration_eligible": 1645,
+    "rows_labeled": 23145,
+    "rows_positive_bytes": 1654,
+    "rows_tcp": 21331,
+    "rows_total": 23145
+  },
+  "dataset": "CTU-IoT-Malware-Capture-34-1",
+  "no_feature_extraction_performed": true,
+  "no_model_scores_accessed": true,
+  "no_packet_extraction_performed": true,
+  "pool_sizes": {
+    "Attack": 100,
+    "Normal": 12
+  },
+  "protocol_id": "e6-iot23-capture34-packetization-v1",
+  "required_support_per_class": 20,
+  "schema_version": 1,
+  "scope_note": "Score-blind eligibility preflight only. Candidate rows remain local and are not included in this receipt.",
+  "selection_rule": "TCP, positive orig_bytes+resp_bytes, duration in (0,120]s; Normal iff coarse label is Benign, otherwise Attack; retain detailed-label; SHA-256 order over protocol id, canonical tuple, timestamp/duration to microseconds, and coarse/detailed labels; take the first pool_size per class, then exclude overlapping same-tuple extraction windows inside that pool without backfill. No scores or model predictions are read.",
+  "selector": {
+    "candidate_manifest_path_local_only": ".local/runs/e6-iot23-capture34-preflight-20261219/candidates.json",
+    "candidate_manifest_sha256": "a4df18a204015773fae143c44002dd39185ef04942227b20fe0674020beca00b",
+    "path": "scripts/select_e6_iot23_packetization_candidates.py",
+    "sha256": "0df6b35c2f833d17362b9a674f0059413c7baab9eef849cb469006f155a154f1"
+  },
+  "source": {
+    "capture_pcap": {
+      "bytes": 126317980,
+      "path_local_only": ".local/data/iot23-preflight-ctu34-20261217/capture.pcap",
+      "sha256": "92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699"
+    },
+    "official_dataset_page": "https://www.stratosphereips.org/datasets-iot23",
+    "zeek_conn_log": {
+      "bytes": 2926718,
+      "path_local_only": ".local/data/iot23-preflight-ctu34-20261217/conn.log.labeled",
+      "sha256": "d69e49b2aae8c1bd33286936531658202dec47d989f0439bad3f8be180467a6e"
+    }
+  },
+  "status": "preflight_failed_insufficient_candidate_support"
+}

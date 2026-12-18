@@ -87,3 +87,19 @@ def test_selector_accepts_unhyphenated_iot23_v2_detailedlabel_header(tmp_path):
     assert len(parsed) == 1
     assert parsed[0]["label"] == "Benign"
     assert parsed[0]["detailed-label"] == "-"
+
+
+def test_selector_accepts_legacy_ctu_det_label_header(tmp_path):
+    path = tmp_path / "conn.log.labeled"
+    path.write_text(
+        zeek_log([row(1, "Malicious", "DDoS")]).replace(
+            "detailed-label", "det_label"
+        ),
+        encoding="utf-8",
+    )
+
+    parsed = list(selector._read_zeek_rows(path))
+
+    assert len(parsed) == 1
+    assert parsed[0]["label"] == "Malicious"
+    assert parsed[0]["detailed-label"] == "DDoS"
