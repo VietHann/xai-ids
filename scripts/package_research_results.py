@@ -44,6 +44,7 @@ REPORT_FILES = (
     "results/e6-iot23-capture3-tree-shap-stability-20261219.json",
     "results/test-suite-20261219-iot23-capture3.md",
     "results/test-suite-20261219-iot23-capture3-shap.md",
+    "results/test-suite-20261219-core-cli-audit.md",
     "results/test-suite-20261219-iot23-det-label.md",
     "results/test-suite-20261218-capture60-package.md",
     "source-snapshots/select_e6_iot23_packetization_candidates-pre-capture7-schema-fix.py",
@@ -80,6 +81,9 @@ REPORT_FILES = (
     "results/simargl2022-core-alert-seed42.json",
     "results/simargl2022-core-portability-20261218.json",
     "results/core-nsl-handoff-rerun-20261217.json",
+    "results/core-nsl-cli-post-audit-20261219.json",
+    "core-nsl-reproduce.md",
+    "demo-nsl-runbook.md",
     "results/simargl-core-public-seed42.json",
     "results/simargl-core-public-seed42-receipt.json",
     "results/simargl-core-portability-reaudit-20261217.json",
@@ -422,7 +426,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261219-iot23-capture3-shap.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261219-core-cli-audit.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
@@ -456,6 +460,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
         f"{suite_result} on the working tree based on {suite_commit}; see the included suite receipt. "
+        "The NSL-KDD CPU CLI was re-exercised from an existing clean-room bundle: mixed returned 2/4 alerts with 2 explanations and clear returned 0/2 alerts with Stage 2 skipped; see report/results/core-nsl-cli-post-audit-20261219.json and the included reproduction runbooks. "
         "The focused package and CICIDS audit regression suite passed 9 tests; the IoT-23 selector suite passed 4 tests. "
         "Source/ includes the E1–E6 study orchestrator, TabNet epoch-resume implementation, CICIDS day-audit verifier, and receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "

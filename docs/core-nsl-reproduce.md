@@ -117,3 +117,17 @@ báo là LightGBM **8,26 giây**, TabNet k-Means SMOTE **397,495 giây** với
 1.449 updates dự kiến; đây là máy Docker CPU hiện tại, không thay số đo
 trên máy kiểm chứng trước đó và không phải latency/SLA. Test vẫn có FPR
 **8,444%**, FNR **17,619%**, và hai tầng macro-F1 **0,62549**.
+
+## Kiểm lại CLI từ bundle đã có ngày 19/12/2026
+
+Sau commit `3c5591a`, `scripts/nsl_demo.py` chạy lại từ bundle clean-room
+`final-audit-nsl-bundle` và file test khớp SHA-256. Luồng mixed xuất 4 dòng,
+2 alert và 2 giải thích JSON/HTML; luồng clear xuất 2 dòng, 0 alert, 0 giải
+thích và `stage2_ms=0`. Đây chỉ là kiểm tra đường chạy; hai mẫu được chọn từ
+score cache để kích hoạt hai nhánh, không phải metric đánh giá. Receipt tổng
+hợp, hash đầu vào/mã và hash báo cáo ở
+[core-nsl-cli-post-audit-20261219.json](results/core-nsl-cli-post-audit-20261219.json).
+
+Một bundle local cũ bị verifier từ chối trước khi chấm vì các artifact của
+nó là hard link. Lượt kiểm hiện tại dùng bundle độc lập clean-room; không sửa
+hay thay thế bundle cũ. Xem receipt để biết đường dẫn và lý do chính xác.

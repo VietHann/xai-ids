@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "run_id": "nsl-cli-post-audit-20261219",
+  "purpose": "CPU end-to-end detect-and-explain smoke test using an existing clean-room NSL-KDD bundle; no model refit, threshold selection, or test-set tuning.",
+  "command": "XAI_IMAGE=xai-ids:core XAI_THREADS=2 scripts/local.sh run python scripts/nsl_demo.py --bundle /work/final-audit-nsl-bundle --test-file /data/nsl-kdd/KDDTest+.txt --out /work/nsl-demo-post-audit-20261219-clean --threads 2",
+  "environment": {
+    "container_image": "xai-ids:core",
+    "python": "3.12.16",
+    "device": "CPU",
+    "threads": 2
+  },
+  "source_commit": "3c5591ad46cb92dcad03bd069f6d1fa9d584b6d0",
+  "inputs": {
+    "test_file_sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84",
+    "bundle_manifest_sha256": "348f7110cd6e48a32d2fb22ac886d9130fb79ea10006d404eddc7efd6fe8988b",
+    "code_sha256": {
+      "Framework/nsl_core.py": "0fb9f8287418ac851a0d83c9a18cf8e1a0c33c53d62b752256f93a646f2d04a2",
+      "Framework/e5_explain_alerts.py": "b0eeaa5055d4b0957cb09fbb61453a7e73fe53fb894d61c966716404f901ac00",
+      "scripts/nsl_demo.py": "8871b3ce928f5b024655d1187a52767c4dc9634573bc8bbf5284703211432806"
+    }
+  },
+  "results": {
+    "mixed": {
+      "counts": {
+        "rows": 4,
+        "alerts": 2,
+        "non_alerts": 2,
+        "explained": 2,
+        "flagged_for_review": null
+      },
+      "timings_ms": {
+        "stage1_ms": 2.3813779989723116,
+        "stage2_ms": 42.06847501336597,
+        "detection_ready_ms": 3267.522267997265,
+        "tree_shap_ms": 125.11576098040678,
+        "tabnet_masks_ms": 5.943911004578695,
+        "lime_ms": 210.08452199748717,
+        "explanations_ready_ms": 2684.0404300019145
+      },
+      "json_sha256": "e78a696460e22346f843763ff8704e184adfa7102550758d9da190c3f4e3ff9d",
+      "html_sha256": "f30da4fe163c286a9f7d0ba550731eff4b9f2af7162bd6e455b3ea5be23f2b5e"
+    },
+    "clear": {
+      "counts": {
+        "rows": 2,
+        "alerts": 0,
+        "non_alerts": 2,
+        "explained": 0,
+        "flagged_for_review": null
+      },
+      "timings_ms": {
+        "stage1_ms": 2.442698983941227,
+        "stage2_ms": 0.0,
+        "detection_ready_ms": 375.90385001385584,
+        "explanations_ready_ms": 0.0
+      },
+      "json_sha256": "620d3574ab68c4e717c77483b52bb867b496e8ee4ed804d6a63e790fffe7026c",
+      "html_sha256": "9e83fb27adddfd0b2fb1f6f4e56f4d4bbac5cd26b487d13f9d284b82e471fefe"
+    }
+  },
+  "limitations": [
+    "The demo rows are selected from cached predictions solely to exercise both CLI branches; counts are not model-quality estimates.",
+    "This run verifies the current inference/explanation path, not live traffic, SLA, capture independence, or operational utility."
+  ],
+  "artifact_handling": {
+    "aggregate_only": true,
+    "row_level_demo_data_in_receipt": false,
+    "local_output_dir": ".local/runs/nsl-demo-post-audit-20261219-clean"
+  },
+  "excluded_legacy_bundle_attempt": {
+    "path": ".local/runs/nsl-seed42",
+    "status": "refused by hardlink safety check before model scoring",
+    "reason": "experiment/manifest.json and other bundle files are hard-linked; rerun used the independent clean-room bundle at .local/runs/final-audit-nsl-bundle."
+  }
+}
