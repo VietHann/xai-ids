@@ -583,9 +583,18 @@ def xai_tables(root, out):
                             "sample_sd_across_model_seeds": float(values.std(ddof=1)),
                             "min_model_seed_mean": float(values.min()), "max_model_seed_mean": float(values.max()),
                         })
-    pd.DataFrame(e6_overall).to_csv(out / "e6-real-neighbor-overall.csv", index=False)
-    pd.DataFrame(e6_classes).to_csv(out / "e6-real-neighbor-by-class.csv", index=False)
-    return pd.DataFrame(e5_class_rows), pd.DataFrame(e6_overall)
+    overall = pd.DataFrame(e6_overall)
+    overall_order = sorted(overall.index, key=lambda i: (*e6_dataset_method_key(
+        overall.at[i, "dataset"], overall.at[i, "method"]), overall.at[i, "metric"]))
+    overall = overall.loc[overall_order].reset_index(drop=True)
+    classes = pd.DataFrame(e6_classes)
+    class_order = sorted(classes.index, key=lambda i: (*e6_dataset_method_key(
+        classes.at[i, "dataset"], classes.at[i, "method"]),
+        classes.at[i, "true_class"], classes.at[i, "metric"]))
+    classes = classes.loc[class_order].reset_index(drop=True)
+    overall.to_csv(out / "e6-real-neighbor-overall.csv", index=False)
+    classes.to_csv(out / "e6-real-neighbor-by-class.csv", index=False)
+    return pd.DataFrame(e5_class_rows), overall
 
 
 def e5_stage1_lime_tables(root, out):
@@ -1120,7 +1129,7 @@ def draw_e5(e5_classes, out):
 def draw_e6(e6_overall, out):
     plt, _ = plotting()
     rows = e6_overall[e6_overall.metric.isin(["mae", "constant_mae"])]
-    groups = list(rows[["dataset", "method"]].drop_duplicates().itertuples(index=False, name=None))
+    groups = ordered_dataset_method_pairs(rows)
     x = np.arange(len(groups))
     width = .34
     fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
@@ -1143,7 +1152,7 @@ def draw_e6(e6_overall, out):
 
     donor_rows = e6_overall[e6_overall.metric.isin(["donor_top_abs_change", "donor_random_abs_change"])]
     if not donor_rows.empty:
-        groups = list(donor_rows[["dataset", "method"]].drop_duplicates().itertuples(index=False, name=None))
+        groups = ordered_dataset_method_pairs(donor_rows)
         x = np.arange(len(groups))
         fig, ax = plt.subplots(figsize=(10, 5), layout="constrained")
         width = .34
@@ -1164,6 +1173,19 @@ def draw_e6(e6_overall, out):
         ax.set_title("E6 · donor-substitution stress test · mean ± SD across model seeds")
         fig.savefig(out / "e6-real-neighbor-donor-effect.png", dpi=170)
         plt.close(fig)
+
+
+def ordered_dataset_method_pairs(frame):
+    """Return plot groups in stable dataset/method order, independent of receipt row order."""
+    return sorted(set(frame[["dataset", "method"]].itertuples(index=False, name=None)),
+                  key=lambda pair: e6_dataset_method_key(*pair))
+
+
+def e6_dataset_method_key(dataset, method):
+    dataset_order = {"nsl-kdd": 0, "cicids-2017": 1, "simargl2021-public-LABEL": 2}
+    method_order = {"grouped": 0, "standard": 1}
+    return (dataset_order.get(dataset, len(dataset_order)), method_order.get(method, len(method_order)),
+            dataset, method)
 
 
 def draw_e6_stage1(overall, classes, out):

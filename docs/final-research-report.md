@@ -109,7 +109,7 @@ Follow-up trên năm capture dùng các model CICIDS Core Stage 1 đã lưu thay
 
 Dùng threshold E1 khóa, FNR mean ± SD là SMB **60,00% ± 54,77%** (10.000 flows), SSH **50,16% ± 0%** (3.989), capture SSH/FTP **0% ± 0%** (10.101), Slowloris **13,32% ± 1,30%** (29.095), UDP **0% ± 0%** (65.536). Benign FPR là **28,87% ± 14,78%** trên cùng 6.753 flow ở từng scenario; seed-level 45,06% (42–43) và 18,08% (44–46). Đây là transfer khám phá ngoài mẫu số E1/E6, không chứng nhận vận hành. Xem [báo cáo/protocol](genis-multicapture-transfer.md) và [JSON chứa per-seed model, bundle, score, join hashes](results/genis-e1-15-transfer-20261217.json).
 
-**Suite software hiện tại:** full suite trên image packet đạt **377 passed, 0 skipped, 4 warnings**, đã xác nhận trên cây dựa trên commit `b29cb08` sau cập nhật receipt/package. Đây là kiểm code, không phải metric nghiên cứu ([receipt](results/test-suite-20261218-iot23-packetization-preflight.md)); các số thấp hơn phía trên là mốc lịch sử.
+**Suite software hiện tại:** full suite trên image packet đạt **378 passed, 0 skipped, 4 warnings trong 43,99 giây** sau khi khóa thứ tự bảng/biểu đồ E6. Đây là kiểm code/report, không phải metric nghiên cứu ([receipt](results/test-suite-20261218-report-ordering.md)); các số thấp hơn phía trên là mốc lịch sử.
 
 ## GeNIS packetization sensitivity
 

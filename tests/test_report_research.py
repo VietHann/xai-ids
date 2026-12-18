@@ -69,6 +69,17 @@ def test_xai_report_exports_verified_e5_and_e6_tables(tmp_path):
     assert {row["dataset"] for row in read_csv(tmp_path / "e6-real-neighbor-overall.csv")} == {
         "nsl-kdd", "cicids-2017"
     }
+    exported_overall = read_csv(tmp_path / "e6-real-neighbor-overall.csv")
+    assert [(row["dataset"], row["method"], row["metric"]) for row in exported_overall] == sorted(
+        ((row["dataset"], row["method"], row["metric"]) for row in exported_overall),
+        key=lambda row: (*report_research.e6_dataset_method_key(row[0], row[1]), row[2]),
+    )
+    exported_classes = read_csv(tmp_path / "e6-real-neighbor-by-class.csv")
+    assert [(row["dataset"], row["method"], row["true_class"], row["metric"]) for row in exported_classes] == sorted(
+        ((row["dataset"], row["method"], row["true_class"], row["metric"])
+         for row in exported_classes),
+        key=lambda row: (*report_research.e6_dataset_method_key(row[0], row[1]), row[2], row[3]),
+    )
     assert len(read_csv(tmp_path / "e6-real-neighbor-by-class.csv")) > 30
     row = e6_overall[(e6_overall.dataset == "nsl-kdd") &
                      (e6_overall.method == "standard") & (e6_overall.metric == "mae")].iloc[0]
@@ -76,6 +87,18 @@ def test_xai_report_exports_verified_e5_and_e6_tables(tmp_path):
     row = e6_overall[(e6_overall.dataset == "cicids-2017") &
                      (e6_overall.method == "standard") & (e6_overall.metric == "constant_mae")].iloc[0]
     assert row.mean_across_model_seeds == pytest.approx(0.1320, abs=0.0001)
+
+
+def test_e6_plot_group_order_is_stable_for_unordered_rows():
+    import pandas as pd
+    frame = pd.DataFrame([
+        {"dataset": "nsl-kdd", "method": "standard"},
+        {"dataset": "cicids-2017", "method": "standard"},
+        {"dataset": "nsl-kdd", "method": "grouped"},
+    ])
+    assert report_research.ordered_dataset_method_pairs(frame) == [
+        ("nsl-kdd", "grouped"), ("nsl-kdd", "standard"), ("cicids-2017", "standard"),
+    ]
 
 
 def test_stage1_lime_receipts_reconcile_and_export_all_three_sources(tmp_path):
