@@ -119,3 +119,28 @@ và inventory thiếu benign hay một trong năm nhóm tấn công. Nó gắn n
 tên capture của nhà phát hành; đây là nhãn cấp capture, không phải adjudication
 packet-level. Sáu kiểm thử inventory dùng fixture để kiểm hành vi parser, không
 tạo hay báo kết quả nghiên cứu.
+
+## Nguồn dẫn xuất mới được thẩm định: IoT-PRISM release 1.3
+
+Ngày 18/12/2026, rà soát thêm IoT-PRISM release 1.3, DOI
+[10.5281/zenodo.24382005](https://doi.org/10.5281/zenodo.24382005), và bài mô tả
+phương pháp [arXiv:2612.10484](https://arxiv.org/abs/2612.10484). Zenodo API xác nhận
+release 1.3, giấy phép CC BY 4.0; README của release nói các điều khoản nguồn
+CIC vẫn áp dụng. README công bố `ciciomt2024_v13.zip` có 2.177.296 flow records,
+được dựng lại từ 19 capture Wi-Fi/MQTT, kèm labels suy ra bằng luật và split
+theo thời gian có gap. SHA-256 ghi trong manifest phát hành là
+`28709108a2fe463e982534207d1435b0ca2b227cc8d949c5ae0490f12aee0d23`; archive
+chưa được tải hoặc kiểm checksum trong workspace.
+
+Đây **không phải** holdout thay thế cho SIMARGL2021 hoặc CICIoMT2024 official
+test: bài mô tả IoT-PRISM cho biết phần CICIoMT2024 chỉ dùng các capture train
+có trong public mirror, không có official test PCAP hoặc Bluetooth captures.
+Labels là rule-derived chủ yếu theo sender identity, không adjudicate từng
+flow độc lập; bài báo cáo kiểm tra 782 mẫu bằng LLM reviewer, nên không coi đó
+là nhãn được chuyên gia độc lập xác nhận. Các record dùng schema 209 model
+features và extractor riêng, không tương thích trực tiếp với checkpoint
+CICIDS 15 feature hay SIMARGL. Bài hiện là preprint; README nói mã tạo dữ liệu
+sẽ phát hành kèm bài sau. Vì vậy ghi nguồn này vào danh sách đã thẩm định,
+nhưng chưa tải/chấm và không cộng vào E1/E6 hoặc báo cáo transfer. Cần một
+protocol feature bridge được định nghĩa trước và xác minh ngữ nghĩa nếu muốn
+dùng làm nghiên cứu bổ sung.
