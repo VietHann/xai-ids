@@ -338,12 +338,12 @@ python Framework/e6_real_neighbors.py --dataset nsl-kdd \
 
 ## SIMARGL2021 public-LABEL · Stage 1
 
-Đã bổ sung phép đo Stage 1 với đúng split E1 SIMARGL2021 public v1 (`LABEL`),
-không dùng sensor SIMARGL2022. Năm LightGBM seed được dựng lại trong process
-riêng; từng model chỉ được chấp nhận sau khi best iteration, threshold và
-validation/test metrics cùng class support khớp E1 receipt. Gate seed 42 chọn
-90 test anchor (30 mỗi true class). Fidelity chấm trên 24 vector validation
-thật; `PROTOCOL_MAP` là một categorical group.
+Lượt Stage 1 SIMARGL public `LABEL` dưới đây là kết quả lịch sử trên split
+trước grouped-vector; nó không phải split E1 hiện hành. Năm LightGBM seed được
+dựng lại trong process riêng. Kết quả đúng split E1 grouped-vector được báo
+riêng tại [E6 SIMARGL grouped-vector Stage 1](e6-simargl-grouped-vector-stage1.md)
+(LIME MAE 0,6402 ± 0,0262; baseline 0,07523 ± 0,00321). Cả hai phép đo dùng
+SIMARGL2021 public `LABEL`, không dùng sensor SIMARGL2022.
 
 LIME MAE trên neighbor thật là **0,4494 ± 0,1007**, so với MAE đối chứng tại
 anchor **0,0972 ± 0,0060**; lợi thế (đối chứng − LIME) **−0,3521 ± 0,1023**,

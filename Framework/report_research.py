@@ -914,6 +914,12 @@ def e6_stage1_tables(root, paths, out):
         if set(model_artifacts) != {str(seed) for seed in expected_seeds}:
             raise ValueError(f"Stage 1 E6 model seed receipts are incomplete: {dataset}")
         if dataset == E6_STAGE1_SIMARGL:
+            expected_e1_manifest = Path(root) / "e1-simargl2021-grouped-vector" / "manifest.json"
+            if (not expected_e1_manifest.is_file()
+                    or report.get("e1_manifest_sha256") != file_sha256(expected_e1_manifest)):
+                raise ValueError(
+                    "SIMARGL Stage 1 E6 receipt does not match the primary grouped-vector E1 manifest"
+                )
             input_hashes = report.get("prepared_input_sha256", {})
             receipt_hashes = report.get("e1_receipt_sha256", {})
             expected_simargl_sources = (E6_STAGE1_SIMARGL_SOURCES_V1 if schema_version == 1

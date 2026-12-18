@@ -172,3 +172,22 @@ def test_stage1_real_neighbor_source_hash_mismatch_fails_closed(tmp_path):
             "nsl-kdd": path,
             "cicids-2017": ROOT / "e6-stage1-real-neighbors-cicids.json",
         }, output)
+
+
+def test_stage1_simargl_grouped_receipt_matches_primary_e1_manifest(tmp_path):
+    overall, _ = report_research.e6_stage1_tables(ROOT, {
+        "simargl2021-public-LABEL": ROOT / "e6-stage1-simargl-grouped-vector" / "result.json",
+    }, tmp_path)
+    row = overall[(overall.dataset == "simargl2021-public-LABEL") &
+                  (overall.method == "stage1_lime_grouped") &
+                  (overall.metric == "mae")].iloc[0]
+    assert row.mean_across_model_seeds == pytest.approx(0.6401781661, abs=1e-10)
+
+
+def test_stage1_simargl_rejects_receipt_from_superseded_split(tmp_path):
+    output = tmp_path / "out"
+    output.mkdir()
+    with pytest.raises(ValueError, match="primary grouped-vector E1 manifest"):
+        report_research.e6_stage1_tables(ROOT, {
+            "simargl2021-public-LABEL": ROOT / "e6-stage1-real-neighbors-simargl-public.json",
+        }, output)

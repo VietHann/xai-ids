@@ -248,7 +248,7 @@ SOURCE_FILES = (
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)
-DEFAULT_AGGREGATE_DIR = Path(".local/runs/published-e6-simargl-grouped-20261218-v6")
+DEFAULT_AGGREGATE_DIR = Path(".local/runs/published-e6-simargl-grouped-20261218-v7")
 
 
 def sha256(data: bytes) -> str:

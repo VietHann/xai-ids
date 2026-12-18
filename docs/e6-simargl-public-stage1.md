@@ -6,12 +6,13 @@
 > [báo cáo grouped-vector Stage 1](e6-simargl-grouped-vector-stage1.md) với
 > receipt và refit ràng buộc theo E1 manifest.
 
-Phạm vi này mở rộng **chỉ phép đo Stage 1 LIME/TreeSHAP** sang đúng split E1
-đã chọn: archive SIMARGL2021 public v1, nhãn `LABEL`. Không thay nguồn bằng
-SIMARGL2022 `ALERT`, không dùng strict temporal split, không tạo Stage 2.
-Đã chạy xong 5 seed sau khi kiểm tra parity với E1. Kết quả là phép đo fidelity
-LIME trên neighbor validation thật, không phải đánh giá detection mới hoặc
-capture độc lập.
+Lượt lịch sử này dùng split SIMARGL2021 public v1 `LABEL` trước grouped-vector,
+không phải split E1 chính hiện hành. Không thay nguồn bằng SIMARGL2022 `ALERT`,
+không dùng strict temporal split, không tạo Stage 2. Năm seed được chạy sau khi
+kiểm tra parity với E1 của split cũ. Kết quả đo fidelity LIME trên neighbor
+validation thật, không phải đánh giá detection mới hoặc capture độc lập. Xem
+[báo cáo grouped-vector hiện hành](e6-simargl-grouped-vector-stage1.md) cho kết
+quả đúng manifest E1 chính.
 
 ## Dữ liệu và gate
 

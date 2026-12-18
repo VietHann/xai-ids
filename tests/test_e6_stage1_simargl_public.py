@@ -264,6 +264,9 @@ def test_report_ingests_simargl_e6_receipt_and_exports_seed_and_class_csv(tmp_pa
         }
     receipt_path = tmp_path / "simargl-e6.json"
     write_json(receipt_path, result)
+    manifest_dir = tmp_path / "e1-simargl2021-grouped-vector"
+    manifest_dir.mkdir()
+    (manifest_dir / "manifest.json").write_bytes(b"e1-manifest")
     output = tmp_path / "report"
     output.mkdir()
     overall, classes = report_research.e6_stage1_tables(
