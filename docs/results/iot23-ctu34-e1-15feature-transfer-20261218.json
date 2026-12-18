@@ -1,0 +1,685 @@
+{
+  "capture_id": "CTU-IoT-Malware-Capture-34-1",
+  "code_sha256": {
+    "genis_cfm_join.py": "01c8cf67b9f3f00fbb19e8e239f8f796382999d87e55659adae7920964714ab8",
+    "iot23_e1_checkpoint_transfer.py": "3f0e4cf5f4612dee3ab13e2edd4b9b4e2845edae406a95b33c43180e008a90e0",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  },
+  "dataset": "IoT-23 v1",
+  "elapsed_seconds": 25.812001034006244,
+  "limitations": [
+    "This selected capture is supplementary and does not change the three-source E1 denominator.",
+    "IoT-23 CTU-IoT-Malware-Capture-34-1 was selected after exploratory data preflight; it is not preregistered confirmatory evidence.",
+    "The PCAP-to-Zeek/CICFlowMeter mapping is interval-based and label-homogeneous, not a one-to-one publisher-flow reconstruction.",
+    "CICFlowMeter 4.0 feature implementations can differ from the CICIDS-2017 source extractor; extractor shift and domain shift remain confounded.",
+    "IoT-23 detail families with fewer than 30 mapped rows do not support family-level performance conclusions.",
+    "This transfer does not close independent capture/session holdout acceptance or packet-level E6 faithfulness."
+  ],
+  "mean_sd_across_seeds": {
+    "average_precision": {
+      "mean": 0.9418590334222492,
+      "sd_sample": 0.020819702012557367
+    },
+    "fnr": {
+      "mean": 0.007607726597325408,
+      "sd_sample": 0.00026580302852894966
+    },
+    "fpr": {
+      "mean": 0.9482479784366576,
+      "sd_sample": 0.0020439017369411434
+    },
+    "milliseconds_per_flow": {
+      "mean": 0.004850504944263792,
+      "sd_sample": 0.0008824099238607497
+    },
+    "precision": {
+      "mean": 0.8259709062589694,
+      "sd_sample": 0.0003064412518864436
+    },
+    "recall": {
+      "mean": 0.9923922734026747,
+      "sd_sample": 0.0002658030285289488
+    },
+    "roc_auc": {
+      "mean": 0.7759960429825018,
+      "sd_sample": 0.1136338219639902
+    }
+  },
+  "post_score_shift_diagnostic": {
+    "features": {
+      "Average Packet Size": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 6.0391856602395775,
+          "Malicious": 7.75605626556467
+        },
+        "psi_source_deciles": 3.3729070645545782,
+        "source_train_median": 0.02118503488600254,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.3406963348388672,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0004869734599464329
+      },
+      "Avg Bwd Segment Size": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 1.664373543855382,
+          "Malicious": 9.28026793931964
+        },
+        "psi_source_deciles": 3.1142207265874653,
+        "source_train_median": 0.006734093884006143,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.3997931182384491,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Bwd Packet Length Max": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 2.212227042399849,
+          "Malicious": 8.804754777399117
+        },
+        "psi_source_deciles": 3.959402052534709,
+        "source_train_median": 0.0026473295874893665,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.5,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Bwd Packet Length Mean": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 1.664373543855382,
+          "Malicious": 9.28026793931964
+        },
+        "psi_source_deciles": 3.1142207265874653,
+        "source_train_median": 0.006734093884006143,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.3997931182384491,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Destination Port": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 6.228297264369813,
+          "Malicious": 0.04142071292838512
+        },
+        "psi_source_deciles": 3.0878979125041623,
+        "source_train_median": 0.006759746931493282,
+        "source_train_q01": 0.0008087281603366137,
+        "source_train_q99": 0.9745021462440491,
+        "target_median": 0.10173189640045166,
+        "target_outside_source_q01_q99_share": 0.0004869734599464329
+      },
+      "Init_Win_bytes_backward": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 5.954063757173659,
+          "Malicious": 10.214360444188038
+        },
+        "psi_source_deciles": 6.005323022111581,
+        "source_train_median": 0.0034943160135298967,
+        "source_train_q01": -1.5259021893143654e-05,
+        "source_train_q99": 1.0,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Init_Win_bytes_forward": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 6.2932107709766125,
+          "Malicious": 6.287660571247504
+        },
+        "psi_source_deciles": 4.810931734768714,
+        "source_train_median": 0.013931486755609512,
+        "source_train_q01": -1.5259021893143654e-05,
+        "source_train_q99": 1.0,
+        "target_median": 0.4455634355545044,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Max Packet Length": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 5.250577056729567,
+          "Malicious": 8.816847015865445
+        },
+        "psi_source_deciles": 4.888949310635133,
+        "source_train_median": 0.006124093662947416,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.4083400368690491,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Packet Length Mean": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 6.093318437248627,
+          "Malicious": 7.755726991176308
+        },
+        "psi_source_deciles": 3.8695404910245,
+        "source_train_median": 0.020854401402175426,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.36412120133638415,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0004869734599464329
+      },
+      "Packet Length Std": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 2.9018783547100186,
+          "Malicious": 7.9212204960741825
+        },
+        "psi_source_deciles": 3.479053157832624,
+        "source_train_median": 0.010278360452502966,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.5702304214239122,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Packet Length Variance": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 2.9018783547100186,
+          "Malicious": 7.9212204960741825
+        },
+        "psi_source_deciles": 3.479053157832624,
+        "source_train_median": 0.00010558482244960032,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.3249784284830095,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Subflow Bwd Bytes": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 3.3826582316993985,
+          "Malicious": 10.489446516112716
+        },
+        "psi_source_deciles": 3.335912596340222,
+        "source_train_median": 1.4036093887170864e-07,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.00035340192815056263,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Subflow Fwd Bytes": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 4.063215492634003,
+          "Malicious": 7.949783938031543
+        },
+        "psi_source_deciles": 4.606958695484783,
+        "source_train_median": 4.2915311496471986e-05,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.005852908799424793,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Total Length of Bwd Packets": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 3.492250793179979,
+          "Malicious": 10.489446516112716
+        },
+        "psi_source_deciles": 3.408816590112031,
+        "source_train_median": 1.4036093887170864e-07,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.00035340192815056263,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0
+      },
+      "Total Length of Fwd Packets": {
+        "label_conditional_psi_source_deciles": {
+          "Benign": 4.68124166717751,
+          "Malicious": 7.559961681013049
+        },
+        "psi_source_deciles": 4.525155129179475,
+        "source_train_median": 4.2915311496471986e-05,
+        "source_train_q01": 0.0,
+        "source_train_q99": 0.005852908799424793,
+        "target_median": 0.0,
+        "target_outside_source_q01_q99_share": 0.0004869734599464329
+      }
+    },
+    "method": "Source-training decile bins with half-count smoothing; descriptive only.",
+    "ranking_by_all_target_psi": [
+      "Init_Win_bytes_backward",
+      "Max Packet Length",
+      "Init_Win_bytes_forward",
+      "Subflow Fwd Bytes",
+      "Total Length of Fwd Packets",
+      "Bwd Packet Length Max",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "Total Length of Bwd Packets",
+      "Average Packet Size",
+      "Subflow Bwd Bytes",
+      "Bwd Packet Length Mean",
+      "Avg Bwd Segment Size",
+      "Destination Port"
+    ]
+  },
+  "runs": [
+    {
+      "inference_seconds": 0.01854278999962844,
+      "milliseconds_per_flow": 0.004514923301589588,
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "seed": 42,
+      "source_validation": {
+        "false_negative": 1,
+        "false_positive": 846,
+        "fnr": 0.000129366106080207,
+        "fpr": 0.00996912634630341
+      },
+      "target": {
+        "alerts": 4043,
+        "average_precision": 0.9172860420016489,
+        "fn": 25,
+        "fnr": 0.007429420505200594,
+        "fp": 703,
+        "fpr": 0.9474393530997305,
+        "fpr_wilson_95_row_level": [
+          0.9289547107299446,
+          0.9613149198292098
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_detail_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 703,
+            "fpr": 0.9474393530997305,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 24,
+            "fnr": 0.007136485280999108,
+            "recall": 0.9928635147190009,
+            "support": 3363,
+            "true_positive": 3339
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 0,
+            "fnr": 0.0,
+            "recall": 1.0,
+            "support": 1,
+            "true_positive": 1
+          }
+        },
+        "precision": 0.8261192184021766,
+        "recall": 0.9925705794947994,
+        "roc_auc": 0.6832928152897875,
+        "threshold": 0.0017242140531065443,
+        "tn": 39,
+        "tp": 3340
+      },
+      "threshold": 0.0017242140531065443,
+      "threshold_sha256": "387561a0e291b9fe215fb1e242bd9f0d678319c425ed1292731d40c788065dce"
+    },
+    {
+      "inference_seconds": 0.022121806017821655,
+      "milliseconds_per_flow": 0.005386366208381216,
+      "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "seed": 43,
+      "source_validation": {
+        "false_negative": 2,
+        "false_positive": 847,
+        "fnr": 0.000258732212160414,
+        "fpr": 0.009980910183592186
+      },
+      "target": {
+        "alerts": 4046,
+        "average_precision": 0.9514043625188049,
+        "fn": 25,
+        "fnr": 0.007429420505200594,
+        "fp": 706,
+        "fpr": 0.9514824797843666,
+        "fpr_wilson_95_row_level": [
+          0.9335631149554287,
+          0.9647511206991397
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_detail_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 706,
+            "fpr": 0.9514824797843666,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 24,
+            "fnr": 0.007136485280999108,
+            "recall": 0.9928635147190009,
+            "support": 3363,
+            "true_positive": 3339
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 0,
+            "fnr": 0.0,
+            "recall": 1.0,
+            "support": 1,
+            "true_positive": 1
+          }
+        },
+        "precision": 0.8255066732575383,
+        "recall": 0.9925705794947994,
+        "roc_auc": 0.8067685825626894,
+        "threshold": 0.0011864844013057129,
+        "tn": 36,
+        "tp": 3340
+      },
+      "threshold": 0.0011864844013057129,
+      "threshold_sha256": "2614bf5f3f42fd09d3bb4839efad43adbaea17b29423f3650348b60c7748a926"
+    },
+    {
+      "inference_seconds": 0.015836859995033592,
+      "milliseconds_per_flow": 0.0038560652532343784,
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "seed": 44,
+      "source_validation": {
+        "false_negative": 1,
+        "false_positive": 848,
+        "fnr": 0.000129366106080207,
+        "fpr": 0.00999269402088096
+      },
+      "target": {
+        "alerts": 4042,
+        "average_precision": 0.921740905530651,
+        "fn": 27,
+        "fnr": 0.008023774145616641,
+        "fp": 704,
+        "fpr": 0.9487870619946092,
+        "fpr_wilson_95_row_level": [
+          0.9304878757189555,
+          0.9624632898720035
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_detail_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 704,
+            "fpr": 0.9487870619946092,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 26,
+            "fnr": 0.007731192387749034,
+            "recall": 0.992268807612251,
+            "support": 3363,
+            "true_positive": 3337
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 0,
+            "fnr": 0.0,
+            "recall": 1.0,
+            "support": 1,
+            "true_positive": 1
+          }
+        },
+        "precision": 0.8258287976249381,
+        "recall": 0.9919762258543834,
+        "roc_auc": 0.6356051473268104,
+        "threshold": 0.0018825626839917753,
+        "tn": 38,
+        "tp": 3338
+      },
+      "threshold": 0.0018825626839917753,
+      "threshold_sha256": "d5d05eabe9033acec456dc0302816124014e4732fff18f4aba32a930ed43e2f9"
+    },
+    {
+      "inference_seconds": 0.025000943016493693,
+      "milliseconds_per_flow": 0.006087397861332771,
+      "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "seed": 45,
+      "source_validation": {
+        "false_negative": 1,
+        "false_positive": 848,
+        "fnr": 0.000129366106080207,
+        "fpr": 0.00999269402088096
+      },
+      "target": {
+        "alerts": 4043,
+        "average_precision": 0.9565559593156475,
+        "fn": 25,
+        "fnr": 0.007429420505200594,
+        "fp": 703,
+        "fpr": 0.9474393530997305,
+        "fpr_wilson_95_row_level": [
+          0.9289547107299446,
+          0.9613149198292098
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_detail_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 703,
+            "fpr": 0.9474393530997305,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 24,
+            "fnr": 0.007136485280999108,
+            "recall": 0.9928635147190009,
+            "support": 3363,
+            "true_positive": 3339
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 0,
+            "fnr": 0.0,
+            "recall": 1.0,
+            "support": 1,
+            "true_positive": 1
+          }
+        },
+        "precision": 0.8261192184021766,
+        "recall": 0.9925705794947994,
+        "roc_auc": 0.9082464565068508,
+        "threshold": 0.0017993830970112104,
+        "tn": 39,
+        "tp": 3340
+      },
+      "threshold": 0.0017993830970112104,
+      "threshold_sha256": "ba6b5cf9b992ce6953fc2515d8726c1fb29dcef573ce16fe8a1f3906a5a5bf4a"
+    },
+    {
+      "inference_seconds": 0.01810272000147961,
+      "milliseconds_per_flow": 0.004407772096781011,
+      "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "seed": 46,
+      "source_validation": {
+        "false_negative": 1,
+        "false_positive": 848,
+        "fnr": 0.000129366106080207,
+        "fpr": 0.00999269402088096
+      },
+      "target": {
+        "alerts": 4041,
+        "average_precision": 0.9623078977444933,
+        "fn": 26,
+        "fnr": 0.007726597325408618,
+        "fp": 702,
+        "fpr": 0.9460916442048517,
+        "fpr_wilson_95_row_level": [
+          0.9274243753369444,
+          0.960163720190405
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_detail_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 702,
+            "fpr": 0.9460916442048517,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 25,
+            "fnr": 0.007433838834374071,
+            "recall": 0.9925661611656259,
+            "support": 3363,
+            "true_positive": 3338
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 0,
+            "fnr": 0.0,
+            "recall": 1.0,
+            "support": 1,
+            "true_positive": 1
+          }
+        },
+        "precision": 0.8262806236080178,
+        "recall": 0.9922734026745914,
+        "roc_auc": 0.846067213226371,
+        "threshold": 0.0013771249236897796,
+        "tn": 40,
+        "tp": 3339
+      },
+      "threshold": 0.0013771249236897796,
+      "threshold_sha256": "e3dc80552c639520719fcef21a608183dcb14ea12060f611c42eae3cdc5eb6d2"
+    }
+  ],
+  "runtime": {
+    "model_execution": "Frozen LightGBM CPU inference; no training on IoT-23.",
+    "platform": "Linux-6.18.58-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "schema_version": 1,
+  "scope": "Frozen 15-feature CICIDS-2017 E1 LightGBM seed 42-46; external transfer only, excluded from primary E1 denominator.",
+  "source": {
+    "dataset": "CICIDS-2017",
+    "e1_receipt_sha256": "569b7fc6d5819b2ac50837e9a02e842ef4aa111bcf154781a082facd4a2bc99c",
+    "features": [
+      "Packet Length Std",
+      "Total Length of Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Destination Port",
+      "Packet Length Variance",
+      "Bwd Packet Length Mean",
+      "Avg Bwd Segment Size",
+      "Bwd Packet Length Max",
+      "Init_Win_bytes_backward",
+      "Total Length of Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Init_Win_bytes_forward",
+      "Average Packet Size",
+      "Packet Length Mean",
+      "Max Packet Length"
+    ],
+    "fit_scope": "CICIDS training split only; validation is used for early stopping/threshold selection; IoT-23 labels are used post-score only.",
+    "model_family": "LightGBM binary Normal/Attack",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "source_model_sha256": {
+      "42": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "43": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "44": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "45": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "46": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58"
+    },
+    "source_threshold_sha256": {
+      "42": "387561a0e291b9fe215fb1e242bd9f0d678319c425ed1292731d40c788065dce",
+      "43": "2614bf5f3f42fd09d3bb4839efad43adbaea17b29423f3650348b60c7748a926",
+      "44": "d5d05eabe9033acec456dc0302816124014e4732fff18f4aba32a930ed43e2f9",
+      "45": "ba6b5cf9b992ce6953fc2515d8726c1fb29dcef573ce16fe8a1f3906a5a5bf4a",
+      "46": "e3dc80552c639520719fcef21a608183dcb14ea12060f611c42eae3cdc5eb6d2"
+    },
+    "source_transform_sha256": {
+      "42": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4",
+      "43": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4",
+      "44": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4",
+      "45": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4",
+      "46": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4"
+    },
+    "source_validation_replay": "Saved validation and test score arrays replayed bitwise; per-seed threshold and source FPR/FNR/counts match the primary E1 runs.json receipt.",
+    "threshold_policy": "Per-seed cutoff from the saved CICIDS validation threshold, frozen at FPR <= 1%; no target tuning.",
+    "training_array_hashes_match_e1": {
+      "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+      "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+      "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+      "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+      "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+      "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2"
+    }
+  },
+  "status": "completed_supplementary_external_stage1_transfer",
+  "target": {
+    "detail_support": {
+      "-": 742,
+      "C&C": 3363,
+      "DDoS": 1,
+      "PartOfAHorizontalPortScan": 1
+    },
+    "extractor": "CICFlowMeter 4.0",
+    "feature_mapping": {
+      "Average Packet Size": "Average Packet Size",
+      "Avg Bwd Segment Size": "Bwd Segment Size Avg",
+      "Bwd Packet Length Max": "Bwd Packet Length Max",
+      "Bwd Packet Length Mean": "Bwd Packet Length Mean",
+      "Destination Port": "Dst Port",
+      "Init_Win_bytes_backward": "Bwd Init Win Bytes",
+      "Init_Win_bytes_forward": "FWD Init Win Bytes",
+      "Max Packet Length": "Packet Length Max",
+      "Packet Length Mean": "Packet Length Mean",
+      "Packet Length Std": "Packet Length Std",
+      "Packet Length Variance": "Packet Length Variance",
+      "Subflow Bwd Bytes": "Subflow Bwd Bytes",
+      "Subflow Fwd Bytes": "Subflow Fwd Bytes",
+      "Total Length of Bwd Packets": "Total Length of Bwd Packet",
+      "Total Length of Fwd Packets": "Total Length of Fwd Packet"
+    },
+    "feature_transform": "Source CICIDS train-fitted MaxAbs scales reused; no target fitting.",
+    "join_receipt_sha256": "eaf2fb7bebaff92e9cee0569cb795195385ea5f35de2872d4238864805679f09",
+    "label_support": {
+      "Benign": 742,
+      "Malicious": 3365
+    },
+    "mapped_csv_sha256": "df9e289cbca7c59865fc76a0fe71006b25b5f35fe20836de285d8b1a0d011031",
+    "mapped_rows": 4107
+  }
+}

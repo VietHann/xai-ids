@@ -28,8 +28,12 @@ REPORT_FILES = (
     "results/iot23-ctu8-pcap-join-20261217.json",
     "results/iot23-ctu8-transfer-20261217.json",
     "results/iot23-ctu8-diagnostic-20261217.json",
+    "results/iot23-ctu8-e1-15feature-join-20261218.json",
+    "results/iot23-ctu8-e1-15feature-transfer-20261218.json",
     "results/iot23-ctu34-transfer-20261218.json",
     "results/iot23-ctu34-diagnostic-20261218.json",
+    "results/iot23-ctu34-e1-15feature-join-20261218.json",
+    "results/iot23-ctu34-e1-15feature-transfer-20261218.json",
     "genis-cicids-transfer.md",
     "genis-multicapture-transfer.md",
     "results/genis-e1-15-transfer-20261217.json",
@@ -128,6 +132,7 @@ REPORT_FILES = (
     "results/test-suite-20261218-final-audit.md",
     "results/test-suite-20261218-scenario-holdout.md",
     "results/test-suite-20261218-iot23-capture34.md",
+    "results/test-suite-20261218-iot23-capture8.md",
     "results/report-generator-audit-20261218.md",
     "e6-real-neighbors.md",
     "e6-simargl-public-stage1.md",
@@ -214,6 +219,9 @@ SOURCE_FILES = (
     "Dockerfile.local",
     "scripts/local.sh",
     "Framework/genis_cfm_join.py",
+    "Framework/iot23_e1_checkpoint_transfer.py",
+    "CICIDS-2017/cicids_preprocessing.py",
+    "scripts/audit_iot23_cfm_join.py",
     "Framework/e6_packetization.py",
     "scripts/map_genis_e1_15.py",
     "scripts/score_genis_e1_15_transfer.py",
@@ -226,6 +234,8 @@ SOURCE_FILES = (
     "scripts/audit_e6_genis_packetization_explanation_stability.py",
     "requirements-e6-packet.txt",
     "tests/test_genis_cfm_join.py",
+    "tests/test_iot23_cfm_join.py",
+    "tests/test_iot23_e1_checkpoint_transfer.py",
     "tests/test_e6_packetization.py",
     "tests/test_e6_genis_packetization_anchors.py",
     "scripts/audit_cyberflow_cfm_join.py",
@@ -319,7 +329,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-iot23-capture34.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-iot23-capture8.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)

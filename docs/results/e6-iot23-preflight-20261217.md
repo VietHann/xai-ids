@@ -118,6 +118,75 @@ attributions for every seed. These diagnose the frozen models' score behavior,
 not causal reasons or analyst value. See the
 [diagnostic receipt](iot23-ctu34-diagnostic-20261218.json).
 
+## Frozen 15-feature E1 checkpoint transfer follow-up
+
+The first Capture 34 transfer above trained five new models using only the
+seven features shared with CICIDS source columns; it did not score the saved
+15-feature Stage 1 bundles. I later retained `Dst Port` in a second label-join
+output and evaluated the saved CICIDS seed 42–46 bundles with the complete
+registered E1 feature set. The new output preserves all 4,107 prior mapped
+rows: every common field, label, detail label, and row order matches the earlier
+join; `Dst Port` is the only added column. The join procedure, support counts,
+publisher labels, and reused-UID exclusions are otherwise unchanged.
+
+The runner verifies each bundle's model, threshold, transform, and source score
+hashes; checks the six prepared train/validation/test array hashes against the
+primary CICIDS E1 receipt; replays saved validation and test scores bitwise; and
+confirms each seed's source FPR/FNR/counts and validation threshold match the
+primary `runs.json` entry. That E1 receipt did not store model-file hashes, so
+the verification binds these saved bundles through exact source-score replay
+and matching E1 metrics rather than a direct model hash from the original run.
+No target labels enter fitting, preprocessing, model choice, or threshold
+selection. Each stored threshold remains the one selected on CICIDS validation
+at FPR ≤ 1%.
+
+On the same 4,107 mapped rows (742 Benign, 3,365 Malicious), frozen 15-feature
+models achieved mean ± sample SD across five seeds:
+
+| Metric | Mean ± SD |
+|---|---:|
+| FPR | **94.82% ± 0.20 pp** (702–706 false alarms / 742 Benign) |
+| FNR | **0.76% ± 0.03 pp** (24–27 missed / 3,365 Malicious) |
+| Recall | **99.24% ± 0.03 pp** |
+| ROC-AUC | **0.7760 ± 0.1136** |
+| Average precision | **0.9419 ± 0.0208** |
+
+The high average precision is influenced by the 82% Malicious prevalence. The
+operating-point result is a severe false-alarm failure: 94.6–95.1% of benign
+flows are alerted even though source-validation FPR is 1.00% or less. Capture
+34 has 3,363 C&C rows but only one DDoS and one horizontal-port-scan row; every
+seed misses the single DDoS row and detects the single port-scan row, which is
+not enough for family-level conclusions. The seed-level results, model hashes,
+source replay evidence, and target support are in the
+[15-feature transfer receipt](iot23-ctu34-e1-15feature-transfer-20261218.json);
+the [expanded join receipt](iot23-ctu34-e1-15feature-join-20261218.json)
+binds the added port column to the original PCAP and Zeek inputs.
+
+Post-score PSI against CICIDS source training ranks `Init_Win_bytes_backward`
+(6.01), `Max Packet Length` (4.89), and `Init_Win_bytes_forward` (4.81) highest.
+These source-quantile-bin values describe distribution differences; they are
+not causal explanations, a threshold-selection method, or proof of why the
+false alarms occur. This transfer remains exploratory because Capture 34 was
+selected after preflight, CICFlowMeter 4.0 may differ from the CICIDS source
+extractor, and interval mapping is not one-to-one. It uses the E1 feature set
+but is not part of the three-source E1 denominator, does not validate Stage 2
+or live traffic, and does not close structural E6.
+
+### Capture 8-1 follow-up
+
+I repeated the same frozen-bundle procedure on the previously mapped Capture 8
+rows, retaining `Dst Port`. All five CICIDS seed bundles produced the same
+operating-point classification counts: **FPR 100%** (1,503/1,503 benign
+flows alerted), **FNR 0%** (0/995 malicious missed), and ROC-AUC **0.4385**.
+The per-seed score rankings are identical on this capture, so the reported
+across-seed SD is zero; this is not evidence of model stability across an
+independent population. Capture 8 contains only C&C attack rows, so it gives no
+family breadth. These results and the expanded join are recorded in the
+[Capture 8 transfer receipt](iot23-ctu8-e1-15feature-transfer-20261218.json)
+and [join receipt](iot23-ctu8-e1-15feature-join-20261218.json). As with
+Capture 34, this is a selected, post-preflight exploratory transfer using the
+same interval-mapping and extractor caveats; it does not change E1 acceptance.
+
 ## Post-score shift and TreeSHAP diagnostic
 
 All seven transfer features have high descriptive PSI against CICIDS source

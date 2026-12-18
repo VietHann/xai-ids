@@ -54,7 +54,8 @@ def test_audit_keeps_only_bounded_label_homogeneous_interval_matches(tmp_path):
 
     output_json = tmp_path / "audit.json"
     output_csv = tmp_path / "mapped.csv"
-    result = audit_capture(root, "fixture", output_json, output_csv)
+    result = audit_capture(root, "fixture", output_json, output_csv,
+                           include_destination_port=True)
 
     extraction = result["extraction"]
     assert extraction["cfm_rows"] == 3
@@ -69,3 +70,5 @@ def test_audit_keeps_only_bounded_label_homogeneous_interval_matches(tmp_path):
     assert len(mapped) == 1
     assert mapped[0]["label"] == "Benign"
     assert mapped[0]["zeek_uid_count"] == "2"
+    assert mapped[0]["Dst Port"] == "80"
+    assert extraction["e1_destination_port_included"] is True

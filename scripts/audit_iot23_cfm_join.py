@@ -85,7 +85,8 @@ def parse_cfm_start(value: str) -> float:
 
 def audit_capture(root: Path, source_id: str, out_json: Path, out_csv: Path,
                   extractor_jar: Path | None = None, native_library: Path | None = None,
-                  extractor_runtime: str | None = None) -> dict:
+                  extractor_runtime: str | None = None,
+                  include_destination_port: bool = False) -> dict:
     pcap = root / "capture.pcap"
     zeek_path = root / "conn.log.labeled"
     cfm_path = root / "cfm-output" / "capture.pcap_Flow.csv"
@@ -112,7 +113,9 @@ def audit_capture(root: Path, source_id: str, out_json: Path, out_csv: Path,
                     "Timestamp", "Flow Duration", "Label"}
         if not required.issubset(reader.fieldnames):
             raise ValueError(f"Unexpected CICFlowMeter schema: {reader.fieldnames}")
-        cfm_features = [name for name in reader.fieldnames if name not in CFM_FEATURE_EXCLUSIONS]
+        excluded = (CFM_FEATURE_EXCLUSIONS - {"Dst Port"}
+                    if include_destination_port else CFM_FEATURE_EXCLUSIONS)
+        cfm_features = [name for name in reader.fieldnames if name not in excluded]
         for row in reader:
             cfm_rows += 1
             cfm_labels[row["Label"]] += 1
@@ -206,6 +209,7 @@ def audit_capture(root: Path, source_id: str, out_json: Path, out_csv: Path,
             "mapped_detail_label_counts": dict(detail_counts),
             "overlapping_zeek_uid_count_histogram": dict(sorted(overlap_counts.items())),
             "cfm_feature_count": len(cfm_features),
+            "e1_destination_port_included": include_destination_port,
             "mapped_csv": {"path": str(out_csv), "bytes": out_csv.stat().st_size,
                            "sha256": sha256(out_csv)},
         },
@@ -213,7 +217,10 @@ def audit_capture(root: Path, source_id: str, out_json: Path, out_csv: Path,
             "This is an exploratory label-homogeneous interval alignment, not a one-to-one reproduction "
             "of Zeek connections. A CICFlowMeter record may aggregate up to three publisher Zeek rows; "
             "only rows whose overlapping source labels agree and whose Zeek UIDs are not reused are kept. "
-            "This auxiliary capture result cannot validate the project's existing CICIDS checkpoint or E1."
+            + ("The retained Destination Port enables a supplementary frozen 15-feature CICIDS checkpoint "
+               "transfer, but this remains exploratory and does not change the primary E1 denominator."
+               if include_destination_port else
+               "This auxiliary capture result cannot validate the project's existing CICIDS checkpoint or E1.")
         ),
         "code_sha256": {"audit_iot23_cfm_join.py": sha256(Path(__file__))},
     }
@@ -232,9 +239,12 @@ def main() -> None:
     parser.add_argument("--extractor-jar", type=Path)
     parser.add_argument("--native-library", type=Path)
     parser.add_argument("--extractor-runtime")
+    parser.add_argument("--include-destination-port", action="store_true",
+                        help="retain Dst Port for frozen CICIDS-2017 E1 feature mapping")
     args = parser.parse_args()
     report = audit_capture(args.root, args.capture_id, args.out_json, args.out_csv,
-                           args.extractor_jar, args.native_library, args.extractor_runtime)
+                           args.extractor_jar, args.native_library, args.extractor_runtime,
+                           args.include_destination_port)
     extraction = report["extraction"]
     print(json.dumps({
         "capture_id": args.capture_id,
