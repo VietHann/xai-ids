@@ -138,9 +138,13 @@ có trong public mirror, không có official test PCAP hoặc Bluetooth captures
 Labels là rule-derived chủ yếu theo sender identity, không adjudicate từng
 flow độc lập; bài báo cáo kiểm tra 782 mẫu bằng LLM reviewer, nên không coi đó
 là nhãn được chuyên gia độc lập xác nhận. Các record dùng schema 209 model
-features và extractor riêng, không tương thích trực tiếp với checkpoint
-CICIDS 15 feature hay SIMARGL. Bài hiện là preprint; README nói mã tạo dữ liệu
-sẽ phát hành kèm bài sau. Vì vậy ghi nguồn này vào danh sách đã thẩm định,
+features: một record là lát cắt 1 giây của bidirectional flow, còn một số
+feature lấy context 10–60 giây. Đây khác đơn vị tổng hợp của các dòng
+CICFlowMeter dùng khi huấn luyện checkpoint dự án; tên gần giống không chứng
+minh cùng hướng gói, cửa sổ, đơn vị hay sentinel. Vì vậy không có feature
+bridge đã xác minh để nạp checkpoint CICIDS 15 feature, và schema cũng khác
+SIMARGL. Bài hiện là preprint; README nói mã tạo dữ liệu sẽ phát hành kèm bài
+sau. Vì vậy ghi nguồn này vào danh sách đã thẩm định,
 nhưng chưa tải/chấm và không cộng vào E1/E6 hoặc báo cáo transfer. Cần một
 protocol feature bridge được định nghĩa trước và xác minh ngữ nghĩa nếu muốn
 dùng làm nghiên cứu bổ sung.
