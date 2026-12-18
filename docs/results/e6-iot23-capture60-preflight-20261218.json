@@ -1,0 +1,71 @@
+{
+  "counts": {
+    "ambiguous_tuple_time_candidates_excluded": 0,
+    "candidate_pool_attack": 51,
+    "candidate_pool_normal": 0,
+    "rows_binary_attack": 51,
+    "rows_binary_normal": 0,
+    "rows_duration_eligible": 51,
+    "rows_labeled": 3581028,
+    "rows_positive_bytes": 53,
+    "rows_tcp": 3580500,
+    "rows_total": 3581028
+  },
+  "dataset": "CTU-IoT-Malware-Capture-60-1",
+  "inputs": {
+    "labeled_zeek_log_bytes": 467559811,
+    "labeled_zeek_log_retained_local": false,
+    "labeled_zeek_log_sha256": "4e15902f6c39b1fad60605e667761b10c0c9866beb514aa6320b7baf108ea7c0",
+    "labeled_zeek_log_url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-IoT-Malware-Capture-60-1/2019-09-20-02-40-32-192.168.1.195-zeek-conn-log.labeled",
+    "official_capture_page": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-IoT-Malware-Capture-60-1/",
+    "pcap_downloaded": false,
+    "unlabeled_v2_conn_log_bytes": 399536175,
+    "unlabeled_v2_conn_log_schema_stop": "Header has no label or detailed-label fields; zero flow rows parsed.",
+    "unlabeled_v2_conn_log_sha256": "e5a4e604f8b0329cf9ede64d53907d7fe93a3f18884f0dba9c6abac71c529d5a"
+  },
+  "limitations": [
+    "This is one post-hoc supplementary Gafgyt capture; publisher labels are not independent project adjudications.",
+    "A large packet count does not imply payload-bearing TCP support; only 53 rows had positive Zeek byte counts.",
+    "This failed support preflight does not change SIMARGL2021 public v1 LABEL E1 results or any acceptance denominator."
+  ],
+  "no_feature_extraction_performed": true,
+  "no_model_scores_accessed": true,
+  "no_packet_extraction_performed": true,
+  "protocol": {
+    "path": "docs/e6-iot23-capture60-packetization-protocol-v2.md",
+    "protocol_v1_path": "docs/e6-iot23-capture60-packetization-protocol.md",
+    "protocol_v1_sha256": "19735393b70dd1931feda8e7f41f0a0e625529736edd40e8480b90259244fc50",
+    "schema_correction": "Protocol v1 selected the v2 conn.log, which lacks label columns. Header-only inspection stopped before row parsing; protocol v2 then locked the publisher-labeled root file before parsing any rows.",
+    "sha256": "d50f2368b80f3c42f3046b4de4a13e9e7fd3e3daf2840dcef8f6cbb97ea8abae"
+  },
+  "protocol_id": "e6-iot23-capture60-packetization-v2",
+  "reason": "Only 51 Attack candidates and zero Normal candidates meet the frozen TCP, positive-byte and duration criteria. Stop before packet extraction or model scoring; do not lower the 20-per-class requirement or combine another capture under this single-capture protocol.",
+  "runtime": {
+    "hardware": "CPU standard, 2 vCPU",
+    "provider": "Google Colab CLI",
+    "python": "3.13.18",
+    "repository_commit": "90497567809c314bc0f80fb7c8ae88213349bd08"
+  },
+  "schema_version": 1,
+  "selection_rule": {
+    "post_score_rule_changes": false,
+    "protocol": "TCP only; orig_bytes + resp_bytes > 0; duration in (0,120] seconds; coarse Benign maps Normal, Malicious maps Attack; first 100 SHA-256-ordered candidates per class; exclude overlapping widened same-tuple windows without backfill.",
+    "required_candidates_per_class": 20
+  },
+  "selector": {
+    "candidate_manifest_path_local_only": ".local/runs/e6-iot23-capture60-preflight-20261218/candidate-pool-v2.json",
+    "candidate_manifest_sha256": "942b73306cf0dcda83480ca96d3a6141a9b599895594db2e28a6cdfe67321208",
+    "path": "scripts/select_e6_iot23_packetization_candidates.py",
+    "sha256": "16408c42010ab782028f92f68ecf1b996d14d2d41a73d5959b33ecb7f44ff132",
+    "source_snapshot_path": "docs/source-snapshots/select_e6_iot23_packetization_candidates-pre-capture7-schema-fix.py",
+    "source_snapshot_sha256": "dec5330bebe90777bcddce38d7598d279f0f571cff9c11011edff34e5057f808"
+  },
+  "source_selection": {
+    "post_hoc_supplementary": true,
+    "publisher_reported_duration_hours": 23.99,
+    "publisher_reported_packets": 271150516,
+    "rule": "largest IoT-23 v2 malware capture by publisher-reported packet count",
+    "scenario": "Gafgyt"
+  },
+  "status": "preflight_failed_insufficient_candidate_support"
+}

@@ -42,9 +42,12 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert expected_suite_result in readme
         assert "working tree based on da71a14" in readme
         assert "included suite receipt" in readme
+        assert "focused package regression" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
         assert "do not replace the primary 105-run denominator" not in readme
         assert "one deterministic exact scikit-learn KNN result" in readme
+        assert "Capture 60 had 0 Normal/51 Attack" in readme
+        assert "classes were not mixed across captures" in readme
         assert "KNN strict scoring was stopped before completion and is excluded." not in readme
         assert "GeNIS PCAP transfer" in readme
         assert "report/genis-cicids-transfer.md" in bundle.namelist()
@@ -91,8 +94,13 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/e6-genis-packetization-sample-20261217.json" in bundle.namelist()
         assert "report/e6-iot23-capture48-packetization-protocol.md" in bundle.namelist()
         assert "report/e6-iot23-capture7-packetization-protocol.md" in bundle.namelist()
+        assert "report/e6-iot23-capture60-packetization-protocol.md" in bundle.namelist()
+        assert "report/e6-iot23-capture60-packetization-protocol-v2.md" in bundle.namelist()
         assert "report/results/e6-iot23-capture48-preflight-20261218.json" in bundle.namelist()
         assert "report/results/e6-iot23-capture7-preflight-20261218.json" in bundle.namelist()
+        assert "report/results/e6-iot23-capture60-preflight-20261218.json" in bundle.namelist()
+        assert "report/results/e6-iot23-capture60-preflight-20261218.md" in bundle.namelist()
+        assert "report/results/test-suite-20261218-capture60-package.md" in bundle.namelist()
         assert "source/Framework/e6_iot23_classic_pcap.py" in bundle.namelist()
         assert "report/e6-cyberflow-external-transfer.md" in bundle.namelist()
         assert "report/results/e6-cyberflow-cfm-join-20261217.json" in bundle.namelist()

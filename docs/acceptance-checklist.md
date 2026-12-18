@@ -2,7 +2,7 @@
 
 **Cập nhật E6 18/12/2026:** số liệu GeNIS packetization đã được sửa sau khi phát hiện Ethernet padding bị đếm như TCP payload. Không dùng claim `+3 byte` hoặc paired Jaccard 0,785 trong ghi chú lịch sử phía dưới. Hiện có 15/100 decision flips, không có byte/window deltas, paired Jaccard 0,769. [Báo cáo corrected và receipts](e6-genis-packetization-corrected.md).
 
-**Bổ sung tiền kiểm E6 IoT-23 v2 18/12/2026:** Capture 48 không có Normal flow nào qua bộ lọc TCP/có byte/duration≤120s; Capture 7 chỉ có 3 Normal và 19 Attack. Cả hai dừng trước packet extraction và model scoring theo protocol khóa trước. Xem [Capture 48](results/e6-iot23-capture48-preflight-20261218.md) và [Capture 7](results/e6-iot23-capture7-preflight-20261218.md); không tính vào mẫu số E1/E6.
+**Bổ sung tiền kiểm E6 IoT-23 v2 18/12/2026:** Capture 48 có 0 Normal; Capture 7 có 3 Normal/19 Attack; Capture 60 có 0 Normal/51 Attack sau bộ lọc TCP/có byte/duration≤120s. Cả ba dừng trước packet extraction và model scoring theo protocol khóa trước. Capture 60 v1 dừng ở header thiếu cột nhãn; v2 dùng file publisher đánh dấu labeled trước khi đọc flow rows. Xem [Capture 48](results/e6-iot23-capture48-preflight-20261218.md), [Capture 7](results/e6-iot23-capture7-preflight-20261218.md) và [Capture 60](results/e6-iot23-capture60-preflight-20261218.md); không tính vào mẫu số E1/E6.
 
 **Có thể demo học thuật ngay trên NSL-KDD, chưa đủ căn cứ nghiệm thu toàn
 bộ đề án hay triển khai như IDS thực tế.** Demo chứng minh một người khác có

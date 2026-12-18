@@ -2,7 +2,7 @@
 
 **Cập nhật E6 18/12/2026:** GeNIS packetization đã được rerun sau khi sửa lỗi coi Ethernet padding là TCP payload. Các claim `+3 byte` và paired TreeSHAP Jaccard 0,785 trong snapshot audit bên dưới là lỗi thời; kết quả hiện hành là không có byte/window delta, 15/100 decision flips, Jaccard 0,769. Xem [báo cáo và receipts corrected](e6-genis-packetization-corrected.md).
 
-**Bổ sung tiền kiểm E6 IoT-23 v2:** Capture 48 có 0 Normal ứng viên, Capture 7 có 3 Normal/19 Attack sau protocol lọc TCP, byte dương và duration≤120s. Cả hai dừng trước packet extraction/scoring; receipts giữ input/code hashes. Đây không đóng structural E6 vì chưa có sample packetization label-matched đủ support ([Capture 48](results/e6-iot23-capture48-preflight-20261218.md), [Capture 7](results/e6-iot23-capture7-preflight-20261218.md)).
+**Bổ sung tiền kiểm E6 IoT-23 v2:** Capture 48 có 0 Normal ứng viên; Capture 7 có 3 Normal/19 Attack; Capture 60 có 0 Normal/51 Attack sau protocol lọc TCP, byte dương và duration≤120s. Cả ba dừng trước packet extraction/scoring; receipts giữ source/code/protocol hashes. Capture 60 v1 dừng tại header của file không nhãn; v2 chuyển sang file publisher đánh dấu labeled trước khi đọc flow rows. Đây không đóng structural E6 vì chưa có sample packetization label-matched đủ support ([Capture 48](results/e6-iot23-capture48-preflight-20261218.md), [Capture 7](results/e6-iot23-capture7-preflight-20261218.md), [Capture 60](results/e6-iot23-capture60-preflight-20261218.md)).
 
 **Cập nhật: 18/12/2026, sau phép SIMARGL strict-forward KNN exact.** Đây là traceability audit theo prompt tiếp nhận gốc, không phải tuyên bố nghiệm thu toàn đề án. “Đã kiểm” chỉ áp dụng cho phạm vi và artifact được dẫn.
 
