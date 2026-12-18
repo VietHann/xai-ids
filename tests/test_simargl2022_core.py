@@ -62,7 +62,9 @@ def test_simargl2022_core_binary_support_treats_both_attack_classes_as_attack():
 
 
 def test_simargl2022_core_report_keeps_alert_source_and_sparse_holdout_separate():
-    report = json.loads((Path(__file__).resolve().parents[1] / "docs/results/simargl2022-core-alert-seed42.json").read_text())
+    results = Path(__file__).resolve().parents[1] / "docs/results"
+    report = json.loads((results / "simargl2022-core-alert-seed42.json").read_text())
+    e1 = json.loads((results / "e1-simargl2022-capture-day/simargl2022/lgbm/seed42.json").read_text())
 
     assert report["dataset"] == "SIMARGL2022 sensor v1"
     assert report["scope"] == "Stage 1 only; sensor ALERT; strict capture-day split"
@@ -72,6 +74,14 @@ def test_simargl2022_core_report_keeps_alert_source_and_sparse_holdout_separate(
     assert report["test_operating_point"]["fn"] == 0
     assert report["test_operating_point"]["fp"] == 951
     assert any("does not replace SIMARGL2021" in item for item in report["limitations"])
+    assert report["validation_threshold"]["threshold"] == e1["threshold"]["threshold"]
+    for actual, expected in ((report["validation_operating_point"], e1["validation"]),
+                             (report["test_operating_point"], e1["test"])):
+        for key in ("n_normal", "n_attack", "tn", "fp", "fn", "tp", "fpr", "fnr", "recall", "precision"):
+            assert actual[key] == expected[key]
+    assert report["test_auc"] == e1["test"]["roc_auc"]
+    assert report["test_average_precision"] == e1["test"]["average_precision"]
+    assert report["training"]["best_iteration"] == e1["training_info"]["best_iteration"]
 
 
 def test_simargl2022_core_portability_receipt_requires_exact_cli_parity():

@@ -38,6 +38,12 @@ ghi runtime, support, source identities, capture split, package versions và
 hash của source/model. Bản JSON aggregate là
 [evaluation](results/simargl2022-core-alert-seed42.json).
 
+Kết quả seed 42 khớp chính xác artifact E1 SIMARGL2022 đã có: threshold,
+confusion counts, FPR/FNR, precision, ROC-AUC, average precision và best
+iteration đều parity; regression test so sánh hai JSON trực tiếp. E1 cùng seed
+ghi thời gian fit khác vì nó được chạy trong môi trường/runtime khác; thời gian
+không dùng làm parity criterion.
+
 ## Inference và giải thích
 
 Smoke test dùng hai hàng raw feature CSV, không có nhãn: một hàng normal và
