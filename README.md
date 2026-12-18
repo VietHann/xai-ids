@@ -36,7 +36,16 @@ The exploratory [GeNIS PCAP transfers](docs/genis-cicids-transfer.md) score froz
 
 ---
 
-## 2. Quickstart: Running the NSL-KDD Pipeline (`Framework/`)
+## 2. Legacy NSL-KDD Training Example (`Framework/`)
+
+The steps in this section document the original single-stage preprocessing and
+training scripts. They are retained for historical reproduction and are not
+the current two-stage Core workflow. For the maintained, hash-bound train,
+package, resume, detect-and-explain path, follow the
+[NSL-KDD Core runbook](docs/core-nsl-reproduce.md) and the
+[Docker local runtime guide](docs/local-runtime.md). The legacy commands below
+expect a writable host Python environment and create intermediate files under
+`Framework/`; do not mix those outputs with the Core bundles.
 
 ### Step 1: Dataset Placement
 Ensure both `KDDTrain+.txt` and `KDDTest+.txt` are inside `Framework/`:

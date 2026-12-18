@@ -45,6 +45,7 @@ REPORT_FILES = (
     "results/test-suite-20261219-iot23-capture3.md",
     "results/test-suite-20261219-iot23-capture3-shap.md",
     "results/test-suite-20261219-core-cli-audit.md",
+    "results/test-suite-20261219-final-verification.md",
     "results/test-suite-20261219-iot23-det-label.md",
     "results/test-suite-20261218-capture60-package.md",
     "source-snapshots/select_e6_iot23_packetization_candidates-pre-capture7-schema-fix.py",
@@ -292,6 +293,7 @@ REPORT_FILES += (
       for model in ("ada", "knn", "mlp", "rf", "dnn", "lgbm", "svm")),
 )
 SOURCE_FILES = (
+    "README.md",
     ".dockerignore",
     "Dockerfile.local",
     "requirements-cicids-day-e1-lock.txt",
@@ -458,12 +460,12 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261219-core-cli-audit.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261219-final-verification.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
     suite_commit_match = re.search(
-        r"(?:Source base: `|based on commit `)([0-9a-f]+)", suite_receipt
+        r"(?:Source commit: `|Source base: `|based on commit `)([0-9a-f]+)", suite_receipt
     )
     if suite_match is None or suite_commit_match is None:
         raise ValueError("The latest full-suite receipt lacks a parseable result or commit line")
@@ -491,9 +493,9 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        f"{suite_result} on the working tree based on {suite_commit}; see the included suite receipt. "
+        f"{suite_result} on source commit {suite_commit}; see the included suite receipt. "
         "The NSL-KDD and CICIDS-2017 CPU CLIs were re-exercised from existing clean-room bundles: each mixed demo returned 2/4 alerts with 2 explanations, and each clear demo returned 0/2 alerts with Stage 2 skipped; see the two hash-bound receipts and included reproduction runbooks. "
-        "The focused package and CICIDS audit regression suite passed 9 tests; the IoT-23 selector suite passed 4 tests. "
+        "The full packet suite passed with the result and source commit recorded in the included latest suite receipt. "
         "Source/ includes the offline NSL/CICIDS Core CLIs, train-only CSV transforms, E1–E6 study orchestrator, TabNet epoch-resume implementation, CICIDS day-audit verifier, and receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
