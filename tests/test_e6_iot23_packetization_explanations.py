@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from scripts.explain_e6_iot23_packetization import _paired_metrics
+from scripts.explain_e6_iot23_packetization import _decision_diagnostics, _paired_metrics
 
 
 def test_identical_tree_shap_vectors_are_stable():
@@ -39,3 +39,31 @@ def test_paired_metrics_measure_direction_and_rank_changes():
 def test_paired_metrics_reject_invalid_vectors(original, variant):
     with pytest.raises(ValueError):
         _paired_metrics(original, variant)
+
+
+def test_decision_diagnostics_separate_flips_and_threshold_margins():
+    metrics = _paired_metrics(np.arange(1.0, 16.0), np.arange(1.0, 16.0))
+    rows = [
+        {"case_id": "n1", "binary_label": "Normal", "seed": 42,
+         "decision_changed": True, "original_alert": False, "variant_alert": True,
+         "minimum_probability_distance_to_threshold": 0.0002,
+         "original_additivity_error": 0.0, "variant_additivity_error": 0.0,
+         "paired_tree_shap_stability": metrics},
+        {"case_id": "n2", "binary_label": "Normal", "seed": 42,
+         "decision_changed": False, "original_alert": False, "variant_alert": False,
+         "minimum_probability_distance_to_threshold": 0.2,
+         "original_additivity_error": 0.0, "variant_additivity_error": 0.0,
+         "paired_tree_shap_stability": metrics},
+        {"case_id": "a1", "binary_label": "Attack", "seed": 42,
+         "decision_changed": True, "original_alert": True, "variant_alert": False,
+         "minimum_probability_distance_to_threshold": 0.0004,
+         "original_additivity_error": 0.0, "variant_additivity_error": 0.0,
+         "paired_tree_shap_stability": metrics},
+    ]
+
+    result = _decision_diagnostics(rows)
+
+    assert result["by_decision_change"]["decision_changed"]["paired_model_flow_explanations"] == 2
+    assert result["by_decision_change"]["decision_changed"]["median_minimum_probability_distance_to_threshold"] == pytest.approx(0.0003)
+    assert result["decision_transitions_by_label"]["Normal"]["Normal_to_Alert"] == 1
+    assert result["decision_transitions_by_label"]["Attack"]["Alert_to_Normal"] == 1

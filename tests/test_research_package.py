@@ -40,7 +40,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "408 passed, 0 skipped, 5 warnings" in expected_suite_result
+        assert "409 passed, 0 skipped, 5 warnings" in expected_suite_result
         assert expected_suite_result in readme
         assert f"working tree based on {expected_suite_commit}" in readme
         assert "included suite receipt" in readme
@@ -148,8 +148,14 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         ))
         assert "per_case" not in tree_shap
         assert tree_shap["mean_sd_across_five_model_seeds"]["mean_top5_jaccard"]["mean"] == pytest.approx(0.7969924812030075)
+        assert tree_shap["by_decision_change"]["decision_changed"]["maximum_minimum_probability_distance_to_threshold"] == pytest.approx(0.0006293916801034601)
+        assert tree_shap["decision_transitions_by_label"]["Attack"]["Alert_to_Normal"] == 9
+        assert tree_shap["decision_transitions_by_label"]["Attack"]["Normal_to_Alert"] == 2
+        assert tree_shap["decision_transitions_by_label"]["Normal"]["Alert_to_Normal"] == 8
+        assert tree_shap["decision_transitions_by_label"]["Normal"]["Normal_to_Alert"] == 5
         assert "38 label-window-matched pairs" in readme
         assert "Paired TreeSHAP top-5 Jaccard was 0.797 ± 0.027 SD" in readme
+        assert "all decision flips had a probability within 0.000629" in readme
         assert "source/scripts/explain_e6_iot23_packetization.py" in bundle.namelist()
         assert "source/tests/test_e6_iot23_packetization_explanations.py" in bundle.namelist()
         assert "report/results/test-suite-20261219-iot23-capture3.md" in bundle.namelist()

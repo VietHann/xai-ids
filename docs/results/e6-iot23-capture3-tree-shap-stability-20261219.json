@@ -1,5 +1,5 @@
 {
-  "artifact_scope": "sanitized aggregate only; case identifiers and per-flow attributions remain in ignored .local output",
+  "artifact_scope": "sanitized aggregate only; case identifiers, row scores, and per-flow attributions remain in ignored .local output",
   "by_binary_label": {
     "Attack": {
       "decision_flips": 11,
@@ -148,14 +148,56 @@
       }
     ]
   },
+  "by_decision_change": {
+    "decision_changed": {
+      "decision_flips": 24,
+      "flows": 13,
+      "max_absolute_additivity_error": 3.907985046680551e-14,
+      "maximum_minimum_probability_distance_to_threshold": 0.0006293916801034601,
+      "mean_normalized_l1_change": 0.20924387249576137,
+      "mean_signed_contribution_cosine": 0.985424174390229,
+      "mean_spearman_abs_rank": 0.9423130586439941,
+      "mean_top5_jaccard": 0.7777777777777777,
+      "median_minimum_probability_distance_to_threshold": 0.00022177437496171217,
+      "median_top5_jaccard": 0.6666666666666666,
+      "paired_model_flow_explanations": 24
+    },
+    "decision_unchanged": {
+      "decision_flips": 0,
+      "flows": 38,
+      "max_absolute_additivity_error": 4.474198789239381e-14,
+      "maximum_minimum_probability_distance_to_threshold": 0.7109178828799259,
+      "mean_normalized_l1_change": 0.16483582289571436,
+      "mean_signed_contribution_cosine": 0.9902855597331688,
+      "mean_spearman_abs_rank": 0.938052747287384,
+      "mean_top5_jaccard": 0.799770510613884,
+      "median_minimum_probability_distance_to_threshold": 0.0013193253218540361,
+      "median_top5_jaccard": 0.6666666666666666,
+      "paired_model_flow_explanations": 166
+    }
+  },
   "code_sha256": {
-    "paired_tree_shap_runner": "03a7f4f17d5a5eb532856b96e9f3cc5f381af9b76f22265cb8802d8479a2d3c2"
+    "paired_tree_shap_runner": "afb08bb4b33741b83f0c6c57492f1ecce711315fd1a1d8a0c0f173a962be1871"
   },
   "counts": {
     "flows": 38,
     "flows_with_decision_change": 13,
     "model_seeds": 5,
     "paired_explanations": 190
+  },
+  "decision_transitions_by_label": {
+    "Attack": {
+      "Alert_to_Alert": 59,
+      "Alert_to_Normal": 9,
+      "Normal_to_Alert": 2,
+      "Normal_to_Normal": 25
+    },
+    "Normal": {
+      "Alert_to_Alert": 55,
+      "Alert_to_Normal": 8,
+      "Normal_to_Alert": 5,
+      "Normal_to_Normal": 27
+    }
   },
   "feature_order": [
     "Packet Length Std",

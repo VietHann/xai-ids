@@ -133,6 +133,32 @@ def _mean_sd_across_seeds(seed_rows: list[dict]) -> dict:
     }
 
 
+def _decision_diagnostics(rows: list[dict]) -> dict:
+    groups = {}
+    for changed, name in ((False, "decision_unchanged"), (True, "decision_changed")):
+        selected = [r for r in rows if r["decision_changed"] is changed]
+        margins = [r["minimum_probability_distance_to_threshold"] for r in selected]
+        groups[name] = {
+            **_aggregate(selected),
+            "median_minimum_probability_distance_to_threshold": (
+                float(np.median(margins)) if margins else None
+            ),
+            "maximum_minimum_probability_distance_to_threshold": (
+                float(np.max(margins)) if margins else None
+            ),
+        }
+    transitions = {}
+    for label in ("Normal", "Attack"):
+        selected = [r for r in rows if r["binary_label"] == label]
+        transitions[label] = {
+            "Normal_to_Normal": sum(not r["original_alert"] and not r["variant_alert"] for r in selected),
+            "Normal_to_Alert": sum(not r["original_alert"] and r["variant_alert"] for r in selected),
+            "Alert_to_Normal": sum(r["original_alert"] and not r["variant_alert"] for r in selected),
+            "Alert_to_Alert": sum(r["original_alert"] and r["variant_alert"] for r in selected),
+        }
+    return {"by_decision_change": groups, "decision_transitions_by_label": transitions}
+
+
 def explain_receipt(*, score_receipt: Path, source_transform: Path) -> dict:
     score_receipt, source_transform = Path(score_receipt), Path(source_transform)
     score = json.loads(score_receipt.read_text(encoding="utf-8"))
@@ -209,6 +235,15 @@ def explain_receipt(*, score_receipt: Path, source_transform: Path) -> dict:
                 "binary_label": case["binary_label"],
                 "publisher_label": case["publisher_label"],
                 "seed": seed,
+                "threshold_locked_from_cicids_validation": float(source["threshold"]),
+                "original_probability": pred_o,
+                "variant_probability": pred_v,
+                "minimum_probability_distance_to_threshold": float(min(
+                    abs(pred_o - float(source["threshold"])),
+                    abs(pred_v - float(source["threshold"])),
+                )),
+                "original_alert": bool(existing["original_alert"]),
+                "variant_alert": bool(existing["variant_alert"]),
                 "decision_changed": existing["decision_changed"],
                 "original_additivity_error": float(err_o),
                 "variant_additivity_error": float(err_v),
@@ -249,6 +284,7 @@ def explain_receipt(*, score_receipt: Path, source_transform: Path) -> dict:
         "counts": {"flows": 38, "model_seeds": 5, "paired_explanations": len(paired),
                    "flows_with_decision_change": len({r["case_id"] for r in paired if r["decision_changed"]})},
         "overall": _aggregate(paired),
+        **_decision_diagnostics(paired),
         "mean_sd_across_five_model_seeds": _mean_sd_across_seeds(seed_means),
         "per_seed_means": seed_means,
         "by_binary_label": by_label,
@@ -281,6 +317,7 @@ def main() -> None:
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"status": result["status"], "counts": result["counts"],
                       "overall": result["overall"],
+                      **_decision_diagnostics([r for case in result["per_case"] for r in case["per_seed"]]),
                       "mean_sd_across_five_model_seeds": result["mean_sd_across_five_model_seeds"],
                       "by_binary_label_mean_sd_across_five_model_seeds": result["by_binary_label_mean_sd_across_five_model_seeds"]}, indent=2))
 
