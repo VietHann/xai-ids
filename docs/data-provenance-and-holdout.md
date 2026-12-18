@@ -91,13 +91,18 @@ CICFlowMeter 4.0, khóa 15 feature/transform/threshold từ CICIDS E1, và chỉ
 chấm các capture trong partition test. Kết quả này sẽ là phép transfer
 ngoài mẫu số E1, không thay SIMARGL2021.
 
-Trạng thái tiền kiểm 17/12/2026: trang download chính thức
-[`cicresearch.ca/IOTDataset/CICIoMT2024`](https://cicresearch.ca/IOTDataset/CICIoMT2024/)
-hiển thị form đăng ký, nhưng hiện báo lỗi server. Một mirror công khai được
+Trạng thái tiền kiểm 18/12/2026: trang UNB xác nhận partition PCAP `train`/`test`
+và liên kết tới form tải chính thức
+[`cicresearch.ca/IOTDataset/CICIoMT2024`](https://cicresearch.ca/IOTDataset/CICIoMT2024/).
+Kiểm tra lại form trả HTTP 200 nhưng nội dung hiển thị “Server error. Please
+try again later.”; file HTML nhận được 10.535 byte (SHA-256
+`6df6a49b408a057ac2e43fcb76d8745e92ce40ab7500d66d5fcbf6d95c35a67e`).
+Workspace hiện không có `.local/data/ciciomt2024/`. Một mirror công khai được
 tìm thấy chỉ có capture train và nghiên cứu độc lập ghi nhận các gói có thể
-bị cắt về 128 byte; mirror đó không đáp ứng yêu cầu raw-data provenance nên
-không được dùng. Cần archive test PCAP trực tiếp từ nguồn chính thức, kèm
-file list, sizes và SHA-256, trước khi chạy transfer. Dữ liệu chỉ được giữ
+bị cắt về 128 byte; mirror đó không đáp ứng yêu cầu lấy đúng test partition
+và xác minh raw-data provenance nên không được dùng. Vì vậy chưa chạy feature
+extraction hay scoring. Cần archive test PCAP trực tiếp từ nguồn chính thức,
+kèm file list, sizes và SHA-256, trước khi chạy transfer. Dữ liệu chỉ được giữ
 trong `.local/data/ciciomt2024/`, không đưa vào Git hoặc ZIP bàn giao.
 
 Khi archive đã có, preflight hash-only (không trích feature hoặc score model)
