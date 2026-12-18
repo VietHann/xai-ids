@@ -48,7 +48,7 @@ sensor hay checkpoint. Repo Git bàn giao cũng không chứa các artifact đó
 
 | Mục | Hiện trạng và điều kiện đóng |
 |---|---|
-| P0 | **Rerun hiện tại hoàn tất; artifact lịch sử chưa xác minh.** [Báo cáo P0 đa lớp](p0-current-rerun.md) ghi 105/105 receipt-verified runs, 7 model × 5 seed × 3 bộ, cùng summary/per-class CSV và provenance hash. [Audit nhánh gốc và notebook](p0-evidence-audit.md) ghi rõ log lịch sử thiếu và vấn đề notebook; không thay bảng lịch sử bằng số rerun. Rerun dùng prepared random splits và không chứng minh capture holdout. |
+| P0 | **Rerun hiện tại hoàn tất; artifact lịch sử chưa xác minh.** [Báo cáo P0 đa lớp](p0-current-rerun.md) ghi 70/70 run NSL/CICIDS được giữ và 35/35 SIMARGL grouped-vector run mới có receipt/hash; SIMARGL P0 cũ bị thay khỏi kết luận sau audit chọn mẫu theo nhãn archive-wide. [Audit nhánh gốc và notebook](p0-evidence-audit.md) ghi rõ log lịch sử thiếu và vấn đề notebook; không thay bảng lịch sử bằng số rerun. Rerun dùng prepared random splits và không chứng minh capture holdout. |
 | P1 | **Code đã kiểm trong Core.** Runner dùng metadata, FPR/FNR và val riêng. Kiểm hồi quy với baseline P0 lịch sử phụ thuộc log gốc. |
 | P2 | **Có bằng chứng.** Wrapper TabNet, attack-only, fallback theo lớp, E2 40 lượt. Capped oversampling NSL nay tra ID từ tên R2L/U2R; test đổi thứ tự lớp xác nhận cap vẫn gắn đúng lớp. SHAP CLI và plot mặc định chọn lớp tấn công đầu tiên theo metadata; class index được kiểm tra phạm vi. Cần ghi lựa chọn siêu tham số từ validation và hạn chế one-hot phân số ở dữ liệu nội suy. |
 | P3 | **Có bằng chứng.** Tách train theo tiến trình, cổng và kết hợp có test. CLI Core NSL/CICIDS sinh JSON/HTML, đã kiểm bundle di chuyển. |

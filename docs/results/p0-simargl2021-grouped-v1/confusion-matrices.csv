@@ -1,0 +1,631 @@
+dataset,model,seed,split,actual_class,predicted_class,count
+simargl2021,ada,42,validation,Normal,Normal,114790
+simargl2021,ada,42,validation,Normal,Denial of Service,309
+simargl2021,ada,42,validation,Normal,Port Scanning,0
+simargl2021,ada,42,validation,Denial of Service,Normal,2937
+simargl2021,ada,42,validation,Denial of Service,Denial of Service,8829
+simargl2021,ada,42,validation,Denial of Service,Port Scanning,0
+simargl2021,ada,42,validation,Port Scanning,Normal,38
+simargl2021,ada,42,validation,Port Scanning,Denial of Service,82
+simargl2021,ada,42,validation,Port Scanning,Port Scanning,0
+simargl2021,ada,42,test,Normal,Normal,344181
+simargl2021,ada,42,test,Normal,Denial of Service,921
+simargl2021,ada,42,test,Normal,Port Scanning,0
+simargl2021,ada,42,test,Denial of Service,Normal,8824
+simargl2021,ada,42,test,Denial of Service,Denial of Service,26618
+simargl2021,ada,42,test,Denial of Service,Port Scanning,0
+simargl2021,ada,42,test,Port Scanning,Normal,164
+simargl2021,ada,42,test,Port Scanning,Denial of Service,251
+simargl2021,ada,42,test,Port Scanning,Port Scanning,0
+simargl2021,ada,43,validation,Normal,Normal,114790
+simargl2021,ada,43,validation,Normal,Denial of Service,309
+simargl2021,ada,43,validation,Normal,Port Scanning,0
+simargl2021,ada,43,validation,Denial of Service,Normal,2937
+simargl2021,ada,43,validation,Denial of Service,Denial of Service,8829
+simargl2021,ada,43,validation,Denial of Service,Port Scanning,0
+simargl2021,ada,43,validation,Port Scanning,Normal,38
+simargl2021,ada,43,validation,Port Scanning,Denial of Service,82
+simargl2021,ada,43,validation,Port Scanning,Port Scanning,0
+simargl2021,ada,43,test,Normal,Normal,344181
+simargl2021,ada,43,test,Normal,Denial of Service,921
+simargl2021,ada,43,test,Normal,Port Scanning,0
+simargl2021,ada,43,test,Denial of Service,Normal,8824
+simargl2021,ada,43,test,Denial of Service,Denial of Service,26618
+simargl2021,ada,43,test,Denial of Service,Port Scanning,0
+simargl2021,ada,43,test,Port Scanning,Normal,164
+simargl2021,ada,43,test,Port Scanning,Denial of Service,251
+simargl2021,ada,43,test,Port Scanning,Port Scanning,0
+simargl2021,ada,44,validation,Normal,Normal,114790
+simargl2021,ada,44,validation,Normal,Denial of Service,309
+simargl2021,ada,44,validation,Normal,Port Scanning,0
+simargl2021,ada,44,validation,Denial of Service,Normal,2937
+simargl2021,ada,44,validation,Denial of Service,Denial of Service,8829
+simargl2021,ada,44,validation,Denial of Service,Port Scanning,0
+simargl2021,ada,44,validation,Port Scanning,Normal,38
+simargl2021,ada,44,validation,Port Scanning,Denial of Service,82
+simargl2021,ada,44,validation,Port Scanning,Port Scanning,0
+simargl2021,ada,44,test,Normal,Normal,344181
+simargl2021,ada,44,test,Normal,Denial of Service,921
+simargl2021,ada,44,test,Normal,Port Scanning,0
+simargl2021,ada,44,test,Denial of Service,Normal,8824
+simargl2021,ada,44,test,Denial of Service,Denial of Service,26618
+simargl2021,ada,44,test,Denial of Service,Port Scanning,0
+simargl2021,ada,44,test,Port Scanning,Normal,164
+simargl2021,ada,44,test,Port Scanning,Denial of Service,251
+simargl2021,ada,44,test,Port Scanning,Port Scanning,0
+simargl2021,ada,45,validation,Normal,Normal,114790
+simargl2021,ada,45,validation,Normal,Denial of Service,309
+simargl2021,ada,45,validation,Normal,Port Scanning,0
+simargl2021,ada,45,validation,Denial of Service,Normal,2937
+simargl2021,ada,45,validation,Denial of Service,Denial of Service,8829
+simargl2021,ada,45,validation,Denial of Service,Port Scanning,0
+simargl2021,ada,45,validation,Port Scanning,Normal,38
+simargl2021,ada,45,validation,Port Scanning,Denial of Service,82
+simargl2021,ada,45,validation,Port Scanning,Port Scanning,0
+simargl2021,ada,45,test,Normal,Normal,344181
+simargl2021,ada,45,test,Normal,Denial of Service,921
+simargl2021,ada,45,test,Normal,Port Scanning,0
+simargl2021,ada,45,test,Denial of Service,Normal,8824
+simargl2021,ada,45,test,Denial of Service,Denial of Service,26618
+simargl2021,ada,45,test,Denial of Service,Port Scanning,0
+simargl2021,ada,45,test,Port Scanning,Normal,164
+simargl2021,ada,45,test,Port Scanning,Denial of Service,251
+simargl2021,ada,45,test,Port Scanning,Port Scanning,0
+simargl2021,ada,46,validation,Normal,Normal,114790
+simargl2021,ada,46,validation,Normal,Denial of Service,309
+simargl2021,ada,46,validation,Normal,Port Scanning,0
+simargl2021,ada,46,validation,Denial of Service,Normal,2937
+simargl2021,ada,46,validation,Denial of Service,Denial of Service,8829
+simargl2021,ada,46,validation,Denial of Service,Port Scanning,0
+simargl2021,ada,46,validation,Port Scanning,Normal,38
+simargl2021,ada,46,validation,Port Scanning,Denial of Service,82
+simargl2021,ada,46,validation,Port Scanning,Port Scanning,0
+simargl2021,ada,46,test,Normal,Normal,344181
+simargl2021,ada,46,test,Normal,Denial of Service,921
+simargl2021,ada,46,test,Normal,Port Scanning,0
+simargl2021,ada,46,test,Denial of Service,Normal,8824
+simargl2021,ada,46,test,Denial of Service,Denial of Service,26618
+simargl2021,ada,46,test,Denial of Service,Port Scanning,0
+simargl2021,ada,46,test,Port Scanning,Normal,164
+simargl2021,ada,46,test,Port Scanning,Denial of Service,251
+simargl2021,ada,46,test,Port Scanning,Port Scanning,0
+simargl2021,dnn,42,validation,Normal,Normal,105065
+simargl2021,dnn,42,validation,Normal,Denial of Service,2513
+simargl2021,dnn,42,validation,Normal,Port Scanning,7521
+simargl2021,dnn,42,validation,Denial of Service,Normal,10
+simargl2021,dnn,42,validation,Denial of Service,Denial of Service,11261
+simargl2021,dnn,42,validation,Denial of Service,Port Scanning,495
+simargl2021,dnn,42,validation,Port Scanning,Normal,1
+simargl2021,dnn,42,validation,Port Scanning,Denial of Service,2
+simargl2021,dnn,42,validation,Port Scanning,Port Scanning,117
+simargl2021,dnn,42,test,Normal,Normal,314105
+simargl2021,dnn,42,test,Normal,Denial of Service,7885
+simargl2021,dnn,42,test,Normal,Port Scanning,23112
+simargl2021,dnn,42,test,Denial of Service,Normal,23
+simargl2021,dnn,42,test,Denial of Service,Denial of Service,33917
+simargl2021,dnn,42,test,Denial of Service,Port Scanning,1502
+simargl2021,dnn,42,test,Port Scanning,Normal,7
+simargl2021,dnn,42,test,Port Scanning,Denial of Service,4
+simargl2021,dnn,42,test,Port Scanning,Port Scanning,404
+simargl2021,dnn,43,validation,Normal,Normal,102425
+simargl2021,dnn,43,validation,Normal,Denial of Service,5118
+simargl2021,dnn,43,validation,Normal,Port Scanning,7556
+simargl2021,dnn,43,validation,Denial of Service,Normal,10
+simargl2021,dnn,43,validation,Denial of Service,Denial of Service,11218
+simargl2021,dnn,43,validation,Denial of Service,Port Scanning,538
+simargl2021,dnn,43,validation,Port Scanning,Normal,7
+simargl2021,dnn,43,validation,Port Scanning,Denial of Service,3
+simargl2021,dnn,43,validation,Port Scanning,Port Scanning,110
+simargl2021,dnn,43,test,Normal,Normal,306078
+simargl2021,dnn,43,test,Normal,Denial of Service,16212
+simargl2021,dnn,43,test,Normal,Port Scanning,22812
+simargl2021,dnn,43,test,Denial of Service,Normal,22
+simargl2021,dnn,43,test,Denial of Service,Denial of Service,33792
+simargl2021,dnn,43,test,Denial of Service,Port Scanning,1628
+simargl2021,dnn,43,test,Port Scanning,Normal,22
+simargl2021,dnn,43,test,Port Scanning,Denial of Service,7
+simargl2021,dnn,43,test,Port Scanning,Port Scanning,386
+simargl2021,dnn,44,validation,Normal,Normal,107987
+simargl2021,dnn,44,validation,Normal,Denial of Service,2251
+simargl2021,dnn,44,validation,Normal,Port Scanning,4861
+simargl2021,dnn,44,validation,Denial of Service,Normal,8
+simargl2021,dnn,44,validation,Denial of Service,Denial of Service,11467
+simargl2021,dnn,44,validation,Denial of Service,Port Scanning,291
+simargl2021,dnn,44,validation,Port Scanning,Normal,3
+simargl2021,dnn,44,validation,Port Scanning,Denial of Service,3
+simargl2021,dnn,44,validation,Port Scanning,Port Scanning,114
+simargl2021,dnn,44,test,Normal,Normal,323523
+simargl2021,dnn,44,test,Normal,Denial of Service,7161
+simargl2021,dnn,44,test,Normal,Port Scanning,14418
+simargl2021,dnn,44,test,Denial of Service,Normal,19
+simargl2021,dnn,44,test,Denial of Service,Denial of Service,34570
+simargl2021,dnn,44,test,Denial of Service,Port Scanning,853
+simargl2021,dnn,44,test,Port Scanning,Normal,14
+simargl2021,dnn,44,test,Port Scanning,Denial of Service,4
+simargl2021,dnn,44,test,Port Scanning,Port Scanning,397
+simargl2021,dnn,45,validation,Normal,Normal,105695
+simargl2021,dnn,45,validation,Normal,Denial of Service,2015
+simargl2021,dnn,45,validation,Normal,Port Scanning,7389
+simargl2021,dnn,45,validation,Denial of Service,Normal,7
+simargl2021,dnn,45,validation,Denial of Service,Denial of Service,11222
+simargl2021,dnn,45,validation,Denial of Service,Port Scanning,537
+simargl2021,dnn,45,validation,Port Scanning,Normal,1
+simargl2021,dnn,45,validation,Port Scanning,Denial of Service,2
+simargl2021,dnn,45,validation,Port Scanning,Port Scanning,117
+simargl2021,dnn,45,test,Normal,Normal,316258
+simargl2021,dnn,45,test,Normal,Denial of Service,6312
+simargl2021,dnn,45,test,Normal,Port Scanning,22532
+simargl2021,dnn,45,test,Denial of Service,Normal,18
+simargl2021,dnn,45,test,Denial of Service,Denial of Service,33808
+simargl2021,dnn,45,test,Denial of Service,Port Scanning,1616
+simargl2021,dnn,45,test,Port Scanning,Normal,9
+simargl2021,dnn,45,test,Port Scanning,Denial of Service,4
+simargl2021,dnn,45,test,Port Scanning,Port Scanning,402
+simargl2021,dnn,46,validation,Normal,Normal,105864
+simargl2021,dnn,46,validation,Normal,Denial of Service,2215
+simargl2021,dnn,46,validation,Normal,Port Scanning,7020
+simargl2021,dnn,46,validation,Denial of Service,Normal,8
+simargl2021,dnn,46,validation,Denial of Service,Denial of Service,11347
+simargl2021,dnn,46,validation,Denial of Service,Port Scanning,411
+simargl2021,dnn,46,validation,Port Scanning,Normal,1
+simargl2021,dnn,46,validation,Port Scanning,Denial of Service,3
+simargl2021,dnn,46,validation,Port Scanning,Port Scanning,116
+simargl2021,dnn,46,test,Normal,Normal,316791
+simargl2021,dnn,46,test,Normal,Denial of Service,6987
+simargl2021,dnn,46,test,Normal,Port Scanning,21324
+simargl2021,dnn,46,test,Denial of Service,Normal,12
+simargl2021,dnn,46,test,Denial of Service,Denial of Service,34266
+simargl2021,dnn,46,test,Denial of Service,Port Scanning,1164
+simargl2021,dnn,46,test,Port Scanning,Normal,11
+simargl2021,dnn,46,test,Port Scanning,Denial of Service,4
+simargl2021,dnn,46,test,Port Scanning,Port Scanning,400
+simargl2021,knn,42,validation,Normal,Normal,114760
+simargl2021,knn,42,validation,Normal,Denial of Service,329
+simargl2021,knn,42,validation,Normal,Port Scanning,10
+simargl2021,knn,42,validation,Denial of Service,Normal,53
+simargl2021,knn,42,validation,Denial of Service,Denial of Service,11708
+simargl2021,knn,42,validation,Denial of Service,Port Scanning,5
+simargl2021,knn,42,validation,Port Scanning,Normal,24
+simargl2021,knn,42,validation,Port Scanning,Denial of Service,20
+simargl2021,knn,42,validation,Port Scanning,Port Scanning,76
+simargl2021,knn,42,test,Normal,Normal,344140
+simargl2021,knn,42,test,Normal,Denial of Service,928
+simargl2021,knn,42,test,Normal,Port Scanning,34
+simargl2021,knn,42,test,Denial of Service,Normal,177
+simargl2021,knn,42,test,Denial of Service,Denial of Service,35253
+simargl2021,knn,42,test,Denial of Service,Port Scanning,12
+simargl2021,knn,42,test,Port Scanning,Normal,99
+simargl2021,knn,42,test,Port Scanning,Denial of Service,55
+simargl2021,knn,42,test,Port Scanning,Port Scanning,261
+simargl2021,knn,43,validation,Normal,Normal,114760
+simargl2021,knn,43,validation,Normal,Denial of Service,329
+simargl2021,knn,43,validation,Normal,Port Scanning,10
+simargl2021,knn,43,validation,Denial of Service,Normal,53
+simargl2021,knn,43,validation,Denial of Service,Denial of Service,11708
+simargl2021,knn,43,validation,Denial of Service,Port Scanning,5
+simargl2021,knn,43,validation,Port Scanning,Normal,24
+simargl2021,knn,43,validation,Port Scanning,Denial of Service,20
+simargl2021,knn,43,validation,Port Scanning,Port Scanning,76
+simargl2021,knn,43,test,Normal,Normal,344140
+simargl2021,knn,43,test,Normal,Denial of Service,928
+simargl2021,knn,43,test,Normal,Port Scanning,34
+simargl2021,knn,43,test,Denial of Service,Normal,177
+simargl2021,knn,43,test,Denial of Service,Denial of Service,35253
+simargl2021,knn,43,test,Denial of Service,Port Scanning,12
+simargl2021,knn,43,test,Port Scanning,Normal,99
+simargl2021,knn,43,test,Port Scanning,Denial of Service,55
+simargl2021,knn,43,test,Port Scanning,Port Scanning,261
+simargl2021,knn,44,validation,Normal,Normal,114760
+simargl2021,knn,44,validation,Normal,Denial of Service,329
+simargl2021,knn,44,validation,Normal,Port Scanning,10
+simargl2021,knn,44,validation,Denial of Service,Normal,53
+simargl2021,knn,44,validation,Denial of Service,Denial of Service,11708
+simargl2021,knn,44,validation,Denial of Service,Port Scanning,5
+simargl2021,knn,44,validation,Port Scanning,Normal,24
+simargl2021,knn,44,validation,Port Scanning,Denial of Service,20
+simargl2021,knn,44,validation,Port Scanning,Port Scanning,76
+simargl2021,knn,44,test,Normal,Normal,344140
+simargl2021,knn,44,test,Normal,Denial of Service,928
+simargl2021,knn,44,test,Normal,Port Scanning,34
+simargl2021,knn,44,test,Denial of Service,Normal,177
+simargl2021,knn,44,test,Denial of Service,Denial of Service,35253
+simargl2021,knn,44,test,Denial of Service,Port Scanning,12
+simargl2021,knn,44,test,Port Scanning,Normal,99
+simargl2021,knn,44,test,Port Scanning,Denial of Service,55
+simargl2021,knn,44,test,Port Scanning,Port Scanning,261
+simargl2021,knn,45,validation,Normal,Normal,114760
+simargl2021,knn,45,validation,Normal,Denial of Service,329
+simargl2021,knn,45,validation,Normal,Port Scanning,10
+simargl2021,knn,45,validation,Denial of Service,Normal,53
+simargl2021,knn,45,validation,Denial of Service,Denial of Service,11708
+simargl2021,knn,45,validation,Denial of Service,Port Scanning,5
+simargl2021,knn,45,validation,Port Scanning,Normal,24
+simargl2021,knn,45,validation,Port Scanning,Denial of Service,20
+simargl2021,knn,45,validation,Port Scanning,Port Scanning,76
+simargl2021,knn,45,test,Normal,Normal,344140
+simargl2021,knn,45,test,Normal,Denial of Service,928
+simargl2021,knn,45,test,Normal,Port Scanning,34
+simargl2021,knn,45,test,Denial of Service,Normal,177
+simargl2021,knn,45,test,Denial of Service,Denial of Service,35253
+simargl2021,knn,45,test,Denial of Service,Port Scanning,12
+simargl2021,knn,45,test,Port Scanning,Normal,99
+simargl2021,knn,45,test,Port Scanning,Denial of Service,55
+simargl2021,knn,45,test,Port Scanning,Port Scanning,261
+simargl2021,knn,46,validation,Normal,Normal,114760
+simargl2021,knn,46,validation,Normal,Denial of Service,329
+simargl2021,knn,46,validation,Normal,Port Scanning,10
+simargl2021,knn,46,validation,Denial of Service,Normal,53
+simargl2021,knn,46,validation,Denial of Service,Denial of Service,11708
+simargl2021,knn,46,validation,Denial of Service,Port Scanning,5
+simargl2021,knn,46,validation,Port Scanning,Normal,24
+simargl2021,knn,46,validation,Port Scanning,Denial of Service,20
+simargl2021,knn,46,validation,Port Scanning,Port Scanning,76
+simargl2021,knn,46,test,Normal,Normal,344140
+simargl2021,knn,46,test,Normal,Denial of Service,928
+simargl2021,knn,46,test,Normal,Port Scanning,34
+simargl2021,knn,46,test,Denial of Service,Normal,177
+simargl2021,knn,46,test,Denial of Service,Denial of Service,35253
+simargl2021,knn,46,test,Denial of Service,Port Scanning,12
+simargl2021,knn,46,test,Port Scanning,Normal,99
+simargl2021,knn,46,test,Port Scanning,Denial of Service,55
+simargl2021,knn,46,test,Port Scanning,Port Scanning,261
+simargl2021,lgbm,42,validation,Normal,Normal,114354
+simargl2021,lgbm,42,validation,Normal,Denial of Service,254
+simargl2021,lgbm,42,validation,Normal,Port Scanning,491
+simargl2021,lgbm,42,validation,Denial of Service,Normal,0
+simargl2021,lgbm,42,validation,Denial of Service,Denial of Service,11616
+simargl2021,lgbm,42,validation,Denial of Service,Port Scanning,150
+simargl2021,lgbm,42,validation,Port Scanning,Normal,3
+simargl2021,lgbm,42,validation,Port Scanning,Denial of Service,8
+simargl2021,lgbm,42,validation,Port Scanning,Port Scanning,109
+simargl2021,lgbm,42,test,Normal,Normal,342818
+simargl2021,lgbm,42,test,Normal,Denial of Service,749
+simargl2021,lgbm,42,test,Normal,Port Scanning,1535
+simargl2021,lgbm,42,test,Denial of Service,Normal,2
+simargl2021,lgbm,42,test,Denial of Service,Denial of Service,35024
+simargl2021,lgbm,42,test,Denial of Service,Port Scanning,416
+simargl2021,lgbm,42,test,Port Scanning,Normal,16
+simargl2021,lgbm,42,test,Port Scanning,Denial of Service,18
+simargl2021,lgbm,42,test,Port Scanning,Port Scanning,381
+simargl2021,lgbm,43,validation,Normal,Normal,114383
+simargl2021,lgbm,43,validation,Normal,Denial of Service,253
+simargl2021,lgbm,43,validation,Normal,Port Scanning,463
+simargl2021,lgbm,43,validation,Denial of Service,Normal,1
+simargl2021,lgbm,43,validation,Denial of Service,Denial of Service,11610
+simargl2021,lgbm,43,validation,Denial of Service,Port Scanning,155
+simargl2021,lgbm,43,validation,Port Scanning,Normal,4
+simargl2021,lgbm,43,validation,Port Scanning,Denial of Service,8
+simargl2021,lgbm,43,validation,Port Scanning,Port Scanning,108
+simargl2021,lgbm,43,test,Normal,Normal,342896
+simargl2021,lgbm,43,test,Normal,Denial of Service,749
+simargl2021,lgbm,43,test,Normal,Port Scanning,1457
+simargl2021,lgbm,43,test,Denial of Service,Normal,3
+simargl2021,lgbm,43,test,Denial of Service,Denial of Service,35018
+simargl2021,lgbm,43,test,Denial of Service,Port Scanning,421
+simargl2021,lgbm,43,test,Port Scanning,Normal,21
+simargl2021,lgbm,43,test,Port Scanning,Denial of Service,16
+simargl2021,lgbm,43,test,Port Scanning,Port Scanning,378
+simargl2021,lgbm,44,validation,Normal,Normal,114409
+simargl2021,lgbm,44,validation,Normal,Denial of Service,254
+simargl2021,lgbm,44,validation,Normal,Port Scanning,436
+simargl2021,lgbm,44,validation,Denial of Service,Normal,0
+simargl2021,lgbm,44,validation,Denial of Service,Denial of Service,11613
+simargl2021,lgbm,44,validation,Denial of Service,Port Scanning,153
+simargl2021,lgbm,44,validation,Port Scanning,Normal,4
+simargl2021,lgbm,44,validation,Port Scanning,Denial of Service,8
+simargl2021,lgbm,44,validation,Port Scanning,Port Scanning,108
+simargl2021,lgbm,44,test,Normal,Normal,342964
+simargl2021,lgbm,44,test,Normal,Denial of Service,751
+simargl2021,lgbm,44,test,Normal,Port Scanning,1387
+simargl2021,lgbm,44,test,Denial of Service,Normal,5
+simargl2021,lgbm,44,test,Denial of Service,Denial of Service,35025
+simargl2021,lgbm,44,test,Denial of Service,Port Scanning,412
+simargl2021,lgbm,44,test,Port Scanning,Normal,20
+simargl2021,lgbm,44,test,Port Scanning,Denial of Service,19
+simargl2021,lgbm,44,test,Port Scanning,Port Scanning,376
+simargl2021,lgbm,45,validation,Normal,Normal,114439
+simargl2021,lgbm,45,validation,Normal,Denial of Service,253
+simargl2021,lgbm,45,validation,Normal,Port Scanning,407
+simargl2021,lgbm,45,validation,Denial of Service,Normal,0
+simargl2021,lgbm,45,validation,Denial of Service,Denial of Service,11629
+simargl2021,lgbm,45,validation,Denial of Service,Port Scanning,137
+simargl2021,lgbm,45,validation,Port Scanning,Normal,4
+simargl2021,lgbm,45,validation,Port Scanning,Denial of Service,8
+simargl2021,lgbm,45,validation,Port Scanning,Port Scanning,108
+simargl2021,lgbm,45,test,Normal,Normal,343049
+simargl2021,lgbm,45,test,Normal,Denial of Service,755
+simargl2021,lgbm,45,test,Normal,Port Scanning,1298
+simargl2021,lgbm,45,test,Denial of Service,Normal,3
+simargl2021,lgbm,45,test,Denial of Service,Denial of Service,35043
+simargl2021,lgbm,45,test,Denial of Service,Port Scanning,396
+simargl2021,lgbm,45,test,Port Scanning,Normal,20
+simargl2021,lgbm,45,test,Port Scanning,Denial of Service,19
+simargl2021,lgbm,45,test,Port Scanning,Port Scanning,376
+simargl2021,lgbm,46,validation,Normal,Normal,114368
+simargl2021,lgbm,46,validation,Normal,Denial of Service,249
+simargl2021,lgbm,46,validation,Normal,Port Scanning,482
+simargl2021,lgbm,46,validation,Denial of Service,Normal,1
+simargl2021,lgbm,46,validation,Denial of Service,Denial of Service,11604
+simargl2021,lgbm,46,validation,Denial of Service,Port Scanning,161
+simargl2021,lgbm,46,validation,Port Scanning,Normal,5
+simargl2021,lgbm,46,validation,Port Scanning,Denial of Service,8
+simargl2021,lgbm,46,validation,Port Scanning,Port Scanning,107
+simargl2021,lgbm,46,test,Normal,Normal,342890
+simargl2021,lgbm,46,test,Normal,Denial of Service,748
+simargl2021,lgbm,46,test,Normal,Port Scanning,1464
+simargl2021,lgbm,46,test,Denial of Service,Normal,3
+simargl2021,lgbm,46,test,Denial of Service,Denial of Service,34998
+simargl2021,lgbm,46,test,Denial of Service,Port Scanning,441
+simargl2021,lgbm,46,test,Port Scanning,Normal,14
+simargl2021,lgbm,46,test,Port Scanning,Denial of Service,16
+simargl2021,lgbm,46,test,Port Scanning,Port Scanning,385
+simargl2021,mlp,42,validation,Normal,Normal,114743
+simargl2021,mlp,42,validation,Normal,Denial of Service,356
+simargl2021,mlp,42,validation,Normal,Port Scanning,0
+simargl2021,mlp,42,validation,Denial of Service,Normal,466
+simargl2021,mlp,42,validation,Denial of Service,Denial of Service,11300
+simargl2021,mlp,42,validation,Denial of Service,Port Scanning,0
+simargl2021,mlp,42,validation,Port Scanning,Normal,95
+simargl2021,mlp,42,validation,Port Scanning,Denial of Service,22
+simargl2021,mlp,42,validation,Port Scanning,Port Scanning,3
+simargl2021,mlp,42,test,Normal,Normal,344024
+simargl2021,mlp,42,test,Normal,Denial of Service,1078
+simargl2021,mlp,42,test,Normal,Port Scanning,0
+simargl2021,mlp,42,test,Denial of Service,Normal,1493
+simargl2021,mlp,42,test,Denial of Service,Denial of Service,33949
+simargl2021,mlp,42,test,Denial of Service,Port Scanning,0
+simargl2021,mlp,42,test,Port Scanning,Normal,343
+simargl2021,mlp,42,test,Port Scanning,Denial of Service,65
+simargl2021,mlp,42,test,Port Scanning,Port Scanning,7
+simargl2021,mlp,43,validation,Normal,Normal,114625
+simargl2021,mlp,43,validation,Normal,Denial of Service,473
+simargl2021,mlp,43,validation,Normal,Port Scanning,1
+simargl2021,mlp,43,validation,Denial of Service,Normal,39
+simargl2021,mlp,43,validation,Denial of Service,Denial of Service,11727
+simargl2021,mlp,43,validation,Denial of Service,Port Scanning,0
+simargl2021,mlp,43,validation,Port Scanning,Normal,91
+simargl2021,mlp,43,validation,Port Scanning,Denial of Service,24
+simargl2021,mlp,43,validation,Port Scanning,Port Scanning,5
+simargl2021,mlp,43,test,Normal,Normal,343687
+simargl2021,mlp,43,test,Normal,Denial of Service,1414
+simargl2021,mlp,43,test,Normal,Port Scanning,1
+simargl2021,mlp,43,test,Denial of Service,Normal,81
+simargl2021,mlp,43,test,Denial of Service,Denial of Service,35361
+simargl2021,mlp,43,test,Denial of Service,Port Scanning,0
+simargl2021,mlp,43,test,Port Scanning,Normal,306
+simargl2021,mlp,43,test,Port Scanning,Denial of Service,70
+simargl2021,mlp,43,test,Port Scanning,Port Scanning,39
+simargl2021,mlp,44,validation,Normal,Normal,114691
+simargl2021,mlp,44,validation,Normal,Denial of Service,376
+simargl2021,mlp,44,validation,Normal,Port Scanning,32
+simargl2021,mlp,44,validation,Denial of Service,Normal,32
+simargl2021,mlp,44,validation,Denial of Service,Denial of Service,11734
+simargl2021,mlp,44,validation,Denial of Service,Port Scanning,0
+simargl2021,mlp,44,validation,Port Scanning,Normal,87
+simargl2021,mlp,44,validation,Port Scanning,Denial of Service,24
+simargl2021,mlp,44,validation,Port Scanning,Port Scanning,9
+simargl2021,mlp,44,test,Normal,Normal,343865
+simargl2021,mlp,44,test,Normal,Denial of Service,1127
+simargl2021,mlp,44,test,Normal,Port Scanning,110
+simargl2021,mlp,44,test,Denial of Service,Normal,71
+simargl2021,mlp,44,test,Denial of Service,Denial of Service,35371
+simargl2021,mlp,44,test,Denial of Service,Port Scanning,0
+simargl2021,mlp,44,test,Port Scanning,Normal,298
+simargl2021,mlp,44,test,Port Scanning,Denial of Service,70
+simargl2021,mlp,44,test,Port Scanning,Port Scanning,47
+simargl2021,mlp,45,validation,Normal,Normal,114759
+simargl2021,mlp,45,validation,Normal,Denial of Service,333
+simargl2021,mlp,45,validation,Normal,Port Scanning,7
+simargl2021,mlp,45,validation,Denial of Service,Normal,37
+simargl2021,mlp,45,validation,Denial of Service,Denial of Service,11729
+simargl2021,mlp,45,validation,Denial of Service,Port Scanning,0
+simargl2021,mlp,45,validation,Port Scanning,Normal,90
+simargl2021,mlp,45,validation,Port Scanning,Denial of Service,24
+simargl2021,mlp,45,validation,Port Scanning,Port Scanning,6
+simargl2021,mlp,45,test,Normal,Normal,344079
+simargl2021,mlp,45,test,Normal,Denial of Service,1008
+simargl2021,mlp,45,test,Normal,Port Scanning,15
+simargl2021,mlp,45,test,Denial of Service,Normal,77
+simargl2021,mlp,45,test,Denial of Service,Denial of Service,35365
+simargl2021,mlp,45,test,Denial of Service,Port Scanning,0
+simargl2021,mlp,45,test,Port Scanning,Normal,303
+simargl2021,mlp,45,test,Port Scanning,Denial of Service,70
+simargl2021,mlp,45,test,Port Scanning,Port Scanning,42
+simargl2021,mlp,46,validation,Normal,Normal,114645
+simargl2021,mlp,46,validation,Normal,Denial of Service,452
+simargl2021,mlp,46,validation,Normal,Port Scanning,2
+simargl2021,mlp,46,validation,Denial of Service,Normal,202
+simargl2021,mlp,46,validation,Denial of Service,Denial of Service,11564
+simargl2021,mlp,46,validation,Denial of Service,Port Scanning,0
+simargl2021,mlp,46,validation,Port Scanning,Normal,106
+simargl2021,mlp,46,validation,Port Scanning,Denial of Service,11
+simargl2021,mlp,46,validation,Port Scanning,Port Scanning,3
+simargl2021,mlp,46,test,Normal,Normal,343823
+simargl2021,mlp,46,test,Normal,Denial of Service,1277
+simargl2021,mlp,46,test,Normal,Port Scanning,2
+simargl2021,mlp,46,test,Denial of Service,Normal,554
+simargl2021,mlp,46,test,Denial of Service,Denial of Service,34888
+simargl2021,mlp,46,test,Denial of Service,Port Scanning,0
+simargl2021,mlp,46,test,Port Scanning,Normal,355
+simargl2021,mlp,46,test,Port Scanning,Denial of Service,40
+simargl2021,mlp,46,test,Port Scanning,Port Scanning,20
+simargl2021,rf,42,validation,Normal,Normal,114282
+simargl2021,rf,42,validation,Normal,Denial of Service,243
+simargl2021,rf,42,validation,Normal,Port Scanning,574
+simargl2021,rf,42,validation,Denial of Service,Normal,1
+simargl2021,rf,42,validation,Denial of Service,Denial of Service,11542
+simargl2021,rf,42,validation,Denial of Service,Port Scanning,223
+simargl2021,rf,42,validation,Port Scanning,Normal,6
+simargl2021,rf,42,validation,Port Scanning,Denial of Service,5
+simargl2021,rf,42,validation,Port Scanning,Port Scanning,109
+simargl2021,rf,42,test,Normal,Normal,342578
+simargl2021,rf,42,test,Normal,Denial of Service,735
+simargl2021,rf,42,test,Normal,Port Scanning,1789
+simargl2021,rf,42,test,Denial of Service,Normal,2
+simargl2021,rf,42,test,Denial of Service,Denial of Service,34809
+simargl2021,rf,42,test,Denial of Service,Port Scanning,631
+simargl2021,rf,42,test,Port Scanning,Normal,21
+simargl2021,rf,42,test,Port Scanning,Denial of Service,5
+simargl2021,rf,42,test,Port Scanning,Port Scanning,389
+simargl2021,rf,43,validation,Normal,Normal,114236
+simargl2021,rf,43,validation,Normal,Denial of Service,243
+simargl2021,rf,43,validation,Normal,Port Scanning,620
+simargl2021,rf,43,validation,Denial of Service,Normal,1
+simargl2021,rf,43,validation,Denial of Service,Denial of Service,11548
+simargl2021,rf,43,validation,Denial of Service,Port Scanning,217
+simargl2021,rf,43,validation,Port Scanning,Normal,8
+simargl2021,rf,43,validation,Port Scanning,Denial of Service,5
+simargl2021,rf,43,validation,Port Scanning,Port Scanning,107
+simargl2021,rf,43,test,Normal,Normal,342468
+simargl2021,rf,43,test,Normal,Denial of Service,736
+simargl2021,rf,43,test,Normal,Port Scanning,1898
+simargl2021,rf,43,test,Denial of Service,Normal,2
+simargl2021,rf,43,test,Denial of Service,Denial of Service,34829
+simargl2021,rf,43,test,Denial of Service,Port Scanning,611
+simargl2021,rf,43,test,Port Scanning,Normal,21
+simargl2021,rf,43,test,Port Scanning,Denial of Service,6
+simargl2021,rf,43,test,Port Scanning,Port Scanning,388
+simargl2021,rf,44,validation,Normal,Normal,114231
+simargl2021,rf,44,validation,Normal,Denial of Service,243
+simargl2021,rf,44,validation,Normal,Port Scanning,625
+simargl2021,rf,44,validation,Denial of Service,Normal,1
+simargl2021,rf,44,validation,Denial of Service,Denial of Service,11555
+simargl2021,rf,44,validation,Denial of Service,Port Scanning,210
+simargl2021,rf,44,validation,Port Scanning,Normal,7
+simargl2021,rf,44,validation,Port Scanning,Denial of Service,5
+simargl2021,rf,44,validation,Port Scanning,Port Scanning,108
+simargl2021,rf,44,test,Normal,Normal,342433
+simargl2021,rf,44,test,Normal,Denial of Service,736
+simargl2021,rf,44,test,Normal,Port Scanning,1933
+simargl2021,rf,44,test,Denial of Service,Normal,2
+simargl2021,rf,44,test,Denial of Service,Denial of Service,34853
+simargl2021,rf,44,test,Denial of Service,Port Scanning,587
+simargl2021,rf,44,test,Port Scanning,Normal,24
+simargl2021,rf,44,test,Port Scanning,Denial of Service,6
+simargl2021,rf,44,test,Port Scanning,Port Scanning,385
+simargl2021,rf,45,validation,Normal,Normal,114225
+simargl2021,rf,45,validation,Normal,Denial of Service,244
+simargl2021,rf,45,validation,Normal,Port Scanning,630
+simargl2021,rf,45,validation,Denial of Service,Normal,0
+simargl2021,rf,45,validation,Denial of Service,Denial of Service,11543
+simargl2021,rf,45,validation,Denial of Service,Port Scanning,223
+simargl2021,rf,45,validation,Port Scanning,Normal,6
+simargl2021,rf,45,validation,Port Scanning,Denial of Service,5
+simargl2021,rf,45,validation,Port Scanning,Port Scanning,109
+simargl2021,rf,45,test,Normal,Normal,342431
+simargl2021,rf,45,test,Normal,Denial of Service,733
+simargl2021,rf,45,test,Normal,Port Scanning,1938
+simargl2021,rf,45,test,Denial of Service,Normal,2
+simargl2021,rf,45,test,Denial of Service,Denial of Service,34806
+simargl2021,rf,45,test,Denial of Service,Port Scanning,634
+simargl2021,rf,45,test,Port Scanning,Normal,22
+simargl2021,rf,45,test,Port Scanning,Denial of Service,4
+simargl2021,rf,45,test,Port Scanning,Port Scanning,389
+simargl2021,rf,46,validation,Normal,Normal,114233
+simargl2021,rf,46,validation,Normal,Denial of Service,243
+simargl2021,rf,46,validation,Normal,Port Scanning,623
+simargl2021,rf,46,validation,Denial of Service,Normal,1
+simargl2021,rf,46,validation,Denial of Service,Denial of Service,11542
+simargl2021,rf,46,validation,Denial of Service,Port Scanning,223
+simargl2021,rf,46,validation,Port Scanning,Normal,7
+simargl2021,rf,46,validation,Port Scanning,Denial of Service,5
+simargl2021,rf,46,validation,Port Scanning,Port Scanning,108
+simargl2021,rf,46,test,Normal,Normal,342447
+simargl2021,rf,46,test,Normal,Denial of Service,734
+simargl2021,rf,46,test,Normal,Port Scanning,1921
+simargl2021,rf,46,test,Denial of Service,Normal,2
+simargl2021,rf,46,test,Denial of Service,Denial of Service,34810
+simargl2021,rf,46,test,Denial of Service,Port Scanning,630
+simargl2021,rf,46,test,Port Scanning,Normal,21
+simargl2021,rf,46,test,Port Scanning,Denial of Service,5
+simargl2021,rf,46,test,Port Scanning,Port Scanning,389
+simargl2021,svm,42,validation,Normal,Normal,113318
+simargl2021,svm,42,validation,Normal,Denial of Service,1781
+simargl2021,svm,42,validation,Normal,Port Scanning,0
+simargl2021,svm,42,validation,Denial of Service,Normal,5930
+simargl2021,svm,42,validation,Denial of Service,Denial of Service,5836
+simargl2021,svm,42,validation,Denial of Service,Port Scanning,0
+simargl2021,svm,42,validation,Port Scanning,Normal,120
+simargl2021,svm,42,validation,Port Scanning,Denial of Service,0
+simargl2021,svm,42,validation,Port Scanning,Port Scanning,0
+simargl2021,svm,42,test,Normal,Normal,339816
+simargl2021,svm,42,test,Normal,Denial of Service,5286
+simargl2021,svm,42,test,Normal,Port Scanning,0
+simargl2021,svm,42,test,Denial of Service,Normal,17635
+simargl2021,svm,42,test,Denial of Service,Denial of Service,17807
+simargl2021,svm,42,test,Denial of Service,Port Scanning,0
+simargl2021,svm,42,test,Port Scanning,Normal,415
+simargl2021,svm,42,test,Port Scanning,Denial of Service,0
+simargl2021,svm,42,test,Port Scanning,Port Scanning,0
+simargl2021,svm,43,validation,Normal,Normal,113318
+simargl2021,svm,43,validation,Normal,Denial of Service,1781
+simargl2021,svm,43,validation,Normal,Port Scanning,0
+simargl2021,svm,43,validation,Denial of Service,Normal,5930
+simargl2021,svm,43,validation,Denial of Service,Denial of Service,5836
+simargl2021,svm,43,validation,Denial of Service,Port Scanning,0
+simargl2021,svm,43,validation,Port Scanning,Normal,120
+simargl2021,svm,43,validation,Port Scanning,Denial of Service,0
+simargl2021,svm,43,validation,Port Scanning,Port Scanning,0
+simargl2021,svm,43,test,Normal,Normal,339816
+simargl2021,svm,43,test,Normal,Denial of Service,5286
+simargl2021,svm,43,test,Normal,Port Scanning,0
+simargl2021,svm,43,test,Denial of Service,Normal,17635
+simargl2021,svm,43,test,Denial of Service,Denial of Service,17807
+simargl2021,svm,43,test,Denial of Service,Port Scanning,0
+simargl2021,svm,43,test,Port Scanning,Normal,415
+simargl2021,svm,43,test,Port Scanning,Denial of Service,0
+simargl2021,svm,43,test,Port Scanning,Port Scanning,0
+simargl2021,svm,44,validation,Normal,Normal,113318
+simargl2021,svm,44,validation,Normal,Denial of Service,1781
+simargl2021,svm,44,validation,Normal,Port Scanning,0
+simargl2021,svm,44,validation,Denial of Service,Normal,5930
+simargl2021,svm,44,validation,Denial of Service,Denial of Service,5836
+simargl2021,svm,44,validation,Denial of Service,Port Scanning,0
+simargl2021,svm,44,validation,Port Scanning,Normal,120
+simargl2021,svm,44,validation,Port Scanning,Denial of Service,0
+simargl2021,svm,44,validation,Port Scanning,Port Scanning,0
+simargl2021,svm,44,test,Normal,Normal,339816
+simargl2021,svm,44,test,Normal,Denial of Service,5286
+simargl2021,svm,44,test,Normal,Port Scanning,0
+simargl2021,svm,44,test,Denial of Service,Normal,17635
+simargl2021,svm,44,test,Denial of Service,Denial of Service,17807
+simargl2021,svm,44,test,Denial of Service,Port Scanning,0
+simargl2021,svm,44,test,Port Scanning,Normal,415
+simargl2021,svm,44,test,Port Scanning,Denial of Service,0
+simargl2021,svm,44,test,Port Scanning,Port Scanning,0
+simargl2021,svm,45,validation,Normal,Normal,113318
+simargl2021,svm,45,validation,Normal,Denial of Service,1781
+simargl2021,svm,45,validation,Normal,Port Scanning,0
+simargl2021,svm,45,validation,Denial of Service,Normal,5930
+simargl2021,svm,45,validation,Denial of Service,Denial of Service,5836
+simargl2021,svm,45,validation,Denial of Service,Port Scanning,0
+simargl2021,svm,45,validation,Port Scanning,Normal,120
+simargl2021,svm,45,validation,Port Scanning,Denial of Service,0
+simargl2021,svm,45,validation,Port Scanning,Port Scanning,0
+simargl2021,svm,45,test,Normal,Normal,339816
+simargl2021,svm,45,test,Normal,Denial of Service,5286
+simargl2021,svm,45,test,Normal,Port Scanning,0
+simargl2021,svm,45,test,Denial of Service,Normal,17635
+simargl2021,svm,45,test,Denial of Service,Denial of Service,17807
+simargl2021,svm,45,test,Denial of Service,Port Scanning,0
+simargl2021,svm,45,test,Port Scanning,Normal,415
+simargl2021,svm,45,test,Port Scanning,Denial of Service,0
+simargl2021,svm,45,test,Port Scanning,Port Scanning,0
+simargl2021,svm,46,validation,Normal,Normal,113318
+simargl2021,svm,46,validation,Normal,Denial of Service,1781
+simargl2021,svm,46,validation,Normal,Port Scanning,0
+simargl2021,svm,46,validation,Denial of Service,Normal,5930
+simargl2021,svm,46,validation,Denial of Service,Denial of Service,5836
+simargl2021,svm,46,validation,Denial of Service,Port Scanning,0
+simargl2021,svm,46,validation,Port Scanning,Normal,120
+simargl2021,svm,46,validation,Port Scanning,Denial of Service,0
+simargl2021,svm,46,validation,Port Scanning,Port Scanning,0
+simargl2021,svm,46,test,Normal,Normal,339816
+simargl2021,svm,46,test,Normal,Denial of Service,5286
+simargl2021,svm,46,test,Normal,Port Scanning,0
+simargl2021,svm,46,test,Denial of Service,Normal,17635
+simargl2021,svm,46,test,Denial of Service,Denial of Service,17807
+simargl2021,svm,46,test,Denial of Service,Port Scanning,0
+simargl2021,svm,46,test,Port Scanning,Normal,415
+simargl2021,svm,46,test,Port Scanning,Denial of Service,0
+simargl2021,svm,46,test,Port Scanning,Port Scanning,0

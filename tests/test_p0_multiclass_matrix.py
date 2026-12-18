@@ -103,6 +103,7 @@ def test_colab_p0_package_contains_the_three_locked_inputs(tmp_path, monkeypatch
     with tarfile.open(out, "r:gz") as archive:
         names = set(archive.getnames())
     assert "Framework/p0_multiclass_matrix.py" in names
+    assert "Framework/class_selection.py" in names
     assert "input-manifest.json" in names
     assert all(f"prepared/{name}/meta.json" in names for name in folders)
     manifest = json.loads(out.with_suffix(out.suffix + ".manifest.json").read_text())

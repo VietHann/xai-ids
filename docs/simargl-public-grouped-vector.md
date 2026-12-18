@@ -95,6 +95,24 @@ pair counts, attack support, validation FPR selection, all 7 aggregate rows and
 software suite after adding this preparation code is **316 passed, 4 warnings**
 ([receipt](results/test-suite-20261217-grouped-vector.md)).
 
+## Independent artifact re-audit
+
+The 35 run JSON/log pairs, shared input fingerprints, thresholds, per-class
+support, and mean/sample-SD summary tables were rechecked after the original
+matrix. The verifier also bound the prepared source archive and training-only
+preprocessing code hashes. All 35 runs, seven models, five seeds, seven summary
+rows, and 28 class rows passed; the largest validation FPR was 0.99914%. The
+per-file SHA-256 values are stored in the [verification receipt](results/e1-simargl2021-grouped-vector/verification-receipt.json). Reproduce with:
+
+```sh
+scripts/local.sh run python scripts/verify_simargl_grouped_e1.py \
+  --results-dir /workspace/docs/results/e1-simargl2021-grouped-vector \
+  --prepared-dir /work/simargl2021-public-grouped-vector-v2
+```
+
+This verifies the archived grouped-vector result; it does not make the random
+vector split capture-independent or replace the primary denominator.
+
 ## Reproducibility artifacts
 
 - Preparation: [`public_grouped_prepare.py`](../RoEduNet-SIMARGL2021/public_grouped_prepare.py)

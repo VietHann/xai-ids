@@ -114,6 +114,14 @@ REPORT_FILES = (
     "results/e6-cyberflow-stage1-transfer-20261217.json",
     "results/test-suite-20261217-cyberflow.md",
     "results/test-suite-20261218-post-strict-forward.md",
+    "results/test-suite-20261218-grouped-p0.md",
+    "results/p0-simargl2021-grouped-v1/summary.csv",
+    "results/p0-simargl2021-grouped-v1/classes.csv",
+    "results/p0-simargl2021-grouped-v1/per-seed.csv",
+    "results/p0-simargl2021-grouped-v1/per-seed-classes.csv",
+    "results/p0-simargl2021-grouped-v1/confusion-matrices.csv",
+    "results/p0-simargl2021-grouped-v1/manifest.json",
+    "results/p0-simargl2021-grouped-v1/verification-receipt.json",
 )
 GROUPED_SIMARGL_MODELS = ("lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm")
 GROUPED_SIMARGL_RUN_FILES = tuple(
@@ -138,6 +146,7 @@ REPORT_FILES += (
     "results/e1-simargl2021-grouped-vector/summary.csv",
     "results/e1-simargl2021-grouped-vector/classes.csv",
     "results/e1-simargl2021-grouped-vector/run-receipt.json",
+    "results/e1-simargl2021-grouped-vector/verification-receipt.json",
     "results/e1-simargl2021-grouped-vector/runtimes/t4-smoke/manifest.json",
     "results/e1-simargl2021-grouped-vector/runtimes/t4-smoke/run-receipt.json",
     "results/e1-simargl2021-grouped-vector/runtimes/t4-smoke/seed42.json",
@@ -188,6 +197,8 @@ SOURCE_FILES = (
     "Framework/experiment_identity.py",
     "Framework/threshold_audit.py",
     "scripts/verify_simargl_strict_e1.py",
+    "scripts/verify_simargl_grouped_e1.py",
+    "tests/test_simargl_grouped_e1_verifier.py",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)
@@ -281,6 +292,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "adds 30 runs across six models and five seeds; LightGBM detected 9/39 novel test attacks while "
         "the other five models detected none. KNN strict scoring was stopped before completion and is excluded. "
         "Both SIMARGL sensitivities preserve conflicting-label vectors and do not replace the primary 105-run denominator.\n\n"
+        "P0 correction: 70 previously verified NSL/CICIDS runs are retained; SIMARGL2021 P0 was rerun on a grouped-vector split that retains 2,773 conflicting-label vector groups and keeps feature hashes within one partition. All 35 runs were receipt-verified locally after Colab T4 execution. Test macro-F1 is highest for KNN (0.9016), but Port Scanning recall is 0.6289; DNN reaches 0.9586 Port Scanning recall. This random-vector split is not capture/session holdout. The previous curated SIMARGL P0 rows are superseded. See report/results/p0-simargl2021-grouped-v1/.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "

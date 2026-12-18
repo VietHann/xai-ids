@@ -38,7 +38,8 @@ def main():
         payload["datasets"][name] = {part: digest(folder / part) for part in required}
     code_files = {"Framework/p0_multiclass_matrix.py": ROOT / "Framework/p0_multiclass_matrix.py",
                   "Framework/All_models.py": ROOT / "Framework/All_models.py",
-                  "Framework/experiment_identity.py": ROOT / "Framework/experiment_identity.py"}
+                  "Framework/experiment_identity.py": ROOT / "Framework/experiment_identity.py",
+                  "Framework/class_selection.py": ROOT / "Framework/class_selection.py"}
     payload["code_sha256"] = {name: digest(path) for name, path in code_files.items()}
     out = args.out.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,261 @@
+{
+  "code_sha256": {
+    "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+    "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+    "p0_multiclass_matrix.py": "7d6b786482c9a30da34cdbb58600a646e6ec3496d9f450949cc90eaa09e9427a"
+  },
+  "dataset_metadata": {
+    "simargl2021": {
+      "cache_member_sha256": {
+        "dataset-part1.csv": "e79a15bc66703928dff7ef33bd778fda9250eaf14d27c2a4e6a4fef75560025e",
+        "dataset-part2.csv": "89b1e5c743e681f1062a1bcf152c7a3b397a1fa48bec39a09dc24aa8a81d9a05",
+        "dataset-part3.csv": "5d30df3e4afad9b400f96965434d02fa8ae476795ed6ac78c779476926bd6d80",
+        "dataset-part4.csv": "e643cac8e1962c5c37cd6a919c62c8eeaf08260a889da1b15fdbc9f59a1794d5"
+      },
+      "categorical_columns": [
+        "PROTOCOL_MAP"
+      ],
+      "class_names": [
+        "Normal",
+        "Denial of Service",
+        "Port Scanning"
+      ],
+      "dataset": "RoEduNet-SIMARGL2021",
+      "feature_names": [
+        "FLOW_DURATION_MILLISECONDS",
+        "TCP_FLAGS",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT",
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MSS_IN",
+        "TCP_WIN_SCALE_IN",
+        "TCP_WIN_SCALE_OUT",
+        "SRC_TOS",
+        "DST_TOS",
+        "PROTOCOL_MAP_gre",
+        "PROTOCOL_MAP_icmp",
+        "PROTOCOL_MAP_ipv6-icmp",
+        "PROTOCOL_MAP_tcp",
+        "PROTOCOL_MAP_udp"
+      ],
+      "grouped_preparation_code_sha256": "244658aab7a871d0b9c1d13ef14426cf93fc6c05d828d0d67f4b51f0308cb2f3",
+      "grouped_split_audit": {
+        "conflicting_label_vector_groups_retained": 2773,
+        "grouped_preparer_sha256": "244658aab7a871d0b9c1d13ef14426cf93fc6c05d828d0d67f4b51f0308cb2f3",
+        "pairwise_feature_vector_overlap": {
+          "train_test": 0,
+          "train_val": 0,
+          "val_test": 0
+        },
+        "shared_preprocessing_sha256": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+        "split": {
+          "test": {
+            "conflicting_label_vector_groups": 835,
+            "feature_vectors": 380106,
+            "pair_rows": 380959,
+            "source_rows_by_label": {
+              "Denial of Service": 971812,
+              "Normal": 27882847,
+              "Port Scanning": 2136159
+            },
+            "unique_pairs_by_label": {
+              "Denial of Service": 35442,
+              "Normal": 345102,
+              "Port Scanning": 415
+            }
+          },
+          "train": {
+            "conflicting_label_vector_groups": 1661,
+            "feature_vectors": 760210,
+            "pair_rows": 761896,
+            "source_rows_by_label": {
+              "Denial of Service": 1896042,
+              "Normal": 4944803,
+              "Port Scanning": 1075192
+            },
+            "unique_pairs_by_label": {
+              "Denial of Service": 71730,
+              "Normal": 689328,
+              "Port Scanning": 838
+            }
+          },
+          "val": {
+            "conflicting_label_vector_groups": 277,
+            "feature_vectors": 126702,
+            "pair_rows": 126985,
+            "source_rows_by_label": {
+              "Denial of Service": 273147,
+              "Normal": 1083520,
+              "Port Scanning": 289
+            },
+            "unique_pairs_by_label": {
+              "Denial of Service": 11766,
+              "Normal": 115099,
+              "Port Scanning": 120
+            }
+          }
+        },
+        "split_policy": "grouped-vector-random-keep-label-conflicts",
+        "unique_feature_vectors": 1267018,
+        "unique_vector_label_pairs": 1269840
+      },
+      "n_test": 380959,
+      "n_train": 761896,
+      "n_val": 126985,
+      "normal_class": "Normal",
+      "oversample": "none",
+      "scaler": "maxabs",
+      "seed": 42,
+      "shared_preprocessing_code_sha256": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+      "source_identity": {
+        "archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40",
+        "audit_sha256": "f599ebf841e8ecab2c20959578f84fadb573243b644a4cf62740ba6879dabf7b",
+        "chunk_rows": 250000,
+        "code_sha256": {
+          "../Framework/prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+          "public_archive_audit.py": "d1b5a44bbdc1eba60f05b5fe84cde809cc3b3cf39963080b0ab95111a6ba81ef",
+          "public_e1_prepare.py": "591c78bbb137651078e16b5444872e04ced6df671997f73b4c9a5d9ea4446074",
+          "public_forward_stage1.py": "52a22e6e9b49841072a2041bebcd65cb74e9087b85684850a6226338f52b39db",
+          "simargl_preprocessing.py": "df20e11fc17983fce87b388de511eeb38b50acee3ccbdab9b1dadf45df42ce8a"
+        },
+        "labels": {
+          "Denial of Service R-U-Dead-Yet": "Denial of Service",
+          "Denial of Service Slowloris": "Denial of Service",
+          "FIN Scan": "Port Scanning",
+          "NULL Scan": "Port Scanning",
+          "Normal flow": "Normal",
+          "SYN Scan - aggressive": "Port Scanning",
+          "UDP Scan": "Port Scanning",
+          "XMAS Scan": "Port Scanning"
+        },
+        "source": "h2020simargl/simargl2021-network-intrusion-detection-dataset",
+        "source_schema": "public-LABEL",
+        "top_features": [
+          "PROTOCOL_MAP",
+          "FLOW_DURATION_MILLISECONDS",
+          "TCP_FLAGS",
+          "TCP_WIN_MAX_IN",
+          "TCP_WIN_MAX_OUT",
+          "TCP_WIN_MIN_IN",
+          "TCP_WIN_MIN_OUT",
+          "TCP_WIN_MSS_IN",
+          "TCP_WIN_SCALE_IN",
+          "TCP_WIN_SCALE_OUT",
+          "SRC_TOS",
+          "DST_TOS"
+        ],
+        "versions": {
+          "numpy": "1.26.4",
+          "pandas": "2.2.3",
+          "scikit-learn": "1.5.2"
+        }
+      },
+      "source_schema": "public-LABEL",
+      "split_policy": "grouped-vector-random-keep-label-conflicts",
+      "split_seed": 42,
+      "test_size": 0.3,
+      "top_feature_names": [
+        "PROTOCOL_MAP",
+        "FLOW_DURATION_MILLISECONDS",
+        "TCP_FLAGS",
+        "TCP_WIN_MAX_IN",
+        "TCP_WIN_MAX_OUT",
+        "TCP_WIN_MIN_IN",
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MSS_IN",
+        "TCP_WIN_SCALE_IN",
+        "TCP_WIN_SCALE_OUT",
+        "SRC_TOS",
+        "DST_TOS"
+      ],
+      "val_size": 0.1
+    }
+  },
+  "datasets": [
+    "simargl2021"
+  ],
+  "input_sha256": {
+    "simargl2021": {
+      "X_test.pkl": "8d6f8e1921a540a8d112c85d74cd460db98f7dbc38204f01c987ad968091a984",
+      "X_train.pkl": "e28c1de30bbf0d2efc772a9feb8c9335ec627ca6aa69b7c7dc7c13ea80d8abc5",
+      "X_val.pkl": "d78299f2b8074b237fd6fba920e178dc9f10a66a29911d8b1c69df9b607f354b",
+      "Y_test.pkl": "06a4b6fbc3b389791c3eda86afcd7ebc2a2818f22654bb8aa872f3d73efe2ee0",
+      "Y_train.pkl": "85eb1d0cc45a2eb66ec7254a129434a8606ef04d2b138397e213456739f0a37a",
+      "Y_val.pkl": "0faf1ae52892ded96d9005e0a24e67acae5c38bf3e7f5e19a8761cb410a42e3f",
+      "meta.json": "4205a75be8b23dd4d685c5c92b40e0cf4d0d25df8d8313716acb14d71c370d05"
+    }
+  },
+  "max_epochs": 30,
+  "models": [
+    "ada",
+    "knn",
+    "mlp",
+    "rf",
+    "dnn",
+    "lgbm",
+    "svm"
+  ],
+  "patience": 5,
+  "protocol": "p0-multiclass-current-prepared-v2",
+  "run_identities": {
+    "simargl2021": {
+      "ada": {
+        "42": "b08e65f3c42e86dcd68aee54cd849fd71fc9e5f32d3696e4c938db99ed8519e4",
+        "43": "5801fb9276caa7d9fbbc647a87564efbee8dc705d990a5fd75c860d17e298794",
+        "44": "7f1b076adc8aed46072ff6f90a22c06a1360f64d6716f4f9708727e2f91f07e6",
+        "45": "39bb6c575cc1c9267c0d79aa26d720a91749bfa8b5972bd49a0a983477efca8d",
+        "46": "63dee1c16b00aca16dc8fe84bfc887815fac076e44eb7659d414058f8672cb74"
+      },
+      "dnn": {
+        "42": "a189bb54baffffe21f2d7142187b8ca6c37686181c7bae7d09f4f48b21d5ee0d",
+        "43": "3d3dd12a0bae05a3d7be7f875491974c208996727520cae15e9bdeabf502b207",
+        "44": "d22df855401c2e17056ede009817dacd0218d77b88c4e06603e6699c45e49bac",
+        "45": "4fe23247bf59840abd566d01159483e0ab5e2c53863ec45e26425e2351deb678",
+        "46": "2b0d4cb94149054106c387237c65a34796b1f88a90b54d9db55e972f7d5cd888"
+      },
+      "knn": {
+        "42": "d757b7c5c6f4b3b42ea0b0bef1caf86abaf81a02b2ee9cd2481bddfdb59c6d89",
+        "43": "6b8dd28a9335e2d7f22a97620e712852f2a3a1ab809e633adff33ff3921ba86a",
+        "44": "cbdd18864f4fb86262cb7bd503a8123ae3f02d6a37d6d28aa97edb2713e8f9b5",
+        "45": "e5b798befb5684a837effdac3d1a0a0294ef55d52c78564ac5fdf2f93e3b293d",
+        "46": "a88adeb932dff1ffdc6a9aaee912f75893ccb1c29a2415843aaad77e28e7e506"
+      },
+      "lgbm": {
+        "42": "579f4ebf4b188477acb50a6e96812d505530f99432906b13ad6c5a97a983dcd9",
+        "43": "94ef07144e826c26ebe81d16e4d5c013e3c3dde8c429cd04b9c9b02a43e2afe4",
+        "44": "2aad053fe1c9f53dfa3a1813b89c308bd25db2ac2432b722e8d0cd681cbb1685",
+        "45": "da7c9511bfd29cd50022535e83078d5692f826a240f5999d14c1ad30c020db4d",
+        "46": "5a796cae36b43e93e9148ea2a21d327178d7b7eac55013d29f5159df9d29c25f"
+      },
+      "mlp": {
+        "42": "b9a855c37c048f56bdc3a2f9133604cd160c109ab1f5e1d6aee6b8eb2f0d3df2",
+        "43": "bd664911f6beb7a9c487e52b4413df50e54af6143e9eba2f3511c7416a31f965",
+        "44": "abe6c795df4e75050f30179150b55119a0ea83e0847b78eda4b1834a03670413",
+        "45": "792ebfd50d8609884cc7d17f55d5e2756f2b4d2db531d699dbd58d286102d800",
+        "46": "3e15a72e24b7c7959aa98e70754cdba9ca786051bfc8e354944e6f75113187eb"
+      },
+      "rf": {
+        "42": "2b84231fe75f566c016943a6c767c4212a3769f8de1c5ccd79993be378b701d6",
+        "43": "3a7a7a93f876cfd04af9e4eb4127c0d229a7e6e5480f04dd0c17eaa33f701824",
+        "44": "dd9de07b579d2143ad927ca0ee42ea16a06f96e6185d3490e3780804cecb9038",
+        "45": "d86921d366d9bf10ea6268b8098b9940ea8b8533d24951cc2586919ee2f0fbe1",
+        "46": "e7f937bdbf07f84f1c44caffb5439ed01fff187cca0b7580775e411192c8c124"
+      },
+      "svm": {
+        "42": "8e8fd54d828c6ffbf4feec3718121ef2c3102f9c02bcb0440f00d86e988983da",
+        "43": "33fe04d26b0c071dc10f2f21673757c2fa688477436c836a6c0dd8044a2d92a6",
+        "44": "5ee51f9d7038ea7d7d3a2cad9cb591f8d755af5277a1765f21d1160d13f16dc1",
+        "45": "de253b23faef96835e65b732b115156aa7e78ed43b49f6f0ef81674c1b77c69f",
+        "46": "db8ae191d60c22c41ded479635761403375c520c7a191c1fbb17a75dffbfda35"
+      }
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}
