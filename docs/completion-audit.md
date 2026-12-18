@@ -6,7 +6,7 @@
 
 **Bổ sung packetization IoT-23 Capture 3:** 40 sample flow được chọn trước score; 38 biến thể strict-join được chấm trên 5 CICIDS seed, 24/190 cặp đổi quyết định. Kết quả balanced sample âm tính và ngoài mẫu số; nhãn là publisher Zeek, chưa được adjudicate độc lập, nên đây là sensitivity bổ sung chứ không đóng holdout/structural E6. Xem [báo cáo cùng hash-bound receipts](e6-iot23-capture3-packetization.md).
 
-**Cập nhật: 18/12/2026, sau phép SIMARGL strict-forward KNN exact.** Đây là traceability audit theo prompt tiếp nhận gốc, không phải tuyên bố nghiệm thu toàn đề án. “Đã kiểm” chỉ áp dụng cho phạm vi và artifact được dẫn.
+**Cập nhật: 19/12/2026, sau IoT-23 Capture 3 packetization và full suite 403 tests.** Đây là traceability audit theo prompt tiếp nhận gốc, không phải tuyên bố nghiệm thu toàn đề án. “Đã kiểm” chỉ áp dụng cho phạm vi và artifact được dẫn.
 
 | # | Yêu cầu | Trạng thái hiện tại | Bằng chứng và phần còn mở |
 |---|---|---|---|

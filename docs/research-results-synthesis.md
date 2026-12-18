@@ -2,9 +2,9 @@
 
 **Cập nhật E6 packetization 18/12/2026:** lỗi packetizer đếm Ethernet padding như TCP payload đã được sửa và chạy lại; các số liệu cũ `+3 byte`, 100/100 overlap, Jaccard 0,785 là historical. Kết quả hiện hành: không có byte/window delta, 15/100 decision flips, paired Jaccard 0,769 và overlap 80/100. [Báo cáo/receipts corrected](e6-genis-packetization-corrected.md).
 
-**Mốc bằng chứng: 18/12/2026. Trạng thái: bản tổng hợp kết quả hiện có, chưa nghiệm thu toàn bộ đề án.** Tài liệu nguồn, protocol và số liệu từng phép vẫn là căn cứ gốc; trang này giúp đọc nhanh kết quả và điều kiện còn mở. Không gộp pilot, ma trận full, holdout theo ngày và chuyển nguồn thành một loại bằng chứng.
+**Mốc bằng chứng: 19/12/2026. Trạng thái: bản tổng hợp kết quả hiện có, chưa nghiệm thu toàn bộ đề án.** Tài liệu nguồn, protocol và số liệu từng phép vẫn là căn cứ gốc; trang này giúp đọc nhanh kết quả và điều kiện còn mở. Không gộp pilot, ma trận full, holdout theo ngày và chuyển nguồn thành một loại bằng chứng.
 
-Bản kết luận theo RQ1–RQ5 và điều kiện nghiệm thu được gom thành [báo cáo kết quả cuối hiện có](final-research-report.md).
+IoT-23 Capture 3 packetization là phép sensitivity exploratory mới nhất: 19 Normal + 19 Attack cặp strict-join, 24/190 model/flow decisions đổi qua 5 CICIDS seed; không đổi mẫu số E1/E6 ([báo cáo và receipts](e6-iot23-capture3-packetization.md)). Bản kết luận theo RQ1–RQ5 và điều kiện nghiệm thu được gom thành [báo cáo kết quả cuối hiện có](final-research-report.md).
 
 ## Kết luận chính
 
