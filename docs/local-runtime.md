@@ -10,6 +10,8 @@ Kiểm tra lại ngày 18/12/2026: máy Darwin x86_64 có 4 core vật lý/8 lu�
 
 Image `core` dùng cho test, hai CLI Core và các phép đo XAI. Image `benchmark` bổ sung TensorFlow CPU 2.16.2 cho MLP và DNN của E1. Image chứa dependency, còn mã nguồn được gắn vào lúc chạy. Các phiên bản trực tiếp của Core được ghim, các phụ thuộc gián tiếp được giải tại lúc build. Có thể lưu `pip freeze` và image ID cùng manifest của một lượt nghiên cứu.
 
+Profile `cicids-day` được thêm để tiếp tục capture-day E1 theo manifest cũ: Python 3.12.16, package lock đầy đủ, TensorFlow 2.21.0, Linux amd64, CPU-only. Dựng bằng `scripts/local.sh build cicids-day`; lockfile loại riêng PyTorch vì Dockerfile cài wheel CPU từ index chính thức. Run dùng 2 vCPU/7 GiB, cùng source checkout read-only và `/data` read-only. Manifest lịch sử không lưu Python/OS/accelerator, vì vậy package-key parity không khẳng định bitwise runtime parity.
+
 ```sh
 scripts/local.sh build core
 scripts/local.sh run python -m pip check
@@ -22,6 +24,10 @@ XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cachepro
 # Chỉ cần cho E1 có MLP hoặc DNN
 scripts/local.sh build benchmark
 XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python Framework/e1_matrix.py --help
+
+# Chỉ để resume CICIDS capture-day manifest cũ
+scripts/local.sh build cicids-day
+XAI_IMAGE=xai-ids:cicids-day scripts/local.sh run python -c 'from importlib.metadata import version; print({n: version(n) for n in ("numpy", "pandas", "scikit-learn", "lightgbm", "tensorflow")})'
 ```
 
 | Đường dẫn trong container | Thư mục trên máy | Quyền trong container |
@@ -108,4 +114,4 @@ python3 scripts/package_research_results.py \
   --report-source-commit "$(git log -1 --format=%H -- Framework/report_research.py)"
 ```
 
-Script đóng kèm báo cáo FlowLint/sensitivity CICIDS, audit/receipts IoT-23, báo cáo, JSON và mã nguồn GeNIS transfer/shift, CyberFlow external exploratory report/join/score receipts và code/tests (không gồm raw PCAP hoặc mapped row-level CSV), suite receipt mới nhất, hướng dẫn E2 resume, mã nguồn/checkpoint TabNet theo epoch và test parity, CICIDS capture-day partial audit cùng 58 run receipts, và [SIMARGL2021 grouped-vector E1](simargl-public-grouped-vector.md) với receipts E5/E6. Script kiểm số lượng aggregate **21 CSV, 11 PNG, 1 SVG**, xác minh CRC cùng SHA-256 cho từng thành viên, rồi ghi ZIP và checksum. Gói không gồm dữ liệu raw, checkpoint, model bundle hay output theo từng flow. Checksum ZIP được ghi ở file `.zip.sha256` bên cạnh archive. Cùng input và source commit tạo ZIP có hash ổn định. Nếu aggregate được sinh bởi commit khác, hãy truyền đúng commit đó.
+Script đóng kèm báo cáo FlowLint/sensitivity CICIDS, audit/receipts IoT-23, báo cáo, JSON và mã nguồn GeNIS transfer/shift, CyberFlow external exploratory report/join/score receipts và code/tests (không gồm raw PCAP hoặc mapped row-level CSV), suite receipt mới nhất, hướng dẫn E2 resume, mã nguồn/checkpoint TabNet theo epoch và test parity, CICIDS capture-day audit **140/140** cùng 140 run receipts (và giữ snapshot partial 58/140 như lịch sử), lockfile runtime capture-day, và [SIMARGL2021 grouped-vector E1](simargl-public-grouped-vector.md) với receipts E5/E6. Script kiểm số lượng aggregate **21 CSV, 11 PNG, 1 SVG**, xác minh CRC cùng SHA-256 cho từng thành viên, rồi ghi ZIP và checksum. Gói không gồm dữ liệu raw, checkpoint, model bundle hay output theo từng flow. Checksum ZIP được ghi ở file `.zip.sha256` bên cạnh archive. Cùng input và source commit tạo ZIP có hash ổn định. Nếu aggregate được sinh bởi commit khác, hãy truyền đúng commit đó.

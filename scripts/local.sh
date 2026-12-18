@@ -6,7 +6,7 @@ repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 usage() {
     cat <<'EOF'
 Usage:
-  scripts/local.sh build [core|benchmark|packet]
+  scripts/local.sh build [core|benchmark|packet|cicids-day]
   scripts/local.sh run COMMAND [ARG ...]
   scripts/local.sh xai-status /work/JOB.json
   scripts/local.sh xai-stop /work/JOB.json
@@ -21,7 +21,7 @@ EOF
 case "${1:-}" in
     build)
         target=${2:-core}
-        if [[ $# -gt 2 || ( "$target" != core && "$target" != benchmark && "$target" != packet ) ]]; then
+        if [[ $# -gt 2 || ( "$target" != core && "$target" != benchmark && "$target" != packet && "$target" != cicids-day ) ]]; then
             usage >&2
             exit 2
         fi

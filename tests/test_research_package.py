@@ -45,7 +45,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "included suite receipt" in readme
         assert "focused package and CICIDS audit regression suite passed 9 tests" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
-        assert "supplemental CICIDS capture-day audit has 58/140" in readme
+        assert "supplemental CICIDS capture-day audit now has 140/140" in readme
         assert "do not replace the primary 105-run denominator" not in readme
         assert "one deterministic exact scikit-learn KNN result" in readme
         assert "Capture 60 had 0 Normal/51 Attack" in readme
@@ -70,6 +70,9 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/cicids-day-e1-multiseed-progress-20261219.json" in bundle.namelist()
         assert "report/results/cicids-day-e1-multiseed-progress-20261219/seed44-tuesday-ada.json" in bundle.namelist()
         assert "report/results/cicids-day-e1-multiseed-progress-20261219/seed43-friday-dnn.json" in bundle.namelist()
+        assert "report/results/cicids-day-e1-multiseed-complete-20261219.json" in bundle.namelist()
+        assert "report/results/cicids-day-e1-multiseed-complete-20261219/seed46-friday-svm.json" in bundle.namelist()
+        assert "source/requirements-cicids-day-e1-lock.txt" in bundle.namelist()
         assert "source/scripts/audit_cicids_day_e1_partial.py" in bundle.namelist()
         assert "source/tests/test_audit_cicids_day_e1_partial.py" in bundle.namelist()
         assert "report/e2-matched-budget.md" in bundle.namelist()

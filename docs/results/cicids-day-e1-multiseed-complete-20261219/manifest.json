@@ -1,0 +1,120 @@
+{
+  "seed": null,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "selection_split": "validation_day",
+  "features": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "models": [
+    "ada",
+    "knn",
+    "mlp",
+    "rf",
+    "dnn",
+    "lgbm",
+    "svm"
+  ],
+  "validation_max_fpr": 0.01,
+  "max_epochs": 30,
+  "patience": 5,
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "tensorflow": "2.21.0"
+  },
+  "captures": {
+    "monday": {
+      "raw_rows": 529918,
+      "nonfinite": 0,
+      "usable_rows": 214420,
+      "labels": {
+        "BENIGN": 214420
+      },
+      "files_sha256": {
+        "Monday-WorkingHours.pcap_ISCX.csv": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34"
+      }
+    },
+    "tuesday": {
+      "raw_rows": 445909,
+      "nonfinite": 0,
+      "usable_rows": 176425,
+      "labels": {
+        "BENIGN": 175718,
+        "Brute Force": 707
+      },
+      "files_sha256": {
+        "Tuesday-WorkingHours.pcap_ISCX.csv": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851"
+      }
+    },
+    "wednesday": {
+      "raw_rows": 692703,
+      "nonfinite": 0,
+      "usable_rows": 248951,
+      "labels": {
+        "BENIGN": 175992,
+        "DoS/DDoS": 72959
+      },
+      "files_sha256": {
+        "Wednesday-workingHours.pcap_ISCX.csv": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a"
+      }
+    },
+    "thursday": {
+      "raw_rows": 458968,
+      "nonfinite": 0,
+      "usable_rows": 159099,
+      "labels": {
+        "BENIGN": 158925,
+        "Infiltration": 36,
+        "Web Attack": 138
+      },
+      "files_sha256": {
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d"
+      }
+    },
+    "friday": {
+      "raw_rows": 703245,
+      "nonfinite": 0,
+      "usable_rows": 181888,
+      "labels": {
+        "BENIGN": 178428,
+        "DoS/DDoS": 438,
+        "PortScan": 2237,
+        "Bot": 785
+      },
+      "files_sha256": {
+        "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+        "Friday-WorkingHours-Morning.pcap_ISCX.csv": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000"
+      }
+    }
+  },
+  "code_sha256": {
+    "CICIDS-2017/capture_audit.py": "788043a5f64b392677bc566560dcbe69c9c2c6047baaa1adef163f1bb1fccc2f",
+    "CICIDS-2017/cicids_preprocessing.py": "2e03a1acc6a06262cdd310c684b10c293553b55b971147caf8d11d6fba64473a",
+    "Framework/All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+    "Framework/threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  }
+}
