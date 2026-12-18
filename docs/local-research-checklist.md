@@ -1,6 +1,6 @@
 # Rà soát nghiệm thu XAI-IDS trên máy local
 
-Tài liệu bàn giao gốc được kiểm tra ngày 14/12/2026; checklist cập nhật đến 18/12/2026. Mốc code ban đầu lúc đối chiếu là `a985ad2`; audit hiện hành tiếp tục ở commit `da71a14` và các receipt sau đó được dẫn trong [completion audit](completion-audit.md), [handoff](HANDOFF.md) và checklist nghiệm thu. E6 IoT-23 v2 Capture 48/7 đã tiền kiểm theo protocol khóa trước; cả hai thiếu sample Normal/Attack đủ support và dừng trước model score ([Capture 48](results/e6-iot23-capture48-preflight-20261218.md), [Capture 7](results/e6-iot23-capture7-preflight-20261218.md)).
+Tài liệu bàn giao gốc được kiểm tra ngày 14/12/2026; checklist cập nhật đến 18/12/2026. Mốc code ban đầu lúc đối chiếu là `a985ad2`; trạng thái cập nhật tiếp theo được ghi trong [completion audit](completion-audit.md), [handoff](HANDOFF.md) và checklist nghiệm thu. Full suite mới nhất đạt 377 passed, 0 skipped, 4 warnings; gói aggregate đã dựng lại sau hai tiền kiểm IoT-23. E6 IoT-23 v2 `CTU-IoT-Malware-Capture-48-1` và `CTU-IoT-Malware-Capture-7-1` (Mirai) được tiền kiểm theo protocol khóa trước; cả hai thiếu sample Normal/Attack đủ support và dừng trước model score ([Capture 48](results/e6-iot23-capture48-preflight-20261218.md), [Capture 7](results/e6-iot23-capture7-preflight-20261218.md)).
 Nguồn bàn giao là thư mục `X-IDS/` tại commit
 `52fd86f439347521724f0c74c802fbe034728667` của repo bàn giao. Năm tệp gốc
 được lưu nguyên byte tại `docs/handoff-original/` trên máy này. Repo bàn
