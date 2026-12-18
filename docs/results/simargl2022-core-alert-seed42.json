@@ -1,0 +1,349 @@
+{
+  "dataset": "SIMARGL2022 sensor v1",
+  "scope": "Stage 1 only; sensor ALERT; strict capture-day split",
+  "source": {
+    "dataset": "SIMARGL2022 sensor v1",
+    "source_schema": "ALERT",
+    "source_identity": {
+      "source": "h2020simargl/simargl2022",
+      "dataset_id": 2173090,
+      "dataset_version": 1,
+      "archive_sha256": "de5be9bf4f830472b829fc506769c14acc669c3d8a3e320e07f0363e5fc33a1a",
+      "inventory_sha256": "8963e2dd67beac1fb76caa50bc487ceb1ec50f7244cdff3c0b4d3fd49200a8fd",
+      "source_files_sha256": {
+        "dos-03-15-2022-15-44-32.csv": "db20b60035d1d649e0e8b52e88aeb2fc342ef907050af36786d561ffa74b5b28",
+        "dos-03-16-2022-13-45-18.csv": "aed6b86043224c25e38d7fb6b193742e5946592f254719d7c0db06dc396b912d",
+        "dos-03-17-2022-16-22-53.csv": "a30bca40afa4f35060d13cadff57f264d385c3a0ab71d0722fd17f941df0a476",
+        "dos-03-18-2022-19-27-05.csv": "6ae75fdae5209772231ab0688dace100fe063774251ffa53c3b266b373eb92b3",
+        "dos-03-19-2022-20-01-53.csv": "455caad2b4a6efc9d1af815a61a8771a6ecde0b717638e1a5991be894ee02f31",
+        "dos-03-20-2022-14-27-54.csv": "c009a99cb43c45507cf7fd62a3cec594f3036be041f8869c715def3ae13d9f18",
+        "normal-03-15-2022-15-43-44.csv": "f060ccf5fdb1dd8c16084e9ed2fc4962e8fb174dd21b5f5267968e9025b06a73",
+        "normal-03-16-2022-13-44-27.csv": "e4bfdd4bc4d8b33000ed0d929e4c6e6d9e693a2bea4b7cd43ecd0a2a541992c1",
+        "normal-03-17-2022-16-21-30.csv": "66c55eded76fd83347c98967a65a0394f5922df1114e976e81fe55366aabf977",
+        "normal-03-18-2022-19-17-31.csv": "1db4077477f21ab1696e905f3b31d493c2b6c49194f4ace05aa46715aeea105b",
+        "normal-03-18-2022-19-25-48.csv": "22abec0e6ee99b0ad5e5011dcdee8cbdab01d9de46a02eedc5add572473bdc51",
+        "normal-03-19-2022-20-01-16.csv": "263067f6ec5dae233a1fa41e8235d1c91713ff68398bb02c9f5c12753a2feed8",
+        "normal-03-20-2022-14-27-30.csv": "c9644ce7a2c010c264a51cc6f931b41320bd916c38b77fdf2f0c906b442ace36",
+        "portscanning-03-15-2022-15-44-06.csv": "30884e5f14afcd342e2f3a4e67c6676d4b9b5ffbbf5d9fc48370f96dd27eb788",
+        "portscanning-03-16-2022-13-44-50.csv": "99ffb4314b4d1ab86e4d0cc53fc4c562c9e3c9dca14338a1c32218ad29b32c65",
+        "portscanning-03-17-2022-16-22-53.csv": "44d8c6963d39147b37a363a202d0cca0eb2dd3c1dcd17e4b833786c5ce2205ac",
+        "portscanning-03-18-2022-19-27-05.csv": "e35375f8b8134ad203ad18c0e02ea4c0054ddfc521aec6715407c440d875028b",
+        "portscanning-03-19-2022-20-01-45.csv": "db9776a074bcfccd2970b8b83fea4b9b06936fc54a6d44725bf5f569c71de483",
+        "portscanning-03-20-2022-14-27-49.csv": "2ee879daeb31e702090b953ba4bf4c793de07227b1cb9a08103be1352d296008"
+      }
+    },
+    "source_files": {
+      "dos-03-15-2022-15-44-32.csv": {
+        "bytes": 9180829,
+        "sha256": "db20b60035d1d649e0e8b52e88aeb2fc342ef907050af36786d561ffa74b5b28",
+        "rows": 51054,
+        "alert": "Denial of Service"
+      },
+      "dos-03-16-2022-13-45-18.csv": {
+        "bytes": 4143217,
+        "sha256": "aed6b86043224c25e38d7fb6b193742e5946592f254719d7c0db06dc396b912d",
+        "rows": 24422,
+        "alert": "Denial of Service"
+      },
+      "dos-03-17-2022-16-22-53.csv": {
+        "bytes": 219553867,
+        "sha256": "a30bca40afa4f35060d13cadff57f264d385c3a0ab71d0722fd17f941df0a476",
+        "rows": 1286188,
+        "alert": "Denial of Service"
+      },
+      "dos-03-18-2022-19-27-05.csv": {
+        "bytes": 439388176,
+        "sha256": "6ae75fdae5209772231ab0688dace100fe063774251ffa53c3b266b373eb92b3",
+        "rows": 2573974,
+        "alert": "Denial of Service"
+      },
+      "dos-03-19-2022-20-01-53.csv": {
+        "bytes": 226597302,
+        "sha256": "455caad2b4a6efc9d1af815a61a8771a6ecde0b717638e1a5991be894ee02f31",
+        "rows": 1297004,
+        "alert": "Denial of Service"
+      },
+      "dos-03-20-2022-14-27-54.csv": {
+        "bytes": 205958368,
+        "sha256": "c009a99cb43c45507cf7fd62a3cec594f3036be041f8869c715def3ae13d9f18",
+        "rows": 1192519,
+        "alert": "Denial of Service"
+      },
+      "normal-03-15-2022-15-43-44.csv": {
+        "bytes": 202288530,
+        "sha256": "f060ccf5fdb1dd8c16084e9ed2fc4962e8fb174dd21b5f5267968e9025b06a73",
+        "rows": 1316832,
+        "alert": "None"
+      },
+      "normal-03-16-2022-13-44-27.csv": {
+        "bytes": 220941857,
+        "sha256": "e4bfdd4bc4d8b33000ed0d929e4c6e6d9e693a2bea4b7cd43ecd0a2a541992c1",
+        "rows": 1448637,
+        "alert": "None"
+      },
+      "normal-03-17-2022-16-21-30.csv": {
+        "bytes": 688702748,
+        "sha256": "66c55eded76fd83347c98967a65a0394f5922df1114e976e81fe55366aabf977",
+        "rows": 4502798,
+        "alert": "None"
+      },
+      "normal-03-18-2022-19-17-31.csv": {
+        "bytes": 763396311,
+        "sha256": "1db4077477f21ab1696e905f3b31d493c2b6c49194f4ace05aa46715aeea105b",
+        "rows": 5000001,
+        "alert": "None"
+      },
+      "normal-03-18-2022-19-25-48.csv": {
+        "bytes": 700251569,
+        "sha256": "22abec0e6ee99b0ad5e5011dcdee8cbdab01d9de46a02eedc5add572473bdc51",
+        "rows": 4588221,
+        "alert": "None"
+      },
+      "normal-03-19-2022-20-01-16.csv": {
+        "bytes": 258265597,
+        "sha256": "263067f6ec5dae233a1fa41e8235d1c91713ff68398bb02c9f5c12753a2feed8",
+        "rows": 1661764,
+        "alert": "None"
+      },
+      "normal-03-20-2022-14-27-30.csv": {
+        "bytes": 157712983,
+        "sha256": "c9644ce7a2c010c264a51cc6f931b41320bd916c38b77fdf2f0c906b442ace36",
+        "rows": 1033881,
+        "alert": "None"
+      },
+      "portscanning-03-15-2022-15-44-06.csv": {
+        "bytes": 273186570,
+        "sha256": "30884e5f14afcd342e2f3a4e67c6676d4b9b5ffbbf5d9fc48370f96dd27eb788",
+        "rows": 1658370,
+        "alert": "Port Scanning"
+      },
+      "portscanning-03-16-2022-13-44-50.csv": {
+        "bytes": 289527993,
+        "sha256": "99ffb4314b4d1ab86e4d0cc53fc4c562c9e3c9dca14338a1c32218ad29b32c65",
+        "rows": 1754219,
+        "alert": "Port Scanning"
+      },
+      "portscanning-03-17-2022-16-22-53.csv": {
+        "bytes": 31389,
+        "sha256": "44d8c6963d39147b37a363a202d0cca0eb2dd3c1dcd17e4b833786c5ce2205ac",
+        "rows": 198,
+        "alert": "Port Scanning"
+      },
+      "portscanning-03-18-2022-19-27-05.csv": {
+        "bytes": 62363,
+        "sha256": "e35375f8b8134ad203ad18c0e02ea4c0054ddfc521aec6715407c440d875028b",
+        "rows": 396,
+        "alert": "Port Scanning"
+      },
+      "portscanning-03-19-2022-20-01-45.csv": {
+        "bytes": 78770932,
+        "sha256": "db9776a074bcfccd2970b8b83fea4b9b06936fc54a6d44725bf5f569c71de483",
+        "rows": 465907,
+        "alert": "Port Scanning"
+      },
+      "portscanning-03-20-2022-14-27-49.csv": {
+        "bytes": 48668125,
+        "sha256": "2ee879daeb31e702090b953ba4bf4c793de07227b1cb9a08103be1352d296008",
+        "rows": 291302,
+        "alert": "Port Scanning"
+      }
+    },
+    "capture_days": {
+      "train": [
+        "2022-03-15",
+        "2022-03-16",
+        "2022-03-17",
+        "2022-03-18"
+      ],
+      "val": [
+        "2022-03-19"
+      ],
+      "test": [
+        "2022-03-20"
+      ]
+    },
+    "raw_features": [
+      "PROTOCOL_MAP",
+      "FLOW_DURATION_MILLISECONDS",
+      "TCP_FLAGS",
+      "TCP_WIN_MAX_IN",
+      "TCP_WIN_MAX_OUT",
+      "TCP_WIN_MIN_IN",
+      "TCP_WIN_MIN_OUT",
+      "TCP_WIN_MSS_IN",
+      "TCP_WIN_SCALE_IN",
+      "TCP_WIN_SCALE_OUT",
+      "SRC_TOS",
+      "DST_TOS"
+    ],
+    "code_sha256": {
+      "simargl2022_core.py": "d52e713b1625e5bbe0bb0d680e7e7b8f41fe289fc562f0e9eb8c795ace37b602",
+      "simargl_preprocessing.py": "df20e11fc17983fce87b388de511eeb38b50acee3ccbdab9b1dadf45df42ce8a",
+      "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+      "simargl_core.py": "4c2d19165c27c07c1ee3f67af56a0e8aa147c6b112d72ce2849b602fe9a36e11",
+      "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+      "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+    },
+    "split_audit": {
+      "train": {
+        "distinct_pairs": 1830218,
+        "seen_in_earlier_splits": 0,
+        "conflicting_label_vectors": 468,
+        "support": {
+          "Normal": 1822385,
+          "Denial of Service": 7677,
+          "Port Scanning": 156
+        },
+        "support_strict": {
+          "Normal": 1822385,
+          "Denial of Service": 7677,
+          "Port Scanning": 156
+        }
+      },
+      "val": {
+        "distinct_pairs": 259859,
+        "seen_in_earlier_splits": 94606,
+        "conflicting_label_vectors": 156,
+        "support": {
+          "Normal": 259375,
+          "Denial of Service": 389,
+          "Port Scanning": 95
+        },
+        "support_strict": {
+          "Normal": 165238,
+          "Denial of Service": 0,
+          "Port Scanning": 15
+        }
+      },
+      "test": {
+        "distinct_pairs": 133911,
+        "seen_in_earlier_splits": 65214,
+        "conflicting_label_vectors": 121,
+        "support": {
+          "Normal": 133439,
+          "Denial of Service": 381,
+          "Port Scanning": 91
+        },
+        "support_strict": {
+          "Normal": 68683,
+          "Denial of Service": 0,
+          "Port Scanning": 14
+        }
+      }
+    }
+  },
+  "seed": 42,
+  "training": {
+    "best_iteration": 280
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.5.2",
+      "lightgbm": "4.7.0",
+      "joblib": "1.5.3"
+    }
+  },
+  "train_seconds": 27.73574924468994,
+  "validation_threshold": {
+    "threshold": 0.00042784080016329735,
+    "rule": "min_threshold_within_max_fpr",
+    "max_fpr": 0.01,
+    "val_fpr": 0.009973492780111112,
+    "val_fnr": 0.0
+  },
+  "selection_split": "2022-03-19 strict capture-day validation, FPR budget 1%",
+  "support": {
+    "train": {
+      "multiclass": {
+        "Normal": 1822385,
+        "Denial of Service": 7677,
+        "Port Scanning": 156
+      },
+      "binary": {
+        "normal": 1822385,
+        "attack": 7833
+      }
+    },
+    "val": {
+      "multiclass": {
+        "Normal": 165238,
+        "Denial of Service": 0,
+        "Port Scanning": 15
+      },
+      "binary": {
+        "normal": 165238,
+        "attack": 15
+      }
+    },
+    "test": {
+      "multiclass": {
+        "Normal": 68683,
+        "Denial of Service": 0,
+        "Port Scanning": 14
+      },
+      "binary": {
+        "normal": 68683,
+        "attack": 14
+      }
+    }
+  },
+  "validation_operating_point": {
+    "n_normal": 165238,
+    "n_attack": 15,
+    "tn": 163590,
+    "fp": 1648,
+    "fn": 0,
+    "tp": 15,
+    "alerts": 1663,
+    "fpr": 0.009973492780111112,
+    "fnr": 0.0,
+    "recall": 1.0,
+    "precision": 0.009019843656043296,
+    "fpr_wilson_95_row_level": [
+      0.009505639372816047,
+      0.010464129964588944
+    ]
+  },
+  "test_operating_point": {
+    "n_normal": 68683,
+    "n_attack": 14,
+    "tn": 67732,
+    "fp": 951,
+    "fn": 0,
+    "tp": 14,
+    "alerts": 965,
+    "fpr": 0.013846221044508831,
+    "fnr": 0.0,
+    "recall": 1.0,
+    "precision": 0.014507772020725389,
+    "fpr_wilson_95_row_level": [
+      0.012999112456115522,
+      0.014747708016962851
+    ]
+  },
+  "test_auc": 0.9996557684267888,
+  "test_average_precision": 0.24335000274902768,
+  "test_inference_seconds": 0.4218523580057081,
+  "test_inference_rows_per_second": 162846.0732678196,
+  "attack_class_gate_support": {
+    "Denial of Service": {
+      "support": 0,
+      "missed": 0,
+      "fnr": null
+    },
+    "Port Scanning": {
+      "support": 14,
+      "missed": 0,
+      "fnr": 0.0
+    }
+  },
+  "limitations": [
+    "SIMARGL2022 ALERT is a separate sensor version; it does not replace SIMARGL2021 public LABEL in the primary denominator.",
+    "Validation and test contain no DoS and only 15 and 14 novel Port Scanning vectors respectively.",
+    "Capture days come from the same released sensor collection; this is not an external-site holdout.",
+    "Offline raw feature CSV inference only; no PCAP/live capture or SLA claim."
+  ]
+}

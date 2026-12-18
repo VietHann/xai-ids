@@ -64,6 +64,9 @@ REPORT_FILES = (
     "results/genis-cicids-transfer-dos-udp-20261217.json",
     "results/genis-shift-diagnostic-20261217.json",
     "core-simargl-reproduce.md",
+    "core-simargl2022-reproduce.md",
+    "results/simargl2022-sensor-inventory.json",
+    "results/simargl2022-core-alert-seed42.json",
     "results/core-nsl-handoff-rerun-20261217.json",
     "results/simargl-core-public-seed42.json",
     "results/simargl-core-public-seed42-receipt.json",
@@ -299,6 +302,8 @@ SOURCE_FILES = (
     "Framework/All_models.py",
     "Framework/experiment_identity.py",
     "Framework/threshold_audit.py",
+    "Framework/simargl2022_core.py",
+    "tests/test_simargl2022_core.py",
     "scripts/verify_simargl_strict_e1.py",
     "scripts/verify_simargl_grouped_e1.py",
     "tests/test_simargl_grouped_e1_verifier.py",
@@ -405,7 +410,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "scikit-learn KNN result; LightGBM detected 9/39 novel test attacks, while KNN and the other five models "
         "detected none. A separate five-seed R-U-Dead-Yet-to-Slowloris scenario holdout detected 19,785 novel Slowloris vectors with zero misses; its row-weighted test FPR was 1.27–1.43%. This is within the same archive, validation has no DoS, and it is not a capture/session holdout. KNN is one run because its estimator has no random state. The grouped-vector split keeps conflicting-label vectors together but is "
         "random by vector, not an independent capture/session holdout.\n\n"
-        "P0 correction: 70 previously verified NSL/CICIDS runs are retained; SIMARGL2021 P0 was rerun on a grouped-vector split that retains 2,773 conflicting-label vector groups and keeps feature hashes within one partition. All 35 runs were receipt-verified locally after Colab T4 execution. Test macro-F1 is highest for KNN (0.9016), but Port Scanning recall is 0.6289; DNN reaches 0.9586 Port Scanning recall. This random-vector split is not capture/session holdout. The previous curated SIMARGL P0 rows are superseded. See report/results/p0-simargl2021-grouped-v1/.\n\nE5 Stage 1 on the grouped-vector SIMARGL split explained 196,207/196,207 routed alert instances across five seeds; mean LIME R² was 0.1854 and TreeSHAP maximum additivity error was 1.21e-13. E6 Stage 1 evaluated 90 anchors across five model seeds; LIME MAE on real validation neighbors was 0.640 versus 0.075 for the constant baseline, a negative fidelity result. The E6 result JSON has a stale test_scope text field; the report records this metadata issue and the hash-bound inputs/refit receipts match grouped-vector E1. See e5-simargl-public-grouped-vector.md and e6-simargl-grouped-vector-stage1.md.\n\n"
+        "P0 correction: 70 previously verified NSL/CICIDS runs are retained; SIMARGL2021 P0 was rerun on a grouped-vector split that retains 2,773 conflicting-label vector groups and keeps feature hashes within one partition. All 35 runs were receipt-verified locally after Colab T4 execution. Test macro-F1 is highest for KNN (0.9016), but Port Scanning recall is 0.6289; DNN reaches 0.9586 Port Scanning recall. This random-vector split is not capture/session holdout. The previous curated SIMARGL P0 rows are superseded. See report/results/p0-simargl2021-grouped-v1/.\n\nE5 Stage 1 on the grouped-vector SIMARGL split explained 196,207/196,207 routed alert instances across five seeds; mean LIME R² was 0.1854 and TreeSHAP maximum additivity error was 1.21e-13. E6 Stage 1 evaluated 90 anchors across five model seeds; LIME MAE on real validation neighbors was 0.640 versus 0.075 for the constant baseline, a negative fidelity result. The E6 result JSON has a stale test_scope text field; the report records this metadata issue and the hash-bound inputs/refit receipts match grouped-vector E1. See e5-simargl-public-grouped-vector.md and e6-simargl-grouped-vector-stage1.md.\n\nSIMARGL2022 v1 ALERT now also has a separate offline Stage 1 Core adapter, trained on the strict capture-day split. Its seed-42 test had 0/14 missed Port Scanning attacks, 1.385% FPR (951 false positives), and no DoS support; this does not replace SIMARGL2021 public-LABEL in the primary E1 denominator. The model bundle remains outside this aggregate ZIP; source, aggregate evaluation and smoke-tested inference are included in core-simargl2022-reproduce.md.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "
