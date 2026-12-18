@@ -153,6 +153,11 @@ STRICT_SIMARGL_RUN_FILES = tuple(
 )
 REPORT_FILES += (
     "simargl-public-grouped-vector.md",
+    "simargl-public-scenario-holdout.md",
+    "results/e1-simargl2021-scenario-holdout/manifest.json",
+    "results/e1-simargl2021-scenario-holdout/result.json",
+    "results/e1-simargl2021-scenario-holdout/verification-receipt.json",
+    *(f"results/e1-simargl2021-scenario-holdout/seed{seed}.json" for seed in (42, 43, 44, 45, 46)),
     "e5-simargl-public-grouped-vector.md",
     "e6-simargl-grouped-vector-stage1.md",
     "e5-stage1-lime-full-census.md",
@@ -238,6 +243,7 @@ SOURCE_FILES = (
     "RoEduNet-SIMARGL2021/public_forward_e1_prepare.py",
     "RoEduNet-SIMARGL2021/public_archive_audit.py",
     "RoEduNet-SIMARGL2021/public_forward_stage1.py",
+    "RoEduNet-SIMARGL2021/public_scenario_holdout.py",
     "Framework/e1_matrix.py",
     "Framework/e1_stage1_bench.py",
     "Framework/All_models.py",
@@ -250,6 +256,7 @@ SOURCE_FILES = (
     "scripts/colab_simargl_strict_knn_gpu_preflight.py",
     "scripts/verify_simargl_strict_knn.py",
     "tests/test_verify_simargl_strict_knn.py",
+    "scripts/verify_simargl_scenario_holdout.py",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)
@@ -345,7 +352,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
         "supplemental results. Strict-forward adds 30 seeded runs across six models plus one deterministic exact "
         "scikit-learn KNN result; LightGBM detected 9/39 novel test attacks, while KNN and the other five models "
-        "detected none. KNN is one run because its estimator has no random state. The grouped-vector split keeps conflicting-label vectors together but is "
+        "detected none. A separate five-seed R-U-Dead-Yet-to-Slowloris scenario holdout detected 19,785 novel Slowloris vectors with zero misses; its row-weighted test FPR was 1.27–1.43%. This is within the same archive, validation has no DoS, and it is not a capture/session holdout. KNN is one run because its estimator has no random state. The grouped-vector split keeps conflicting-label vectors together but is "
         "random by vector, not an independent capture/session holdout.\n\n"
         "P0 correction: 70 previously verified NSL/CICIDS runs are retained; SIMARGL2021 P0 was rerun on a grouped-vector split that retains 2,773 conflicting-label vector groups and keeps feature hashes within one partition. All 35 runs were receipt-verified locally after Colab T4 execution. Test macro-F1 is highest for KNN (0.9016), but Port Scanning recall is 0.6289; DNN reaches 0.9586 Port Scanning recall. This random-vector split is not capture/session holdout. The previous curated SIMARGL P0 rows are superseded. See report/results/p0-simargl2021-grouped-v1/.\n\nE5 Stage 1 on the grouped-vector SIMARGL split explained 196,207/196,207 routed alert instances across five seeds; mean LIME R² was 0.1854 and TreeSHAP maximum additivity error was 1.21e-13. E6 Stage 1 evaluated 90 anchors across five model seeds; LIME MAE on real validation neighbors was 0.640 versus 0.075 for the constant baseline, a negative fidelity result. The E6 result JSON has a stale test_scope text field; the report records this metadata issue and the hash-bound inputs/refit receipts match grouped-vector E1. See e5-simargl-public-grouped-vector.md and e6-simargl-grouped-vector-stage1.md.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "

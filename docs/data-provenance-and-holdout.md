@@ -25,6 +25,19 @@ giao thức](simargl2022-sensor-source.md).
 checksum của bản dữ liệu lịch sử. Kết quả xác minh nguồn sensor cho phép
 chạy lại từ CSV công khai theo một cấu hình mới có manifest.
 
+### Phép bổ sung theo attack scenario trong SIMARGL2021
+
+Sau khi đối chiếu timestamp trong archive, đã chạy riêng một split R-U-Dead-Yet
+train → part 3 validation → Slowloris test. Feature-hash novelty được lọc mù
+nhãn; test còn 19.785 vector DoS mới và 100.538 vector Normal mới, zero overlap
+feature hash giữa các split. Năm LightGBM seed đạt FNR 0% nhưng row-weighted
+FPR 1,27–1,43%. Validation không có DoS; nó có 92 vector Port Scanning mới.
+Test cùng archive và cùng part 2 file với một phần train, còn validation part 3
+có ngày sau test. Vì vậy đây chỉ là scenario holdout nội bộ để đo riêng việc
+chuyển từ R-U-Dead-Yet sang Slowloris, không phải holdout thời gian tiến, capture,
+session hay xác nhận nguồn độc lập; không cộng vào mẫu số E1. Chi tiết, runtime,
+manifest và verifier ở [báo cáo/receipts](simargl-public-scenario-holdout.md).
+
 ## Tập kiểm độc lập: ứng viên CICIDS 2018 cho mô hình CICIDS 2017
 
 [CSE-CIC-IDS2018 tại UNB](https://www.unb.ca/cic/datasets/ids-2018.html)

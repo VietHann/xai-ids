@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40",
+  "audit_sha256": "f599ebf841e8ecab2c20959578f84fadb573243b644a4cf62740ba6879dabf7b",
+  "manifest_sha256": "24bda0b9fca0c6113fd1dbf689939f5c2031d6f7bcd2948614f7dda5fa3e27ea",
+  "protocol": "simargl2021-public-capture-scenario-supplement-v1",
+  "result_sha256": "71d882ec3f045c6273d35683a57ed8708f6385afd8584f3b4e40bd93349264f9",
+  "run_count": 5,
+  "seed_receipts_sha256": {
+    "seed42.json": "25bfa9a2b775d42f5f1a5eaa57a50901b742772d3f9091dc3a75e6886645f3b3",
+    "seed43.json": "deddb5e0df9fe5e3f49e84fea75fe4f08b4de802a3f6ff47e4a33ee27359598f",
+    "seed44.json": "db4e963289f1bd664b520030558e8cec8bbe75455cb5879dee1385e4997ffb67",
+    "seed45.json": "dabc0c812e3537c07a0b12d6242029ff22900f41074aca7f14db1aa9bb6eb3f6",
+    "seed46.json": "e2895828d944edcafb634ab6e25a4f02a1923f411d69d053e941d5d1351be15a"
+  },
+  "verified": true
+}

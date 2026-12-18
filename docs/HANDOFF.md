@@ -115,6 +115,8 @@ Gói bàn giao sau report audit E1–E6 nằm tại `.local/runs/final-delivery-
 
 **Giao việc cho agent kế tiếp:** bắt đầu từ mục 3. Báo việc đã chạy với nguồn, số dòng/seed, kết quả và link; nói rõ việc bị chặn và phần vẫn có thể tiếp tục. Lấy `main` làm mốc, không tự merge các thay đổi dở; chỉ công bố source, tests và số liệu tổng hợp. Không huấn luyện lại các bài đã hoàn tất chỉ vì tài liệu cũ còn nhắc checkpoint dở.
 
+**Phép bổ sung SIMARGL mới:** R-U-Dead-Yet train → part 3 validation → Slowloris test, 5 LightGBM seed, dùng SIMARGL2021 public v1 `LABEL`. FNR test 0% trên 19.785 vector Slowloris mới; FPR row-weighted 1,27–1,43%. Test dùng cùng archive/part với một phần train, validation không có DoS và nằm ở part sau test theo lịch, vì vậy đây là scenario holdout nội bộ, không phải capture/session hay strict-forward holdout. Không cộng vào 105-run E1. Xem [protocol và giới hạn](simargl-public-scenario-holdout.md), [manifest/seed receipts](results/e1-simargl2021-scenario-holdout/), và verifier.
+
 ## Phép transfer GeNIS bổ sung
 
 **TreeSHAP trên anchor packetization:** 20 flow gốc thật × 5 model seed đã được giải thích; maximum raw-margin additivity error 3,45×10⁻¹⁴. Feature names bị extractor đổi trên variant overlap top-5 TreeSHAP của original ở 100/100 anchor-seed pairs. Paired TreeSHAP stability trên variant cho mean top-5 Jaccard 0,785 và 15/100 decision flips; đây là diagnostic exploratory, ngoài E6 denominator, không chứng minh faithfulness ([báo cáo và receipt](e6-genis-packetization-xai.md)).
