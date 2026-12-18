@@ -121,6 +121,7 @@ REPORT_FILES = (
     "results/test-suite-20261218-main-sync.md",
     "results/test-suite-20261218-package-fix.md",
     "results/test-suite-20261218-knn-supplement.md",
+    "results/test-suite-20261218-packet-image.md",
     "results/run-study-plan-20261218.md",
     "results/test-suite-20261218-grouped-p0.md",
     "results/p0-simargl2021-grouped-v1/summary.csv",
@@ -195,6 +196,9 @@ REPORT_FILES += (
     *STRICT_SIMARGL_RUN_FILES,
 )
 SOURCE_FILES = (
+    ".dockerignore",
+    "Dockerfile.local",
+    "scripts/local.sh",
     "Framework/genis_cfm_join.py",
     "Framework/e6_packetization.py",
     "scripts/map_genis_e1_15.py",
@@ -299,7 +303,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-knn-supplement.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-packet-image.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
