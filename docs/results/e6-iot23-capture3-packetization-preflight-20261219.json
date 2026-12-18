@@ -1,0 +1,77 @@
+{
+  "candidate_pool_sizes": {
+    "Attack": 100,
+    "Normal": 100
+  },
+  "counts": {
+    "ambiguous_tuple_time_candidates_excluded": 0,
+    "rows_binary_attack": 5912,
+    "rows_binary_normal": 178,
+    "rows_duration_eligible": 6090,
+    "rows_labeled": 156103,
+    "rows_positive_bytes": 6111,
+    "rows_tcp": 154158,
+    "rows_total": 156103
+  },
+  "dataset": "IoT-23 v1 CTU-IoT-Malware-Capture-3-1",
+  "extractor": {
+    "jar_sha256": "dcdf25f5ad920fceecde780b7a241eef746add2abe5483ebf1b45e0219e4e1e2",
+    "linux_jnetpcap_native_sha256": "93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49",
+    "name": "CICFlowMeter 4.0",
+    "original_cfm_csv_count": 200,
+    "variant_cfm_csv_count": 38
+  },
+  "no_target_model_scores_accessed_during_preflight": true,
+  "official_page": "https://www.stratosphereips.org/datasets-iot23",
+  "original_cfm_join": {
+    "extraction_receipt_sha256": "c78bf1990bcd012c6117ed414166b8d862a3229bc5e82c8daf2cd969bf2380a6",
+    "sample_manifest_sha256": "f7605780b0ee7efb7a4a7b232d7f99e76bf74179f55fa36b5c51208ab8afdc98",
+    "selected_flows_by_class": {
+      "Attack": 20,
+      "Normal": 20
+    },
+    "valid_flows_by_class": {
+      "Attack": 88,
+      "Normal": 42
+    }
+  },
+  "packetization": {
+    "failed_after_sample_freeze": [
+      {
+        "binary_label": "Normal",
+        "case_id": "Normal-15",
+        "reason": "intersegment delay would reorder packets in the captured flow"
+      },
+      {
+        "binary_label": "Attack",
+        "case_id": "Attack-15",
+        "reason": "intersegment delay would reorder packets in the captured flow"
+      }
+    ],
+    "model_scores_accessed_before_freeze": false,
+    "receipt_sha256": "e161f94d95bd030fdd23d860d7e36afdc7596a2660acf205ca9e35f815313d4a",
+    "selected_cases": 40,
+    "successful_variants": 38
+  },
+  "protocol_id": "e6-iot23-capture3-packetization-v1",
+  "schema_version": 1,
+  "selector": {
+    "candidate_extraction_receipt_sha256": "c3df1952923d1263846bbacecbe3c43a8ff58aa019d5f07722cfe0237426520f",
+    "candidate_pool_manifest_sha256": "3b73c9432d1c2d4ea4e3c0d33342e9cfaa3a56944c442cba65b4f7ac955c7d12",
+    "path": "scripts/select_e6_iot23_packetization_candidates.py",
+    "sha256": "0df6b35c2f833d17362b9a674f0059413c7baab9eef849cb469006f155a154f1"
+  },
+  "source_files": {
+    "pcap": {
+      "bytes": 57919772,
+      "sha256": "c674dc0c8d584fa66e6f00c60df973c5fbacad551c850a76d75ec9952641d00b",
+      "source_url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-3-1/2018-05-21_capture.pcap"
+    },
+    "zeek_conn_labeled": {
+      "bytes": 24383537,
+      "sha256": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0",
+      "source_url": "https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-3-1/bro/conn.log.labeled"
+    }
+  },
+  "status": "sample_frozen_before_model_scoring"
+}

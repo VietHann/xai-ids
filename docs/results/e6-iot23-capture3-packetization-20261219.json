@@ -1,0 +1,320 @@
+{
+  "across_seed_sample_metrics_mean_sd_min_max": {
+    "mean_probability_delta": {
+      "max": -0.01183647234339977,
+      "mean": -0.030943274128605987,
+      "min": -0.06055418341713363,
+      "sample_sd": 0.02065335294874632
+    },
+    "median_probability_delta": {
+      "max": -0.0003375344098647724,
+      "mean": -0.0010459138091829516,
+      "min": -0.0021676641503391536,
+      "sample_sd": 0.0007011512072836115
+    },
+    "original_selected_sample_auc": {
+      "max": 0.6717451523545706,
+      "mean": 0.596398891966759,
+      "min": 0.5304709141274239,
+      "sample_sd": 0.05372818795095159
+    },
+    "original_selected_sample_fnr": {
+      "max": 0.42105263157894735,
+      "mean": 0.28421052631578947,
+      "min": 0.05263157894736842,
+      "sample_sd": 0.15613049446517185
+    },
+    "original_selected_sample_fpr": {
+      "max": 0.7894736842105263,
+      "mean": 0.6631578947368421,
+      "min": 0.42105263157894735,
+      "sample_sd": 0.1422026956432242
+    },
+    "variant_selected_sample_auc": {
+      "max": 0.6052631578947368,
+      "mean": 0.5797783933518006,
+      "min": 0.5443213296398892,
+      "sample_sd": 0.02210866475261486
+    },
+    "variant_selected_sample_fnr": {
+      "max": 0.5789473684210527,
+      "mean": 0.35789473684210527,
+      "min": 0.21052631578947367,
+      "sample_sd": 0.14604670447906956
+    },
+    "variant_selected_sample_fpr": {
+      "max": 0.7368421052631579,
+      "mean": 0.631578947368421,
+      "min": 0.47368421052631576,
+      "sample_sd": 0.09846466807299846
+    }
+  },
+  "dataset": "IoT-23 v1 CTU-IoT-Malware-Capture-3-1",
+  "features_changed": {
+    "Average Packet Size": {
+      "changed_case_count": 38,
+      "max_delta": -1.066666603088379,
+      "mean_delta": -27.05497811969958,
+      "min_delta": -56.212623596191406
+    },
+    "Avg Bwd Segment Size": {
+      "changed_case_count": 36,
+      "max_delta": -6.75,
+      "mean_delta": -38.76425711313883,
+      "min_delta": -93.40476989746094
+    },
+    "Bwd Packet Length Max": {
+      "changed_case_count": 36,
+      "max_delta": -27.0,
+      "mean_delta": -396.75,
+      "min_delta": -720.0
+    },
+    "Bwd Packet Length Mean": {
+      "changed_case_count": 36,
+      "max_delta": -6.75,
+      "mean_delta": -38.76425711313883,
+      "min_delta": -93.40476989746094
+    },
+    "Max Packet Length": {
+      "changed_case_count": 38,
+      "max_delta": -16.0,
+      "mean_delta": -376.7105263157895,
+      "min_delta": -720.0
+    },
+    "Packet Length Mean": {
+      "changed_case_count": 38,
+      "max_delta": -0.7619047164916992,
+      "mean_delta": -25.502389744708413,
+      "min_delta": -53.04075622558594
+    },
+    "Packet Length Std": {
+      "changed_case_count": 38,
+      "max_delta": -5.256745338439941,
+      "mean_delta": -78.37421457391036,
+      "min_delta": -151.23614501953125
+    },
+    "Packet Length Variance": {
+      "changed_case_count": 38,
+      "max_delta": -109.71429443359375,
+      "mean_delta": -26181.53623882093,
+      "min_delta": -78802.234375
+    },
+    "Subflow Bwd Bytes": {
+      "changed_case_count": 1,
+      "max_delta": -14.0,
+      "mean_delta": -14.0,
+      "min_delta": -14.0
+    },
+    "Subflow Fwd Bytes": {
+      "changed_case_count": 2,
+      "max_delta": -13.0,
+      "mean_delta": -13.0,
+      "min_delta": -13.0
+    },
+    "Total Length of Bwd Packets": {
+      "changed_case_count": 1,
+      "max_delta": -27.0,
+      "mean_delta": -27.0,
+      "min_delta": -27.0
+    },
+    "Total Length of Fwd Packets": {
+      "changed_case_count": 2,
+      "max_delta": -26.0,
+      "mean_delta": -26.0,
+      "min_delta": -26.0
+    }
+  },
+  "limitations": [
+    "IoT-23 Capture 3 was selected after earlier IoT-23 preflight work; this is exploratory, not a preregistered independent holdout.",
+    "The 20-per-class sample is hash selected and balanced by design. Per-sample FPR/FNR are descriptive and are not capture prevalence estimates.",
+    "Flow labels are publisher-provided Zeek labels aligned by strict tuple/time windows; they are not independently adjudicated by new analysts.",
+    "CICFlowMeter 4.0 features on IoT-23 are an external extractor domain; the model, transform, and thresholds remain frozen from CICIDS E1.",
+    "Packetization failures and strict-join failures are retained as exclusions after sample freeze; no replacement was selected after scores.",
+    "This is pipeline sensitivity, not a causal explanation or SOC-utility result. Existing E6 faithfulness metrics remain separate."
+  ],
+  "packetization": {
+    "excluded_after_freeze": [
+      {
+        "binary_label": "Normal",
+        "case_id": "Normal-15",
+        "reason": "intersegment delay would reorder packets in the captured flow"
+      },
+      {
+        "binary_label": "Attack",
+        "case_id": "Attack-15",
+        "reason": "intersegment delay would reorder packets in the captured flow"
+      }
+    ],
+    "operation": "split each TCP payload into two contiguous segments with 1 microsecond gap; preserve directional application-byte stream, five-tuple and order; recompute checksums;",
+    "paired_support": {
+      "Attack": 19,
+      "Normal": 19
+    },
+    "selected_cases": 40,
+    "successful_label_window_matched_pairs": 38
+  },
+  "per_seed": [
+    {
+      "attack_alert_recovered": 2,
+      "attack_miss_introduced": 0,
+      "benign_alert_removed": 1,
+      "benign_new_alert": 0,
+      "decision_change_rate": 0.07894736842105263,
+      "decision_changes": 3,
+      "mean_probability_delta": -0.06055418341713363,
+      "median_probability_delta": -0.0010167715553341767,
+      "original_selected_sample_auc": 0.5803324099722992,
+      "original_selected_sample_fnr": 0.42105263157894735,
+      "original_selected_sample_fpr": 0.6842105263157895,
+      "paired_support": {
+        "Attack": 19,
+        "Normal": 19
+      },
+      "seed": 42,
+      "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+      "source_model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+      "threshold": 0.0017242140531065443,
+      "variant_selected_sample_auc": 0.5803324099722991,
+      "variant_selected_sample_fnr": 0.3157894736842105,
+      "variant_selected_sample_fpr": 0.631578947368421
+    },
+    {
+      "attack_alert_recovered": 0,
+      "attack_miss_introduced": 5,
+      "benign_alert_removed": 5,
+      "benign_new_alert": 0,
+      "decision_change_rate": 0.2631578947368421,
+      "decision_changes": 10,
+      "mean_probability_delta": -0.01286713760449125,
+      "median_probability_delta": -0.0011103747439490334,
+      "original_selected_sample_auc": 0.5304709141274239,
+      "original_selected_sample_fnr": 0.3157894736842105,
+      "original_selected_sample_fpr": 0.7368421052631579,
+      "paired_support": {
+        "Attack": 19,
+        "Normal": 19
+      },
+      "seed": 43,
+      "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+      "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+      "source_model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+      "threshold": 0.0011864844013057129,
+      "variant_selected_sample_auc": 0.5831024930747923,
+      "variant_selected_sample_fnr": 0.5789473684210527,
+      "variant_selected_sample_fpr": 0.47368421052631576
+    },
+    {
+      "attack_alert_recovered": 0,
+      "attack_miss_introduced": 0,
+      "benign_alert_removed": 0,
+      "benign_new_alert": 1,
+      "decision_change_rate": 0.02631578947368421,
+      "decision_changes": 1,
+      "mean_probability_delta": -0.0421101288813151,
+      "median_probability_delta": -0.0005972241864276218,
+      "original_selected_sample_auc": 0.6246537396121884,
+      "original_selected_sample_fnr": 0.21052631578947367,
+      "original_selected_sample_fpr": 0.6842105263157895,
+      "paired_support": {
+        "Attack": 19,
+        "Normal": 19
+      },
+      "seed": 44,
+      "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+      "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+      "source_model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+      "threshold": 0.0018825626839917753,
+      "variant_selected_sample_auc": 0.5858725761772854,
+      "variant_selected_sample_fnr": 0.21052631578947367,
+      "variant_selected_sample_fpr": 0.7368421052631579
+    },
+    {
+      "attack_alert_recovered": 0,
+      "attack_miss_introduced": 4,
+      "benign_alert_removed": 2,
+      "benign_new_alert": 0,
+      "decision_change_rate": 0.15789473684210525,
+      "decision_changes": 6,
+      "mean_probability_delta": -0.027348448396690175,
+      "median_probability_delta": -0.0021676641503391536,
+      "original_selected_sample_auc": 0.6717451523545706,
+      "original_selected_sample_fnr": 0.05263157894736842,
+      "original_selected_sample_fpr": 0.7894736842105263,
+      "paired_support": {
+        "Attack": 19,
+        "Normal": 19
+      },
+      "seed": 45,
+      "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+      "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+      "source_model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+      "threshold": 0.0017993830970112104,
+      "variant_selected_sample_auc": 0.6052631578947368,
+      "variant_selected_sample_fnr": 0.2631578947368421,
+      "variant_selected_sample_fpr": 0.6842105263157895
+    },
+    {
+      "attack_alert_recovered": 0,
+      "attack_miss_introduced": 0,
+      "benign_alert_removed": 0,
+      "benign_new_alert": 4,
+      "decision_change_rate": 0.10526315789473684,
+      "decision_changes": 4,
+      "mean_probability_delta": -0.01183647234339977,
+      "median_probability_delta": -0.0003375344098647724,
+      "original_selected_sample_auc": 0.574792243767313,
+      "original_selected_sample_fnr": 0.42105263157894735,
+      "original_selected_sample_fpr": 0.42105263157894735,
+      "paired_support": {
+        "Attack": 19,
+        "Normal": 19
+      },
+      "seed": 46,
+      "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+      "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+      "source_model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+      "threshold": 0.0013771249236897796,
+      "variant_selected_sample_auc": 0.5443213296398892,
+      "variant_selected_sample_fnr": 0.42105263157894735,
+      "variant_selected_sample_fpr": 0.631578947368421
+    }
+  ],
+  "protocol_id": "e6-iot23-capture3-packetization-v1",
+  "schema_version": 1,
+  "scope": "Supplementary exploratory packetization sensitivity; outside E1/E6 primary denominators.",
+  "selection": {
+    "class_support_before_packetization": {
+      "Attack": 20,
+      "Normal": 20
+    },
+    "hash_ordered_score_blind": true,
+    "model_scores_accessed_before_freezing_sample": false,
+    "publisher_labels_only": true
+  },
+  "source_sha256": {
+    "candidate_pool_manifest": "3b73c9432d1c2d4ea4e3c0d33342e9cfaa3a56944c442cba65b4f7ac955c7d12",
+    "extractor_jar": "dcdf25f5ad920fceecde780b7a241eef746add2abe5483ebf1b45e0219e4e1e2",
+    "extractor_native": "93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49",
+    "full_score_receipt_local_only": "bba8547b36d5e266063969197ea84e273fb851d96a97341cf166998df5b6f14d",
+    "packetization_receipt": "e161f94d95bd030fdd23d860d7e36afdc7596a2660acf205ca9e35f815313d4a",
+    "pcap": "c674dc0c8d584fa66e6f00c60df973c5fbacad551c850a76d75ec9952641d00b",
+    "sample_manifest": "f7605780b0ee7efb7a4a7b232d7f99e76bf74179f55fa36b5c51208ab8afdc98",
+    "scorer": "scripts/score_e6_iot23_packetization.py",
+    "scorer_sha256": "43e1940d3fb6e2f3e3160117206e5c643c36278c5c1bc6564260f429a065192e",
+    "source_transform": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4",
+    "zeek_conn_labeled": "9851009bbca03e15089fa1a356dd4b5eee4a98161a51703626058a0b507f50d0"
+  },
+  "status": "scored_label_matched_packetization_sensitivity",
+  "thresholded_decision_changes": {
+    "mean_decision_change_rate": 0.12631578947368421,
+    "sd_decision_change_rate": 0.09001384934993194,
+    "total_decision_changes": 24,
+    "total_paired_case_seed_comparisons": 190
+  }
+}

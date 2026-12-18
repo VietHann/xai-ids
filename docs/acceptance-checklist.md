@@ -6,6 +6,8 @@
 
 **Bổ sung tiền kiểm Capture 34-1 19/12/2026:** parser nhận schema CTU cũ `det_label`; preflight score-blind có 12 Normal và 1.633 Attack đủ TCP payload, nhưng không đạt tối thiểu 20 mẫu mỗi lớp. Dừng trước packet extraction/scoring ([biên bản](results/e6-iot23-capture34-preflight-20261219.md), [receipt](results/e6-iot23-capture34-preflight-20261219.json)). Không thay protocol hay mẫu số E1/E6.
 
+**Bổ sung packetization IoT-23 Capture 3:** 40 flow được khóa trước scoring; sau hai lỗi packetizer còn 19 Normal + 19 Attack strict-join. Có 24/190 model/flow decision changes qua 5 CICIDS seed. FPR/FNR/AUC trên mẫu cân bằng đều chỉ mô tả sample, không phải capture-wide metric; publisher labels chưa được adjudicate độc lập. Đây là transfer sensitivity ngoài E1/E6, không đóng yêu cầu holdout hay SOC review ([báo cáo và receipts](e6-iot23-capture3-packetization.md)).
+
 **Có thể demo học thuật ngay trên NSL-KDD, chưa đủ căn cứ nghiệm thu toàn
 bộ đề án hay triển khai như IDS thực tế.** Demo chứng minh một người khác có
 thể train và nhận báo cáo cảnh báo từ CSV đặc trưng. Nó không chứng minh mô
