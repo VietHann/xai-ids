@@ -1,0 +1,312 @@
+{
+  "artifact_scope": "sanitized aggregate only; case identifiers and per-flow attributions remain in ignored .local output",
+  "by_binary_label": {
+    "Attack": {
+      "decision_flips": 11,
+      "flows": 19,
+      "max_absolute_additivity_error": 4.474198789239381e-14,
+      "mean_normalized_l1_change": 0.17732796457757452,
+      "mean_signed_contribution_cosine": 0.9888050772297569,
+      "mean_spearman_abs_rank": 0.9374337544318614,
+      "mean_top5_jaccard": 0.7649122807017544,
+      "median_top5_jaccard": 0.6666666666666666,
+      "paired_model_flow_explanations": 95
+    },
+    "Normal": {
+      "decision_flips": 13,
+      "flows": 19,
+      "max_absolute_additivity_error": 4.263256414560601e-14,
+      "mean_normalized_l1_change": 0.1635625569022871,
+      "mean_signed_contribution_cosine": 0.9905379027815222,
+      "mean_spearman_abs_rank": 0.939748029327734,
+      "mean_top5_jaccard": 0.8290726817042607,
+      "median_top5_jaccard": 0.6666666666666666,
+      "paired_model_flow_explanations": 95
+    }
+  },
+  "by_binary_label_mean_sd_across_five_model_seeds": {
+    "Attack": {
+      "mean_normalized_l1_change": {
+        "mean": 0.17732796457757452,
+        "sd": 0.014438582624443861
+      },
+      "mean_signed_contribution_cosine": {
+        "mean": 0.9888050772297567,
+        "sd": 0.004271934804515296
+      },
+      "mean_spearman_abs_rank": {
+        "mean": 0.9374337544318614,
+        "sd": 0.00950905949076922
+      },
+      "mean_top5_jaccard": {
+        "mean": 0.7649122807017543,
+        "sd": 0.02353755765789252
+      }
+    },
+    "Normal": {
+      "mean_normalized_l1_change": {
+        "mean": 0.1635625569022871,
+        "sd": 0.017573612386380177
+      },
+      "mean_signed_contribution_cosine": {
+        "mean": 0.9905379027815222,
+        "sd": 0.0032336292866837826
+      },
+      "mean_spearman_abs_rank": {
+        "mean": 0.9397480293277338,
+        "sd": 0.010811093595082623
+      },
+      "mean_top5_jaccard": {
+        "mean": 0.8290726817042605,
+        "sd": 0.03465541056129044
+      }
+    }
+  },
+  "by_binary_label_per_seed_means": {
+    "Attack": [
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.1732628750564155,
+        "mean_signed_contribution_cosine": 0.990619868428688,
+        "mean_spearman_abs_rank": 0.9265071770334931,
+        "mean_top5_jaccard": 0.7543859649122805,
+        "seed": 42
+      },
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.1904817583923686,
+        "mean_signed_contribution_cosine": 0.987237828911406,
+        "mean_spearman_abs_rank": 0.9352517985611509,
+        "mean_top5_jaccard": 0.7894736842105262,
+        "seed": 43
+      },
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.16322953322905875,
+        "mean_signed_contribution_cosine": 0.9912320221517088,
+        "mean_spearman_abs_rank": 0.9523444976076556,
+        "mean_top5_jaccard": 0.7543859649122806,
+        "seed": 44
+      },
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.16511839676698134,
+        "mean_signed_contribution_cosine": 0.9928428435308947,
+        "mean_spearman_abs_rank": 0.9391387559808613,
+        "mean_top5_jaccard": 0.7894736842105262,
+        "seed": 45
+      },
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.1945472594430483,
+        "mean_signed_contribution_cosine": 0.982092823126087,
+        "mean_spearman_abs_rank": 0.9339265429761454,
+        "mean_top5_jaccard": 0.7368421052631579,
+        "seed": 46
+      }
+    ],
+    "Normal": [
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.16217777565085023,
+        "mean_signed_contribution_cosine": 0.9908146829773535,
+        "mean_spearman_abs_rank": 0.9307177033492825,
+        "mean_top5_jaccard": 0.794486215538847,
+        "seed": 42
+      },
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.17635655275860965,
+        "mean_signed_contribution_cosine": 0.9903937965566478,
+        "mean_spearman_abs_rank": 0.9460431654676258,
+        "mean_top5_jaccard": 0.8596491228070174,
+        "seed": 43
+      },
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.13517622108955868,
+        "mean_signed_contribution_cosine": 0.9938333591855354,
+        "mean_spearman_abs_rank": 0.9557894736842105,
+        "mean_top5_jaccard": 0.8596491228070174,
+        "seed": 44
+      },
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.16431070159312194,
+        "mean_signed_contribution_cosine": 0.9923588049014744,
+        "mean_spearman_abs_rank": 0.9335885167464115,
+        "mean_top5_jaccard": 0.8421052631578947,
+        "seed": 45
+      },
+      {
+        "flows": 19,
+        "mean_normalized_l1_change": 0.1797915334192951,
+        "mean_signed_contribution_cosine": 0.9852888702866003,
+        "mean_spearman_abs_rank": 0.9326012873911397,
+        "mean_top5_jaccard": 0.7894736842105262,
+        "seed": 46
+      }
+    ]
+  },
+  "code_sha256": {
+    "paired_tree_shap_runner": "03a7f4f17d5a5eb532856b96e9f3cc5f381af9b76f22265cb8802d8479a2d3c2"
+  },
+  "counts": {
+    "flows": 38,
+    "flows_with_decision_change": 13,
+    "model_seeds": 5,
+    "paired_explanations": 190
+  },
+  "feature_order": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "inputs": {
+    "score_receipt": {
+      "sha256": "bba8547b36d5e266063969197ea84e273fb851d96a97341cf166998df5b6f14d"
+    },
+    "source_transform": {
+      "sha256": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4"
+    }
+  },
+  "limitations": [
+    "This is the same post-hoc hash-selected exploratory sample; it is not a new or confirmatory holdout.",
+    "Publisher Zeek labels are interval-aligned and have not received independent adjudication.",
+    "TreeSHAP decomposes model raw margin; this stability comparison does not prove semantic faithfulness, causality, or analyst utility.",
+    "Packetized variants and explanations remain outside the original E1/E6 acceptance denominators."
+  ],
+  "mean_sd_across_five_model_seeds": {
+    "mean_normalized_l1_change": {
+      "mean": 0.17044526073993083,
+      "sd": 0.01532582664859778
+    },
+    "mean_signed_contribution_cosine": {
+      "mean": 0.9896714900056395,
+      "sd": 0.0036865096548882436
+    },
+    "mean_spearman_abs_rank": {
+      "mean": 0.9385908918797977,
+      "sd": 0.009703683413960619
+    },
+    "mean_top5_jaccard": {
+      "mean": 0.7969924812030075,
+      "sd": 0.026774261427595848
+    }
+  },
+  "overall": {
+    "decision_flips": 24,
+    "flows": 38,
+    "max_absolute_additivity_error": 4.474198789239381e-14,
+    "mean_normalized_l1_change": 0.17044526073993085,
+    "mean_signed_contribution_cosine": 0.9896714900056395,
+    "mean_spearman_abs_rank": 0.9385908918797977,
+    "mean_top5_jaccard": 0.7969924812030076,
+    "median_top5_jaccard": 0.6666666666666666,
+    "paired_model_flow_explanations": 190
+  },
+  "per_seed_means": [
+    {
+      "flows": 38,
+      "mean_normalized_l1_change": 0.16772032535363282,
+      "mean_signed_contribution_cosine": 0.9907172757030204,
+      "mean_spearman_abs_rank": 0.9286124401913878,
+      "mean_top5_jaccard": 0.7744360902255639,
+      "seed": 42
+    },
+    {
+      "flows": 38,
+      "mean_normalized_l1_change": 0.18341915557548918,
+      "mean_signed_contribution_cosine": 0.988815812734027,
+      "mean_spearman_abs_rank": 0.9406474820143883,
+      "mean_top5_jaccard": 0.8245614035087719,
+      "seed": 43
+    },
+    {
+      "flows": 38,
+      "mean_normalized_l1_change": 0.14920287715930872,
+      "mean_signed_contribution_cosine": 0.9925326906686222,
+      "mean_spearman_abs_rank": 0.9540669856459333,
+      "mean_top5_jaccard": 0.8070175438596492,
+      "seed": 44
+    },
+    {
+      "flows": 38,
+      "mean_normalized_l1_change": 0.16471454918005166,
+      "mean_signed_contribution_cosine": 0.9926008242161847,
+      "mean_spearman_abs_rank": 0.9363636363636366,
+      "mean_top5_jaccard": 0.8157894736842105,
+      "seed": 45
+    },
+    {
+      "flows": 38,
+      "mean_normalized_l1_change": 0.18716939643117167,
+      "mean_signed_contribution_cosine": 0.9836908467063435,
+      "mean_spearman_abs_rank": 0.9332639151836425,
+      "mean_top5_jaccard": 0.7631578947368421,
+      "seed": 46
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Post-score paired raw-margin TreeSHAP sensitivity for the same frozen IoT-23 Capture 3 sample and CICIDS E1 models; not primary E6 faithfulness or independent holdout evidence.",
+  "source_models": [
+    {
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "seed": 42,
+      "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "source_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+      "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+      "threshold": 0.0017242140531065443
+    },
+    {
+      "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "seed": 43,
+      "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+      "source_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+      "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+      "threshold": 0.0011864844013057129
+    },
+    {
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "seed": 44,
+      "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+      "source_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+      "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+      "threshold": 0.0018825626839917753
+    },
+    {
+      "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "seed": 45,
+      "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+      "source_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+      "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+      "threshold": 0.0017993830970112104
+    },
+    {
+      "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "seed": 46,
+      "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+      "source_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+      "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+      "threshold": 0.0013771249236897796
+    }
+  ],
+  "status": "completed_exploratory_packetization_paired_tree_shap_stability",
+  "versions": {
+    "lightgbm": "4.7.0",
+    "python": "3.12.16",
+    "shap": "0.46.0"
+  }
+}
