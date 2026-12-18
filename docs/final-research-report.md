@@ -109,7 +109,7 @@ Follow-up trên năm capture dùng các model CICIDS Core Stage 1 đã lưu thay
 
 Dùng threshold E1 khóa, FNR mean ± SD là SMB **60,00% ± 54,77%** (10.000 flows), SSH **50,16% ± 0%** (3.989), capture SSH/FTP **0% ± 0%** (10.101), Slowloris **13,32% ± 1,30%** (29.095), UDP **0% ± 0%** (65.536). Benign FPR là **28,87% ± 14,78%** trên cùng 6.753 flow ở từng scenario; seed-level 45,06% (42–43) và 18,08% (44–46). Đây là transfer khám phá ngoài mẫu số E1/E6, không chứng nhận vận hành. Xem [báo cáo/protocol](genis-multicapture-transfer.md) và [JSON chứa per-seed model, bundle, score, join hashes](results/genis-e1-15-transfer-20261217.json).
 
-**Suite software hiện tại:** sau khi sửa packetizer E6, full suite đạt **372 passed, 0 skipped, 4 warnings trong 73,59 giây** ([receipt](results/test-suite-20261218-e6-padding-fix.md)); các số suite thấp hơn phía trên là mốc lịch sử.
+**Suite software hiện tại:** full suite trên image packet đạt **377 passed, 0 skipped, 4 warnings trong 53,44 giây** sau khi thêm selector/parser PCAP IoT-23 và suite receipt. Đây là kiểm code, không phải metric nghiên cứu ([receipt](results/test-suite-20261218-iot23-packetization-preflight.md)); các số thấp hơn phía trên là mốc lịch sử.
 
 ## GeNIS packetization sensitivity
 
@@ -119,3 +119,7 @@ Phép packetization GeNIS trên 20 flow/4 capture đã được sửa và chạy
 ## Bổ sung: CyberFlowIoT-GICAP exploratory transfer
 
 Một Stage 1 transfer khám phá dùng 5 CICIDS LightGBM checkpoints đã khóa trên 5.662 dòng được ghép từ một capture benign và một capture Nmap Recon của CyberFlowIoT-GICAP. Mean FPR là 0,850% ± 1,806 điểm phần trăm, FNR 67,625% ± 24,399 điểm, recall 32,375% ± 24,399 điểm và ROC-AUC 0,9845 ± 0,0183. AUC cao không đồng nghĩa với recall tốt ở threshold đã khóa; bốn seed bỏ sót phần lớn Nmap và độ lệch giữa seed lớn. Dữ liệu gốc dùng NFStream, còn feature được trích lại bằng CICFlowMeter 4.0; ghép theo tuple hai chiều và thời gian chỉ giữ 5.662 dòng sau khi loại hàng unmatched/reused. Đây là chuyển miền khám phá, ngoài mẫu số E1/E6, không phải capture holdout confirmatory. Xem [phương pháp, provenance và bảng từng seed](e6-cyberflow-external-transfer.md), [join receipt](results/e6-cyberflow-cfm-join-20261217.json) và [transfer receipt](results/e6-cyberflow-stage1-transfer-20261217.json).
+
+## IoT-23 v2 packetization support preflights
+
+Hai nguồn IoT-23 v2 mới được tiền kiểm dưới protocol score-blind riêng. Capture 48 có 0 Normal ứng viên và Capture 7 có 3 Normal/19 Attack sau bộ lọc TCP, byte dương, duration tối đa 120 giây. Cả hai dừng trước packet extraction/CICFlowMeter/model scoring; không nới tiêu chí. Đây là kết quả tiền kiểm âm tính, không thêm vào E1/E6 denominator và không khép structural faithfulness. Xem [Capture 48](results/e6-iot23-capture48-preflight-20261218.md) và [Capture 7](results/e6-iot23-capture7-preflight-20261218.md).

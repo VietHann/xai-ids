@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "preflight_failed_insufficient_candidate_support",
+  "protocol_id": "e6-iot23-capture48-packetization-v1",
+  "dataset": "CTU-IoT-Malware-Capture-48-1",
+  "no_model_scores_accessed": true,
+  "no_feature_extraction_performed": true,
+  "inputs": {
+    "capture_pcap_sha256": "ac2e41f0d5b2479ce5e1779fbaa6d6b73a6151050d86f04f80a872759034865c",
+    "zeek_conn_log_sha256": "9f69946243df93c199876c0783cb4b5fb188e6d2325c593858f2db8fb5fa847f",
+    "readme_sha256": "5eb6dac6ba639050eeb85dd5ecdb4490863a4915af630386ccc3683906d4d2b1",
+    "labels_config_sha256": "ca8a089481ee446de3518d2711ee7b8d515c86400df31ac2be7c13008426f479"
+  },
+  "selector": {
+    "path": "scripts/select_e6_iot23_packetization_candidates.py",
+    "sha256": "dec5330bebe90777bcddce38d7598d279f0f571cff9c11011edff34e5057f808",
+    "source_snapshot_path": "source-snapshots/select_e6_iot23_packetization_candidates-pre-capture7-schema-fix.py",
+    "source_snapshot_sha256": "dec5330bebe90777bcddce38d7598d279f0f571cff9c11011edff34e5057f808",
+    "candidate_pool_manifest_path_local_only": ".local/runs/e6-iot23-capture48-packetization-20261218/candidate-pool-final.json",
+    "candidate_pool_manifest_sha256": "e4e412aec6ac915937648b523b99bd0a8fbb8162c2ca233d899ed4d85008701c"
+  },
+  "selection_rule": {
+    "protocol": "TCP; positive Zeek orig_bytes + resp_bytes; duration in (0,120] seconds; binary label from coarse label; first 100 ascending SHA-256 identities per class; exclude overlapping same-tuple extraction windows within pool without backfill",
+    "required_candidates_per_class": 20
+  },
+  "counts": {
+    "rows_total": 3394338,
+    "rows_labeled": 3394338,
+    "rows_tcp": 3390770,
+    "rows_positive_bytes": 125,
+    "rows_duration_eligible": 123,
+    "rows_binary_normal": 0,
+    "rows_binary_attack": 123,
+    "ambiguous_tuple_time_candidates_excluded": 0,
+    "candidate_pool_normal": 0,
+    "candidate_pool_attack": 100
+  },
+  "reason": "No benign flow meets the frozen TCP, positive-byte, <=120-second criteria; support is below 20 Normal flows. Stop without packet extraction or model scoring.",
+  "limitations": [
+    "This is one IoT-23 v2 Mirai capture and an exploratory supplementary E6 preflight.",
+    "Publisher expert labels are not independently adjudicated by this project.",
+    "This failure does not affect SIMARGL2021 public v1 LABEL denominators."
+  ]
+}

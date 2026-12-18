@@ -33,14 +33,14 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261218-e6-padding-fix.md").read_text()
+    suite_receipt = (repo / "docs/results/test-suite-20261218-iot23-packetization-preflight.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "372 passed, 0 skipped, 4 warnings" in expected_suite_result
+        assert "377 passed, 0 skipped, 4 warnings" in expected_suite_result
         assert expected_suite_result in readme
-        assert "working tree based on 1bbcc9c" in readme
+        assert "working tree based on da71a14" in readme
         assert "included suite receipt" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
         assert "do not replace the primary 105-run denominator" not in readme
@@ -89,6 +89,11 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/e6-genis-packetization-noop-control.md" in bundle.namelist()
         assert "report/results/e6-genis-packetization-noop-control-20261218.json" in bundle.namelist()
         assert "report/results/e6-genis-packetization-sample-20261217.json" in bundle.namelist()
+        assert "report/e6-iot23-capture48-packetization-protocol.md" in bundle.namelist()
+        assert "report/e6-iot23-capture7-packetization-protocol.md" in bundle.namelist()
+        assert "report/results/e6-iot23-capture48-preflight-20261218.json" in bundle.namelist()
+        assert "report/results/e6-iot23-capture7-preflight-20261218.json" in bundle.namelist()
+        assert "source/Framework/e6_iot23_classic_pcap.py" in bundle.namelist()
         assert "report/e6-cyberflow-external-transfer.md" in bundle.namelist()
         assert "report/results/e6-cyberflow-cfm-join-20261217.json" in bundle.namelist()
         assert "report/results/e6-cyberflow-stage1-transfer-20261217.json" in bundle.namelist()
