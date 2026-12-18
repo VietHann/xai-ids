@@ -118,6 +118,12 @@ extraction hay scoring. Cần archive test PCAP trực tiếp từ nguồn chín
 kèm file list, sizes và SHA-256, trước khi chạy transfer. Dữ liệu chỉ được giữ
 trong `.local/data/ciciomt2024/`, không đưa vào Git hoặc ZIP bàn giao.
 
+**Cập nhật 19/12/2026:** mở lại form nguồn chính thức vẫn thấy “Server error.
+Please try again later.”; kiểm tra lại workspace cũng chưa có thư mục dữ liệu
+`.local/data/ciciomt2024/`. Chưa có PCAP mới để inventory hay chấm điểm; kết quả
+ngày 18/12 phía trên vẫn là lần hash trang đã lưu, không gán hash cũ cho lần
+kiểm tra hôm nay.
+
 Khi archive đã có, preflight hash-only (không trích feature hoặc score model)
 có thể chạy bằng:
 
