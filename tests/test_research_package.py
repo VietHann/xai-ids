@@ -82,6 +82,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/test-suite-20261217-cyberflow.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-post-strict-forward.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-final-delivery.md" in bundle.namelist()
+        assert "report/results/run-study-plan-20261218.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-grouped-p0.md" in bundle.namelist()
         assert "report/results/p0-simargl2021-grouped-v1/summary.csv" in bundle.namelist()
         assert "report/results/p0-simargl2021-grouped-v1/classes.csv" in bundle.namelist()

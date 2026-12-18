@@ -115,6 +115,7 @@ REPORT_FILES = (
     "results/test-suite-20261217-cyberflow.md",
     "results/test-suite-20261218-post-strict-forward.md",
     "results/test-suite-20261218-final-delivery.md",
+    "results/run-study-plan-20261218.md",
     "results/test-suite-20261218-grouped-p0.md",
     "results/p0-simargl2021-grouped-v1/summary.csv",
     "results/p0-simargl2021-grouped-v1/classes.csv",
