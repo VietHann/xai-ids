@@ -72,3 +72,9 @@ def test_audit_keeps_only_bounded_label_homogeneous_interval_matches(tmp_path):
     assert mapped[0]["zeek_uid_count"] == "2"
     assert mapped[0]["Dst Port"] == "80"
     assert extraction["e1_destination_port_included"] is True
+    assert result["dataset"] == "IoT-23 v1"
+
+    v2_result = audit_capture(root, "CTU-IoT-Malware-Capture-21-1",
+                              tmp_path / "audit-v2.json", tmp_path / "mapped-v2.csv",
+                              include_destination_port=True, dataset_version="v2")
+    assert v2_result["dataset"] == "IoT-23 v2"

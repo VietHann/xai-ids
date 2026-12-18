@@ -293,9 +293,9 @@ def _verify_bundle(bundle_dir: Path, seed: int, reference: dict,
 def _mapped_target(mapped_csv: Path, join_receipt_path: Path) -> tuple[pd.DataFrame, dict]:
     join_receipt = json.loads(Path(join_receipt_path).read_text(encoding="utf-8"))
     capture_id = str(join_receipt.get("capture_id", ""))
-    if (join_receipt.get("dataset") != "IoT-23 v1"
-            or not re.fullmatch(r"CTU-IoT-Malware-Capture-(?:8|34)-1", capture_id)):
-        raise ValueError("Expected a hash-bound IoT-23 Capture 8 or Capture 34 join receipt")
+    if (join_receipt.get("dataset") not in {"IoT-23 v1", "IoT-23 v2"}
+            or not re.fullmatch(r"CTU-(?:IoT-Malware|Honeypot)-Capture-\d+-\d+", capture_id)):
+        raise ValueError("Expected a hash-bound IoT-23 v1/v2 individual-capture join receipt")
     mapped_info = join_receipt.get("extraction", {}).get("mapped_csv", {})
     if (mapped_info.get("sha256") != sha256(mapped_csv)
             or mapped_info.get("bytes") != Path(mapped_csv).stat().st_size):
@@ -430,7 +430,7 @@ def run_transfer(mapped_csv: Path, join_receipt_path: Path, source_run_receipt: 
         "elapsed_seconds": time.perf_counter() - started,
         "limitations": [
             "This selected capture is supplementary and does not change the three-source E1 denominator.",
-            f"IoT-23 {join_receipt['capture_id']} was selected after exploratory data preflight; it is not preregistered confirmatory evidence.",
+            f"IoT-23 {join_receipt['capture_id']} was selected for a supplementary transfer after the original research began; it is not a preregistered confirmatory result.",
             "The PCAP-to-Zeek/CICFlowMeter mapping is interval-based and label-homogeneous, not a one-to-one publisher-flow reconstruction.",
             "CICFlowMeter 4.0 feature implementations can differ from the CICIDS-2017 source extractor; extractor shift and domain shift remain confounded.",
             "IoT-23 detail families with fewer than 30 mapped rows do not support family-level performance conclusions.",

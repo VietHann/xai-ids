@@ -86,7 +86,10 @@ def parse_cfm_start(value: str) -> float:
 def audit_capture(root: Path, source_id: str, out_json: Path, out_csv: Path,
                   extractor_jar: Path | None = None, native_library: Path | None = None,
                   extractor_runtime: str | None = None,
-                  include_destination_port: bool = False) -> dict:
+                  include_destination_port: bool = False,
+                  dataset_version: str = "v1") -> dict:
+    if dataset_version not in {"v1", "v2"}:
+        raise ValueError("dataset_version must be v1 or v2")
     pcap = root / "capture.pcap"
     zeek_path = root / "conn.log.labeled"
     cfm_path = root / "cfm-output" / "capture.pcap_Flow.csv"
@@ -170,7 +173,7 @@ def audit_capture(root: Path, source_id: str, out_json: Path, out_csv: Path,
 
     report = {
         "schema_version": 1,
-        "dataset": "IoT-23 v1",
+        "dataset": f"IoT-23 {dataset_version}",
         "capture_id": source_id,
         "source_files": {
             "pcap": {"path": str(pcap), "bytes": pcap.stat().st_size, "sha256": sha256(pcap)},
@@ -241,10 +244,12 @@ def main() -> None:
     parser.add_argument("--extractor-runtime")
     parser.add_argument("--include-destination-port", action="store_true",
                         help="retain Dst Port for frozen CICIDS-2017 E1 feature mapping")
+    parser.add_argument("--dataset-version", choices=("v1", "v2"), default="v1",
+                        help="IoT-23 publisher version for provenance; default v1")
     args = parser.parse_args()
     report = audit_capture(args.root, args.capture_id, args.out_json, args.out_csv,
                            args.extractor_jar, args.native_library, args.extractor_runtime,
-                           args.include_destination_port)
+                           args.include_destination_port, args.dataset_version)
     extraction = report["extraction"]
     print(json.dumps({
         "capture_id": args.capture_id,

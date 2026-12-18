@@ -33,14 +33,15 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261218-iot23-capture8.md").read_text()
+    suite_receipt = (repo / "docs/results/test-suite-20261218-iot23-v2-capture21.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "367 passed, 0 skipped, 4 warnings" in expected_suite_result
+        assert "368 passed, 0 skipped, 4 warnings" in expected_suite_result
         assert expected_suite_result in readme
-        assert "latest main-branch suite receipt" in readme
+        assert "working tree based on ce9eae8" in readme
+        assert "included suite receipt" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
         assert "do not replace the primary 105-run denominator" not in readme
         assert "one deterministic exact scikit-learn KNN result" in readme
@@ -95,10 +96,15 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/test-suite-20261218-scenario-holdout.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-iot23-capture34.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-iot23-capture8.md" in bundle.namelist()
+        assert "report/results/test-suite-20261218-iot23-v2-capture21.md" in bundle.namelist()
         assert "report/results/iot23-ctu34-e1-15feature-join-20261218.json" in bundle.namelist()
         assert "report/results/iot23-ctu34-e1-15feature-transfer-20261218.json" in bundle.namelist()
         assert "report/results/iot23-ctu8-e1-15feature-join-20261218.json" in bundle.namelist()
         assert "report/results/iot23-ctu8-e1-15feature-transfer-20261218.json" in bundle.namelist()
+        assert "report/iot23-v2-capture-transfer-protocol.md" in bundle.namelist()
+        assert "report/results/iot23-v2-capture21-transfer-20261218.md" in bundle.namelist()
+        assert "report/results/iot23-v2-capture21-join-20261218.json" in bundle.namelist()
+        assert "report/results/iot23-v2-capture21-transfer-20261218.json" in bundle.namelist()
         assert "report/results/report-generator-audit-20261218.md" in bundle.namelist()
         assert "report/e6-real-neighbors.md" in bundle.namelist()
         assert "report/e6-simargl-public-stage1.md" in bundle.namelist()

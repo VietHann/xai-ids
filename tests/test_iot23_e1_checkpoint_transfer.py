@@ -1,3 +1,6 @@
+import hashlib
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -5,6 +8,7 @@ import pytest
 from Framework.iot23_e1_checkpoint_transfer import (
     E1_15_CFM_COLUMNS,
     TOP_FEATURES,
+    _mapped_target,
     feature_shift,
     map_target_features,
     target_metrics,
@@ -73,3 +77,31 @@ def test_feature_shift_is_descriptive_by_source_bins_and_label():
         "Benign", "Malicious"
     }
     assert result["ranking_by_all_target_psi"][0] == TOP_FEATURES[0]
+
+
+def test_mapped_target_accepts_hash_bound_iot23_v2_capture(tmp_path):
+    target_columns = [E1_15_CFM_COLUMNS.get(name, name) for name in TOP_FEATURES]
+    frame = pd.DataFrame({name: [1.0, 2.0] for name in target_columns})
+    frame["label"] = ["Benign", "Malicious"]
+    frame["detail_label"] = ["-", "C&C-Torii"]
+    mapped_csv = tmp_path / "mapped.csv"
+    frame.to_csv(mapped_csv, index=False)
+    join_receipt = {
+        "dataset": "IoT-23 v2",
+        "capture_id": "CTU-IoT-Malware-Capture-21-1",
+        "extraction": {
+            "mapped_rows": 2,
+            "mapped_detail_label_counts": {"-": 1, "C&C-Torii": 1},
+            "mapped_csv": {
+                "bytes": mapped_csv.stat().st_size,
+                "sha256": hashlib.sha256(mapped_csv.read_bytes()).hexdigest(),
+            },
+        },
+    }
+    receipt_path = tmp_path / "join.json"
+    receipt_path.write_text(json.dumps(join_receipt), encoding="utf-8")
+
+    mapped, receipt = _mapped_target(mapped_csv, receipt_path)
+
+    assert len(mapped) == 2
+    assert receipt["dataset"] == "IoT-23 v2"

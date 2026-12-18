@@ -30,6 +30,10 @@ REPORT_FILES = (
     "results/iot23-ctu8-diagnostic-20261217.json",
     "results/iot23-ctu8-e1-15feature-join-20261218.json",
     "results/iot23-ctu8-e1-15feature-transfer-20261218.json",
+    "iot23-v2-capture-transfer-protocol.md",
+    "results/iot23-v2-capture21-transfer-20261218.md",
+    "results/iot23-v2-capture21-join-20261218.json",
+    "results/iot23-v2-capture21-transfer-20261218.json",
     "results/iot23-ctu34-transfer-20261218.json",
     "results/iot23-ctu34-diagnostic-20261218.json",
     "results/iot23-ctu34-e1-15feature-join-20261218.json",
@@ -133,6 +137,7 @@ REPORT_FILES = (
     "results/test-suite-20261218-scenario-holdout.md",
     "results/test-suite-20261218-iot23-capture34.md",
     "results/test-suite-20261218-iot23-capture8.md",
+    "results/test-suite-20261218-iot23-v2-capture21.md",
     "results/report-generator-audit-20261218.md",
     "e6-real-neighbors.md",
     "e6-simargl-public-stage1.md",
@@ -329,7 +334,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-iot23-capture8.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-iot23-v2-capture21.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
@@ -360,7 +365,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        f"{suite_result} on main at {suite_commit}; see the latest main-branch suite receipt. "
+        f"{suite_result} on the working tree based on {suite_commit}; see the included suite receipt. "
         "source/ includes the E1–E6 study orchestrator and its receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
