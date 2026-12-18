@@ -2,6 +2,8 @@
 
 **Status: score-blind protocol, frozen before downloading or parsing the flow labels.** This is an exploratory source outside the E1/E6 acceptance denominators. It does not change the user's decision to retain SIMARGL2021 public v1 `LABEL` as the primary E1 source or to report SIMARGL2022 separately.
 
+**Protocol v1 stopped at schema precheck:** the v2 `zeek-labeled/conn.log` header has no `label` or detailed-label columns. No flow rows were parsed. The publisher's explicitly labeled root file is handled under the separately frozen [protocol v2](e6-iot23-capture60-packetization-protocol-v2.md); this document remains the record of the first source choice and stop.
+
 ## Source selection and provenance
 
 Select `CTU-IoT-Malware-Capture-60-1` because the official IoT-23 v2 inventory identifies it as the largest malware capture by packet count: Gafgyt on a Raspberry Pi, 271,150,516 packets over 23.99 hours. The publisher provides original PCAP and expert-labeled Zeek flows; the v2 `zeek-labeled/conn.log` is the flow source for this preflight. The directory lists this file at 381 MB. Sources: [official Capture 60 page](https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-IoT-Malware-Capture-60-1/) and [v2 labeled-flow directory](https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-IoT-Malware-Capture-60-1/zeek-labeled/).
