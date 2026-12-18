@@ -1,0 +1,117 @@
+{
+  "model": "knn",
+  "days": {
+    "train": [
+      "monday",
+      "tuesday",
+      "friday"
+    ],
+    "validation": "thursday",
+    "test": "wednesday"
+  },
+  "training": {},
+  "train_time_s": 2.3798811435699463,
+  "seed": 43,
+  "max_epochs": 30,
+  "patience": 5,
+  "n_train": 558976,
+  "threshold": {
+    "threshold": 2.0,
+    "rule": "no_alert_within_budget",
+    "max_fpr": 0.01,
+    "val_fpr": 0.0,
+    "val_fnr": 1.0
+  },
+  "validation": {
+    "n_normal": 158925,
+    "n_attack": 174,
+    "tn": 158925,
+    "fp": 0,
+    "fn": 174,
+    "tp": 0,
+    "alerts": 0,
+    "fpr": 0.0,
+    "fnr": 1.0,
+    "recall": 0.0,
+    "precision": null,
+    "fpr_wilson_95_row_level": [
+      0.0,
+      2.417093578127836e-05
+    ]
+  },
+  "test": {
+    "n_normal": 175992,
+    "n_attack": 72959,
+    "tn": 175992,
+    "fp": 0,
+    "fn": 72959,
+    "tp": 0,
+    "alerts": 0,
+    "fpr": 0.0,
+    "fnr": 1.0,
+    "recall": 0.0,
+    "precision": null,
+    "fpr_wilson_95_row_level": [
+      0.0,
+      2.1826986301792507e-05
+    ]
+  },
+  "validation_roc_auc": 0.4942995412785978,
+  "validation_average_precision": 0.0010866695253114757,
+  "test_roc_auc": 0.9725242884076598,
+  "test_average_precision": 0.9493229935289557,
+  "validation_rows_with_train_feature_hash": 19707,
+  "test_rows_with_train_or_validation_feature_hash": 22376,
+  "unseen_feature_test_label_counts": {
+    "normal": 153631,
+    "attack": 72944
+  },
+  "unseen_feature_test": {
+    "n_normal": 153631,
+    "n_attack": 72944,
+    "tn": 153631,
+    "fp": 0,
+    "fn": 72944,
+    "tp": 0,
+    "alerts": 0,
+    "fpr": 0.0,
+    "fnr": 1.0,
+    "recall": 0.0,
+    "precision": null,
+    "fpr_wilson_95_row_level": [
+      0.0,
+      2.5003825852378455e-05
+    ]
+  },
+  "test_attack_types": {
+    "DoS/DDoS": {
+      "n": 72959,
+      "missed": 72959,
+      "present_in_train": true
+    }
+  },
+  "test_attacks_by_train_label_availability": {
+    "label_seen_in_train": {
+      "n": 72959,
+      "missed": 72959,
+      "fnr": 1.0
+    },
+    "label_absent_from_train": {
+      "n": 0,
+      "missed": 0,
+      "fnr": null
+    }
+  },
+  "unseen_feature_test_attacks_by_train_label_availability": {
+    "label_seen_in_train": {
+      "n": 72944,
+      "missed": 72944,
+      "fnr": 1.0
+    },
+    "label_absent_from_train": {
+      "n": 0,
+      "missed": 0,
+      "fnr": null
+    }
+  }
+}

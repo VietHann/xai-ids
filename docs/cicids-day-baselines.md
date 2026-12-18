@@ -5,6 +5,11 @@ không phải hoàn tất E1 7 mô hình × 5 seed. Chạy nguyên cấu hình t
 LightGBM, AdaBoost cây sâu tối đa 3 và Linear SVM có hiệu chỉnh sigmoid
 chỉ từ train. Không chỉnh riêng mô hình theo kết quả test.
 
+Đây là giao thức cũ 12 lượt trên seed 42, không phải ma trận 7 mô hình × 5
+seed. Một phép mở rộng khác hiện có 58/140 run hợp lệ trên seed 42–44;
+xem [audit capture-day nhiều seed](cicids-day-e1-multiseed-progress.md).
+Không gộp hai giao thức hoặc gọi phần mở rộng là kết quả đủ năm seed.
+
 - Đủ 8 CSV; không giới hạn số dòng sau lọc và bỏ trùng. Giữ nguyên 15 cột,
   nhãn gộp, bốn cặp ngày validation/test và ba ngày train trong mỗi lượt.
   Đây là độ bền khi đổi ngày, **không** phải đánh giá theo thứ tự thời gian.

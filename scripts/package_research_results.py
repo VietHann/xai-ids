@@ -253,6 +253,18 @@ REPORT_FILES += (
     "results/e1-simargl2021-strict-forward/knn-gpu-preflight.json",
     *STRICT_SIMARGL_RUN_FILES,
 )
+REPORT_FILES += (
+    "cicids-day-baselines.md",
+    "cicids-day-e1-multiseed-progress.md",
+    "results/cicids-day-e1-multiseed-progress-20261219.json",
+    "results/cicids-day-e1-multiseed-progress-20261219/manifest.json",
+    *(f"results/cicids-day-e1-multiseed-progress-20261219/seed{seed}-{day}-{model}.json"
+      for seed in (42, 43)
+      for day in ("tuesday", "wednesday", "thursday", "friday")
+      for model in ("ada", "knn", "mlp", "rf", "dnn", "lgbm", "svm")),
+    "results/cicids-day-e1-multiseed-progress-20261219/seed44-tuesday-ada.json",
+    "results/cicids-day-e1-multiseed-progress-20261219/seed44-tuesday-knn.json",
+)
 SOURCE_FILES = (
     ".dockerignore",
     "Dockerfile.local",
@@ -321,6 +333,8 @@ SOURCE_FILES = (
     "tests/test_stage2.py",
     "tests/test_e2_retry.py",
     "scripts/package_research_results.py",
+    "scripts/audit_cicids_day_e1_partial.py",
+    "tests/test_audit_cicids_day_e1_partial.py",
     "scripts/verify_simargl_strict_e1.py",
     "scripts/verify_simargl_grouped_e1.py",
     "tests/test_simargl_grouped_e1_verifier.py",
@@ -421,14 +435,14 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
         f"{suite_result} on the working tree based on {suite_commit}; see the included suite receipt. "
-        "The focused package regression for SIMARGL2022 Core passed 10 tests; "
-        "source/ includes the E1–E6 study orchestrator, TabNet epoch-resume implementation, and receipt-validation tests. "
+        "The focused package and CICIDS audit regression suite passed 9 tests. "
+        "Source/ includes the E1–E6 study orchestrator, TabNet epoch-resume implementation, CICIDS day-audit verifier, and receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
         "supplemental results. The part-2 SIMARGL2021 file/date holdout trained on part 1 and tested 118,718 new DoS plus 576,076 Normal feature/label pairs. Across five repeated model seeds, source-row-weighted FNR was 46.6280% and distinct-pair FNR was 23.8700%; this is not five independent holdouts and the CSV has no validated session ID/raw PCAP provenance. See report/simargl-public-part2-holdout.md and its hash-bound receipt. Strict-forward adds 30 seeded runs across six models plus one deterministic exact "
         "scikit-learn KNN result; LightGBM detected 9/39 novel test attacks, while KNN and the other five models "
         "detected none. A separate five-seed R-U-Dead-Yet-to-Slowloris scenario holdout detected 19,785 novel Slowloris vectors with zero misses; its row-weighted test FPR was 1.27–1.43%. This is within the same archive, validation has no DoS, and it is not a capture/session holdout. KNN is one run because its estimator has no random state. The grouped-vector split keeps conflicting-label vectors together but is "
-        "random by vector, not an independent capture/session holdout.\n\n"
+        "random by vector, not an independent capture/session holdout. The supplemental CICIDS capture-day audit has 58/140 verified model/day/seed receipts (seeds 42 and 43 complete; seed 44 has 2/28); it is descriptive on previously examined days and does not change E1's denominator. See report/cicids-day-e1-multiseed-progress.md and its receipts.\n\n"
         "P0 correction: 70 previously verified NSL/CICIDS runs are retained; SIMARGL2021 P0 was rerun on a grouped-vector split that retains 2,773 conflicting-label vector groups and keeps feature hashes within one partition. All 35 runs were receipt-verified locally after Colab T4 execution. Test macro-F1 is highest for KNN (0.9016), but Port Scanning recall is 0.6289; DNN reaches 0.9586 Port Scanning recall. This random-vector split is not capture/session holdout. The previous curated SIMARGL P0 rows are superseded. See report/results/p0-simargl2021-grouped-v1/.\n\nE5 Stage 1 on the grouped-vector SIMARGL split explained 196,207/196,207 routed alert instances across five seeds; mean LIME R² was 0.1854 and TreeSHAP maximum additivity error was 1.21e-13. E6 Stage 1 evaluated 90 anchors across five model seeds; LIME MAE on real validation neighbors was 0.640 versus 0.075 for the constant baseline, a negative fidelity result. The E6 result JSON has a stale test_scope text field; the report records this metadata issue and the hash-bound inputs/refit receipts match grouped-vector E1. See e5-simargl-public-grouped-vector.md and e6-simargl-grouped-vector-stage1.md.\n\nSIMARGL2022 v1 ALERT now also has a separate offline Stage 1 Core adapter, trained on the strict capture-day split. Its seed-42 test had 0/14 missed Port Scanning attacks, 1.385% FPR (951 false positives), and no DoS support; this does not replace SIMARGL2021 public-LABEL in the primary E1 denominator. The model bundle remains outside this aggregate ZIP; source, aggregate evaluation, unlabeled inference smoke test and relocated-bundle parity receipt are included in core-simargl2022-reproduce.md.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "

@@ -1,0 +1,1786 @@
+{
+  "schema_version": 1,
+  "status": "partial",
+  "dataset": "CICIDS-2017 official publisher CSVs; capture-day supplemental Stage 1 audit",
+  "source_revision": "3a52bc3",
+  "protocol": {
+    "selection_split": "validation_day",
+    "models": [
+      "ada",
+      "knn",
+      "mlp",
+      "rf",
+      "dnn",
+      "lgbm",
+      "svm"
+    ],
+    "seeds_expected": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "test_days": [
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday"
+    ],
+    "max_fpr": 0.01,
+    "max_epochs": 30,
+    "patience": 5,
+    "summary_unit": "seed-level results grouped by test day; folds are not pooled"
+  },
+  "raw_capture_manifest": {
+    "monday": {
+      "raw_rows": 529918,
+      "nonfinite": 0,
+      "usable_rows": 214420,
+      "labels": {
+        "BENIGN": 214420
+      },
+      "files_sha256": {
+        "Monday-WorkingHours.pcap_ISCX.csv": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34"
+      }
+    },
+    "tuesday": {
+      "raw_rows": 445909,
+      "nonfinite": 0,
+      "usable_rows": 176425,
+      "labels": {
+        "BENIGN": 175718,
+        "Brute Force": 707
+      },
+      "files_sha256": {
+        "Tuesday-WorkingHours.pcap_ISCX.csv": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851"
+      }
+    },
+    "wednesday": {
+      "raw_rows": 692703,
+      "nonfinite": 0,
+      "usable_rows": 248951,
+      "labels": {
+        "BENIGN": 175992,
+        "DoS/DDoS": 72959
+      },
+      "files_sha256": {
+        "Wednesday-workingHours.pcap_ISCX.csv": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a"
+      }
+    },
+    "thursday": {
+      "raw_rows": 458968,
+      "nonfinite": 0,
+      "usable_rows": 159099,
+      "labels": {
+        "BENIGN": 158925,
+        "Infiltration": 36,
+        "Web Attack": 138
+      },
+      "files_sha256": {
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d"
+      }
+    },
+    "friday": {
+      "raw_rows": 703245,
+      "nonfinite": 0,
+      "usable_rows": 181888,
+      "labels": {
+        "BENIGN": 178428,
+        "DoS/DDoS": 438,
+        "PortScan": 2237,
+        "Bot": 785
+      },
+      "files_sha256": {
+        "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+        "Friday-WorkingHours-Morning.pcap_ISCX.csv": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000"
+      }
+    }
+  },
+  "checkpoint_manifests": [
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/manifest.json",
+      "sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/manifest.json",
+      "sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed44-partial-20261217/manifest.json",
+      "sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    }
+  ],
+  "observed_runs": 58,
+  "expected_runs": 140,
+  "runs_by_seed": {
+    "42": 28,
+    "43": 28,
+    "44": 2,
+    "45": 0,
+    "46": 0
+  },
+  "missing_runs": [
+    {
+      "seed": 44,
+      "test_day": "friday",
+      "model": "ada"
+    },
+    {
+      "seed": 44,
+      "test_day": "friday",
+      "model": "dnn"
+    },
+    {
+      "seed": 44,
+      "test_day": "friday",
+      "model": "knn"
+    },
+    {
+      "seed": 44,
+      "test_day": "friday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 44,
+      "test_day": "friday",
+      "model": "mlp"
+    },
+    {
+      "seed": 44,
+      "test_day": "friday",
+      "model": "rf"
+    },
+    {
+      "seed": 44,
+      "test_day": "friday",
+      "model": "svm"
+    },
+    {
+      "seed": 44,
+      "test_day": "thursday",
+      "model": "ada"
+    },
+    {
+      "seed": 44,
+      "test_day": "thursday",
+      "model": "dnn"
+    },
+    {
+      "seed": 44,
+      "test_day": "thursday",
+      "model": "knn"
+    },
+    {
+      "seed": 44,
+      "test_day": "thursday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 44,
+      "test_day": "thursday",
+      "model": "mlp"
+    },
+    {
+      "seed": 44,
+      "test_day": "thursday",
+      "model": "rf"
+    },
+    {
+      "seed": 44,
+      "test_day": "thursday",
+      "model": "svm"
+    },
+    {
+      "seed": 44,
+      "test_day": "tuesday",
+      "model": "dnn"
+    },
+    {
+      "seed": 44,
+      "test_day": "tuesday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 44,
+      "test_day": "tuesday",
+      "model": "mlp"
+    },
+    {
+      "seed": 44,
+      "test_day": "tuesday",
+      "model": "rf"
+    },
+    {
+      "seed": 44,
+      "test_day": "tuesday",
+      "model": "svm"
+    },
+    {
+      "seed": 44,
+      "test_day": "wednesday",
+      "model": "ada"
+    },
+    {
+      "seed": 44,
+      "test_day": "wednesday",
+      "model": "dnn"
+    },
+    {
+      "seed": 44,
+      "test_day": "wednesday",
+      "model": "knn"
+    },
+    {
+      "seed": 44,
+      "test_day": "wednesday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 44,
+      "test_day": "wednesday",
+      "model": "mlp"
+    },
+    {
+      "seed": 44,
+      "test_day": "wednesday",
+      "model": "rf"
+    },
+    {
+      "seed": 44,
+      "test_day": "wednesday",
+      "model": "svm"
+    },
+    {
+      "seed": 45,
+      "test_day": "friday",
+      "model": "ada"
+    },
+    {
+      "seed": 45,
+      "test_day": "friday",
+      "model": "dnn"
+    },
+    {
+      "seed": 45,
+      "test_day": "friday",
+      "model": "knn"
+    },
+    {
+      "seed": 45,
+      "test_day": "friday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 45,
+      "test_day": "friday",
+      "model": "mlp"
+    },
+    {
+      "seed": 45,
+      "test_day": "friday",
+      "model": "rf"
+    },
+    {
+      "seed": 45,
+      "test_day": "friday",
+      "model": "svm"
+    },
+    {
+      "seed": 45,
+      "test_day": "thursday",
+      "model": "ada"
+    },
+    {
+      "seed": 45,
+      "test_day": "thursday",
+      "model": "dnn"
+    },
+    {
+      "seed": 45,
+      "test_day": "thursday",
+      "model": "knn"
+    },
+    {
+      "seed": 45,
+      "test_day": "thursday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 45,
+      "test_day": "thursday",
+      "model": "mlp"
+    },
+    {
+      "seed": 45,
+      "test_day": "thursday",
+      "model": "rf"
+    },
+    {
+      "seed": 45,
+      "test_day": "thursday",
+      "model": "svm"
+    },
+    {
+      "seed": 45,
+      "test_day": "tuesday",
+      "model": "ada"
+    },
+    {
+      "seed": 45,
+      "test_day": "tuesday",
+      "model": "dnn"
+    },
+    {
+      "seed": 45,
+      "test_day": "tuesday",
+      "model": "knn"
+    },
+    {
+      "seed": 45,
+      "test_day": "tuesday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 45,
+      "test_day": "tuesday",
+      "model": "mlp"
+    },
+    {
+      "seed": 45,
+      "test_day": "tuesday",
+      "model": "rf"
+    },
+    {
+      "seed": 45,
+      "test_day": "tuesday",
+      "model": "svm"
+    },
+    {
+      "seed": 45,
+      "test_day": "wednesday",
+      "model": "ada"
+    },
+    {
+      "seed": 45,
+      "test_day": "wednesday",
+      "model": "dnn"
+    },
+    {
+      "seed": 45,
+      "test_day": "wednesday",
+      "model": "knn"
+    },
+    {
+      "seed": 45,
+      "test_day": "wednesday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 45,
+      "test_day": "wednesday",
+      "model": "mlp"
+    },
+    {
+      "seed": 45,
+      "test_day": "wednesday",
+      "model": "rf"
+    },
+    {
+      "seed": 45,
+      "test_day": "wednesday",
+      "model": "svm"
+    },
+    {
+      "seed": 46,
+      "test_day": "friday",
+      "model": "ada"
+    },
+    {
+      "seed": 46,
+      "test_day": "friday",
+      "model": "dnn"
+    },
+    {
+      "seed": 46,
+      "test_day": "friday",
+      "model": "knn"
+    },
+    {
+      "seed": 46,
+      "test_day": "friday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 46,
+      "test_day": "friday",
+      "model": "mlp"
+    },
+    {
+      "seed": 46,
+      "test_day": "friday",
+      "model": "rf"
+    },
+    {
+      "seed": 46,
+      "test_day": "friday",
+      "model": "svm"
+    },
+    {
+      "seed": 46,
+      "test_day": "thursday",
+      "model": "ada"
+    },
+    {
+      "seed": 46,
+      "test_day": "thursday",
+      "model": "dnn"
+    },
+    {
+      "seed": 46,
+      "test_day": "thursday",
+      "model": "knn"
+    },
+    {
+      "seed": 46,
+      "test_day": "thursday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 46,
+      "test_day": "thursday",
+      "model": "mlp"
+    },
+    {
+      "seed": 46,
+      "test_day": "thursday",
+      "model": "rf"
+    },
+    {
+      "seed": 46,
+      "test_day": "thursday",
+      "model": "svm"
+    },
+    {
+      "seed": 46,
+      "test_day": "tuesday",
+      "model": "ada"
+    },
+    {
+      "seed": 46,
+      "test_day": "tuesday",
+      "model": "dnn"
+    },
+    {
+      "seed": 46,
+      "test_day": "tuesday",
+      "model": "knn"
+    },
+    {
+      "seed": 46,
+      "test_day": "tuesday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 46,
+      "test_day": "tuesday",
+      "model": "mlp"
+    },
+    {
+      "seed": 46,
+      "test_day": "tuesday",
+      "model": "rf"
+    },
+    {
+      "seed": 46,
+      "test_day": "tuesday",
+      "model": "svm"
+    },
+    {
+      "seed": 46,
+      "test_day": "wednesday",
+      "model": "ada"
+    },
+    {
+      "seed": 46,
+      "test_day": "wednesday",
+      "model": "dnn"
+    },
+    {
+      "seed": 46,
+      "test_day": "wednesday",
+      "model": "knn"
+    },
+    {
+      "seed": 46,
+      "test_day": "wednesday",
+      "model": "lgbm"
+    },
+    {
+      "seed": 46,
+      "test_day": "wednesday",
+      "model": "mlp"
+    },
+    {
+      "seed": 46,
+      "test_day": "wednesday",
+      "model": "rf"
+    },
+    {
+      "seed": 46,
+      "test_day": "wednesday",
+      "model": "svm"
+    }
+  ],
+  "run_receipts": [
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-friday-ada.json",
+      "sha256": "703010d2ad37fd3aea70335b62505284352b238b19a5f1dfd2f90401f39050bb",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-friday-dnn.json",
+      "sha256": "39d4a5ef5fbff6dd79b06741ea0a758c3e275b03fe03bfdcadd09fcdb44e16ca",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-friday-knn.json",
+      "sha256": "f2243e7dcd0d0c80a167d90ae6d12fc68b4f4285046904fa7a0095dc2d03ce1d",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-friday-lgbm.json",
+      "sha256": "a99a74f15e19707a4c4601b2c0077a6b1a36007bbf69196102e060b562cf93a9",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-friday-mlp.json",
+      "sha256": "f8ee95e29b6fc2958de26c727e93feee477b8d07d65a081c3414a9c35d4bed22",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-friday-rf.json",
+      "sha256": "07e61c6376f64610a4fb35738793e9ceade63374b7c638781d3cb1f708f2f858",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-friday-svm.json",
+      "sha256": "b84d6b6509eaf6c0b077fca094391ab896bad849fbe97f80d0d27d77025023fc",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-thursday-ada.json",
+      "sha256": "8443db8392fd5171205d6849d8215052a96f76b67df3e8b7a7d86188205183f8",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-thursday-dnn.json",
+      "sha256": "8f3c83348ddaadac6d26d85266de3cb8c196d734aef0279f57b07c91c841ed48",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-thursday-knn.json",
+      "sha256": "3ce9fc4d3567f3cadb7430340931429959703020ef97ce28c3cc9119ffa7c3aa",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-thursday-lgbm.json",
+      "sha256": "99157f895498fd7219a9eb46b8494a44b88bfbb74a5770c4167b8dd59d77962e",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-thursday-mlp.json",
+      "sha256": "5d583b451e3502abd0c35566d643a17ec2670186678d241928aa18eed2c7dc71",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-thursday-rf.json",
+      "sha256": "73995489fd3c29743eef990ab2883756ab063e6f37ad6331a8977e330560c75a",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-thursday-svm.json",
+      "sha256": "8d2e552f8d054e2d634c91199c223dfaecd4b6531d90b1fa35d09b033698b456",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-tuesday-ada.json",
+      "sha256": "f9abad527db0918a19da38074d8ddd3125c445a4d2bf279beac1aaf3e38db2c2",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-tuesday-dnn.json",
+      "sha256": "b722d1b7491e4120e0b5308cc1e760f9dd1ef6cd053f0697e91d3e5ad9f2093d",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-tuesday-knn.json",
+      "sha256": "d0f65d4ee439198b022c98bbdf4946131e28aa03d6e617b79a0dc4d053d0817d",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-tuesday-lgbm.json",
+      "sha256": "13e85f3093b9a2d8862d60b8fa2d80f8bf9cb4fef8d420ab1acd33f99a426a88",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-tuesday-mlp.json",
+      "sha256": "dd2e6892bd2fc1a6eeeced3bd4270a545e4a8e451129b24eff389d315bb84c36",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-tuesday-rf.json",
+      "sha256": "6b13c3d7c6d0bcaee12228d227246b02201791492cd23ba0562fcc4c71049800",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-tuesday-svm.json",
+      "sha256": "34cb15191fc8aaa1891bf43b75722737d214c4af207a53a1f575778eb08f6c91",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-wednesday-ada.json",
+      "sha256": "7c981b6242d6e39ba9e5e8f1f5ca939bd0848b734f4c4ae9e047e3b020b73d29",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-wednesday-dnn.json",
+      "sha256": "129b7df6dbd2c5ea11fd4939034d1ab793e2169a627732f2b4b731dcf5ec4fc3",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-wednesday-knn.json",
+      "sha256": "fa064b266aba70661b56e69466730f72d02e4b5760ea895a124806b64a327ed4",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-wednesday-lgbm.json",
+      "sha256": "aa58b9c53cd7c8b0ac928d50e32b009dab2fac57667c2c712df43eba6a8efe6e",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-wednesday-mlp.json",
+      "sha256": "34267271fcbe41223433ec5b966c71570539a32eb333434a95a96f34378eccfc",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-wednesday-rf.json",
+      "sha256": "5c4033b05c9b5e90bf4fb941bbd5c09931c4c8500a25573076dcabe976b02855",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed42-20261217/seed42-wednesday-svm.json",
+      "sha256": "f7c6e1fc9b610e1a252d28179e4f74d0e637924c4bbfd6dbe1ccd61fa140276c",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-friday-ada.json",
+      "sha256": "3a112e35282861c432ded99b1c8c2978672dea012d70111c3cf239b0a35bac4b",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-friday-dnn.json",
+      "sha256": "49acabf9237941dd4d3d0cab4aecd4174b4195b1427d88dbf1c6316c39cd04f6",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-friday-knn.json",
+      "sha256": "fa63d52b7f2621ec638d1ff6b3faf79ffdc73d8b52bc8522a5b73d33355c4111",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-friday-lgbm.json",
+      "sha256": "6e0bca6bf2c371aef310777ca85a4a48fa2733acaf19695cdde97a16977bdffd",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-friday-mlp.json",
+      "sha256": "8e1026ce872a9596f8bbfdf7f7960d4bbfd74dff2812e9b42b825e23bc2b5246",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-friday-rf.json",
+      "sha256": "14d369738f23e80bb72ac8057bc6637e24a6adef9d287f7d21fe39b1525bbe20",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-friday-svm.json",
+      "sha256": "d3fd33e718724bfdebd4a3eb7de03a9460e457b2ad902510afbcea932b45067f",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-thursday-ada.json",
+      "sha256": "3860fff99fca76feda0dc9f4cc7e80f0db13d6f16d758ba7ac84e3223d0185b4",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-thursday-dnn.json",
+      "sha256": "1bdc1aed77d640df3d19ab6cd3eee94c02bfa37ed77d9fae02b56661a70295c2",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-thursday-knn.json",
+      "sha256": "1bfd505344f65e394a6c4077dfffb8c83499d0922dd32e7070c0028a76744d16",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-thursday-lgbm.json",
+      "sha256": "34d875d2dbff576d484388216c96863be9260f3eaf4fd5f8a31c5c6b3045cf55",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-thursday-mlp.json",
+      "sha256": "0f632b6b245ffaae0b51af3097360b248881809eaae7a2e97491024499e0ffa3",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-thursday-rf.json",
+      "sha256": "52b278891985738f717c8a55e15c27e41d40ae63614d25821307e7b2306db49d",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-thursday-svm.json",
+      "sha256": "9da0cd5aa103a678b25d69d6a17bd1c09b2fc834ee122cfc2df0f13e45eb6632",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-tuesday-ada.json",
+      "sha256": "b9eaec13c80882a0a062c029675317766bbf27bbd08ff918f95f6b6163b10072",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-tuesday-dnn.json",
+      "sha256": "f17fdecaefb8378d4cc2ae99a05adb2db7d8a4bf318ff0afe4b1464de8d4a003",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-tuesday-knn.json",
+      "sha256": "b7cdbe14e7192d968ae934f1b5933653e4dfe5a020117f834e255e2d0c415dc5",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-tuesday-lgbm.json",
+      "sha256": "97bed2e631c1d5cf0dd042921cae0e3db4aad9483d442475181d7a1cb5a793e8",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-tuesday-mlp.json",
+      "sha256": "e1d38b504cd978870382ce9dc8d1b4ede9f940df8b35c1e2a41035aed35962f2",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-tuesday-rf.json",
+      "sha256": "bcab420c80d0548e761ef8c1eab4e2b4356ac30e6c93f17659822c6884c2bd6f",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-tuesday-svm.json",
+      "sha256": "3430ef984127d332861c3e1f05fa0f2714f45ee3c89bbec8488ebec975f20f4d",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-wednesday-ada.json",
+      "sha256": "b728c36ee61e0d9c4c04c0f83d8934c4f1d1c37bc8f6ebdb7094a2c19c2f6280",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-wednesday-dnn.json",
+      "sha256": "a95e04fc9a6092a0ac8adb1d98e64ae68b7888d80ae4f75c538815b920f7aab4",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-wednesday-knn.json",
+      "sha256": "bad457169cfc16d0c81509e5338e295048ea68eb99cb46ab3a31ef18b5a87894",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-wednesday-lgbm.json",
+      "sha256": "8112b9a1985a175751dea5c23fbd4d8d5fdc99fd8823593735c8599a23ade52f",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-wednesday-mlp.json",
+      "sha256": "006a0f4e112f3317b2c70b1225710f05d39cbda5b755f4496c4cf5c58614a122",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-wednesday-rf.json",
+      "sha256": "4fdb4536fcd909336f2a024ad54c5b9227d540333a7cd58cf9ed4bc2dedecb7b",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed43-20261217/seed43-wednesday-svm.json",
+      "sha256": "56a27960696346e11ba3a1d3cf637e1bffffb6c8bb8144c6866bec4877b259f3",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed44-partial-20261217/seed44-tuesday-ada.json",
+      "sha256": "55e60d2f6fa32738e91f21342552adc36d9e4e92fb5f2641d4cabf8c4399aab3",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    },
+    {
+      "path": ".local/runs/cicids-day-e1-seed44-partial-20261217/seed44-tuesday-knn.json",
+      "sha256": "55c9924842291870bd0345e16c42265c958b2660b08afc63b23fd152e5181b14",
+      "manifest_sha256": "c5e917ab1ca027aa31f89465416091c97580c2a0a9f07dcdfe0ff22f06254150"
+    }
+  ],
+  "summary_by_model_and_test_day": [
+    {
+      "model": "ada",
+      "test_day": "friday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 178428,
+        "attack": 3460
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.011231421077409376,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 0.8627167630057804,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.13728323699421965,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.3474204293605387,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.14450863989213691,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "ada",
+      "test_day": "thursday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 158925,
+        "attack": 174
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.010992606575428662,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 0.7586206896551724,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.2413793103448276,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.8645509791902853,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.03426469266788304,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "ada",
+      "test_day": "tuesday",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "support": {
+        "normal": 175718,
+        "attack": 707
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.00022763746457391958,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 1.0,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.0,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.9026944875709757,
+          "sd_sample": 2.60250596932882e-06
+        },
+        "average_precision": {
+          "mean": 0.2756766403960747,
+          "sd_sample": 1.2817602125357064e-06
+        }
+      }
+    },
+    {
+      "model": "ada",
+      "test_day": "wednesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175992,
+        "attack": 72959
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.0037047138506295743,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 0.30599377732699184,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.6940062226730082,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.9868795613622454,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.9627160564655487,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "dnn",
+      "test_day": "friday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 178428,
+        "attack": 3460
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.008801869661712286,
+          "sd_sample": 0.0013117467245765642
+        },
+        "fnr": {
+          "mean": 0.8680635838150289,
+          "sd_sample": 0.0042916885563345055
+        },
+        "recall": {
+          "mean": 0.1319364161849711,
+          "sd_sample": 0.0042916885563345445
+        },
+        "roc_auc": {
+          "mean": 0.5073549708073501,
+          "sd_sample": 0.002405242576651353
+        },
+        "average_precision": {
+          "mean": 0.14185273976946403,
+          "sd_sample": 0.0001234267862089745
+        }
+      }
+    },
+    {
+      "model": "dnn",
+      "test_day": "thursday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 158925,
+        "attack": 174
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.010957999056158565,
+          "sd_sample": 0.0015172151164675961
+        },
+        "fnr": {
+          "mean": 0.9224137931034483,
+          "sd_sample": 0.012191496227354213
+        },
+        "recall": {
+          "mean": 0.07758620689655173,
+          "sd_sample": 0.012191496227354272
+        },
+        "roc_auc": {
+          "mean": 0.6733194288493631,
+          "sd_sample": 0.011242309839730343
+        },
+        "average_precision": {
+          "mean": 0.016545234844509815,
+          "sd_sample": 0.004060627723752516
+        }
+      }
+    },
+    {
+      "model": "dnn",
+      "test_day": "tuesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175718,
+        "attack": 707
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.0025979125644498575,
+          "sd_sample": 0.0015895194491667686
+        },
+        "fnr": {
+          "mean": 0.5898161244695899,
+          "sd_sample": 0.5500830688155603
+        },
+        "recall": {
+          "mean": 0.41018387553041014,
+          "sd_sample": 0.5500830688155602
+        },
+        "roc_auc": {
+          "mean": 0.9843761533302853,
+          "sd_sample": 0.0045653953760625325
+        },
+        "average_precision": {
+          "mean": 0.2667167701835128,
+          "sd_sample": 0.20725224370307516
+        }
+      }
+    },
+    {
+      "model": "dnn",
+      "test_day": "wednesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175992,
+        "attack": 72959
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.002295558889040411,
+          "sd_sample": 0.002434807885580298
+        },
+        "fnr": {
+          "mean": 0.06606450198056442,
+          "sd_sample": 0.007889155825680855
+        },
+        "recall": {
+          "mean": 0.9339354980194355,
+          "sd_sample": 0.007889155825680842
+        },
+        "roc_auc": {
+          "mean": 0.9831534593328504,
+          "sd_sample": 0.003738383395545163
+        },
+        "average_precision": {
+          "mean": 0.9801880312690845,
+          "sd_sample": 0.0037566306393306595
+        }
+      }
+    },
+    {
+      "model": "knn",
+      "test_day": "friday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 178428,
+        "attack": 3460
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.0010592507902347165,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 0.8869942196531792,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.11300578034682081,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.556024189611755,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.1237352854906817,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "knn",
+      "test_day": "thursday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 158925,
+        "attack": 174
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.0010508101305647319,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 0.9482758620689655,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.05172413793103448,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.525332053180583,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.00438170121554614,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "knn",
+      "test_day": "tuesday",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "support": {
+        "normal": 175718,
+        "attack": 707
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.002111337483923104,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 0.9816124469589816,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.018387553041018388,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.508277000439482,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.004630137243115638,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "knn",
+      "test_day": "wednesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175992,
+        "attack": 72959
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.0,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 1.0,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.0,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.9725242884076598,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.9493229935289557,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "lgbm",
+      "test_day": "friday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 178428,
+        "attack": 3460
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.0057726365817024235,
+          "sd_sample": 6.340769665626905e-05
+        },
+        "fnr": {
+          "mean": 0.8684971098265897,
+          "sd_sample": 0.001226196730381276
+        },
+        "recall": {
+          "mean": 0.13150289017341038,
+          "sd_sample": 0.0012261967303812957
+        },
+        "roc_auc": {
+          "mean": 0.5453819150316102,
+          "sd_sample": 0.0069565974481066994
+        },
+        "average_precision": {
+          "mean": 0.13801755494763449,
+          "sd_sample": 0.009676308602993653
+        }
+      }
+    },
+    {
+      "model": "lgbm",
+      "test_day": "thursday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 158925,
+        "attack": 174
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.008003775365738555,
+          "sd_sample": 4.449311191987132e-05
+        },
+        "fnr": {
+          "mean": 0.7758620689655172,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.22413793103448276,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.8472838702561571,
+          "sd_sample": 0.0011838491968702094
+        },
+        "average_precision": {
+          "mean": 0.03622645236356793,
+          "sd_sample": 0.00015921380424397522
+        }
+      }
+    },
+    {
+      "model": "lgbm",
+      "test_day": "tuesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175718,
+        "attack": 707
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.008641687248887421,
+          "sd_sample": 0.00219313442986301
+        },
+        "fnr": {
+          "mean": 0.9731258840169731,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.026874115983026876,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.9736571997600694,
+          "sd_sample": 0.0018411053762696647
+        },
+        "average_precision": {
+          "mean": 0.10565880195208013,
+          "sd_sample": 0.006589893300078769
+        }
+      }
+    },
+    {
+      "model": "lgbm",
+      "test_day": "wednesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175992,
+        "attack": 72959
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.011426655757079867,
+          "sd_sample": 0.015774019403941006
+        },
+        "fnr": {
+          "mean": 0.8882523060897216,
+          "sd_sample": 0.15797695326609087
+        },
+        "recall": {
+          "mean": 0.11174769391027838,
+          "sd_sample": 0.15797695326609087
+        },
+        "roc_auc": {
+          "mean": 0.9788090576042918,
+          "sd_sample": 0.009394374832706836
+        },
+        "average_precision": {
+          "mean": 0.9240007109331757,
+          "sd_sample": 0.031502477731481314
+        }
+      }
+    },
+    {
+      "model": "mlp",
+      "test_day": "friday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 178428,
+        "attack": 3460
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.0085524693433766,
+          "sd_sample": 0.0011809683502230094
+        },
+        "fnr": {
+          "mean": 0.8702312138728323,
+          "sd_sample": 0.007765912625748187
+        },
+        "recall": {
+          "mean": 0.12976878612716763,
+          "sd_sample": 0.007765912625748206
+        },
+        "roc_auc": {
+          "mean": 0.5266337725351176,
+          "sd_sample": 0.03367865733133005
+        },
+        "average_precision": {
+          "mean": 0.14383716297753413,
+          "sd_sample": 0.0019650833528770104
+        }
+      }
+    },
+    {
+      "model": "mlp",
+      "test_day": "thursday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 158925,
+        "attack": 174
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.010901368570080228,
+          "sd_sample": 0.00040488731847082544
+        },
+        "fnr": {
+          "mean": 0.9454022988505747,
+          "sd_sample": 0.00406383207578479
+        },
+        "recall": {
+          "mean": 0.05459770114942529,
+          "sd_sample": 0.004063832075784756
+        },
+        "roc_auc": {
+          "mean": 0.5836789745759494,
+          "sd_sample": 0.007959638727187114
+        },
+        "average_precision": {
+          "mean": 0.007771180225898353,
+          "sd_sample": 0.0017716156824381282
+        }
+      }
+    },
+    {
+      "model": "mlp",
+      "test_day": "tuesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175718,
+        "attack": 707
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.012938344392720154,
+          "sd_sample": 0.015641676199775266
+        },
+        "fnr": {
+          "mean": 0.5954738330975955,
+          "sd_sample": 0.5620848812260816
+        },
+        "recall": {
+          "mean": 0.40452616690240456,
+          "sd_sample": 0.5620848812260817
+        },
+        "roc_auc": {
+          "mean": 0.8847009540794863,
+          "sd_sample": 0.00047229101424531235
+        },
+        "average_precision": {
+          "mean": 0.1527250329283908,
+          "sd_sample": 0.0609790310837738
+        }
+      }
+    },
+    {
+      "model": "mlp",
+      "test_day": "wednesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175992,
+        "attack": 72959
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.016321764625664804,
+          "sd_sample": 0.0012736536299157674
+        },
+        "fnr": {
+          "mean": 0.11932044024726216,
+          "sd_sample": 0.016253211694922356
+        },
+        "recall": {
+          "mean": 0.8806795597527379,
+          "sd_sample": 0.016253211694922328
+        },
+        "roc_auc": {
+          "mean": 0.935119679855512,
+          "sd_sample": 0.02384610123035117
+        },
+        "average_precision": {
+          "mean": 0.9378222700819934,
+          "sd_sample": 0.01679858581498972
+        }
+      }
+    },
+    {
+      "model": "rf",
+      "test_day": "friday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 178428,
+        "attack": 3460
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.004805860066805659,
+          "sd_sample": 4.3592791451185194e-05
+        },
+        "fnr": {
+          "mean": 0.8622832369942197,
+          "sd_sample": 0.0006130983651906772
+        },
+        "recall": {
+          "mean": 0.13771676300578034,
+          "sd_sample": 0.000613098365190638
+        },
+        "roc_auc": {
+          "mean": 0.5102101893790226,
+          "sd_sample": 0.006032676523943922
+        },
+        "average_precision": {
+          "mean": 0.15372971798405938,
+          "sd_sample": 8.082844875840373e-05
+        }
+      }
+    },
+    {
+      "model": "rf",
+      "test_day": "thursday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 158925,
+        "attack": 174
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.018927166902627024,
+          "sd_sample": 0.0024293239108249477
+        },
+        "fnr": {
+          "mean": 0.3764367816091954,
+          "sd_sample": 0.0365744886820628
+        },
+        "recall": {
+          "mean": 0.6235632183908046,
+          "sd_sample": 0.0365744886820628
+        },
+        "roc_auc": {
+          "mean": 0.9605873243180204,
+          "sd_sample": 0.0006545985164326094
+        },
+        "average_precision": {
+          "mean": 0.047279726221959785,
+          "sd_sample": 0.0019023708122589181
+        }
+      }
+    },
+    {
+      "model": "rf",
+      "test_day": "tuesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175718,
+        "attack": 707
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.013015172037013852,
+          "sd_sample": 0.00853913992691616
+        },
+        "fnr": {
+          "mean": 0.9752475247524752,
+          "sd_sample": 0.003000453102630354
+        },
+        "recall": {
+          "mean": 0.024752475247524754,
+          "sd_sample": 0.0030004531026303297
+        },
+        "roc_auc": {
+          "mean": 0.923065274334618,
+          "sd_sample": 0.0010652310312801196
+        },
+        "average_precision": {
+          "mean": 0.04007357147741551,
+          "sd_sample": 0.0046288163157719815
+        }
+      }
+    },
+    {
+      "model": "rf",
+      "test_day": "wednesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175992,
+        "attack": 72959
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.0019773626073912452,
+          "sd_sample": 8.035669589373912e-06
+        },
+        "fnr": {
+          "mean": 0.9994997190202717,
+          "sd_sample": 6.78428633658179e-05
+        },
+        "recall": {
+          "mean": 0.0005002809797283405,
+          "sd_sample": 6.784286336580591e-05
+        },
+        "roc_auc": {
+          "mean": 0.9746685737222713,
+          "sd_sample": 0.0044847440505144396
+        },
+        "average_precision": {
+          "mean": 0.862440777830701,
+          "sd_sample": 0.02220453509163569
+        }
+      }
+    },
+    {
+      "model": "svm",
+      "test_day": "friday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 178428,
+        "attack": 3460
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.006293855224516332,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 0.8739884393063584,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.1260115606936416,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.5234604774439223,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.13726857521268981,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "svm",
+      "test_day": "thursday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 158925,
+        "attack": 174
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.01052068585810917,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 0.9137931034482759,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.08620689655172414,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.5963962072762581,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.00655887039247852,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "svm",
+      "test_day": "tuesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175718,
+        "attack": 707
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.011313581989323803,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 1.0,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.0,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.6530298168212271,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.005790095177170565,
+          "sd_sample": 0.0
+        }
+      }
+    },
+    {
+      "model": "svm",
+      "test_day": "wednesday",
+      "seeds": [
+        42,
+        43
+      ],
+      "support": {
+        "normal": 175992,
+        "attack": 72959
+      },
+      "metrics": {
+        "fpr": {
+          "mean": 0.011278921769171326,
+          "sd_sample": 0.0
+        },
+        "fnr": {
+          "mean": 0.050631176414150415,
+          "sd_sample": 0.0
+        },
+        "recall": {
+          "mean": 0.9493688235858496,
+          "sd_sample": 0.0
+        },
+        "roc_auc": {
+          "mean": 0.9882393780359717,
+          "sd_sample": 0.0
+        },
+        "average_precision": {
+          "mean": 0.9756576548772342,
+          "sd_sample": 0.0
+        }
+      }
+    }
+  ],
+  "scope_note": "Supplemental rows only. These capture-day populations were already examined; this is not a new confirmatory holdout and does not change the primary E1 denominator."
+}
