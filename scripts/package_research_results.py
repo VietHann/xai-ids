@@ -102,6 +102,7 @@ REPORT_FILES = (
     "results/e6-packet-testbed-20261216.json",
     "experiment-plan.md",
     "data-provenance-and-holdout.md",
+    "results/ciciomt-kaggle-schema-preflight-20261219.md",
     "local-runtime.md",
     "results/test-suite-20261216-cross-source-report.md",
     "results/test-suite-20261216-package-rebuild.md",

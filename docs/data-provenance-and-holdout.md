@@ -124,6 +124,15 @@ Please try again later.”; kiểm tra lại workspace cũng chưa có thư mụ
 ngày 18/12 phía trên vẫn là lần hash trang đã lưu, không gán hash cũ cho lần
 kiểm tra hôm nay.
 
+**Tiền kiểm thêm 19/12/2026:** Kaggle public API có metadata cho bản Wi-Fi/MQTT
+feature split riêng, gồm test Parquet 22.104.752 byte và test CSV 377.665.848
+byte. Đây là feature files của bên thứ ba, không phải PCAP test. Download API
+trả 404; Kaggle CLI cục bộ không khởi động vì thiếu `six`, nên không có file
+local/hash để thẩm định. Đối chiếu bộ đặc trưng do UNB công bố với vector E1
+15 cột cho thấy không có cơ sở ánh xạ ngữ nghĩa đầy đủ (đặc biệt thiếu
+`Destination Port` và các trường CICFlowMeter có hướng); dừng trước khi đọc
+nhãn hoặc chấm model. Xem [biên bản tiền kiểm](results/ciciomt-kaggle-schema-preflight-20261219.md).
+
 Khi archive đã có, preflight hash-only (không trích feature hoặc score model)
 có thể chạy bằng:
 
