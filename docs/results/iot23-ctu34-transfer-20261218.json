@@ -1,0 +1,557 @@
+{
+  "capture_id": "CTU-IoT-Malware-Capture-34-1",
+  "code_sha256": {
+    "iot23_transfer.py": "99d30f44df193c8b5503279643a0f5d83ec785d69089de907f0aeda4323b1c4b",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  },
+  "dataset": "IoT-23 v1",
+  "limitations": [
+    "This is a supplementary external transfer and is not added to the three-source E1 denominator.",
+    "The 7-feature LightGBM models are fitted only on CICIDS-2017 train and validation; target labels are used only to calculate post-fit metrics.",
+    "The IoT-23 flow map is a conservative label-homogeneous interval alignment, not a one-to-one reproduction of all publisher Zeek rows.",
+    "Only C&C attack flows have meaningful support in this capture after mapping; other attack families are absent or too sparse.",
+    "This transfer does not evaluate the 15-feature CICIDS E1 checkpoint, Stage 2, packet-structural perturbation, or production operation."
+  ],
+  "mean_sd_across_seeds": {
+    "average_precision": {
+      "mean": 0.86539637294748,
+      "sd_sample": 0.031010891663983402
+    },
+    "fnr": {
+      "mean": 1.0,
+      "sd_sample": 0.0
+    },
+    "fpr": {
+      "mean": 0.08490566037735849,
+      "sd_sample": 0.0
+    },
+    "recall": {
+      "mean": 0.0,
+      "sd_sample": 0.0
+    },
+    "roc_auc": {
+      "mean": 0.44378584044568514,
+      "sd_sample": 0.11291767549857909
+    },
+    "target_ms_per_flow": {
+      "mean": 0.00796404509370435,
+      "sd_sample": 0.002732710266691332
+    }
+  },
+  "models": [
+    {
+      "best_iteration": 389,
+      "model": {
+        "path": "/work/iot23-cfm-join-v2-20261217/ctu34-models/cicids-source-seed42.txt",
+        "sha256": "26ccc6bf5ef9c63c39338350a70fe96080c8c6097e03b3e4a8efceee92b2c71a"
+      },
+      "seed": 42,
+      "source_validation": {
+        "alerts": 7967,
+        "average_precision": 0.9935017682175787,
+        "fn": 91,
+        "fnr": 0.011772315653298835,
+        "fp": 328,
+        "fpr": 0.003865098630718107,
+        "fpr_wilson_95_row_level": [
+          0.003469486705827042,
+          0.004305625724312096
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.9588301744696874,
+        "recall": 0.9882276843467012,
+        "roc_auc": 0.9990493713208475,
+        "threshold": 0.11210283027205285,
+        "tn": 84534,
+        "tp": 7639
+      },
+      "target": {
+        "alerts": 63,
+        "average_precision": 0.8550484687731381,
+        "fn": 3365,
+        "fnr": 1.0,
+        "fp": 63,
+        "fpr": 0.08490566037735849,
+        "fpr_wilson_95_row_level": [
+          0.06692525889509267,
+          0.10716195130906546
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_capture_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 63,
+            "fpr": 0.08490566037735849,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 3363,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 3363,
+            "true_positive": 0
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          }
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.40944357445240565,
+        "threshold": 0.11210283027205285,
+        "tn": 679,
+        "tp": 0
+      },
+      "target_inference_seconds": 0.03440500100259669,
+      "target_ms_per_flow": 0.008377161188847503,
+      "training_seconds": 15.524756147002336
+    },
+    {
+      "best_iteration": 345,
+      "model": {
+        "path": "/work/iot23-cfm-join-v2-20261217/ctu34-models/cicids-source-seed43.txt",
+        "sha256": "974313637a7d85b2e458f1981bcf76730d246367fe75d6e030ed44d4e547252d"
+      },
+      "seed": 43,
+      "source_validation": {
+        "alerts": 7976,
+        "average_precision": 0.993558764637142,
+        "fn": 90,
+        "fnr": 0.01164294954721863,
+        "fp": 336,
+        "fpr": 0.0039593693290283045,
+        "fpr_wilson_95_row_level": [
+          0.0035587201704838987,
+          0.00440492512193486
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.9578736208625878,
+        "recall": 0.9883570504527813,
+        "roc_auc": 0.9990657177745663,
+        "threshold": 0.11551952314387928,
+        "tn": 84526,
+        "tp": 7640
+      },
+      "target": {
+        "alerts": 63,
+        "average_precision": 0.845927093544444,
+        "fn": 3365,
+        "fnr": 1.0,
+        "fp": 63,
+        "fpr": 0.08490566037735849,
+        "fpr_wilson_95_row_level": [
+          0.06692525889509267,
+          0.10716195130906546
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_capture_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 63,
+            "fpr": 0.08490566037735849,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 3363,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 3363,
+            "true_positive": 0
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          }
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.357530548735797,
+        "threshold": 0.11551952314387928,
+        "tn": 679,
+        "tp": 0
+      },
+      "target_inference_seconds": 0.023934746015584096,
+      "target_ms_per_flow": 0.005827793040074043,
+      "training_seconds": 11.51269895900623
+    },
+    {
+      "best_iteration": 348,
+      "model": {
+        "path": "/work/iot23-cfm-join-v2-20261217/ctu34-models/cicids-source-seed44.txt",
+        "sha256": "426bbcda448b86e4ca26ff7cc056d66e3626858039e0464ae5bd965aaa0920ce"
+      },
+      "seed": 44,
+      "source_validation": {
+        "alerts": 7989,
+        "average_precision": 0.9933895793162937,
+        "fn": 93,
+        "fnr": 0.012031047865459249,
+        "fp": 352,
+        "fpr": 0.0041479107256487,
+        "fpr_wilson_95_row_level": [
+          0.0037373653558608172,
+          0.004603345661117184
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.9559394166979597,
+        "recall": 0.9879689521345407,
+        "roc_auc": 0.9990403002052217,
+        "threshold": 0.11109073495824504,
+        "tn": 84510,
+        "tp": 7637
+      },
+      "target": {
+        "alerts": 63,
+        "average_precision": 0.8510084839605376,
+        "fn": 3365,
+        "fnr": 1.0,
+        "fp": 63,
+        "fpr": 0.08490566037735849,
+        "fpr_wilson_95_row_level": [
+          0.06692525889509267,
+          0.10716195130906546
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_capture_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 63,
+            "fpr": 0.08490566037735849,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 3363,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 3363,
+            "true_positive": 0
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          }
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.4102850414325364,
+        "threshold": 0.11109073495824504,
+        "tn": 679,
+        "tp": 0
+      },
+      "target_inference_seconds": 0.024108999990858138,
+      "target_ms_per_flow": 0.005870221570698353,
+      "training_seconds": 10.953643549000844
+    },
+    {
+      "best_iteration": 390,
+      "model": {
+        "path": "/work/iot23-cfm-join-v2-20261217/ctu34-models/cicids-source-seed45.txt",
+        "sha256": "99f140635d89bdff01194e3ae4cb6e5ed0c08bd5b104d6b9c3e5b3f6b8350163"
+      },
+      "seed": 45,
+      "source_validation": {
+        "alerts": 7977,
+        "average_precision": 0.9934864706931124,
+        "fn": 91,
+        "fnr": 0.011772315653298835,
+        "fp": 338,
+        "fpr": 0.003982937003605854,
+        "fpr_wilson_95_row_level": [
+          0.003581038011668705,
+          0.00442974049631996
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.9576281810204338,
+        "recall": 0.9882276843467012,
+        "roc_auc": 0.9990497691968542,
+        "threshold": 0.10773193596499532,
+        "tn": 84524,
+        "tp": 7639
+      },
+      "target": {
+        "alerts": 63,
+        "average_precision": 0.9204876503104803,
+        "fn": 3365,
+        "fnr": 1.0,
+        "fp": 63,
+        "fpr": 0.08490566037735849,
+        "fpr_wilson_95_row_level": [
+          0.06692525889509267,
+          0.10716195130906546
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_capture_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 63,
+            "fpr": 0.08490566037735849,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 3363,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 3363,
+            "true_positive": 0
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          }
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.6420513210751233,
+        "threshold": 0.10773193596499532,
+        "tn": 679,
+        "tp": 0
+      },
+      "target_inference_seconds": 0.02988885500235483,
+      "target_ms_per_flow": 0.007277539567166991,
+      "training_seconds": 12.253895255998941
+    },
+    {
+      "best_iteration": 371,
+      "model": {
+        "path": "/work/iot23-cfm-join-v2-20261217/ctu34-models/cicids-source-seed46.txt",
+        "sha256": "4a72e82c37d7f2e85eeed19d031514c490c759cde40616179d49422fffa22e18"
+      },
+      "seed": 46,
+      "source_validation": {
+        "alerts": 7991,
+        "average_precision": 0.9934935449358548,
+        "fn": 91,
+        "fnr": 0.011772315653298835,
+        "fp": 352,
+        "fpr": 0.0041479107256487,
+        "fpr_wilson_95_row_level": [
+          0.0037373653558608172,
+          0.004603345661117184
+        ],
+        "n_attack": 7730,
+        "n_normal": 84862,
+        "precision": 0.955950444249781,
+        "recall": 0.9882276843467012,
+        "roc_auc": 0.9990488934123106,
+        "threshold": 0.10573939361595093,
+        "tn": 84510,
+        "tp": 7639
+      },
+      "target": {
+        "alerts": 63,
+        "average_precision": 0.8545101681487998,
+        "fn": 3365,
+        "fnr": 1.0,
+        "fp": 63,
+        "fpr": 0.08490566037735849,
+        "fpr_wilson_95_row_level": [
+          0.06692525889509267,
+          0.10716195130906546
+        ],
+        "n_attack": 3365,
+        "n_normal": 742,
+        "per_capture_label": {
+          "-": {
+            "binary_label": "Benign",
+            "false_positive": 63,
+            "fpr": 0.08490566037735849,
+            "support": 742
+          },
+          "C&C": {
+            "binary_label": "Malicious",
+            "false_negative": 3363,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 3363,
+            "true_positive": 0
+          },
+          "DDoS": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          },
+          "PartOfAHorizontalPortScan": {
+            "binary_label": "Malicious",
+            "false_negative": 1,
+            "fnr": 1.0,
+            "recall": 0.0,
+            "support": 1,
+            "true_positive": 0
+          }
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.39961871653256326,
+        "threshold": 0.10573939361595093,
+        "tn": 679,
+        "tp": 0
+      },
+      "target_inference_seconds": 0.051204063987825066,
+      "target_ms_per_flow": 0.01246751010173486,
+      "training_seconds": 16.058938006026438
+    }
+  ],
+  "runtime": {
+    "hardware": "local Docker CPU; 2 threads",
+    "lightgbm": "4.7.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "python": "3.12.16",
+    "scikit_learn": "1.5.2"
+  },
+  "schema_version": 1,
+  "scope": "supplementary CICIDS-2017 source-only Stage 1 transfer to an independent IoT-23 capture; excluded from E1 denominator",
+  "source": {
+    "bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+    "dataset": "CICIDS-2017",
+    "features": [
+      {
+        "source": "Packet Length Std",
+        "source_maxabs_scale": 4731.522394,
+        "target": "Packet Length Std"
+      },
+      {
+        "source": "Total Length of Bwd Packets",
+        "source_maxabs_scale": 655453030.0,
+        "target": "Total Length of Bwd Packet"
+      },
+      {
+        "source": "Bwd Packet Length Mean",
+        "source_maxabs_scale": 5800.5,
+        "target": "Bwd Packet Length Mean"
+      },
+      {
+        "source": "Bwd Packet Length Max",
+        "source_maxabs_scale": 17376.0,
+        "target": "Bwd Packet Length Max"
+      },
+      {
+        "source": "Total Length of Fwd Packets",
+        "source_maxabs_scale": 2866110.0,
+        "target": "Total Length of Fwd Packet"
+      },
+      {
+        "source": "Packet Length Mean",
+        "source_maxabs_scale": 3337.142857,
+        "target": "Packet Length Mean"
+      },
+      {
+        "source": "Max Packet Length",
+        "source_maxabs_scale": 24820.0,
+        "target": "Packet Length Max"
+      }
+    ],
+    "model": "LightGBM binary Normal/Attack",
+    "parameters": {
+      "class_weight": "balanced",
+      "deterministic": true,
+      "early_stopping_metric": "binary_logloss",
+      "early_stopping_rounds": 50,
+      "force_col_wise": true,
+      "n_estimators": 1000,
+      "n_jobs": 2,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "verbosity": -1
+    },
+    "source_manifest_sha256": "88bb29509282a1e764061c2f3f3fef7dbe37e5e3677005bfe408ec5d2112755e",
+    "source_npz_sha256": "06ac1d468d89b01c4faaccb2a6894652f2f0d4ebaddb74abfc40a577bece1f04",
+    "split": "existing seed-42 CICIDS-2017 train/validation only; source test not loaded",
+    "threshold": {
+      "selection_source": "CICIDS-2017 validation only",
+      "validation_max_fpr": 0.01
+    }
+  },
+  "status": "completed_external_stage1_capture_transfer",
+  "target": {
+    "binary_support": {
+      "Benign": 742,
+      "Malicious": 3365
+    },
+    "cicflowmeter_csv_sha256": "b4dd6ad4aa48678c2ea8ac2f5bb8bf75b5beb0d8b8fe7fd11dd4415f2ef2537c",
+    "detail_support": {
+      "-": 742,
+      "C&C": 3363,
+      "DDoS": 1,
+      "PartOfAHorizontalPortScan": 1
+    },
+    "join_receipt_sha256": "b421da0644f153943832fa52f1e2332c993c13ab7a9d564f560a3d82e0930330",
+    "mapped_csv_sha256": "5e7ab2427b4cc54ea40fd96f1d2e06214a8216fe0b165c22f72c245b6c517d1c",
+    "mapped_rows": 4107,
+    "pcap_sha256": "92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699",
+    "zeek_log_sha256": "d69e49b2aae8c1bd33286936531658202dec47d989f0439bad3f8be180467a6e",
+    "zeek_uids_per_cfm_flow": {
+      "1": 2361,
+      "2": 1746
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# IoT-23 PCAP extraction, label alignment, and transfer audit (17/12/2026)
+# IoT-23 PCAP extraction, label alignment, and transfer audit (17–18/12/2026)
 
 ## Scope and data source
 
@@ -62,13 +62,17 @@ records; no Zeek UID was reused. Machine-readable join receipts:
 
 ## Independent-capture Stage 1 transfer
 
-I ran a source-only transfer to capture 8. The five LightGBM models use the
+I ran source-only transfer to capture 8 and later extended it to capture 34.
+Both are exploratory PCAP captures; neither changes the E1 denominator. The
+five LightGBM models use the
 existing CICIDS-2017 train/validation artifact and seven registered common
 CICFlowMeter features. Fit and early stopping use source train/validation;
 each seed's operating threshold is selected on CICIDS validation at FPR ≤ 1%.
 IoT-23 labels are used for post-fit metrics only. Capture 8 was selected after
 the data preflight established that it had both classes and a small PCAP, so
-this is exploratory evidence, not a preregistered confirmatory test.
+this is exploratory evidence, not a preregistered confirmatory test. Capture 34
+was also selected from the same preflight inventory and must be interpreted
+under the same limitation.
 
 On 2,498 mapped flows (1,503 Benign, 995 C&C), all five seeds missed every C&C
 flow and raised 844 alerts, all false positives:
@@ -81,6 +85,38 @@ flow and raised 844 alerts, all false positives:
 This is a sharply negative external transfer result. It does not evaluate the
 15-feature E1 checkpoint, Stage 2, or production. See the
 [per-seed transfer receipt](iot23-ctu8-transfer-20261217.json).
+
+### Capture 34-1
+
+The second capture retained 4,107 mapped flows: 742 Benign and 3,365
+Malicious. The malicious set is dominated by 3,363 C&C rows; DDoS and
+`PartOfAHorizontalPortScan` each have support 1, which is too small for a
+family-level conclusion. The same five frozen source-only seeds produced:
+
+| Metric | Mean ± sample SD |
+| --- | ---: |
+| FPR | 8.49% ± 0.00 pp (63/742 benign rows) |
+| FNR | 100.00% ± 0.00 pp (3,365/3,365 malicious rows) |
+| Recall at frozen threshold | 0.00% ± 0.00 pp |
+| ROC-AUC | 0.4438 ± 0.1129 |
+| Average precision | 0.8654 ± 0.0310 |
+
+The high average precision reflects that 82% of mapped rows are labelled
+Malicious; it does not change the frozen-threshold result of zero detected
+attacks. Source-validation FPR stayed 0.39–0.41% and FNR 1.16–1.20%; the
+target FPR is therefore well above the 1% source-validation budget. All seeds
+alerted on the same 63 benign rows and missed every malicious row. This is a
+strongly negative transfer result for this selected capture, with flow-label
+alignment and extractor differences still limiting inference. See the
+[five-seed transfer receipt](iot23-ctu34-transfer-20261218.json).
+
+The source-only post-score diagnostic replays all five saved model hashes and
+confusion/AUC/AP values. It reports descriptive PSI up to 4.89 for Max Packet
+Length and 4.53 for Total Length of Fwd Packets. TreeSHAP raw-margin additivity
+error is at most 4.62×10⁻¹⁴; Packet Length Std ranks first among false-positive
+attributions for every seed. These diagnose the frozen models' score behavior,
+not causal reasons or analyst value. See the
+[diagnostic receipt](iot23-ctu34-diagnostic-20261218.json).
 
 ## Post-score shift and TreeSHAP diagnostic
 
@@ -100,7 +136,7 @@ causal. The published CICIDS CSV extractor was not available for exact
 reproduction in the earlier [CICIDS PCAP audit](e6-cicids-pcap-reproduction-pilot.md),
 so network shift and extractor-version shift remain confounded here.
 
-This result advances the external Stage 1 audit but does **not** close the E6
+These results advance the external Stage 1 audit but do **not** close the E6
 structural-perturbation gap. Label-homogeneous interval mapping, capture
 selection after preflight, and extractor-version differences limit the claim;
 packet-level label-preserving perturbations and faithfulness evaluation remain

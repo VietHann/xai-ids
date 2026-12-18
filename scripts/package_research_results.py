@@ -28,6 +28,8 @@ REPORT_FILES = (
     "results/iot23-ctu8-pcap-join-20261217.json",
     "results/iot23-ctu8-transfer-20261217.json",
     "results/iot23-ctu8-diagnostic-20261217.json",
+    "results/iot23-ctu34-transfer-20261218.json",
+    "results/iot23-ctu34-diagnostic-20261218.json",
     "genis-cicids-transfer.md",
     "genis-multicapture-transfer.md",
     "results/genis-e1-15-transfer-20261217.json",
@@ -125,6 +127,7 @@ REPORT_FILES = (
     "results/test-suite-20261218-report-audit.md",
     "results/test-suite-20261218-final-audit.md",
     "results/test-suite-20261218-scenario-holdout.md",
+    "results/test-suite-20261218-iot23-capture34.md",
     "results/report-generator-audit-20261218.md",
     "e6-real-neighbors.md",
     "e6-simargl-public-stage1.md",
@@ -316,11 +319,11 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-scenario-holdout.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-iot23-capture34.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
-    suite_commit_match = re.search(r"Commit under test: `([0-9a-f]+)`", suite_receipt)
+    suite_commit_match = re.search(r"based on commit `([0-9a-f]+)`", suite_receipt)
     if suite_match is None or suite_commit_match is None:
         raise ValueError("The latest full-suite receipt lacks a parseable result or commit line")
     suite_result = suite_match.group(1)
