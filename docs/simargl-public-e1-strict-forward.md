@@ -56,7 +56,7 @@ KNN is not included. Its exact nearest-neighbor scoring on the 173,489-row test
 against 923,449 training vectors was stopped after 12 minutes 37 seconds without
 a completed result. Repeating a deterministic KNN fit under five different seed
 labels would not add seed variation. Its separate grouped-vector E1 result is
-reported in [the grouped-vector sensitivity](simargl-public-grouped-vector.md);
+reported in [the current grouped-vector E1 result](simargl-public-grouped-vector.md);
 it must not be read as a strict temporal score.
 
 ## Runtime and reproducibility

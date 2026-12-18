@@ -15,9 +15,10 @@
 | E5 | 2 | Full Stage 1 alert census for the two datasets. |
 | E6 | 4 | Stage 1 and Stage 2 real-neighbor jobs for both datasets, bound to the checked Core bundles. |
 
-SIMARGL was excluded from this dry-run. The available primary E1 prepared
-split uses archive-wide label curation before splitting; it must not be
-scheduled as a leakage-free rerun. The separate grouped-vector sensitivity
-has its own input, protocol, and receipts. This plan audit checks command
-construction only; it is not evidence that the 49 commands were run as one
-orchestrated execution or that their scientific outputs changed.
+SIMARGL was excluded from this 2026-12-18 dry-run. At that audit commit, the
+prepared split visible to the planner still used archive-wide label curation;
+that split is historical and must not be scheduled as a leakage-free rerun.
+The later grouped-vector SIMARGL result is now the primary E1 denominator
+member and has its own verified input, protocol, and receipts. This plan audit
+checks command construction only; it is not evidence that the 49 commands were
+run as one orchestrated execution or that their scientific outputs changed.

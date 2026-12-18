@@ -58,7 +58,7 @@ Macro-F1 và macro-AUC trình bày mean ± sample SD qua 5 seed. Accuracy để 
 
 ## Nguồn và phạm vi
 
-SIMARGL dùng archive public SIMARGL2021 v1 với nhãn `LABEL`, theo quyết định giữ nguồn này trong mẫu số; SIMARGL2022 được báo riêng. P0 grouped-vector giữ 2.773 nhóm feature vector có nhãn xung đột; tổng 1.269.840 cặp vector/nhãn, split train/validation/test lần lượt 761.896 / 126.985 / 380.959. Test support là Normal 345.102, DoS 35.442, Port Scanning 415. Split ngẫu nhiên theo vector, không phải capture holdout. Kết quả P0 này là đa lớp và không gộp SIMARGL2022 sensor `ALERT` hoặc với E1 nhị phân. Kết quả E1 35-run ban đầu vẫn được ghi riêng với giới hạn curation trước split; grouped E1 sensitivity cũng đã xác minh riêng.
+SIMARGL dùng archive public SIMARGL2021 v1 với nhãn `LABEL`, theo quyết định giữ nguồn này trong mẫu số; SIMARGL2022 được báo riêng. P0 grouped-vector giữ 2.773 nhóm feature vector có nhãn xung đột; tổng 1.269.840 cặp vector/nhãn, split train/validation/test lần lượt 761.896 / 126.985 / 380.959. Test support là Normal 345.102, DoS 35.442, Port Scanning 415. Split ngẫu nhiên theo vector, không phải capture holdout. Kết quả P0 này là đa lớp và không gộp SIMARGL2022 sensor `ALERT` hoặc với E1 nhị phân. Kết quả E1 35-run archive-wide-cured vẫn được giữ lịch sử; E1 SIMARGL2021 hiện hành là ma trận grouped-vector đã xác minh và thuộc mẫu số chính.
 
 Các bộ còn lại cũng dùng prepared random splits của dự án: NSL-KDD với 5 lớp; CICIDS-2017 với 7 lớp và test Infiltration support 11. CICIDS split theo dòng không phải split giữ ngày/capture. Đọc support và từng lớp từ `classes.csv` trước khi diễn giải macro metric.
 
