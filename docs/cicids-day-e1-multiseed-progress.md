@@ -53,8 +53,18 @@ capture/session độc lập bên ngoài CICIDS và không làm thay đổi mẫ
 
 ## Tiếp tục
 
-Giữ nguyên thư mục checkpoint cũ. Có thể tiếp tục seed 44 bằng đúng source
-revision và runtime ghi trong manifest, hoặc tạo run mới với source mới cùng
-manifest riêng; không được trộn checkpoint giữa hai phiên bản code. Cần hoàn
-thành các ô còn lại của seed 44 và đủ seed 45–46 trước khi báo mean ± SD năm
-seed. Ngày test đã xem vẫn phải được gọi là supplemental/descriptive.
+Giữ nguyên thư mục checkpoint cũ. Manifest ghi NumPy 2.4.6, pandas 2.2.3,
+scikit-learn 1.6.1, LightGBM 4.6.0 và TensorFlow 2.21.0. Image local
+`xai-ids:benchmark` được kiểm ngày 19/12 lại có NumPy 1.26.4, pandas 2.2.3,
+scikit-learn 1.5.2, LightGBM 4.7.0 và TensorFlow 2.16.2; vì vậy không được
+dùng image đó để tiếp tục manifest cũ. Manifest run cũ cũng không ghi phiên
+bản Python, OS hay loại accelerator, nên không đủ chứng minh hai runtime
+hoàn toàn giống nhau. Cần tạo môi trường phù hợp riêng hoặc bắt đầu một
+manifest run mới rồi báo nhóm kết quả tách biệt; không trộn checkpoint giữa
+các môi trường.
+
+Cần hoàn thành các ô còn lại của seed 44 và đủ seed 45–46 trước khi báo mean
+± SD năm seed. Colab CLI hiện có một assignment G4 `dnu-sepformer-acc2` ở
+trạng thái idle; yêu cầu cấp G4, T4 và G4 qua Public API đều bị từ chối vì
+assignment này vẫn giữ slot. Không dừng hoặc dùng runtime đó khi chưa được
+cho phép. Ngày test đã xem vẫn phải được gọi là supplemental/descriptive.
