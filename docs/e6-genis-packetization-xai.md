@@ -1,5 +1,7 @@
 # TreeSHAP stability under GeNIS packetization perturbations
 
+> **Superseded result:** The earlier packetizer counted Ethernet padding as TCP payload. The original-anchor feature-overlap total (100/100) and paired stability values below are historical. Use the [corrected report](e6-genis-packetization-corrected.md), [corrected anchor receipt](results/e6-genis-packetization-tree-shap-anchors-corrected-20261218.json), and [corrected paired receipt](results/e6-genis-packetization-paired-tree-shap-stability-corrected-20261218.json).
+
 **Exploratory diagnostic; outside E1 and E6 acceptance denominators.** This report first records TreeSHAP values for 20 original GeNIS TCP flows, then reports paired TreeSHAP stability on each original and its packetized variant. Variants are perturbation cases only, never operational alert examples. Every original 15-feature vector matches its full-capture CICFlowMeter row exactly.
 
 ## TreeSHAP on original real anchors

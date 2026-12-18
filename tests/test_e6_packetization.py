@@ -13,6 +13,7 @@ from scapy.utils import rdpcap, wrpcap  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Framework"))
 from e6_packetization import (  # noqa: E402
     _payload_hashes,
+    _tcp_payload_bytes,
     extract_pcapng_tcp_tuple,
     segment_tcp_payload_pcap,
 )
@@ -156,6 +157,51 @@ def test_tcp_segmentation_rejects_time_reordering(tmp_path):
             dst_ip="192.0.2.53", dst_port=445,
             intersegment_microseconds=2,
         )
+
+
+def test_tcp_payload_logic_ignores_ethernet_padding(tmp_path):
+    source = tmp_path / "source-padding.pcap"
+    output = tmp_path / "segmented-padding.pcap"
+    ack = (Ether() / IP(src="192.0.2.10", dst="192.0.2.53") /
+           TCP(sport=42534, dport=445, seq=100, flags="RA") /
+           Raw(load=b"\x00" * 6))
+    ack[IP].len = 40
+    ack.time = 1_739_196_620.100000
+    reverse_ack = ack.copy()
+    reverse_ack[IP].src, reverse_ack[IP].dst = reverse_ack[IP].dst, reverse_ack[IP].src
+    reverse_ack[TCP].sport, reverse_ack[TCP].dport = 445, 42534
+    reverse_ack[IP].len = 40
+    reverse_ack.time = 1_739_196_620.300000
+    request = ack.copy()
+    request[TCP].flags = "PA"
+    request[TCP].seq = 100
+    request[TCP].remove_payload()
+    request.add_payload(Raw(b"request-data"))
+    del request[IP].len
+    request.time = 1_739_196_620.200000
+    response = reverse_ack.copy()
+    response[TCP].flags = "PA"
+    response[TCP].seq = 200
+    response[TCP].remove_payload()
+    response.add_payload(Raw(b"response-data"))
+    del response[IP].len
+    response.time = 1_739_196_620.400000
+    wrpcap(str(source), [ack, request, reverse_ack, response])
+    captured = rdpcap(str(source))[0]
+
+    assert len(bytes(captured[TCP].payload)) == 6
+    assert _tcp_payload_bytes(captured) == b""
+    assert _payload_hashes([captured]) == {}
+
+    result = segment_tcp_payload_pcap(
+        source, output,
+        src_ip="192.0.2.10", src_port=42534,
+        dst_ip="192.0.2.53", dst_port=445,
+    )
+
+    assert result["payload_packets_segmented"] == 2
+    assert result["source_packets"] == 4
+    assert result["output_packets"] == 6
 
 
 def test_payload_stream_fingerprint_reassembles_retransmission_and_checks_overlap():

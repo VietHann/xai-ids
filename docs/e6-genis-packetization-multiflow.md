@@ -1,5 +1,7 @@
 # GeNIS packetization sensitivity across 20 flows
 
+> **Superseded result:** The original packetizer counted Ethernet padding as TCP payload in some cases. Its 8/20 `+3 byte` feature claim and all scores/XAI derived from those variants are historical and invalid as current results. Use the [corrected report](e6-genis-packetization-corrected.md) and [corrected receipts](results/e6-genis-packetization-multiflow-corrected-20261218.json). The unchanged 15/100 decision flips are reproduced after the fix.
+
 **Status: exploratory score-sensitivity analysis, outside E1 and E6 acceptance denominators.** This extends the one-flow [GeNIS SMB pilot](e6-genis-packetization-pilot.md) to a deterministic sample of real TCP flows from four GeNIS attack captures. The sample was selected without looking at model scores. The captures had already appeared in exploratory transfer work, so this is not a new holdout or confirmatory study.
 
 ## Sample and checks

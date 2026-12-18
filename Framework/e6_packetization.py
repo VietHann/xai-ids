@@ -13,7 +13,7 @@ import struct
 from typing import Iterable
 
 from scapy.layers.inet import IP, TCP
-from scapy.packet import Packet, Raw
+from scapy.packet import Packet, Padding, Raw
 from scapy.utils import rdpcap, wrpcap
 
 PCAPNG_SHB = 0x0A0D0D0A
@@ -189,11 +189,33 @@ def _tuple(packet: Packet) -> tuple[str, int, str, int]:
     return str(ip.src), int(tcp.sport), str(ip.dst), int(tcp.dport)
 
 
+def _tcp_payload_bytes(packet: Packet) -> bytes:
+    """Return bytes covered by the IPv4 and TCP length fields, excluding L2 padding."""
+    if IP not in packet or TCP not in packet:
+        raise ValueError("TCP payload parsing requires IPv4/TCP packets")
+    ip, tcp = packet[IP], packet[TCP]
+    ip_header_len = int(ip.ihl or 5) * 4
+    tcp_header_len = int(tcp.dataofs or 5) * 4
+    if ip.len is None and Padding in packet:
+        raise ValueError("IPv4 total length is required to distinguish payload from link padding")
+    ip_total_len = int(ip.len) if ip.len is not None else len(bytes(ip))
+    payload_len = ip_total_len - ip_header_len - tcp_header_len
+    if payload_len < 0:
+        raise ValueError("IPv4 total length is shorter than its IP/TCP headers")
+    payload = bytes(tcp.payload)
+    if len(payload) < payload_len:
+        raise ValueError("captured TCP payload is shorter than the IPv4 total length")
+    # Scapy may expose Ethernet padding as bytes under TCP.payload even though
+    # IPv4 total length excludes it. Never include those bytes in a stream hash
+    # or turn them into TCP payload during segmentation.
+    return payload[:payload_len]
+
+
 def _payload_hashes(packets: Iterable[Packet]) -> dict[str, str]:
     streams: dict[tuple[str, int, str, int], list[tuple[int, bytes]]] = {}
     for packet in packets:
         tcp = packet[TCP]
-        payload = bytes(tcp.payload)
+        payload = _tcp_payload_bytes(packet)
         if payload:
             streams.setdefault(_tuple(packet), []).append((int(tcp.seq), payload))
     fingerprints = {}
@@ -281,7 +303,7 @@ def segment_tcp_payload_pcap(
     payload_packet_count = 0
     for index, packet in enumerate(packets):
         tcp = packet[TCP]
-        payload = bytes(tcp.payload)
+        payload = _tcp_payload_bytes(packet)
         if not payload:
             output.append(packet.copy())
             continue

@@ -1,5 +1,7 @@
 # GeNIS packetization no-op control
 
+> The no-op receipt remains a valid serialization control, but the later [corrected packetization audit](e6-genis-packetization-corrected.md) found and fixed a separate bug: Ethernet padding had been treated as TCP payload. This control did not identify that bug.
+
 **Status: completed technical control; supplemental to E6 and outside its denominator.** This checks whether the read/write path used to prepare isolated GeNIS packet traces can itself explain the +3-byte CICFlowMeter deltas seen in 8/20 segmented-payload variants.
 
 ## Procedure and result

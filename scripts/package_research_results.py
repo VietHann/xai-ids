@@ -119,6 +119,10 @@ REPORT_FILES = (
     "results/e6-genis-packetization-multiflow-20261217.json",
     "e6-genis-packetization-noop-control.md",
     "results/e6-genis-packetization-noop-control-20261218.json",
+    "e6-genis-packetization-corrected.md",
+    "results/e6-genis-packetization-multiflow-corrected-20261218.json",
+    "results/e6-genis-packetization-tree-shap-anchors-corrected-20261218.json",
+    "results/e6-genis-packetization-paired-tree-shap-stability-corrected-20261218.json",
     "e6-genis-packetization-xai.md",
     "results/e6-genis-packetization-tree-shap-anchors-20261217.json",
     "results/e6-genis-packetization-paired-tree-shap-stability-20261218.json",
@@ -141,6 +145,7 @@ REPORT_FILES = (
     "results/test-suite-20261218-iot23-capture8.md",
     "results/test-suite-20261218-iot23-v2-capture21.md",
     "results/test-suite-20261218-e6-noop-control.md",
+    "results/test-suite-20261218-e6-padding-fix.md",
     "results/report-generator-audit-20261218.md",
     "e6-real-neighbors.md",
     "e6-simargl-public-stage1.md",
@@ -340,7 +345,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-e6-noop-control.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-e6-padding-fix.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
@@ -409,11 +414,12 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "đã là 62.6854%, target 99.6417%. PSI/TreeSHAP packet-length mô tả shift, không chứng minh nhân quả; "
         "ROC frontier hậu kiểm chỉ cho recall 0.775% ở FPR cap 1% và 13.19% ở cap 10%; cutoff này không "
         "dùng để chọn/deploy. Xem report/trustlab-shift-diagnostic.md và expanded JSON receipt.\n\n"
-        "E6 bổ sung packetization sensitivity trên GeNIS. Follow-up 20 flow/4 attack capture tạo 15/100 frozen decision flips (10 SMB Attack→Normal, 5 SSH Normal→Attack); 8/20 vector báo total backward bytes +3 sau segmentation. Một Scapy no-op roundtrip control xác nhận 560/560 packet records và CICFlowMeter CSVs 20/20 giữ byte-identical; snaplen header đổi nhưng frame lớn nhất 1.194 bytes. Điều này loại trừ no-op serialization path nhưng chưa giải thích tương tác segmentation→CICFlowMeter. Paired TreeSHAP cho Jaccard 0.785 (SSH 0.543), Spearman 0.928, signed cosine 0.987. Đây là diagnostic khám phá ngoài E6 denominator, không phải faithfulness estimate, capture holdout hay vận hành thực tế. Reports, receipts, protocol/code/input/model hashes nằm trong report/.\n\n"
+        "E6 GeNIS packetization đã được rerun sau khi sửa lỗi đếm Ethernet padding như TCP payload. Không dùng kết quả cũ +3 byte/Jaccard 0.785. Bản sửa có 835 variant packets, 0 byte/window feature deltas, 15/100 frozen decision flips, paired TreeSHAP top-5 Jaccard 0.769, Spearman 0.927 và signed cosine 0.987. No-op control giữ 560/560 packet records và 20/20 original CSV byte-identical nhưng không tự phát hiện padding bug. Đây là sensitivity diagnostic khám phá ngoài E6 denominator, không phải faithfulness estimate, capture holdout hay vận hành thực tế. Reports, corrected receipts, protocol/code/input/model hashes nằm trong report/.\n\n"
         "GeNIS PCAP transfer dùng CICFlowMeter 4.0 và strict tuple/window join trên capture chọn sau preflight. Phép 7 feature cũ cho FNR 100% ở SMB/UDP. Follow-up dùng 15 feature với saved CICIDS Core Stage 1 models có E1 metric parity: model khớp bundle và score-array hashes, replay dự đoán chính xác; threshold, best iteration và metrics validation/test nguồn khớp receipt E1. Receipt không lưu model SHA nên không xác nhận được bitwise identity với checkpoint E1 lịch sử. FNR transfer trung bình 0% ở FTP/UDP nhưng benign FPR 18,1–45,1% theo seed; SMB có độ biến thiên cao. Đây là transfer khám phá ngoài E1/E6, không evidence production. Xem report/genis-multicapture-transfer.md và JSON bổ sung.\n\n"
         "CyberFlowIoT-GICAP exploratory Stage 1 transfer: strict CICFlowMeter-to-publisher join mapped 4,660 benign and 1,002 Nmap Recon flows from two selected captures. Five frozen CICIDS models had mean FNR 67.625% (SD 24.399 pp), FPR 0.850% (SD 1.806 pp), and AUC 0.9845 (SD 0.0183). High ranking AUC did not produce stable thresholded recall. NFStream-to-CICFlowMeter extractor shift, capture selection, and label provenance limit inference. This result is outside E1/E6 denominators. See report/e6-cyberflow-external-transfer.md and aggregate receipts.\n\n"
-        "Không chứa dữ liệu raw, checkpoint, model bundle hoặc output theo từng "
-        "flow. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
+        "Không chứa PCAP thô, checkpoint, model bundle hoặc full per-flow "
+        "CICFlowMeter CSV. Một số receipts có per-case score/delta summaries "
+        "và hashes. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
         "ngoài ghi hash ZIP.\n"
     ).encode("utf-8")
     members = [("README.txt", readme), *report_members, *aggregate_members]
