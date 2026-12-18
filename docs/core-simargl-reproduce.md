@@ -89,6 +89,13 @@ re-audit trên cùng benchmark đã nghiên cứu, không phải holdout mới, 
 hay SLA. Hash input/output và giới hạn nằm trong [reaudit receipt](results/simargl-core-portability-reaudit-20261217.json);
 JSON/HTML row-level mới được giữ ngoài Git tại `.local/runs/simargl-portability-reaudit-20261217/`.
 
+Đã chạy lại CLI Core ngày 19/12/2026 bằng Docker CPU với bundle seed 42 hiện có:
+mẫu feature-only mixed có 4 dòng, 2 alert và 2 TreeSHAP; mẫu clear có 2 dòng,
+0 alert và 0 giải thích. Không fit lại model/ngưỡng và không đọc nhãn. Đây là
+kiểm tra cả nhánh có/không alert, không phải metric nghiên cứu mới. Hash bundle,
+code, input/output và số lượng tổng hợp nằm trong [receipt](results/core-simargl-cli-post-audit-20261219.json);
+CSV/JSON/HTML theo dòng ở `.local/runs/simargl-cli-post-audit-20261219/`.
+
 ## Benchmark Core trên batch feature công khai
 
 Runner `scripts/benchmark_simargl_core.py` lấy part 4 từ cache có receipt,

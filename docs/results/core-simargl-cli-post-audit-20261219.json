@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "run_id": "simargl-cli-post-audit-20261219",
+  "purpose": "CPU end-to-end detect-and-explain smoke test using an existing verified SIMARGL2021 public v1 LABEL Core bundle; no model refit, threshold selection, or label-based input selection.",
+  "command_template": "XAI_IMAGE=xai-ids:core XAI_THREADS=2 scripts/local.sh run python Framework/simargl_core.py detect-and-explain --bundle /work/simargl-core-public-lbl-result/simargl-core-bundle --input-csv /work/simargl-cli-post-audit-20261219/mixed.csv --out-json /work/simargl-cli-post-audit-20261219/mixed.json --out-html /work/simargl-cli-post-audit-20261219/mixed.html --max-explained 2",
+  "clear_command_template": "Same CLI with --input-csv /work/simargl-cli-post-audit-20261219/clear.csv and clear.json/clear.html outputs.",
+  "environment": {
+    "container_image": "xai-ids:core",
+    "device": "CPU",
+    "threads": 2
+  },
+  "source_commit": "5e9b24731b3632011122dd318cb31d5db4f58b70",
+  "inputs": {
+    "mixed_csv_sha256": "04c4863f53411e2a120470ad38b3f63828fd7e539029c21f8c65d071db425de0",
+    "clear_csv_sha256": "d6e0e1371bd25b9e75b182126bbc1f2ff8ba114c9b993ba91282c9be4f113ffd",
+    "feature_cache_sha256": "e643cac8e1962c5c37cd6a919c62c8eeaf08260a889da1b15fdbc9f59a1794d5",
+    "labels_read": false,
+    "selection": "Two alert and two non-alert demo rows were selected from unlabeled model predictions; the clear sample uses two non-alert demo rows. No labels were used."
+  },
+  "bundle": {
+    "model_sha256": "8b4c690b30bd99fa369b4e0f534a45fd5e2b13014eb43b6e93c48596879128e6",
+    "manifest_sha256": "7c2a5d38408ef56c9b8ac5561f5866ad1d3a47db0eab9ffb5a6733b140ea5a12",
+    "source": "SIMARGL2021 public v1 LABEL, seed 42; existing verified local bundle"
+  },
+  "code_sha256": {
+    "Framework/simargl_core.py": "4c2d19165c27c07c1ee3f67af56a0e8aa147c6b112d72ce2849b602fe9a36e11",
+    "RoEduNet-SIMARGL2021/public_archive_audit.py": "d1b5a44bbdc1eba60f05b5fe84cde809cc3b3cf39963080b0ab95111a6ba81ef",
+    "RoEduNet-SIMARGL2021/public_forward_stage1.py": "52a22e6e9b49841072a2041bebcd65cb74e9087b85684850a6226338f52b39db",
+    "RoEduNet-SIMARGL2021/simargl_preprocessing.py": "df20e11fc17983fce87b388de511eeb38b50acee3ccbdab9b1dadf45df42ce8a"
+  },
+  "results": {
+    "mixed": {
+      "counts": {
+        "rows": 4,
+        "alerts": 2,
+        "non_alerts": 2,
+        "explained": 2
+      },
+      "timings_ms": {
+        "stage1_inference": 2.667586988536641
+      },
+      "max_tree_shap_additivity_error": 6.661338147750939e-15,
+      "json_sha256": "7421eb8c099cf2069a22944c10b0017e44c8489893c1066de2ff1961291bf087",
+      "html_sha256": "0bab12900878805049788d1916e292980c83d490bfcfe5e960ac420ffaf0375d"
+    },
+    "clear": {
+      "counts": {
+        "rows": 2,
+        "alerts": 0,
+        "non_alerts": 2,
+        "explained": 0
+      },
+      "timings_ms": {
+        "stage1_inference": 2.3987690219655633
+      },
+      "max_tree_shap_additivity_error": null,
+      "json_sha256": "61664c8b01fb34afe929db0b9a4dfca2e9dc212101e1a179954597c0c3b56bd7",
+      "html_sha256": "b9028b4aeca6c263bef7ef69f5af5b9d76f9f350f708083e2d92033121a20ef8"
+    }
+  },
+  "local_output_dir": ".local/runs/simargl-cli-post-audit-20261219",
+  "limitations": [
+    "Four mixed rows and two clear rows are demonstration inputs, not quality estimates or new test metrics.",
+    "This verifies offline CSV inference and TreeSHAP, not raw-PCAP input, live traffic, SLA, or capture independence.",
+    "SIMARGL Core is Stage 1 only; Stage 2 is not applicable."
+  ]
+}

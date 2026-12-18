@@ -83,6 +83,7 @@ REPORT_FILES = (
     "results/core-nsl-handoff-rerun-20261217.json",
     "results/core-nsl-cli-post-audit-20261219.json",
     "results/core-cicids-cli-post-audit-20261219.json",
+    "results/core-simargl-cli-post-audit-20261219.json",
     "core-nsl-reproduce.md",
     "core-cicids-reproduce.md",
     "demo-nsl-runbook.md",

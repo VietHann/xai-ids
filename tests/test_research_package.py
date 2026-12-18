@@ -114,6 +114,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/demo-nsl-runbook.md" in bundle.namelist()
         assert "report/results/core-nsl-cli-post-audit-20261219.json" in bundle.namelist()
         assert "report/results/core-cicids-cli-post-audit-20261219.json" in bundle.namelist()
+        assert "report/results/core-simargl-cli-post-audit-20261219.json" in bundle.namelist()
         cli_receipt = json.loads(bundle.read("report/results/core-nsl-cli-post-audit-20261219.json"))
         assert cli_receipt["status"] == "passed"
         assert cli_receipt["results"]["mixed"]["counts"]["alerts"] == 2
@@ -122,6 +123,11 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert cic_cli_receipt["status"] == "passed"
         assert cic_cli_receipt["results"]["mixed"]["counts"]["alerts"] == 2
         assert cic_cli_receipt["results"]["clear"]["timings_ms"]["stage2_ms"] == 0
+        simargl_cli_receipt = json.loads(bundle.read("report/results/core-simargl-cli-post-audit-20261219.json"))
+        assert simargl_cli_receipt["status"] == "passed"
+        assert simargl_cli_receipt["inputs"]["labels_read"] is False
+        assert simargl_cli_receipt["results"]["mixed"]["counts"]["alerts"] == 2
+        assert simargl_cli_receipt["results"]["clear"]["counts"]["alerts"] == 0
         assert "report/results/simargl2022-core-alert-seed42.json" in bundle.namelist()
         assert "report/results/simargl2022-core-portability-20261218.json" in bundle.namelist()
         assert "report/results/simargl2022-sensor-inventory.json" in bundle.namelist()
