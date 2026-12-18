@@ -118,6 +118,7 @@ REPORT_FILES = (
     "results/test-suite-20261218-final-delivery.md",
     "results/test-suite-20261218-grouped-e5e6.md",
     "results/test-suite-20261218-main-sync.md",
+    "results/test-suite-20261218-package-fix.md",
     "results/run-study-plan-20261218.md",
     "results/test-suite-20261218-grouped-p0.md",
     "results/p0-simargl2021-grouped-v1/summary.csv",
@@ -288,13 +289,15 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-main-sync.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-package-fix.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
-    if suite_match is None:
-        raise ValueError("The latest full-suite receipt has no parseable result line")
+    suite_commit_match = re.search(r"Commit under test: `([0-9a-f]+)`", suite_receipt)
+    if suite_match is None or suite_commit_match is None:
+        raise ValueError("The latest full-suite receipt lacks a parseable result or commit line")
     suite_result = suite_match.group(1)
+    suite_commit = suite_commit_match.group(1)
 
     if not aggregate_dir.is_dir():
         raise FileNotFoundError(f"Aggregate output directory is missing: {aggregate_dir}")
@@ -317,7 +320,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
-        f"{suite_result} on main at 7892fae; see the latest main-branch suite receipt. "
+        f"{suite_result} on main at {suite_commit}; see the latest main-branch suite receipt. "
         "source/ includes the E1–E6 study orchestrator and its receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
