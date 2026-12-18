@@ -61,6 +61,10 @@ E6_STAGE1_RECORDED_SOURCE_HASHES = {
         ("e45e9abd4ff1dd9cff43b7da284552dae93ef1adabd1271254b16f228da904ce",
          "e6_explanation_audit-grouped-e5-20261218.py"),
     ),
+    "tabnet_model.py": (
+        ("2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+         "tabnet_model-2ae7adc.py"),
+    ),
     "e3_matched_fpr.py": ("6fa9fe70c3ad0cb63a1a31ce80abc9d91d91d11c2559a717a0b12b8bb56d985e",
                           "e3_matched_fpr-024de2b.py"),
     "e6_real_neighbors.py": (

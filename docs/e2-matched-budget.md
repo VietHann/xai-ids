@@ -24,6 +24,13 @@ python Framework/e2_budget_matrix.py --nsl-kdd PREPARED_NSL \
 Runner dùng manifest hash code/data/cấu hình và marker từng lượt để chạy tiếp
 sau gián đoạn. Chỉ chạy một launcher trên cùng output. Runner ghi local
 per-run logs, mô hình và kết quả; không commit dữ liệu hay model lên GitHub.
+Với TabNet, runner lưu checkpoint sau mỗi epoch, gồm network, optimizer,
+RNG và trạng thái early stopping; checkpoint mới được ghi thành file có hash
+riêng trước khi receipt trỏ sang nó, nên interruption khi cập nhật vẫn để lại
+epoch trước đọc được. `--retry-incomplete` giữ checkpoint đã ghi hash, chuyển
+log/output dở sang `.incomplete/`, rồi tiếp tục đúng seed. Receipt
+checkpoint khóa dữ liệu sau resampling, recipe, mã nguồn và phiên bản runtime;
+không khớp thì dừng để tránh nối nhầm lượt.
 Đọc kết quả pilot cũ ở [E2 oracle pilot](e2-oracle-pilot.md). Điều kiện đúng ở
 đây là đối chiếu một giao thức huấn luyện rõ ràng, không tự động chọn mô hình
 hoặc khẳng định tốt hơn trên lưu lượng chưa từng thấy.

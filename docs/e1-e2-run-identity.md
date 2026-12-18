@@ -32,12 +32,16 @@ CSV hay dữ liệu được gắn nhãn đúng độc lập.
   bundle. Cả hai đường đều dừng khi file hoặc hash cần dùng bị thiếu.
 - **E2 tiếp tục sau gián đoạn:** chạy lại lệnh E2 với đúng output, dữ
   liệu, seed và cấu hình, thêm `--retry-incomplete`. Sau khi xác minh
-  manifest, runner chuyển thư mục chưa có `complete.json` vào
-  `<dataset>/<model>/.incomplete/<seed>-<id>/job`, giữ mọi log và
-  checkpoint ở đó. Lượt mới bắt đầu lại từ đầu với cùng seed và ngân
-  sách huấn luyện. Runner tái sử dụng lượt đã hoàn thành nếu receipt
-  v2 vẫn xác minh được. Linux/macOS giữ khóa riêng cho từng thư mục
-  output cho tới khi launcher và tiến trình train đã kết thúc.
+  manifest, runner chuyển log và output dở vào
+  `<dataset>/<model>/.incomplete/<seed>-<id>/files`, còn checkpoint
+  TabNet theo epoch được giữ tại job hiện hành. Checkpoint gồm network,
+  optimizer, RNG, trạng thái early stopping và lịch sử epoch; receipt
+  ràng buộc split sau resampling, seed, recipe, mã nguồn và runtime.
+  Runner tiếp tục cùng seed khi identity và checksum khớp; khi không khớp,
+  dừng thay vì nạp nhầm trạng thái. E2 LightGBM tiếp tục lại job từ đầu.
+  Runner tái sử dụng lượt đã hoàn thành nếu receipt v2 vẫn xác minh được.
+  Linux/macOS giữ khóa riêng cho từng thư mục output cho tới khi launcher
+  và tiến trình train đã kết thúc.
 - **Artifact lịch sử:** thư mục không rỗng thiếu manifest, manifest
   khác dữ liệu hoặc recipe và receipt cũ hoặc lỗi đều cần một `--out`
   mới. Phiên bản launcher ngay trước tính năng retry vẫn được nhận nếu

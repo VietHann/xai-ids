@@ -160,9 +160,15 @@ def archive_incomplete(out,job):
     archive=controlled(out,job.parent/".incomplete")
     archive.mkdir(exist_ok=True)
     attempt=Path(tempfile.mkdtemp(prefix=f"{job.name}-",dir=archive))
-    saved=attempt/"job"
-    job.rename(saved)
-    print(f"Preserved incomplete job at {saved}; restarting {job.name} from the start.",flush=True)
+    saved=attempt/"files"
+    saved.mkdir()
+    for child in list(job.iterdir()):
+        if child.name == ".checkpoints":
+            continue
+        if child.is_symlink():
+            raise ValueError(f"Refusing linked incomplete E2 artifact: {child}")
+        child.rename(saved/child.name)
+    print(f"Preserved incomplete outputs at {saved}; validated TabNet epoch checkpoints remain available.",flush=True)
 
 
 def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, threads,
@@ -183,12 +189,15 @@ def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, 
         if lock_fd is None:
             raise ValueError("Retrying an incomplete E2 job requires the exclusive launcher lock")
         archive_incomplete(out,job)
-    job.mkdir(parents=True, exist_ok=False)
+    else:
+        job.mkdir(parents=True, exist_ok=False)
     argv = [sys.executable, str(code / "stage2.py"), "--data-dir", str(folder.resolve()), "--output-dir",
             str(job.resolve()), "--model", model, "--resample", sample, "--seeds", str(seed), "--quiet", "--device", "cpu"]
     budget = bound["budget"]
     if budget:
         argv += ["--max-epochs", str(budget["epochs"]), "--patience", str(budget["patience_epochs"])]
+        if model == "tabnet":
+            argv += ["--checkpoint-dir", str((job/".checkpoints").resolve())]
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), OPENBLAS_NUM_THREADS=str(threads),
                MKL_NUM_THREADS=str(threads), LOKY_MAX_CPU_COUNT=str(threads))
     with (job / "run.log").open("x") as log:

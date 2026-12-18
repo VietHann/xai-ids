@@ -33,14 +33,15 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261218-simargl2022-core.md").read_text()
+    suite_receipt = (repo / "docs/results/test-suite-20261219-tabnet-epoch-resume.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
+    expected_suite_commit = suite_receipt.split("Source base: `", 1)[1].split("`", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "passed, 0 skipped, 4 warnings" in expected_suite_result
+        assert "393 passed, 0 skipped, 5 warnings" in expected_suite_result
         assert expected_suite_result in readme
-        assert "working tree based on dfb6593" in readme
+        assert f"working tree based on {expected_suite_commit}" in readme
         assert "included suite receipt" in readme
         assert "focused package regression" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
@@ -62,6 +63,15 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/test-suite-20261217-genis.md" in bundle.namelist()
         assert "report/results/report-ordering-audit-20261218.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-simargl2022-core.md" in bundle.namelist()
+        assert "report/results/test-suite-20261219-tabnet-epoch-resume.md" in bundle.namelist()
+        assert "report/e2-matched-budget.md" in bundle.namelist()
+        assert "report/e1-e2-run-identity.md" in bundle.namelist()
+        assert "source/Framework/tabnet_model.py" in bundle.namelist()
+        assert "source/Framework/stage2.py" in bundle.namelist()
+        assert "source/Framework/e2_budget_matrix.py" in bundle.namelist()
+        assert "source/tests/test_tabnet_resume.py" in bundle.namelist()
+        assert "source/tests/test_stage2.py" in bundle.namelist()
+        assert "source/tests/test_e2_retry.py" in bundle.namelist()
         assert "report/p0-current-rerun.md" in bundle.namelist()
         assert "report/cicids-flowlint-sensitivity.md" in bundle.namelist()
         assert "report/results/cicids-flowlint-audit-20261217.json" in bundle.namelist()

@@ -72,7 +72,8 @@ def attack_subset(X, y, normal_index, original_ids):
     return X[mask], y_new
 
 
-def train_stage2(model_key, X_train, y_train, X_val, y_val, n_classes, seed, args):
+def train_stage2(model_key, X_train, y_train, X_val, y_val, n_classes, seed, args,
+                 checkpoint_dir=None):
     """Returns (model, predict_proba function, training_info, train_time)."""
     if model_key == "tabnet":
         from tabnet_model import TabNetModel
@@ -84,7 +85,11 @@ def train_stage2(model_key, X_train, y_train, X_val, y_val, n_classes, seed, arg
             verbose=0 if args.quiet else 1,
             max_epochs=args.max_epochs,
             patience=args.patience,
-        ).fit(X_train, y_train, X_val, y_val)
+        )
+        if checkpoint_dir is None:
+            model.fit(X_train, y_train, X_val, y_val)
+        else:
+            model.fit_resumable(X_train, y_train, X_val, y_val, checkpoint_dir)
         train_time = time.time() - start
         print(f"[TABNET] best epoch {model.training_info_['best_epoch']} | {train_time:.1f}s")
         return model, model.predict_proba, model.training_info_, train_time
@@ -118,6 +123,8 @@ def main():
     parser.add_argument("--output-dir", default=None, help="Default: <data-dir>/outputs/stage2")
     parser.add_argument("--max-epochs", type=int, default=100, help="TabNet only.")
     parser.add_argument("--patience", type=int, default=10, help="TabNet early-stopping patience (epochs).")
+    parser.add_argument("--checkpoint-dir", default=None,
+                        help="Optional base directory for identity-bound TabNet epoch checkpoints.")
     parser.add_argument("--device", default="cpu", help="TabNet device (cpu gives reproducible runs).")
     parser.add_argument("--quiet", action="store_true", help="Only print headline metrics.")
     parser.add_argument(
@@ -182,8 +189,10 @@ def main():
                 + (f" fallback: {entry['fallback_reason']}" if entry["fallback_reason"] else "")
             )
 
+        checkpoint_dir = (os.path.join(args.checkpoint_dir, run_name, f"seed{seed}")
+                          if args.checkpoint_dir and args.model == "tabnet" else None)
         model, proba_fn, train_info, train_time = train_stage2(
-            args.model, X_res, y_res, X_val, y_val, n_classes, seed, args
+            args.model, X_res, y_res, X_val, y_val, n_classes, seed, args, checkpoint_dir
         )
         y_proba_val = proba_fn(X_val)
         start_pred = time.time()

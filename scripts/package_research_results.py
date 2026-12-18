@@ -21,6 +21,8 @@ REPORT_FILES = (
     "local-research-checklist.md",
     "project-status.md",
     "completion-audit.md",
+    "e1-e2-run-identity.md",
+    "e2-matched-budget.md",
     "results/e6-cicids-pcap-reproduction-pilot.md",
     "results/e6-cicids-pcap-reproduction.json",
     "results/e6-iot23-preflight-20261217.md",
@@ -98,6 +100,7 @@ REPORT_FILES = (
     "results/test-suite-20261217-iot23-audit.md",
     "results/test-suite-20261217-run-study-orchestration.md",
     "source-snapshots/e6_stage1_simargl_refit-c507af8.py",
+    "source-snapshots/tabnet_model-2ae7adc.py",
     "source-snapshots/e6_stage1_real_neighbors-grouped-e5-f5b1a36b.py",
     "results/cicids-flowlint-audit-20261217.json",
     "results/cicids-flowlint-labels-v4-20261217.txt",
@@ -171,6 +174,7 @@ REPORT_FILES = (
     "e6-simargl-public-stage1.md",
     "results/run-study-plan-20261218.md",
     "results/test-suite-20261218-grouped-p0.md",
+    "results/test-suite-20261219-tabnet-epoch-resume.md",
     "results/p0-simargl2021-grouped-v1/summary.csv",
     "results/p0-simargl2021-grouped-v1/classes.csv",
     "results/p0-simargl2021-grouped-v1/per-seed.csv",
@@ -310,6 +314,13 @@ SOURCE_FILES = (
     "Framework/threshold_audit.py",
     "Framework/simargl2022_core.py",
     "tests/test_simargl2022_core.py",
+    "Framework/tabnet_model.py",
+    "Framework/stage2.py",
+    "Framework/e2_budget_matrix.py",
+    "tests/test_tabnet_resume.py",
+    "tests/test_stage2.py",
+    "tests/test_e2_retry.py",
+    "scripts/package_research_results.py",
     "scripts/verify_simargl_strict_e1.py",
     "scripts/verify_simargl_grouped_e1.py",
     "tests/test_simargl_grouped_e1_verifier.py",
@@ -376,11 +387,13 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-simargl2022-core.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261219-tabnet-epoch-resume.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
-    suite_commit_match = re.search(r"based on commit `([0-9a-f]+)`", suite_receipt)
+    suite_commit_match = re.search(
+        r"(?:Source base: `|based on commit `)([0-9a-f]+)", suite_receipt
+    )
     if suite_match is None or suite_commit_match is None:
         raise ValueError("The latest full-suite receipt lacks a parseable result or commit line")
     suite_result = suite_match.group(1)
@@ -401,7 +414,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         raise ValueError(f"Aggregate inventory mismatch: expected {EXPECTED_COUNTS}, got {counts}")
 
     readme = (
-        "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-18\n\n"
+        "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-19\n\n"
         "Nội dung: report/ chứa handoff, báo cáo tổng hợp, checklist nghiệm thu, "
         "báo cáo P0 đa lớp cùng bảng summary/per-seed/per-class/confusion/provenance, "
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
@@ -409,7 +422,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
         f"{suite_result} on the working tree based on {suite_commit}; see the included suite receipt. "
         "The focused package regression for SIMARGL2022 Core passed 10 tests; "
-        "source/ includes the E1–E6 study orchestrator and its receipt-validation tests. "
+        "source/ includes the E1–E6 study orchestrator, TabNet epoch-resume implementation, and receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
         "supplemental results. The part-2 SIMARGL2021 file/date holdout trained on part 1 and tested 118,718 new DoS plus 576,076 Normal feature/label pairs. Across five repeated model seeds, source-row-weighted FNR was 46.6280% and distinct-pair FNR was 23.8700%; this is not five independent holdouts and the CSV has no validated session ID/raw PCAP provenance. See report/simargl-public-part2-holdout.md and its hash-bound receipt. Strict-forward adds 30 seeded runs across six models plus one deterministic exact "
@@ -462,7 +475,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
     ).encode("utf-8")
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    archive_path = out_dir / "xai-ids-research-results-2026-12-18.zip"
+    archive_path = out_dir / "xai-ids-research-results-2026-12-19.zip"
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for name, content in members:
             add_member(archive, name, content)

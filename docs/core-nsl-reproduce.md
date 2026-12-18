@@ -32,7 +32,7 @@ python Framework/nsl_core.py train \
 `--out` phải chưa tồn tại hoặc là thư mục rỗng cho lượt mới. Nếu bị gián
 đoạn, giữ thư mục đó và chạy lại cùng lệnh với `--resume`; chỉ stage đã xong
 và qua kiểm hash/receipt mới được tái sử dụng. Stage dở được giữ trong
-`.recovery/` rồi chạy lại từ đầu. TabNet không resume giữa epoch. Dùng KDDTrain+ để
+`.recovery/` rồi chạy lại từ đầu. Core CLI không resume giữa epoch TabNet; E2 runner có cơ chế riêng được mô tả trong [ngân sách E2](e2-matched-budget.md). Dùng KDDTrain+ để
 chia train/validation (seed 42, tỷ lệ validation 0,1); scaler/one-hot fit
 chỉ trên train. Không oversample ở bước chuẩn bị. TabNet cân bằng **chỉ**
 các dòng attack trong train; dùng cùng quy hoạch ngân sách E2 (trần 1.600

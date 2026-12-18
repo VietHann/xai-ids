@@ -14,7 +14,7 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "Framework"))
 
 from prep_utils import resample_attacks  # noqa: E402
-from stage2 import attack_subset, label_map  # noqa: E402
+from stage2 import attack_subset, label_map, train_stage2  # noqa: E402
 
 
 def make_data(sizes, n_features=6, seed=0, frame=True):
@@ -130,6 +130,39 @@ def test_label_map_and_attack_subset(normal_index):
 def test_label_map_rejects_bad_normal_index():
     with pytest.raises(ValueError):
         label_map(["Normal", "DoS"], 2)
+
+
+def test_stage2_routes_tabnet_through_epoch_checkpoint_when_requested(monkeypatch, tmp_path):
+    import tabnet_model
+    from types import SimpleNamespace
+
+    observed = {}
+
+    class FakeTabNet:
+        def __init__(self, **kwargs):
+            observed["kwargs"] = kwargs
+            self.training_info_ = {"best_epoch": 1, "epochs_run": 2}
+
+        def fit(self, *args):
+            raise AssertionError("checkpointed Stage 2 must call fit_resumable")
+
+        def fit_resumable(self, *args):
+            observed["checkpoint_dir"] = args[-1]
+            return self
+
+        def predict_proba(self, X):
+            return np.tile([0.7, 0.3], (len(X), 1))
+
+    monkeypatch.setattr(tabnet_model, "TabNetModel", FakeTabNet)
+    checkpoint = tmp_path / "seed42"
+    args = SimpleNamespace(device="cpu", quiet=True, max_epochs=2, patience=1)
+    X = np.ones((4, 2), dtype=np.float32)
+    y = np.array([0, 1, 0, 1])
+    model, proba_fn, info, _ = train_stage2("tabnet", X, y, X, y, 2, 42, args, checkpoint)
+
+    assert observed["checkpoint_dir"] == checkpoint
+    assert info == {"best_epoch": 1, "epochs_run": 2}
+    np.testing.assert_array_equal(proba_fn(X), np.tile([0.7, 0.3], (len(X), 1)))
 
 
 @pytest.fixture(scope="module")
