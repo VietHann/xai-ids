@@ -110,7 +110,7 @@ Từ gốc repo, truyền commit có đúng phiên bản `Framework/report_resea
 ```sh
 python3 scripts/package_research_results.py \
   --aggregate-dir .local/runs/published-e6-simargl-grouped-20261218-v8 \
-  --out-dir .local/runs/final-delivery-tabnet-epoch-resume-20261219 \
+  --out-dir .local/runs/final-delivery-cicids-day-20261219 \
   --report-source-commit "$(git log -1 --format=%H -- Framework/report_research.py)"
 ```
 
