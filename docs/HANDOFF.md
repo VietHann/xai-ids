@@ -101,7 +101,7 @@ Kỳ vọng: mixed **4 dòng → 2 alert có giải thích**; clear **2 dòng �
 
 Đánh giá bổ sung [IoT-23 PCAP](results/e6-iot23-preflight-20261217.md) đã trích xuất hai capture bằng CICFlowMeter 4.0 và ghép nhãn Zeek theo interval một cách bảo thủ, giữ 4.107/6.634 hàng Capture 34 và 2.498/4.213 hàng Capture 8. Transfer Stage 1 riêng trên Capture 8 bỏ sót 995/995 C&C (FNR 100%) và có FPR 56,15%; đây là kết quả âm tính khám phá, dùng 7 feature chung và extractor khác nguồn CICIDS, không đổi mẫu số E1 hoặc đóng khoảng trống perturbation cấu trúc E6.
 
-Gói bàn giao được cập nhật ngày 18/12/2026 tại `.local/runs/final-delivery-20261218/xai-ids-research-results-2026-12-18.zip`; hash nằm trong file `.zip.sha256`. Để tái tạo từ aggregate hiện tại, dùng lệnh trong [script đóng gói](local-runtime.md#đóng-gói-kết-quả-để-bàn-giao). Gói không chứa dữ liệu raw hoặc artifact theo từng dòng.
+Gói bàn giao sau grouped E5/E6 nằm tại `.local/runs/final-delivery-grouped-e5e6-20261218/xai-ids-research-results-2026-12-18.zip`; hash nằm trong file `.zip.sha256`. Để tái tạo từ aggregate hiện tại, dùng lệnh trong [script đóng gói](local-runtime.md#đóng-gói-kết-quả-để-bàn-giao). Gói không chứa dữ liệu raw hoặc artifact theo từng dòng.
 
 ## 4. Roadmap ưu tiên để nghiệm thu
 
