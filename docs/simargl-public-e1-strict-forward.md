@@ -33,9 +33,12 @@ support a general estimate of unseen attacks or captures.
 
 ## Results
 
-Six models were run with seeds 42–46 (30 completed runs). Entries are mean ±
-sample SD across seeds; rates are percentages. All six thresholds met the 1%
-validation FPR budget. Test was not used to select a model or threshold.
+Six stochastic models were run with seeds 42–46 (30 completed runs). Their
+entries are mean ± sample SD across seeds; rates are percentages. A seventh,
+deterministic KNN result was later scored once with the exact scikit-learn
+implementation; it is shown separately and has no seed SD. All thresholds were
+selected on validation under the 1% FPR budget. Test was not used to select a
+model or threshold.
 
 | Model | Test FPR (%) | Test FNR (%) | Test F1 | ROC-AUC | Average precision | Port Scanning recall (%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,6 +48,7 @@ validation FPR budget. Test was not used to select a model or threshold.
 | MLP | 1.242 ± 0.083 | 100.000 ± 0.000 | 0.0000 ± 0.0000 | 0.9420 ± 0.0279 | 0.0027 ± 0.0021 | 0.00 ± 0.00 |
 | DNN | 1.285 ± 0.135 | 100.000 ± 0.000 | 0.0000 ± 0.0000 | 0.9596 ± 0.0112 | 0.0030 ± 0.0009 | 0.00 ± 0.00 |
 | Linear SVM | 0.972 ± 0.000 | 100.000 ± 0.000 | 0.0000 ± 0.0000 | 0.4257 ± 0.0000 | 0.0002 ± 0.0000 | 0.00 ± 0.00 |
+| KNN (exact sklearn; one deterministic run) | 0.366 | 100.000 | 0.0000 | 0.4982 | 0.000225 | 0.00 |
 
 LightGBM detected 9/39 novel Port Scanning vectors and missed 30/39 in every
 seed. Each of the other five models missed all 39. AUC values do not alter this
@@ -52,21 +56,29 @@ operating-point result: the holdout is extremely imbalanced and has only 39
 attacks. The evidence is negative for reliable forward detection on this archive
 split, even though most models stay near the selected FPR budget.
 
-KNN is not included. Its exact nearest-neighbor scoring on the 173,489-row test
-against 923,449 training vectors was stopped after 12 minutes 37 seconds without
-a completed result. Repeating a deterministic KNN fit under five different seed
-labels would not add seed variation. Its separate grouped-vector E1 result is
-reported in [the current grouped-vector E1 result](simargl-public-grouped-vector.md);
-it must not be read as a strict temporal score.
+Exact KNN used `KNeighborsClassifier(n_neighbors=5, weights="distance")` on
+all 923,449 train vectors, with validation-only threshold selection. It detected
+1/75 validation attacks (FNR 98.67%, FPR 0.355%) and 0/39 test attacks (FNR
+100%, FPR 0.366%, ROC-AUC 0.4982). KNN has no random-state parameter, so this is
+one deterministic run rather than five duplicated seed rows. The full exact
+validation and test scoring took 1,531.86 seconds on two Colab CPU workers. A
+separate chunked CUDA top-k preflight was excluded after a full-candidate sample
+showed tie-dependent score differences and six threshold-decision mismatches
+per split against scikit-learn. See the [exact result](results/e1-simargl2021-strict-forward/knn-exact.json),
+[hash-bound receipt](results/e1-simargl2021-strict-forward/knn-exact-receipt.json),
+and [GPU preflight audit](results/e1-simargl2021-strict-forward/knn-gpu-preflight.json).
+The separate [grouped-vector E1 result](simargl-public-grouped-vector.md) is
+not the strict temporal score.
 
 ## Runtime and reproducibility
 
-The matrix ran on a Colab Tesla T4 with Python 3.13.18, TensorFlow 2.21.0,
+The six-model seeded matrix ran on a Colab Tesla T4 with Python 3.13.18, TensorFlow 2.21.0,
 scikit-learn 1.6.1, and LightGBM 4.6.0. Neural-network runs used the GPU; the
-tree, SVM, and KNN estimators use CPU. The Colab session was stopped after
-results were downloaded; its final account balance was 2,188.60 CU.
+tree and SVM runs used CPU. The exact KNN supplemental run used the same
+scikit-learn version on two CPU workers; the provisioned T4 was not used for
+scoring. The Colab session was stopped after results were downloaded.
 
-The verifier checks the 30 per-seed JSON/log artifacts, common input hashes,
+The six-model verifier checks the 30 per-seed JSON/log artifacts, common input hashes,
 split support, frozen validation thresholds, manifest, summary, class table,
 runtime and preparation receipt:
 
@@ -76,6 +88,10 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run \
   --results-dir /work/e1-simargl2021-strict-forward \
   --prepared-dir /work/simargl2021-public-e1-strict-prepared
 ```
+
+The separate KNN supplement is verified against the local prepared input and
+its code/result hashes with `scripts/local.sh run python
+scripts/verify_simargl_strict_knn.py`.
 
 Preparation code: [`public_forward_e1_prepare.py`](../RoEduNet-SIMARGL2021/public_forward_e1_prepare.py).
 The data preparation receipt, 30 JSON/log pairs, [manifest](results/e1-simargl2021-strict-forward/manifest.json),

@@ -119,6 +119,7 @@ REPORT_FILES = (
     "results/test-suite-20261218-grouped-e5e6.md",
     "results/test-suite-20261218-main-sync.md",
     "results/test-suite-20261218-package-fix.md",
+    "results/test-suite-20261218-knn-supplement.md",
     "results/run-study-plan-20261218.md",
     "results/test-suite-20261218-grouped-p0.md",
     "results/p0-simargl2021-grouped-v1/summary.csv",
@@ -187,6 +188,9 @@ REPORT_FILES += (
     "results/e1-simargl2021-strict-forward/runtime.json",
     "results/e1-simargl2021-strict-forward/strict-preparation.json",
     "results/e1-simargl2021-strict-forward/run-receipt.json",
+    "results/e1-simargl2021-strict-forward/knn-exact.json",
+    "results/e1-simargl2021-strict-forward/knn-exact-receipt.json",
+    "results/e1-simargl2021-strict-forward/knn-gpu-preflight.json",
     *STRICT_SIMARGL_RUN_FILES,
 )
 SOURCE_FILES = (
@@ -231,6 +235,10 @@ SOURCE_FILES = (
     "scripts/verify_simargl_strict_e1.py",
     "scripts/verify_simargl_grouped_e1.py",
     "tests/test_simargl_grouped_e1_verifier.py",
+    "scripts/colab_simargl_strict_knn_sklearn.py",
+    "scripts/colab_simargl_strict_knn_gpu_preflight.py",
+    "scripts/verify_simargl_strict_knn.py",
+    "tests/test_verify_simargl_strict_knn.py",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)
@@ -289,7 +297,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-package-fix.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-knn-supplement.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
@@ -324,9 +332,9 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "source/ includes the E1–E6 study orchestrator and its receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
-        "supplemental results. Strict-forward adds 30 runs across six models and five seeds; LightGBM detected "
-        "9/39 novel test attacks while the other five models detected none. KNN strict scoring was stopped before "
-        "completion and is excluded. The grouped-vector split keeps conflicting-label vectors together but is "
+        "supplemental results. Strict-forward adds 30 seeded runs across six models plus one deterministic exact "
+        "scikit-learn KNN result; LightGBM detected 9/39 novel test attacks, while KNN and the other five models "
+        "detected none. KNN is one run because its estimator has no random state. The grouped-vector split keeps conflicting-label vectors together but is "
         "random by vector, not an independent capture/session holdout.\n\n"
         "P0 correction: 70 previously verified NSL/CICIDS runs are retained; SIMARGL2021 P0 was rerun on a grouped-vector split that retains 2,773 conflicting-label vector groups and keeps feature hashes within one partition. All 35 runs were receipt-verified locally after Colab T4 execution. Test macro-F1 is highest for KNN (0.9016), but Port Scanning recall is 0.6289; DNN reaches 0.9586 Port Scanning recall. This random-vector split is not capture/session holdout. The previous curated SIMARGL P0 rows are superseded. See report/results/p0-simargl2021-grouped-v1/.\n\nE5 Stage 1 on the grouped-vector SIMARGL split explained 196,207/196,207 routed alert instances across five seeds; mean LIME R² was 0.1854 and TreeSHAP maximum additivity error was 1.21e-13. E6 Stage 1 evaluated 90 anchors across five model seeds; LIME MAE on real validation neighbors was 0.640 versus 0.075 for the constant baseline, a negative fidelity result. The E6 result JSON has a stale test_scope text field; the report records this metadata issue and the hash-bound inputs/refit receipts match grouped-vector E1. See e5-simargl-public-grouped-vector.md and e6-simargl-grouped-vector-stage1.md.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "

@@ -33,17 +33,18 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261218-package-fix.md").read_text()
+    suite_receipt = (repo / "docs/results/test-suite-20261218-knn-supplement.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "354 passed, 1 skipped, 4 warnings, 57.91 seconds" in expected_suite_result
-        assert "on main at a9aee79" in readme
+        assert "passed, 1 skipped, 4 warnings" in expected_suite_result
         assert expected_suite_result in readme
         assert "latest main-branch suite receipt" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
         assert "do not replace the primary 105-run denominator" not in readme
+        assert "one deterministic exact scikit-learn KNN result" in readme
+        assert "KNN strict scoring was stopped before completion and is excluded." not in readme
         assert "GeNIS PCAP transfer" in readme
         assert "report/genis-cicids-transfer.md" in bundle.namelist()
         assert "report/results/genis-cicids-transfer-20261217.json" in bundle.namelist()
@@ -87,6 +88,10 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/test-suite-20261218-post-strict-forward.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-main-sync.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-package-fix.md" in bundle.namelist()
+        assert "report/results/test-suite-20261218-knn-supplement.md" in bundle.namelist()
+        assert "report/results/e1-simargl2021-strict-forward/knn-exact.json" in bundle.namelist()
+        assert "report/results/e1-simargl2021-strict-forward/knn-exact-receipt.json" in bundle.namelist()
+        assert "report/results/e1-simargl2021-strict-forward/knn-gpu-preflight.json" in bundle.namelist()
         assert "report/results/test-suite-20261218-final-delivery.md" in bundle.namelist()
         assert "report/results/run-study-plan-20261218.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-grouped-p0.md" in bundle.namelist()
@@ -99,6 +104,9 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "source/scripts/audit_cyberflow_cfm_join.py" in bundle.namelist()
         assert "source/scripts/score_cyberflow_stage1_transfer.py" in bundle.namelist()
         assert "source/scripts/verify_simargl_grouped_e1.py" in bundle.namelist()
+        assert "source/scripts/colab_simargl_strict_knn_sklearn.py" in bundle.namelist()
+        assert "source/scripts/verify_simargl_strict_knn.py" in bundle.namelist()
+        assert "source/tests/test_verify_simargl_strict_knn.py" in bundle.namelist()
         assert "source/tests/test_simargl_grouped_e1_verifier.py" in bundle.namelist()
         assert "source/tests/test_cyberflow_cfm_join.py" in bundle.namelist()
         assert "source/tests/test_cyberflow_stage1_transfer.py" in bundle.namelist()

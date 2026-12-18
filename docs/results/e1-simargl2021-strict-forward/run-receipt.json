@@ -119,5 +119,5 @@
     "svm/seed46.json": "31eee3a8c1176417aa8954db4921f320e3e91a73066721f0588c0234fac79bb9",
     "svm/seed46.log": "15ebde96d497783d8dab3573a3a3c869dc068221557c479b9d21301fc26a27f4"
   },
-  "scope_note": "KNN exact strict score was stopped after 12m37s in an unfinished seed-42 run; no KNN metric included. All other six models have five complete seeds."
+  "scope_note": "This receipt covers the original six stochastic models and their 30 seed-level runs. A later exact deterministic KNN strict-forward result is recorded separately in knn-exact.json and knn-exact-receipt.json; it is not represented as five seed runs."
 }

@@ -1,0 +1,84 @@
+{
+  "batch_size": 512,
+  "class_support_test": {
+    "Denial of Service": 0,
+    "Normal": 173450,
+    "Port Scanning": 39
+  },
+  "dataset": "RoEduNet-SIMARGL2021 public v1 LABEL",
+  "input_sha256": {
+    "X_test.pkl": "a7da6efed265bc440f5d1c1991dace5b49fecf58572408c774e57e6a1e954b45",
+    "X_train.pkl": "f9c8589ed0b8fe90895d3d7a072ad1b6850a339f68fbc54a2cfa480e0aa30775",
+    "X_val.pkl": "5436c80042c6d6dfd54f8823bdc8f63521c0c69b55b4211ad9a78e43b0251d21",
+    "Y_test.pkl": "418008fdc17e1d30d825a9a9713e729ac4f2436740fb8934b02bff907757d3bf",
+    "Y_train.pkl": "6421265b7f26d837eee625aec606931e49bdff350ef5927aa79271a620b054f5",
+    "Y_val.pkl": "e03440a3569a4d691818209424e7173ffd77f41e6c72aadab7fc505fbf9d31a2",
+    "meta.json": "f247205f6220a6b90e560507ce2c70e71cd42bb828d55a0534ffacca9ed6ba7a",
+    "strict-preparation.json": "97d02513cf555595ca7a44d5129a20a1d4f4dd88c21fceb0002c341c6ecf7005"
+  },
+  "model": "sklearn.neighbors.KNeighborsClassifier(n_neighbors=5, weights=distance, algorithm=auto)",
+  "n_jobs": 2,
+  "protocol": "parts 1-2 train; strict-new part 3 validation; strict-new part 4 test",
+  "runtime": {
+    "cpu_count": 2,
+    "machine": "x86_64",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1"
+  },
+  "score_backend": "scikit-learn brute-force Euclidean; all train vectors; exact package implementation",
+  "seed": null,
+  "seed_policy": "deterministic estimator; one exact run, no duplicated seed rows",
+  "status": "complete",
+  "support": {
+    "test": 173489,
+    "train": 923449,
+    "validation": 172861
+  },
+  "test": {
+    "alerts": 635,
+    "average_precision": 0.00022479811400146407,
+    "f1": 0.0,
+    "fn": 39,
+    "fnr": 1.0,
+    "fp": 635,
+    "fpr": 0.0036609974055923896,
+    "n_attack": 39,
+    "n_normal": 173450,
+    "precision": 0.0,
+    "recall": 0.0,
+    "roc_auc": 0.49816950129720383,
+    "tn": 172815,
+    "tp": 0
+  },
+  "threshold": {
+    "max_fpr": 0.01,
+    "rule": "min_threshold_within_max_fpr",
+    "threshold": 0.003309822367034365,
+    "val_fnr": 0.9866666666666667,
+    "val_fpr": 0.0035535286423668583
+  },
+  "timing_seconds": {
+    "fit": 0.1516893450000225,
+    "test_score": 757.7649053799998,
+    "total": 1531.859748767,
+    "validation_score": 773.9431540420001
+  },
+  "validation": {
+    "alerts": 615,
+    "average_precision": 0.0005641440429093928,
+    "f1": 0.002898550724637681,
+    "fn": 74,
+    "fnr": 0.9866666666666667,
+    "fp": 614,
+    "fpr": 0.0035535286423668583,
+    "n_attack": 75,
+    "n_normal": 172786,
+    "precision": 0.0016260162601626016,
+    "recall": 0.013333333333333334,
+    "roc_auc": 0.5049098499492628,
+    "tn": 172172,
+    "tp": 1
+  }
+}
