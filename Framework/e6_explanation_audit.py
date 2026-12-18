@@ -52,12 +52,15 @@ def dataset_groups(dataset, meta, frame):
                 or meta.get("categorical_columns") != ["PROTOCOL_MAP"]):
             raise ValueError("SIMARGL E6 requires the approved public-LABEL three-class metadata")
         categorical = tuple(j for j, name in enumerate(cols) if name.startswith("PROTOCOL_MAP_"))
-        if (len(categorical) != 4
-                or set(cols[j] for j in categorical) != {
-                    "PROTOCOL_MAP_gre", "PROTOCOL_MAP_icmp", "PROTOCOL_MAP_tcp", "PROTOCOL_MAP_udp"
-                }
+        protocol_levels = {cols[j] for j in categorical}
+        if (len(categorical) not in (4, 5)
+                or protocol_levels not in ({"PROTOCOL_MAP_gre", "PROTOCOL_MAP_icmp",
+                                            "PROTOCOL_MAP_tcp", "PROTOCOL_MAP_udp"},
+                                           {"PROTOCOL_MAP_gre", "PROTOCOL_MAP_icmp",
+                                            "PROTOCOL_MAP_ipv6-icmp", "PROTOCOL_MAP_tcp",
+                                            "PROTOCOL_MAP_udp"})
                 or not all(pd.api.types.is_numeric_dtype(dtype) for dtype in frame.dtypes)):
-            raise ValueError("SIMARGL E6 needs the four prepared PROTOCOL_MAP one-hot columns")
+            raise ValueError("SIMARGL E6 needs a recognized prepared PROTOCOL_MAP one-hot schema")
         groups = [(j,) for j in range(len(cols)) if j not in categorical]
         groups.append(categorical)
         groups.sort(key=lambda group: min(group))

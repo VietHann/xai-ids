@@ -1,5 +1,12 @@
 # E1 đầy đủ trên archive public SIMARGL2021 v1
 
+> **Lưu trữ lịch sử, không còn là kết quả E1 chính.** Rà soát phát hiện
+> curation đã dùng nhãn toàn archive để loại 2.773 nhóm vector mâu thuẫn trước
+> khi chia tập. Kết quả này được giữ để truy vết; 35 lượt SIMARGL trong mẫu số
+> chính 105/105 hiện dùng [grouped-vector split đã xác minh](simargl-public-grouped-vector.md),
+> giữ các cặp nhãn xung đột cùng partition và không có hash vector giao giữa
+> train/validation/test.
+
 **35/35 lượt hoàn tất ngày 14/12/2026**: bảy mô hình × năm seed (42–46), chạy CPU trên toàn bộ split vector đã chuẩn bị, không đặt thêm row cap. Phạm vi này dùng archive H2020 SIMARGL2021 v1 public với schema `LABEL`, theo quyết định của người dùng; đây không phải schema sensor `ALERT` trong loader bàn giao và SIMARGL2022 được báo riêng.
 
 ## Nguồn và chuẩn bị dữ liệu

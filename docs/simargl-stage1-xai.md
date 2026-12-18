@@ -2,7 +2,7 @@
 
 **Cập nhật phạm vi:** trang này ghi pilot 18 alert trên strict holdout. Census
 E5 mới hơn giải thích toàn bộ alert qua gate của 5 seed trên split E1
-SIMARGL2021 public-LABEL nằm ở [báo cáo E5 SIMARGL](e5-simargl-public.md);
+SIMARGL2021 public-LABEL nằm ở [báo cáo E5 SIMARGL grouped-vector hiện hành](e5-simargl-public-grouped-vector.md) (các kết quả curation cũ ở `e5-simargl-public.md` là lịch sử);
 census đó không thay strict holdout và không bổ sung DoS cho validation/test
 strict.
 

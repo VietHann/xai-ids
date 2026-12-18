@@ -1,6 +1,6 @@
 # E5 · LIME Stage 1 trên toàn bộ alert, 5 seed
 
-**Trạng thái: hoàn tất 15/15 lượt dataset × seed ngày 16/12/2026.** LIME Stage 1 giải thích xác suất `P(Attack)` của LightGBM cho mọi dòng được gate dự đoán là Attack; TreeSHAP Stage 1 được giữ trong cùng JSONL. Năm seed là 42–46. Mỗi seed dùng 512 dòng train thật làm background và 500 perturbation cho mỗi lời giải thích LIME.
+**Trạng thái: hoàn tất 15/15 lượt dataset × seed; SIMARGL đã được thay bằng kết quả grouped-vector ngày 18/12/2026.** LIME Stage 1 giải thích xác suất `P(Attack)` của LightGBM cho mọi dòng được gate dự đoán là Attack; TreeSHAP Stage 1 được giữ trong cùng JSONL. Năm seed là 42–46. Mỗi seed dùng 512 dòng train thật làm background và 500 perturbation cho mỗi lời giải thích LIME. Kết quả SIMARGL cũ bên dưới không còn là kết quả chính.
 
 ## Kết quả
 
@@ -8,8 +8,8 @@
 |---|---:|---:|---:|---:|---:|---:|---:|
 | NSL-KDD | 22.544 | 11.392 ± 0 | 56.960 | 0,2590 ± 0,0405 | 0,2755 ± 0,0770 | 56,06 ± 0,93 | 4,17e-14 |
 | CICIDS-2017 | 277.776 | 25.804,6 ± 49,3 | 129.023 | 0,1188 ± 0,0251 | 0,1229 ± 0,0261 | 27,41 ± 2,21 | 9,59e-14 |
-| SIMARGL2021 public v1 (`LABEL`) | 379.274 | 38.190,6 ± 77,5 | 190.953 | 0,1837 ± 0,0914 | 0,2177 ± 0,1222 | 19,24 ± 1,48 | 6,31e-14 |
-| **Tổng** | — | — | **376.936** | — | — | — | — |
+| SIMARGL2021 public v1 (`LABEL`), grouped-vector | 380.959 | 39.241,4 ± 59,6 | 196.207 | 0,1854 ± 0,0942 | 0,2127 ± 0,1275 | 20,17 ± 0,73 | 1,21e-13 |
+| **Tổng** | — | — | **382.190** | — | — | — | — |
 
 ![LIME R² trung bình và latency trung bình từng seed trên ba nguồn; dấu kim cương và thanh lỗi biểu diễn mean ± SD qua seed.](results/e5-stage1-lime/lime-r2-latency.png)
 
@@ -21,7 +21,7 @@ Các lượt chạy đối chiếu lại ngưỡng, metric và receipt E1 trư�
 
 ## Nguồn SIMARGL và giới hạn
 
-Mẫu số SIMARGL chính dùng archive public SIMARGL2021 v1 với cột nhãn `LABEL`, theo quyết định phạm vi đã chốt. Trước split, nhãn toàn archive được dùng để curation các bản ghi mâu thuẫn. Đây không phải sensor SIMARGL2022 `ALERT`; kết quả SIMARGL2022 v1 được báo tách riêng trong [E1 capture-day](simargl2022-e1-capture-day.md), không gộp vào tổng 376.936. Kết quả SIMARGL cũng không phải holdout capture độc lập.
+Mẫu số SIMARGL chính dùng archive public SIMARGL2021 v1 với cột nhãn `LABEL`, theo quyết định phạm vi đã chốt. Kết quả chính ở hàng trên dùng grouped-vector split: 2.773 nhóm vector có label conflict được giữ nguyên trong partition và mọi hash feature trùng nằm cùng split; không dùng nhãn toàn archive để loại chúng trước split. Đây là random vector split, không phải capture holdout độc lập. Kết quả SIMARGL cũ với archive-wide conflict curation được giữ trong [báo cáo lịch sử](e5-simargl-public.md). Không trộn SIMARGL2022 v1 `ALERT`; nguồn đó được báo riêng trong [E1 capture-day](simargl2022-e1-capture-day.md).
 
 Các số đo latency chỉ tính phần giải thích trong tiến trình Colab T4, không bao gồm toàn bộ inference/service path và không phải SLA. Chưa có đánh giá analyst SOC, perturbation được xác nhận giữ ràng buộc flow, hoặc xác nhận chất lượng trên lưu lượng production. E5 Stage 1 LIME census hoàn tất; các mục giới hạn nghiên cứu và các phần E6 còn mở vẫn được ghi trong [báo cáo tổng hợp](final-research-report.md) và [audit hoàn tất](completion-audit.md).
 
@@ -31,7 +31,7 @@ Các số đo latency chỉ tính phần giải thích trong tiến trình Colab
 |---|---|---|---|
 | NSL-KDD | [JSON](results/e5-stage1-lime/nsl-kdd/summary.json) | [manifest](results/e5-stage1-lime/nsl-kdd/manifest.json) | [seed receipts](results/e5-stage1-lime/nsl-kdd/seed-receipts.json) |
 | CICIDS-2017 | [JSON](results/e5-stage1-lime/cicids-2017/summary.json) | [manifest](results/e5-stage1-lime/cicids-2017/manifest.json) | [seed receipts](results/e5-stage1-lime/cicids-2017/seed-receipts.json) |
-| SIMARGL2021 public v1 | [JSON](results/e5-stage1-lime/simargl2021/summary.json) | [manifest](results/e5-stage1-lime/simargl2021/manifest.json) | [seed receipts](results/e5-stage1-lime/simargl2021/seed-receipts.json) |
+| SIMARGL2021 public v1, grouped-vector | [JSON](results/e5-stage1-lime/simargl2021-grouped-vector/summary.json) | [manifest](results/e5-stage1-lime/simargl2021-grouped-vector/manifest.json) | [seed receipts](results/e5-stage1-lime/simargl2021-grouped-vector/seed-receipts.json) |
 
 Các bảng CSV được xuất trực tiếp từ receipt đã xác thực: [tổng hợp](results/e5-stage1-lime/e5-stage1-lime-summary.csv), [15 lượt theo seed](results/e5-stage1-lime/e5-stage1-lime-per-seed.csv), [R² theo lớp thật, mean ± SD qua năm seed](results/e5-stage1-lime/e5-stage1-lime-by-class.csv), và [chi tiết R² từng lớp theo seed](results/e5-stage1-lime/e5-stage1-lime-by-class-per-seed.csv). CSV per-seed giữ ngưỡng validation, metric test, count alert, latency, additivity và SHA-256 từng output.
 

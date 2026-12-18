@@ -20,12 +20,12 @@ E5_FULL_FILES = {
 E5_STAGE1_FILES = {
     "nsl-kdd": "e5-stage1-multiseed-nsl.json",
     "cicids-2017": "e5-stage1-multiseed-cicids.json",
-    "simargl2021-public-LABEL": "e5-simargl-public.json",
+    "simargl2021-public-LABEL": "e5-stage1-lime/simargl2021-grouped-vector/summary.json",
 }
 E5_STAGE1_LIME_DIRS = {
     "nsl-kdd": "nsl-kdd",
     "cicids-2017": "cicids-2017",
-    "simargl2021-public-LABEL": "simargl2021",
+    "simargl2021-public-LABEL": "simargl2021-grouped-vector",
 }
 E6_FILES = {
     "nsl-kdd": "e6-nsl-real-neighbors-30-per-class-multiseed.json",
@@ -55,8 +55,12 @@ E6_STAGE1_RECORDED_SOURCE_HASHES = {
                              "e5_explain_alerts-2657a68.py"),
     "e6_stage1_real_neighbors.py": ("6e795b63e96f21c87fe5587505b1c4be40d86e19352d53d1ea4f84362088e9b3",
                                     "e6_stage1_real_neighbors-37f40bf.py"),
-    "e6_explanation_audit.py": ("a19b0956d1f54133511a6e454438089b8ef735b66c5666cd5473bd175d7b692f",
-                                 "e6_explanation_audit-37f40bf.py"),
+    "e6_explanation_audit.py": (
+        ("a19b0956d1f54133511a6e454438089b8ef735b66c5666cd5473bd175d7b692f",
+         "e6_explanation_audit-37f40bf.py"),
+        ("e45e9abd4ff1dd9cff43b7da284552dae93ef1adabd1271254b16f228da904ce",
+         "e6_explanation_audit-grouped-e5-20261218.py"),
+    ),
     "e3_matched_fpr.py": ("6fa9fe70c3ad0cb63a1a31ce80abc9d91d91d11c2559a717a0b12b8bb56d985e",
                           "e3_matched_fpr-024de2b.py"),
     "e6_real_neighbors.py": (
@@ -72,6 +76,8 @@ E6_STAGE1_RECORDED_SOURCE_HASHES = {
          "e6_stage1_real_neighbors-20261216-deletion.py"),
         ("6e795b63e96f21c87fe5587505b1c4be40d86e19352d53d1ea4f84362088e9b3",
          "e6_stage1_real_neighbors-37f40bf.py"),
+        ("f5b1a36b70092ea9871b6586cf951147dc1096f2d899fed29136b5951fb59768",
+         "e6_stage1_real_neighbors-grouped-e5-f5b1a36b.py"),
     ),
     "e6_stage1_simargl_refit.py": (
         "3926b1491ea8b174cd76c5104cd99afa255be23284d321aadd2fbd3af0b922dc",
@@ -128,7 +134,7 @@ def benchmark_tables(root, out):
              **{f"{split}_{field}": run[split][field] for split in ("validation", "test")
                 for field in ("fpr", "fnr", "f1", "roc_auc", "average_precision")}}
             for run in cic if run["splits"]["test"]["evaluated_rows"] == 277776]
-    sim = pd.read_csv(root / "e1-simargl2021-public/runs.csv")
+    sim = pd.read_csv(root / "e1-simargl2021-grouped-vector/runs.csv")
     sim["dataset"] = "simargl2021-public-LABEL"
     e1 = pd.concat([nsl, pd.DataFrame(rows), sim], ignore_index=True, sort=False)
     verify_seed_matrix(e1, ["dataset", "model"], 21)

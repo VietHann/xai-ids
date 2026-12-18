@@ -60,5 +60,5 @@ IDS bỏ sót. Các nhóm trong
 [JSON tổng hợp](results/e5-nsl-full.json) là nhãn do TabNet dự đoán, không
 phải nhãn thật hoặc support lớp. Kết quả mới hơn gồm [E5 NSL 5 seed](e5-nsl-full-multiseed.md),
 [E5 CICIDS seed 42 receipt cũ](e5-cicids-full.md) · [báo cáo CICIDS 5 seed](e5-cicids-full-multiseed.md)
-và [TreeSHAP Stage 1 SIMARGL public-LABEL đủ 5 seed](e5-simargl-public.md).
+và [TreeSHAP Stage 1 SIMARGL grouped-vector đủ 5 seed](e5-simargl-public-grouped-vector.md).
 Các lượt bổ sung không làm E6 hoàn tất.

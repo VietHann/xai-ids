@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import hashlib
 import json
 import math
@@ -168,6 +169,39 @@ def verify(results_dir: Path, prepared_dir: Path | None = None) -> dict:
                     close(float(row[f"{field}_sd"]), statistics.stdev(metric_values),
                           f"{model} {split} {cls} {field} SD")
 
+    derived_rows = []
+    for (model, seed), run in sorted(run_records.items()):
+        validation, test = run["validation"], run["test"]
+        threshold = run["threshold"]
+        class_metrics = test["attack_classes"]
+        derived_rows.append({
+            "dataset": run["dataset"], "model": model, "seed": seed,
+            "threshold": threshold["threshold"], "threshold_rule": threshold["rule"],
+            "validation_budget": threshold["max_fpr"], "validation_fpr": validation["fpr"],
+            "validation_fnr": validation["fnr"], "validation_f1": validation["f1"],
+            **{f"test_{key}": test[key] for key in ("n_normal", "n_attack", "tn", "fp", "fn", "tp",
+                                                       "fpr", "fnr", "f1", "roc_auc", "average_precision")},
+            "dos_test_support": class_metrics["Denial of Service"]["support"],
+            "dos_test_fn": class_metrics["Denial of Service"]["fn"],
+            "dos_test_fnr": class_metrics["Denial of Service"]["fnr"],
+            "portscan_test_support": class_metrics["Port Scanning"]["support"],
+            "portscan_test_fn": class_metrics["Port Scanning"]["fn"],
+            "portscan_test_fnr": class_metrics["Port Scanning"]["fnr"],
+            "train_time_s": run["train_time_s"],
+            "test_inference_time_s": run["test_inference_time_s"],
+        })
+    runs_path = results_dir / "runs.csv"
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=list(derived_rows[0]))
+    writer.writeheader()
+    writer.writerows(derived_rows)
+    runs_content = buffer.getvalue()
+    # Verification is read-only when the derived artifact already matches. This
+    # keeps CI/tests usable with the repository mounted read-only.
+    encoded_runs = runs_content.encode("utf-8")
+    if not runs_path.is_file() or runs_path.read_bytes() != encoded_runs:
+        runs_path.write_bytes(encoded_runs)
+
     return {
         "status": "verified",
         "complete_runs": len(run_records),
@@ -186,6 +220,7 @@ def verify(results_dir: Path, prepared_dir: Path | None = None) -> dict:
         "source_code_sha256": manifest["code_sha256"],
         "summary_sha256": sha256(results_dir / "summary.csv"),
         "classes_sha256": sha256(results_dir / "classes.csv"),
+        "runs_sha256": sha256(runs_path),
         "run_files_sha256": run_file_hashes,
     }
 

@@ -1,0 +1,6951 @@
+{
+  "dataset": "RoEduNet-SIMARGL2021",
+  "manifest_sha256": "a385b80cdb378ce98f27bcf90f0dc3d58b23aa18f9cf63f73ade14895e64c9d0",
+  "seeds": [
+    {
+      "alerts": 39224,
+      "alerts_file": "alerts.jsonl.gz",
+      "alerts_sha256": "3c1c4d323977b62d3a02cbac2136f33e190207fd5385b14d84e76d2c446af0b0",
+      "class_coverage": {
+        "Denial of Service": {
+          "fn": 0,
+          "fnr": 0.0,
+          "missed": 0,
+          "routed": 35442,
+          "support": 35442
+        },
+        "Normal": {
+          "fn": null,
+          "fnr": null,
+          "missed": null,
+          "routed": 3370,
+          "support": 345102
+        },
+        "Port Scanning": {
+          "fn": 3,
+          "fnr": 0.007228915662650603,
+          "missed": 3,
+          "routed": 412,
+          "support": 415
+        }
+      },
+      "dataset": "RoEduNet-SIMARGL2021",
+      "explained_alerts": 39224,
+      "global_routed_alerts_by_true_class": {
+        "Denial of Service": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 8.343907421239685,
+              "mean_signed_shap": 8.343907421239685
+            },
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 4.437347286093295,
+              "mean_signed_shap": 4.437347286093295
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 2.482638349156436,
+              "mean_signed_shap": 2.482627157642413
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 2.1753437020948705,
+              "mean_signed_shap": 2.17402394006266
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.794499937764977,
+              "mean_signed_shap": 1.794499937764977
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.6995718488668727,
+              "mean_signed_shap": 0.9760613571459166
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 0.9832912866092283,
+              "mean_signed_shap": 0.9832912866092283
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.5571843412327748,
+              "mean_signed_shap": 0.5571843412327748
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.5116726758975367,
+              "mean_signed_shap": 0.3867393392650886
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.3808371129379846,
+              "mean_signed_shap": 0.3808371129379846
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.2861253917075981,
+              "mean_signed_shap": 0.24439848785376678
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.24863843038319605,
+              "mean_signed_shap": 0.24863843038319605
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.017066472145076825,
+              "mean_signed_shap": -0.012025465059787627
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.0030262989059440786,
+              "mean_signed_shap": -0.0030262989059440786
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 35442
+        },
+        "Normal": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 3.448564692511344,
+              "mean_signed_shap": 1.3609838502573364
+            },
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 2.6608777772903816,
+              "mean_signed_shap": 2.658078082100958
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.7155462512775517,
+              "mean_signed_shap": 0.8038270947733849
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.6252772990361988,
+              "mean_signed_shap": 1.6228775881792823
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.1714307903276449,
+              "mean_signed_shap": 1.1683513072329863
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 1.1678401900598059,
+              "mean_signed_shap": 1.1619423799611546
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.054588894231159,
+              "mean_signed_shap": 1.0501489499310148
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.8729049767576906,
+              "mean_signed_shap": 0.867224429622691
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.4648461387303587,
+              "mean_signed_shap": 0.32774476653771856
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.3976575056324734,
+              "mean_signed_shap": 0.3962217006943275
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.3827605750077725,
+              "mean_signed_shap": 0.2955877304277626
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.3252514409901915,
+              "mean_signed_shap": 0.030058782230653246
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.1303927832588838,
+              "mean_signed_shap": -0.04485913945641296
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.0073129348696082345,
+              "mean_signed_shap": 0.004996322593954687
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 3370
+        },
+        "Port Scanning": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 6.223628125563013,
+              "mean_signed_shap": 5.488686558988626
+            },
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 4.290709820818166,
+              "mean_signed_shap": 4.282786829319068
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.7798499777666357,
+              "mean_signed_shap": 1.7196140065934493
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.5250655798694923,
+              "mean_signed_shap": 0.41299586273566213
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.3250195049773181,
+              "mean_signed_shap": 1.299835335067634
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.2790830805270754,
+              "mean_signed_shap": 1.2732211998513425
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.916888450024624,
+              "mean_signed_shap": 0.85131849663161
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.8852483449567096,
+              "mean_signed_shap": 0.8852483449567096
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 0.7489695935215769,
+              "mean_signed_shap": 0.7357704866742352
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.6576962919737478,
+              "mean_signed_shap": 0.5897400307875257
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.6031091724543252,
+              "mean_signed_shap": 0.44446276615661306
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.18904271931070168,
+              "mean_signed_shap": 0.17017786794991077
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.14268993123769178,
+              "mean_signed_shap": 0.12876269578934912
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.0037269663047458735,
+              "mean_signed_shap": -0.0016597796490838365
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 412
+        }
+      },
+      "input_rows": 380959,
+      "local_example_alerts_by_true_class": {
+        "Denial of Service": {
+          "alert_id": "simargl2021-public-test-seed42-row188095",
+          "explanation": {
+            "additivity_error": 1.7763568394002505e-15,
+            "base_margin": -12.522531457164664,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 15.482141430707324,
+            "remaining_sum": 1.8207979470455697,
+            "stage1_lime": {
+              "attack_probability": 0.9999998111176721,
+              "latency_ms": 18.264610999949582,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.6529220938682556
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.360833059858354,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MIN_IN > 0.98",
+                  "weight": 0.3060726225329225
+                },
+                {
+                  "term": "0.11 < TCP_WIN_MAX_OUT <= 0.43",
+                  "weight": 0.05230950939282425
+                },
+                {
+                  "term": "TCP_WIN_MAX_IN > 0.98",
+                  "weight": -0.04777211918423885
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.04651576777942237
+                },
+                {
+                  "term": "FLOW_DURATION_MILLISECONDS > 0.20",
+                  "weight": 0.0451217153980932
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": 0.039364502340302435
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.03640196621239461
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.02832918469807052
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.3060726225329225
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "weight": 0.05230950939282425
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": -0.04777211918423885
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.04651576777942237
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.0451217153980932
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": 0.039364502340302435
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.03640196621239461
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.02832918469807052
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 8.342830737020487
+              },
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 5.158713024619615
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.6529220938682556,
+                "weight": 2.8303249551239116
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.1573660671710968,
+                "weight": 2.5329870491760196
+              },
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.0017395284958183765,
+                "weight": 2.468688253825757
+              },
+              {
+                "feature": "TCP_FLAGS",
+                "transformed_value": 0.12550607323646545,
+                "weight": 2.13196466828659
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 1.7361054893823633
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.9822607633916735
+              }
+            ]
+          },
+          "input_row_index": 188095,
+          "stage1_attack_probability": 0.9999998111176721,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.004932725175254123,
+          "true_class": "Denial of Service"
+        },
+        "Normal": {
+          "alert_id": "simargl2021-public-test-seed42-row263165",
+          "explanation": {
+            "additivity_error": 3.730349362740526e-14,
+            "base_margin": -12.522531457164664,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 9.005428479565177,
+            "remaining_sum": 0.545724312169952,
+            "stage1_lime": {
+              "attack_probability": 0.9998772733721284,
+              "latency_ms": 17.418636999991577,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "value": 0.5
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.07265060395002365
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.4088527183599915,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MIN_IN > 0.98",
+                  "weight": 0.3052303733216497
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.0543243851323056
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": 0.021885214777997097
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.019311523452458925
+                },
+                {
+                  "term": "0.11 < TCP_WIN_MAX_OUT <= 0.43",
+                  "weight": 0.015686883211939014
+                },
+                {
+                  "term": "0.00 < TCP_WIN_SCALE_IN <= 0.50",
+                  "weight": -0.012094376897693992
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": -0.009528520247467096
+                },
+                {
+                  "term": "0.05 < FLOW_DURATION_MILLISECONDS <= 0.20",
+                  "weight": -0.00864008119903776
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.3052303733216497
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.0543243851323056
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": 0.021885214777997097
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.019311523452458925
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "weight": 0.015686883211939014
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "weight": -0.012094376897693992
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": -0.009528520247467096
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": -0.00864008119903776
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 10.368626411302545
+              },
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 5.135150697993631
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.1573660671710968,
+                "weight": 1.9950761331769786
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.9858114690942849
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 0.952593038416641
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.07265060395002365,
+                "weight": 0.6641192656847676
+              },
+              {
+                "feature": "DST_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.5360715941470556
+              },
+              {
+                "feature": "TCP_WIN_SCALE_IN",
+                "transformed_value": 0.5,
+                "weight": 0.34478701474402396
+              }
+            ]
+          },
+          "input_row_index": 263165,
+          "stage1_attack_probability": 0.9998772733721284,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.004932725175254123,
+          "true_class": "Normal"
+        },
+        "Port Scanning": {
+          "alert_id": "simargl2021-public-test-seed42-row8301",
+          "explanation": {
+            "additivity_error": 4.085620730620576e-14,
+            "base_margin": -12.522531457164664,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 13.472856825433086,
+            "remaining_sum": 0.38142794623741594,
+            "stage1_lime": {
+              "attack_probability": 0.9999985913210874,
+              "latency_ms": 18.685343000015564,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "value": 0.5
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 5.0000417104456574e-05
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.34457188199766176,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MIN_IN > 0.98",
+                  "weight": 0.2868117132091845
+                },
+                {
+                  "term": "0.00 < TCP_WIN_SCALE_IN <= 0.50",
+                  "weight": 0.05053279442649804
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.02920613211955061
+                },
+                {
+                  "term": "TCP_WIN_MAX_IN > 0.98",
+                  "weight": -0.027238702673311306
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": 0.02296320874599198
+                },
+                {
+                  "term": "0.11 < TCP_WIN_MAX_OUT <= 0.43",
+                  "weight": 0.019338494582350214
+                },
+                {
+                  "term": "FLOW_DURATION_MILLISECONDS <= 0.00",
+                  "weight": 0.017554058587324336
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.016437472685188668
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.2868117132091845
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "weight": 0.05053279442649804
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.02920613211955061
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": -0.027238702673311306
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": 0.02296320874599198
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "weight": 0.019338494582350214
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.017554058587324336
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.016437472685188668
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 10.900285194939778
+              },
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 5.465626519219105
+              },
+              {
+                "feature": "TCP_FLAGS",
+                "transformed_value": 0.12145748734474182,
+                "weight": 2.5187125856201797
+              },
+              {
+                "feature": "TCP_WIN_SCALE_OUT",
+                "transformed_value": 0.5714285969734192,
+                "weight": 2.3001816801491084
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.1573660671710968,
+                "weight": 1.7123754828208475
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 0.9321958023068468
+              },
+              {
+                "feature": "DST_TOS",
+                "transformed_value": 0.03162055462598801,
+                "weight": 0.9217093376093574
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.8628737336951525
+              }
+            ]
+          },
+          "input_row_index": 8301,
+          "stage1_attack_probability": 0.9999985913210874,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.004932725175254123,
+          "true_class": "Port Scanning"
+        }
+      },
+      "manifest_sha256": "a385b80cdb378ce98f27bcf90f0dc3d58b23aa18f9cf63f73ade14895e64c9d0",
+      "model": "lgbm",
+      "seed": 42,
+      "selection_split": "validation",
+      "source_schema": "public-LABEL",
+      "stage1_lime": {
+        "background_rows": 512,
+        "background_train_row_indices": [
+          4042,
+          4960,
+          5606,
+          7553,
+          10616,
+          13589,
+          13682,
+          14869,
+          16461,
+          16845,
+          17296,
+          17368,
+          18938,
+          19122,
+          23468,
+          24308,
+          26419,
+          28375,
+          28497,
+          31694,
+          33353,
+          34116,
+          34210,
+          44399,
+          48591,
+          49475,
+          51528,
+          51716,
+          58131,
+          60309,
+          60359,
+          61608,
+          63012,
+          64288,
+          64315,
+          65438,
+          66752,
+          67954,
+          68576,
+          68967,
+          69264,
+          70153,
+          71706,
+          71960,
+          72122,
+          73411,
+          74035,
+          78756,
+          80677,
+          80833,
+          82066,
+          82701,
+          83152,
+          86648,
+          87215,
+          88348,
+          89871,
+          90546,
+          90583,
+          92812,
+          93513,
+          94278,
+          96167,
+          97163,
+          97545,
+          98929,
+          99842,
+          100421,
+          100726,
+          106419,
+          106455,
+          106798,
+          106826,
+          106917,
+          107601,
+          109619,
+          110075,
+          112911,
+          115389,
+          115434,
+          115995,
+          116768,
+          117482,
+          122358,
+          122643,
+          122818,
+          125387,
+          125809,
+          126444,
+          126583,
+          127158,
+          129931,
+          132764,
+          133428,
+          134632,
+          136562,
+          136680,
+          137646,
+          138252,
+          138994,
+          143359,
+          144274,
+          148204,
+          149640,
+          152191,
+          152227,
+          153397,
+          154121,
+          154430,
+          163411,
+          170187,
+          172782,
+          173023,
+          174951,
+          175356,
+          177242,
+          178152,
+          180110,
+          180311,
+          181837,
+          182418,
+          183563,
+          185758,
+          186934,
+          188826,
+          190857,
+          194976,
+          198882,
+          199932,
+          200698,
+          202483,
+          203348,
+          204714,
+          207339,
+          208815,
+          210103,
+          210599,
+          210731,
+          211026,
+          212768,
+          213686,
+          214215,
+          214283,
+          216743,
+          218224,
+          219365,
+          219556,
+          220835,
+          221599,
+          223582,
+          224500,
+          225901,
+          227605,
+          228488,
+          229270,
+          229623,
+          230167,
+          231464,
+          233019,
+          235088,
+          236098,
+          236399,
+          237858,
+          239014,
+          240460,
+          240659,
+          241571,
+          244089,
+          244263,
+          244622,
+          248099,
+          251234,
+          251431,
+          252548,
+          254580,
+          254650,
+          255632,
+          258133,
+          260910,
+          264194,
+          264628,
+          269945,
+          275548,
+          277008,
+          277091,
+          278940,
+          279178,
+          279731,
+          282087,
+          282327,
+          282537,
+          284636,
+          285084,
+          289463,
+          290175,
+          295056,
+          302884,
+          306402,
+          309483,
+          311106,
+          311614,
+          312487,
+          312841,
+          314330,
+          316692,
+          317701,
+          318296,
+          318491,
+          319301,
+          324472,
+          329091,
+          329183,
+          329693,
+          330387,
+          330504,
+          330749,
+          331406,
+          331429,
+          332570,
+          332876,
+          334156,
+          334310,
+          334767,
+          336024,
+          337621,
+          339360,
+          339779,
+          340454,
+          340487,
+          342232,
+          342925,
+          342986,
+          345819,
+          347121,
+          348364,
+          349463,
+          350416,
+          351747,
+          352509,
+          352751,
+          352784,
+          355379,
+          355777,
+          356078,
+          357545,
+          357676,
+          358743,
+          359095,
+          360644,
+          362230,
+          367351,
+          370671,
+          372217,
+          373755,
+          375297,
+          376241,
+          377035,
+          377453,
+          378750,
+          379037,
+          380282,
+          380366,
+          380970,
+          381459,
+          381577,
+          384591,
+          385018,
+          385724,
+          387292,
+          390771,
+          392333,
+          395240,
+          396585,
+          396932,
+          400858,
+          404378,
+          404576,
+          406124,
+          413013,
+          413465,
+          415118,
+          415296,
+          416180,
+          416508,
+          416531,
+          421559,
+          422004,
+          422270,
+          422638,
+          422972,
+          423123,
+          424203,
+          425846,
+          429845,
+          430432,
+          430540,
+          432167,
+          433096,
+          435469,
+          437565,
+          441140,
+          442565,
+          442699,
+          444864,
+          447575,
+          450073,
+          454096,
+          454769,
+          456596,
+          459073,
+          459494,
+          461707,
+          462426,
+          466475,
+          468177,
+          473687,
+          477773,
+          478870,
+          479545,
+          480008,
+          480964,
+          482988,
+          483248,
+          483346,
+          483566,
+          484883,
+          490245,
+          494941,
+          496697,
+          498352,
+          498382,
+          502282,
+          503137,
+          504024,
+          504075,
+          504989,
+          505181,
+          505542,
+          505905,
+          506278,
+          507280,
+          508992,
+          510039,
+          511173,
+          512042,
+          516166,
+          516189,
+          516240,
+          519708,
+          520103,
+          520689,
+          522725,
+          528893,
+          530295,
+          530632,
+          530970,
+          532888,
+          533230,
+          533397,
+          536195,
+          536979,
+          545007,
+          545980,
+          546083,
+          546286,
+          547957,
+          548425,
+          549589,
+          550118,
+          551059,
+          553753,
+          556266,
+          560199,
+          561126,
+          561237,
+          562497,
+          562969,
+          566038,
+          567096,
+          568385,
+          568847,
+          568875,
+          570247,
+          570491,
+          573962,
+          576926,
+          577227,
+          577702,
+          578614,
+          579530,
+          582030,
+          582555,
+          582944,
+          583687,
+          584692,
+          585481,
+          587581,
+          588083,
+          589279,
+          592216,
+          592687,
+          593092,
+          594240,
+          594522,
+          595092,
+          596179,
+          596972,
+          597879,
+          598509,
+          599235,
+          599318,
+          600905,
+          604352,
+          605341,
+          605874,
+          606786,
+          607069,
+          612591,
+          612807,
+          612808,
+          612920,
+          615126,
+          615661,
+          615884,
+          619917,
+          625732,
+          626460,
+          629225,
+          629374,
+          630176,
+          631913,
+          632065,
+          633118,
+          633744,
+          634057,
+          634116,
+          639386,
+          640552,
+          640928,
+          644164,
+          645280,
+          647259,
+          649892,
+          651151,
+          651623,
+          652411,
+          653521,
+          653727,
+          658444,
+          660930,
+          661109,
+          666223,
+          675143,
+          676056,
+          678557,
+          679228,
+          679434,
+          680051,
+          680581,
+          682594,
+          683874,
+          685880,
+          687425,
+          689521,
+          689770,
+          691962,
+          697733,
+          698826,
+          702454,
+          704552,
+          704615,
+          705646,
+          705863,
+          706575,
+          706637,
+          710827,
+          710999,
+          711798,
+          713014,
+          713632,
+          714314,
+          714387,
+          715057,
+          716010,
+          721950,
+          725846,
+          726466,
+          728024,
+          730094,
+          730881,
+          731578,
+          732565,
+          733403,
+          733698,
+          736123,
+          736708,
+          738116,
+          738409,
+          738421,
+          739118,
+          740325,
+          741347,
+          742784,
+          742834,
+          748379,
+          753791,
+          755167,
+          755932,
+          755943,
+          757766,
+          758580,
+          760282
+        ],
+        "latency_ms": {
+          "count": 39224,
+          "mean": 20.80954982186898,
+          "p50": 18.109949000063352,
+          "p95": 40.41540644993802
+        },
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 39224,
+          "mean": 0.30010781327616104,
+          "p50": 0.36747599910824974,
+          "p95": 0.4699965951149082
+        },
+        "r2_by_true_class": {
+          "Denial of Service": {
+            "count": 35442,
+            "mean": 0.3156358165756373,
+            "p50": 0.37303912927901484,
+            "p95": 0.47208498935495014
+          },
+          "Normal": {
+            "count": 3370,
+            "mean": 0.14230817284483427,
+            "p50": 0.059141931622064325,
+            "p95": 0.43303409018665423
+          },
+          "Port Scanning": {
+            "count": 412,
+            "mean": 0.25506241355172565,
+            "p50": 0.34255710994149907,
+            "p95": 0.4496635188651327
+          }
+        },
+        "target": "P(Attack)"
+      },
+      "stage1_xai": [
+        "Tree-path-dependent TreeSHAP on binary Attack raw margin; LightGBM training cover",
+        "LIME probability surrogate for P(Attack)"
+      ],
+      "test_metrics": {
+        "alerts": 39224,
+        "average_precision": 0.9979546908967605,
+        "f1": 0.9550751854663629,
+        "fn": 3,
+        "fnr": 8.366567197478874e-05,
+        "fp": 3370,
+        "fpr": 0.009765228830896373,
+        "fpr_wilson_95_row_level": [
+          0.009442558505115,
+          0.010098813006631473
+        ],
+        "n_attack": 35857,
+        "n_normal": 345102,
+        "precision": 0.914083214358556,
+        "recall": 0.9999163343280252,
+        "roc_auc": 0.9998091974315031,
+        "tn": 341732,
+        "tp": 35854
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.004932725175254123,
+        "val_fnr": 8.413259296646824e-05,
+        "val_fpr": 0.009991398708937524
+      },
+      "train_time_s": 23.88040041923523,
+      "training_info": {
+        "best_iteration": 277
+      },
+      "tree_shap_additivity_error_max": 6.039613253960852e-14,
+      "tree_shap_ms_per_alert": 1.4893423135070039,
+      "tree_shap_seconds": 58.41796290499872,
+      "unexplained_alerts": 0
+    },
+    {
+      "alerts": 39254,
+      "alerts_file": "alerts.jsonl.gz",
+      "alerts_sha256": "e831aa746d8b4052de0d891e4f794424bbc81b83239797cf11bd2c20346ac09a",
+      "class_coverage": {
+        "Denial of Service": {
+          "fn": 2,
+          "fnr": 5.643022402798939e-05,
+          "missed": 2,
+          "routed": 35440,
+          "support": 35442
+        },
+        "Normal": {
+          "fn": null,
+          "fnr": null,
+          "missed": null,
+          "routed": 3405,
+          "support": 345102
+        },
+        "Port Scanning": {
+          "fn": 6,
+          "fnr": 0.014457831325301205,
+          "missed": 6,
+          "routed": 409,
+          "support": 415
+        }
+      },
+      "dataset": "RoEduNet-SIMARGL2021",
+      "explained_alerts": 39254,
+      "global_routed_alerts_by_true_class": {
+        "Denial of Service": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 8.053112178188861,
+              "mean_signed_shap": 8.053112178188861
+            },
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 4.371246744346668,
+              "mean_signed_shap": 4.371246744346668
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 2.51240260972893,
+              "mean_signed_shap": 2.512392004828696
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 2.2180934588714,
+              "mean_signed_shap": 2.2180934588714
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.6204359061711513,
+              "mean_signed_shap": 1.6204359061711513
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.5876359235449067,
+              "mean_signed_shap": 0.8881349856591219
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 0.8601670245309416,
+              "mean_signed_shap": 0.8601670245309416
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.5877120311118466,
+              "mean_signed_shap": 0.5877120311118466
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.5441484352470539,
+              "mean_signed_shap": 0.4137177081110817
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.40991041335184175,
+              "mean_signed_shap": 0.40991041335184175
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.24071732953742478,
+              "mean_signed_shap": 0.24071732953742478
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.20439417714239025,
+              "mean_signed_shap": 0.20351206932806423
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.01493037372951858,
+              "mean_signed_shap": -0.013529072624193138
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.005871954395115627,
+              "mean_signed_shap": -0.005871954395115627
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 35440
+        },
+        "Normal": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 3.3487542117496787,
+              "mean_signed_shap": 1.1976854938303565
+            },
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 2.5496436789294132,
+              "mean_signed_shap": 2.547192262485976
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.658140921183607,
+              "mean_signed_shap": 0.7836695721860328
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.5230213919541984,
+              "mean_signed_shap": 1.521010393211742
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 1.120735825741154,
+              "mean_signed_shap": 1.1180502882442704
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.0935631789941729,
+              "mean_signed_shap": 1.0898117785634587
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 0.8964473906537969,
+              "mean_signed_shap": 0.8880709034315699
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.8501116982125045,
+              "mean_signed_shap": 0.8440892233045408
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.5847490675173578,
+              "mean_signed_shap": 0.41952881334226144
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.42331113876209747,
+              "mean_signed_shap": 0.41924126854930427
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.35715080239295705,
+              "mean_signed_shap": 0.2602225667811296
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.3093081175481801,
+              "mean_signed_shap": 0.03187334628484662
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.09247270298110863,
+              "mean_signed_shap": 0.05592244031369917
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.009344046274545124,
+              "mean_signed_shap": 0.005528370310651626
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 3405
+        },
+        "Port Scanning": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 5.956410418808808,
+              "mean_signed_shap": 5.198880073514972
+            },
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 4.25001598025051,
+              "mean_signed_shap": 4.247435816067741
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.5097350453354579,
+              "mean_signed_shap": 1.4349630641912348
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.4562223253223967,
+              "mean_signed_shap": 0.3201911527818144
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.2908364949277151,
+              "mean_signed_shap": 1.2790120759961832
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.2009759263066162,
+              "mean_signed_shap": 1.2009759263066162
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.9203919914188416,
+              "mean_signed_shap": 0.9203919914188416
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.9080840344793207,
+              "mean_signed_shap": 0.7764061957562771
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 0.8528462017768144,
+              "mean_signed_shap": 0.8260050666268567
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.6698840493926864,
+              "mean_signed_shap": 0.6073485150160964
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.5818958488366659,
+              "mean_signed_shap": 0.49337359158861616
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.1767135811890099,
+              "mean_signed_shap": 0.15933698148477993
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.12885353974110383,
+              "mean_signed_shap": 0.11829670146963213
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.005265090544264305,
+              "mean_signed_shap": -0.002247527657871884
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 409
+        }
+      },
+      "input_rows": 380959,
+      "local_example_alerts_by_true_class": {
+        "Denial of Service": {
+          "alert_id": "simargl2021-public-test-seed43-row166806",
+          "explanation": {
+            "additivity_error": 1.7763568394002505e-15,
+            "base_margin": -12.045113791903018,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 14.523861165691173,
+            "remaining_sum": 0.783338059793671,
+            "stage1_lime": {
+              "attack_probability": 0.9999995075444617,
+              "latency_ms": 37.30922700015071,
+              "observed_values": [
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.842257022857666
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "value": 0.11740890890359879
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.0
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "value": 0.0017395284958183765
+                },
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.007736324332654476
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 0.007736324332654476
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.036808505988461526,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "FLOW_DURATION_MILLISECONDS > 0.23",
+                  "weight": 0.04571600600486145
+                },
+                {
+                  "term": "TCP_FLAGS > 0.11",
+                  "weight": 0.04002130998453072
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT <= 0.00",
+                  "weight": -0.02631597867082738
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": 0.024414842022686033
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.018534664025659325
+                },
+                {
+                  "term": "TCP_WIN_MAX_OUT <= 0.00",
+                  "weight": 0.013381584191595018
+                },
+                {
+                  "term": "0.01 < TCP_WIN_MIN_IN <= 0.13",
+                  "weight": -0.012805798948613237
+                },
+                {
+                  "term": "0.01 < TCP_WIN_MAX_IN <= 0.13",
+                  "weight": 0.009274498906374348
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.04571600600486145
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "weight": 0.04002130998453072
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": -0.02631597867082738
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": 0.024414842022686033
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.018534664025659325
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "weight": 0.013381584191595018
+                },
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": -0.012805798948613237
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": 0.009274498906374348
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.0017395284958183765,
+                "weight": 8.492518717249474
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.0017395284958183765,
+                "weight": 7.273549285720222
+              },
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.007736324332654476,
+                "weight": 3.625447246993132
+              },
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.007736324332654476,
+                "weight": 2.1446595111532214
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.842257022857666,
+                "weight": 2.1307108023290073
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.8756712404370063
+              },
+              {
+                "feature": "DST_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.6662202304337311
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.0,
+                "weight": 0.576859863484727
+              }
+            ]
+          },
+          "input_row_index": 166806,
+          "stage1_attack_probability": 0.9999995075444617,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.006030277244538434,
+          "true_class": "Denial of Service"
+        },
+        "Normal": {
+          "alert_id": "simargl2021-public-test-seed43-row229556",
+          "explanation": {
+            "additivity_error": 6.217248937900877e-15,
+            "base_margin": -12.045113791903018,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 7.450100251013414,
+            "remaining_sum": 0.8365505770502928,
+            "stage1_lime": {
+              "attack_probability": 0.9994189544851688,
+              "latency_ms": 16.360112999791454,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.5178126692771912
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.34853799737116,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MIN_IN > 0.98",
+                  "weight": 0.2895690440109628
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": 0.05264041417172813
+                },
+                {
+                  "term": "FLOW_DURATION_MILLISECONDS > 0.23",
+                  "weight": 0.04079913950649186
+                },
+                {
+                  "term": "TCP_WIN_MAX_IN > 0.98",
+                  "weight": -0.0366856263356123
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.036618339382261486
+                },
+                {
+                  "term": "0.03 < TCP_WIN_MIN_OUT <= 0.43",
+                  "weight": 0.022992575946330168
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": -0.014858366162786574
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.013496860392692614
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.2895690440109628
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": 0.05264041417172813
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.04079913950649186
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": -0.0366856263356123
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.036618339382261486
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "weight": 0.022992575946330168
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": -0.014858366162786574
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.013496860392692614
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 9.735917631979111
+              },
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 4.263444779890419
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.1573660671710968,
+                "weight": 1.6587976673071478
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 1.0147236121895662
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.8060599614788063
+              },
+              {
+                "feature": "DST_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.4841337547423335
+              },
+              {
+                "feature": "TCP_WIN_SCALE_IN",
+                "transformed_value": 0.5,
+                "weight": 0.37622821926968464
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.5178126692771912,
+                "weight": 0.3193578390090646
+              }
+            ]
+          },
+          "input_row_index": 229556,
+          "stage1_attack_probability": 0.9994189544851688,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.006030277244538434,
+          "true_class": "Normal"
+        },
+        "Port Scanning": {
+          "alert_id": "simargl2021-public-test-seed43-row58571",
+          "explanation": {
+            "additivity_error": 1.5987211554602254e-14,
+            "base_margin": -12.045113791903018,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 14.185657496302351,
+            "remaining_sum": 2.5511035434677645,
+            "stage1_lime": {
+              "attack_probability": 0.9999993093676343,
+              "latency_ms": 16.650931999947716,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 6.103608757257462e-05
+                },
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 6.103608757257462e-05
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "value": 0.7142857313156128
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "value": 0.0
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.12180934846401215
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.0479140546002248,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MAX_IN <= 0.01",
+                  "weight": 0.04674163386634654
+                },
+                {
+                  "term": "TCP_WIN_MIN_IN <= 0.01",
+                  "weight": -0.0409400533017853
+                },
+                {
+                  "term": "TCP_WIN_SCALE_IN > 0.50",
+                  "weight": 0.02911167778774355
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.02837375756505869
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.024963859056454187
+                },
+                {
+                  "term": "0.03 < TCP_WIN_MIN_OUT <= 0.43",
+                  "weight": 0.024776039517194873
+                },
+                {
+                  "term": "TCP_WIN_MSS_IN <= 0.00",
+                  "weight": 0.017269931379367033
+                },
+                {
+                  "term": "0.06 < FLOW_DURATION_MILLISECONDS <= 0.23",
+                  "weight": -0.012952591463496092
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": 0.04674163386634654
+                },
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": -0.0409400533017853
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "weight": 0.02911167778774355
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.02837375756505869
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.024963859056454187
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "weight": 0.024776039517194873
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "weight": 0.017269931379367033
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": -0.012952591463496092
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 6.103608757257462e-05,
+                "weight": 8.679719898397714
+              },
+              {
+                "feature": "TCP_WIN_SCALE_IN",
+                "transformed_value": 0.7142857313156128,
+                "weight": 5.883335826418068
+              },
+              {
+                "feature": "TCP_WIN_SCALE_OUT",
+                "transformed_value": 0.5714285969734192,
+                "weight": 4.091140478245654
+              },
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 2.0563530846499516
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.0,
+                "weight": 1.5716659981139496
+              },
+              {
+                "feature": "TCP_FLAGS",
+                "transformed_value": 0.08906882256269455,
+                "weight": 1.4361197759124031
+              },
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 6.103608757257462e-05,
+                "weight": -1.1793285470068169
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.12180934846401215,
+                "weight": 1.1406612300066674
+              }
+            ]
+          },
+          "input_row_index": 58571,
+          "stage1_attack_probability": 0.9999993093676343,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.006030277244538434,
+          "true_class": "Port Scanning"
+        }
+      },
+      "manifest_sha256": "a385b80cdb378ce98f27bcf90f0dc3d58b23aa18f9cf63f73ade14895e64c9d0",
+      "model": "lgbm",
+      "seed": 43,
+      "selection_split": "validation",
+      "source_schema": "public-LABEL",
+      "stage1_lime": {
+        "background_rows": 512,
+        "background_train_row_indices": [
+          2399,
+          3016,
+          3104,
+          3162,
+          4899,
+          5275,
+          6712,
+          7557,
+          7588,
+          7880,
+          9673,
+          10698,
+          14762,
+          14881,
+          15250,
+          15451,
+          24098,
+          25410,
+          25457,
+          25709,
+          28871,
+          30726,
+          31876,
+          33330,
+          35529,
+          36715,
+          37253,
+          37917,
+          38544,
+          39202,
+          43111,
+          48546,
+          52819,
+          53326,
+          55693,
+          56391,
+          57534,
+          57925,
+          57940,
+          62137,
+          63008,
+          63104,
+          64074,
+          67010,
+          67710,
+          69465,
+          71055,
+          73633,
+          75313,
+          75780,
+          76325,
+          77997,
+          79632,
+          80334,
+          88153,
+          88237,
+          88583,
+          90276,
+          90743,
+          90774,
+          93432,
+          96046,
+          96294,
+          96623,
+          96833,
+          97031,
+          100447,
+          106321,
+          108027,
+          110220,
+          110928,
+          111452,
+          112091,
+          112252,
+          112377,
+          114339,
+          114569,
+          114938,
+          115390,
+          117188,
+          120965,
+          121428,
+          125336,
+          125584,
+          125828,
+          126165,
+          127296,
+          127979,
+          129722,
+          130198,
+          131877,
+          133021,
+          133219,
+          139523,
+          142504,
+          144208,
+          147576,
+          152807,
+          153605,
+          153766,
+          157422,
+          157681,
+          157696,
+          160624,
+          162600,
+          166347,
+          166531,
+          166728,
+          167143,
+          168308,
+          170388,
+          171089,
+          171104,
+          175575,
+          177374,
+          180394,
+          184166,
+          186967,
+          188099,
+          190500,
+          196817,
+          199013,
+          200394,
+          200775,
+          202143,
+          203293,
+          203354,
+          203464,
+          203990,
+          206517,
+          208480,
+          210582,
+          211545,
+          211934,
+          212079,
+          212153,
+          213872,
+          214384,
+          215007,
+          215340,
+          215800,
+          216289,
+          216599,
+          217057,
+          219913,
+          220748,
+          226562,
+          227956,
+          228448,
+          229273,
+          230875,
+          231457,
+          231836,
+          232826,
+          235220,
+          239168,
+          239903,
+          244041,
+          245168,
+          245282,
+          246896,
+          246935,
+          249606,
+          250721,
+          251500,
+          251647,
+          252035,
+          255858,
+          257625,
+          259980,
+          260294,
+          262427,
+          263505,
+          264171,
+          265041,
+          265189,
+          268193,
+          272551,
+          272594,
+          273344,
+          275121,
+          275959,
+          276355,
+          277409,
+          279481,
+          280050,
+          280368,
+          282643,
+          286058,
+          289326,
+          293038,
+          296171,
+          296234,
+          298436,
+          299118,
+          300497,
+          300766,
+          301602,
+          302453,
+          304154,
+          304242,
+          304269,
+          304332,
+          305549,
+          305959,
+          308741,
+          310433,
+          313591,
+          314538,
+          315169,
+          315674,
+          318167,
+          318190,
+          318755,
+          319772,
+          319928,
+          321316,
+          321635,
+          323251,
+          326147,
+          327796,
+          330483,
+          331400,
+          331531,
+          337401,
+          339644,
+          340414,
+          343392,
+          343417,
+          345172,
+          345612,
+          346549,
+          347893,
+          349525,
+          353654,
+          357871,
+          358050,
+          363197,
+          364373,
+          364885,
+          367989,
+          368136,
+          368313,
+          369663,
+          370373,
+          370818,
+          371205,
+          372688,
+          374750,
+          376183,
+          377733,
+          378123,
+          379992,
+          381002,
+          381116,
+          381203,
+          382819,
+          383575,
+          384195,
+          384746,
+          386504,
+          386843,
+          387044,
+          392215,
+          395751,
+          401335,
+          401696,
+          403978,
+          405469,
+          407459,
+          407514,
+          408384,
+          408549,
+          409602,
+          409801,
+          409825,
+          410530,
+          411247,
+          411270,
+          412796,
+          417158,
+          419592,
+          420535,
+          422914,
+          422924,
+          427370,
+          427601,
+          428841,
+          430347,
+          431413,
+          433758,
+          435156,
+          436819,
+          438957,
+          439437,
+          442050,
+          442165,
+          442307,
+          447047,
+          447698,
+          447741,
+          451660,
+          452157,
+          453825,
+          457382,
+          459214,
+          459946,
+          461863,
+          462326,
+          464149,
+          464657,
+          466157,
+          472921,
+          473962,
+          475349,
+          480032,
+          482286,
+          485214,
+          485241,
+          486048,
+          486751,
+          486883,
+          487645,
+          487715,
+          487739,
+          488556,
+          492419,
+          496445,
+          496448,
+          496651,
+          499179,
+          500676,
+          501245,
+          501780,
+          508125,
+          510068,
+          510421,
+          513331,
+          515112,
+          516840,
+          517304,
+          517515,
+          518215,
+          519213,
+          523207,
+          526361,
+          528588,
+          528750,
+          528962,
+          529107,
+          529440,
+          530619,
+          532172,
+          533155,
+          534253,
+          534712,
+          536224,
+          536573,
+          539287,
+          542188,
+          547575,
+          549120,
+          552282,
+          553814,
+          555936,
+          555961,
+          556488,
+          556607,
+          558490,
+          559021,
+          566230,
+          568434,
+          569322,
+          572413,
+          572894,
+          573206,
+          573466,
+          573851,
+          577417,
+          577944,
+          578769,
+          579607,
+          580514,
+          581215,
+          584236,
+          588446,
+          590801,
+          591421,
+          591722,
+          593053,
+          596037,
+          597785,
+          602727,
+          603069,
+          603650,
+          603785,
+          603831,
+          604773,
+          605582,
+          608368,
+          609596,
+          609749,
+          610212,
+          610917,
+          612623,
+          613828,
+          614130,
+          616897,
+          620106,
+          621811,
+          624224,
+          627940,
+          628636,
+          630371,
+          631339,
+          632986,
+          634046,
+          638227,
+          638782,
+          638969,
+          642003,
+          642187,
+          642563,
+          643416,
+          644519,
+          645246,
+          645728,
+          645992,
+          647163,
+          647843,
+          649329,
+          649421,
+          650724,
+          652624,
+          653892,
+          655976,
+          656367,
+          657181,
+          657701,
+          659662,
+          662224,
+          662405,
+          663780,
+          664004,
+          666667,
+          669236,
+          669889,
+          670799,
+          671053,
+          671481,
+          676237,
+          678889,
+          679101,
+          681162,
+          681169,
+          681387,
+          682073,
+          682857,
+          684168,
+          684347,
+          687825,
+          693643,
+          696048,
+          696593,
+          697744,
+          698820,
+          699915,
+          700191,
+          700216,
+          704758,
+          705921,
+          709139,
+          710251,
+          710609,
+          710687,
+          711542,
+          713387,
+          714812,
+          717929,
+          718877,
+          719645,
+          719878,
+          720169,
+          721443,
+          723137,
+          723364,
+          723750,
+          724684,
+          726172,
+          727382,
+          730170,
+          730312,
+          731063,
+          732055,
+          734531,
+          736629,
+          738350,
+          739164,
+          740954,
+          741710,
+          745448,
+          748940,
+          749370,
+          752012,
+          752934,
+          753293,
+          753782,
+          756417,
+          757283,
+          758500,
+          759015,
+          759821
+        ],
+        "latency_ms": {
+          "count": 39254,
+          "mean": 19.824625564247665,
+          "p50": 17.28819349978039,
+          "p95": 38.32885370011354
+        },
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 39254,
+          "mean": 0.2735283653559362,
+          "p50": 0.33301826149430175,
+          "p95": 0.44635464576775663
+        },
+        "r2_by_true_class": {
+          "Denial of Service": {
+            "count": 35440,
+            "mean": 0.28797202080450135,
+            "p50": 0.3399880964077867,
+            "p95": 0.44852514756797174
+          },
+          "Normal": {
+            "count": 3405,
+            "mean": 0.1280314361298067,
+            "p50": 0.0521234810168576,
+            "p95": 0.40428995115807775
+          },
+          "Port Scanning": {
+            "count": 409,
+            "mean": 0.23326893972714052,
+            "p50": 0.3017240931665428,
+            "p95": 0.43160128821358795
+          }
+        },
+        "target": "P(Attack)"
+      },
+      "stage1_xai": [
+        "Tree-path-dependent TreeSHAP on binary Attack raw margin; LightGBM training cover",
+        "LIME probability surrogate for P(Attack)"
+      ],
+      "test_metrics": {
+        "alerts": 39254,
+        "average_precision": 0.9979534620227543,
+        "f1": 0.9545605836695025,
+        "fn": 8,
+        "fnr": 0.00022310845859943666,
+        "fp": 3405,
+        "fpr": 0.00986664812142497,
+        "fpr_wilson_95_row_level": [
+          0.00954229451677082,
+          0.01020191331818623
+        ],
+        "n_attack": 35857,
+        "n_normal": 345102,
+        "precision": 0.9132572476690274,
+        "recall": 0.9997768915414006,
+        "roc_auc": 0.9998093736431717,
+        "tn": 341697,
+        "tp": 35849
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.006030277244538434,
+        "val_fnr": 0.0001682651859330475,
+        "val_fpr": 0.009869764289872197
+      },
+      "train_time_s": 19.74189281463623,
+      "training_info": {
+        "best_iteration": 255
+      },
+      "tree_shap_additivity_error_max": 5.861977570020827e-14,
+      "tree_shap_ms_per_alert": 1.4068096106383405,
+      "tree_shap_seconds": 55.22290445599742,
+      "unexplained_alerts": 0
+    },
+    {
+      "alerts": 39151,
+      "alerts_file": "alerts.jsonl.gz",
+      "alerts_sha256": "1b51add63cf4bc233d96cdfa81457b85e46a2411ca407f6a60d59dd99075b49f",
+      "class_coverage": {
+        "Denial of Service": {
+          "fn": 2,
+          "fnr": 5.643022402798939e-05,
+          "missed": 2,
+          "routed": 35440,
+          "support": 35442
+        },
+        "Normal": {
+          "fn": null,
+          "fnr": null,
+          "missed": null,
+          "routed": 3300,
+          "support": 345102
+        },
+        "Port Scanning": {
+          "fn": 4,
+          "fnr": 0.00963855421686747,
+          "missed": 4,
+          "routed": 411,
+          "support": 415
+        }
+      },
+      "dataset": "RoEduNet-SIMARGL2021",
+      "explained_alerts": 39151,
+      "global_routed_alerts_by_true_class": {
+        "Denial of Service": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 6.445092701370921,
+              "mean_signed_shap": 6.445092701370921
+            },
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 6.375308204378986,
+              "mean_signed_shap": 6.375308204378986
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 2.9453036412910696,
+              "mean_signed_shap": 2.9453036412910696
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 2.163933164317572,
+              "mean_signed_shap": 2.163933164317572
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.6314807857663383,
+              "mean_signed_shap": 0.8969679984038282
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.6103102333896688,
+              "mean_signed_shap": 1.610292973485233
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 0.9941513834703525,
+              "mean_signed_shap": 0.9941513834703525
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.5598962459768535,
+              "mean_signed_shap": 0.34256919051790696
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.5360603821367116,
+              "mean_signed_shap": 0.5360603821367116
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.4230220709505012,
+              "mean_signed_shap": 0.34084633369209927
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.3537351842168556,
+              "mean_signed_shap": 0.3537351842168556
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.2150628893931821,
+              "mean_signed_shap": 0.2150628893931821
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.018599661508603853,
+              "mean_signed_shap": -0.015255389132244555
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.005425621705208856,
+              "mean_signed_shap": -0.005425621705208856
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 35440
+        },
+        "Normal": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 2.948169147386285,
+              "mean_signed_shap": 2.9360317431334892
+            },
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 2.6196570037181868,
+              "mean_signed_shap": 1.216266286254649
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.9845308151432943,
+              "mean_signed_shap": 1.9821774249576822
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.734872544471396,
+              "mean_signed_shap": 0.8085028771789163
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.6499381290665764,
+              "mean_signed_shap": 1.6477281744142824
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 0.9058277754326435,
+              "mean_signed_shap": 0.8969846872911525
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.8296213422783851,
+              "mean_signed_shap": 0.8236429410691805
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 0.7645989134130099,
+              "mean_signed_shap": 0.7491139124642836
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.4684327741643478,
+              "mean_signed_shap": 0.24516386338087684
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.39281455293623413,
+              "mean_signed_shap": 0.30973675830869113
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.33571985746860916,
+              "mean_signed_shap": 0.33387371613202715
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.265651849137834,
+              "mean_signed_shap": 0.02026547166430923
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.2547611907202642,
+              "mean_signed_shap": -0.09627382096934561
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.00642693191221148,
+              "mean_signed_shap": 0.0022272848677837844
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 3300
+        },
+        "Port Scanning": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 5.626841401252022,
+              "mean_signed_shap": 5.61138355310246
+            },
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 4.7922416502022,
+              "mean_signed_shap": 4.295116397165399
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.6241483748007453,
+              "mean_signed_shap": 1.5421494723595879
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.533488501167328,
+              "mean_signed_shap": 1.5096123725830648
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.5114827196938918,
+              "mean_signed_shap": 0.4904430543624329
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.3279086526774242,
+              "mean_signed_shap": 1.320513012017748
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.8583282773026749,
+              "mean_signed_shap": 0.6996854104378631
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 0.8323868237056697,
+              "mean_signed_shap": 0.793010236534168
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.7352463067443241,
+              "mean_signed_shap": 0.7352463067443241
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.6746335595001264,
+              "mean_signed_shap": 0.4400703719345226
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.6493733528417897,
+              "mean_signed_shap": 0.5827790782577398
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.18622186533563526,
+              "mean_signed_shap": 0.17064230951678383
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.11882066341975543,
+              "mean_signed_shap": 0.10322218352643656
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.007220906788319577,
+              "mean_signed_shap": -0.005280342383637172
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 411
+        }
+      },
+      "input_rows": 380959,
+      "local_example_alerts_by_true_class": {
+        "Denial of Service": {
+          "alert_id": "simargl2021-public-test-seed44-row188095",
+          "explanation": {
+            "additivity_error": 2.842170943040401e-14,
+            "base_margin": -12.662210145733605,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 16.089242533653604,
+            "remaining_sum": 1.6518259489481615,
+            "stage1_lime": {
+              "attack_probability": 0.9999998970726706,
+              "latency_ms": 18.386105999979918,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "value": 0.12550607323646545
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.6529220938682556
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 0.9897001385688782
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.05510568649710079,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MIN_IN > 0.98",
+                  "weight": 0.03897181536031072
+                },
+                {
+                  "term": "TCP_FLAGS > 0.11",
+                  "weight": 0.021205196958730927
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.019502198194504335
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.019437507713897666
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.01816678279500354
+                },
+                {
+                  "term": "FLOW_DURATION_MILLISECONDS > 0.23",
+                  "weight": 0.017826823540686442
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": 0.014331502336708293
+                },
+                {
+                  "term": "TCP_WIN_MAX_IN > 0.98",
+                  "weight": 0.010652998610691368
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.03897181536031072
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "weight": 0.021205196958730927
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.019502198194504335
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.019437507713897666
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.01816678279500354
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.017826823540686442
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": 0.014331502336708293
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": 0.010652998610691368
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 8.854661442839245
+              },
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 6.499309834592974
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.6529220938682556,
+                "weight": 2.750436784999349
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.1573660671710968,
+                "weight": 2.3637873919325525
+              },
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.0017395284958183765,
+                "weight": 2.0523680631063406
+              },
+              {
+                "feature": "TCP_FLAGS",
+                "transformed_value": 0.12550607323646545,
+                "weight": 2.041670418012235
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 1.5666374392401647
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.9707553557161543
+              }
+            ]
+          },
+          "input_row_index": 188095,
+          "stage1_attack_probability": 0.9999998970726706,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.004933318383191473,
+          "true_class": "Denial of Service"
+        },
+        "Normal": {
+          "alert_id": "simargl2021-public-test-seed44-row263165",
+          "explanation": {
+            "additivity_error": 1.687538997430238e-14,
+            "base_margin": -12.662210145733605,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 6.899435726586867,
+            "remaining_sum": 0.6560932105179482,
+            "stage1_lime": {
+              "attack_probability": 0.9989926614980216,
+              "latency_ms": 18.27267600037885,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "value": 0.1573660671710968
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.05645380389561072,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MIN_IN > 0.98",
+                  "weight": 0.04599162967839205
+                },
+                {
+                  "term": "TCP_WIN_MAX_IN > 0.98",
+                  "weight": 0.018718931035130577
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.017648407271531035
+                },
+                {
+                  "term": "0.10 < TCP_WIN_MAX_OUT <= 0.43",
+                  "weight": 0.013442246974109279
+                },
+                {
+                  "term": "0.10 < TCP_WIN_MIN_OUT <= 0.43",
+                  "weight": 0.00986277713183209
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.0095184091887845
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.00829274128382473
+                },
+                {
+                  "term": "0.00 < TCP_WIN_MSS_IN <= 0.16",
+                  "weight": -0.008081521779971958
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.04599162967839205
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": 0.018718931035130577
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.017648407271531035
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "weight": 0.013442246974109279
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "weight": 0.00986277713183209
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.0095184091887845
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.00829274128382473
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "weight": -0.008081521779971958
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 7.556659651590941
+              },
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 7.43667222380983
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.1573660671710968,
+                "weight": 1.6596205432738724
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.9882167144509382
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 0.8436055479709669
+              },
+              {
+                "feature": "DST_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.5103903118116436
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.07265060395002365,
+                "weight": -0.42444227702242804
+              },
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 0.3348299459167445
+              }
+            ]
+          },
+          "input_row_index": 263165,
+          "stage1_attack_probability": 0.9989926614980216,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.004933318383191473,
+          "true_class": "Normal"
+        },
+        "Port Scanning": {
+          "alert_id": "simargl2021-public-test-seed44-row41188",
+          "explanation": {
+            "additivity_error": 1.5987211554602254e-14,
+            "base_margin": -12.662210145733605,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 13.402461578800178,
+            "remaining_sum": 0.4226349824310205,
+            "stage1_lime": {
+              "attack_probability": 0.9999984885832323,
+              "latency_ms": 18.955138999899646,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 0.00024414435029029846
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "value": 0.7142857313156128
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "value": 0.9812771677970886
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "value": 0.05982142686843872
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.05710560480067095,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MAX_IN <= 0.01",
+                  "weight": 0.04181142481734828
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.024568940717499085
+                },
+                {
+                  "term": "TCP_WIN_SCALE_IN > 0.50",
+                  "weight": 0.022950162715440894
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.019181696432495576
+                },
+                {
+                  "term": "TCP_WIN_MAX_OUT > 0.43",
+                  "weight": -0.015024267650026056
+                },
+                {
+                  "term": "0.00 < TCP_WIN_MSS_IN <= 0.16",
+                  "weight": 0.014613711189839146
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": 0.014004042030159597
+                },
+                {
+                  "term": "0.00 < TCP_WIN_SCALE_OUT <= 0.50",
+                  "weight": 0.012760794634759097
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": 0.04181142481734828
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.024568940717499085
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "weight": 0.022950162715440894
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.019181696432495576
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "weight": -0.015024267650026056
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "weight": 0.014613711189839146
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": 0.014004042030159597
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.012760794634759097
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.00024414435029029846,
+                "weight": 8.888908845323678
+              },
+              {
+                "feature": "TCP_WIN_SCALE_IN",
+                "transformed_value": 0.7142857313156128,
+                "weight": 4.925332399839376
+              },
+              {
+                "feature": "TCP_WIN_SCALE_OUT",
+                "transformed_value": 0.5,
+                "weight": 3.9290220593973424
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.05982142686843872,
+                "weight": 2.413290269414025
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.12147600948810577,
+                "weight": 1.8079613503023302
+              },
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.9812771677970886,
+                "weight": 1.454584088971114
+              },
+              {
+                "feature": "TCP_FLAGS",
+                "transformed_value": 0.08906882256269455,
+                "weight": 1.2858935788666321
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.937044149988251
+              }
+            ]
+          },
+          "input_row_index": 41188,
+          "stage1_attack_probability": 0.9999984885832323,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.004933318383191473,
+          "true_class": "Port Scanning"
+        }
+      },
+      "manifest_sha256": "a385b80cdb378ce98f27bcf90f0dc3d58b23aa18f9cf63f73ade14895e64c9d0",
+      "model": "lgbm",
+      "seed": 44,
+      "selection_split": "validation",
+      "source_schema": "public-LABEL",
+      "stage1_lime": {
+        "background_rows": 512,
+        "background_train_row_indices": [
+          1084,
+          4186,
+          4408,
+          5494,
+          11030,
+          13125,
+          13373,
+          13462,
+          14818,
+          15716,
+          15794,
+          16544,
+          20451,
+          26691,
+          26968,
+          27333,
+          30954,
+          31771,
+          34041,
+          34753,
+          35382,
+          36089,
+          38702,
+          39791,
+          40695,
+          45116,
+          46690,
+          46984,
+          51191,
+          59256,
+          61567,
+          62213,
+          62282,
+          64237,
+          66427,
+          66488,
+          66694,
+          66707,
+          67346,
+          68674,
+          72933,
+          75070,
+          75192,
+          76191,
+          76929,
+          77988,
+          77995,
+          81946,
+          82568,
+          86955,
+          88432,
+          89981,
+          90832,
+          91288,
+          92219,
+          93246,
+          93319,
+          93630,
+          94851,
+          96304,
+          96384,
+          97423,
+          99312,
+          99773,
+          102825,
+          103015,
+          104207,
+          104371,
+          105273,
+          111597,
+          115544,
+          117720,
+          118140,
+          118266,
+          118314,
+          119045,
+          119150,
+          121920,
+          123469,
+          123587,
+          124142,
+          125462,
+          127137,
+          127166,
+          131479,
+          133927,
+          135141,
+          136103,
+          137257,
+          137660,
+          137786,
+          139298,
+          139570,
+          139763,
+          142566,
+          143310,
+          143659,
+          146286,
+          146643,
+          148933,
+          150124,
+          150316,
+          151296,
+          152150,
+          152936,
+          154893,
+          155409,
+          156746,
+          157249,
+          159504,
+          159523,
+          161141,
+          164304,
+          167391,
+          167436,
+          167603,
+          167952,
+          169271,
+          171338,
+          172227,
+          174063,
+          174995,
+          175423,
+          177976,
+          178003,
+          178216,
+          181672,
+          182585,
+          189325,
+          190606,
+          192903,
+          196263,
+          196524,
+          198500,
+          199479,
+          200772,
+          201737,
+          202600,
+          203123,
+          205565,
+          206228,
+          206476,
+          207046,
+          207687,
+          208289,
+          208622,
+          210216,
+          210377,
+          210633,
+          211231,
+          214497,
+          214611,
+          214976,
+          216614,
+          219207,
+          219473,
+          220788,
+          221700,
+          222296,
+          223898,
+          223956,
+          226923,
+          229405,
+          238526,
+          238794,
+          240160,
+          241531,
+          241561,
+          242980,
+          243959,
+          247857,
+          248199,
+          248566,
+          252625,
+          253258,
+          253406,
+          256835,
+          257324,
+          258052,
+          258763,
+          260132,
+          261193,
+          261881,
+          262028,
+          262086,
+          262343,
+          263332,
+          264169,
+          266335,
+          268681,
+          269700,
+          269983,
+          272708,
+          274972,
+          276925,
+          279257,
+          284418,
+          284943,
+          284983,
+          286789,
+          289452,
+          291126,
+          291456,
+          291749,
+          294541,
+          296432,
+          301069,
+          301771,
+          303241,
+          304314,
+          305618,
+          306376,
+          308949,
+          313243,
+          313315,
+          314128,
+          315608,
+          316022,
+          318443,
+          319673,
+          321790,
+          321903,
+          322687,
+          323396,
+          326252,
+          328303,
+          333148,
+          333387,
+          336311,
+          336461,
+          339179,
+          339676,
+          339769,
+          341061,
+          343129,
+          343487,
+          343761,
+          345173,
+          345409,
+          346777,
+          348710,
+          351224,
+          351685,
+          351986,
+          352594,
+          356816,
+          356980,
+          357910,
+          357940,
+          358430,
+          358837,
+          361820,
+          363083,
+          364221,
+          366774,
+          370237,
+          370454,
+          374205,
+          374920,
+          378297,
+          380092,
+          381039,
+          381847,
+          383629,
+          386962,
+          389314,
+          391190,
+          391976,
+          397877,
+          398293,
+          398880,
+          404171,
+          405131,
+          407163,
+          408157,
+          408780,
+          409751,
+          410607,
+          413880,
+          415899,
+          416511,
+          416564,
+          417918,
+          421403,
+          421811,
+          428527,
+          428988,
+          430840,
+          430876,
+          431093,
+          432347,
+          435700,
+          435930,
+          439209,
+          442158,
+          446461,
+          446958,
+          447697,
+          450270,
+          450942,
+          452439,
+          454807,
+          455262,
+          456787,
+          457385,
+          458177,
+          458731,
+          459491,
+          460979,
+          461022,
+          461537,
+          464862,
+          465027,
+          465418,
+          469431,
+          471951,
+          472528,
+          473113,
+          476415,
+          479301,
+          480780,
+          484477,
+          486190,
+          488423,
+          490876,
+          490935,
+          492136,
+          493445,
+          497127,
+          497151,
+          499403,
+          501354,
+          501727,
+          502823,
+          502899,
+          506351,
+          506731,
+          506990,
+          507729,
+          511959,
+          513087,
+          513295,
+          513747,
+          515708,
+          516019,
+          520453,
+          520758,
+          521538,
+          522201,
+          522330,
+          523339,
+          525325,
+          526598,
+          527117,
+          528083,
+          530662,
+          530938,
+          532394,
+          532453,
+          533946,
+          535337,
+          536234,
+          536485,
+          538127,
+          539406,
+          540448,
+          540912,
+          543693,
+          543908,
+          544244,
+          544846,
+          546010,
+          547915,
+          551090,
+          551552,
+          551917,
+          553001,
+          554700,
+          558445,
+          562011,
+          563334,
+          564109,
+          564578,
+          565820,
+          568760,
+          569063,
+          571320,
+          572695,
+          574067,
+          575007,
+          576435,
+          577137,
+          577555,
+          581321,
+          581508,
+          582335,
+          584320,
+          587961,
+          589843,
+          590000,
+          590674,
+          593722,
+          598403,
+          599867,
+          600323,
+          602125,
+          603324,
+          605602,
+          606036,
+          607154,
+          608360,
+          608600,
+          611028,
+          611263,
+          611705,
+          614622,
+          615555,
+          615900,
+          616313,
+          616576,
+          616857,
+          617535,
+          618593,
+          618949,
+          620414,
+          621019,
+          623623,
+          627108,
+          627634,
+          628392,
+          629051,
+          632853,
+          634296,
+          635609,
+          636956,
+          638251,
+          639882,
+          641441,
+          642222,
+          643707,
+          644267,
+          644719,
+          646979,
+          647497,
+          648438,
+          648642,
+          649767,
+          652739,
+          653201,
+          654548,
+          654591,
+          659054,
+          660525,
+          661477,
+          662017,
+          667547,
+          668836,
+          673309,
+          673414,
+          674290,
+          678663,
+          680379,
+          680912,
+          683478,
+          684239,
+          685853,
+          687205,
+          687833,
+          689388,
+          690668,
+          690751,
+          693367,
+          694795,
+          696255,
+          698022,
+          698379,
+          700302,
+          701667,
+          703068,
+          703560,
+          705637,
+          713994,
+          715452,
+          716087,
+          722735,
+          725564,
+          727094,
+          729560,
+          731846,
+          732457,
+          734358,
+          734583,
+          736594,
+          737112,
+          737567,
+          737928,
+          740836,
+          743296,
+          744042,
+          744684,
+          746305,
+          748986,
+          751736,
+          751747,
+          754203,
+          754727,
+          755158,
+          756033,
+          756321,
+          756852,
+          758000,
+          758258
+        ],
+        "latency_ms": {
+          "count": 39151,
+          "mean": 20.645329470307857,
+          "p50": 17.99684499974319,
+          "p95": 39.775506500063784
+        },
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 39151,
+          "mean": 0.10004896820919519,
+          "p50": 0.09840145079357532,
+          "p95": 0.15810100596074778
+        },
+        "r2_by_true_class": {
+          "Denial of Service": {
+            "count": 35440,
+            "mean": 0.10092325328163605,
+            "p50": 0.09953029455349943,
+            "p95": 0.15920240857046677
+          },
+          "Normal": {
+            "count": 3300,
+            "mean": 0.09193644828612774,
+            "p50": 0.08957434107198375,
+            "p95": 0.14294836899363933
+          },
+          "Port Scanning": {
+            "count": 411,
+            "mean": 0.08979751511629452,
+            "p50": 0.08946833992948677,
+            "p95": 0.13869575723637412
+          }
+        },
+        "target": "P(Attack)"
+      },
+      "stage1_xai": [
+        "Tree-path-dependent TreeSHAP on binary Attack raw margin; LightGBM training cover",
+        "LIME probability surrogate for P(Attack)"
+      ],
+      "test_metrics": {
+        "alerts": 39151,
+        "average_precision": 0.9979709137060816,
+        "f1": 0.9559247013651877,
+        "fn": 6,
+        "fnr": 0.00016733134394957748,
+        "fp": 3300,
+        "fpr": 0.009562390249839178,
+        "fpr_wilson_95_row_level": [
+          0.009243113679287446,
+          0.009892585186037868
+        ],
+        "n_attack": 35857,
+        "n_normal": 345102,
+        "precision": 0.9157109652371587,
+        "recall": 0.9998326686560505,
+        "roc_auc": 0.9998088815354185,
+        "tn": 341802,
+        "tp": 35851
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.004933318383191473,
+        "val_fnr": 8.413259296646824e-05,
+        "val_fpr": 0.00956567824220888
+      },
+      "train_time_s": 22.265838384628296,
+      "training_info": {
+        "best_iteration": 276
+      },
+      "tree_shap_additivity_error_max": 7.37188088351104e-14,
+      "tree_shap_ms_per_alert": 1.4589219408955576,
+      "tree_shap_seconds": 57.11825290800198,
+      "unexplained_alerts": 0
+    },
+    {
+      "alerts": 39312,
+      "alerts_file": "alerts.jsonl.gz",
+      "alerts_sha256": "edd8fc505a9c8e2681d64b65f01a120907b7396e1b2396a43af177557380e9da",
+      "class_coverage": {
+        "Denial of Service": {
+          "fn": 0,
+          "fnr": 0.0,
+          "missed": 0,
+          "routed": 35442,
+          "support": 35442
+        },
+        "Normal": {
+          "fn": null,
+          "fnr": null,
+          "missed": null,
+          "routed": 3460,
+          "support": 345102
+        },
+        "Port Scanning": {
+          "fn": 5,
+          "fnr": 0.012048192771084338,
+          "missed": 5,
+          "routed": 410,
+          "support": 415
+        }
+      },
+      "dataset": "RoEduNet-SIMARGL2021",
+      "explained_alerts": 39312,
+      "global_routed_alerts_by_true_class": {
+        "Denial of Service": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 6.695680650590009,
+              "mean_signed_shap": 6.695680650590009
+            },
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 5.93641900376051,
+              "mean_signed_shap": 5.93641900376051
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 2.6657928000519138,
+              "mean_signed_shap": 2.6657928000519138
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 2.0777322689848328,
+              "mean_signed_shap": 2.0777322689848328
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.5423090416223666,
+              "mean_signed_shap": 0.8284708837923036
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.5303608267867603,
+              "mean_signed_shap": 1.5297954077939566
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 0.9753992866459674,
+              "mean_signed_shap": 0.9753992866459674
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.5559173521895493,
+              "mean_signed_shap": 0.5559173521895493
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.5197683521702221,
+              "mean_signed_shap": 0.3571969043702556
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.44105148835645824,
+              "mean_signed_shap": 0.4298839069624346
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.40712745133117456,
+              "mean_signed_shap": 0.40712745133117456
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.22212217072544763,
+              "mean_signed_shap": 0.22212217072544763
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.017963176021954557,
+              "mean_signed_shap": -0.013291266695044851
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.002872006366965147,
+              "mean_signed_shap": -0.002872006366965147
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 35442
+        },
+        "Normal": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 2.7471862896423795,
+              "mean_signed_shap": 2.7389392130062027
+            },
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 2.4700803756249643,
+              "mean_signed_shap": 1.1886912984302478
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.7267890946560782,
+              "mean_signed_shap": 0.832516810373574
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.5641426282997093,
+              "mean_signed_shap": 1.557339994319373
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.5228921919718132,
+              "mean_signed_shap": 1.5198523416333196
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 0.7820958639692063,
+              "mean_signed_shap": 0.7732250455127879
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.7589882917062128,
+              "mean_signed_shap": 0.7537197749308943
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 0.6938049819135256,
+              "mean_signed_shap": 0.6712423540646273
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.5489416918536929,
+              "mean_signed_shap": 0.38811405769899016
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.4180646278384989,
+              "mean_signed_shap": 0.4162295415984272
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.37122840077433816,
+              "mean_signed_shap": 0.26902752051050194
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.32332929137882477,
+              "mean_signed_shap": -0.02090273982786303
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.18136898239135227,
+              "mean_signed_shap": 0.15663115381323045
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.008151774918751534,
+              "mean_signed_shap": 0.006300920722047833
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 3460
+        },
+        "Port Scanning": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 5.293413339352455,
+              "mean_signed_shap": 5.277232014450985
+            },
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 4.703486464249976,
+              "mean_signed_shap": 4.239298908856633
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.5037999698044284,
+              "mean_signed_shap": 0.4407028985200903
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.4932339354304554,
+              "mean_signed_shap": 1.4169772763753652
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.3095225624460454,
+              "mean_signed_shap": 1.2775587300007534
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.2623347291143452,
+              "mean_signed_shap": 1.2543525553037338
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.893693243461698,
+              "mean_signed_shap": 0.893693243461698
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.8684475017764477,
+              "mean_signed_shap": 0.7263633884199459
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.7322019522311517,
+              "mean_signed_shap": 0.6543446024005629
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 0.6806392002322282,
+              "mean_signed_shap": 0.6685945586464815
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.6092433072394,
+              "mean_signed_shap": 0.542629629889141
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.18346607005846943,
+              "mean_signed_shap": 0.1671242720219846
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.12162641056896181,
+              "mean_signed_shap": 0.10237050253579828
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.003986366840658399,
+              "mean_signed_shap": -0.001011451125243348
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 410
+        }
+      },
+      "input_rows": 380959,
+      "local_example_alerts_by_true_class": {
+        "Denial of Service": {
+          "alert_id": "simargl2021-public-test-seed45-row165942",
+          "explanation": {
+            "additivity_error": 2.1316282072803006e-14,
+            "base_margin": -12.248047791770883,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 14.797989659335954,
+            "remaining_sum": 0.9123742118564167,
+            "stage1_lime": {
+              "attack_probability": 0.9999996256183232,
+              "latency_ms": 16.090226999949664,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "value": 0.0017395284958183765
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.9242160320281982
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "value": 0.0017395284958183765
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "value": 0.10121457278728485
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.07017187095993505,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MAX_OUT <= 0.00",
+                  "weight": 0.03826259949309357
+                },
+                {
+                  "term": "FLOW_DURATION_MILLISECONDS > 0.24",
+                  "weight": 0.023390819582096323
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.019872660252561156
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.012285506472967596
+                },
+                {
+                  "term": "TCP_WIN_MIN_OUT <= 0.00",
+                  "weight": 0.01015777930868618
+                },
+                {
+                  "term": "TCP_WIN_SCALE_IN <= 0.00",
+                  "weight": 0.009055097906605594
+                },
+                {
+                  "term": "TCP_WIN_MSS_IN <= 0.00",
+                  "weight": 0.00868422856740552
+                },
+                {
+                  "term": "0.10 < TCP_FLAGS <= 0.11",
+                  "weight": 0.005483052430512562
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "weight": 0.03826259949309357
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.023390819582096323
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.019872660252561156
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.012285506472967596
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "weight": 0.01015777930868618
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "weight": 0.009055097906605594
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "weight": 0.00868422856740552
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "weight": 0.005483052430512562
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.0017395284958183765,
+                "weight": 8.654899619367276
+              },
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.0017395284958183765,
+                "weight": 7.43063920847073
+              },
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.007736324332654476,
+                "weight": 3.1420351949871845
+              },
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.007736324332654476,
+                "weight": 3.1279881853197975
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.9242160320281982,
+                "weight": 1.7166222903064368
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 1.0253773923834415
+              },
+              {
+                "feature": "DST_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.6193989808058192
+              },
+              {
+                "feature": "TCP_WIN_SCALE_IN",
+                "transformed_value": 0.0,
+                "weight": 0.4167023676097128
+              }
+            ]
+          },
+          "input_row_index": 165942,
+          "stage1_attack_probability": 0.9999996256183232,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.005842549114272023,
+          "true_class": "Denial of Service"
+        },
+        "Normal": {
+          "alert_id": "simargl2021-public-test-seed45-row229556",
+          "explanation": {
+            "additivity_error": 8.881784197001252e-15,
+            "base_margin": -12.248047791770883,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 7.425292970172437,
+            "remaining_sum": 0.7933475779043562,
+            "stage1_lime": {
+              "attack_probability": 0.9994043687431245,
+              "latency_ms": 17.63288699930854,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.5178126692771912
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "value": 0.4266422390937805
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.10644190424051059,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MIN_IN > 0.98",
+                  "weight": 0.05554117739428905
+                },
+                {
+                  "term": "FLOW_DURATION_MILLISECONDS > 0.24",
+                  "weight": 0.03737290070937404
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.030662852571304192
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.017909881842581042
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": 0.014930671397287836
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.014098160717469646
+                },
+                {
+                  "term": "TCP_WIN_MAX_IN > 0.98",
+                  "weight": 0.00646077004323791
+                },
+                {
+                  "term": "0.12 < TCP_WIN_MAX_OUT <= 0.44",
+                  "weight": -0.006208588967327198
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.05554117739428905
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.03737290070937404
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.030662852571304192
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.017909881842581042
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": 0.014930671397287836
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.014098160717469646
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": 0.00646077004323791
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "weight": -0.006208588967327198
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 7.527290885950123
+              },
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 6.867686150293432
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.1573660671710968,
+                "weight": 1.5680859768821236
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.8799614337077152
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 0.7239081916773776
+              },
+              {
+                "feature": "TCP_WIN_SCALE_OUT",
+                "transformed_value": 0.5714285969734192,
+                "weight": 0.4825967237826636
+              },
+              {
+                "feature": "DST_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.4499788190630096
+              },
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 0.38048500268252755
+              }
+            ]
+          },
+          "input_row_index": 229556,
+          "stage1_attack_probability": 0.9994043687431245,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.005842549114272023,
+          "true_class": "Normal"
+        },
+        "Port Scanning": {
+          "alert_id": "simargl2021-public-test-seed45-row58571",
+          "explanation": {
+            "additivity_error": 3.197442310920451e-14,
+            "base_margin": -12.248047791770883,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 13.570933413511895,
+            "remaining_sum": 2.0937125258807825,
+            "stage1_lime": {
+              "attack_probability": 0.9999987229204528,
+              "latency_ms": 17.94256100038183,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 6.103608757257462e-05
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.12180934846401215
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "value": 0.7142857313156128
+                },
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 6.103608757257462e-05
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.031550389027532155,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.017851278715367222
+                },
+                {
+                  "term": "TCP_WIN_MAX_IN <= 0.01",
+                  "weight": 0.015267160867168783
+                },
+                {
+                  "term": "0.11 < TCP_WIN_MIN_OUT <= 0.44",
+                  "weight": 0.014559989344403827
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.014190044520792033
+                },
+                {
+                  "term": "0.05 < FLOW_DURATION_MILLISECONDS <= 0.24",
+                  "weight": 0.01327738790734319
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": 0.013173535864311359
+                },
+                {
+                  "term": "TCP_WIN_SCALE_IN > 0.50",
+                  "weight": 0.011821888572932204
+                },
+                {
+                  "term": "TCP_WIN_MIN_IN <= 0.01",
+                  "weight": 0.0032993874481581243
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.017851278715367222
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": 0.015267160867168783
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "weight": 0.014559989344403827
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.014190044520792033
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.01327738790734319
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": 0.013173535864311359
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "weight": 0.011821888572932204
+                },
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.0032993874481581243
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 6.103608757257462e-05,
+                "weight": 8.378635080725834
+              },
+              {
+                "feature": "TCP_WIN_SCALE_IN",
+                "transformed_value": 0.7142857313156128,
+                "weight": 6.58531135791689
+              },
+              {
+                "feature": "TCP_WIN_SCALE_OUT",
+                "transformed_value": 0.5714285969734192,
+                "weight": 4.578879408632262
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.12180934846401215,
+                "weight": 1.5555938816970027
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.0,
+                "weight": 1.4451156581782152
+              },
+              {
+                "feature": "TCP_FLAGS",
+                "transformed_value": 0.08906882256269455,
+                "weight": 1.1306541263581502
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.8744686422319279
+              },
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 6.103608757257462e-05,
+                "weight": -0.8233894763383209
+              }
+            ]
+          },
+          "input_row_index": 58571,
+          "stage1_attack_probability": 0.9999987229204528,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.005842549114272023,
+          "true_class": "Port Scanning"
+        }
+      },
+      "manifest_sha256": "a385b80cdb378ce98f27bcf90f0dc3d58b23aa18f9cf63f73ade14895e64c9d0",
+      "model": "lgbm",
+      "seed": 45,
+      "selection_split": "validation",
+      "source_schema": "public-LABEL",
+      "stage1_lime": {
+        "background_rows": 512,
+        "background_train_row_indices": [
+          41,
+          4151,
+          5918,
+          6163,
+          8268,
+          10333,
+          11738,
+          11928,
+          13636,
+          13883,
+          15138,
+          15595,
+          17707,
+          18674,
+          20895,
+          24281,
+          24974,
+          26987,
+          27109,
+          29395,
+          32284,
+          32692,
+          33560,
+          34581,
+          35719,
+          37427,
+          38386,
+          39246,
+          41792,
+          41987,
+          47981,
+          50502,
+          58013,
+          58157,
+          60828,
+          62133,
+          64882,
+          67258,
+          67345,
+          68112,
+          69588,
+          70020,
+          70085,
+          71494,
+          72381,
+          73705,
+          76114,
+          77115,
+          80597,
+          80995,
+          82382,
+          84509,
+          86228,
+          86896,
+          88017,
+          89231,
+          91056,
+          91071,
+          91279,
+          92225,
+          94673,
+          94828,
+          94888,
+          95477,
+          100531,
+          100921,
+          105456,
+          107556,
+          108778,
+          109175,
+          112761,
+          113153,
+          117204,
+          117265,
+          118930,
+          120994,
+          121493,
+          123205,
+          124369,
+          126983,
+          127956,
+          130461,
+          130850,
+          131940,
+          132079,
+          132768,
+          132930,
+          133681,
+          136910,
+          138382,
+          141446,
+          142796,
+          146349,
+          146544,
+          147270,
+          148222,
+          151264,
+          151895,
+          153807,
+          153904,
+          154219,
+          154753,
+          158700,
+          160153,
+          160589,
+          160840,
+          160977,
+          161084,
+          162912,
+          164752,
+          170316,
+          171429,
+          171771,
+          173652,
+          173742,
+          174584,
+          175103,
+          177243,
+          177695,
+          178256,
+          181460,
+          181540,
+          187076,
+          188024,
+          192945,
+          193093,
+          196280,
+          200574,
+          206096,
+          206632,
+          209473,
+          214436,
+          218043,
+          218568,
+          219985,
+          222343,
+          223151,
+          223533,
+          224863,
+          225267,
+          225670,
+          225904,
+          225989,
+          228213,
+          228565,
+          234472,
+          235583,
+          235993,
+          236053,
+          236055,
+          237805,
+          238741,
+          240622,
+          240680,
+          241032,
+          241560,
+          241806,
+          243013,
+          248115,
+          248334,
+          259296,
+          259331,
+          264094,
+          266580,
+          266604,
+          267791,
+          269077,
+          272029,
+          272938,
+          275479,
+          276596,
+          277346,
+          279245,
+          281253,
+          283003,
+          284272,
+          284936,
+          285511,
+          286476,
+          286627,
+          287456,
+          287585,
+          287841,
+          291677,
+          297353,
+          299289,
+          299918,
+          302290,
+          302542,
+          311092,
+          311255,
+          313665,
+          314452,
+          316598,
+          316688,
+          316830,
+          316967,
+          317027,
+          317288,
+          318130,
+          319708,
+          322718,
+          324457,
+          325229,
+          325230,
+          326393,
+          327201,
+          327289,
+          332242,
+          333069,
+          333078,
+          336593,
+          337475,
+          340289,
+          340922,
+          341059,
+          341893,
+          342679,
+          343009,
+          348595,
+          349040,
+          351606,
+          353194,
+          353398,
+          353458,
+          353673,
+          354707,
+          355776,
+          356768,
+          356916,
+          358180,
+          358898,
+          360064,
+          362238,
+          366729,
+          367611,
+          368052,
+          368696,
+          370966,
+          371136,
+          371339,
+          371723,
+          371811,
+          372105,
+          375463,
+          375826,
+          376114,
+          377237,
+          377364,
+          377675,
+          378258,
+          378299,
+          380416,
+          380639,
+          381662,
+          382566,
+          386090,
+          386431,
+          387109,
+          387199,
+          388485,
+          389562,
+          390791,
+          391215,
+          392171,
+          392614,
+          393621,
+          397215,
+          398154,
+          402386,
+          402800,
+          403784,
+          404929,
+          406430,
+          407623,
+          407921,
+          408811,
+          411373,
+          417276,
+          421890,
+          422598,
+          428381,
+          431242,
+          431942,
+          434728,
+          435786,
+          436373,
+          436521,
+          436857,
+          441265,
+          448102,
+          449828,
+          450474,
+          451235,
+          452024,
+          452846,
+          461463,
+          463441,
+          464950,
+          465713,
+          465869,
+          466156,
+          466749,
+          469315,
+          472178,
+          472521,
+          473739,
+          474292,
+          474729,
+          475007,
+          475513,
+          476378,
+          476442,
+          477378,
+          477757,
+          479271,
+          479576,
+          480328,
+          482187,
+          482211,
+          483894,
+          487283,
+          491800,
+          492835,
+          500490,
+          501307,
+          501905,
+          505625,
+          509064,
+          509299,
+          511112,
+          511407,
+          511731,
+          512554,
+          514282,
+          515411,
+          517631,
+          518466,
+          523976,
+          524848,
+          526191,
+          527088,
+          527971,
+          531999,
+          532549,
+          533161,
+          534444,
+          534759,
+          535662,
+          537383,
+          537549,
+          538484,
+          540421,
+          545968,
+          546048,
+          550791,
+          551385,
+          553210,
+          553605,
+          553970,
+          557038,
+          558658,
+          559267,
+          562462,
+          563529,
+          563998,
+          566350,
+          568538,
+          568914,
+          569271,
+          571678,
+          573157,
+          573630,
+          576315,
+          577476,
+          579809,
+          581435,
+          582006,
+          584650,
+          585297,
+          586649,
+          588690,
+          591123,
+          591720,
+          591890,
+          592260,
+          593022,
+          593386,
+          594492,
+          596883,
+          598421,
+          598459,
+          598935,
+          599945,
+          600854,
+          601084,
+          602342,
+          602639,
+          602992,
+          604313,
+          606159,
+          606671,
+          607551,
+          607831,
+          609754,
+          611402,
+          611728,
+          613263,
+          615705,
+          617590,
+          618016,
+          618350,
+          618411,
+          619124,
+          619526,
+          623206,
+          623334,
+          623638,
+          624657,
+          624828,
+          625320,
+          627824,
+          629053,
+          630397,
+          631656,
+          632720,
+          639645,
+          640023,
+          643070,
+          644565,
+          645606,
+          645896,
+          646050,
+          646210,
+          649611,
+          651138,
+          651705,
+          653147,
+          656213,
+          656886,
+          658839,
+          660017,
+          660457,
+          665764,
+          665784,
+          666656,
+          668269,
+          668368,
+          671841,
+          672375,
+          674158,
+          674616,
+          675050,
+          676400,
+          677235,
+          678459,
+          681717,
+          683999,
+          684252,
+          684804,
+          686834,
+          687235,
+          688326,
+          688493,
+          689641,
+          692414,
+          693744,
+          694491,
+          695401,
+          696254,
+          701065,
+          701887,
+          703924,
+          704216,
+          705006,
+          705933,
+          706151,
+          707095,
+          707319,
+          711681,
+          712403,
+          714671,
+          715104,
+          715519,
+          717929,
+          719453,
+          720309,
+          724012,
+          724784,
+          724857,
+          725350,
+          727769,
+          731299,
+          734053,
+          734602,
+          734816,
+          737629,
+          738312,
+          738536,
+          742259,
+          745340,
+          745978,
+          748934,
+          751208,
+          754384,
+          754987,
+          755751,
+          757594,
+          758331,
+          759853,
+          760066,
+          760187
+        ],
+        "latency_ms": {
+          "count": 39312,
+          "mean": 20.51916565674762,
+          "p50": 17.855509999890273,
+          "p95": 39.696773400009974
+        },
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 39312,
+          "mean": 0.11249680440458058,
+          "p50": 0.11494679054796203,
+          "p95": 0.1862869363030267
+        },
+        "r2_by_true_class": {
+          "Denial of Service": {
+            "count": 35442,
+            "mean": 0.11657931339317955,
+            "p50": 0.11873399889810654,
+            "p95": 0.18817384739417384
+          },
+          "Normal": {
+            "count": 3460,
+            "mean": 0.07308066769375739,
+            "p50": 0.0594256081806358,
+            "p95": 0.15721010460783172
+          },
+          "Port Scanning": {
+            "count": 410,
+            "mean": 0.09222253475951554,
+            "p50": 0.09624880137579717,
+            "p95": 0.15257674831481932
+          }
+        },
+        "target": "P(Attack)"
+      },
+      "stage1_xai": [
+        "Tree-path-dependent TreeSHAP on binary Attack raw margin; LightGBM training cover",
+        "LIME probability surrogate for P(Attack)"
+      ],
+      "test_metrics": {
+        "alerts": 39312,
+        "average_precision": 0.9980223903024684,
+        "f1": 0.9539038699463874,
+        "fn": 5,
+        "fnr": 0.00013944278662464792,
+        "fp": 3460,
+        "fpr": 0.010026021292255624,
+        "fpr_wilson_95_row_level": [
+          0.009699040427816916,
+          0.010363910200756759
+        ],
+        "n_attack": 35857,
+        "n_normal": 345102,
+        "precision": 0.911986161986162,
+        "recall": 0.9998605572133753,
+        "roc_auc": 0.9998135666404336,
+        "tn": 341642,
+        "tp": 35852
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.005842549114272023,
+        "val_fnr": 0.0001682651859330475,
+        "val_fpr": 0.009991398708937524
+      },
+      "train_time_s": 20.21506977081299,
+      "training_info": {
+        "best_iteration": 268
+      },
+      "tree_shap_additivity_error_max": 1.2079226507921703e-13,
+      "tree_shap_ms_per_alert": 1.3798027954059218,
+      "tree_shap_seconds": 54.2428074929976,
+      "unexplained_alerts": 0
+    },
+    {
+      "alerts": 39266,
+      "alerts_file": "alerts.jsonl.gz",
+      "alerts_sha256": "b794b5f7d5a6b5ee15fed5c3b9d75e879aacd7651ca9f4ee66cfdabe24f3fe6a",
+      "class_coverage": {
+        "Denial of Service": {
+          "fn": 0,
+          "fnr": 0.0,
+          "missed": 0,
+          "routed": 35442,
+          "support": 35442
+        },
+        "Normal": {
+          "fn": null,
+          "fnr": null,
+          "missed": null,
+          "routed": 3412,
+          "support": 345102
+        },
+        "Port Scanning": {
+          "fn": 3,
+          "fnr": 0.007228915662650603,
+          "missed": 3,
+          "routed": 412,
+          "support": 415
+        }
+      },
+      "dataset": "RoEduNet-SIMARGL2021",
+      "explained_alerts": 39266,
+      "global_routed_alerts_by_true_class": {
+        "Denial of Service": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 6.5439482708643135,
+              "mean_signed_shap": 6.5439482708643135
+            },
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 5.22926557225344,
+              "mean_signed_shap": 5.22926557225344
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 2.5451493965266136,
+              "mean_signed_shap": 2.5451493965266136
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 1.889531624920434,
+              "mean_signed_shap": 1.889531624920434
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.4497796624915988,
+              "mean_signed_shap": 0.8250386848393609
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.221717414661118,
+              "mean_signed_shap": 1.221137841892959
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 0.7292292060296338,
+              "mean_signed_shap": 0.7292292060296338
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.4793234958143032,
+              "mean_signed_shap": 0.43840351068520905
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.43412884052130185,
+              "mean_signed_shap": 0.4193256875632617
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.40116215072284406,
+              "mean_signed_shap": 0.40116215072284406
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.37740775828609996,
+              "mean_signed_shap": 0.37740775828609996
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.1339096954705667,
+              "mean_signed_shap": 0.1339096954705667
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.016837626282368227,
+              "mean_signed_shap": -0.01518052314519125
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.00573930224153295,
+              "mean_signed_shap": -0.00573930224153295
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 35442
+        },
+        "Normal": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 2.369254190764963,
+              "mean_signed_shap": 2.3618273345898664
+            },
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 2.3573076043494536,
+              "mean_signed_shap": 1.2155952260082414
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.455060964985058,
+              "mean_signed_shap": 0.573847837424911
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.444779732775447,
+              "mean_signed_shap": 1.4415548914405063
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.3954745310133634,
+              "mean_signed_shap": 1.389613452427121
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 0.7490821347419246,
+              "mean_signed_shap": 0.7296919100431072
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.6129729124060418,
+              "mean_signed_shap": 0.608993690076982
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 0.5370838791921793,
+              "mean_signed_shap": 0.4928902168801325
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 0.5258333774913113,
+              "mean_signed_shap": 0.5114353130936061
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.432749151622651,
+              "mean_signed_shap": 0.3643308855089065
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.32623472335547127,
+              "mean_signed_shap": 0.3256498796659754
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.18882090490572778,
+              "mean_signed_shap": 0.05537059791739723
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.1797301276477797,
+              "mean_signed_shap": 0.15961710778765606
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.010998156416476858,
+              "mean_signed_shap": 0.00725930351790957
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 3412
+        },
+        "Port Scanning": {
+          "ranking": [
+            {
+              "feature": "TCP_WIN_MIN_IN",
+              "mean_abs_shap": 4.501420921447508,
+              "mean_signed_shap": 4.094124355744342
+            },
+            {
+              "feature": "TCP_WIN_MAX_IN",
+              "mean_abs_shap": 4.053102175665705,
+              "mean_signed_shap": 4.04545004680774
+            },
+            {
+              "feature": "TCP_FLAGS",
+              "mean_abs_shap": 2.0278116382045286,
+              "mean_signed_shap": 1.9989936852920298
+            },
+            {
+              "feature": "FLOW_DURATION_MILLISECONDS",
+              "mean_abs_shap": 1.453073730045121,
+              "mean_signed_shap": 0.24316688277696802
+            },
+            {
+              "feature": "TCP_WIN_MAX_OUT",
+              "mean_abs_shap": 1.2333479335002255,
+              "mean_signed_shap": 1.211785810078629
+            },
+            {
+              "feature": "TCP_WIN_MSS_IN",
+              "mean_abs_shap": 1.197080159126505,
+              "mean_signed_shap": 1.1328323093423893
+            },
+            {
+              "feature": "SRC_TOS",
+              "mean_abs_shap": 1.028596352239385,
+              "mean_signed_shap": 1.028596352239385
+            },
+            {
+              "feature": "TCP_WIN_MIN_OUT",
+              "mean_abs_shap": 0.8702433108615971,
+              "mean_signed_shap": 0.10514484540057674
+            },
+            {
+              "feature": "TCP_WIN_SCALE_IN",
+              "mean_abs_shap": 0.844465196241572,
+              "mean_signed_shap": 0.844465196241572
+            },
+            {
+              "feature": "TCP_WIN_SCALE_OUT",
+              "mean_abs_shap": 0.7571508586705649,
+              "mean_signed_shap": 0.6952886313771638
+            },
+            {
+              "feature": "DST_TOS",
+              "mean_abs_shap": 0.4805663599164448,
+              "mean_signed_shap": 0.44584588459498053
+            },
+            {
+              "feature": "PROTOCOL_MAP_icmp",
+              "mean_abs_shap": 0.17948654942626893,
+              "mean_signed_shap": 0.15694224631381748
+            },
+            {
+              "feature": "PROTOCOL_MAP_udp",
+              "mean_abs_shap": 0.08228840622290058,
+              "mean_signed_shap": 0.06261805542684296
+            },
+            {
+              "feature": "PROTOCOL_MAP_tcp",
+              "mean_abs_shap": 0.006932407201331231,
+              "mean_signed_shap": -0.003357825687275278
+            },
+            {
+              "feature": "PROTOCOL_MAP_gre",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "PROTOCOL_MAP_ipv6-icmp",
+              "mean_abs_shap": 0.0,
+              "mean_signed_shap": 0.0
+            }
+          ],
+          "routed_support": 412
+        }
+      },
+      "input_rows": 380959,
+      "local_example_alerts_by_true_class": {
+        "Denial of Service": {
+          "alert_id": "simargl2021-public-test-seed46-row188398",
+          "explanation": {
+            "additivity_error": 1.7763568394002505e-14,
+            "base_margin": -10.958092782763705,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 14.465548288884685,
+            "remaining_sum": 1.5214892545766432,
+            "stage1_lime": {
+              "attack_probability": 0.9999994779741926,
+              "latency_ms": 15.716558000349323,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.9217826724052429
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "value": 0.12145748734474182
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "value": 0.5
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "value": 0.1573660671710968
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.2034360671251202,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MIN_IN > 0.98",
+                  "weight": 0.11513192902977526
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.04048306072385979
+                },
+                {
+                  "term": "FLOW_DURATION_MILLISECONDS > 0.25",
+                  "weight": 0.03508967801026469
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.032431727685299915
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.022373045510636475
+                },
+                {
+                  "term": "TCP_FLAGS > 0.11",
+                  "weight": 0.021859727433524847
+                },
+                {
+                  "term": "0.00 < TCP_WIN_SCALE_IN <= 0.50",
+                  "weight": 0.007234542117659124
+                },
+                {
+                  "term": "0.00 < TCP_WIN_MSS_IN <= 0.16",
+                  "weight": 0.006744411935095038
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.11513192902977526
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.04048306072385979
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.03508967801026469
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.032431727685299915
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.022373045510636475
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "weight": 0.021859727433524847
+                },
+                {
+                  "group": "TCP_WIN_SCALE_IN",
+                  "weight": 0.007234542117659124
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "weight": 0.006744411935095038
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 7.285722129521316
+              },
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 6.249398818134269
+              },
+              {
+                "feature": "TCP_FLAGS",
+                "transformed_value": 0.12145748734474182,
+                "weight": 2.538161494591013
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.9217826724052429,
+                "weight": 2.4844650501120724
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.1573660671710968,
+                "weight": 1.8980694348188791
+              },
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.0017395284958183765,
+                "weight": 1.4223702885409135
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 1.3635880732288186
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.660376528124446
+              }
+            ]
+          },
+          "input_row_index": 188398,
+          "stage1_attack_probability": 0.9999994779741926,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.01176172796089592,
+          "true_class": "Denial of Service"
+        },
+        "Normal": {
+          "alert_id": "simargl2021-public-test-seed46-row263165",
+          "explanation": {
+            "additivity_error": 7.105427357601002e-15,
+            "base_margin": -10.958092782763705,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 8.36076964268363,
+            "remaining_sum": 1.150393051627006,
+            "stage1_lime": {
+              "attack_probability": 0.99976619040715,
+              "latency_ms": 22.824274999948102,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 0.9897001385688782
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "value": 0.1573660671710968
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "value": 0.4266422390937805
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.10862838288529153,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_MIN_IN > 0.98",
+                  "weight": 0.08523370800429933
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.02188729628160661
+                },
+                {
+                  "term": "TCP_WIN_MAX_IN > 0.98",
+                  "weight": 0.016622497636692657
+                },
+                {
+                  "term": "0.00 < TCP_WIN_MSS_IN <= 0.16",
+                  "weight": 0.013764222825432793
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": -0.01200135218157151
+                },
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.010241738527187976
+                },
+                {
+                  "term": "0.05 < TCP_WIN_MIN_OUT <= 0.43",
+                  "weight": 0.005651310735417688
+                },
+                {
+                  "term": "0.05 < TCP_WIN_MAX_OUT <= 0.43",
+                  "weight": 0.004710472459953476
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_MIN_IN",
+                  "weight": 0.08523370800429933
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.02188729628160661
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": 0.016622497636692657
+                },
+                {
+                  "group": "TCP_WIN_MSS_IN",
+                  "weight": 0.013764222825432793
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": -0.01200135218157151
+                },
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.010241738527187976
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "weight": 0.005651310735417688
+                },
+                {
+                  "group": "TCP_WIN_MAX_OUT",
+                  "weight": 0.004710472459953476
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MIN_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 7.389576303478372
+              },
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 0.9897001385688782,
+                "weight": 6.4510978491247695
+              },
+              {
+                "feature": "TCP_WIN_MSS_IN",
+                "transformed_value": 0.1573660671710968,
+                "weight": 1.2789747254707422
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.749156426573179
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 0.7479936712309698
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.07265060395002365,
+                "weight": 0.5744335534731408
+              },
+              {
+                "feature": "TCP_WIN_SCALE_OUT",
+                "transformed_value": 0.5714285969734192,
+                "weight": 0.5368462375321749
+              },
+              {
+                "feature": "DST_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.4403906069369715
+              }
+            ]
+          },
+          "input_row_index": 263165,
+          "stage1_attack_probability": 0.99976619040715,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.01176172796089592,
+          "true_class": "Normal"
+        },
+        "Port Scanning": {
+          "alert_id": "simargl2021-public-test-seed46-row58571",
+          "explanation": {
+            "additivity_error": 3.907985046680551e-14,
+            "base_margin": -10.958092782763705,
+            "method": "Tree-path-dependent TreeSHAP",
+            "raw_margin": 11.52167275242275,
+            "remaining_sum": 0.5016527712398471,
+            "stage1_lime": {
+              "attack_probability": 0.9999900871896772,
+              "latency_ms": 16.877098999430018,
+              "observed_values": [
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "value": 0.5714285969734192
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "value": 6.103608757257462e-05
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "value": "PROTOCOL_MAP_tcp"
+                },
+                {
+                  "group": "SRC_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "value": 0.12180934846401215
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "value": 0.4266422390937805
+                },
+                {
+                  "group": "DST_TOS",
+                  "value": 0.0
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "value": 0.08906882256269455
+                }
+              ],
+              "samples": 500,
+              "surrogate_r2": 0.04245956310032706,
+              "target": "P(Attack)",
+              "target_space": "probability",
+              "terms": [
+                {
+                  "term": "TCP_WIN_SCALE_OUT > 0.50",
+                  "weight": 0.02443990590083855
+                },
+                {
+                  "term": "TCP_WIN_MAX_IN <= 0.01",
+                  "weight": 0.022560100030819777
+                },
+                {
+                  "term": "PROTOCOL_MAP=PROTOCOL_MAP_tcp",
+                  "weight": -0.020234921835809317
+                },
+                {
+                  "term": "SRC_TOS <= 0.00",
+                  "weight": 0.011028435178685025
+                },
+                {
+                  "term": "0.06 < FLOW_DURATION_MILLISECONDS <= 0.25",
+                  "weight": 0.00888708683410891
+                },
+                {
+                  "term": "0.05 < TCP_WIN_MIN_OUT <= 0.43",
+                  "weight": 0.007927855289353778
+                },
+                {
+                  "term": "DST_TOS <= 0.00",
+                  "weight": 0.007662728283245526
+                },
+                {
+                  "term": "TCP_FLAGS <= 0.10",
+                  "weight": 0.00706583726894408
+                }
+              ],
+              "top_groups": [
+                {
+                  "group": "TCP_WIN_SCALE_OUT",
+                  "weight": 0.02443990590083855
+                },
+                {
+                  "group": "TCP_WIN_MAX_IN",
+                  "weight": 0.022560100030819777
+                },
+                {
+                  "group": "PROTOCOL_MAP",
+                  "weight": -0.020234921835809317
+                },
+                {
+                  "group": "SRC_TOS",
+                  "weight": 0.011028435178685025
+                },
+                {
+                  "group": "FLOW_DURATION_MILLISECONDS",
+                  "weight": 0.00888708683410891
+                },
+                {
+                  "group": "TCP_WIN_MIN_OUT",
+                  "weight": 0.007927855289353778
+                },
+                {
+                  "group": "DST_TOS",
+                  "weight": 0.007662728283245526
+                },
+                {
+                  "group": "TCP_FLAGS",
+                  "weight": 0.00706583726894408
+                }
+              ]
+            },
+            "target": "binary Attack raw margin",
+            "top_features": [
+              {
+                "feature": "TCP_WIN_MAX_IN",
+                "transformed_value": 6.103608757257462e-05,
+                "weight": 7.603683357413946
+              },
+              {
+                "feature": "TCP_WIN_SCALE_IN",
+                "transformed_value": 0.7142857313156128,
+                "weight": 4.726651467992612
+              },
+              {
+                "feature": "TCP_WIN_SCALE_OUT",
+                "transformed_value": 0.5714285969734192,
+                "weight": 4.656911066301527
+              },
+              {
+                "feature": "TCP_FLAGS",
+                "transformed_value": 0.08906882256269455,
+                "weight": 1.4218541476274562
+              },
+              {
+                "feature": "FLOW_DURATION_MILLISECONDS",
+                "transformed_value": 0.12180934846401215,
+                "weight": 1.3409661372277155
+              },
+              {
+                "feature": "TCP_WIN_MIN_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 0.7820558259509207
+              },
+              {
+                "feature": "SRC_TOS",
+                "transformed_value": 0.0,
+                "weight": 0.7390728267557712
+              },
+              {
+                "feature": "TCP_WIN_MAX_OUT",
+                "transformed_value": 0.4266422390937805,
+                "weight": 0.7069179346766197
+              }
+            ]
+          },
+          "input_row_index": 58571,
+          "stage1_attack_probability": 0.9999900871896772,
+          "stage1_prediction": "Attack",
+          "stage1_threshold": 0.01176172796089592,
+          "true_class": "Port Scanning"
+        }
+      },
+      "manifest_sha256": "a385b80cdb378ce98f27bcf90f0dc3d58b23aa18f9cf63f73ade14895e64c9d0",
+      "model": "lgbm",
+      "seed": 46,
+      "selection_split": "validation",
+      "source_schema": "public-LABEL",
+      "stage1_lime": {
+        "background_rows": 512,
+        "background_train_row_indices": [
+          2317,
+          5384,
+          8894,
+          10948,
+          11555,
+          12395,
+          12482,
+          13489,
+          13556,
+          15166,
+          16057,
+          22254,
+          22995,
+          23276,
+          24508,
+          26883,
+          29630,
+          29893,
+          31949,
+          32623,
+          32815,
+          33640,
+          35451,
+          38098,
+          42008,
+          42290,
+          43503,
+          50611,
+          51543,
+          51931,
+          53843,
+          57473,
+          58335,
+          58799,
+          59461,
+          61482,
+          64678,
+          64758,
+          66600,
+          71611,
+          73198,
+          73367,
+          75760,
+          76025,
+          77641,
+          78394,
+          79994,
+          80465,
+          81801,
+          82264,
+          83130,
+          85556,
+          86811,
+          91523,
+          92286,
+          92639,
+          92642,
+          93574,
+          94094,
+          96653,
+          100073,
+          100468,
+          101396,
+          101616,
+          102258,
+          103389,
+          104733,
+          104885,
+          105638,
+          113946,
+          115092,
+          116405,
+          118214,
+          120433,
+          120946,
+          121396,
+          121805,
+          123833,
+          123837,
+          125280,
+          129095,
+          130884,
+          131747,
+          133265,
+          133768,
+          134303,
+          136363,
+          137897,
+          139068,
+          139179,
+          142365,
+          143253,
+          143426,
+          143729,
+          144100,
+          144615,
+          145566,
+          146810,
+          148686,
+          152093,
+          153385,
+          153507,
+          153577,
+          155018,
+          160093,
+          161002,
+          162400,
+          163731,
+          165481,
+          165490,
+          166023,
+          167042,
+          168515,
+          169507,
+          170680,
+          171098,
+          172906,
+          178537,
+          178674,
+          179697,
+          179720,
+          181195,
+          181206,
+          182253,
+          184617,
+          185924,
+          186036,
+          188062,
+          188413,
+          189563,
+          191639,
+          193665,
+          194014,
+          194342,
+          196586,
+          196938,
+          197532,
+          201407,
+          202447,
+          203845,
+          203999,
+          204856,
+          207531,
+          211427,
+          212152,
+          214002,
+          215341,
+          216413,
+          216670,
+          217908,
+          218491,
+          220636,
+          220800,
+          221463,
+          221761,
+          226992,
+          231298,
+          233547,
+          234397,
+          235634,
+          239233,
+          239927,
+          240721,
+          241675,
+          242727,
+          244072,
+          244715,
+          245852,
+          246466,
+          246711,
+          247959,
+          248291,
+          248846,
+          250665,
+          252418,
+          253699,
+          254065,
+          254503,
+          254540,
+          254721,
+          254964,
+          255169,
+          258541,
+          261765,
+          262559,
+          264455,
+          265331,
+          265798,
+          266723,
+          267049,
+          267058,
+          268086,
+          269181,
+          269358,
+          269813,
+          274613,
+          275701,
+          276374,
+          276426,
+          282861,
+          283020,
+          284801,
+          285885,
+          286801,
+          288202,
+          289218,
+          290572,
+          291295,
+          293676,
+          295606,
+          296610,
+          297026,
+          299036,
+          301907,
+          301909,
+          303311,
+          303877,
+          305734,
+          305909,
+          306721,
+          308243,
+          308545,
+          309316,
+          311045,
+          311314,
+          317130,
+          317442,
+          321650,
+          322188,
+          322896,
+          325464,
+          334613,
+          339030,
+          339785,
+          340111,
+          340672,
+          341280,
+          342199,
+          343618,
+          345190,
+          345196,
+          345998,
+          346566,
+          347893,
+          349500,
+          353063,
+          354133,
+          354697,
+          354856,
+          356341,
+          359276,
+          360538,
+          361396,
+          362343,
+          362766,
+          364540,
+          368607,
+          369058,
+          370378,
+          372318,
+          373971,
+          374133,
+          375020,
+          375172,
+          378647,
+          380054,
+          380658,
+          380880,
+          381587,
+          382691,
+          385290,
+          386603,
+          387355,
+          389047,
+          389414,
+          392156,
+          392834,
+          395772,
+          397563,
+          397751,
+          398146,
+          399317,
+          399755,
+          401053,
+          402503,
+          402556,
+          403117,
+          405217,
+          407995,
+          410781,
+          414155,
+          414876,
+          415151,
+          415184,
+          415468,
+          416273,
+          416730,
+          418194,
+          420786,
+          421658,
+          425065,
+          425321,
+          430207,
+          432747,
+          435624,
+          435978,
+          436173,
+          436261,
+          437780,
+          439077,
+          440315,
+          445239,
+          445521,
+          446333,
+          446767,
+          450202,
+          450338,
+          452473,
+          454251,
+          456976,
+          458554,
+          459798,
+          460709,
+          462753,
+          463710,
+          465959,
+          466979,
+          468973,
+          470790,
+          470921,
+          473471,
+          473585,
+          473904,
+          474868,
+          475263,
+          475723,
+          479094,
+          481965,
+          483824,
+          486018,
+          488819,
+          490023,
+          490220,
+          490736,
+          494073,
+          494439,
+          496499,
+          496788,
+          497460,
+          498099,
+          500559,
+          501809,
+          503764,
+          504331,
+          506384,
+          508326,
+          508651,
+          509369,
+          512219,
+          514776,
+          515329,
+          515355,
+          515842,
+          516056,
+          516686,
+          517258,
+          518036,
+          518499,
+          523307,
+          527021,
+          527174,
+          527637,
+          527942,
+          531059,
+          531443,
+          532798,
+          533549,
+          536780,
+          538880,
+          539972,
+          543326,
+          544576,
+          545516,
+          546653,
+          546840,
+          547306,
+          548682,
+          549971,
+          552312,
+          555592,
+          556105,
+          558768,
+          558854,
+          560438,
+          560962,
+          562225,
+          564392,
+          566440,
+          566733,
+          568470,
+          569916,
+          570524,
+          570719,
+          572201,
+          573660,
+          576607,
+          578022,
+          578876,
+          579205,
+          582950,
+          583387,
+          583463,
+          587135,
+          587891,
+          588271,
+          588500,
+          589220,
+          590032,
+          590334,
+          590381,
+          590520,
+          593585,
+          596585,
+          598262,
+          600252,
+          600428,
+          605248,
+          605573,
+          606463,
+          609785,
+          610886,
+          611865,
+          615635,
+          617297,
+          617901,
+          620848,
+          621882,
+          627849,
+          633636,
+          634441,
+          636029,
+          637440,
+          638123,
+          641828,
+          642590,
+          643280,
+          645396,
+          646254,
+          649246,
+          649532,
+          653104,
+          653467,
+          653585,
+          660603,
+          663732,
+          665451,
+          666176,
+          667864,
+          668537,
+          669222,
+          670411,
+          672504,
+          672842,
+          674527,
+          680261,
+          685304,
+          686944,
+          688053,
+          689514,
+          691555,
+          697685,
+          704337,
+          707051,
+          707808,
+          707874,
+          708909,
+          708972,
+          710020,
+          711163,
+          711313,
+          717826,
+          718293,
+          719064,
+          719632,
+          722271,
+          723525,
+          727331,
+          728173,
+          728540,
+          732636,
+          733157,
+          733934,
+          737709,
+          738195,
+          743189,
+          744861,
+          745219,
+          746141,
+          749465,
+          750271,
+          753173,
+          754197,
+          754803,
+          755054,
+          756299,
+          757868,
+          758190,
+          759038,
+          759331,
+          759986,
+          760699,
+          761080
+        ],
+        "latency_ms": {
+          "count": 39266,
+          "mean": 19.043616828861584,
+          "p50": 16.599401999883412,
+          "p95": 36.742061250379265
+        },
+        "lime_samples_per_alert": 500,
+        "r2": {
+          "count": 39266,
+          "mean": 0.1408737867958785,
+          "p50": 0.1494749145431108,
+          "p95": 0.23437969834933225
+        },
+        "r2_by_true_class": {
+          "Denial of Service": {
+            "count": 35442,
+            "mean": 0.14691285244273297,
+            "p50": 0.15410192604944306,
+            "p95": 0.23640603178862296
+          },
+          "Normal": {
+            "count": 3412,
+            "mean": 0.08178700254735165,
+            "p50": 0.05783858777426881,
+            "p95": 0.20298645501259058
+          },
+          "Port Scanning": {
+            "count": 412,
+            "mean": 0.11069792077684154,
+            "p50": 0.11664573324525807,
+            "p95": 0.1956397920785405
+          }
+        },
+        "target": "P(Attack)"
+      },
+      "stage1_xai": [
+        "Tree-path-dependent TreeSHAP on binary Attack raw margin; LightGBM training cover",
+        "LIME probability surrogate for P(Attack)"
+      ],
+      "test_metrics": {
+        "alerts": 39266,
+        "average_precision": 0.9979169169828985,
+        "f1": 0.9545412190673961,
+        "fn": 3,
+        "fnr": 8.366567197478874e-05,
+        "fp": 3412,
+        "fpr": 0.009886931979530689,
+        "fpr_wilson_95_row_level": [
+          0.00956224278922056,
+          0.010222532310378606
+        ],
+        "n_attack": 35857,
+        "n_normal": 345102,
+        "precision": 0.9131054856618958,
+        "recall": 0.9999163343280252,
+        "roc_auc": 0.9997903770070622,
+        "tn": 341690,
+        "tp": 35854
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.01176172796089592,
+        "val_fnr": 0.00025239777889951576,
+        "val_fpr": 0.00993058149940486
+      },
+      "train_time_s": 17.061250925064087,
+      "training_info": {
+        "best_iteration": 206
+      },
+      "tree_shap_additivity_error_max": 5.595524044110789e-14,
+      "tree_shap_ms_per_alert": 1.094061337671199,
+      "tree_shap_seconds": 42.9594124849973,
+      "unexplained_alerts": 0
+    }
+  ]
+}

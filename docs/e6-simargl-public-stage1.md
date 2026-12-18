@@ -1,5 +1,11 @@
 # E6 Stage 1 trên SIMARGL2021 public-LABEL
 
+> **Kết quả lịch sử trên split E1 đã thay thế.** Phép đo dưới đây dùng split
+> SIMARGL E1 cũ có archive-wide label curation. Không xem đây là E6 trên split
+> grouped-vector hiện hành; kết quả mới đã hoàn tất ở
+> [báo cáo grouped-vector Stage 1](e6-simargl-grouped-vector-stage1.md) với
+> receipt và refit ràng buộc theo E1 manifest.
+
 Phạm vi này mở rộng **chỉ phép đo Stage 1 LIME/TreeSHAP** sang đúng split E1
 đã chọn: archive SIMARGL2021 public v1, nhãn `LABEL`. Không thay nguồn bằng
 SIMARGL2022 `ALERT`, không dùng strict temporal split, không tạo Stage 2.

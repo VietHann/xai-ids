@@ -1,13 +1,13 @@
-# SIMARGL2021 public v1: grouped-vector split sensitivity
+# E1 chính · SIMARGL2021 public v1, grouped-vector
 
 ## Scope
 
-This is a supplemental E1 analysis of the checksum-audited RoEduNet-SIMARGL2021
-public v1 archive using its `LABEL` field. It does not replace the project’s
-primary SIMARGL2021 E1 denominator (35 model/seed runs), the separately reported
-SIMARGL2022 `ALERT` experiment, or the historical P0 protocol. The purpose is to
-measure E1 without using labels across the full archive to remove conflicting
-feature vectors before splitting.
+This is the current primary SIMARGL2021 E1 result: 35 runs (seven models × five
+seeds) on the checksum-audited RoEduNet-SIMARGL2021 public v1 archive using
+`LABEL`. It replaces the earlier 35-run SIMARGL2021 result in the project’s
+105-run primary E1 denominator because the earlier preparation used archive-wide
+labels to remove conflicting feature vectors before splitting. SIMARGL2022
+`ALERT`, strict-forward SIMARGL2021, and the historical E1 result remain separate.
 
 ## Split and preparation
 
@@ -42,8 +42,9 @@ cache/archive checksums, source hashes, and training-only scaler provenance.
 The 35-run matrix uses LightGBM, Random Forest, AdaBoost, KNN, MLP, DNN, and SVM
 with seeds 42–46. A threshold is selected on validation under a 1% maximum FPR
 budget. MLP/DNN use at most 30 epochs with patience 5. All rows are scored once
-using the held-out test partition. This is a supplemental public-label result;
-SIMARGL2022 `ALERT` and the acceptance denominator are unchanged.
+using the held-out test partition. This is the SIMARGL component of primary E1
+105/105 (35 NSL, 35 CICIDS-2017, 35 grouped-vector SIMARGL2021); SIMARGL2022
+`ALERT` remains separate.
 
 ### Test results
 

@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Framework"))
 from e6_explanation_audit import compact_rows, dataset_groups, expand_rows
 from e6_stage1_real_neighbors import (SIMARGL_ARTIFACTS, SIMARGL_E1_CODE, SIMARGL_SEEDS,
                                      SIMARGL_DATASET, compare_e1_value, feature_group_names,
+                                     lime_categorical_names,
                                      stage1_source_fingerprints, verify_simargl_inputs)
 from e6_stage1_simargl_refit import (prepare_output, preserve_incomplete_seed,
                                     seed_receipt_matches)
@@ -40,12 +41,27 @@ def test_simargl_protocol_one_hot_is_one_semantic_categorical_group():
     frame.iloc[3, 14] = 1
     groups = dataset_groups("simargl2021-public-LABEL", simargl_meta(columns), frame)
     assert groups == [(j,) for j in range(11)] + [(11, 12, 13, 14)]
+    assert lime_categorical_names("simargl2021-public-LABEL", columns, groups, [11]) == {
+        11: ["all-zero", "gre", "icmp", "tcp", "udp"]}
     assert feature_group_names("simargl2021-public-LABEL", columns, groups)[-1] == "PROTOCOL_MAP"
     compact = compact_rows(frame.to_numpy(), groups)
     np.testing.assert_array_equal(compact[:, -1], [0, 1, 2, 4])
     np.testing.assert_array_equal(expand_rows(compact, groups), frame.to_numpy())
     with pytest.raises(ValueError, match="one-hot"):
         compact_rows(np.array([[0.] * 11 + [1, 1, 0, 0]]), groups)
+
+    five_level_columns = [f"numeric_{i}" for i in range(11)] + [
+        "PROTOCOL_MAP_gre", "PROTOCOL_MAP_icmp", "PROTOCOL_MAP_ipv6-icmp",
+        "PROTOCOL_MAP_tcp", "PROTOCOL_MAP_udp"]
+    five_level = pd.DataFrame(np.zeros((6, 16)), columns=five_level_columns)
+    five_level.iloc[1, 13] = 1
+    five_groups = dataset_groups("simargl2021-public-LABEL", simargl_meta(five_level_columns), five_level)
+    assert five_groups == [(j,) for j in range(11)] + [(11, 12, 13, 14, 15)]
+    assert lime_categorical_names("simargl2021-public-LABEL", five_level_columns, five_groups, [11]) == {
+        11: ["all-zero", "gre", "icmp", "ipv6-icmp", "tcp", "udp"]}
+    five_compact = compact_rows(five_level.to_numpy(), five_groups)
+    np.testing.assert_array_equal(five_compact[:, -1], [0, 3, 0, 0, 0, 0])
+    np.testing.assert_array_equal(expand_rows(five_compact, five_groups), five_level.to_numpy())
 
 
 def write_json(path, value):
@@ -98,8 +114,19 @@ def test_simargl_input_receipts_bind_exact_e1_split_and_current_training_code(tm
     meta = {
         **simargl_meta([f"f{i}" for i in range(15)]),
         "seed": 42, "split_seed": 42,
-        "split_policy": "stratified-unique-vector-after-conflict-exclusion",
-        "n_train": 758546, "n_val": 126425, "n_test": 379274,
+        "split_policy": "grouped-vector-random-keep-label-conflicts",
+        "n_train": 761896, "n_val": 126985, "n_test": 380959,
+        "grouped_split_audit": {
+            "split_policy": "grouped-vector-random-keep-label-conflicts",
+            "conflicting_label_vector_groups_retained": 2773,
+            "unique_vector_label_pairs": 1269840,
+            "pairwise_feature_vector_overlap": {"train_val": 0, "train_test": 0, "val_test": 0},
+            "split": {
+                "train": {"pair_rows": 761896, "unique_pairs_by_label": {"Normal": 690000, "DoS": 71000, "Port Scanning": 896}, "conflicting_label_vector_groups": 1661},
+                "val": {"pair_rows": 126985, "unique_pairs_by_label": {"Normal": 115099, "DoS": 11766, "Port Scanning": 120}, "conflicting_label_vector_groups": 277},
+                "test": {"pair_rows": 380959, "unique_pairs_by_label": {"Normal": 345102, "DoS": 35442, "Port Scanning": 415}, "conflicting_label_vector_groups": 835},
+            },
+        },
     }
     write_json(prepared / "meta.json", meta)
     hashes = {name: file_sha256(prepared / name) for name in SIMARGL_ARTIFACTS}
@@ -117,9 +144,9 @@ def test_simargl_input_receipts_bind_exact_e1_split_and_current_training_code(tm
     run_dir = e1_results / "simargl2021" / "lgbm"
     run_dir.mkdir(parents=True)
     splits = {
-        "train": {"original_rows": 758546, "evaluated_rows": 758546, "sample_seed": 42, "limit": None},
-        "validation": {"original_rows": 126425, "evaluated_rows": 126425, "sample_seed": 42, "limit": None},
-        "test": {"original_rows": 379274, "evaluated_rows": 379274, "sample_seed": 42, "limit": None},
+        "train": {"original_rows": 761896, "evaluated_rows": 761896, "sample_seed": 42, "limit": None},
+        "validation": {"original_rows": 126985, "evaluated_rows": 126985, "sample_seed": 42, "limit": None},
+        "test": {"original_rows": 380959, "evaluated_rows": 380959, "sample_seed": 42, "limit": None},
     }
     for seed in SIMARGL_SEEDS:
         write_json(run_dir / f"seed{seed}.json", {
@@ -143,6 +170,13 @@ def test_simargl_input_receipts_bind_exact_e1_split_and_current_training_code(tm
     e1_manifest["code_sha256"]["All_models.py"] = file_sha256(old_all_models)
     write_json(e1_results / "manifest.json", e1_manifest)
     verify_simargl_inputs(prepared, e1_results, SIMARGL_SEEDS)
+
+    meta["grouped_split_audit"]["pairwise_feature_vector_overlap"]["train_test"] = 1
+    write_json(prepared / "meta.json", meta)
+    with pytest.raises(ValueError, match="grouped-vector"):
+        verify_simargl_inputs(prepared, e1_results, SIMARGL_SEEDS)
+    meta["grouped_split_audit"]["pairwise_feature_vector_overlap"]["train_test"] = 0
+    write_json(prepared / "meta.json", meta)
 
     (prepared / "X_test.pkl").write_bytes(b"changed")
     with pytest.raises(ValueError, match="match the E1 manifest"):

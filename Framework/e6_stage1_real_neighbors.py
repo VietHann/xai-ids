@@ -56,6 +56,20 @@ def feature_group_names(dataset, columns, groups):
     return [f"group_{i}" for i in range(len(groups))]
 
 
+def lime_categorical_names(dataset, columns, groups, categorical_groups):
+    """Return category labels in the same order used by compact_rows codes."""
+    if dataset != SIMARGL_DATASET or not categorical_groups:
+        return None
+    if len(categorical_groups) != 1:
+        raise ValueError("SIMARGL E6 expects one semantic PROTOCOL_MAP category")
+    group_index = categorical_groups[0]
+    levels = groups[group_index]
+    if len(levels) < 2 or not all(columns[index].startswith("PROTOCOL_MAP_") for index in levels):
+        raise ValueError("SIMARGL E6 protocol category levels do not match the encoded schema")
+    labels = [columns[index].removeprefix("PROTOCOL_MAP_") for index in levels]
+    return {group_index: ["all-zero", *labels]}
+
+
 def compare_e1_value(actual, expected, name):
     if actual is None or expected is None:
         if actual is expected:
@@ -69,19 +83,39 @@ def compare_e1_value(actual, expected, name):
 
 
 def verify_simargl_inputs(prepared_dir, e1_results, seeds):
-    """Fail closed unless this is the exact public-LABEL E1 split and code receipt."""
+    """Fail closed unless this is the audited grouped-vector public-LABEL E1 split."""
     meta_path = prepared_dir / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     identity = meta.get("source_identity", {})
     names, normal = load_dataset_meta(prepared_dir)
+    split_audit = meta.get("grouped_split_audit", {})
+    split_sizes = {
+        "train": meta.get("n_train"), "validation": meta.get("n_val"), "test": meta.get("n_test")}
+    audited_splits = split_audit.get("split", {})
+    audit_valid = (
+        split_audit.get("split_policy") == "grouped-vector-random-keep-label-conflicts"
+        and split_audit.get("conflicting_label_vector_groups_retained") == 2773
+        and split_audit.get("unique_vector_label_pairs") == 1_269_840
+        and split_audit.get("pairwise_feature_vector_overlap") == {
+            "train_val": 0, "train_test": 0, "val_test": 0}
+        and all(
+            audit_name in audited_splits
+            and audited_splits[audit_name].get("pair_rows") == split_sizes[split_name]
+            and isinstance(audited_splits[audit_name].get("unique_pairs_by_label"), dict)
+            and sum(audited_splits[audit_name]["unique_pairs_by_label"].values()) == split_sizes[split_name]
+            and isinstance(audited_splits[audit_name].get("conflicting_label_vector_groups"), int)
+            for split_name, audit_name in (("train", "train"), ("validation", "val"), ("test", "test"))
+        )
+        and sum(audited_splits[name]["conflicting_label_vector_groups"]
+                for name in ("train", "val", "test")) == 2773
+    )
     if (meta.get("dataset") != "RoEduNet-SIMARGL2021" or meta.get("source_schema") != "public-LABEL"
             or identity.get("source") != SIMARGL_SOURCE or identity.get("source_schema") != "public-LABEL"
-            or meta.get("split_policy") != "stratified-unique-vector-after-conflict-exclusion"
+            or meta.get("split_policy") != "grouped-vector-random-keep-label-conflicts" or not audit_valid
             or meta.get("split_seed") != 42 or meta.get("seed") != 42
             or meta.get("oversample") != "none" or names != ["Normal", "Denial of Service", "Port Scanning"]
-            or normal != 0 or meta.get("n_train") != 758546 or meta.get("n_val") != 126425
-            or meta.get("n_test") != 379274):
-        raise ValueError("SIMARGL E6 requires the exact approved public-LABEL E1 split")
+            or normal != 0 or split_sizes != {"train": 761896, "validation": 126985, "test": 380959}):
+        raise ValueError("SIMARGL E6 requires the audited grouped-vector public-LABEL E1 split")
     hashes = {name: file_sha256(prepared_dir / name) for name in SIMARGL_ARTIFACTS}
     e1_manifest_path = e1_results / "manifest.json"
     e1_manifest = json.loads(e1_manifest_path.read_text(encoding="utf-8"))
@@ -113,15 +147,17 @@ def verify_simargl_inputs(prepared_dir, e1_results, seeds):
     for seed in seeds:
         path = e1_results / "simargl2021" / "lgbm" / f"seed{seed}.json"
         receipt = json.loads(path.read_text(encoding="utf-8"))
+        expected_splits = {
+            split: {"original_rows": rows, "evaluated_rows": rows, "sample_seed": 42, "limit": None}
+            for split, rows in (("train", split_sizes["train"]),
+                                ("validation", split_sizes["validation"]),
+                                ("test", split_sizes["test"]))
+        }
         if (receipt.get("dataset") != "RoEduNet-SIMARGL2021" or receipt.get("model") != "lgbm"
                 or receipt.get("seed") != seed or receipt.get("selection_split") != "validation"
                 or receipt.get("data_sha256") != hashes or receipt.get("max_epochs") != 30
                 or receipt.get("patience") != 5 or receipt.get("threshold", {}).get("max_fpr") != 0.01
-                or receipt.get("splits") != {
-                    "train": {"original_rows": 758546, "evaluated_rows": 758546, "sample_seed": 42, "limit": None},
-                    "validation": {"original_rows": 126425, "evaluated_rows": 126425, "sample_seed": 42, "limit": None},
-                    "test": {"original_rows": 379274, "evaluated_rows": 379274, "sample_seed": 42, "limit": None},
-                }):
+                or receipt.get("splits") != expected_splits):
             raise ValueError(f"SIMARGL E1 receipt does not bind the locked split/protocol: {path}")
         receipts[seed] = receipt
         receipt_hashes[str(seed)] = file_sha256(path)
@@ -405,9 +441,7 @@ def audit(a):
             for i in range(len(anchor_ids))]
 
         variant = "grouped" if cat else "standard"
-        categorical_names = None
-        if a.dataset == SIMARGL_DATASET and cat:
-            categorical_names = {cat[0]: ["all-zero", "gre", "icmp", "tcp", "udp"]}
+        categorical_names = lime_categorical_names(a.dataset, cols, groups, cat)
         explainers = {ls: LimeTabularExplainer(
             compact_background, feature_names=group_names if cat else cols,
             categorical_features=cat or None, categorical_names=categorical_names,
@@ -487,7 +521,7 @@ def audit(a):
         "dataset": a.dataset, "schema_version": 2,
         "scope": "Stage 1 LIME on routed test alerts; fidelity evaluated on genuine validation vectors",
         "test_scope": ("official KDDTest+" if a.dataset == "nsl-kdd" else
-                       "SIMARGL2021 public-LABEL unique-vector stratified random split after full-archive label-conflict curation; not capture holdout"
+                       "SIMARGL2021 public-LABEL grouped-vector random split; conflict-label groups retained within partition; not capture/session holdout"
                        if a.dataset == SIMARGL_DATASET else "CICIDS2017 randomized row split, not day holdout"),
         "reference_gate_seed": 42, "reference_gate_threshold": threshold,
         "reference_gate_provenance": gate_provenance,
@@ -518,7 +552,7 @@ def audit(a):
             "Validation participated in model selection; neighbor results are descriptive, not untouched-holdout evidence.",
             "LIME fits on synthetic perturbations; fidelity is scored on genuine validation vectors.",
             "No causal interpretation, SOC review, or operational SLA is established.",
-        ] + (["SIMARGL public-LABEL inherited pre-split full-archive label-conflict curation; this random unique-vector split is not an independent capture."]
+        ] + (["SIMARGL public-LABEL grouped-vector split with conflict groups retained within partition; this is not an independent capture."]
              if a.dataset == SIMARGL_DATASET else []),
     }
 

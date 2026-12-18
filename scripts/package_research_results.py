@@ -72,6 +72,7 @@ REPORT_FILES = (
     "results/test-suite-20261217-iot23-audit.md",
     "results/test-suite-20261217-run-study-orchestration.md",
     "source-snapshots/e6_stage1_simargl_refit-c507af8.py",
+    "source-snapshots/e6_stage1_real_neighbors-grouped-e5-f5b1a36b.py",
     "results/cicids-flowlint-audit-20261217.json",
     "results/cicids-flowlint-labels-v4-20261217.txt",
     "results/cicids-flowlint-sensitivity-20261217.csv",
@@ -115,6 +116,7 @@ REPORT_FILES = (
     "results/test-suite-20261217-cyberflow.md",
     "results/test-suite-20261218-post-strict-forward.md",
     "results/test-suite-20261218-final-delivery.md",
+    "results/test-suite-20261218-grouped-e5e6.md",
     "results/run-study-plan-20261218.md",
     "results/test-suite-20261218-grouped-p0.md",
     "results/p0-simargl2021-grouped-v1/summary.csv",
@@ -141,6 +143,24 @@ STRICT_SIMARGL_RUN_FILES = tuple(
 )
 REPORT_FILES += (
     "simargl-public-grouped-vector.md",
+    "e5-simargl-public-grouped-vector.md",
+    "e6-simargl-grouped-vector-stage1.md",
+    "e5-stage1-lime-full-census.md",
+    "results/e1-simargl2021-grouped-vector/runs.csv",
+    "results/e5-stage1-lime/simargl2021-grouped-vector/summary.json",
+    "results/e5-stage1-lime/simargl2021-grouped-vector/manifest.json",
+    "results/e5-stage1-lime/simargl2021-grouped-vector/seed-receipts.json",
+    "results/e5-stage1-lime/simargl2021-grouped-vector/artifact-receipt.json",
+    "results/e5-stage1-lime/lime-r2-latency.png",
+    "results/e5-stage1-lime/lime-r2-latency.svg",
+    "results/e6-stage1-simargl-grouped-vector/result.json",
+    "results/e6-stage1-simargl-grouped-vector/refit-manifest.json",
+    "results/e6-stage1-simargl-grouped-vector/seed42-refit-receipt.json",
+    "results/e6-stage1-simargl-grouped-vector/seed43-refit-receipt.json",
+    "results/e6-stage1-simargl-grouped-vector/seed44-refit-receipt.json",
+    "results/e6-stage1-simargl-grouped-vector/seed45-refit-receipt.json",
+    "results/e6-stage1-simargl-grouped-vector/seed46-refit-receipt.json",
+    "results/e6-stage1-simargl-grouped-vector/artifact-receipt.json",
     "results/test-suite-20261217-grouped-vector.md",
     "results/test-suite-20261217-genis.md",
     "results/test-suite-20261217-genis-xai-packetization.md",
@@ -190,6 +210,14 @@ SOURCE_FILES = (
     "tests/test_run_study_plan.py",
     "scripts/audit_ciciomt2024_pcap_test.py",
     "tests/test_audit_ciciomt2024_pcap_test.py",
+    "Framework/e6_explanation_audit.py",
+    "Framework/e6_stage1_real_neighbors.py",
+    "Framework/report_research.py",
+    "scripts/package_e5_simargl_grouped.py",
+    "scripts/package_e6_simargl_grouped.py",
+    "tests/test_e6_stage1_simargl_public.py",
+    "tests/test_report_research.py",
+    "tests/test_research_package.py",
     "RoEduNet-SIMARGL2021/public_forward_e1_prepare.py",
     "RoEduNet-SIMARGL2021/public_archive_audit.py",
     "RoEduNet-SIMARGL2021/public_forward_stage1.py",
@@ -204,7 +232,7 @@ SOURCE_FILES = (
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)
-DEFAULT_AGGREGATE_DIR = Path(".local/runs/published-audit-final-20261217-repro-full")
+DEFAULT_AGGREGATE_DIR = Path(".local/runs/published-e6-simargl-grouped-20261218-v6")
 
 
 def sha256(data: bytes) -> str:
@@ -259,7 +287,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-final-delivery.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-grouped-e5e6.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
@@ -294,7 +322,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "adds 30 runs across six models and five seeds; LightGBM detected 9/39 novel test attacks while "
         "the other five models detected none. KNN strict scoring was stopped before completion and is excluded. "
         "Both SIMARGL sensitivities preserve conflicting-label vectors and do not replace the primary 105-run denominator.\n\n"
-        "P0 correction: 70 previously verified NSL/CICIDS runs are retained; SIMARGL2021 P0 was rerun on a grouped-vector split that retains 2,773 conflicting-label vector groups and keeps feature hashes within one partition. All 35 runs were receipt-verified locally after Colab T4 execution. Test macro-F1 is highest for KNN (0.9016), but Port Scanning recall is 0.6289; DNN reaches 0.9586 Port Scanning recall. This random-vector split is not capture/session holdout. The previous curated SIMARGL P0 rows are superseded. See report/results/p0-simargl2021-grouped-v1/.\n\n"
+        "P0 correction: 70 previously verified NSL/CICIDS runs are retained; SIMARGL2021 P0 was rerun on a grouped-vector split that retains 2,773 conflicting-label vector groups and keeps feature hashes within one partition. All 35 runs were receipt-verified locally after Colab T4 execution. Test macro-F1 is highest for KNN (0.9016), but Port Scanning recall is 0.6289; DNN reaches 0.9586 Port Scanning recall. This random-vector split is not capture/session holdout. The previous curated SIMARGL P0 rows are superseded. See report/results/p0-simargl2021-grouped-v1/.\n\nE5 Stage 1 on the grouped-vector SIMARGL split explained 196,207/196,207 routed alert instances across five seeds; mean LIME R² was 0.1854 and TreeSHAP maximum additivity error was 1.21e-13. E6 Stage 1 evaluated 90 anchors across five model seeds; LIME MAE on real validation neighbors was 0.640 versus 0.075 for the constant baseline, a negative fidelity result. The E6 result JSON has a stale test_scope text field; the report records this metadata issue and the hash-bound inputs/refit receipts match grouped-vector E1. See e5-simargl-public-grouped-vector.md and e6-simargl-grouped-vector-stage1.md.\n\n"
         "Giới hạn: test phần mềm không phải metric nghiên cứu. Các kết quả dùng "
         "split đã nghiên cứu, không thay capture độc lập. SIMARGL2021 public v1 "
         "LABEL là mẫu số chính; SIMARGL2022 ALERT báo riêng. Chưa có reviewer "

@@ -79,12 +79,18 @@ def test_xai_report_exports_verified_e5_and_e6_tables(tmp_path):
 
 
 def test_stage1_lime_receipts_reconcile_and_export_all_three_sources(tmp_path):
+    import json
+
     summary, seeds, classes = report_research.e5_stage1_lime_tables(ROOT, tmp_path)
     assert len(read_csv(tmp_path / "e5-stage1-lime-summary.csv")) == 3
     assert len(read_csv(tmp_path / "e5-stage1-lime-per-seed.csv")) == 15
     assert len(read_csv(tmp_path / "e5-stage1-lime-by-class-per-seed.csv")) == 75
     assert len(read_csv(tmp_path / "e5-stage1-lime-by-class.csv")) == len(classes) == 15
-    assert summary.alerts_total.sum() == 376_936
+    expected_alerts = 0
+    for directory in ("nsl-kdd", "cicids-2017", "simargl2021-grouped-vector"):
+        receipt = json.loads((ROOT / "e5-stage1-lime" / directory / "seed-receipts.json").read_text())
+        expected_alerts += sum(row["alerts"] for row in receipt["seeds"])
+    assert summary.alerts_total.sum() == expected_alerts
     assert set(seeds.seed) == {42, 43, 44, 45, 46}
     assert seeds.selection_split.eq("validation").all()
     assert seeds.max_validation_fpr.eq(0.01).all()
@@ -94,7 +100,9 @@ def test_stage1_lime_receipts_reconcile_and_export_all_three_sources(tmp_path):
     }
     assert summary.set_index("dataset").loc["nsl-kdd", "r2_mean_across_seeds"] == pytest.approx(0.2589689335)
     assert summary.set_index("dataset").loc["cicids-2017", "r2_mean_across_seeds"] == pytest.approx(0.1188064093)
-    assert summary.set_index("dataset").loc["simargl2021-public-LABEL", "r2_mean_across_seeds"] == pytest.approx(0.1837399844)
+    grouped_e5 = json.loads((ROOT / "e5-stage1-lime" / "simargl2021-grouped-vector" / "summary.json").read_text())
+    assert summary.set_index("dataset").loc["simargl2021-public-LABEL", "r2_mean_across_seeds"] == pytest.approx(
+        grouped_e5["stage1_lime"]["r2_mean_by_seed"]["mean"])
     assert classes.query("dataset == 'cicids-2017' and true_class == 'Infiltration'").test_support.unique().tolist() == [11]
     infiltration = classes.query("dataset == 'cicids-2017' and true_class == 'Infiltration'").iloc[0]
     assert infiltration.seed_count == 5
@@ -114,7 +122,7 @@ def test_stage1_lime_manifest_mismatch_fails_closed(tmp_path):
     source = ROOT / "e5-stage1-lime"
     copied = tmp_path / "e5-stage1-lime"
     shutil.copytree(source, copied)
-    summary_path = copied / "simargl2021" / "summary.json"
+    summary_path = copied / "simargl2021-grouped-vector" / "summary.json"
     summary = json.loads(summary_path.read_text())
     summary["manifest_sha256"] = "0" * 64
     summary_path.write_text(json.dumps(summary))

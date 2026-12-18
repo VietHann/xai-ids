@@ -1,0 +1,60 @@
+{
+  "dataset": "RoEduNet-SIMARGL2021",
+  "e1_manifest_sha256": "11dc427dde3d32dcb334f34bc9d7d746d28e0da8cafa9358c998f80b731824a1",
+  "manifest_sha256": "a385b80cdb378ce98f27bcf90f0dc3d58b23aa18f9cf63f73ade14895e64c9d0",
+  "prepared_input_sha256": {
+    "X_test.pkl": "8d6f8e1921a540a8d112c85d74cd460db98f7dbc38204f01c987ad968091a984",
+    "X_train.pkl": "e28c1de30bbf0d2efc772a9feb8c9335ec627ca6aa69b7c7dc7c13ea80d8abc5",
+    "X_val.pkl": "d78299f2b8074b237fd6fba920e178dc9f10a66a29911d8b1c69df9b607f354b",
+    "Y_test.pkl": "06a4b6fbc3b389791c3eda86afcd7ebc2a2818f22654bb8aa872f3d73efe2ee0",
+    "Y_train.pkl": "85eb1d0cc45a2eb66ec7254a129434a8606ef04d2b138397e213456739f0a37a",
+    "Y_val.pkl": "0faf1ae52892ded96d9005e0a24e67acae5c38bf3e7f5e19a8761cb410a42e3f",
+    "meta.json": "4205a75be8b23dd4d685c5c92b40e0cf4d0d25df8d8313716acb14d71c370d05"
+  },
+  "protocol": "e5-simargl2021-grouped-vector-v1",
+  "published_sha256": {
+    "manifest.json": "6435d4f7230ec17594ad59da0bf838ff231b9b22c363dc3e5bb0eeff513728e5",
+    "seed-receipts.json": "eedb3fb75ebc3698fe1c0ed3c9b8be5743ff90e4382eeeccedd4d15d94b55bc4",
+    "summary.json": "f7bc5ae1001994c05e47e4e70f5fe04745fb9a5258189bcad5cabef48d10638b"
+  },
+  "seed_count": 5,
+  "source_code_sha256": {
+    "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+    "e1_stage1_bench.py": "926e9a72732c5a4e470e2bf897444a5b0c60b562228c1f1d7dbe8950b0c46dfc",
+    "e5_explain_alerts.py": "b0eeaa5055d4b0957cb09fbb61453a7e73fe53fb894d61c966716404f901ac00",
+    "e5_simargl_public.py": "4660f93cc6ccd40223ff8b95250fabd18f56fb21bf8f4a850e0a4d8ccac9066d",
+    "e5_stage1_lime.py": "efc7cbc54e032805e039c2329f09b82dcc3ccc5356252cba15bda6e3aa9ed953",
+    "e6_explanation_audit.py": "4546555fa916c82292082bf4b2f56f644db0ad27763f73545ac0731ef822ca58",
+    "e6_stage1_real_neighbors.py": "53c18a555f7509f3b99d15a623fdf58d0b4a8a7e4e62493edd460d54e3047a9b",
+    "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+  },
+  "source_runs": {
+    "42": {
+      "alerts": 39224,
+      "alerts_sha256": "3c1c4d323977b62d3a02cbac2136f33e190207fd5385b14d84e76d2c446af0b0",
+      "summary_sha256": "4322e521e494d75aea530b0caf7115b8bef772d40f21d1406e93a26e57752942"
+    },
+    "43": {
+      "alerts": 39254,
+      "alerts_sha256": "e831aa746d8b4052de0d891e4f794424bbc81b83239797cf11bd2c20346ac09a",
+      "summary_sha256": "66cdb7bf27bb4f5c1f8ed6a9099fe8dc61ab09eb3c24a6816f871fc425dd5779"
+    },
+    "44": {
+      "alerts": 39151,
+      "alerts_sha256": "1b51add63cf4bc233d96cdfa81457b85e46a2411ca407f6a60d59dd99075b49f",
+      "summary_sha256": "d53b2918bc4c5fcc56633e1aa1bda1ff3ec62e90a2130dd3a652f414b1f8a90d"
+    },
+    "45": {
+      "alerts": 39312,
+      "alerts_sha256": "edd8fc505a9c8e2681d64b65f01a120907b7396e1b2396a43af177557380e9da",
+      "summary_sha256": "553ea483a96ba3619935c5d99fb94ae51d9d7b768830fb92652d233344edf3e6"
+    },
+    "46": {
+      "alerts": 39266,
+      "alerts_sha256": "b794b5f7d5a6b5ee15fed5c3b9d75e879aacd7651ca9f4ee66cfdabe24f3fe6a",
+      "summary_sha256": "9a3dfc7d72c0fcbc8700b5120c909bc76d47acf8657d5df16bd7977c94da8804"
+    }
+  },
+  "source_schema": "public-LABEL",
+  "status": "verified"
+}

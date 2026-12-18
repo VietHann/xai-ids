@@ -1,5 +1,12 @@
 # E5 · TreeSHAP toàn bộ cảnh báo SIMARGL public-LABEL
 
+> **Kết quả lịch sử trên split E1 đã thay thế.** Census dưới đây khớp split
+> SIMARGL E1 cũ có archive-wide label curation; không dùng làm E5 chính sau khi
+> E1 chuyển sang [grouped-vector protocol](simargl-public-grouped-vector.md).
+> Census grouped-vector hiện hành đã hoàn tất và được công bố riêng tại
+> [báo cáo E5 grouped-vector](e5-simargl-public-grouped-vector.md) cùng
+> [receipts](results/e5-stage1-lime/simargl2021-grouped-vector/).
+
 **Đã chạy đủ 5 seed (42–46) ngày 14/12/2026.** Mỗi seed huấn luyện lại LightGBM Stage 1, chọn ngưỡng chỉ trên validation, so receipt với E1 đã lưu, rồi tính TreeSHAP cho mọi vector test được gate đưa vào Attack. Dữ liệu là archive public SIMARGL2021 v1 `LABEL`, cùng split E1; đây không phải sensor `ALERT` hoặc test độc lập mới. E5 này chỉ bao phủ XAI Stage 1 theo phạm vi SIMARGL đã chốt.
 
 ## Kết quả
@@ -32,4 +39,4 @@ XAI_DATA_DIR=/path/to/audited-data XAI_IMAGE=xai-ids:benchmark scripts/local.sh 
 
 Kết quả là phép census giải thích trên các alert thuộc cùng split đã dùng để báo E1, nên không được xem là xác nhận độc lập. Trước split, curation đã xem nhãn toàn archive và loại 6.185.346 dòng thuộc nhóm hash mâu thuẫn; mỗi vector nhất quán còn lại chỉ có trọng số một lần, không theo tần suất dòng. Các giới hạn và support đầy đủ ở [báo cáo E1](simargl-public-e1-full.md) và [audit curation](results/e1-simargl2021-public/conflict-curation-audit.json). SIMARGL2022 sensor được báo tách riêng; không chuyển các kết quả này sang schema `ALERT`.
 
-Receipt TreeSHAP ở trên vẫn ghi riêng phép census ban đầu. Stage 1 LIME full-alert sau đó đã hoàn tất trên cùng manifest và split: SIMARGL trung bình **38.190,6/38.190,6 alert mỗi seed**, 190.953 alert qua năm seed; LIME R² p50 trung bình seed **0,2177 ± 0,1222**, mean LIME latency **19,24 ± 1,48 ms/alert**. Số liệu, receipt và giới hạn được tóm tắt trong [báo cáo Stage 1 LIME](e5-stage1-lime-full-census.md). E6 Stage 1 LIME 90 anchor (30 mỗi lớp) vẫn là một thí nghiệm khác. NSL/CICIDS Stage 1 LIME cũng đã hoàn tất; các kết quả ba nguồn được báo riêng theo split và manifest. Attribution mô tả hành vi của model, không phải giải thích nhân quả. Dù census LIME đã đủ coverage alert qua gate, chưa có perturbation flow-valid hay đánh giá analyst SOC.
+Các số TreeSHAP và LIME trang này đều là kết quả lịch sử trên split đã curation. Chúng được thay bằng grouped-vector E5: **196.207/196.207 alert instances**, LIME R² mean 0,1854 ± 0,0942 và latency 20,17 ± 0,73 ms/alert. Xem [báo cáo grouped-vector](e5-simargl-public-grouped-vector.md) và [receipt](results/e5-stage1-lime/simargl2021-grouped-vector/). E6 Stage 1 LIME 90 anchor (30 mỗi lớp) vẫn là một thí nghiệm khác. NSL/CICIDS Stage 1 LIME cũng đã hoàn tất; các kết quả ba nguồn được báo riêng theo split và manifest. Attribution mô tả hành vi của model, không phải giải thích nhân quả. Dù census LIME đã đủ coverage alert qua gate, chưa có perturbation flow-valid hay đánh giá analyst SOC.
