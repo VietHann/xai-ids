@@ -196,6 +196,8 @@ STRICT_SIMARGL_RUN_FILES = tuple(
 REPORT_FILES += (
     "simargl-public-grouped-vector.md",
     "simargl-public-scenario-holdout.md",
+    "simargl-public-part2-holdout.md",
+    "results/e1-simargl2021-part2-holdout-20261218.json",
     "results/e1-simargl2021-scenario-holdout/manifest.json",
     "results/e1-simargl2021-scenario-holdout/result.json",
     "results/e1-simargl2021-scenario-holdout/verification-receipt.json",
@@ -298,6 +300,8 @@ SOURCE_FILES = (
     "RoEduNet-SIMARGL2021/public_forward_e1_prepare.py",
     "RoEduNet-SIMARGL2021/public_archive_audit.py",
     "RoEduNet-SIMARGL2021/public_forward_stage1.py",
+    "RoEduNet-SIMARGL2021/public_part2_holdout.py",
+    "tests/test_simargl_part2_holdout.py",
     "RoEduNet-SIMARGL2021/public_scenario_holdout.py",
     "Framework/e1_matrix.py",
     "Framework/e1_stage1_bench.py",
@@ -408,7 +412,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "source/ includes the E1–E6 study orchestrator and its receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
-        "supplemental results. Strict-forward adds 30 seeded runs across six models plus one deterministic exact "
+        "supplemental results. The part-2 SIMARGL2021 file/date holdout trained on part 1 and tested 118,718 new DoS plus 576,076 Normal feature/label pairs. Across five repeated model seeds, source-row-weighted FNR was 46.6280% and distinct-pair FNR was 23.8700%; this is not five independent holdouts and the CSV has no validated session ID/raw PCAP provenance. See report/simargl-public-part2-holdout.md and its hash-bound receipt. Strict-forward adds 30 seeded runs across six models plus one deterministic exact "
         "scikit-learn KNN result; LightGBM detected 9/39 novel test attacks, while KNN and the other five models "
         "detected none. A separate five-seed R-U-Dead-Yet-to-Slowloris scenario holdout detected 19,785 novel Slowloris vectors with zero misses; its row-weighted test FPR was 1.27–1.43%. This is within the same archive, validation has no DoS, and it is not a capture/session holdout. KNN is one run because its estimator has no random state. The grouped-vector split keeps conflicting-label vectors together but is "
         "random by vector, not an independent capture/session holdout.\n\n"

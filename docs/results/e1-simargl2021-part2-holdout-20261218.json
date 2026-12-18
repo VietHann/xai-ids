@@ -1,0 +1,589 @@
+{
+  "evidence_note": "Five model seeds evaluate the same locked test population; seed SD is repeatability across fits, not a confidence interval or five independent holdouts.",
+  "manifest": {
+    "archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40",
+    "audit_sha256": "f599ebf841e8ecab2c20959578f84fadb573243b644a4cf62740ba6879dabf7b",
+    "cache_file_sha256": {
+      "dataset-part1.csv": "e79a15bc66703928dff7ef33bd778fda9250eaf14d27c2a4e6a4fef75560025e",
+      "dataset-part2.csv": "89b1e5c743e681f1062a1bcf152c7a3b397a1fa48bec39a09dc24aa8a81d9a05"
+    },
+    "cache_manifest_sha256": "4978376867e438a4f7fc065d64c8dd08c076c645cb51beb19edeced6dfd70d18",
+    "code_sha256": {
+      "Framework/All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+      "Framework/experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+      "Framework/threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c",
+      "RoEduNet-SIMARGL2021/public_archive_audit.py": "d1b5a44bbdc1eba60f05b5fe84cde809cc3b3cf39963080b0ab95111a6ba81ef",
+      "RoEduNet-SIMARGL2021/public_forward_stage1.py": "52a22e6e9b49841072a2041bebcd65cb74e9087b85684850a6226338f52b39db",
+      "RoEduNet-SIMARGL2021/public_part2_holdout.py": "ec129bc37d6a1913e5ac082c8441c3271e5f4af9fea9d4fbf39b4ea8e8bb2406"
+    },
+    "dataset": "RoEduNet-SIMARGL2021 public v1 LABEL",
+    "feature_hash": "audited top 12 raw input columns before scaling/one-hot; labels are excluded",
+    "feature_names": [
+      "PROTOCOL_MAP",
+      "FLOW_DURATION_MILLISECONDS",
+      "TCP_FLAGS",
+      "TCP_WIN_MAX_IN",
+      "TCP_WIN_MAX_OUT",
+      "TCP_WIN_MIN_IN",
+      "TCP_WIN_MIN_OUT",
+      "TCP_WIN_MSS_IN",
+      "TCP_WIN_SCALE_IN",
+      "TCP_WIN_SCALE_OUT",
+      "SRC_TOS",
+      "DST_TOS"
+    ],
+    "model": "LightGBM Stage 1 binary Normal/Attack",
+    "preprocessing": "MaxAbsScaler and protocol OneHotEncoder fitted on train only; no resampling",
+    "protocol": "part1-only-development-grouped-vector-part2-file-date-holdout-v1",
+    "runtime": {
+      "packages": {
+        "lightgbm": "4.7.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scikit-learn": "1.5.2"
+      },
+      "platform": "Linux-6.18.58-x86_64-with-glibc2.41",
+      "python": "3.12.16"
+    },
+    "scope_limit": "Supplemental whole-source-file/date transfer; part2 has Normal and DoS, no Port Scanning. The public schema does not provide validated session IDs or raw PCAP provenance; this is not described as an independent session or packet-capture holdout.",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "support": {
+      "part2_removed_seen_feature_label_pairs": 60785,
+      "part2_strict_new_test": {
+        "binary_conflict_vectors": 2394,
+        "classes": {
+          "Denial of Service": {
+            "source_rows": 3135004,
+            "unique_feature_label_pairs": 118718,
+            "unique_feature_vectors": 118718
+          },
+          "Normal": {
+            "source_rows": 1491402,
+            "unique_feature_label_pairs": 576076,
+            "unique_feature_vectors": 576076
+          }
+        },
+        "source_rows": 4626406,
+        "unique_feature_label_pairs": 694794,
+        "unique_feature_vectors": 692400
+      },
+      "train": {
+        "binary_conflict_vectors": 42,
+        "classes": {
+          "Normal": {
+            "source_rows": 924261,
+            "unique_feature_label_pairs": 181722,
+            "unique_feature_vectors": 181722
+          },
+          "Port Scanning": {
+            "source_rows": 1094647,
+            "unique_feature_label_pairs": 968,
+            "unique_feature_vectors": 968
+          }
+        },
+        "source_rows": 2018908,
+        "unique_feature_label_pairs": 182690,
+        "unique_feature_vectors": 182648
+      },
+      "validation": {
+        "binary_conflict_vectors": 9,
+        "classes": {
+          "Normal": {
+            "source_rows": 149591,
+            "unique_feature_label_pairs": 45416,
+            "unique_feature_vectors": 45416
+          },
+          "Port Scanning": {
+            "source_rows": 1402167,
+            "unique_feature_label_pairs": 256,
+            "unique_feature_vectors": 256
+          }
+        },
+        "source_rows": 1551758,
+        "unique_feature_label_pairs": 45672,
+        "unique_feature_vectors": 45663
+      }
+    },
+    "test_source": "dataset-part2.csv; all feature hashes present in part1 train or validation removed",
+    "threshold_policy": {
+      "max_fpr": 0.01,
+      "selection_split": "validation unique pairs"
+    },
+    "train_source": "dataset-part1.csv; grouped 80/20 by unique feature hash with validation-split-seed",
+    "training": {
+      "max_epochs": 200,
+      "patience": 10
+    },
+    "validation_split_seed": 42
+  },
+  "per_seed": [
+    {
+      "manifest_sha256": "11f23977d4b7120c243c7f12f0614e25a164ce09461bf680fbb0818e066f8f5d",
+      "model": "lgbm",
+      "model_sha256": "d1667a733761b95fd78454bcc0fc9623342e14e6eedd997aa3ec413dbb43ce6b",
+      "protocol": "part1-only-development-grouped-vector-part2-file-date-holdout-v1",
+      "seed": 42,
+      "test_attack_subtype": "Denial of Service (R-U-Dead-Yet and Slowloris combined)",
+      "test_distinct_pairs": {
+        "alerts": 101846,
+        "average_precision": 0.783571995351778,
+        "f1": 0.8195353729529751,
+        "fn": 28338,
+        "fnr": 0.23870011287252144,
+        "fp": 11466,
+        "fpr": 0.019903623827411662,
+        "precision": 0.8874182589399682,
+        "recall": 0.7612998871274785,
+        "roc_auc": 0.8542188104504393,
+        "tn": 564610,
+        "tp": 90380
+      },
+      "test_inference_seconds": 1.7280618069926277,
+      "test_source_row_weighted": {
+        "alerts": 1729281,
+        "average_precision": 0.8596952079798795,
+        "f1": 0.6879592787018031,
+        "fn": 1461789,
+        "fnr": 0.46627978784078106,
+        "fp": 56066,
+        "fpr": 0.03759281535092483,
+        "precision": 0.9675784328862689,
+        "recall": 0.5337202121592189,
+        "roc_auc": 0.6442196739500202,
+        "tn": 1435336,
+        "tp": 1673215
+      },
+      "test_support": {
+        "binary_conflict_vectors": 2394,
+        "classes": {
+          "Denial of Service": {
+            "source_rows": 3135004,
+            "unique_feature_label_pairs": 118718,
+            "unique_feature_vectors": 118718
+          },
+          "Normal": {
+            "source_rows": 1491402,
+            "unique_feature_label_pairs": 576076,
+            "unique_feature_vectors": 576076
+          }
+        },
+        "source_rows": 4626406,
+        "unique_feature_label_pairs": 694794,
+        "unique_feature_vectors": 692400
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.00711500654734147,
+        "val_fnr": 0.00390625,
+        "val_fpr": 0.0098423463096706
+      },
+      "train_seconds": 2.3766627311706543,
+      "training_info": {
+        "best_iteration": 152
+      },
+      "validation_distinct_pairs": {
+        "alerts": 702,
+        "average_precision": 0.9817794038775913,
+        "f1": 0.5323590814196242,
+        "fn": 1,
+        "fnr": 0.00390625,
+        "fp": 447,
+        "fpr": 0.0098423463096706,
+        "precision": 0.36324786324786323,
+        "recall": 0.99609375,
+        "roc_auc": 0.9997671697474457,
+        "tn": 44969,
+        "tp": 255
+      }
+    },
+    {
+      "manifest_sha256": "11f23977d4b7120c243c7f12f0614e25a164ce09461bf680fbb0818e066f8f5d",
+      "model": "lgbm",
+      "model_sha256": "21103d56b4da051779e97ceaddce702c5a87a6320ad81e4dd426ed44eeacfe43",
+      "protocol": "part1-only-development-grouped-vector-part2-file-date-holdout-v1",
+      "seed": 43,
+      "test_attack_subtype": "Denial of Service (R-U-Dead-Yet and Slowloris combined)",
+      "test_distinct_pairs": {
+        "alerts": 101846,
+        "average_precision": 0.783571995351778,
+        "f1": 0.8195353729529751,
+        "fn": 28338,
+        "fnr": 0.23870011287252144,
+        "fp": 11466,
+        "fpr": 0.019903623827411662,
+        "precision": 0.8874182589399682,
+        "recall": 0.7612998871274785,
+        "roc_auc": 0.8542188104504393,
+        "tn": 564610,
+        "tp": 90380
+      },
+      "test_inference_seconds": 1.6097845539916307,
+      "test_source_row_weighted": {
+        "alerts": 1729281,
+        "average_precision": 0.8596952079798795,
+        "f1": 0.6879592787018031,
+        "fn": 1461789,
+        "fnr": 0.46627978784078106,
+        "fp": 56066,
+        "fpr": 0.03759281535092483,
+        "precision": 0.9675784328862689,
+        "recall": 0.5337202121592189,
+        "roc_auc": 0.6442196739500202,
+        "tn": 1435336,
+        "tp": 1673215
+      },
+      "test_support": {
+        "binary_conflict_vectors": 2394,
+        "classes": {
+          "Denial of Service": {
+            "source_rows": 3135004,
+            "unique_feature_label_pairs": 118718,
+            "unique_feature_vectors": 118718
+          },
+          "Normal": {
+            "source_rows": 1491402,
+            "unique_feature_label_pairs": 576076,
+            "unique_feature_vectors": 576076
+          }
+        },
+        "source_rows": 4626406,
+        "unique_feature_label_pairs": 694794,
+        "unique_feature_vectors": 692400
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.00711500654734147,
+        "val_fnr": 0.00390625,
+        "val_fpr": 0.0098423463096706
+      },
+      "train_seconds": 2.304936647415161,
+      "training_info": {
+        "best_iteration": 152
+      },
+      "validation_distinct_pairs": {
+        "alerts": 702,
+        "average_precision": 0.9817794038775913,
+        "f1": 0.5323590814196242,
+        "fn": 1,
+        "fnr": 0.00390625,
+        "fp": 447,
+        "fpr": 0.0098423463096706,
+        "precision": 0.36324786324786323,
+        "recall": 0.99609375,
+        "roc_auc": 0.9997671697474457,
+        "tn": 44969,
+        "tp": 255
+      }
+    },
+    {
+      "manifest_sha256": "11f23977d4b7120c243c7f12f0614e25a164ce09461bf680fbb0818e066f8f5d",
+      "model": "lgbm",
+      "model_sha256": "04ad5d00684a06660cc052f32a86a31588805e02e56a6231913bf4d20707ba42",
+      "protocol": "part1-only-development-grouped-vector-part2-file-date-holdout-v1",
+      "seed": 44,
+      "test_attack_subtype": "Denial of Service (R-U-Dead-Yet and Slowloris combined)",
+      "test_distinct_pairs": {
+        "alerts": 101846,
+        "average_precision": 0.783571995351778,
+        "f1": 0.8195353729529751,
+        "fn": 28338,
+        "fnr": 0.23870011287252144,
+        "fp": 11466,
+        "fpr": 0.019903623827411662,
+        "precision": 0.8874182589399682,
+        "recall": 0.7612998871274785,
+        "roc_auc": 0.8542188104504393,
+        "tn": 564610,
+        "tp": 90380
+      },
+      "test_inference_seconds": 1.7104842239932623,
+      "test_source_row_weighted": {
+        "alerts": 1729281,
+        "average_precision": 0.8596952079798795,
+        "f1": 0.6879592787018031,
+        "fn": 1461789,
+        "fnr": 0.46627978784078106,
+        "fp": 56066,
+        "fpr": 0.03759281535092483,
+        "precision": 0.9675784328862689,
+        "recall": 0.5337202121592189,
+        "roc_auc": 0.6442196739500202,
+        "tn": 1435336,
+        "tp": 1673215
+      },
+      "test_support": {
+        "binary_conflict_vectors": 2394,
+        "classes": {
+          "Denial of Service": {
+            "source_rows": 3135004,
+            "unique_feature_label_pairs": 118718,
+            "unique_feature_vectors": 118718
+          },
+          "Normal": {
+            "source_rows": 1491402,
+            "unique_feature_label_pairs": 576076,
+            "unique_feature_vectors": 576076
+          }
+        },
+        "source_rows": 4626406,
+        "unique_feature_label_pairs": 694794,
+        "unique_feature_vectors": 692400
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.00711500654734147,
+        "val_fnr": 0.00390625,
+        "val_fpr": 0.0098423463096706
+      },
+      "train_seconds": 2.3951380252838135,
+      "training_info": {
+        "best_iteration": 152
+      },
+      "validation_distinct_pairs": {
+        "alerts": 702,
+        "average_precision": 0.9817794038775913,
+        "f1": 0.5323590814196242,
+        "fn": 1,
+        "fnr": 0.00390625,
+        "fp": 447,
+        "fpr": 0.0098423463096706,
+        "precision": 0.36324786324786323,
+        "recall": 0.99609375,
+        "roc_auc": 0.9997671697474457,
+        "tn": 44969,
+        "tp": 255
+      }
+    },
+    {
+      "manifest_sha256": "11f23977d4b7120c243c7f12f0614e25a164ce09461bf680fbb0818e066f8f5d",
+      "model": "lgbm",
+      "model_sha256": "64f35e1b5044551296e7be456fe968dfcedbe7701b5a52ec65ecf0e6abed3f22",
+      "protocol": "part1-only-development-grouped-vector-part2-file-date-holdout-v1",
+      "seed": 45,
+      "test_attack_subtype": "Denial of Service (R-U-Dead-Yet and Slowloris combined)",
+      "test_distinct_pairs": {
+        "alerts": 101846,
+        "average_precision": 0.783571995351778,
+        "f1": 0.8195353729529751,
+        "fn": 28338,
+        "fnr": 0.23870011287252144,
+        "fp": 11466,
+        "fpr": 0.019903623827411662,
+        "precision": 0.8874182589399682,
+        "recall": 0.7612998871274785,
+        "roc_auc": 0.8542188104504393,
+        "tn": 564610,
+        "tp": 90380
+      },
+      "test_inference_seconds": 1.6346199020044878,
+      "test_source_row_weighted": {
+        "alerts": 1729281,
+        "average_precision": 0.8596952079798795,
+        "f1": 0.6879592787018031,
+        "fn": 1461789,
+        "fnr": 0.46627978784078106,
+        "fp": 56066,
+        "fpr": 0.03759281535092483,
+        "precision": 0.9675784328862689,
+        "recall": 0.5337202121592189,
+        "roc_auc": 0.6442196739500202,
+        "tn": 1435336,
+        "tp": 1673215
+      },
+      "test_support": {
+        "binary_conflict_vectors": 2394,
+        "classes": {
+          "Denial of Service": {
+            "source_rows": 3135004,
+            "unique_feature_label_pairs": 118718,
+            "unique_feature_vectors": 118718
+          },
+          "Normal": {
+            "source_rows": 1491402,
+            "unique_feature_label_pairs": 576076,
+            "unique_feature_vectors": 576076
+          }
+        },
+        "source_rows": 4626406,
+        "unique_feature_label_pairs": 694794,
+        "unique_feature_vectors": 692400
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.00711500654734147,
+        "val_fnr": 0.00390625,
+        "val_fpr": 0.0098423463096706
+      },
+      "train_seconds": 2.039854049682617,
+      "training_info": {
+        "best_iteration": 152
+      },
+      "validation_distinct_pairs": {
+        "alerts": 702,
+        "average_precision": 0.9817794038775913,
+        "f1": 0.5323590814196242,
+        "fn": 1,
+        "fnr": 0.00390625,
+        "fp": 447,
+        "fpr": 0.0098423463096706,
+        "precision": 0.36324786324786323,
+        "recall": 0.99609375,
+        "roc_auc": 0.9997671697474457,
+        "tn": 44969,
+        "tp": 255
+      }
+    },
+    {
+      "manifest_sha256": "11f23977d4b7120c243c7f12f0614e25a164ce09461bf680fbb0818e066f8f5d",
+      "model": "lgbm",
+      "model_sha256": "da33e840e8985ef16aa4100e7554d46ec3b992acea6c6942f3d27c52756d65b1",
+      "protocol": "part1-only-development-grouped-vector-part2-file-date-holdout-v1",
+      "seed": 46,
+      "test_attack_subtype": "Denial of Service (R-U-Dead-Yet and Slowloris combined)",
+      "test_distinct_pairs": {
+        "alerts": 101846,
+        "average_precision": 0.783571995351778,
+        "f1": 0.8195353729529751,
+        "fn": 28338,
+        "fnr": 0.23870011287252144,
+        "fp": 11466,
+        "fpr": 0.019903623827411662,
+        "precision": 0.8874182589399682,
+        "recall": 0.7612998871274785,
+        "roc_auc": 0.8542188104504393,
+        "tn": 564610,
+        "tp": 90380
+      },
+      "test_inference_seconds": 1.6334611659985967,
+      "test_source_row_weighted": {
+        "alerts": 1729281,
+        "average_precision": 0.8596952079798795,
+        "f1": 0.6879592787018031,
+        "fn": 1461789,
+        "fnr": 0.46627978784078106,
+        "fp": 56066,
+        "fpr": 0.03759281535092483,
+        "precision": 0.9675784328862689,
+        "recall": 0.5337202121592189,
+        "roc_auc": 0.6442196739500202,
+        "tn": 1435336,
+        "tp": 1673215
+      },
+      "test_support": {
+        "binary_conflict_vectors": 2394,
+        "classes": {
+          "Denial of Service": {
+            "source_rows": 3135004,
+            "unique_feature_label_pairs": 118718,
+            "unique_feature_vectors": 118718
+          },
+          "Normal": {
+            "source_rows": 1491402,
+            "unique_feature_label_pairs": 576076,
+            "unique_feature_vectors": 576076
+          }
+        },
+        "source_rows": 4626406,
+        "unique_feature_label_pairs": 694794,
+        "unique_feature_vectors": 692400
+      },
+      "threshold": {
+        "max_fpr": 0.01,
+        "rule": "min_threshold_within_max_fpr",
+        "threshold": 0.00711500654734147,
+        "val_fnr": 0.00390625,
+        "val_fpr": 0.0098423463096706
+      },
+      "train_seconds": 2.1333906650543213,
+      "training_info": {
+        "best_iteration": 152
+      },
+      "validation_distinct_pairs": {
+        "alerts": 702,
+        "average_precision": 0.9817794038775913,
+        "f1": 0.5323590814196242,
+        "fn": 1,
+        "fnr": 0.00390625,
+        "fp": 447,
+        "fpr": 0.0098423463096706,
+        "precision": 0.36324786324786323,
+        "recall": 0.99609375,
+        "roc_auc": 0.9997671697474457,
+        "tn": 44969,
+        "tp": 255
+      }
+    }
+  ],
+  "schema_version": 1,
+  "status": "complete_supplemental_part_file_date_holdout",
+  "test_distinct_pair_mean_sd": {
+    "average_precision": {
+      "mean": 0.783571995351778,
+      "sample_sd": 0.0
+    },
+    "f1": {
+      "mean": 0.8195353729529751,
+      "sample_sd": 0.0
+    },
+    "fnr": {
+      "mean": 0.2387001128725214,
+      "sample_sd": 3.1031676915590914e-17
+    },
+    "fpr": {
+      "mean": 0.019903623827411662,
+      "sample_sd": 0.0
+    },
+    "precision": {
+      "mean": 0.8874182589399682,
+      "sample_sd": 0.0
+    },
+    "recall": {
+      "mean": 0.7612998871274785,
+      "sample_sd": 0.0
+    },
+    "roc_auc": {
+      "mean": 0.8542188104504393,
+      "sample_sd": 0.0
+    }
+  },
+  "test_source_row_weighted_mean_sd": {
+    "average_precision": {
+      "mean": 0.8596952079798795,
+      "sample_sd": 0.0
+    },
+    "f1": {
+      "mean": 0.6879592787018031,
+      "sample_sd": 0.0
+    },
+    "fnr": {
+      "mean": 0.46627978784078106,
+      "sample_sd": 0.0
+    },
+    "fpr": {
+      "mean": 0.03759281535092483,
+      "sample_sd": 0.0
+    },
+    "precision": {
+      "mean": 0.9675784328862689,
+      "sample_sd": 0.0
+    },
+    "recall": {
+      "mean": 0.5337202121592189,
+      "sample_sd": 0.0
+    },
+    "roc_auc": {
+      "mean": 0.6442196739500202,
+      "sample_sd": 0.0
+    }
+  }
+}

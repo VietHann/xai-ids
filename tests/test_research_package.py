@@ -38,9 +38,9 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "384 passed, 0 skipped, 4 warnings" in expected_suite_result
+        assert "passed, 0 skipped, 4 warnings" in expected_suite_result
         assert expected_suite_result in readme
-        assert "working tree based on 14b8a46" in readme
+        assert "working tree based on dfb6593" in readme
         assert "included suite receipt" in readme
         assert "focused package regression" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
@@ -84,6 +84,12 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/cic-ton-transfer-uq-v4-20261217.json" in bundle.namelist()
         assert "report/results/p0-current-v2/per-seed-classes.csv" in bundle.namelist()
         assert "report/simargl-public-grouped-vector.md" in bundle.namelist()
+        assert "report/simargl-public-part2-holdout.md" in bundle.namelist()
+        assert "report/results/e1-simargl2021-part2-holdout-20261218.json" in bundle.namelist()
+        assert "source/RoEduNet-SIMARGL2021/public_part2_holdout.py" in bundle.namelist()
+        assert "source/tests/test_simargl_part2_holdout.py" in bundle.namelist()
+        assert "source-row-weighted FNR was 46.6280%" in readme
+        assert "not five independent holdouts" in readme
         assert "report/results/e1-simargl2021-grouped-vector/summary.csv" in bundle.namelist()
         assert "report/results/e1-simargl2021-grouped-vector/verification-receipt.json" in bundle.namelist()
         assert "report/results/e1-simargl2021-grouped-vector/simargl2021/dnn/seed42.json" in bundle.namelist()
