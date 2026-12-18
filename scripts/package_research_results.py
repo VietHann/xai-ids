@@ -123,6 +123,7 @@ REPORT_FILES = (
     "results/test-suite-20261218-knn-supplement.md",
     "results/test-suite-20261218-packet-image.md",
     "results/test-suite-20261218-report-audit.md",
+    "results/test-suite-20261218-final-audit.md",
     "results/report-generator-audit-20261218.md",
     "e6-real-neighbors.md",
     "e6-simargl-public-stage1.md",
@@ -307,7 +308,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-report-audit.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-final-audit.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)

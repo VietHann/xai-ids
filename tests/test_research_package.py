@@ -33,7 +33,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261218-report-audit.md").read_text()
+    suite_receipt = (repo / "docs/results/test-suite-20261218-final-audit.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
@@ -91,6 +91,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/test-suite-20261218-knn-supplement.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-packet-image.md" in bundle.namelist()
         assert "report/results/test-suite-20261218-report-audit.md" in bundle.namelist()
+        assert "report/results/test-suite-20261218-final-audit.md" in bundle.namelist()
         assert "report/results/report-generator-audit-20261218.md" in bundle.namelist()
         assert "report/e6-real-neighbors.md" in bundle.namelist()
         assert "report/e6-simargl-public-stage1.md" in bundle.namelist()
