@@ -40,7 +40,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert f"report_research.py tại mã {report_source_commit}" in readme
         assert "377 passed, 0 skipped, 4 warnings" in expected_suite_result
         assert expected_suite_result in readme
-        assert "working tree based on da71a14" in readme
+        assert "working tree based on b29cb08" in readme
         assert "included suite receipt" in readme
         assert "focused package regression" in readme
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
