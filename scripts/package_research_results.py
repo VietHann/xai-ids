@@ -163,6 +163,7 @@ REPORT_FILES = (
     "results/test-suite-20261218-e6-padding-fix.md",
     "results/test-suite-20261218-iot23-packetization-preflight.md",
     "results/test-suite-20261218-report-ordering.md",
+    "results/test-suite-20261218-simargl2022-core.md",
     "results/report-ordering-audit-20261218.md",
     "results/report-generator-audit-20261218.md",
     "e6-real-neighbors.md",
@@ -370,7 +371,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261218-report-ordering.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261218-simargl2022-core.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
@@ -402,7 +403,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
         f"{report_source_commit} sinh ra. Suite phần mềm gần nhất đạt "
         f"{suite_result} on the working tree based on {suite_commit}; see the included suite receipt. "
-        "The focused package regression after adding the Capture 60 preflight passed 4 tests in 2.10 seconds; "
+        "The focused package regression for SIMARGL2022 Core passed 9 tests; "
         "source/ includes the E1–E6 study orchestrator and its receipt-validation tests. "
         "The primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs. The earlier archive-wide-curated "
         "SIMARGL2021 result is historical. SIMARGL2022 capture-day and SIMARGL2021 strict-forward are separate "
