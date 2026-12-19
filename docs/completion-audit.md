@@ -71,4 +71,4 @@ GeNIS multi-capture follow-up now has an additional post-score shift audit using
 
 Không tự lấp các điều kiện trên bằng cách gọi lại test đã xem là độc lập, dùng benchmark mô phỏng làm SOC load, hoặc trình bày attribution như quan hệ nhân quả.
 
-Gói bàn giao mới nhất được dựng lại tại `.local/runs/final-delivery-ctu-idseval6-20261219/`; 794 thành viên qua CRC và SHA kiểm, gồm report/protocol/aggregate receipts CTU, bảng so sánh E6 chuẩn hóa cùng runner/test, không có PCAP hay flow rows. Sidecar ghi checksum ZIP.
+Gói bàn giao mới nhất được dựng lại tại `.local/runs/final-delivery-ctu-idseval6-20261219/`; 802 thành viên qua CRC, trong đó 801 mục được kiểm SHA-256 từ manifest. Gói gồm report/protocol/aggregate receipts CTU, IoMT v4, bảng so sánh E6 chuẩn hóa cùng runner/test và cập nhật provenance IoT-PRISM; không có PCAP hay flow rows. Sidecar ghi checksum ZIP.
