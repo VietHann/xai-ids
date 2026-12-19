@@ -295,7 +295,9 @@ def study_plan(args):
         inputs.append(args.simargl2021 / "meta.json")
     if args.simargl2021 is not None and selected & {"e5", "e6"}:
         inputs.append(args.simargl2021 / "meta.json")
-    if "e2" not in selected and selected & {"e3", "e4", "e6"}:
+    # Stage 1 E6 on SIMARGL consumes the prepared split and E1 score receipts.
+    # E2 is only a prerequisite for the NSL/CICIDS Stage 2 E6 path.
+    if "e2" not in selected and (selected & {"e3", "e4"} or (prepared and "e6" in selected)):
         inputs.append(e2 / "manifest.json")
     if "e3" not in selected and selected & {"e4", "e6"}:
         seeds = SEEDS if "e4" in selected else (42,)
