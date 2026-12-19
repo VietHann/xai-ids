@@ -194,7 +194,8 @@ def explain(score_path: Path, preflight_path: Path, mapped_csv: Path,
                          "score_blind_preflight": sha256(preflight_path),
                          "mapped_joined_csv": sha256(mapped_csv),
                          "source_transform": sha256(transform_path),
-                         "locked_explanation_protocol": sha256(protocol_path)},
+                         "locked_explanation_protocol": sha256(protocol_path),
+                         "explanation_runner": sha256(Path(__file__))},
         "source_models": [{key: row[key] for key in (
             "seed", "model_sha256", "source_receipt_sha256", "source_bundle_sha256",
             "source_score_manifest_sha256", "threshold", "best_iteration")}
