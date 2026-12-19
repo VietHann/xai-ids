@@ -76,4 +76,4 @@ GeNIS multi-capture follow-up now has an additional post-score shift audit using
 
 Không tự lấp các điều kiện trên bằng cách gọi lại test đã xem là độc lập, dùng benchmark mô phỏng làm SOC load, hoặc trình bày attribution như quan hệ nhân quả.
 
-Gói bàn giao hiện có ở `.local/runs/final-delivery-20261220/` sẽ được dựng lại để gồm MedBIoT post-score PSI receipt và mã audit. Lần dựng trước có 821 thành viên qua CRC, trong đó 820 mục được kiểm SHA-256; build mới sẽ được kiểm lại sau khi cập nhật. Gói aggregate không có PCAP hay flow rows.
+Gói bàn giao tại `.local/runs/final-delivery-20261220/` có 823 thành viên qua CRC, trong đó 822 mục được kiểm SHA-256 từ manifest; sidecar khớp SHA-256 ZIP. Gói gồm MedBIoT post-score PSI receipt và mã audit, không có PCAP hay per-flow traffic/scores.
