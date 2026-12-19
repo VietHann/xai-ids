@@ -1,6 +1,6 @@
 # Bản thảo đề án tốt nghiệp: Nghiên cứu và ứng dụng XAI để giải thích cảnh báo trong phát hiện xâm nhập mạng
 
-**Cập nhật transfer ngoài miền (19/12/2026):** năm model LightGBM CICIDS-2017
+**Cập nhật bằng chứng và transfer ngoài miền (20/12/2026):** năm model LightGBM CICIDS-2017
 E1 đóng băng được đánh giá trên CTU-IDSEVAL-6 v1. Trên 762 benign và 12.264
 malicious flow ghép được (8,33% dòng CFM), FPR trung bình 0,63%, FNR 85,27%
 (SD seed 7,83 pp). AUC gộp 0,871 không phản ánh độ không đồng nhất giữa
@@ -10,7 +10,7 @@ confirmatory. Chi tiết tại [report và receipts](ctu-idseval6-stage1-transfe
 
 **Tác giả:** Thạch Tuấn Cường · **Chuyên ngành:** Hệ thống thông tin  
 **Trạng thái:** Bản thảo nghiên cứu để rà soát, chưa phải bản nộp chính thức  
-**Ngày chốt bằng chứng thực nghiệm:** 19/12/2026
+**Ngày chốt bằng chứng thực nghiệm:** 20/12/2026
 
 > Bản thảo này tổng hợp source và artifacts hiện có trong repository. Mọi kết luận áp dụng theo đúng dataset version, feature schema, split, support và protocol ở từng thí nghiệm. Không diễn giải kết quả exploratory thành nghiệm thu capture độc lập hoặc hiệu quả production. Cần người hướng dẫn rà soát nội dung học thuật, tài liệu tham khảo và thể thức trước khi nộp.
 
@@ -22,7 +22,7 @@ Ma trận chính gồm 105 lượt E1 (7 mô hình × 3 nguồn × 5 seed), 40 l
 
 Transfer CICIDS E1 frozen sang CTU-IDSEVAL-6 v1 bổ sung score-blind diagnostic trên sáu capture: join giữ 8,33% dòng CFM, FNR là 85,27% ± 7,83 pp và malware-1 AUC 0,008. Kết quả này cho thấy suy giảm operating point ở phần dữ liệu ghép được, nhưng coverage và nhãn publisher giới hạn mức suy rộng.
 
-CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet software suite trên source `320dc6b` đạt **448 passed, 0 skipped, 19 warnings trong 56,23 giây**. Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
+CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet software suite trên source `a541b93` đạt **448 passed, 0 skipped, 19 warnings trong 56,30 giây**. Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
 
 **Từ khóa:** IDS; XAI; LightGBM; TabNet; SHAP; LIME; mất cân bằng dữ liệu; chuyển miền.
 
@@ -140,7 +140,7 @@ Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng 
 
 ### 3.7. Kiểm thử phần mềm
 
-Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, Python 3.12.16, 2 vCPU, 7 GiB: **448 passed, 0 skipped, 19 warnings trong 56,23 giây** trên source `320dc6b`. Test bao gồm code contract, CLI/package, hash tài liệu bàn giao, resume/parity, data/provenance guards, report/orchestration, packetization, CTU transfer, IoMT v4 aggregate guard và E6/IoMT package inventory. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt](results/test-suite-20261220-current-head.md).
+Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, Python 3.12.16, 2 vCPU, 7 GiB: **448 passed, 0 skipped, 19 warnings trong 56,30 giây** trên source `a541b93`. Test bao gồm code contract, CLI/package, hash tài liệu bàn giao, resume/parity, data/provenance guards, report/orchestration, packetization, CTU transfer, IoMT v4 aggregate guard và E6/IoMT package inventory. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt](results/test-suite-20261220-current-head.md).
 
 ## Kết luận và hướng phát triển
 
