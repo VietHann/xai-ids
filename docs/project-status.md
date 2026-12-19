@@ -1,5 +1,12 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
+**Cập nhật 20/12/2026:** đã tiền kiểm IoT-PRISM r1.3 bằng Zenodo metadata và
+feature-role schema; schema chưa tương thích đầy đủ với checkpoint E1 15 cột và
+release CICIoMT chỉ tái dựng PCAP Wi-Fi/MQTT train, nên không tải archive hoặc
+chấm model. Ghi căn cứ tại [provenance/holdout](data-provenance-and-holdout.md).
+Colab CLI đã xác thực lại, hiện không có session chạy; các hạng mục còn mở là
+audit nguồn/holdout và nghiệm thu XAI, không có train GPU đang chờ.
+
 **Cập nhật 19/12/2026:** đã hoàn tất thêm phép transfer CICIDS E1 frozen sang
 CTU-IDSEVAL-6 v1. Kết quả cho thấy operating point không chuyển miền tốt
 (FNR 85,27%, FPR 0,63% trên phần ghép được; coverage CFM 8,33%). Đây là bằng

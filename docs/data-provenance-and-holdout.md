@@ -133,6 +133,26 @@ local/hash để thẩm định. Đối chiếu bộ đặc trưng do UNB công 
 `Destination Port` và các trường CICFlowMeter có hướng); dừng trước khi đọc
 nhãn hoặc chấm model. Xem [biên bản tiền kiểm](results/ciciomt-kaggle-schema-preflight-20261219.md).
 
+**Tiền kiểm IoT-PRISM r1.3 ngày 20/12/2026:** Zenodo API hiện liệt kê archive
+`ciciomt2024_v13.zip` (250.451.878 byte) và schema `features_v13.json`; chỉ
+metadata và schema được truy vấn, archive dữ liệu không được tải. Schema có
+các trường gần với một phần CICFlowMeter như `bytes_fwd`, `bytes_bwd`,
+`len_mean`, `len_std`, `len_bwd_mean` và `init_win_fwd`/`init_win_bwd`, nhưng
+không có ánh xạ tương đương đã chứng minh cho toàn bộ 15 đầu vào CICIDS E1.
+`dport` được phân vai `eval_key`, không phải `feature`, trong khi
+`Destination Port` là đầu vào của checkpoint E1. Các flow của release là lát
+cắt một giây của bidirectional flow; tên gần giống như `len_std` không đủ để
+khẳng định cùng ngữ nghĩa và đơn vị với thống kê toàn flow CICFlowMeter. Bài
+mô tả release tái dựng CICIoMT từ PCAP Wi-Fi/MQTT của partition `train`, nên
+archive này cũng không cung cấp test capture độc lập cho phép thử đã định.
+Vì thiếu schema đầy đủ tương thích và partition test PCAP, ứng viên bị loại
+trước khi tải archive, đọc nhãn, ánh xạ dữ liệu hay score model. Không thêm
+kết quả vào E1 hoặc mẫu số SIMARGL2021. Schema audit có SHA-256
+`7b24b7077d32cab84d39f1d6bcae0a6120eda3c10ba5efb9c05588273d7e225c`.
+Nguồn hiện hành: [Zenodo IoT-PRISM r1.3](https://zenodo.org/records/24382005),
+[bài mô tả và phạm vi PCAP](https://arxiv.org/abs/2612.10484), và
+[trang dữ liệu UNB CICIoMT2024](https://www.unb.ca/cic/datasets/iomt-dataset-2024.html).
+
 Khi archive đã có, preflight hash-only (không trích feature hoặc score model)
 có thể chạy bằng:
 

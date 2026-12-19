@@ -1,5 +1,11 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
+**Cập nhật 20/12/2026:** tiền kiểm IoT-PRISM r1.3 không đạt điều kiện transfer
+với model CICIDS E1 15 feature và không cung cấp partition test PCAP độc lập;
+không tải dữ liệu hoặc score model. Chi tiết schema/hash và căn cứ nguồn ở
+[provenance/holdout](data-provenance-and-holdout.md). Colab CLI đã xác thực,
+nhưng hiện không có session chạy hay lượt train GPU còn thiếu.
+
 **Suite phần mềm mới nhất (19/12/2026):** full packet suite đạt **448 passed,
 0 skipped, 19 warnings trong 61,43 giây**, trên source `133aeaa`, gồm regression
 cho phép transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
