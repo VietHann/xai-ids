@@ -78,6 +78,38 @@ def test_simargl_downstream_only_requires_all_existing_e1_receipts(tmp_path):
     assert sum("e6_stage1_real_neighbors.py" in job.argv[1] for job in jobs) == 1
 
 
+def test_native_e5_plan_censuses_every_seed_and_requires_seed_bundle_root(tmp_path):
+    value = args(tmp_path, tmp_path / "bundles")
+    value.stages = ["e5"]
+    value.nsl_bundle = value.core_bundles_root / "nsl-seed42"
+    value.nsl_test = tmp_path / "KDDTest+.txt"
+    value.cic_bundle = value.core_bundles_root / "cic-seed42"
+    value.cic_raw = tmp_path / "cicids-raw"
+
+    jobs, inputs = run_study.study_plan(value)
+    native = [job for job in jobs if "e5_full_" in job.argv[1]]
+    assert len(native) == 10
+    for dataset, prefix in (("nsl-kdd", "nsl-seed"), ("cicids-2017", "cic-seed")):
+        rows = [job for job in native if f"/e5/{dataset}/" in str(job.report)]
+        assert len(rows) == 5
+        for seed in range(42, 47):
+            job = next(row for row in rows if f"seed{seed}" in str(row.report))
+            assert str(value.core_bundles_root / f"{prefix}{seed}") in job.argv
+            assert job.report == value.work / "e5" / dataset / f"seed{seed}" / "full-summary.json"
+            bundle_json = value.core_bundles_root / f"{prefix}{seed}" / "bundle.json"
+            assert bundle_json in inputs
+
+    value.core_bundles_root = None
+    value.e5_bundles_root = None
+    value.nsl_bundle = value.cic_bundle = None
+    try:
+        run_study.study_plan(value)
+    except ValueError as exc:
+        assert "Five-seed NSL/CICIDS E5 requires" in str(exc)
+    else:
+        raise AssertionError("Native E5 must not silently plan only one seed")
+
+
 def test_runner_reuses_only_receipted_reports_and_preserves_stale_artifacts(tmp_path, monkeypatch, capsys):
     script = tmp_path / "job.py"
     script.write_text("# stable job source\n", encoding="utf-8")

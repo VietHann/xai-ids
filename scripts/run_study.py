@@ -213,8 +213,20 @@ def study_plan(args):
         raise ValueError("E6 requires a prepared NSL, CICIDS or SIMARGL split")
     if "e1" in selected and not (prepared or args.simargl2021):
         raise ValueError("E1 requires at least one prepared dataset")
-    if "e5" in selected and (not e5_inputs or any(not all(values[:2]) for values in e5_inputs.values())):
-        raise ValueError("For each E5 dataset, supply a Core bundle and its original test file or raw directory")
+    if "e5" in selected and not e5_inputs:
+        raise ValueError("E5 requires at least one prepared dataset or original source")
+    for dataset, values in e5_inputs.items():
+        if dataset == "simargl2021-public-LABEL":
+            if not all(values[:2]):
+                raise ValueError("SIMARGL E5 requires its prepared split and E1 results")
+        elif values[1] is None:
+            raise ValueError(f"E5 {dataset} requires its original test file or raw directory")
+    e5_bundles_root = (getattr(args, "e5_bundles_root", None)
+                       or args.core_bundles_root
+                       or (args.nsl_bundle.parent if args.nsl_bundle is not None else None))
+    if "e5" in selected and any(name != "simargl2021-public-LABEL" for name in e5_inputs):
+        if e5_bundles_root is None:
+            raise ValueError("Five-seed NSL/CICIDS E5 requires --e5-bundles-root or --core-bundles-root")
 
     e2 = args.e2_root or args.work / "e2"
     e3 = args.e3_root or args.work / "e3"
@@ -251,17 +263,22 @@ def study_plan(args):
                                     input_roots=(directory, e2, stage1)))
     if "e5" in selected:
         for dataset, (bundle, source, script, source_flag) in e5_inputs.items():
-            work = args.work / "e5" / dataset
             if dataset == "simargl2021-public-LABEL":
+                work = args.work / "e5" / dataset
                 report = work / "summary.json"
                 jobs.append(command(
                     script, "--data-dir", args.simargl2021, "--e1-results", args.work / "e1",
                     "--out", work, "--threads", args.threads, report=report,
                     input_roots=(args.simargl2021, args.work / "e1")))
             else:
-                jobs.append(command(script, "--bundle", bundle, source_flag, source, "--work", work,
-                                    "--threads", args.threads, report=work / "full-summary.json",
-                                    input_roots=(bundle, source)))
+                prefix = {"nsl-kdd": "nsl-seed", "cicids-2017": "cic-seed"}[dataset]
+                for seed in SEEDS:
+                    seed_bundle = e5_bundles_root / f"{prefix}{seed}"
+                    work = args.work / "e5" / dataset / f"seed{seed}"
+                    jobs.append(command(
+                        script, "--bundle", seed_bundle, source_flag, source, "--work", work,
+                        "--threads", args.threads, report=work / "full-summary.json",
+                        input_roots=(seed_bundle, source)))
     if "e6" in selected:
         for dataset, directory in prepared.items():
             stage1 = e3 / dataset / "stage1/seed42"
@@ -318,7 +335,9 @@ def study_plan(args):
                     inputs.extend(args.work / "e1" / "simargl2021" / "lgbm" / f"seed{seed}.json"
                                   for seed in SEEDS)
             else:
-                inputs.extend((bundle / "bundle.json", source))
+                prefix = {"nsl-kdd": "nsl-seed", "cicids-2017": "cic-seed"}[dataset]
+                for seed in SEEDS:
+                    inputs.extend((e5_bundles_root / f"{prefix}{seed}" / "bundle.json", source))
     if "e6" in selected and args.simargl2021 is not None and "e1" not in selected:
         inputs.append(args.work / "e1" / "manifest.json")
         inputs.extend(args.work / "e1" / "simargl2021" / "lgbm" / f"seed{seed}.json"
@@ -373,7 +392,7 @@ def main():
     parser.add_argument("--stages", nargs="+", choices=PHASES, default=PHASES)
     parser.add_argument("--work", type=Path, required=True)
     for flag in ("nsl-kdd", "cicids-2017", "simargl2021", "nsl-bundle", "nsl-test", "cic-bundle",
-                 "cic-raw", "e2-root", "e3-root", "core-bundles-root"):
+                 "cic-raw", "e2-root", "e3-root", "core-bundles-root", "e5-bundles-root"):
         parser.add_argument(f"--{flag}", type=lambda value: Path(value).resolve())
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--plan-only", action="store_true", help="Print commands without running them or writing outputs")

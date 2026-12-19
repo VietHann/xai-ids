@@ -27,7 +27,7 @@ run as one orchestrated execution or that their scientific outputs changed.
 
 - Planner source: `143212a7eb08bbe8447c4add811baec49b2c2b79` (`Allow SIMARGL-only E6 study planning`); split SIMARGL đầu vào là `.local/runs/simargl2021-public-grouped-vector-v1`.
 - Mode: `--plan-only`; lần kiểm này không train, score, hay tạo output nghiên cứu.
-- Plan: **51 lệnh** — E1: 1, E2: 1, E3: 31 (1 prepare + 30 evaluations), E4: 10, E5: 3, E6: 5.
+- Plan sau sửa phạm vi E5 ngày 20/12: **59 lệnh** — E1: 1, E2: 1, E3: 31 (1 prepare + 30 evaluations), E4: 10, E5: 11 (5 seed × NSL-KDD, 5 seed × CICIDS-2017, 1 SIMARGL runner tự census đủ seed), E6: 5.
 - E1, E5 và E6 Stage 1 có SIMARGL2021 public-LABEL grouped-vector; SIMARGL2022 không được đưa vào mẫu số.
 - Invocation:
 
@@ -38,9 +38,11 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python scripts/run_study.py \
   --nsl-bundle /work/nsl-seed42 --nsl-test /data/nsl-kdd/KDDTest+.txt \
   --cic-bundle /work/cic-seed42 --cic-raw /data/cicids-2017 \
   --simargl2021 /work/simargl2021-public-grouped-vector-v1 \
-  --core-bundles-root /work \
+  --core-bundles-root /work --e5-bundles-root /work \
   --work /work/run-study-current-plan-20261220 --plan-only
 ```
+
+Runner hiện yêu cầu đủ bundle `nsl-seed42..46` và `cic-seed42..46` cho E5 native; nếu thiếu bundle root thì dừng với lỗi thay vì âm thầm chỉ census một seed. Kết quả mỗi seed có work/report/receipt riêng.
 
 Không có thư mục E2/E3 ma trận đầy đủ dưới `.local/runs/` để runner tái dùng;
 có các bundle Core riêng theo seed, nhưng chúng không thay thế ma trận E2/E3
