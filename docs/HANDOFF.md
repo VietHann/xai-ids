@@ -5,13 +5,21 @@
 cho phép transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261219-ctu-idseval6.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-ctu-idseval6-20261219/xai-ids-research-results-2026-12-19.zip` (thành viên và checksum được ghi sau khi dựng gói cuối). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU và IoMT v4, bảng so sánh E6 chuẩn hóa, aggregate transfer và runner/test; không chứa PCAP thô hay row-level traffic/scores.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-ctu-idseval6-20261219/xai-ids-research-results-2026-12-19.zip` (**802 thành viên**; CRC và hash từng thành viên đã kiểm). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU và IoMT v4, bảng so sánh E6 chuẩn hóa, aggregate transfer và runner/test; không chứa PCAP thô hay row-level traffic/scores.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
 trong 6 capture, FPR 0,63%, FNR 85,27% ± 7,83 pp qua năm seed; malware-1 AUC
 0,008. Đây là diagnostic cross-extractor với coverage 8,33%, không thuộc E1.
 Xem [report, protocol và receipts](ctu-idseval6-stage1-transfer.md).
+
+**IoMT-TrafficData v4:** sau khi đối chiếu JAR/source, năm hàng `Protocol=0`
+được xác định là ICMP rows có toàn bộ feature bằng 0 do parser CICFlowMeter
+4.0; protocol v4 loại chúng trước scoring. Năm model CICIDS E1 frozen chấm
+1.984.969 hàng trên mười capture. Report chỉ đưa alert fraction theo capture,
+không có FPR/FNR vì không có ground truth per-flow. Đây là transfer exploratory,
+không đổi mẫu số SIMARGL2021 public v1 `LABEL`. Xem [báo cáo, run receipt,
+protocol và audit](results/iomt-trafficdata-stage1-transfer-v4-20261219.md).
 
 **Bổ sung SIMARGL cross-version transfer, 19/12/2026:** bundle Core Stage 1 SIMARGL2021 `LABEL` và threshold source-validation được giữ nguyên khi chấm SIMARGL2022 `ALERT` đủ 30.148.258 publisher rows. FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; model bỏ sót toàn bộ DoS, nhưng phát hiện gần như toàn bộ Port Scanning, cùng 29,27% false alarms trên Normal. Kết quả hậu kiểm vì target đã được dùng trước trong E1/Core 2022, không thay mẫu số E1 chính. Runner, protocol và aggregate-only hash-bound receipt nằm trong [report](simargl-cross-version-transfer.md) và [JSON](results/simargl-cross-version-transfer-20261219.json).
 
