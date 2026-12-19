@@ -21,6 +21,21 @@ giao thức](simargl2022-sensor-source.md).
 | Nguồn sensor năm 2022 | [Kaggle SIMARGL2022 v1](https://www.kaggle.com/datasets/h2020simargl/simargl2022) có đúng 20 tên từ script gốc. Đã kiểm toàn bộ 30.148.258 dòng, schema, nhãn `ALERT`, SHA-256 và CRC-32 mỗi tệp. [Manifest tổng hợp](results/simargl2022-sensor-inventory.json) |
 | Bài XAI-IDS năm 2024 | [Repo tác giả](https://github.com/ogarreche/XAI_NIDS#how-to-use-the-programs) dẫn Kaggle. Bảng 5 ghi 31.433.875 mẫu, 29 đặc trưng, 3 lớp. Số mẫu này khác số đếm của cả hai archive đã xác minh. |
 
+**Kiểm tra khả dụng PCAP/session, 20/12/2026:** Kaggle public API cho SIMARGL2021
+liệt kê đúng bốn tệp `dataset-part1.csv` đến `dataset-part4.csv`, tổng cộng
+40.263.811 bản ghi theo archive đã audit; không có PCAP trong danh mục tệp.
+Metadata response lưu ngoài Git tại
+`.local/runs/simargl-capture-holdout-preflight/kaggle-dataset-metadata-20261220.json`
+(SHA-256 `6fc27e0c9d3a3922a26e72793a907039df5d39757b2b0df8cd50335ebcd26028`).
+[Bài gốc](https://doi.org/10.3390/s21134319) mô tả dữ liệu phát hành theo
+NetFlow v9 và chỉ nói dataset sẽ được công bố trên website dự án; website
+[SIMARGL hiện hành](https://simargl.eu/) không cung cấp liên kết tải PCAP.
+Điều này xác nhận rằng các phép giữ part/ngày hiện tại chỉ có thể được gọi là
+file/date hoặc scenario holdout từ CSV công khai. Metadata public không chứng
+minh rằng không tồn tại một bản raw bị giới hạn truy cập ở nơi khác; chưa có
+nguồn PCAP/session được công bố hoặc cung cấp trong workspace để nâng cấp kết
+luận capture independence.
+
 **Bằng chứng còn thiếu để tái lập P0** gồm log từng seed, danh tính split và
 checksum của bản dữ liệu lịch sử. Kết quả xác minh nguồn sensor cho phép
 chạy lại từ CSV công khai theo một cấu hình mới có manifest.
