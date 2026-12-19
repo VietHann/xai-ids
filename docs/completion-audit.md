@@ -9,7 +9,7 @@ SOC review hoặc SLA. [Report và receipts](ctu-idseval6-stage1-transfer.md).
 
 **Full suite mới nhất, 19/12/2026:** sau tích hợp report/receipt CTU và đổi
 package builder sang suite receipt mới nhất, packet suite đạt **445 passed,
-0 skipped, 19 warnings trong 52,85 giây**. Xem
+0 skipped, 19 warnings trong 58,22 giây**. Xem
 [receipt](results/test-suite-20261219-ctu-idseval6.md).
 
 **Cập nhật E6 18/12/2026:** GeNIS packetization đã được rerun sau khi sửa lỗi coi Ethernet padding là TCP payload. Các claim `+3 byte` và paired TreeSHAP Jaccard 0,785 trong snapshot audit bên dưới là lỗi thời; kết quả hiện hành là không có byte/window delta, 15/100 decision flips, Jaccard 0,769. Xem [báo cáo và receipts corrected](e6-genis-packetization-corrected.md).
