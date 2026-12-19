@@ -1,8 +1,10 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
 **Suite phần mềm mới nhất (19/12/2026):** full packet suite đạt **443 passed,
-0 skipped, 5 warnings trong 89,62 giây**, gồm regression cho phép transfer
+0 skipped, 5 warnings trong 113,78 giây**, gồm regression cho phép transfer
 CTU-IDSEVAL-6 và package inventory. Xem [receipt](results/test-suite-20261219-ctu-idseval6.md).
+
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-ctu-idseval6-20261219/xai-ids-research-results-2026-12-19.zip` (787 thành viên; CRC và hash từng thành viên đã kiểm). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU và runner/test; không chứa PCAP thô hay flow rows.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
@@ -12,7 +14,7 @@ Xem [report, protocol và receipts](ctu-idseval6-stage1-transfer.md).
 
 **Bổ sung SIMARGL cross-version transfer, 19/12/2026:** bundle Core Stage 1 SIMARGL2021 `LABEL` và threshold source-validation được giữ nguyên khi chấm SIMARGL2022 `ALERT` đủ 30.148.258 publisher rows. FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; model bỏ sót toàn bộ DoS, nhưng phát hiện gần như toàn bộ Port Scanning, cùng 29,27% false alarms trên Normal. Kết quả hậu kiểm vì target đã được dùng trước trong E1/Core 2022, không thay mẫu số E1 chính. Runner, protocol và aggregate-only hash-bound receipt nằm trong [report](simargl-cross-version-transfer.md) và [JSON](results/simargl-cross-version-transfer-20261219.json).
 
-**Kiểm tra full packet suite trên source `d78e4f1`, 19/12/2026:** **437 passed, 0 skipped, 5 warnings trong 48,33 giây**; receipt có lệnh và runtime. Kết quả này là hồi quy phần mềm, không phải metric nghiên cứu. Xem [receipt mới nhất](results/test-suite-20261219-simargl-cross-version.md), [report transfer](simargl-cross-version-transfer.md), [runbook local](local-runtime.md) và gói bàn giao đầy đủ trong `.local/runs/final-delivery-simargl-cross-version-20261219/`.
+**Suite 437 lượt trên source `d78e4f1` là mốc lịch sử**, receipt còn tại [đây](results/test-suite-20261219-simargl-cross-version.md). Suite hiện hành 443 lượt và gói mới nhất được dẫn ở đầu tài liệu.
 
 **CLI NSL-KDD kiểm lại 19/12/2026:** bundle clean-room hiện có chạy được detect-and-explain trong Docker CPU: mixed 4 dòng/2 alert/2 giải thích; clear 2 dòng/0 alert/0 Stage 2. Bundle legacy có hard links bị verifier từ chối trước khi scoring; lượt kiểm dùng bundle độc lập và không sửa bản cũ. Đây là smoke test, không phải metric chất lượng hay SLA. Xem [receipt hash-bound](results/core-nsl-cli-post-audit-20261219.json) và [runbook](core-nsl-reproduce.md).
 
@@ -144,7 +146,7 @@ Kỳ vọng: mixed **4 dòng → 2 alert có giải thích**; clear **2 dòng �
 
 Đánh giá bổ sung [IoT-23 PCAP](results/e6-iot23-preflight-20261217.md) đã trích xuất hai capture bằng CICFlowMeter 4.0 và ghép nhãn Zeek theo interval một cách bảo thủ, giữ 4.107/6.634 hàng Capture 34 và 2.498/4.213 hàng Capture 8. Model 7 feature riêng bỏ sót mọi malicious ở cả hai capture. Phép mới chấm CICIDS 15-feature bundles seed42–46 tại threshold E1 đóng băng: Capture 34 FNR 0,76% ± 0,03 pp, FPR 94,82% ± 0,20 pp, AUC 0,776 ± 0,114; Capture 8 FNR 0%, FPR 100%, AUC 0,438. Cả ba đều có báo động giả rất cao, dùng interval mapping khám phá và không đổi E1 denominator hay đóng holdout độc lập, Stage 2, live input hoặc structural E6 ([Capture 34 join/transfer](results/iot23-ctu34-e1-15feature-transfer-20261218.json), [Capture 8 join/transfer](results/iot23-ctu8-e1-15feature-transfer-20261218.json)). Capture 21 v2 chỉ map 853/3.568 CFM rows, với 4 malicious support; xem [protocol](iot23-v2-capture-transfer-protocol.md) và [report/receipts](results/iot23-v2-capture21-transfer-20261218.md).
 
-Gói bàn giao ngày 19/12 mới nhất tại `.local/runs/final-delivery-simargl-cross-version-20261219/xai-ids-research-results-2026-12-19.zip` bổ sung report, protocol, aggregate receipt và runner hash cho phép SIMARGL2021→SIMARGL2022 hậu kiểm; receipt full suite **437 passed**. Gói giữ nguyên các bằng chứng CICIDS2018, CyberFlowIoT, IoMT, CICIDS capture-day và SIMARGL grouped-vector đã có. SHA-256 gói nằm trong sidecar `.zip.sha256`. Các gói trước được giữ làm lịch sử. Aggregate dùng receipt SIMARGL grouped-vector đúng manifest; split cũ được giữ ở phần lịch sử. Lệnh tạo gói nằm trong [script đóng gói](local-runtime.md#đóng-gói-kết-quả-để-bàn-giao). Gói không chứa dữ liệu raw hoặc artifact theo từng flow.
+Các gói trước ngày 19/12 được giữ làm lịch sử. Aggregate dùng receipt SIMARGL grouped-vector đúng manifest; split cũ được giữ ở phần lịch sử. Lệnh tạo gói nằm trong [script đóng gói](local-runtime.md#đóng-gói-kết-quả-để-bàn-giao). Gói mới nhất không chứa dữ liệu raw hoặc artifact theo từng flow.
 
 ## 4. Roadmap ưu tiên để nghiệm thu
 
