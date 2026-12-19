@@ -7,7 +7,7 @@ chứng bổ sung, không đổi mẫu số SIMARGL2021 `LABEL` và không khép
 holdout capture/session, XAI faithfulness hoặc production acceptance.
 [Report và receipts](ctu-idseval6-stage1-transfer.md).
 
-Packet suite mới nhất đạt **443 passed, 0 skipped, 5 warnings trong 89,62 giây**
+Packet suite mới nhất đạt **443 passed, 0 skipped, 5 warnings trong 113,78 giây**
 trên Docker `xai-ids:packet`; xem [receipt](results/test-suite-20261219-ctu-idseval6.md).
 
 **Cập nhật Core CLI và E2, 19/12/2026:** NSL-KDD, CICIDS-2017 và SIMARGL2021 public v1 `LABEL` đều chạy mixed/clear detect-and-explain từ bundle hiện có trong Docker CPU; receipts hash-bound ở [NSL](results/core-nsl-cli-post-audit-20261219.json), [CICIDS](results/core-cicids-cli-post-audit-20261219.json) và [SIMARGL](results/core-simargl-cli-post-audit-20261219.json). Đây là smoke tests, không đổi model/ngưỡng hoặc mẫu số E1. TabNet `stage2.py` và E2 runner hỗ trợ checkpoint/resume theo epoch; checkpoint khóa dữ liệu sau resampling, recipe, mã nguồn và runtime, đồng thời khôi phục optimizer/RNG/early stopping. Mô phỏng ngắt sau hai epoch cho xác suất và metadata khớp chính xác lượt liền mạch. Full packet suite mới nhất trên source `d78e4f1` đạt **437 passed, 0 skipped, 5 warnings trong 48,33 giây** ([receipt](results/test-suite-20261219-simargl-cross-version.md)); regression mới gồm phép SIMARGL cross-version và manifest đóng gói. Đây là kiểm software; regression SIMARGL E6 metadata vẫn giữ nguyên JSON gốc và correction receipt. Core CLI vẫn resume ở ranh giới stage.
