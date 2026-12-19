@@ -13,12 +13,17 @@ Năm CICIDS E1 model/threshold frozen cho benign-file FPR **20,35% ± 44,36 pp**
 capture-label hậu kiểm ngoài E1/E6; không gộp hai file hoặc gọi là holdout
 xác nhận. [Protocol/report/receipts](e6-medbiot-mirai-lock-transfer.md).
 
+Audit PSI hậu kiểm mô tả độ lệch biên lớn nhất ở `Init_Win_bytes_backward`
+(PSI 18,00) trên benign lock và `Subflow Fwd Bytes` (PSI 9,53) trên Mirai C&C.
+Bin lấy từ CICIDS `X_train`; audit không dùng nhãn, không giải thích nguyên
+nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-medbiot-mirai-lock-shift-20261220.json).
+
 **Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **456 passed,
 0 skipped, 19 warnings trong 66,86 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
 MedBIoT preflight, transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261220-current-head.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (**821 thành viên; CRC và 820 hash thành viên đã kiểm**). SHA-256 ZIP nằm trong sidecar `.zip.sha256`. Gói gồm CTU TreeSHAP, CyberFlowIoT third-session, MedBIoT Mirai lock protocol/report/receipts và các aggregate đã tổng hợp; không chứa PCAP thô hay row-level traffic/scores.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (sẽ dựng lại sau audit PSI MedBIoT). SHA-256 ZIP nằm trong sidecar `.zip.sha256`. Gói aggregate không chứa PCAP thô hay row-level traffic/scores.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được

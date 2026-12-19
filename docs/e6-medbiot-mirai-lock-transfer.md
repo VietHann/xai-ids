@@ -64,6 +64,23 @@ chạy lại CFM bằng `bash scripts/run_medbiot_mirai_cfm.sh`, sau đó chấm
 image ID `sha256:a8da8ddb118d6c18bd2bb07c28dc324264404071e1ea11274b4dc98a4bb0b3f5`.
 Raw features/score vectors giữ trong `.local/runs/`; không cần đưa chúng vào Git.
 
+## Mô tả dịch chuyển feature sau scoring
+
+Sau khi xem metric transfer, một audit mô tả hậu nghiệm so sánh CICIDS E1
+`X_train` (đã MaxAbs-scale bằng tham số fit trên train) với các flow MedBIoT
+đã áp đúng scale nguồn. PSI từng feature dùng decile cutpoint chỉ từ source
+train và pseudocount `1e-6`; không dùng nhãn target, và không ảnh hưởng score,
+ngưỡng hoặc protocol. Benign lock có PSI cao nhất ở
+`Init_Win_bytes_backward` (**18,00**) và `Init_Win_bytes_forward` (**16,59**);
+Mirai C&C có PSI cao nhất ở `Subflow Fwd Bytes` (**9,53**) và `Destination
+Port` (**8,46**). Các PSI lớn cho thấy phân phối biên khác mạnh trong cách
+chia bin này; chúng không xác định feature nào gây lỗi seed 43, không kiểm tra
+dịch chuyển đa biến và không chứng minh quan hệ nhân quả. Vì phép chọn được
+thực hiện sau khi thấy metric, đây chỉ là mô tả hậu kiểm. Công thức, source
+hashes, runtime và toàn bộ feature summary ở [shift receipt](results/e6-medbiot-mirai-lock-shift-20261220.json);
+có thể tái tạo bằng `scripts/local.sh` với image `xai-ids:benchmark` và
+`scripts/audit_medbiot_mirai_shift.py`.
+
 ## Diễn giải
 
 Kết quả cho thấy CICIDS operating point không chuyển ổn định sang nguồn
