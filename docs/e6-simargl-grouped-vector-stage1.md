@@ -24,11 +24,12 @@ LIME kém baseline hằng rõ rệt trên neighbor thật. Kết quả này là 
 
 Split E1 là random grouped-vector split, không phải holdout capture/session/time. Anchor lấy từ test đã dùng trong E1; validation neighbors cũng là split đã dùng để phát triển/chọn threshold. Chỉ có 415 Port Scanning test pairs, nên 30 anchor lớp này là toàn bộ mẫu chọn được từ support nhỏ.
 
-`result.json` giữ nguyên hash của lần chạy. Các trường mô tả `test_scope` và `limitations` trong file vẫn mang chuỗi cũ nói về “full-archive label-conflict curation”. Trường này không khớp protocol thực tế: SHA của bảy prepared inputs, E1 manifest và mọi refit receipt khớp chính xác grouped-vector E1, trong đó 2.773 conflict groups được giữ trong partition. Không sửa JSON để tránh làm sai artifact receipt; đây là lỗi metadata văn bản được ghi công khai tại đây. Các trường hashes và receipt quyết định provenance.
+`result.json` gốc được giữ nguyên byte-for-byte để bảo toàn artifact run. Hai trường mô tả của nó từng nhầm ghi “full-archive label-conflict curation”, không khớp protocol đã chạy. Bản [metadata-corrected JSON](results/e6-stage1-simargl-grouped-vector/result-metadata-corrected.json) chỉ sửa `test_scope` và phần tử cuối `limitations`; [receipt hiệu chỉnh](results/e6-stage1-simargl-grouped-vector/metadata-correction-receipt.json) ràng buộc SHA-256 trước/sau và xác nhận hash của toàn bộ nội dung còn lại không đổi. Report aggregate dùng bản corrected. Input hashes, E1 manifest, năm refit receipt và metric values không bị sửa; protocol vẫn là random grouped-vector, không phải capture/session holdout.
 
 ## Bằng chứng
 
 - [Kết quả E1 grouped-vector](simargl-public-grouped-vector.md)
 - [Result JSON](results/e6-stage1-simargl-grouped-vector/result.json)
+- [Metadata-corrected copy and receipt](results/e6-stage1-simargl-grouped-vector/result-metadata-corrected.json) · [correction code](../scripts/correct_e6_simargl_metadata.py)
 - [Refit manifest, năm seed receipts, artifact receipt](results/e6-stage1-simargl-grouped-vector/)
 - [Packer/verifier](../scripts/package_e6_simargl_grouped.py)

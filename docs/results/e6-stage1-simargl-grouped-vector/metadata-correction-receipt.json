@@ -1,0 +1,24 @@
+{
+  "all_other_content_sha256_before_after": "a5d6784610b272b98d92605120f03dc3679f0239cf272b286326e1136a88c3f9",
+  "corrected_path": "docs/results/e6-stage1-simargl-grouped-vector/result-metadata-corrected.json",
+  "corrected_sha256": "5c94604d21010a3262e55fbc1163fee9eae799e8a9d9b0592167cbc152da267f",
+  "correction": "descriptive-metadata-only",
+  "correction_script_path": "scripts/correct_e6_simargl_metadata.py",
+  "correction_script_sha256": "8ed832524bd97b06e01b342a4c53af1485ba2531d3d5782bb28a6ed3a4a3ee62",
+  "fields_changed": [
+    "test_scope",
+    "limitations[-1]"
+  ],
+  "new_values": {
+    "limitations[-1]": "SIMARGL public-LABEL uses grouped-vector split; 2,773 conflicting-label vector groups are retained within one partition; this random-vector split is not an independent capture/session holdout.",
+    "test_scope": "SIMARGL2021 public-LABEL grouped-vector random split; conflicting-label feature vectors retained within one partition; not capture/session holdout"
+  },
+  "old_values": {
+    "limitations[-1]": "SIMARGL public-LABEL inherited pre-split full-archive label-conflict curation; this random unique-vector split is not an independent capture.",
+    "test_scope": "SIMARGL2021 public-LABEL unique-vector stratified random split after full-archive label-conflict curation; not capture holdout"
+  },
+  "result_metrics_or_provenance_modified": false,
+  "schema_version": 1,
+  "source_path": "docs/results/e6-stage1-simargl-grouped-vector/result.json",
+  "source_sha256": "57b611d4f1caf217b6e1bc4adb6eee80aafd8b2fafe6223404186e59a139a944"
+}
