@@ -59,6 +59,25 @@ def psi_with_reference_quantile_bins(reference, target, *, epsilon: float = 1e-6
     }
 
 
+def validate_receipt_bindings(preflight: dict, transfer: dict, *, preflight_sha256: str,
+                              transform_sha256: str, transform_bundle_sha256: str) -> None:
+    """Reject a shift audit if it is not tied to the exact scored inputs."""
+    if transfer.get("preflight_receipt_sha256") != preflight_sha256:
+        raise ValueError("Transfer score is not bound to the current preflight receipt")
+    if transfer.get("source_transform_sha256") != transform_sha256:
+        raise ValueError("Transfer score uses a different CICIDS feature transform")
+    if transfer.get("source_transform_bundle_sha256") != transform_bundle_sha256:
+        raise ValueError("Transfer score uses a different CICIDS source bundle")
+    for capture_id, gate_item in preflight.get("captures", {}).items():
+        scored = transfer.get("per_capture", {}).get(capture_id)
+        if scored is None:
+            raise ValueError(f"Transfer receipt is missing capture: {capture_id}")
+        if (scored.get("target_csv_sha256") != gate_item.get("sha256")
+                or scored.get("target_source_pcap_sha256") != gate_item.get("source_pcap_sha256")
+                or scored.get("support") != gate_item.get("eligible_finite_15_feature_rows")):
+            raise ValueError(f"Transfer receipt target identity/support differs: {capture_id}")
+
+
 def load_target(capture_id: str, preflight: dict) -> np.ndarray:
     item = preflight["captures"][capture_id]
     csv_path = ROOT / item["path"]
@@ -90,18 +109,22 @@ def main() -> None:
     transfer = json.loads(TRANSFER.read_text(encoding="utf-8"))
     if pre.get("status") != "preflight_passed_score_blind" or not pre.get("scoring_permitted"):
         raise ValueError("Score-blind preflight is not passed")
-    if transfer.get("preflight_receipt_sha256") != sha256(PREFLIGHT):
-        raise ValueError("Transfer score is not bound to the current preflight receipt")
-    if transfer.get("source_transform_sha256") != sha256(TRANSFORM):
-        raise ValueError("Transfer score uses a different CICIDS feature transform")
     bundle = json.loads(TRANSFORM_BUNDLE.read_text(encoding="utf-8"))
     if bundle.get("files", {}).get("cic-transform.json") != sha256(TRANSFORM):
         raise ValueError("Source transform differs from CICIDS source bundle")
+    validate_receipt_bindings(
+        pre, transfer, preflight_sha256=sha256(PREFLIGHT),
+        transform_sha256=sha256(TRANSFORM),
+        transform_bundle_sha256=sha256(TRANSFORM_BUNDLE),
+    )
     meta = json.loads(META.read_text(encoding="utf-8"))
     if (meta.get("dataset") != "CICIDS-2017" or meta.get("scaler") != "maxabs"
             or meta.get("oversample") != "none"
             or meta.get("feature_names") != list(E1_15_TARGET_FEATURES)):
         raise ValueError("CICIDS training split metadata does not match frozen E1 feature contract")
+    prepared_hashes = json.loads(TRANSFORM.read_text(encoding="utf-8")).get("prepared_sha256", {})
+    if prepared_hashes.get("meta.json") != sha256(META) or prepared_hashes.get("X_train.pkl") != sha256(TRAIN):
+        raise ValueError("CICIDS source train/meta hashes differ from the frozen transform")
     with TRAIN.open("rb") as stream:
         frame = pickle.load(stream)
     train_names = list(frame.columns)

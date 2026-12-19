@@ -452,6 +452,7 @@ SOURCE_FILES = (
     "tests/test_cyberflow_stage1_transfer.py",
     "tests/test_cyberflow_cfm_join.py",
     "tests/test_medbiot_mirai_preflight.py",
+    "tests/test_medbiot_mirai_shift.py",
     "scripts/run_study.py",
     "tests/test_run_study_plan.py",
     "scripts/audit_ciciomt2024_pcap_test.py",
