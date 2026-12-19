@@ -13,6 +13,13 @@ Init_Win_bytes_backward, Bwd Packet Length Mean và Total Length of Bwd Packets.
 Đây là mô tả model output trong tập joined có coverage thấp, không phải bằng
 chứng faithfulness/causality hay acceptance. [Protocol, report, receipt](results/ctu-idseval6-posthoc-xai-20261220.md).
 
+**Transfer bổ sung MedBIoT Mirai lock (20/12/2026):** năm CICIDS E1 model
+đóng băng cho FPR **20,35% ± 44,36 pp** trên 43.685 benign rows (seed 43 là
+99,70%) và FNR **29,32% ± 0,26 pp** trên 382 attack rows. Capture labels chỉ
+cho phép metric theo file; AUC không xác định trên file đơn lớp. Kết quả hậu
+kiểm này nằm ngoài E1/E6 và không phải adjudicated holdout. Xem
+[protocol/report/receipts](e6-medbiot-mirai-lock-transfer.md).
+
 **Ngày chốt bằng chứng: 20/12/2026.** Đây là báo cáo tổng hợp từ các lần chạy và artifact đã kiểm trong repository. Báo cáo kết luận trong đúng phạm vi dữ liệu/split được chạy; không xem đây là nghiệm thu chính thức hay bằng chứng triển khai production.
 
 ## Tóm tắt
@@ -164,6 +171,10 @@ Một lượt cross-capture score-blind được khóa trước khi đọc flow 
 ## CyberFlowIoT third-session follow-up
 
 Một cặp session kế tiếp được khóa bằng protocol trước khi tải target flow rows hoặc xem score: benign 00003 và Nmap 30. Strict join giữ 7.837 dòng (4.835 benign, 3.002 Nmap); cổng score-blind 20+20 và schema 15 feature đạt. Năm CICIDS E1 LightGBM models ở cutoff nguồn cho FNR trung bình 52,225% ± 28,468 pp, FPR 0,534% ± 1,000 pp, recall 47,775% ± 28,468 pp, ROC-AUC 0,9956 ± 0,0064. Recall theo seed dao động mạnh; benign capture không có malicious support, còn Nmap capture có 197 dòng nhãn Benign. Đây là phép post-hoc trong cùng dataset đã khảo sát, với NFStream→CICFlowMeter shift và nhãn publisher chưa adjudicate độc lập; ngoài E1/E6, không xác nhận holdout độc lập hay production. Xem [báo cáo per-capture/per-seed](e6-cyberflow-third-session-followup.md), [protocol khóa trước](cyberflow-third-session-transfer-protocol-20261220.md), [join receipt](results/e6-cyberflow-third-session-join-20261220.json) và [score receipt](results/e6-cyberflow-third-session-transfer-20261220.json).
+
+## MedBIoT Mirai lock transfer
+
+Protocol score-blind chọn cặp PCAP benign/attack cùng thiết bị lock. CICFlowMeter 4.0 tạo 43.685 benign và 382 Mirai C&C attack rows đủ 15 feature; năm CICIDS E1 models/threshold frozen cho benign-file FPR **20,35% ± 44,36 pp**, attack-file FNR **29,32% ± 0,26 pp**. Seed 43 có benign FPR 99,70%, trong khi bốn seed còn lại 0,42–0,59%, cho thấy một seed có operating-point failure nghiêm trọng. File-level publisher labels confound class với capture nên không gộp file, không báo AUC hoặc khoảng tin cậy trên flow rows. Đây là external diagnostic hậu kiểm, ngoài E1/E6, chưa có per-flow adjudication. Xem [protocol](medbiot-mirai-lock-transfer-protocol-20261220.md), [report](e6-medbiot-mirai-lock-transfer.md) và [preflight/score receipts](results/e6-medbiot-mirai-lock-preflight-20261220.json).
 
 ## IoT-23 v2 packetization support preflights
 

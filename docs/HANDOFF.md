@@ -6,6 +6,13 @@ không tải dữ liệu hoặc score model. Chi tiết schema/hash và căn c�
 [provenance/holdout](data-provenance-and-holdout.md). Colab CLI đã xác thực,
 nhưng hiện không có session chạy hay lượt train GPU còn thiếu.
 
+**Transfer MedBIoT Mirai lock, 20/12/2026:** protocol score-blind khóa một
+cặp benign/attack cùng thiết bị; CFM 4.0 tạo 43.685/382 dòng đủ 15 feature.
+Năm CICIDS E1 model/threshold frozen cho benign-file FPR **20,35% ± 44,36 pp**
+(seed 43 đạt 99,70%) và attack-file FNR **29,32% ± 0,26 pp**. Đây là kết quả
+capture-label hậu kiểm ngoài E1/E6; không gộp hai file hoặc gọi là holdout
+xác nhận. [Protocol/report/receipts](e6-medbiot-mirai-lock-transfer.md).
+
 **Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **452 passed,
 0 skipped, 19 warnings trong 53,99 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
 transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem

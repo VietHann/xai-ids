@@ -13,6 +13,13 @@ Normal/Attack qua năm model seed frozen, sai số cộng tối đa `5.33e-14`.
 Các kết quả nằm ngoài mẫu số E1/E6 và không được tính là kiểm định
 faithfulness độc lập hay utility của SOC; xem [report và protocol](results/ctu-idseval6-posthoc-xai-20261220.md).
 
+**Transfer MedBIoT Mirai lock, 20/12/2026:** gate score-blind qua với 43.685
+benign và 382 C&C attack rows đủ 15 feature. Năm CICIDS E1 seed frozen cho
+FPR benign **20,35% ± 44,36 điểm %** (seed 43 gần 100%) và FNR attack
+**29,32% ± 0,26 điểm %**. Nhãn ở mức capture, không có adjudication từng flow;
+không gộp metric giữa hai file. Đây là post-hoc external diagnostic ngoài
+E1/E6, không thay holdout độc lập ([protocol, report, receipts](e6-medbiot-mirai-lock-transfer.md)).
+
 **Bảng chuẩn hóa E6:** [so sánh fidelity, agreement/stability, latency và feature-deletion sensitivity](e6-cross-stage-summary.md) được tính theo receipts hiện hành, giữ riêng các estimand khác nhau và ghi rõ sample SD qua model seed.
 
 **IoMT-TrafficData v4 diagnostic:** [report](results/iomt-trafficdata-stage1-transfer-v4-20261219.md)

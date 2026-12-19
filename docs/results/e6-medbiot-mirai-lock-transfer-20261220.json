@@ -1,0 +1,337 @@
+{
+  "aggregate": "not pooled: the target class label is constant within each separate capture file",
+  "created_at_utc": "2026-12-19T19:27:13.487671+00:00",
+  "feature_names": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "limits": [
+    "This was selected after earlier transfer analyses and is supplementary post-hoc evidence, outside E1/E6 denominators.",
+    "The publisher provides capture/source-level labels; this project did not independently adjudicate each flow.",
+    "Class is confounded with capture file, device scenario, and PCAP provenance; per-file FPR/FNR are diagnostic only.",
+    "No pooled AUC, pooled confusion matrix, flow-independent confidence interval, capture-population estimate, or production claim is made.",
+    "A low-flow-volume attack capture and much larger benign capture are not exchangeable samples or workload prevalence estimates."
+  ],
+  "models": [
+    {
+      "best_iteration": 256,
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "seed": 42,
+      "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "source_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+      "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+      "threshold": 0.0017242140531065443
+    },
+    {
+      "best_iteration": 293,
+      "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "seed": 43,
+      "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+      "source_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+      "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+      "threshold": 0.0011864844013057129
+    },
+    {
+      "best_iteration": 257,
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "seed": 44,
+      "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+      "source_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+      "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+      "threshold": 0.0018825626839917753
+    },
+    {
+      "best_iteration": 251,
+      "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "seed": 45,
+      "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+      "source_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+      "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+      "threshold": 0.0017993830970112104
+    },
+    {
+      "best_iteration": 283,
+      "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "seed": 46,
+      "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+      "source_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+      "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+      "threshold": 0.0013771249236897796
+    }
+  ],
+  "per_capture": {
+    "mirai_leg_lock": {
+      "auc": null,
+      "auc_reason": "Each PCAP has a single publisher capture-level class label.",
+      "per_seed": [
+        {
+          "fn": null,
+          "fnr": null,
+          "fp": 201,
+          "fpr": 0.004601121666475907,
+          "inference_ms_per_row": 0.004136229621043286,
+          "inference_seconds": 0.18069119099527597,
+          "recall": null,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_leg_lock-seed42-scores.f64le",
+          "score_sha256": "8e3d1e57d93c70340e409244d977f8d232b3d19d857e7db26765efb121abd64e",
+          "seed": 42,
+          "threshold": 0.0017242140531065443,
+          "tn": 43484,
+          "tp": null
+        },
+        {
+          "fn": null,
+          "fnr": null,
+          "fp": 43556,
+          "fpr": 0.9970470413185304,
+          "inference_ms_per_row": 0.004528458327199094,
+          "inference_seconds": 0.19782570202369243,
+          "recall": null,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_leg_lock-seed43-scores.f64le",
+          "score_sha256": "183a91dd40f74db4f980135059444d4d2fffbd3bc55b5b2b50946766ff28fd4d",
+          "seed": 43,
+          "threshold": 0.0011864844013057129,
+          "tn": 129,
+          "tp": null
+        },
+        {
+          "fn": null,
+          "fnr": null,
+          "fp": 185,
+          "fpr": 0.004234863225363397,
+          "inference_ms_per_row": 0.003599282339459595,
+          "inference_seconds": 0.1572346489992924,
+          "recall": null,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_leg_lock-seed44-scores.f64le",
+          "score_sha256": "ea23a3f9016343123bf1b7aaafed36f9ae7a6f4e4e259658e55182881a0fde3f",
+          "seed": 44,
+          "threshold": 0.0018825626839917753,
+          "tn": 43500,
+          "tp": null
+        },
+        {
+          "fn": null,
+          "fnr": null,
+          "fp": 259,
+          "fpr": 0.005928808515508756,
+          "inference_ms_per_row": 0.004908733158477339,
+          "inference_seconds": 0.21443800802808255,
+          "recall": null,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_leg_lock-seed45-scores.f64le",
+          "score_sha256": "88f057dbfa4f9dbcf2941dbd2eb068caf4d2a5ccc452344c0b7266bdde686c14",
+          "seed": 45,
+          "threshold": 0.0017993830970112104,
+          "tn": 43426,
+          "tp": null
+        },
+        {
+          "fn": null,
+          "fnr": null,
+          "fp": 238,
+          "fpr": 0.005448094311548586,
+          "inference_ms_per_row": 0.004057791896573316,
+          "inference_seconds": 0.17726463900180534,
+          "recall": null,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_leg_lock-seed46-scores.f64le",
+          "score_sha256": "15ce72da602a2c9bc05676264084ef0304a403bbdfcb295f4226a937c2c530e8",
+          "seed": 46,
+          "threshold": 0.0013771249236897796,
+          "tn": 43447,
+          "tp": null
+        }
+      ],
+      "publisher_capture_label": "Benign",
+      "score_distribution_by_seed": [
+        {
+          "max": 0.9906412750150697,
+          "median": 0.0005431486305885496,
+          "min": 7.743016756500498e-07,
+          "seed": 42
+        },
+        {
+          "max": 0.9804200499458087,
+          "median": 0.0018919313327120048,
+          "min": 7.228937006892395e-07,
+          "seed": 43
+        },
+        {
+          "max": 0.9594898593968814,
+          "median": 0.0003086746849150312,
+          "min": 6.939203216412382e-07,
+          "seed": 44
+        },
+        {
+          "max": 0.9788306117446332,
+          "median": 0.0005901838929203929,
+          "min": 1.1080821428423582e-06,
+          "seed": 45
+        },
+        {
+          "max": 0.9722626316297256,
+          "median": 0.000568029826043435,
+          "min": 2.0596517917369e-07,
+          "seed": 46
+        }
+      ],
+      "seed_metric_mean": 0.2034519858074854,
+      "seed_metric_name": "fpr",
+      "seed_metric_sd_sample": 0.44363362892316827,
+      "support": 43685,
+      "target_csv_sha256": "15e2fff2f394acd72079145b4c45ddfed2342695158537ab9bae54249368ebe9",
+      "target_source_pcap_sha256": "61085584f55879bf0b4c75292a852fd5d4a27d0e165cfee18558eb74b67c3ec7"
+    },
+    "mirai_mal_CC_lock": {
+      "auc": null,
+      "auc_reason": "Each PCAP has a single publisher capture-level class label.",
+      "per_seed": [
+        {
+          "fn": 113,
+          "fnr": 0.29581151832460734,
+          "fp": null,
+          "fpr": null,
+          "inference_ms_per_row": 0.009131290540294185,
+          "inference_seconds": 0.003488152986392379,
+          "recall": 0.7041884816753927,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_mal_CC_lock-seed42-scores.f64le",
+          "score_sha256": "ac2be6265d3a7a216518c44396eafd16ebcb8b2b76ad397f618264011464f838",
+          "seed": 42,
+          "threshold": 0.0017242140531065443,
+          "tn": null,
+          "tp": 269
+        },
+        {
+          "fn": 111,
+          "fnr": 0.2905759162303665,
+          "fp": null,
+          "fpr": null,
+          "inference_ms_per_row": 0.011151387412296071,
+          "inference_seconds": 0.004259829991497099,
+          "recall": 0.7094240837696335,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_mal_CC_lock-seed43-scores.f64le",
+          "score_sha256": "feb33394488e1c05a353322160db612b896f8220a30283297ac03781e44a2126",
+          "seed": 43,
+          "threshold": 0.0011864844013057129,
+          "tn": null,
+          "tp": 271
+        },
+        {
+          "fn": 113,
+          "fnr": 0.29581151832460734,
+          "fp": null,
+          "fpr": null,
+          "inference_ms_per_row": 0.008605468587910864,
+          "inference_seconds": 0.00328728900058195,
+          "recall": 0.7041884816753927,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_mal_CC_lock-seed44-scores.f64le",
+          "score_sha256": "572f9068988457db2359291374773b904d3537bc7e8a80c1537719ed3e1492e1",
+          "seed": 44,
+          "threshold": 0.0018825626839917753,
+          "tn": null,
+          "tp": 269
+        },
+        {
+          "fn": 111,
+          "fnr": 0.2905759162303665,
+          "fp": null,
+          "fpr": null,
+          "inference_ms_per_row": 0.010872567992862216,
+          "inference_seconds": 0.004153320973273367,
+          "recall": 0.7094240837696335,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_mal_CC_lock-seed45-scores.f64le",
+          "score_sha256": "68024bbc52f267f139f00c0542e24e465dd89ab5d4fcae5f05af6fbe2b376077",
+          "seed": 45,
+          "threshold": 0.0017993830970112104,
+          "tn": null,
+          "tp": 271
+        },
+        {
+          "fn": 112,
+          "fnr": 0.2931937172774869,
+          "fp": null,
+          "fpr": null,
+          "inference_ms_per_row": 0.009268780235269385,
+          "inference_seconds": 0.003540674049872905,
+          "recall": 0.7068062827225131,
+          "score_path_local_only": "/work/medbiot-mirai-lock-20261220/target-scores-local-only/mirai_mal_CC_lock-seed46-scores.f64le",
+          "score_sha256": "9cb04592ebb2ef6b253d92ed8eb5931b4ea2c51e1b292fd2eb7049c9634765c7",
+          "seed": 46,
+          "threshold": 0.0013771249236897796,
+          "tn": null,
+          "tp": 270
+        }
+      ],
+      "publisher_capture_label": "Attack",
+      "score_distribution_by_seed": [
+        {
+          "max": 0.9978597099916192,
+          "median": 0.2858845807921092,
+          "min": 2.4431111081606314e-07,
+          "seed": 42
+        },
+        {
+          "max": 0.9996176023128105,
+          "median": 0.3743199522842957,
+          "min": 4.2548491163623796e-08,
+          "seed": 43
+        },
+        {
+          "max": 0.9992393575235232,
+          "median": 0.5117605783820088,
+          "min": 4.375392598085111e-08,
+          "seed": 44
+        },
+        {
+          "max": 0.9991981110079301,
+          "median": 0.46524165027218445,
+          "min": 2.2552703843864113e-07,
+          "seed": 45
+        },
+        {
+          "max": 0.999324067618646,
+          "median": 0.4133846545458697,
+          "min": 8.540785603637287e-08,
+          "seed": 46
+        }
+      ],
+      "seed_metric_mean": 0.2931937172774869,
+      "seed_metric_name": "fnr",
+      "seed_metric_sd_sample": 0.0026178010471204216,
+      "support": 382,
+      "target_csv_sha256": "5f76685192e73630fb037e0242e82ee0adc16dbd8614eac3c8998ae39842d55d",
+      "target_source_pcap_sha256": "46c4aa646523fbe3cf8a804599a59af1b31ad835e59c5696071a1b382a6df70b"
+    }
+  },
+  "preflight_receipt_sha256": "d4de09823c4322685c66741d7578b5eaae5c8856bbd8d3565b63623bf1cd611e",
+  "protocol_amendment_sha256": "fec4413b9388fec8b653aa66cc77112f67f92aea7d5e710beb3a9e3ecca3c6d6",
+  "protocol_sha256": "621ec8819e595fd32c6d38b46eb386b913c2c40d0f33f7191ad6a92a733f4bfd",
+  "runtime": {
+    "container_image": "xai-ids:benchmark",
+    "container_image_id": "sha256:a8da8ddb118d6c18bd2bb07c28dc324264404071e1ea11274b4dc98a4bb0b3f5",
+    "cpu_limit": 2,
+    "lightgbm": "4.7.0",
+    "memory_limit": "7g",
+    "numpy": "1.26.4",
+    "python": "3.12.16 (main, Nov 24 2026, 05:00:06) [GCC 14.2.0]",
+    "scikit_learn": "1.5.2"
+  },
+  "schema_version": 1,
+  "scope": "Five hash-verified CICIDS Stage 1 LightGBM E1 models and source validation thresholds scored on two score-blind-gated MedBIoT capture files; source scaling only, no refit. Each capture is reported separately with publisher capture-level labels.",
+  "source_dataset": "CICIDS-2017",
+  "source_transform_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+  "source_transform_sha256": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4",
+  "status": "completed_exploratory_external_stage1_transfer",
+  "target_dataset": "MedBIoT fine-grained Mirai lock captures"
+}

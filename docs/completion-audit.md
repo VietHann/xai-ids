@@ -23,6 +23,13 @@ transfer post-hoc, không thay SIMARGL denominator hay tạo independent holdout
 [receipt](results/test-suite-20261220-current-head.md). Các mốc 445/448 lượt
 trước được giữ trong các receipt lịch sử riêng.
 
+**Bổ sung MedBIoT Mirai lock, 20/12/2026:** protocol khóa trước score, CFM
+4.0 extract 43.685 benign/382 attack row đủ feature; năm CICIDS E1 seed frozen
+cho FPR benign 20,35% ± 44,36 pp (seed 43: 99,70%) và FNR C&C 29,32% ± 0,26
+pp. Source label là capture-level nên files được báo riêng, không có AUC gộp;
+đây là post-hoc diagnostic ngoài E1/E6, không khép holdout độc lập. Xem
+[protocol, report, preflight and transfer receipt](e6-medbiot-mirai-lock-transfer.md).
+
 **Cập nhật E6 18/12/2026:** GeNIS packetization đã được rerun sau khi sửa lỗi coi Ethernet padding là TCP payload. Các claim `+3 byte` và paired TreeSHAP Jaccard 0,785 trong snapshot audit bên dưới là lỗi thời; kết quả hiện hành là không có byte/window delta, 15/100 decision flips, Jaccard 0,769. Xem [báo cáo và receipts corrected](e6-genis-packetization-corrected.md).
 
 **Bổ sung tiền kiểm E6 IoT-23:** Capture 48 có 0 Normal; Capture 7 có 3 Normal/19 Attack; Capture 60 có 0 Normal/51 Attack; preflight Capture 34-1 trên schema CTU cũ có 12 Normal/1.633 Attack. Các capture dừng trước packet extraction/scoring vì không đủ ít nhất 20 mẫu mỗi lớp. Receipts giữ source/code/protocol hashes; Capture 60 v1 dừng tại header của file không nhãn và v2 dùng file publisher đánh dấu labeled. Các kết quả này không đóng structural E6 ([Capture 48](results/e6-iot23-capture48-preflight-20261218.md), [Capture 7](results/e6-iot23-capture7-preflight-20261218.md), [Capture 60](results/e6-iot23-capture60-preflight-20261218.md), [Capture 34](results/e6-iot23-capture34-preflight-20261219.md)).

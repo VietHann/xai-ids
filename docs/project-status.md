@@ -7,6 +7,14 @@ chấm model. Ghi căn cứ tại [provenance/holdout](data-provenance-and-holdo
 Colab CLI đã xác thực lại, hiện không có session chạy; các hạng mục còn mở là
 audit nguồn/holdout và nghiệm thu XAI, không có train GPU đang chờ.
 
+**Transfer MedBIoT Mirai lock, 20/12/2026:** sau protocol score-blind, hai
+PCAP cùng loại thiết bị được trích bằng CFM 4.0; gate giữ 43.685 benign và
+382 attack flows đủ 15 feature. Năm CICIDS E1 model/threshold đóng băng cho
+FPR benign **20,35% ± 44,36 điểm %** (seed 43 là 99,70%) và FNR Mirai C&C
+**29,32% ± 0,26 điểm %**. Nhãn publisher ở mức capture, nên giữ từng file
+riêng; không báo AUC hay metric gộp. Đây là hậu kiểm ngoài E1/E6, không phải
+holdout adjudicate độc lập. [Protocol, report, preflight và transfer receipt](e6-medbiot-mirai-lock-transfer.md).
+
 **Cập nhật 19/12/2026:** đã hoàn tất thêm phép transfer CICIDS E1 frozen sang
 CTU-IDSEVAL-6 v1. Kết quả cho thấy operating point không chuyển miền tốt
 (FNR 85,27%, FPR 0,63% trên phần ghép được; coverage CFM 8,33%). Đây là bằng
