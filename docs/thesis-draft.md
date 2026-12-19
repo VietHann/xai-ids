@@ -180,7 +180,7 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 16. XAI-IDS, [CIC-UNSW-NB15 transfer](cic-unsw-transfer-full.md).
 17. XAI-IDS, [final research report](final-research-report.md).
 18. XAI-IDS, [E2 matched-budget results](e2-matched-results.md).
-19. XAI-IDS, [E2 resampling comparison](e2-matched-results.md).
+19. XAI-IDS, [E2 protocol and update-budget design](e2-matched-budget.md).
 20. XAI-IDS, [E3 matched comparison](e3-matched-results.md).
 21. XAI-IDS, [E3 native versus matched settings](e3-native-vs-matched.md).
 22. XAI-IDS, [research results synthesis](research-results-synthesis.md).
