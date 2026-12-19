@@ -1,0 +1,116 @@
+{
+  "audit": "cicids2017-e1-e2-source-model-replay-for-cicids2018-transfer",
+  "model_loaded_target_data": false,
+  "note": "E1 probabilities replay bitwise; E2 TabNet probabilities match the saved source test outputs within stated tolerance.",
+  "receipt_sha256": "cf7a9c241431d096dbf513ed3091ea92bb0b548a9f9e12412892bc029c186d89",
+  "schema_version": 1,
+  "seeds": {
+    "42": {
+      "stage1_model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "stage1_replay_max_abs_delta": 0.0,
+      "stage1_saved_probability_sha256": "0c47ed4f93657075ef26b73b9589fe7156e0dc70f3c47a9858bee8c0cd2dced9",
+      "stage1_test_rows": 277776,
+      "stage2_attack_test_rows": 23189,
+      "stage2_completion_receipt_sha256": "de72267dff220d29061e6fd94d50c8160da9ef4f915ca19020d0dcf5665cdd49",
+      "stage2_model_sha256": "3a9c68f3c3f0a64b8e3a7ed4d20b003450787b6f31401222fc5670d499238988",
+      "stage2_replay_max_abs_delta": 0.0,
+      "stage2_saved_probability_sha256": "287aafe3c54670390fec59843c54f78aed5ad9b716be73ba66488ac97a06791f",
+      "stage2_source_code_sha256": {
+        "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+        "e2_budget_matrix.py": "651567ee26b5c8c18588cbdc76c640f0786838a6b63423b3d63dd15f524be12f",
+        "experiment_identity.py": "1ebcf413e4f2e4a35391952eb9d00ed184adb3132732bf2e690850a75cbdde2f",
+        "prep_utils.py": "f5443490d97a3fd38cdfaca57d88d83f91a7ebb90ab41169ca93f170beb1f8a4",
+        "stage2.py": "b34bd2789f2b8468c8c6aaae6684157456ca5c3db7c21c58ae22c6e951dac52c",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+        "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+      },
+      "stage2_training_code_commit": "b06994b0f842c01b84e6527c46e807d39353c933"
+    },
+    "43": {
+      "stage1_model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "stage1_replay_max_abs_delta": 0.0,
+      "stage1_saved_probability_sha256": "9a31921fbe260958ec8b78ea5e240db3ecc486f2a27e460a461cffebc2dca295",
+      "stage1_test_rows": 277776,
+      "stage2_attack_test_rows": 23189,
+      "stage2_completion_receipt_sha256": "578c48bc1c0a4769f05897ec6800ffec9013e1d1ccd571ac68b30ab16d519561",
+      "stage2_model_sha256": "ac5054c89538b94c3c3d1ea375eb4f1e151095fc49a279159b4bcfc6688ecdab",
+      "stage2_replay_max_abs_delta": 0.0,
+      "stage2_saved_probability_sha256": "d78cf7cfbd38de4c34856d30dc1323a2e244b7e65c9c7c3eb631913b5e084495",
+      "stage2_source_code_sha256": {
+        "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+        "e2_budget_matrix.py": "172c51807fdc0ef37dd4a551cf044bda4c2fca52f3de2278a6491b2186223352",
+        "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+        "prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+        "stage2.py": "b34bd2789f2b8468c8c6aaae6684157456ca5c3db7c21c58ae22c6e951dac52c",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+        "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+      },
+      "stage2_training_code_commit": "9509ade4f70dc232106faef7386d80f1871054c7"
+    },
+    "44": {
+      "stage1_model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "stage1_replay_max_abs_delta": 0.0,
+      "stage1_saved_probability_sha256": "03afd934b2f2c9e3534ba9136383c822a944ab6656593688f9e8194c319767c4",
+      "stage1_test_rows": 277776,
+      "stage2_attack_test_rows": 23189,
+      "stage2_completion_receipt_sha256": "54f03d6b510098a0a175d6c12e72cb96bb0ac4bf8247ea57fbdd9e29a469b41b",
+      "stage2_model_sha256": "757f403e1452b1d65372463a5d6d279da85a51473c296bf7008401b10606180f",
+      "stage2_replay_max_abs_delta": 0.0,
+      "stage2_saved_probability_sha256": "5b05dcc106d28ee6cc2cd5db19c21ab533afb201a7c103da1c239a49bb5aa36a",
+      "stage2_source_code_sha256": {
+        "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+        "e2_budget_matrix.py": "172c51807fdc0ef37dd4a551cf044bda4c2fca52f3de2278a6491b2186223352",
+        "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+        "prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+        "stage2.py": "b34bd2789f2b8468c8c6aaae6684157456ca5c3db7c21c58ae22c6e951dac52c",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+        "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+      },
+      "stage2_training_code_commit": "9509ade4f70dc232106faef7386d80f1871054c7"
+    },
+    "45": {
+      "stage1_model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "stage1_replay_max_abs_delta": 0.0,
+      "stage1_saved_probability_sha256": "21d80fc8b78cfe39fadf44bf9cca3da71cd44485bd83e58d41b7c7ab09834cdc",
+      "stage1_test_rows": 277776,
+      "stage2_attack_test_rows": 23189,
+      "stage2_completion_receipt_sha256": "04ba1d3f4e7847942474238f41ac93faff1dbf4095d66cbab738a16dcf00c6b7",
+      "stage2_model_sha256": "618a41c523d01531fa8bfa0afb3d6af796cafe320cb226a861e4be869270d29a",
+      "stage2_replay_max_abs_delta": 0.0,
+      "stage2_saved_probability_sha256": "a908b4632fd45678dc541a0a9e7a30805196018af9a951c09d6e85cefe3be582",
+      "stage2_source_code_sha256": {
+        "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+        "e2_budget_matrix.py": "172c51807fdc0ef37dd4a551cf044bda4c2fca52f3de2278a6491b2186223352",
+        "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+        "prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+        "stage2.py": "b34bd2789f2b8468c8c6aaae6684157456ca5c3db7c21c58ae22c6e951dac52c",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+        "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+      },
+      "stage2_training_code_commit": "9509ade4f70dc232106faef7386d80f1871054c7"
+    },
+    "46": {
+      "stage1_model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "stage1_replay_max_abs_delta": 0.0,
+      "stage1_saved_probability_sha256": "4c8394725515773fb623282c2e5d9a4a94504c069a2e955ef0857fe036929a90",
+      "stage1_test_rows": 277776,
+      "stage2_attack_test_rows": 23189,
+      "stage2_completion_receipt_sha256": "eb1309c57b74f73ba1c16f3337b09f90829010dac0bd1d147bde8284301c7c75",
+      "stage2_model_sha256": "7807d5ccc3916c58946959bf622f74078dc7a96377ab8af36ba5308ee8fe7944",
+      "stage2_replay_max_abs_delta": 0.0,
+      "stage2_saved_probability_sha256": "2c13031439d56db019ddff7d9b0e8f261bde4e793002fa0e98b88810f1f10000",
+      "stage2_source_code_sha256": {
+        "All_models.py": "861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
+        "e2_budget_matrix.py": "172c51807fdc0ef37dd4a551cf044bda4c2fca52f3de2278a6491b2186223352",
+        "experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+        "prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+        "stage2.py": "b34bd2789f2b8468c8c6aaae6684157456ca5c3db7c21c58ae22c6e951dac52c",
+        "tabnet_model.py": "2ae7adc1e3ef4e3656ee46f93060de1d2cbec971f0e3cc8c86ef5529ed8b3679",
+        "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c"
+      },
+      "stage2_training_code_commit": "9509ade4f70dc232106faef7386d80f1871054c7"
+    }
+  },
+  "source_meta_sha256": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e",
+  "target_scores_computed": false
+}
