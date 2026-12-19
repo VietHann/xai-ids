@@ -1,5 +1,7 @@
 # E6: LIME có bám theo TabNet trên các bản ghi mạng thật không?
 
+Các metric giữa Stage 1/Stage 2 và ba nguồn được chuẩn hóa trong [bảng so sánh E6](e6-cross-stage-summary.md); bảng này lấy mean/SD từ receipts hiện hành và phân biệt fidelity, agreement, latency với feature-deletion sensitivity.
+
 Pilot E6 cũ đo R² của LIME trong lân cận *do chính LIME sinh ra*. Ở đây
 điểm kiểm là xác suất TabNet trên **các bản ghi validation thật, không thay
 giá trị cột**. So với đối chứng rất đơn giản: luôn trả xác suất TabNet tại
@@ -62,17 +64,20 @@ LIME seeds 42–44. NSL có **150 anchor (30 mỗi nhãn)**; CICIDS có **191**,
 trong đó Infiltration chỉ có 11 alert routed. Cả hai bảng là mẫu cân bằng
 theo nhãn trong split test hiện có, không phải test độc lập mới.
 
-| Dataset / LIME | MAE LIME | MAE đối chứng | Lợi thế trung bình (min–max model seed) | Jaccard qua seed LIME | R² fit nội bộ | Latency / dòng |
+| Dataset / LIME | MAE LIME | MAE đối chứng | Lợi thế trung bình (min–max model seed) | Jaccard qua seed LIME | R² fit nội bộ | Latency mean ± SD / dòng |
 |---|---:|---:|---:|---:|---:|---:|
-| NSL-KDD / grouped | 0,352 | 0,336 | -0,016 (-0,068 đến 0,034) | 0,423 | 0,235 | 408 ms |
-| NSL-KDD / standard | 0,376 | 0,336 | -0,040 (-0,103 đến 0,026) | 0,620 | 0,329 | 1.212 ms |
-| CICIDS-2017 / standard | 0,452 | 0,132 | -0,320 (-0,356 đến -0,256) | 0,462 | 0,139 | 152 ms |
+| NSL-KDD / grouped | 0,352 | 0,336 | -0,016 (-0,068 đến 0,034) | 0,423 | 0,235 | 475 ± 7 ms |
+| NSL-KDD / standard | 0,376 | 0,336 | -0,040 (-0,103 đến 0,026) | 0,620 | 0,329 | 1.426 ± 25 ms |
+| CICIDS-2017 / standard | 0,452 | 0,132 | -0,320 (-0,356 đến -0,256) | 0,462 | 0,139 | 158 ± 4 ms |
 
 MAE, Jaccard và R² là trung bình đều theo năm model seed; min–max là range
-của năm lợi thế seed, không phải khoảng tin cậy. Latency là thời gian của
-Colab T4/Python 3.13 trong lần chạy này, không phải SLA và không so trực tiếp
-với lượt CPU cũ. Trên aggregate mẫu mở rộng, đối chứng hằng tại anchor có MAE
-thấp hơn LIME cho cả ba biến thể. Riêng U2R NSL và Infiltration CICIDS có lợi
+của năm lợi thế seed, không phải khoảng tin cậy. Latency được tính từ các
+receipt mở rộng: mean thời gian mỗi anchor trong từng model seed, rồi mean ±
+sample SD qua năm seed. Hai receipt hiện hành ghi accelerator CPU, inference
+CPU và `torch 2.14.1+cpu`; các số cũ 408/1.212/152 ms và mô tả T4 ở bản trước
+không khớp receipt này, nên đã thay. Latency này không phải SLA. Trên
+aggregate mẫu mở rộng, đối chứng hằng tại anchor có MAE thấp hơn LIME cho cả
+ba biến thể. Riêng U2R NSL và Infiltration CICIDS có lợi thế trung bình dương,
 thế dương theo nhãn thật, nhưng mẫu số lần lượt 30 và 11; không khái quát hóa
 kết quả nhóm nhỏ. Ngoài latency, các metric chung sai khác tối đa
 **1,49×10⁻⁷** so với receipt CPU trước đó; model, split, gate, anchor và seed
@@ -143,10 +148,11 @@ một đại lượng. TreeSHAP được kiểm additivity; sai số lớn nhấ
 
 | Dataset / LIME | LIME MAE | Hằng tại anchor | Lợi thế MAE | TreeSHAP Jaccard | Jaccard giữa seed LIME | LIME ms/alert | TreeSHAP ms/alert |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| NSL-KDD / grouped | 0,2436 ± 0,0000 | 0,4002 ± 0,0000 | **+0,1566 ± 0,0000** | 0,258 | 0,326 | 229,9 ± 5,0 | 1,72 ± 0,04 |
-| CICIDS-2017 / standard | 0,6304 ± 0,0050 | 0,2123 ± 0,0027 | **−0,4181 ± 0,0067** | 0,273 | 0,368 | 84,5 ± 5,9 | 1,97 ± 0,13 |
+| NSL-KDD / grouped | 0,2436 ± 0,0000 | 0,4002 ± 0,0000 | **+0,1566 ± 0,0000** | 0,258 | 0,326 | 451,5 ± 2,9 | 3,56 ± 1,00 |
+| CICIDS-2017 / standard | 0,6304 ± 0,0050 | 0,2123 ± 0,0027 | **−0,4181 ± 0,0067** | 0,273 | 0,368 | 167,2 ± 4,1 | 4,38 ± 1,52 |
 
-Giá trị là trung bình ± sample SD qua năm model seed; SD bằng 0 ở NSL fidelity
+Giá trị là trung bình ± sample SD qua năm model seed; latency dùng receipt
+hiện hành và có thể khác timing ở snapshot trước. SD bằng 0 ở NSL fidelity
 vì năm seed cho cùng score và giải thích trên các anchor này. Jaccard giữa
 model seed trung bình **1,000** ở NSL và **0,674** ở CICIDS (4 seed khác
 seed 42 được so với những seed trước). NSL LIME vượt đối chứng hằng aggregate;

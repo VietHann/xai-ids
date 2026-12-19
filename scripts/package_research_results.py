@@ -223,6 +223,7 @@ REPORT_FILES = (
     "results/report-ordering-audit-20261218.md",
     "results/report-generator-audit-20261218.md",
     "e6-real-neighbors.md",
+    "e6-cross-stage-summary.md",
     "e6-simargl-public-stage1.md",
     "results/run-study-plan-20261218.md",
     "results/test-suite-20261218-grouped-p0.md",

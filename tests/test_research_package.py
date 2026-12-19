@@ -272,6 +272,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/iot23-v2-capture21-transfer-20261218.json" in bundle.namelist()
         assert "report/results/report-generator-audit-20261218.md" in bundle.namelist()
         assert "report/e6-real-neighbors.md" in bundle.namelist()
+        assert "report/e6-cross-stage-summary.md" in bundle.namelist()
         assert "report/e6-simargl-public-stage1.md" in bundle.namelist()
         assert "source/Dockerfile.local" in bundle.namelist()
         assert "source/.dockerignore" in bundle.namelist()

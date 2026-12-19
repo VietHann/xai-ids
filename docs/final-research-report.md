@@ -90,6 +90,7 @@ Diễn tập clean-room bổ sung ngày 17/12/2026 train lại Core NSL từ hai
 - [E1 SIMARGL2021 public-LABEL và giới hạn](simargl-public-e1-full.md)
 - [E2 oracle](e2-matched-results.md) · [E3 end-to-end](e3-matched-results.md) · [E4 review](e4-review-flag.md)
 - [E5 explanation census](e5-alert-explanations.md) · [E6 real-neighbor](e6-real-neighbors.md)
+- [Bảng E6 chuẩn hóa theo stage, dataset và metric](e6-cross-stage-summary.md)
 - [E6 dependency-block diagnostic](e6-dependency-block-perturbation.md) · [15 run receipts and manifest](results/e6-dependency-block-cicids/manifest.json)
 - [Controlled packet testbench](e6-controlled-packet-testbench.md) · [aggregate receipt](results/e6-packet-testbed-20261216.json)
 - [P0 artifact audit](p0-evidence-audit.md) · [P0 current rerun](p0-current-rerun.md) · [Core local benchmark](results/core-local-cpu.md) · [Core SIMARGL](core-simargl-reproduce.md)
