@@ -13,6 +13,7 @@ import zipfile
 REPORT_FILES = (
     "HANDOFF.md",
     "final-research-report.md",
+    "thesis-draft.md",
     "research-results-synthesis.md",
     "e1-cic-uncapped.md",
     "cicids-flowlint-sensitivity.md",
@@ -523,7 +524,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
 
     readme = (
         "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-19\n\n"
-        "Nội dung: report/ chứa handoff, báo cáo tổng hợp, checklist nghiệm thu, "
+        "Nội dung: report/ chứa handoff, thesis draft ba chương, báo cáo tổng hợp, checklist nghiệm thu, "
         "báo cáo P0 đa lớp cùng bảng summary/per-seed/per-class/confusion/provenance, "
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "

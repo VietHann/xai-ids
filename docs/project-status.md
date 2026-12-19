@@ -14,7 +14,7 @@
 
 `main` là mốc tiếp quản hiện tại. Xem [bàn giao cập nhật 18/12/2026](HANDOFF.md) để biết bằng chứng và giới hạn. Các nhánh lịch sử chỉ dùng để truy vết.
 
-Đọc [bản tổng hợp kết quả hiện có](research-results-synthesis.md) trước; [audit theo 10 yêu cầu tiếp nhận](completion-audit.md) đối chiếu trạng thái và bằng chứng từng nhóm; tài liệu ghi rõ kết quả chính và phần chưa đủ điều kiện nghiệm thu.
+Đọc [bản thảo luận văn 3 chương](thesis-draft.md) và [bản tổng hợp kết quả](research-results-synthesis.md) trước; [audit theo 10 yêu cầu tiếp nhận](completion-audit.md) đối chiếu trạng thái và bằng chứng từng nhóm. Thesis draft còn cần người hướng dẫn rà soát nội dung học thuật và thể thức.
 
 Cập nhật 18/12/2026: thêm paired TreeSHAP stability trên 20 flow GeNIS gốc và packetized × 5 seed; sau sửa padding: top-5 Jaccard 0,769, SSH 0,543, decision flips 15/100, 0 byte/window delta. Diagnostic ngoài mẫu số E6 ([corrected report](e6-genis-packetization-corrected.md)).
 

@@ -1,0 +1,175 @@
+# Bản thảo đề án tốt nghiệp: Nghiên cứu và ứng dụng XAI để giải thích cảnh báo trong phát hiện xâm nhập mạng
+
+**Tác giả:** Thạch Tuấn Cường · **Chuyên ngành:** Hệ thống thông tin  
+**Trạng thái:** Bản thảo nghiên cứu để rà soát, chưa phải bản nộp chính thức  
+**Ngày chốt bằng chứng thực nghiệm:** 19/12/2026
+
+> Bản thảo này tổng hợp source và artifacts hiện có trong repository. Mọi kết luận áp dụng theo đúng dataset version, feature schema, split, support và protocol ở từng thí nghiệm. Không diễn giải kết quả exploratory thành nghiệm thu capture độc lập hoặc hiệu quả production. Cần người hướng dẫn rà soát nội dung học thuật, tài liệu tham khảo và thể thức trước khi nộp.
+
+## Tóm tắt
+
+Đề án nghiên cứu pipeline phát hiện xâm nhập mạng có giải thích theo kiến trúc hai giai đoạn. LightGBM Stage 1 phân loại Normal/Attack với ngưỡng chọn trên validation theo ngân sách FPR; TabNet Stage 2 phân loại loại tấn công trên các mẫu attack đi qua gate. Stage 2 được so sánh giữa không resample, SMOTE, k-Means SMOTE và một số baseline. Khối XAI dùng TreeSHAP, LIME và TabNet masks; đánh giá coverage, fidelity, agreement, stability và runtime.
+
+Ma trận chính gồm 105 lượt E1 (7 mô hình × 3 nguồn × 5 seed), 40 lượt E2 và 40 lượt E3 trong scope NSL-KDD/CICIDS-2017. SIMARGL chính là archive public RoEduNet-SIMARGL2021 v1 `LABEL`, còn SIMARGL2022 v1 `ALERT` được báo riêng. Kết quả không chứng minh hai tầng hoặc k-Means SMOTE vượt trội ổn định: LightGBM một tầng có macro-F1 E3 cao hơn các đối chứng hai tầng ở các split đã chạy. Threshold đạt ngân sách validation không bảo đảm FPR test hay miền khác. E5 tạo được explanation cho alert qua gate trong census đã đo; E6 cho fidelity LIME trái chiều và sensitivity theo phép thay feature. SHAP additivity không đồng nghĩa với faithful explanation.
+
+CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet software suite trên source `42c1d96` đạt **434 passed, 0 skipped, 5 warnings**. Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. Chưa có capture/session holdout độc lập đủ support, packet-level labels được adjudicate độc lập, đánh giá SOC, hoặc SLA live; vì vậy chưa thể kết luận mô hình tổng quát hóa hay sẵn sàng production.
+
+**Từ khóa:** IDS; XAI; LightGBM; TabNet; SHAP; LIME; mất cân bằng dữ liệu; chuyển miền.
+
+## Chương 1. Cơ sở và vấn đề nghiên cứu
+
+### 1.1. Bối cảnh và vấn đề
+
+Hệ thống phát hiện xâm nhập mạng (NIDS) giám sát lưu lượng để nhận ra hoạt động bất thường hoặc tấn công. Hệ thống dựa trên chữ ký có hiệu quả với mẫu đã biết nhưng khó bao quát biến thể mới. Học máy và học sâu học quy luật từ dữ liệu, song các quyết định của mô hình phức tạp thường khó giải thích cho chuyên viên phân tích. Trong vận hành SOC, thiếu căn cứ có thể làm tăng chi phí kiểm tra cảnh báo và giảm khả năng kiểm chứng.
+
+Dữ liệu IDS thường mất cân bằng; một số lớp tấn công hiếm có support thấp. Accuracy tổng thể không cho biết mô hình bỏ sót các lớp này ra sao. Đồng thời, threshold tối ưu trên validation có thể không giữ cùng FPR trên test hoặc nguồn khác. Do đó, đề án báo cáo FPR, FNR, recall, F1, AUC, support theo lớp và các phép đánh giá ngoài miền riêng biệt.
+
+### 1.2. XAI và IDS
+
+SHAP phân bổ đóng góp đặc trưng theo giá trị Shapley; TreeSHAP tính hiệu quả cho mô hình cây. LIME xấp xỉ hành vi cục bộ bằng mô hình dễ diễn giải. TabNet tạo attention masks qua các bước quyết định, nhưng mask không mặc nhiên là quan hệ nhân quả. Các phương pháp này trả lời câu hỏi khác nhau và không thể thay thế lẫn nhau.
+
+Đề án phân biệt tính cộng đúng/additivity, fidelity với đầu ra mô hình, agreement giữa phương pháp, stability dưới thay đổi seed/đầu vào và runtime. Thay đặc trưng bằng median/mode chỉ đo độ nhạy score theo một intervention. Nếu thao tác tạo flow không hợp lệ, kết quả không chứng minh operational faithfulness.
+
+### 1.3. Công trình liên quan
+
+Arreche, Guntur và Abdallah đề xuất framework XAI-IDS đầu-cuối trên CICIDS-2017, NSL-KDD và RoEduNet-SIMARGL2021, so sánh bảy mô hình, giải thích SHAP/LIME cục bộ và toàn cục, và phân tích đặc trưng theo mô hình/lớp [1]. Đây là cơ sở tham khảo cho baseline và đối chiếu đặc trưng; khác biệt phiên bản dữ liệu, split, cấu hình và protocol khiến kết quả của đề án không phải tái lập trực tiếp.
+
+Mahmoud và cộng sự giới thiệu XI2S-IDS với LightGBM nhị phân và bộ phân loại đa lớp trên attack records, resampling và SHAP [2]. Đề án kế thừa cách tách gate và nhận dạng attack nhưng dùng TabNet Stage 2 theo định hướng đã duyệt. SHAP và LIME lần lượt dựa trên phân bổ Shapley và surrogate cục bộ [3, 4]; k-Means SMOTE sử dụng cấu trúc cụm để oversampling lớp thiểu số [5].
+
+### 1.4. Mục tiêu và câu hỏi nghiên cứu
+
+Mục tiêu là xây dựng pipeline hai giai đoạn có khả năng giải thích, đánh giá hiệu quả và giới hạn bằng protocol có provenance và split rõ ràng.
+
+- **RQ1:** Hai giai đoạn có giảm bỏ sót tấn công hiếm so với mô hình một tầng không?
+- **RQ2:** k-Means SMOTE có cải thiện TabNet so với không resample hoặc SMOTE không?
+- **RQ3:** Alert qua gate có thể được giải thích với chi phí thời gian phù hợp không?
+- **RQ4:** SHAP, LIME và TabNet masks có fidelity, agreement, stability ra sao?
+- **RQ5:** Top features có trùng với các bảng theo attack type của XAI-IDS (2024) không?
+
+Phạm vi chính gồm NSL-KDD, CICIDS-2017 và RoEduNet-SIMARGL2021 public v1 `LABEL`. Đây không phải sensor CSV `ALERT`; SIMARGL2022 `ALERT` được báo riêng. Theo thiết kế gốc, SIMARGL chỉ dùng cho Stage 1 và giải thích alert; Stage 2 tập trung NSL/CICIDS. Nội dung LLM đã bị loại khỏi đề cương trong báo cáo giải trình chỉnh sửa, nên đề án dùng XAI tiêu chuẩn, không sinh diễn giải bằng LLM.
+
+### 1.5. Đóng góp và ranh giới
+
+Đề án cung cấp pipeline offline có thể chạy lại, ma trận E1–E6 kèm receipts, báo cáo theo lớp và các kết quả bất lợi/giới hạn. Framework có CLI detect-and-explain và công cụ tổng hợp nghiên cứu. Không tuyên bố hai tầng thắng baseline một tầng, không khẳng định generalization ổn định qua capture, và không xem đây là NIDS live.
+
+## Chương 2. Thiết kế hệ thống và phương pháp
+
+### 2.1. Kiến trúc
+
+Đầu vào Core là CSV chứa flow features đã trích xuất. Bundle lưu schema, preprocessing đã fit, model, threshold và metadata. Stage 1 LightGBM quyết định Normal/Attack; alert chuyển sang Stage 2 TabNet để gán loại tấn công. Pipeline tạo prediction, score, cờ review tùy chọn và explanation payload; báo cáo có thể xuất JSON/HTML. Hiện đây là flow-feature offline, chưa có bằng chứng thu nhận PCAP trực tiếp hoặc SLA live.
+
+Do lỗi Stage 1 truyền sang toàn bộ hệ thống, báo cáo Stage 2 oracle (nhận true attack rows) tách biệt với end-to-end. Một mẫu bị gate bỏ không thể được phục hồi ở Stage 2.
+
+### 2.2. Dữ liệu, split và chống leakage
+
+Các thí nghiệm dùng prepared split và protocol có hash/provenance trong repo. Threshold/tuning chỉ dùng train/validation; test dùng cho báo cáo cuối. Encoder, scaler, resampler và model fit theo train partition. SMOTE/k-Means SMOTE chỉ áp dụng trên Stage 2 training rows. Validation/test và mẫu giải thích là dữ liệu thật; background SHAP lấy từ training records thật.
+
+SIMARGL E1 grouped-vector giữ vector feature trùng cùng partition và giữ các nhóm có nhãn mâu thuẫn cùng partition. Cách này thay kết quả cũ đã curation dựa trên nhãn toàn archive trước khi split. Tuy vậy, grouped-vector vẫn là random split theo vector/hash, không phải holdout capture/session. Strict-forward chỉ có 39 vector attack mới, toàn Port Scanning; các phép part-2 file/date và SIMARGL2022 được báo riêng vì provenance hoặc class support chưa đủ để gọi là independent capture test [6–9].
+
+### 2.3. Stage 1
+
+E1 so sánh ADA, DNN, KNN, LightGBM, MLP, Random Forest và SVM trên 3 nguồn × 5 seed. Threshold được chọn trên validation theo ngân sách FPR của protocol và khóa trước test. Metrics gồm confusion matrix, FPR, FNR, precision, recall, F1, ROC-AUC, train/inference time và support. Ngân sách validation không được diễn giải thành deployment guarantee.
+
+### 2.4. Stage 2
+
+TabNet được train trên attack-only data. Các recipe gồm không resample, SMOTE, k-Means SMOTE, với LightGBM attack-only và single-stage models làm đối chứng. Oversampling chỉ dùng train. Báo cáo oracle và end-to-end riêng; per-class metrics kèm support. Lớp không có support được đánh dấu unavailable, không gán metric giả.
+
+### 2.5. XAI và đánh giá
+
+TreeSHAP giải thích Stage 1; LIME tạo giải thích cục bộ; TabNet masks mô tả phân bổ đặc trưng của Stage 2. E5 đo coverage alert, xếp hạng feature, output theo lớp và latency. E6 đo fidelity, agreement, stability, feature deletion và runtime trên anchors đã chọn theo protocol. Additivity là kiểm tra số học; deletion/donor tests là score sensitivity, chưa phải nhân quả. Cần đọc MAE so với baseline, support, seed variation và giới hạn neighborhood.
+
+FNR = FN/(FN+TP), FPR = FP/(FP+TN). Kết quả nhiều seed báo mean ± SD và vẫn giữ receipt từng seed. Duplicate vectors có thể khiến row-weighted và unique-pair rate khác nhau; cả hai được nêu nếu có. Transfer report ghi dataset version, feature schema, source/target, support, threshold, label join và trạng thái exploratory.
+
+### 2.6. Tái lập và môi trường
+
+CPU jobs chạy trong Docker với Python/dependencies và giới hạn CPU/RAM được ghi trong runbook. TabNet workloads dùng Colab GPU khi thích hợp, artifacts tải về kiểm hash. TabNet checkpoint hỗ trợ resume theo epoch, lưu optimizer/RNG/early stopping; parity được kiểm bằng ngắt sau hai epoch so với lượt liền mạch. Core có resume tại ranh giới stage. GitHub giữ code/docs/aggregate, không giữ raw data hoặc row-level result. ZIP bàn giao có inventory, CRC và SHA-256 [10–12].
+
+## Chương 3. Thực nghiệm, kết quả và thảo luận
+
+### 3.1. Ma trận thực nghiệm
+
+E1 chính đủ 105/105 lượt (7 × 3 × 5). E2 đủ 40 lượt; E3 đủ 40 lượt trong scope đã quy định. P0 hiện tại có 70 NSL/CICIDS runs và 35 SIMARGL grouped-vector runs verifier-checked. P0 SIMARGL lịch sử bị thay trong kết luận chính do leakage curation. Chi tiết per-seed/per-class/confusion/provenance nằm trong [P0](p0-current-rerun.md), [E1 NSL](e1-nsl-full.md), [E1 CICIDS](e1-cic-uncapped.md), [E1 SIMARGL](simargl-public-grouped-vector.md), [E2](e2-matched-results.md) và [E3](e3-matched-results.md).
+
+### 3.2. E1 và khả năng chuyển miền
+
+Trên NSL-KDD, LightGBM tại threshold chọn từ validation có FPR test 8,44%, FNR 17,62%. Trên CICIDS row split, 13/35 model-seed runs vượt 1% FPR ở test; LightGBM mean FPR 1,0281%, FNR 0,0078%. Như vậy, threshold validation không bảo đảm cùng FPR ở test.
+
+SIMARGL2021 public `LABEL` grouped-vector có test support 380.959 feature/label pairs (345.102 Normal, 35.442 DoS, 415 Port Scanning). LightGBM mean FPR 0,9821% ± 0,0172%, FNR 0,01394% ± 0,00592% trên random split này. Strict capture-forward có 39 attack vector mới, toàn Port Scanning; 30/39 bị bỏ sót. Part-2 file/date holdout có DoS và Normal, nhưng FNR source-row-weighted 46,6280%, distinct-pair 23,8700%; không có session ID/PCAP provenance đủ xác nhận capture independence. SIMARGL2022 capture-day có 14 Port Scanning test, không DoS ở validation/test; báo riêng, không cộng mẫu số SIMARGL2021 [7–9].
+
+CICIDS2017→CICIDS2018 two-stage transfer trên 63.195.145 rows/10 archive members có Stage 1 FNR 80,24% ± 8,95 điểm phần trăm, FPR 8,01% ± 2,03 điểm; Stage 2 accuracy có điều kiện 29,32% ± 12,57; end-to-end macro-F1 0,2778 ± 0,0797. Target archive đã được dùng trong một transfer nhị phân trước đó; đây là post-hoc exploratory. TRUST Lab, CIC-ToN-IoT và CIC-UNSW transfers cũng cho FNR cao. Những kết quả này là bằng chứng âm tính về chuyển miền, không nên sửa threshold hồi tưởng để biến chúng thành kết quả tốt [13–17].
+
+### 3.3. E2, E3 và review policy
+
+E2 macro-F1 của TabNet+k-Means SMOTE là 0,5882 ± 0,0721 NSL và 0,6676 ± 0,0418 CICIDS; TabNet+SMOTE trên CICIDS đạt 0,7410 ± 0,0780. NSL U2R recall tăng lên 56,72% với k-Means SMOTE so với 34,33% không resample, nhưng support test là 67. LightGBM attack-only đạt 0,7000 NSL và 0,9815 CICIDS macro-F1 [18, 19]. Không có recipe thắng ổn định trên mọi data/class.
+
+E3 macro-F1 end-to-end: hai tầng + TabNet 0,6188 NSL/0,5283 CICIDS; hai tầng + LightGBM attack-only 0,6753/0,6000; LightGBM một tầng 0,7106/0,6447. Kiến trúc hai tầng tách nhiệm vụ nhưng chưa cho thấy cải thiện tổng thể ở các split đã đo. Review flag có thể được bật/tắt mà không đổi score, label hay alert ID; lợi ích SOC chưa được rating độc lập.
+
+### 3.4. E5 và hiệu năng
+
+Stage 1 TreeSHAP/LIME census giải thích 382.190 alert qua gate trong scope ba nguồn/năm seed; SIMARGL grouped-vector Stage 1 LIME có coverage 196.207/196.207. Stage 2 masks/LIME trên NSL/CICIDS giải thích 185.983 alerts. KernelSHAP TabNet census có 56.960 NSL và 129.023 CICIDS alert; dùng 256 masks/alert tại seed 42, p50 latency khoảng 73,5–79,2 ms và p95 112,2–119,4 ms trên T4. Stage 1 LIME mean latency: 56,06 ms NSL, 27,41 ms CICIDS, 20,17 ms SIMARGL; mean R² lần lượt 0,2590, 0,1188, 0,1854. Coverage cho biết lời giải thích được tạo, không cho biết lời giải thích có đúng hay bao phủ attack bị gate bỏ sót [26–29].
+
+Core CLI chạy detect-and-explain từ bundle trên Docker CPU. Benchmark SIMARGL 249.293 rows đo transform+score p50/p95 0,374/0,419 giây; CLI cap hai TreeSHAP explanations hết 8,03 giây. Đây là benchmark offline cụ thể, không phải throughput/SLA live. XAI đồng thời giảm detect-only throughput khoảng 17% trong benchmark được báo [23–25].
+
+### 3.5. E6 và chất lượng lời giải thích
+
+Real-neighbor LIME Stage 1 MAE/baseline hằng lần lượt là 0,2436/0,4002 NSL, 0,6304/0,2123 CICIDS và 0,640/0,075 SIMARGL grouped-vector. LIME vượt baseline ở NSL nhưng kém ở CICIDS/SIMARGL; Stage 2 LIME cũng kém baseline aggregate trên NSL/CICIDS [30–32]. Không có fidelity tốt đồng đều.
+
+Trong feature deletion, score-change top-5 trừ random dương ở các cấu hình đã đo: Stage 1 TreeSHAP/LIME là +0,347/+0,219 NSL, +0,311/+0,070 CICIDS, +0,245/+0,224 SIMARGL; Stage 2 masks/LIME là +0,450/+0,329 NSL (grouped; +0,465 standard) và +0,267/+0,377 CICIDS. Thay feature bằng median/mode có thể tạo flow lai không hợp lệ; kết quả là sensitivity theo intervention, không phải nguyên nhân/operational faithfulness [33].
+
+IoT-23 Capture 3 packetization sensitivity khóa 20 flow mỗi lớp trước scoring; sau guard còn 19 Normal + 19 Attack. Thay segmentation giữ hash directional payload nhưng làm đổi feature CICFlowMeter; 24/190 model-flow comparisons đổi quyết định. TreeSHAP top-5 Jaccard trung bình theo seed 0,797 ± 0,027 SD; maximum additivity error 4,47×10⁻¹⁴. Cùng 38 flows được dùng lại qua seed, publisher label-window chưa adjudicate độc lập; đây không phải holdout hay faithfulness evidence [34].
+
+### 3.6. RQ5 và giới hạn hiệu lực
+
+Top-5 feature name overlap với Tables 10–12 của XAI-IDS (2024) là 3/5 cho ba lớp SIMARGL, 1–4/5 theo lớp CICIDS và 0–3/5 theo lớp NSL. Đây là so sánh mô tả vì model, aggregation, schema và mẫu không được khóa giống bài gốc; không gọi là replication [1, 35].
+
+Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng nghĩa hữu ích cho analyst; (ii) internal validity: SIMARGL cũ có lỗi curation, đã loại khỏi kết luận chính; (iii) external validity: split chính chưa theo capture/session; transfer ngoài miền có recall thấp và join/extractor limitations; (iv) statistical validity: 5 seeds trên cùng test không phải 5 holdout độc lập, lớp hiếm có support nhỏ; (v) operational validity: Core nhận flow-feature CSV, chưa đánh giá packet ingest/live SLA và chưa có SOC ratings.
+
+### 3.7. Kiểm thử phần mềm
+
+Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, Python 3.12.16, 2 vCPU, 7 GiB: **434 passed, 0 skipped, 5 warnings trong 51,19 giây**; sáu test CICIDS2018 riêng đạt 6/6. Test bao phủ nhiều code contract, CLI/package, resume/parity, data/provenance guards, report/orchestration và packetization. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt](results/test-suite-20261219-cicids2018-two-stage.md).
+
+## Kết luận và hướng phát triển
+
+Pipeline hai giai đoạn và framework offline đã được triển khai; các ma trận E1–E6/P0 có kết quả theo scope, receipts và report. Bằng chứng hiện có không ủng hộ khẳng định hai tầng hoặc k-Means SMOTE luôn vượt trội. Validation threshold không bảo đảm test/transfer FPR, external transfers cho thấy FNR cao, E6 fidelity trái chiều, và packetization có thể làm đổi feature/decision. XAI hữu ích cho kiểm tra quyết định mô hình trong nghiên cứu này, nhưng chưa chứng minh lời giải thích luôn faithful hoặc giúp analyst ra quyết định tốt hơn.
+
+Để tăng mức xác nhận cần một capture/session chưa dùng, có Normal và đủ support từng attack, provenance/ground truth xác minh và protocol khóa trước khi scoring; perturbation packet-level có label adjudication độc lập; SOC study nếu có tổ chức reviewer; tiêu chí false-alarm/recall được thống nhất với bên nghiệm thu; và live ingest benchmark nếu mở rộng mục tiêu sang triển khai. Không cộng kết quả hậu nghiệm vào mẫu số chính.
+
+**Kết luận nghiệm thu:** pipeline và các thí nghiệm theo scope đã chạy; generalization độc lập, structural XAI faithfulness và lợi ích SOC/production chưa được chứng minh. Bản thảo này cần được người hướng dẫn rà soát trước khi dùng làm văn bản nộp.
+
+## Tài liệu tham khảo
+
+1. O. Arreche, T. Guntur, and M. Abdallah, “XAI-IDS: Toward Proposing an Explainable Artificial Intelligence Framework for Enhancing Network Intrusion Detection Systems,” *Applied Sciences*, vol. 14, no. 10, 4170, 2024. [DOI: 10.3390/app14104170](https://doi.org/10.3390/app14104170). Bản PDF: [tài liệu gốc](handoff-original/XAI-IDS.pdf).
+2. M. M. Mahmoud, Y. O. Youssef, and A. A. Abdel-Hamid, “XI2S-IDS: An Explainable Intelligent 2-Stage Intrusion Detection System,” *Future Internet*, vol. 17, no. 1, 25, 2025. Bản PDF: [tài liệu gốc](handoff-original/XI2S-IDS.pdf).
+3. S. M. Lundberg and S.-I. Lee, “A Unified Approach to Interpreting Model Predictions,” *Advances in Neural Information Processing Systems*, 2017, pp. 4765–4774.
+4. M. T. Ribeiro, S. Singh, and C. Guestrin, “‘Why Should I Trust You?’: Explaining the Predictions of Any Classifier,” *Proceedings of KDD*, 2016, pp. 1135–1144.
+5. F. Last, G. Douzas, and F. Bacao, “Oversampling for Imbalanced Learning Based on K-means Clustering,” *Information Sciences*, vol. 425, pp. 62–71, 2018.
+6. XAI-IDS, [experiment plan](experiment-plan.md) and [original two-stage protocol](handoff-original/TWO_STAGE_PLAN.md).
+7. XAI-IDS, [SIMARGL2021 grouped-vector E1](simargl-public-grouped-vector.md) and [strict-forward evaluation](simargl-public-e1-strict-forward.md).
+8. XAI-IDS, [SIMARGL part-2 holdout](simargl-public-part2-holdout.md) and [SIMARGL2022 capture-day report](simargl2022-e1-capture-day.md).
+9. XAI-IDS, [data provenance and holdout audit](data-provenance-and-holdout.md).
+10. XAI-IDS, [local runtime and reproducibility](local-runtime.md).
+11. XAI-IDS, [Core NSL-KDD](core-nsl-reproduce.md), [CICIDS-2017](core-cicids-reproduce.md) and [SIMARGL Stage 1](core-simargl-reproduce.md) runbooks.
+12. XAI-IDS, [full packet suite receipt](results/test-suite-20261219-cicids2018-two-stage.md) and [handoff package](HANDOFF.md).
+13. XAI-IDS, [CICIDS2018 two-stage transfer](cicids2018-two-stage-transfer.md).
+14. XAI-IDS, [TRUST Lab transfer](trustlab-transfer-full.md).
+15. XAI-IDS, [CIC-ToN-IoT transfer](cic-ton-transfer-full.md).
+16. XAI-IDS, [CIC-UNSW-NB15 transfer](cic-unsw-transfer-full.md).
+17. XAI-IDS, [final research report](final-research-report.md).
+18. XAI-IDS, [E2 matched-budget results](e2-matched-results.md).
+19. XAI-IDS, [E2 resampling comparison](e2-matched-results.md).
+20. XAI-IDS, [E3 matched comparison](e3-matched-results.md).
+21. XAI-IDS, [E3 native versus matched settings](e3-native-vs-matched.md).
+22. XAI-IDS, [research results synthesis](research-results-synthesis.md).
+23. XAI-IDS, [Core review policy](core-review-policy.md).
+24. XAI-IDS, [Core CLI runbook](core-nsl-reproduce.md).
+25. XAI-IDS, [runtime and benchmark notes](local-runtime.md).
+26. XAI-IDS, [E5 Stage 1 LIME census](e5-stage1-lime-full-census.md).
+27. XAI-IDS, [E5 TreeSHAP multi-seed results](e5-stage1-multiseed.md).
+28. XAI-IDS, [E5 TabNet KernelSHAP census](e5-kernelshap-census.md).
+29. XAI-IDS, [E5 alert coverage and runtime](e5-stage1-lime-full-census.md).
+30. XAI-IDS, [E6 explanation quality](e6-explanation-quality.md).
+31. XAI-IDS, [E6 real-neighbor evaluation](e6-real-neighbors.md).
+32. XAI-IDS, [SIMARGL grouped-vector E6 Stage 1](e6-simargl-grouped-vector-stage1.md).
+33. XAI-IDS, [E6 feature-deletion ablation](e6-deletion-ablation.md).
+34. XAI-IDS, [IoT-23 Capture 3 packetization sensitivity](e6-iot23-capture3-packetization.md).
+35. XAI-IDS, [RQ5 feature-reference comparison](rq5-feature-reference.md).
