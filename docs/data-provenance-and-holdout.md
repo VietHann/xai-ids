@@ -148,6 +148,27 @@ tên capture của nhà phát hành; đây là nhãn cấp capture, không phả
 packet-level. Sáu kiểm thử inventory dùng fixture để kiểm hành vi parser, không
 tạo hay báo kết quả nghiên cứu.
 
+## Ứng viên external PCAP: IoMT-TrafficData v1.0.0
+
+Zenodo công bố [IoMT-TrafficData](https://zenodo.org/records/8116338) dưới CC
+BY 4.0, kèm capture IP Normal và các capture theo kịch bản tấn công, cùng
+bảng packet/flow đã trích. Protocol Stage 1 bổ sung khóa trước trích xuất
+[`iomt-trafficdata-transfer-protocol.md`](iomt-trafficdata-transfer-protocol.md).
+Chỉ mười IP PCAP được lấy theo HTTP range; CRC-32 từng ZIP member và SHA-256
+được lưu trong [source manifest](results/iomt-trafficdata-source-manifest.json).
+Archive đầy đủ không được tải, nên MD5 archive do Zenodo công bố chưa được tái
+xác minh.
+
+Preflight ngày 19/12/2026 dừng trước scoring: CICFlowMeter 4.0 hết heap ở lần
+chạy cả thư mục. Chạy riêng CAM Table Overflow với heap 5 GB chưa hoàn tất sau
+hơn 12 phút, đã đọc khoảng 64,8/168,0 MB và dùng xấp xỉ 4,85 GiB; partial CSV
+bị loại. Chưa extract các capture khác và chưa đọc nhãn dòng hay score. Bảng
+flow của publisher không có timestamp/capture ID trong header, nên chưa có
+row-level join; protocol chỉ cho phép báo alert fraction theo capture nếu
+extraction hoàn tất, không báo FPR/FNR theo flow nếu thiếu join. Xem
+[biên bản preflight](results/iomt-trafficdata-preflight-20261219.md). Đây chưa
+phải transfer result hay holdout evidence.
+
 ## Nguồn dẫn xuất mới được thẩm định: IoT-PRISM release 1.3
 
 Ngày 18/12/2026, rà soát thêm IoT-PRISM release 1.3, DOI

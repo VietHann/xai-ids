@@ -1,0 +1,110 @@
+{
+  "dataset": "IoMT-TrafficData v1.0.0",
+  "archive_url": "https://zenodo.org/api/records/8116338/files/ML-Based%20IDS%20IoMT.zip/content",
+  "archive_bytes": 2703517380,
+  "archive_published_md5": "f074d72ee924c3307d188deb7c663661",
+  "archive_license": "CC-BY-4.0",
+  "retrieval": "HTTP byte ranges; only IP-based PCAP members fetched; each member CRC/SHA verified",
+  "members": [
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Normal/IP-Based Normal Capture.pcap",
+      "method": 8,
+      "crc32": 2481451361,
+      "compressed_bytes": 66307221,
+      "uncompressed_bytes": 360681216,
+      "local_offset": 13730281,
+      "sha256": "bdcf33d5ee69780695427c35672804a1ce08d6d33bf23b91a31cad1bcead80ec",
+      "verified_zip_crc32": "93e7f161"
+    },
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Malicious/Apache Killer.pcap",
+      "method": 8,
+      "crc32": 2556191568,
+      "compressed_bytes": 44759637,
+      "uncompressed_bytes": 1239894195,
+      "local_offset": 80037761,
+      "sha256": "0878a8ec19ba457e2c398295ed825c9851891316e4398a12577d4d71f9f41d32",
+      "verified_zip_crc32": "985c6350"
+    },
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Malicious/Net Scan.pcap",
+      "method": 8,
+      "crc32": 2131372493,
+      "compressed_bytes": 51502214,
+      "uncompressed_bytes": 260840355,
+      "local_offset": 124797541,
+      "sha256": "2e26cd2bd7f6f97b1ac39bf3e727cc2f1a53fd5604977f7fc67157d435c1a825",
+      "verified_zip_crc32": "7f0a29cd"
+    },
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Malicious/RUDY.pcap",
+      "method": 8,
+      "crc32": 2203439589,
+      "compressed_bytes": 23988418,
+      "uncompressed_bytes": 135457439,
+      "local_offset": 176299893,
+      "sha256": "14eaa9530764567078c7250921f25d72e8214fc87ac3dac36ed32c65f62ecb82",
+      "verified_zip_crc32": "8355d1e5"
+    },
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Malicious/Slow Loris.pcap",
+      "method": 8,
+      "crc32": 3013481843,
+      "compressed_bytes": 13849050,
+      "uncompressed_bytes": 41326122,
+      "local_offset": 200288445,
+      "sha256": "9c4a3d1e337b0560b230e37556fd21a60b1d2651ab29fdd6aba8b19d5ddc2066",
+      "verified_zip_crc32": "b39e1573"
+    },
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Malicious/Slow Read.pcap",
+      "method": 8,
+      "crc32": 3324204222,
+      "compressed_bytes": 3942925,
+      "uncompressed_bytes": 23633024,
+      "local_offset": 214137635,
+      "sha256": "59e086ed5a3bffff8b8927ba725e1f07da1f91e9959e7ef768216392f0eeb988",
+      "verified_zip_crc32": "c62354be"
+    },
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Malicious/ARP Spoofing 01.pcap",
+      "method": 8,
+      "crc32": 3507722223,
+      "compressed_bytes": 3529503,
+      "uncompressed_bytes": 31553627,
+      "local_offset": 218080699,
+      "sha256": "ab0a65d3ca987f73c281925adbbdd3a0329a31d8852752f995084cac1faccfa9",
+      "verified_zip_crc32": "d11397ef"
+    },
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Malicious/ARP Spoofing 02.pcap",
+      "method": 8,
+      "crc32": 3674349759,
+      "compressed_bytes": 3538144,
+      "uncompressed_bytes": 31543235,
+      "local_offset": 221610347,
+      "sha256": "accf4e6a1f273ee8e2a462bc794d4080b9a8d38f41779ddcc283f7521f66a2d5",
+      "verified_zip_crc32": "db0220bf"
+    },
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Malicious/CAM Table Overflow.pcap",
+      "method": 8,
+      "crc32": 770802943,
+      "compressed_bytes": 105374778,
+      "uncompressed_bytes": 168028085,
+      "local_offset": 225148636,
+      "sha256": "8315294d119e50b827287f0e5ecf27601245c527c4290b5d0a7bd4f86ee237ac",
+      "verified_zip_crc32": "2df184ff"
+    },
+    {
+      "name": "Dataset & Captures/Captures/IP-Based/Malicious/MQTT Malaria.pcap",
+      "method": 8,
+      "crc32": 1292475557,
+      "compressed_bytes": 398994319,
+      "uncompressed_bytes": 1284262551,
+      "local_offset": 330523562,
+      "sha256": "b2db5cb0a6c7c26904783acd5cd9bf5f9a9908bd5114b1bebc7db0933298e8a6",
+      "verified_zip_crc32": "4d099ca5"
+    }
+  ]
+}
