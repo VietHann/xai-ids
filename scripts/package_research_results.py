@@ -307,6 +307,11 @@ REPORT_FILES += (
       for seed in (42, 43, 44, 45, 46)
       for day in ("tuesday", "wednesday", "thursday", "friday")
       for model in ("ada", "knn", "mlp", "rf", "dnn", "lgbm", "svm")),
+    "cicids2018-two-stage-transfer-protocol.md",
+    "cicids2018-two-stage-transfer.md",
+    "results/cicids2018-two-stage-freeze-20261219.json",
+    "results/cicids2018-two-stage-transfer-20261219.json",
+    "results/cicids2018-two-stage-source-replay-20261219.json",
 )
 SOURCE_FILES = (
     "README.md",
@@ -339,6 +344,9 @@ SOURCE_FILES = (
     "tests/test_core_review_policy.py",
     "tests/test_two_stage.py",
     "tests/test_core_async_xai.py",
+    "Framework/cicids2018_two_stage_transfer.py",
+    "scripts/audit_cicids2018_transfer_sources.py",
+    "tests/test_cicids2018_two_stage_transfer.py",
     "Framework/genis_cfm_join.py",
     "scripts/audit_iomt_cfm_output.py",
     "scripts/audit_iomt_cfm_output_v3.py",
