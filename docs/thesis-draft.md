@@ -58,7 +58,7 @@ Phạm vi chính gồm NSL-KDD, CICIDS-2017 và RoEduNet-SIMARGL2021 public v1 `
 
 ### 1.5. Đóng góp và ranh giới
 
-Đề án cung cấp pipeline offline có thể chạy lại, ma trận E1–E6 kèm receipts, báo cáo theo lớp và các kết quả bất lợi/giới hạn. Framework có CLI detect-and-explain và công cụ tổng hợp nghiên cứu. Không tuyên bố hai tầng thắng baseline một tầng, không khẳng định generalization ổn định qua capture, và không xem đây là NIDS live.
+Đề án cung cấp pipeline offline có thể chạy lại, ma trận E1–E6 kèm receipts, báo cáo theo lớp và các kết quả bất lợi/giới hạn. Framework có CLI detect-and-explain và công cụ tổng hợp nghiên cứu. Không tuyên bố hai tầng thắng baseline một tầng, không khẳng định generalization ổn định qua capture, và không xem đây là NIDS live [22].
 
 ## Chương 2. Thiết kế hệ thống và phương pháp
 
@@ -114,7 +114,7 @@ CICIDS2017→CICIDS2018 two-stage transfer trên 63.195.145 rows/10 archive memb
 
 E2 macro-F1 của TabNet+k-Means SMOTE là 0,5882 ± 0,0721 NSL và 0,6676 ± 0,0418 CICIDS; TabNet+SMOTE trên CICIDS đạt 0,7410 ± 0,0780. NSL U2R recall tăng lên 56,72% với k-Means SMOTE so với 34,33% không resample, nhưng support test là 67. LightGBM attack-only đạt 0,7000 NSL và 0,9815 CICIDS macro-F1 [18, 19]. Không có recipe thắng ổn định trên mọi data/class.
 
-E3 macro-F1 end-to-end: hai tầng + TabNet 0,6188 NSL/0,5283 CICIDS; hai tầng + LightGBM attack-only 0,6753/0,6000; LightGBM một tầng 0,7106/0,6447. Kiến trúc hai tầng tách nhiệm vụ nhưng chưa cho thấy cải thiện tổng thể ở các split đã đo. Review flag có thể được bật/tắt mà không đổi score, label hay alert ID; lợi ích SOC chưa được rating độc lập.
+E3 macro-F1 end-to-end: hai tầng + TabNet 0,6188 NSL/0,5283 CICIDS; hai tầng + LightGBM attack-only 0,6753/0,6000; LightGBM một tầng 0,7106/0,6447. Kiến trúc hai tầng tách nhiệm vụ nhưng chưa cho thấy cải thiện tổng thể ở các split đã đo. Review flag có thể được bật/tắt mà không đổi score, label hay alert ID; lợi ích SOC chưa được rating độc lập [20, 21].
 
 ### 3.4. E5 và hiệu năng
 
