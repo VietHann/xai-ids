@@ -26,6 +26,21 @@ Phương pháp và bảng số liệu của hai bài nền được đối chi�
 
 ## Kết quả hệ thống và benchmark
 
+### IoMT-TrafficData v4: transfer mô tả ở cấp capture
+
+Source audit JAR/commit cho thấy CICFlowMeter 4.0 không gán protocol, port
+hoặc payload cho IPv4 ngoài TCP/UDP. V4 loại trước scoring đúng 5 Net Scan
+rows có protocol mặc định 0 và cả 15 đặc trưng bằng 0. Năm model CICIDS E1
+frozen chấm **1.984.969/1.984.974 hàng** còn lại trên 10 capture. Alert
+fraction trung bình qua năm model seed là **5,18% ± 2,49 pp** trên publisher
+Normal capture, **36,67% ± 18,97 pp** Net Scan và **72,11% ± 17,84 pp** MQTT
+Malaria; kết quả từng capture ở [bảng và receipts](results/iomt-trafficdata-stage1-transfer-v4-20261219.md).
+Đây là tỷ lệ alert mô tả, không phải FPR/FNR hay recall: không có nhãn per-flow,
+chỉ một Normal capture, extractor target khác CICIDS nguồn và protocol amendment
+là post-hoc exploratory. Kết quả cho thấy alert behavior khác nhau mạnh giữa
+scenario và model seeds, nhưng không đo được độ chính xác tổng quát hóa. Không
+thay đổi mẫu số chính SIMARGL2021 public v1 `LABEL`.
+
 ### Stage 1 và chuyển nguồn
 
 E1 hoàn tất **105/105 lượt** (7 mô hình × 5 seed × NSL-KDD, CICIDS-2017, SIMARGL2021 public v1). Trên NSL, mọi mô hình có FPR test cao hơn 1%; LightGBM seed summary có FPR **8,44%** và FNR **17,62%**. Trên CICIDS chia theo dòng, **13/35** lượt vượt 1% FPR test dù tất cả đạt mục tiêu validation; LightGBM trung bình FPR **1,0281%**, FNR **0,0078%**. Kết quả này cho thấy ràng buộc validation không chuyển nguyên vẹn sang test.

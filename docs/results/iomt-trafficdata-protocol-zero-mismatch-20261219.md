@@ -23,6 +23,26 @@ source packets CICFlowMeter grouped into those rows, and it does not establish
 per-flow label alignment. Keep the frozen v3 gate closed: no model was loaded,
 no target rows were scored, and no metrics were emitted.
 
+## Follow-up source-level finding
+
+A later score-blind audit matched the exact v3 JAR hash to CICFlowMeter source
+revision `98a5ebad0df579cc8b43eedd3421b3ae87699901`. In its IPv4 parser, the
+TCP and UDP branches explicitly set protocol, ports, and payload fields; the
+fallback does not. `BasicPacketInfo.protocol` is an uninitialized Java `int`,
+so the fallback keeps value 0. The five CSV rows share one endpoint pair, and
+the pinned raw-IP PCAP has 600 ICMP packets for that pair. This explains why
+the CFM value 0 is an extractor default for unsupported ICMP, not an IP-header
+protocol-0 packet. The five rows have finite but all-zero values for the 15
+frozen CICIDS features, so they are not valid model inputs. The v3 result
+remains a genuine gate failure under its original rule; [protocol v4](../iomt-trafficdata-transfer-protocol-v4.md)
+predeclares exclusion of exactly these five unscorable rows before target
+scoring. The follow-up still cannot recover a per-flow packet join or labels.
+
+The source-level audit is reproducible from the pinned [CICFlowMeter
+revision](https://github.com/ahlashkari/CICFlowMeter/tree/98a5ebad0df579cc8b43eedd3421b3ae87699901)
+and the exact JAR hash retained in the v3 receipt. See the v4 audit receipt
+once generated; no target score is used to decide this exclusion.
+
 ## Reproduction
 
 ```sh

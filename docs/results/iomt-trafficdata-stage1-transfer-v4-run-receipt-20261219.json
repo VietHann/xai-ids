@@ -1,0 +1,1830 @@
+{
+  "captures": [
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.027807486631016044,
+        "sd_sample": 0.009566066213902845
+      },
+      "capture_id": "ARP Spoofing 01",
+      "cfm_csv_bytes": 109242,
+      "cfm_csv_sha256": "5fa549c93e4a34176474fa06a0bd9da09733cc7b633908fdae585d9ee2232082",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "ARP Spoofing 01.pcap is done. total 188 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 31553627,
+      "pcap_crc32": "d11397ef",
+      "pcap_sha256": "ab0a65d3ca987f73c281925adbbdd3a0329a31d8852752f995084cac1faccfa9",
+      "per_seed": [
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.03208556149732621,
+          "best_iteration": 256,
+          "inference_seconds": 0.2601705659762956,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.0072701477346176074,
+            "mean": 0.000261936986925599,
+            "median": 3.72224060494228e-05,
+            "minimum": 9.689081352039671e-07,
+            "p05": 1.4572183856366095e-06,
+            "p95": 6.854161836219601e-05,
+            "sd_population": 0.0012467816437018477
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.03208556149732621,
+          "best_iteration": 293,
+          "inference_seconds": 0.003790355985984206,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.016392429729093185,
+            "mean": 0.0002689021630644806,
+            "median": 1.2118752607135985e-05,
+            "minimum": 3.941562129147569e-07,
+            "p05": 4.0681020273437155e-07,
+            "p95": 0.00016634593263716501,
+            "sd_population": 0.0017536169797904547
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.03208556149732621,
+          "best_iteration": 257,
+          "inference_seconds": 0.0024649780243635178,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.008748762289953154,
+            "mean": 0.00023273746777761079,
+            "median": 2.6024075801992182e-05,
+            "minimum": 1.1421295050884203e-06,
+            "p05": 1.296207001972706e-06,
+            "p95": 0.00016121257481356867,
+            "sd_population": 0.0011327148889600544
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.03208556149732621,
+          "best_iteration": 251,
+          "inference_seconds": 0.0027558670262806118,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.008935268731193827,
+            "mean": 0.000251320075210141,
+            "median": 3.500924330121939e-05,
+            "minimum": 1.3640867651463003e-06,
+            "p05": 1.7473184101842661e-06,
+            "p95": 5.2788192564107255e-05,
+            "sd_population": 0.0012608864169925623
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 2,
+          "alert_fraction": 0.0106951871657754,
+          "best_iteration": 283,
+          "inference_seconds": 0.0030757399508729577,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.006338821405800586,
+            "mean": 0.00011025829002318944,
+            "median": 5.530409524417012e-06,
+            "minimum": 1.7939861867499846e-07,
+            "p05": 1.7939861867499846e-07,
+            "p95": 0.00018002091778862345,
+            "sd_population": 0.0006689859781311939
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "ARP Spoofing 01",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 0,
+        "rejected_unsupported_protocol": 0,
+        "rows": 187,
+        "scored_rows": 187
+      },
+      "scoring_seconds_all_five_models": 0.294792354980018
+    },
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.04423076923076923,
+        "sd_sample": 0.008600261451922268
+      },
+      "capture_id": "ARP Spoofing 02",
+      "cfm_csv_bytes": 120628,
+      "cfm_csv_sha256": "0e23004ac24994dfbc7de387cdf8d04e177fa25dea947466dfbee8c899330030",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "ARP Spoofing 02.pcap is done. total 209 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 31543235,
+      "pcap_crc32": "db0220bf",
+      "pcap_sha256": "accf4e6a1f273ee8e2a462bc794d4080b9a8d38f41779ddcc283f7521f66a2d5",
+      "per_seed": [
+        {
+          "alert_count": 10,
+          "alert_fraction": 0.04807692307692308,
+          "best_iteration": 256,
+          "inference_seconds": 0.00497206998988986,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.8864955887029792,
+            "mean": 0.01322816103854061,
+            "median": 3.4646854322914075e-05,
+            "minimum": 9.689081352039671e-07,
+            "p05": 1.4572183856366095e-06,
+            "p95": 6.854161836219601e-05,
+            "sd_population": 0.09761021049824706
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 10,
+          "alert_fraction": 0.04807692307692308,
+          "best_iteration": 293,
+          "inference_seconds": 0.003161924018058926,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.8666349734546921,
+            "mean": 0.012091380012578942,
+            "median": 1.2118752607135985e-05,
+            "minimum": 3.941562129147569e-07,
+            "p05": 4.0681020273437155e-07,
+            "p95": 0.00016634593263716501,
+            "sd_population": 0.09136817415172896
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 10,
+          "alert_fraction": 0.04807692307692308,
+          "best_iteration": 257,
+          "inference_seconds": 0.010073695972096175,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.8862305427508783,
+            "mean": 0.014376962472618658,
+            "median": 2.6024075801992182e-05,
+            "minimum": 8.021865589714969e-07,
+            "p05": 1.296207001972706e-06,
+            "p95": 0.00016121257481356867,
+            "sd_population": 0.10314921803712931
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 10,
+          "alert_fraction": 0.04807692307692308,
+          "best_iteration": 251,
+          "inference_seconds": 0.003037118003703654,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.9016010917469087,
+            "mean": 0.013364200392317827,
+            "median": 3.500924330121939e-05,
+            "minimum": 1.7473184101842661e-06,
+            "p05": 1.7473184101842661e-06,
+            "p95": 5.2788192564107255e-05,
+            "sd_population": 0.10014406290802982
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.028846153846153848,
+          "best_iteration": 283,
+          "inference_seconds": 0.003765213012229651,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.7219559969714208,
+            "mean": 0.008785187872453642,
+            "median": 5.530409524417012e-06,
+            "minimum": 1.7939861867499846e-07,
+            "p05": 1.7939861867499846e-07,
+            "p95": 0.00018002091778862345,
+            "sd_population": 0.07140150441181221
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "ARP Spoofing 02",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 0,
+        "rejected_unsupported_protocol": 0,
+        "rows": 208,
+        "scored_rows": 208
+      },
+      "scoring_seconds_all_five_models": 0.03183700697263703
+    },
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.1629579489469791,
+        "sd_sample": 0.21362622231555314
+      },
+      "capture_id": "Apache Killer",
+      "cfm_csv_bytes": 80531324,
+      "cfm_csv_sha256": "0543bb22dfc4bee27ac0fe4fdc983a6591769dbcb516c842e674dc224e592cdc",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "Apache Killer.pcap is done. total 143303 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 1239894195,
+      "pcap_crc32": "985c6350",
+      "pcap_sha256": "0878a8ec19ba457e2c398295ed825c9851891316e4398a12577d4d71f9f41d32",
+      "per_seed": [
+        {
+          "alert_count": 1390,
+          "alert_fraction": 0.009699794838871753,
+          "best_iteration": 256,
+          "inference_seconds": 0.5199549800017849,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.03190014196766398,
+            "mean": 0.000598714205580615,
+            "median": 8.892551093859915e-05,
+            "minimum": 9.767468227571742e-09,
+            "p05": 2.0002869137929632e-05,
+            "p95": 0.0013215772395768497,
+            "sd_population": 0.000912356812110489
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 1424,
+          "alert_fraction": 0.009937056007592357,
+          "best_iteration": 293,
+          "inference_seconds": 0.8495057330001146,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.054196974671810484,
+            "mean": 0.0003413129957510997,
+            "median": 0.0001820345637563446,
+            "minimum": 1.2256269091344521e-08,
+            "p05": 9.804941738239999e-06,
+            "p95": 0.0006412391466532403,
+            "sd_population": 0.0006532213636363608
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 182,
+          "alert_fraction": 0.001270045079622057,
+          "best_iteration": 257,
+          "inference_seconds": 0.627980372053571,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.033292488361686835,
+            "mean": 0.0007484397671117186,
+            "median": 2.7990781562048178e-05,
+            "minimum": 8.1968796450163e-09,
+            "p05": 1.4667115453962104e-05,
+            "p95": 0.00187279632359223,
+            "sd_population": 0.0009070809577601572
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 57014,
+          "alert_fraction": 0.39785906686578,
+          "best_iteration": 251,
+          "inference_seconds": 0.5219676659908146,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.07550919487376462,
+            "mean": 0.0018488875361990754,
+            "median": 0.0002754343762985816,
+            "minimum": 3.4553894796532994e-08,
+            "p05": 2.949581074518072e-05,
+            "p95": 0.004046570731319957,
+            "sd_population": 0.0030648033440286463
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 56751,
+          "alert_fraction": 0.3960237819430294,
+          "best_iteration": 283,
+          "inference_seconds": 0.5740467719733715,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.026065175557682504,
+            "mean": 0.0008296542598119118,
+            "median": 2.6474218207373158e-05,
+            "minimum": 2.057681061988331e-09,
+            "p05": 4.332943227163945e-06,
+            "p95": 0.002043286396403947,
+            "sd_population": 0.001023930497817526
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "Apache Killer",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 0,
+        "rejected_unsupported_protocol": 0,
+        "rows": 143302,
+        "scored_rows": 143302
+      },
+      "scoring_seconds_all_five_models": 3.402860488044098
+    },
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.16831683168316833,
+        "sd_sample": 0.0
+      },
+      "capture_id": "CAM Table Overflow",
+      "cfm_csv_bytes": 54332,
+      "cfm_csv_sha256": "6e26d85e8c36a6fb9b6e66966d9cd94dd36a0bb69a750d459eeb414d597919ec",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "CAM Table Overflow.pcap is done. total 102 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 168028085,
+      "pcap_crc32": "2df184ff",
+      "pcap_sha256": "8315294d119e50b827287f0e5ecf27601245c527c4290b5d0a7bd4f86ee237ac",
+      "per_seed": [
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "best_iteration": 256,
+          "inference_seconds": 0.0018011370557360351,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.14914024006045978,
+            "mean": 0.023660947740123072,
+            "median": 1.4944445356194919e-05,
+            "minimum": 1.4994842223299278e-07,
+            "p05": 4.583158999366684e-07,
+            "p95": 0.14250339181627136,
+            "sd_population": 0.05258636465671697
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "best_iteration": 293,
+          "inference_seconds": 0.0015016580000519753,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.06446644375108415,
+            "mean": 0.009454777173592254,
+            "median": 1.1402448925800393e-05,
+            "minimum": 2.5431586701770148e-08,
+            "p05": 8.213937122200503e-08,
+            "p95": 0.06446644375108415,
+            "sd_population": 0.021270736332252658
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "best_iteration": 257,
+          "inference_seconds": 0.001384044997394085,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.09184269031873821,
+            "mean": 0.01408701182101621,
+            "median": 1.7820394356917505e-05,
+            "minimum": 9.275452813526639e-08,
+            "p05": 3.886495735242184e-07,
+            "p95": 0.08391966851687535,
+            "sd_population": 0.03125420629585342
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "best_iteration": 251,
+          "inference_seconds": 0.0012595179723575711,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.08646626978062541,
+            "mean": 0.009862667213385284,
+            "median": 1.5623551975432222e-05,
+            "minimum": 1.0910145031602918e-07,
+            "p05": 2.3729855818903186e-07,
+            "p95": 0.04965744623897795,
+            "sd_population": 0.022720946956672695
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "best_iteration": 283,
+          "inference_seconds": 0.001610331004485488,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.03538862239329693,
+            "mean": 0.004319858740705979,
+            "median": 9.058392821366347e-06,
+            "minimum": 5.0431459003260694e-08,
+            "p05": 1.7939861867499846e-07,
+            "p95": 0.02681215574826884,
+            "sd_population": 0.00978135916170052
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "CAM Table Overflow",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 0,
+        "rejected_unsupported_protocol": 0,
+        "rows": 101,
+        "scored_rows": 101
+      },
+      "scoring_seconds_all_five_models": 0.009885265026241541
+    },
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.05175400606323084,
+        "sd_sample": 0.024888840914544793
+      },
+      "capture_id": "IP-Based Normal Capture",
+      "cfm_csv_bytes": 11192575,
+      "cfm_csv_sha256": "9dc98c4af6636598c35efe9736dec0d565311542af1962c406389f3c0af12438",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "IP-Based Normal Capture.pcap is done. total 18473 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 360681216,
+      "pcap_crc32": "93e7f161",
+      "pcap_sha256": "bdcf33d5ee69780695427c35672804a1ce08d6d33bf23b91a31cad1bcead80ec",
+      "per_seed": [
+        {
+          "alert_count": 663,
+          "alert_fraction": 0.035892161108705065,
+          "best_iteration": 256,
+          "inference_seconds": 0.06284262402914464,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.953353371680806,
+            "mean": 0.0007376411283380242,
+            "median": 4.77020833331024e-05,
+            "minimum": 3.7253510778631536e-07,
+            "p05": 1.1326644940245438e-05,
+            "p95": 0.0013215772395768497,
+            "sd_population": 0.012935266917845597
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 660,
+          "alert_fraction": 0.035729753139887396,
+          "best_iteration": 293,
+          "inference_seconds": 0.07965691096615046,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.9488350493510479,
+            "mean": 0.0006139208489400491,
+            "median": 1.3270228822339466e-05,
+            "minimum": 7.181848876806684e-08,
+            "p05": 1.2118752607135985e-05,
+            "p95": 0.0006412391466532403,
+            "sd_population": 0.014019620393921526
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 663,
+          "alert_fraction": 0.035892161108705065,
+          "best_iteration": 257,
+          "inference_seconds": 0.0686129109817557,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.9470215611599271,
+            "mean": 0.0006516958800534204,
+            "median": 5.3945625223163775e-05,
+            "minimum": 4.090868182476667e-07,
+            "p05": 2.6024075801992182e-05,
+            "p95": 0.00187279632359223,
+            "sd_population": 0.011730599987532363
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 1711,
+          "alert_fraction": 0.09262667821567779,
+          "best_iteration": 251,
+          "inference_seconds": 0.059754591959062964,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.964482484154806,
+            "mean": 0.0006824700340129065,
+            "median": 3.500924330121939e-05,
+            "minimum": 6.729406615886841e-07,
+            "p05": 5.030221374682132e-06,
+            "p95": 0.004046570731319957,
+            "sd_population": 0.010380588319751242
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 1083,
+          "alert_fraction": 0.05862927674317887,
+          "best_iteration": 283,
+          "inference_seconds": 0.06949437700677663,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.8636030460321731,
+            "mean": 0.0004098308253276202,
+            "median": 1.877830132436083e-05,
+            "minimum": 1.0451789096556133e-07,
+            "p05": 5.530409524417012e-06,
+            "p95": 0.002043286396403947,
+            "sd_population": 0.009666262361232476
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "IP-Based Normal Capture",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 0,
+        "rejected_unsupported_protocol": 0,
+        "rows": 18472,
+        "scored_rows": 18472
+      },
+      "scoring_seconds_all_five_models": 0.3991277529858053
+    },
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.7211244979919679,
+        "sd_sample": 0.17839161236396944
+      },
+      "capture_id": "MQTT Malaria",
+      "cfm_csv_bytes": 3403069,
+      "cfm_csv_sha256": "2417046d71e9e4f490c6b3a6229cf837c6507d4319588d886c44b088853830ce",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "MQTT Malaria.pcap is done. total 4981 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 1284262551,
+      "pcap_crc32": "4d099ca5",
+      "pcap_sha256": "b2db5cb0a6c7c26904783acd5cd9bf5f9a9908bd5114b1bebc7db0933298e8a6",
+      "per_seed": [
+        {
+          "alert_count": 3989,
+          "alert_fraction": 0.801004016064257,
+          "best_iteration": 256,
+          "inference_seconds": 0.01677936699707061,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.07795993812229403,
+            "mean": 0.0025231503706884912,
+            "median": 0.0020322042559168204,
+            "minimum": 1.396988407044009e-07,
+            "p05": 1.1584814372631643e-05,
+            "p95": 0.004146640500343632,
+            "sd_population": 0.0024159337465055547
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 2002,
+          "alert_fraction": 0.40200803212851405,
+          "best_iteration": 293,
+          "inference_seconds": 0.01976019301218912,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.014309253572448721,
+            "mean": 0.0007067659445885399,
+            "median": 0.0005170752045658705,
+            "minimum": 1.2706638930508066e-07,
+            "p05": 5.3344776563227515e-06,
+            "p95": 0.0012167551595477645,
+            "sd_population": 0.0005772298255444048
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 3989,
+          "alert_fraction": 0.801004016064257,
+          "best_iteration": 257,
+          "inference_seconds": 0.017474986030720174,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.40173832733094433,
+            "mean": 0.030720224606395192,
+            "median": 0.031055966945045036,
+            "minimum": 1.903968904766136e-07,
+            "p05": 3.64158620809044e-05,
+            "p95": 0.045115998140827535,
+            "sd_population": 0.01879422054934729
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 3989,
+          "alert_fraction": 0.801004016064257,
+          "best_iteration": 251,
+          "inference_seconds": 0.015961805009283125,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.13586933868952908,
+            "mean": 0.00454211425224784,
+            "median": 0.0025335856819452144,
+            "minimum": 2.623933734531836e-07,
+            "p05": 3.104131451716415e-05,
+            "p95": 0.008582072336889129,
+            "sd_population": 0.0047540376492837206
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 3987,
+          "alert_fraction": 0.8006024096385542,
+          "best_iteration": 283,
+          "inference_seconds": 0.019032657030038536,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.6503843041151043,
+            "mean": 0.2632284556574912,
+            "median": 0.00873683959763303,
+            "minimum": 1.2562032555392373e-07,
+            "p05": 1.0168889949831756e-05,
+            "p95": 0.6503843041151043,
+            "sd_population": 0.31557104120774454
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "MQTT Malaria",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 0,
+        "rejected_unsupported_protocol": 0,
+        "rows": 4980,
+        "scored_rows": 4980
+      },
+      "scoring_seconds_all_five_models": 0.09887793002417311
+    },
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.3667297802426005,
+        "sd_sample": 0.18965271025543573
+      },
+      "capture_id": "Net Scan",
+      "cfm_csv_bytes": 715942021,
+      "cfm_csv_sha256": "0dc05c7d634fa1eac062340625b28aa18469ddac94ec9a8189b5f9d76876c4db",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "Net Scan.pcap is done. total 1637266 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 260840355,
+      "pcap_crc32": "7f0a29cd",
+      "pcap_sha256": "2e26cd2bd7f6f97b1ac39bf3e727cc2f1a53fd5604977f7fc67157d435c1a825",
+      "per_seed": [
+        {
+          "alert_count": 249551,
+          "alert_fraction": 0.1524198966566092,
+          "best_iteration": 256,
+          "inference_seconds": 8.454227072943468,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.5633486555672474,
+            "mean": 0.0011677747669663146,
+            "median": 0.0014644847312592208,
+            "minimum": 2.338834682671968e-07,
+            "p05": 2.1821158365331977e-05,
+            "p95": 0.003959247749878133,
+            "sd_population": 0.0021555385953197304
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 824798,
+          "alert_fraction": 0.5037672697067052,
+          "best_iteration": 293,
+          "inference_seconds": 10.514223523961846,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.3833719190436396,
+            "mean": 0.006541599162139611,
+            "median": 0.005929832921172223,
+            "minimum": 1.0217425421559316e-07,
+            "p05": 8.873049882272843e-05,
+            "p95": 0.029303628627898298,
+            "sd_population": 0.011078520154570044
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 822800,
+          "alert_fraction": 0.5025469381771985,
+          "best_iteration": 257,
+          "inference_seconds": 7.525996319949627,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.38744642645838445,
+            "mean": 0.0028984092453640514,
+            "median": 0.0026648658857003145,
+            "minimum": 9.258796320231684e-08,
+            "p05": 2.9117215280996676e-05,
+            "p95": 0.007741713166338269,
+            "sd_population": 0.009483755098988
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 833725,
+          "alert_fraction": 0.509219671890842,
+          "best_iteration": 251,
+          "inference_seconds": 7.2576308569987305,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.36756019562924247,
+            "mean": 0.003946485870868566,
+            "median": 0.004417738473237132,
+            "minimum": 1.7549586901847146e-07,
+            "p05": 0.00011298790510312776,
+            "p95": 0.012350273645242785,
+            "sd_population": 0.00495479898286418
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 271286,
+          "alert_fraction": 0.16569512478164738,
+          "best_iteration": 283,
+          "inference_seconds": 15.900420233025216,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.44888732147075294,
+            "mean": 0.001421814030364437,
+            "median": 0.0005541679479415092,
+            "minimum": 9.385133773641047e-08,
+            "p05": 1.1544735831715234e-05,
+            "p95": 0.00629731159054223,
+            "sd_population": 0.0044754106552578315
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "Net Scan",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 5,
+        "rejected_unsupported_protocol": 5,
+        "rows": 1637265,
+        "scored_rows": 1637260
+      },
+      "scoring_seconds_all_five_models": 51.82720009901095
+    },
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.16698591737302276,
+        "sd_sample": 0.2283931573822296
+      },
+      "capture_id": "RUDY",
+      "cfm_csv_bytes": 63166674,
+      "cfm_csv_sha256": "78aaf1629f779e61a743309dd4a001282f857bdf6f915c79985188cf9c14976a",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "RUDY.pcap is done. total 119865 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 135457439,
+      "pcap_crc32": "8355d1e5",
+      "pcap_sha256": "14eaa9530764567078c7250921f25d72e8214fc87ac3dac36ed32c65f62ecb82",
+      "per_seed": [
+        {
+          "alert_count": 37,
+          "alert_fraction": 0.00030868317426416606,
+          "best_iteration": 256,
+          "inference_seconds": 0.547313834016677,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.6198552044301087,
+            "mean": 0.0005665871884517249,
+            "median": 8.965963148335788e-07,
+            "minimum": 7.88226761795762e-09,
+            "p05": 3.3588823583537124e-07,
+            "p95": 0.0013215772395768497,
+            "sd_population": 0.0028482361311264384
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.00014182740439164386,
+          "best_iteration": 293,
+          "inference_seconds": 0.9504269399913028,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.2419358393386082,
+            "mean": 0.00027490732187519497,
+            "median": 4.211202644670816e-07,
+            "minimum": 1.6969453217501832e-08,
+            "p05": 7.705027892571411e-08,
+            "p95": 0.0006412391466532403,
+            "sd_population": 0.0010507894982749008
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.00014182740439164386,
+          "best_iteration": 257,
+          "inference_seconds": 0.5280234639649279,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.4082607888701424,
+            "mean": 0.0007905973346472665,
+            "median": 1.1048021896256287e-06,
+            "minimum": 2.164413964853163e-09,
+            "p05": 2.42409648561791e-07,
+            "p95": 0.00187279632359223,
+            "sd_population": 0.0022079498221661206
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 50340,
+          "alert_fraction": 0.41997597276913834,
+          "best_iteration": 251,
+          "inference_seconds": 0.4757234510034323,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.3268625725658377,
+            "mean": 0.0017121137228374276,
+            "median": 4.631795968191653e-06,
+            "minimum": 1.6396968468593027e-08,
+            "p05": 3.5353410478486086e-07,
+            "p95": 0.004046570731319957,
+            "sd_population": 0.002585739697746091
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 49667,
+          "alert_fraction": 0.414361276112928,
+          "best_iteration": 283,
+          "inference_seconds": 0.5943788249860518,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.4989833036817285,
+            "mean": 0.0008614141894710385,
+            "median": 5.509711989758429e-07,
+            "minimum": 1.5411543968964137e-09,
+            "p05": 8.241103917805141e-08,
+            "p95": 0.002043286396403947,
+            "sd_population": 0.0023806650894501627
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "RUDY",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 0,
+        "rejected_unsupported_protocol": 0,
+        "rows": 119864,
+        "scored_rows": 119864
+      },
+      "scoring_seconds_all_five_models": 3.151439148990903
+    },
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.2183007807749374,
+        "sd_sample": 0.2745139265872812
+      },
+      "capture_id": "Slow Loris",
+      "cfm_csv_bytes": 22018537,
+      "cfm_csv_sha256": "0cc73ac8f9f3927d461ae939004224e29c24c434d3b17e120521bbcbe62c4818",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "Slow Loris.pcap is done. total 41114 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 41326122,
+      "pcap_crc32": "b39e1573",
+      "pcap_sha256": "9c4a3d1e337b0560b230e37556fd21a60b1d2651ab29fdd6aba8b19d5ddc2066",
+      "per_seed": [
+        {
+          "alert_count": 480,
+          "alert_fraction": 0.011675139250358768,
+          "best_iteration": 256,
+          "inference_seconds": 0.35792859096545726,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.774819160599209,
+            "mean": 0.0021171169042314988,
+            "median": 0.0012946887881461857,
+            "minimum": 5.201963598764174e-07,
+            "p05": 4.228527285211103e-06,
+            "p95": 0.0013215772395768497,
+            "sd_population": 0.028821545640513254
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 913,
+          "alert_fraction": 0.022207087782453238,
+          "best_iteration": 293,
+          "inference_seconds": 0.22387307597091421,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.33658798916239613,
+            "mean": 0.0009570543413754679,
+            "median": 0.0005271015625473306,
+            "minimum": 1.1628458336294799e-07,
+            "p05": 7.763926981396218e-06,
+            "p95": 0.0006412391466532403,
+            "sd_population": 0.012309598872018995
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 816,
+          "alert_fraction": 0.019847736725609903,
+          "best_iteration": 257,
+          "inference_seconds": 0.25922219100175425,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.8376788498715737,
+            "mean": 0.0022916251002424387,
+            "median": 0.0010511820097487633,
+            "minimum": 7.597829624128451e-07,
+            "p05": 2.5532648662609536e-05,
+            "p95": 0.00187279632359223,
+            "sd_population": 0.02715492116592914
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 21741,
+          "alert_fraction": 0.5288108384209375,
+          "best_iteration": 251,
+          "inference_seconds": 0.4422986719873734,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.5878265512381533,
+            "mean": 0.0035136403350042194,
+            "median": 0.004046570731319957,
+            "minimum": 1.1721955187750265e-06,
+            "p05": 3.0440843660292095e-05,
+            "p95": 0.004046570731319957,
+            "sd_population": 0.023105504800461515
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 20925,
+          "alert_fraction": 0.5089631016953275,
+          "best_iteration": 283,
+          "inference_seconds": 0.2552793020149693,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.6714467906759594,
+            "mean": 0.0022268019881690557,
+            "median": 0.001588722686843773,
+            "minimum": 1.7939861867499846e-07,
+            "p05": 5.090572842483824e-06,
+            "p95": 0.002043286396403947,
+            "sd_population": 0.023898858952428412
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "Slow Loris",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 0,
+        "rejected_unsupported_protocol": 0,
+        "rows": 41113,
+        "scored_rows": 41113
+      },
+      "scoring_seconds_all_five_models": 1.5560608259984292
+    },
+    {
+      "alert_fraction_across_model_seeds": {
+        "mean": 0.4644184375320809,
+        "sd_sample": 0.00020011896817182523
+      },
+      "capture_id": "Slow Read",
+      "cfm_csv_bytes": 11343159,
+      "cfm_csv_sha256": "5e7f4182cb5b8be2ee6de0082e38e0c2363873851295f4b5a3436c1a30b288b9",
+      "cfm_feature_columns": [
+        "Packet Length Std",
+        "Total Length of Bwd Packet",
+        "Subflow Bwd Bytes",
+        "Dst Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Bwd Segment Size Avg",
+        "Bwd Packet Length Max",
+        "Bwd Init Win Bytes",
+        "Total Length of Fwd Packet",
+        "Subflow Fwd Bytes",
+        "FWD Init Win Bytes",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Packet Length Max"
+      ],
+      "cfm_flow_count_log": "Slow Read.pcap is done. total 19483 flows",
+      "feature_order": [
+        "Packet Length Std",
+        "Total Length of Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Destination Port",
+        "Packet Length Variance",
+        "Bwd Packet Length Mean",
+        "Avg Bwd Segment Size",
+        "Bwd Packet Length Max",
+        "Init_Win_bytes_backward",
+        "Total Length of Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Init_Win_bytes_forward",
+        "Average Packet Size",
+        "Packet Length Mean",
+        "Max Packet Length"
+      ],
+      "pcap_bytes": 23633024,
+      "pcap_crc32": "c62354be",
+      "pcap_sha256": "59e086ed5a3bffff8b8927ba725e1f07da1f91e9959e7ef768216392f0eeb988",
+      "per_seed": [
+        {
+          "alert_count": 9041,
+          "alert_fraction": 0.46406939739246483,
+          "best_iteration": 256,
+          "inference_seconds": 0.28647991601610556,
+          "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+          "score_distribution": {
+            "maximum": 0.016418580387684095,
+            "mean": 0.007585949017528049,
+            "median": 2.0809956734249725e-06,
+            "minimum": 4.980098309183841e-07,
+            "p05": 8.724240521301606e-07,
+            "p95": 0.016418580387684095,
+            "sd_population": 0.008178317481867658
+          },
+          "seed": 42,
+          "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+          "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+          "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+          "threshold_frozen_from_source_validation": 0.0017242140531065443
+        },
+        {
+          "alert_count": 9050,
+          "alert_fraction": 0.46453136228313313,
+          "best_iteration": 293,
+          "inference_seconds": 0.14167303399881348,
+          "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+          "score_distribution": {
+            "maximum": 0.03590152328221286,
+            "mean": 0.01660484376650136,
+            "median": 1.5091686662402223e-06,
+            "minimum": 1.1628458336294799e-07,
+            "p05": 4.5402638009779254e-07,
+            "p95": 0.03590152328221286,
+            "sd_population": 0.017876297808913418
+          },
+          "seed": 43,
+          "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+          "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+          "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+          "threshold_frozen_from_source_validation": 0.0011864844013057129
+        },
+        {
+          "alert_count": 9050,
+          "alert_fraction": 0.46453136228313313,
+          "best_iteration": 257,
+          "inference_seconds": 0.17547970497980714,
+          "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+          "score_distribution": {
+            "maximum": 0.06240810234893567,
+            "mean": 0.02884995752076589,
+            "median": 2.113038121696947e-06,
+            "minimum": 1.3947064965176757e-07,
+            "p05": 5.483977650521178e-07,
+            "p95": 0.06240810234893567,
+            "sd_population": 0.03107900526019821
+          },
+          "seed": 44,
+          "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+          "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+          "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+          "threshold_frozen_from_source_validation": 0.0018825626839917753
+        },
+        {
+          "alert_count": 9050,
+          "alert_fraction": 0.46453136228313313,
+          "best_iteration": 251,
+          "inference_seconds": 0.09283756703371182,
+          "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+          "score_distribution": {
+            "maximum": 0.037001757828135834,
+            "mean": 0.017103046346465447,
+            "median": 1.8514459588506913e-06,
+            "minimum": 1.1700029828360239e-06,
+            "p05": 1.5001858946561908e-06,
+            "p95": 0.037001757828135834,
+            "sd_population": 0.01842856705543715
+          },
+          "seed": 45,
+          "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+          "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+          "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+          "threshold_frozen_from_source_validation": 0.0017993830970112104
+        },
+        {
+          "alert_count": 9048,
+          "alert_fraction": 0.4644287034185402,
+          "best_iteration": 283,
+          "inference_seconds": 0.21749195700976998,
+          "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+          "score_distribution": {
+            "maximum": 0.048616202362499215,
+            "mean": 0.02245208620415396,
+            "median": 8.336972958161514e-07,
+            "minimum": 1.7680814111321902e-07,
+            "p05": 3.3708703536430517e-07,
+            "p95": 0.048616202362499215,
+            "sd_population": 0.024223168514299676
+          },
+          "seed": 46,
+          "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+          "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+          "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+          "threshold_frozen_from_source_validation": 0.0013771249236897796
+        }
+      ],
+      "prepared_linktypes": [
+        101
+      ],
+      "prepared_pcap_sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "publisher_scenario": "Slow Read",
+      "row_counts": {
+        "rejected_missing": 0,
+        "rejected_non_numeric": 0,
+        "rejected_nonfinite": 0,
+        "rejected_rows": 0,
+        "rejected_unsupported_protocol": 0,
+        "rows": 19482,
+        "scored_rows": 19482
+      },
+      "scoring_seconds_all_five_models": 0.9361416050232947
+    }
+  ],
+  "created_at_utc": "2026-12-19T16:37:15.867668+00:00",
+  "extraction_audit_sha256": "c993a1f3fcdcc75bb0c5120cd37ad25da309df63cfdcecb0c0c54ab5f6624d51",
+  "extractor": {
+    "activity_timeout_seconds": 5,
+    "all_ten_capture_completion_markers_present": true,
+    "conversion_receipt_sha256": "eeda54b458c32bbb5310d173d8d219091041f89bc78c3b522b849faf60891321",
+    "flow_timeout_seconds": 120,
+    "ipv4": true,
+    "ipv6": false,
+    "jar_sha256": "dcdf25f5ad920fceecde780b7a241eef746add2abe5483ebf1b45e0219e4e1e2",
+    "java_runtime": "Temurin OpenJDK 8u452",
+    "log_sha256": "5c6fe0ac53ab23b3fab47f14e647158b0fc7ef4cef7bbc914197371e03715722",
+    "name": "CICFlowMeter 4.0",
+    "native_library_sha256": "93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49",
+    "prepared_pcap_linktype": 101,
+    "remote_environment": "Google Colab CPU high-RAM (50 GiB), 36 GiB max Java heap",
+    "score_blind_extraction_audit_sha256": "c993a1f3fcdcc75bb0c5120cd37ad25da309df63cfdcecb0c0c54ab5f6624d51"
+  },
+  "feature_order": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "features_reordered_from_cfm_columns": {
+    "Average Packet Size": "Average Packet Size",
+    "Avg Bwd Segment Size": "Bwd Segment Size Avg",
+    "Bwd Packet Length Max": "Bwd Packet Length Max",
+    "Bwd Packet Length Mean": "Bwd Packet Length Mean",
+    "Destination Port": "Dst Port",
+    "Init_Win_bytes_backward": "Bwd Init Win Bytes",
+    "Init_Win_bytes_forward": "FWD Init Win Bytes",
+    "Max Packet Length": "Packet Length Max",
+    "Packet Length Mean": "Packet Length Mean",
+    "Packet Length Std": "Packet Length Std",
+    "Packet Length Variance": "Packet Length Variance",
+    "Subflow Bwd Bytes": "Subflow Bwd Bytes",
+    "Subflow Fwd Bytes": "Subflow Fwd Bytes",
+    "Total Length of Bwd Packets": "Total Length of Bwd Packet",
+    "Total Length of Fwd Packets": "Total Length of Fwd Packet"
+  },
+  "label_join": {
+    "classification_metrics_emitted": false,
+    "per_flow_ground_truth_used": false,
+    "status": "not_performed_no_unique_publisher_flow_capture_timestamp_key"
+  },
+  "limits": [
+    "One publisher Normal capture limits false-alarm generalization.",
+    "Attack capture names describe scenarios; individual flows may include background/benign activity.",
+    "No row-level labels, FPR, FNR, recall, precision, AUC, or pooled flow-level classification metrics are valid here.",
+    "Publisher ground truth is not independently human-adjudicated.",
+    "CICFlowMeter 4.0 re-extraction differs from the CICIDS-2017 source feature extraction implementation.",
+    "Captures are the independent target units; rows and model seeds are not target-population replicates.",
+    "This supplemental transfer does not alter the SIMARGL2021 LABEL primary denominator or establish holdout, E6 structural faithfulness, SOC review, live IDS, or SLA acceptance."
+  ],
+  "primary_denominator_changed": false,
+  "protocol_sha256": "fe32bf06b2b8d7d44e0db1aaab4a7bdcb49e5cbe0734daf681fdbd6c4dadaea8",
+  "protocol_version": "v4-posthoc-declared-unsupported-icmp-exclusion",
+  "schema_version": 2,
+  "scope": "Supplementary, predeclared Stage 1 transfer on all ten IP captures. No row-level labels were inferred from capture names; the publisher IP-flow table has no unique timestamp/capture join. Only per-capture alert fractions and score distributions are reported.",
+  "source_archive": {
+    "archive_fully_downloaded_for_this_run": false,
+    "bytes": 2703517380,
+    "publisher_md5": "f074d72ee924c3307d188deb7c663661",
+    "retrieval": "HTTP byte ranges; only IP-based PCAP members fetched; each member CRC/SHA verified"
+  },
+  "source_dataset": "CICIDS-2017",
+  "source_manifest_sha256": "f589ae2d6db14e77fa76b43aeb02f285691faba1c165f81cc8e134b68a1225e3",
+  "source_models": [
+    {
+      "best_iteration": 256,
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "seed": 42,
+      "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "source_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+      "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+      "threshold": 0.0017242140531065443
+    },
+    {
+      "best_iteration": 293,
+      "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "seed": 43,
+      "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+      "source_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+      "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+      "threshold": 0.0011864844013057129
+    },
+    {
+      "best_iteration": 257,
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "seed": 44,
+      "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+      "source_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+      "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+      "threshold": 0.0018825626839917753
+    },
+    {
+      "best_iteration": 251,
+      "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "seed": 45,
+      "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+      "source_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+      "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+      "threshold": 0.0017993830970112104
+    },
+    {
+      "best_iteration": 283,
+      "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "seed": 46,
+      "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+      "source_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+      "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+      "threshold": 0.0013771249236897796
+    }
+  ],
+  "source_transform": {
+    "bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+    "fit_scope": "CICIDS-2017 training rows only",
+    "scaler": "saved source-only max-absolute scales; unchanged",
+    "sha256": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4"
+  },
+  "status": "completed_exploratory_capture_level_external_transfer",
+  "target_dataset": "IoMT-TrafficData v1.0.0",
+  "target_license": "CC-BY-4.0",
+  "target_version": "v1.0.0"
+}

@@ -1,0 +1,399 @@
+{
+  "audit_source_sha256": "e1dc313b50191ec316a9e1da26a849f6be3faeea23d68c6acaec90effb0685d4",
+  "capture_count": 10,
+  "captures": [
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.027807486631016044,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.009566066213902845,
+      "alerts_by_seed": [
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.03208556149732621,
+          "seed": 42
+        },
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.03208556149732621,
+          "seed": 43
+        },
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.03208556149732621,
+          "seed": 44
+        },
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.03208556149732621,
+          "seed": 45
+        },
+        {
+          "alert_count": 2,
+          "alert_fraction": 0.0106951871657754,
+          "seed": 46
+        }
+      ],
+      "capture_id": "ARP Spoofing 01",
+      "excluded_unsupported_protocol_rows": 0,
+      "publisher_scenario": "ARP Spoofing 01",
+      "rows": 187,
+      "scored_rows": 187
+    },
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.04423076923076923,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.008600261451922268,
+      "alerts_by_seed": [
+        {
+          "alert_count": 10,
+          "alert_fraction": 0.04807692307692308,
+          "seed": 42
+        },
+        {
+          "alert_count": 10,
+          "alert_fraction": 0.04807692307692308,
+          "seed": 43
+        },
+        {
+          "alert_count": 10,
+          "alert_fraction": 0.04807692307692308,
+          "seed": 44
+        },
+        {
+          "alert_count": 10,
+          "alert_fraction": 0.04807692307692308,
+          "seed": 45
+        },
+        {
+          "alert_count": 6,
+          "alert_fraction": 0.028846153846153848,
+          "seed": 46
+        }
+      ],
+      "capture_id": "ARP Spoofing 02",
+      "excluded_unsupported_protocol_rows": 0,
+      "publisher_scenario": "ARP Spoofing 02",
+      "rows": 208,
+      "scored_rows": 208
+    },
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.1629579489469791,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.21362622231555314,
+      "alerts_by_seed": [
+        {
+          "alert_count": 1390,
+          "alert_fraction": 0.009699794838871753,
+          "seed": 42
+        },
+        {
+          "alert_count": 1424,
+          "alert_fraction": 0.009937056007592357,
+          "seed": 43
+        },
+        {
+          "alert_count": 182,
+          "alert_fraction": 0.001270045079622057,
+          "seed": 44
+        },
+        {
+          "alert_count": 57014,
+          "alert_fraction": 0.39785906686578,
+          "seed": 45
+        },
+        {
+          "alert_count": 56751,
+          "alert_fraction": 0.3960237819430294,
+          "seed": 46
+        }
+      ],
+      "capture_id": "Apache Killer",
+      "excluded_unsupported_protocol_rows": 0,
+      "publisher_scenario": "Apache Killer",
+      "rows": 143302,
+      "scored_rows": 143302
+    },
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.16831683168316833,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.0,
+      "alerts_by_seed": [
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "seed": 42
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "seed": 43
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "seed": 44
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "seed": 45
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.16831683168316833,
+          "seed": 46
+        }
+      ],
+      "capture_id": "CAM Table Overflow",
+      "excluded_unsupported_protocol_rows": 0,
+      "publisher_scenario": "CAM Table Overflow",
+      "rows": 101,
+      "scored_rows": 101
+    },
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.05175400606323084,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.024888840914544793,
+      "alerts_by_seed": [
+        {
+          "alert_count": 663,
+          "alert_fraction": 0.035892161108705065,
+          "seed": 42
+        },
+        {
+          "alert_count": 660,
+          "alert_fraction": 0.035729753139887396,
+          "seed": 43
+        },
+        {
+          "alert_count": 663,
+          "alert_fraction": 0.035892161108705065,
+          "seed": 44
+        },
+        {
+          "alert_count": 1711,
+          "alert_fraction": 0.09262667821567779,
+          "seed": 45
+        },
+        {
+          "alert_count": 1083,
+          "alert_fraction": 0.05862927674317887,
+          "seed": 46
+        }
+      ],
+      "capture_id": "IP-Based Normal Capture",
+      "excluded_unsupported_protocol_rows": 0,
+      "publisher_scenario": "IP-Based Normal Capture",
+      "rows": 18472,
+      "scored_rows": 18472
+    },
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.7211244979919679,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.17839161236396944,
+      "alerts_by_seed": [
+        {
+          "alert_count": 3989,
+          "alert_fraction": 0.801004016064257,
+          "seed": 42
+        },
+        {
+          "alert_count": 2002,
+          "alert_fraction": 0.40200803212851405,
+          "seed": 43
+        },
+        {
+          "alert_count": 3989,
+          "alert_fraction": 0.801004016064257,
+          "seed": 44
+        },
+        {
+          "alert_count": 3989,
+          "alert_fraction": 0.801004016064257,
+          "seed": 45
+        },
+        {
+          "alert_count": 3987,
+          "alert_fraction": 0.8006024096385542,
+          "seed": 46
+        }
+      ],
+      "capture_id": "MQTT Malaria",
+      "excluded_unsupported_protocol_rows": 0,
+      "publisher_scenario": "MQTT Malaria",
+      "rows": 4980,
+      "scored_rows": 4980
+    },
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.3667297802426005,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.18965271025543573,
+      "alerts_by_seed": [
+        {
+          "alert_count": 249551,
+          "alert_fraction": 0.1524198966566092,
+          "seed": 42
+        },
+        {
+          "alert_count": 824798,
+          "alert_fraction": 0.5037672697067052,
+          "seed": 43
+        },
+        {
+          "alert_count": 822800,
+          "alert_fraction": 0.5025469381771985,
+          "seed": 44
+        },
+        {
+          "alert_count": 833725,
+          "alert_fraction": 0.509219671890842,
+          "seed": 45
+        },
+        {
+          "alert_count": 271286,
+          "alert_fraction": 0.16569512478164738,
+          "seed": 46
+        }
+      ],
+      "capture_id": "Net Scan",
+      "excluded_unsupported_protocol_rows": 5,
+      "publisher_scenario": "Net Scan",
+      "rows": 1637265,
+      "scored_rows": 1637260
+    },
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.16698591737302276,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.2283931573822296,
+      "alerts_by_seed": [
+        {
+          "alert_count": 37,
+          "alert_fraction": 0.00030868317426416606,
+          "seed": 42
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.00014182740439164386,
+          "seed": 43
+        },
+        {
+          "alert_count": 17,
+          "alert_fraction": 0.00014182740439164386,
+          "seed": 44
+        },
+        {
+          "alert_count": 50340,
+          "alert_fraction": 0.41997597276913834,
+          "seed": 45
+        },
+        {
+          "alert_count": 49667,
+          "alert_fraction": 0.414361276112928,
+          "seed": 46
+        }
+      ],
+      "capture_id": "RUDY",
+      "excluded_unsupported_protocol_rows": 0,
+      "publisher_scenario": "RUDY",
+      "rows": 119864,
+      "scored_rows": 119864
+    },
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.2183007807749374,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.2745139265872812,
+      "alerts_by_seed": [
+        {
+          "alert_count": 480,
+          "alert_fraction": 0.011675139250358768,
+          "seed": 42
+        },
+        {
+          "alert_count": 913,
+          "alert_fraction": 0.022207087782453238,
+          "seed": 43
+        },
+        {
+          "alert_count": 816,
+          "alert_fraction": 0.019847736725609903,
+          "seed": 44
+        },
+        {
+          "alert_count": 21741,
+          "alert_fraction": 0.5288108384209375,
+          "seed": 45
+        },
+        {
+          "alert_count": 20925,
+          "alert_fraction": 0.5089631016953275,
+          "seed": 46
+        }
+      ],
+      "capture_id": "Slow Loris",
+      "excluded_unsupported_protocol_rows": 0,
+      "publisher_scenario": "Slow Loris",
+      "rows": 41113,
+      "scored_rows": 41113
+    },
+    {
+      "alert_fraction_mean_across_five_model_seeds": 0.4644184375320809,
+      "alert_fraction_sample_sd_across_five_model_seeds": 0.00020011896817182526,
+      "alerts_by_seed": [
+        {
+          "alert_count": 9041,
+          "alert_fraction": 0.46406939739246483,
+          "seed": 42
+        },
+        {
+          "alert_count": 9050,
+          "alert_fraction": 0.46453136228313313,
+          "seed": 43
+        },
+        {
+          "alert_count": 9050,
+          "alert_fraction": 0.46453136228313313,
+          "seed": 44
+        },
+        {
+          "alert_count": 9050,
+          "alert_fraction": 0.46453136228313313,
+          "seed": 45
+        },
+        {
+          "alert_count": 9048,
+          "alert_fraction": 0.4644287034185402,
+          "seed": 46
+        }
+      ],
+      "capture_id": "Slow Read",
+      "excluded_unsupported_protocol_rows": 0,
+      "publisher_scenario": "Slow Read",
+      "rows": 19482,
+      "scored_rows": 19482
+    }
+  ],
+  "classification_metrics_emitted": false,
+  "limits": [
+    "One publisher Normal capture limits false-alarm generalization.",
+    "Attack capture names describe scenarios; individual flows may include background/benign activity.",
+    "No row-level labels, FPR, FNR, recall, precision, AUC, or pooled flow-level classification metrics are valid here.",
+    "Publisher ground truth is not independently human-adjudicated.",
+    "CICFlowMeter 4.0 re-extraction differs from the CICIDS-2017 source feature extraction implementation.",
+    "Captures are the independent target units; rows and model seeds are not target-population replicates.",
+    "This supplemental transfer does not alter the SIMARGL2021 LABEL primary denominator or establish holdout, E6 structural faithfulness, SOC review, live IDS, or SLA acceptance."
+  ],
+  "model_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "per_flow_labels_joined": false,
+  "primary_denominator_changed": false,
+  "protocol_sha256": "fe32bf06b2b8d7d44e0db1aaab4a7bdcb49e5cbe0734daf681fdbd6c4dadaea8",
+  "protocol_version": "v4-posthoc-declared-unsupported-icmp-exclusion",
+  "row_accounting": {
+    "excluded_unsupported_icmp_rows": 5,
+    "raw_cfm_rows": 1984974,
+    "scored_rows": 1984969
+  },
+  "schema_version": 1,
+  "scorer_output_receipt": "results/iomt-trafficdata-stage1-transfer-v4-run-receipt-20261219.json",
+  "scorer_output_sha256": "bd422af34fe2cee70fce652d688f39334422c4368541bfa1e7c8b3b554b18f5d",
+  "scorer_source_sha256": "d9a4495fb8cb6bcefa955416d26b33222d65ac006534f54b7ab81555894a1cf7",
+  "source_manifest_sha256": "f589ae2d6db14e77fa76b43aeb02f285691faba1c165f81cc8e134b68a1225e3",
+  "status": "validated_aggregate_only_capture_level_diagnostic",
+  "v4_score_blind_audit_sha256": "c993a1f3fcdcc75bb0c5120cd37ad25da309df63cfdcecb0c0c54ab5f6624d51"
+}

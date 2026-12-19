@@ -10,6 +10,12 @@ protocol amendments and receipts](ctu-idseval6-stage1-transfer.md).
 
 **Bảng chuẩn hóa E6:** [so sánh fidelity, agreement/stability, latency và feature-deletion sensitivity](e6-cross-stage-summary.md) được tính theo receipts hiện hành, giữ riêng các estimand khác nhau và ghi rõ sample SD qua model seed.
 
+**IoMT-TrafficData v4 diagnostic:** [report](results/iomt-trafficdata-stage1-transfer-v4-20261219.md)
+chấm 1.984.969 eligible CFM rows/10 captures bằng năm model CICIDS Stage 1
+đóng băng; năm ICMP feature-zero rows được loại theo protocol trước scoring.
+Chỉ có capture-level alert fractions, không có per-flow labels hoặc FPR/FNR.
+Kết quả exploratory không đóng holdout độc lập và không đổi mẫu số E1.
+
 **Cập nhật E6 18/12/2026:** số liệu GeNIS packetization đã được sửa sau khi phát hiện Ethernet padding bị đếm như TCP payload. Không dùng claim `+3 byte` hoặc paired Jaccard 0,785 trong ghi chú lịch sử phía dưới. Hiện có 15/100 decision flips, không có byte/window deltas, paired Jaccard 0,769. [Báo cáo corrected và receipts](e6-genis-packetization-corrected.md).
 
 **Bổ sung tiền kiểm E6 IoT-23 v2 18/12/2026:** Capture 48 có 0 Normal; Capture 7 có 3 Normal/19 Attack; Capture 60 có 0 Normal/51 Attack sau bộ lọc TCP/có byte/duration≤120s. Cả ba dừng trước packet extraction và model scoring theo protocol khóa trước. Capture 60 v1 dừng ở header thiếu cột nhãn; v2 dùng file publisher đánh dấu labeled trước khi đọc flow rows. Xem [Capture 48](results/e6-iot23-capture48-preflight-20261218.md), [Capture 7](results/e6-iot23-capture7-preflight-20261218.md) và [Capture 60](results/e6-iot23-capture60-preflight-20261218.md); không tính vào mẫu số E1/E6.

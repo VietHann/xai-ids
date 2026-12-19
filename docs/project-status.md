@@ -7,6 +7,14 @@ chứng bổ sung, không đổi mẫu số SIMARGL2021 `LABEL` và không khép
 holdout capture/session, XAI faithfulness hoặc production acceptance.
 [Report và receipts](ctu-idseval6-stage1-transfer.md).
 
+**IoMT-TrafficData v4, 19/12/2026:** source audit CICFlowMeter cho thấy năm
+Net Scan row `Protocol=0` là feature-zero rows từ parser không hỗ trợ ICMP;
+protocol v4 đóng băng trước scoring và loại đúng năm row này. Năm model CICIDS
+Stage 1 đã chấm 1.984.969 hàng còn lại trên đủ 10 capture; chỉ báo alert
+fraction theo capture, không có nhãn per-flow nên không báo FPR/FNR. Kết quả
+biến thiên mạnh theo model seed ở một số scenario và vẫn là exploratory
+transfer. [Protocol, audit và bảng tổng hợp](results/iomt-trafficdata-stage1-transfer-v4-20261219.md).
+
 Packet suite mới nhất đạt **445 passed, 0 skipped, 19 warnings trong 57,07 giây**
 trên Docker `xai-ids:packet`; xem [receipt](results/test-suite-20261219-ctu-idseval6.md).
 

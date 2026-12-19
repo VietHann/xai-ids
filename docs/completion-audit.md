@@ -9,6 +9,15 @@ port-scan support rất nhỏ; vì vậy chưa đủ làm holdout xác nhận. K
 transfer tăng bằng chứng về giới hạn ngoài miền, không đổi mẫu số E1. SOC review
 và SLA cũng còn mở. [Report và receipts](ctu-idseval6-stage1-transfer.md).
 
+**IoMT-TrafficData v4, 19/12/2026:** source audit JAR CICFlowMeter 4.0 cho
+thấy parser IPv4 chỉ gán protocol/ports/payload cho TCP/UDP; năm row protocol 0
+là ICMP feature-zero rows. Protocol v4 được ghi trước scoring, loại đúng năm
+row và chấm 1.984.969 row còn lại bằng năm model E1 đóng băng. Chỉ capture-level
+alert fraction hợp lệ; không có flow labels, FPR/FNR hay AUC. Đây vẫn là
+transfer post-hoc, không thay SIMARGL denominator hay tạo independent holdout.
+[Source finding](results/iomt-trafficdata-protocol-zero-mismatch-20261219.md),
+[protocol/audit/report](results/iomt-trafficdata-stage1-transfer-v4-20261219.md).
+
 **Full suite mới nhất, 19/12/2026:** sau tích hợp report/receipt CTU và đổi
 package builder sang suite receipt mới nhất, packet suite đạt **445 passed,
 0 skipped, 19 warnings trong 57,07 giây** trên source `3b2b38a`. Xem
