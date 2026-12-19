@@ -5,7 +5,9 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Framework"))
-from core_resume import STATE_NAME, inventory, output_lock, run_stage, start
+from core_resume import (
+    STATE_NAME, has_resumable_tabnet_checkpoint, inventory, output_lock, run_stage, start,
+)
 
 
 def make_stage(path, content="receipt-bound artifact"):
@@ -62,6 +64,93 @@ def test_uncheckpointed_partial_stage_is_preserved_before_rerun(tmp_path):
     assert len(archived) == 1
     assert archived[0].read_text(encoding="utf-8") == "partial output"
     assert (partial / "model.bin").read_text(encoding="utf-8") == "complete output"
+
+
+def test_core_stage2_preserves_tabnet_checkpoint_and_resumes_under_launcher_lock(
+    monkeypatch, tmp_path,
+):
+    import e2_budget_matrix
+
+    root = tmp_path / "run"
+    state = start(root, {"source": "a" * 64, "seed": 42}, resume=False)
+    experiment = root / "experiment"
+    job = experiment / "nsl-kdd" / "tabnet_kmeans_smote" / "seed42"
+    checkpoints = job / ".checkpoints"
+    checkpoints.mkdir(parents=True)
+    (checkpoints / "checkpoint.json").write_text('{"checkpoint_file":"checkpoint-test.pt"}')
+    (checkpoints / "checkpoint-test.pt").write_bytes(b"receipt-bound epoch state")
+    (job / "run.log").write_text("interrupted attempt")
+    prepared = root / "prepared"
+    prepared.mkdir()
+    assert has_resumable_tabnet_checkpoint(root, job)
+
+    monkeypatch.setattr(e2_budget_matrix, "bound_inputs", lambda *args: {
+        "test_binding": "fixed",
+        "budget": {"epochs": 1, "patience_epochs": 1, "max_updates": 1},
+    })
+    monkeypatch.setattr(
+        e2_budget_matrix, "verified_record",
+        lambda raw, bound, output: {"marker_version": 2, "binding": bound},
+    )
+    observed = {}
+
+    def fake_subprocess(argv, **kwargs):
+        observed["argv"] = argv
+        observed["checkpoint_exists_during_resume"] = (
+            (checkpoints / "checkpoint.json").is_file()
+            and (checkpoints / "checkpoint-test.pt").read_bytes() == b"receipt-bound epoch state"
+        )
+
+    monkeypatch.setattr(e2_budget_matrix.subprocess, "run", fake_subprocess)
+
+    def resume_stage():
+        return e2_budget_matrix.launch_run(
+            Path(__file__).resolve().parents[1] / "Framework", experiment, "nsl-kdd",
+            prepared, "tabnet", "kmeans_smote", 42, {"epochs": 1}, 100, 2,
+            retry_incomplete=True, lock_fd=launcher_lock_fd,
+        )
+
+    with e2_budget_matrix.launcher_lock(experiment) as launcher_lock_fd:
+        result, reused = run_stage(
+            root, state, "stage2", [job.relative_to(root).as_posix()], resume_stage,
+            preserve_incomplete=lambda: has_resumable_tabnet_checkpoint(root, job),
+        )
+
+    assert not reused
+    assert result["binding"]["test_binding"] == "fixed"
+    assert observed["checkpoint_exists_during_resume"]
+    assert "--checkpoint-dir" in observed["argv"]
+    assert (job / "complete.json").is_file()
+    archived_logs = list((job.parent / ".incomplete").glob("*/files/run.log"))
+    assert len(archived_logs) == 1
+    assert archived_logs[0].read_text() == "interrupted attempt"
+
+
+def test_core_checkpoint_recovery_refuses_unsafe_or_completed_stage(tmp_path):
+    root = tmp_path / "run"
+    job = root / "stage2"
+    checkpoint = job / ".checkpoints"
+    checkpoint.mkdir(parents=True)
+    (checkpoint / "checkpoint.json").write_text("{}")
+    (checkpoint / "checkpoint-valid.pt").write_bytes(b"checkpoint")
+    assert has_resumable_tabnet_checkpoint(root, job)
+    (job / "complete.json").write_text("{}")
+    assert not has_resumable_tabnet_checkpoint(root, job)
+
+    target = root / "real-stage"
+    (target / ".checkpoints").mkdir(parents=True)
+    (target / ".checkpoints" / "checkpoint.json").write_text("{}")
+    (target / ".checkpoints" / "checkpoint-safe.pt").write_bytes(b"checkpoint")
+    linked = root / "linked-stage"
+    linked.symlink_to(target, target_is_directory=True)
+    assert not has_resumable_tabnet_checkpoint(root, linked)
+
+    linked.unlink()
+    outside = tmp_path / "outside.pt"
+    outside.write_bytes(b"hard-linked checkpoint")
+    hardlinked = target / ".checkpoints" / "checkpoint-hardlinked.pt"
+    hardlinked.hardlink_to(outside)
+    assert not has_resumable_tabnet_checkpoint(root, target)
 
 
 def test_resume_requires_incomplete_receipt_and_does_not_overwrite_completion(tmp_path):

@@ -144,9 +144,12 @@ def train(args, dataset=DATASET):
 def _train_locked(args, dataset=DATASET):
     import numpy as np
     from All_models import load_dataset_meta
-    from e2_budget_matrix import ARTIFACTS, epoch_plan, jsonify, launch_run
+    from e2_budget_matrix import ARTIFACTS, epoch_plan, jsonify, launch_run, launcher_lock
     from threshold_audit import file_sha256
-    from core_resume import run_stage, save as save_resume_state, start as start_resume
+    from core_resume import (
+        has_resumable_tabnet_checkpoint, run_stage,
+        save as save_resume_state, start as start_resume,
+    )
 
     root = args.out.resolve()
     p = paths(root, args.seed, dataset)
@@ -210,11 +213,18 @@ def _train_locked(args, dataset=DATASET):
     result_box = {}
     def run_stage2():
         result_box["result"] = launch_run(CODE, p["experiment"], dataset, p["prepared"],
-                                           "tabnet", "kmeans_smote", args.seed, plan, after, args.threads)
+                                           "tabnet", "kmeans_smote", args.seed, plan, after, args.threads,
+                                           retry_incomplete=args.resume, lock_fd=stage2_lock_fd)
         return result_box["result"]
 
-    _, reused_s2 = run_stage(root, state, "stage2", [p["stage2_job"].relative_to(root).as_posix()],
-                             run_stage2, validator=validate_stage2)
+    stage2_job_relative = p["stage2_job"].relative_to(root).as_posix()
+    with launcher_lock(p["experiment"]) as stage2_lock_fd:
+        _, reused_s2 = run_stage(
+            root, state, "stage2", [stage2_job_relative], run_stage2,
+            validator=validate_stage2,
+            preserve_incomplete=lambda: args.resume and has_resumable_tabnet_checkpoint(
+                root, p["stage2_job"]),
+        )
     if reused_s2:
         result_box["result"] = json.loads((p["stage2_job"] / "complete.json").read_text(encoding="utf-8"))
     result = result_box["result"]
@@ -360,7 +370,7 @@ def main(dataset=DATASET):
                    help="Optional fraction of routed validation rows to prioritize; alerts are never suppressed")
     t.add_argument("--out", type=Path, required=True)
     t.add_argument("--resume", action="store_true",
-                   help="Resume only from receipt-verified completed stages; incomplete stages restart from their beginning")
+                   help="Reuse verified stages and matching TabNet epoch checkpoints; other incomplete stages restart")
     t.add_argument("--seed", type=int, default=42, help="Model seed; prepared-data split seed stays 42")
     d = sub.add_parser("detect-and-explain", help=f"Score a CSV with {41 if dataset == DATASET else 15} named raw features, no labels")
     d.add_argument("--bundle", type=Path, required=True, help="Trusted local directory produced by train")

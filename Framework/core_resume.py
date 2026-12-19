@@ -68,6 +68,41 @@ def inventory(root, roots):
     return dict(sorted(result.items()))
 
 
+def has_resumable_tabnet_checkpoint(root, stage_root):
+    """Check that an incomplete Core Stage 2 tree safely contains an epoch receipt.
+
+    The checkpoint payload's data/recipe/runtime identity and checksum are
+    revalidated by TabNetModel when training resumes. This gate only decides
+    whether Core may retain the directory long enough to let that validation
+    run. Completed or unsafe stage trees follow the normal archive-and-restart
+    path.
+    """
+    root = Path(root).resolve()
+    stage_root = Path(stage_root)
+    try:
+        absolute_stage = Path(os.path.abspath(stage_root if stage_root.is_absolute()
+                                              else root / stage_root))
+        relative_path = absolute_stage.relative_to(root)
+        current = root
+        for part in relative_path.parts:
+            current = current / part
+            if current.is_symlink():
+                return False
+        relative = relative_path.as_posix()
+        files = inventory(root, [relative])
+    except (OSError, RuntimeError, ValueError):
+        return False
+    prefix = f"{relative}/.checkpoints/"
+    checkpoint_files = {name[len(prefix):] for name in files if name.startswith(prefix)}
+    return (
+        bool(files)
+        and f"{relative}/complete.json" not in files
+        and "checkpoint.json" in checkpoint_files
+        and any(name.startswith("checkpoint-") and name.endswith(".pt")
+                for name in checkpoint_files)
+    )
+
+
 def start(root, identity, *, resume):
     """Create a new run receipt or load a matching incomplete run."""
     root = root.resolve()
@@ -118,7 +153,8 @@ def _archive(root, stage, roots):
     print(f"Preserved stale {stage} outputs at {archive}", flush=True)
 
 
-def run_stage(root, state, stage, roots, action, *, validator=None):
+def run_stage(root, state, stage, roots, action, *, validator=None,
+              preserve_incomplete=None):
     """Reuse a matching completed stage, otherwise archive and rerun it.
 
     Returns ``(result, reused)``. ``validator`` performs protocol-specific
@@ -138,7 +174,11 @@ def run_stage(root, state, stage, roots, action, *, validator=None):
         except (OSError, ValueError, KeyError, TypeError, IndexError):
             pass
 
-    _archive(root, stage, roots)
+    retained = bool(preserve_incomplete and preserve_incomplete())
+    if retained:
+        print(f"Retaining safe incomplete {stage} TabNet checkpoint for identity-checked resume.", flush=True)
+    else:
+        _archive(root, stage, roots)
     state["stages"].pop(stage, None)
     save(root, state)
     result = action()
