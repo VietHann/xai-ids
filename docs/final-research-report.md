@@ -8,6 +8,8 @@ Repository có một pipeline IDS hai tầng chạy được trên CPU local cho
 
 ## Trả lời câu hỏi nghiên cứu
 
+Phương pháp và bảng số liệu của hai bài nền được đối chiếu riêng trong [audit văn liệu gốc](source-literature-audit.md). Các con số công bố được dùng làm bối cảnh/feature reference, không trộn với kết quả chạy trong repository.
+
 | Câu hỏi | Bằng chứng hiện có | Kết luận trong phạm vi đã đo |
 |---|---|---|
 | **RQ1. Hai tầng có giảm bỏ sót tấn công hiếm so với mô hình một tầng không?** | E3 so sánh trên cùng split/seed: macro-F1 hai tầng + TabNet là **0,6188 NSL** và **0,5283 CICIDS**; hai tầng + LightGBM attack-only là **0,6753** và **0,6000**. LightGBM một tầng đạt **0,7106** và **0,6447**. Gate giữ FNR test NSL **17,619%**; lỗi gate không thể được Stage 2 khôi phục. | **Chưa chứng minh được lợi ích tổng thể của hai tầng.** Một số recall lớp hiếm có thể cao ở Stage 2 oracle, nhưng mẫu bị gate bỏ sót và support nhỏ làm hạn chế kết luận end-to-end. Không tuyên bố hai tầng vượt trội. |

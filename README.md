@@ -3,6 +3,8 @@
 > **Tiếp quản dự án:** đọc [bàn giao và roadmap](docs/HANDOFF.md) trên `main` để biết bản demo hai tầng, kết quả đã kiểm chứng và việc còn thiếu. Bản này là mốc nghiên cứu offline, chưa phải gói production hay xác nhận nghiệm thu cả đề án.
 
 > **Bản thảo nghiên cứu:** [thesis draft 3 chương](docs/thesis-draft.md) tổng hợp mục tiêu, phương pháp, ma trận thực nghiệm, kết quả âm tính, giới hạn và tài liệu tham khảo từ các artifacts đã kiểm. Bản thảo cần người hướng dẫn rà soát trước khi nộp.
+>
+> **Đối chiếu tài liệu gốc:** [audit 5 tài liệu bàn giao và 2 bài báo nền](docs/source-literature-audit.md), gồm scope, bảng số liệu, phương pháp và các giới hạn; file gốc có hash trong `docs/handoff-original/`.
 
 This repository implements and benchmarks **Explainable AI (SHAP, LIME, and Xplique)** methods across seven machine learning and deep learning classifiers on three network intrusion detection benchmarks:
 

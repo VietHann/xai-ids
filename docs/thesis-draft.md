@@ -32,9 +32,9 @@ SHAP phân bổ đóng góp đặc trưng theo giá trị Shapley; TreeSHAP tín
 
 ### 1.3. Công trình liên quan
 
-Arreche, Guntur và Abdallah đề xuất framework XAI-IDS đầu-cuối trên CICIDS-2017, NSL-KDD và RoEduNet-SIMARGL2021, so sánh bảy mô hình, giải thích SHAP/LIME cục bộ và toàn cục, và phân tích đặc trưng theo mô hình/lớp [1]. Đây là cơ sở tham khảo cho baseline và đối chiếu đặc trưng; khác biệt phiên bản dữ liệu, split, cấu hình và protocol khiến kết quả của đề án không phải tái lập trực tiếp.
+Arreche, Guntur và Abdallah đề xuất framework XAI-IDS đầu-cuối trên CICIDS-2017, NSL-KDD và RoEduNet-SIMARGL2021, so sánh bảy mô hình, giải thích SHAP/LIME cục bộ và toàn cục, và phân tích đặc trưng theo mô hình/lớp [1]. Bài báo mô tả split 70/30, 15-feature và all-feature setups; không dùng kiến trúc gate hai tầng. Tác giả cũng nêu Destination Port và TCP window features là các đặc trưng có nguy cơ bias/contamination, đồng thời đề xuất đánh giá human-in-the-loop như hướng tiếp theo. Đây là cơ sở cho baseline và đối chiếu feature, không phải protocol của nghiên cứu hiện tại: dataset version, split, cấu hình và cách nhóm feature khác nhau.
 
-Mahmoud và cộng sự giới thiệu XI2S-IDS với LightGBM nhị phân và bộ phân loại đa lớp trên attack records, resampling và SHAP [2]. Đề án kế thừa cách tách gate và nhận dạng attack nhưng dùng TabNet Stage 2 theo định hướng đã duyệt. SHAP và LIME lần lượt dựa trên phân bổ Shapley và surrogate cục bộ [3, 4]; k-Means SMOTE sử dụng cấu trúc cụm để oversampling lớp thiểu số [5].
+Mahmoud và cộng sự giới thiệu XI2S-IDS với LightGBM nhị phân và bộ phân loại đa lớp trên attack records, resampling và SHAP [2]. Bài báo dùng CICIDS2017/UNSW-NB15, chọn LightGBM sau so sánh tám bộ phân loại nhị phân, và dùng BiLSTM (cùng cấu hình CNN-BiLSTM đối chứng) cho Stage 2 với/không SMOTE. Đề án kế thừa cách tách gate và nhận dạng attack nhưng dùng TabNet, k-Means SMOTE và ba nguồn dữ liệu đã chốt. XI2S-IDS chọn binary LightGBM với FNR 0,0004 CICIDS2017 và 0,019 UNSW-NB15; đây là số của bài báo trên protocol riêng, không dùng làm baseline đo trực tiếp với repo. Bài báo mô tả preprocessing rồi split 80/20 cho binary; phần văn bản không đủ chi tiết để xác minh scaler fit partition, nên không suy diễn có/không leakage. Tác giả cũng ghi nhận live testing là việc tiếp theo. SHAP và LIME lần lượt dựa trên phân bổ Shapley và surrogate cục bộ [3, 4]; k-Means SMOTE sử dụng cấu trúc cụm để oversampling lớp thiểu số [5].
 
 ### 1.4. Mục tiêu và câu hỏi nghiên cứu
 
@@ -120,7 +120,7 @@ IoT-23 Capture 3 packetization sensitivity khóa 20 flow mỗi lớp trước sc
 
 ### 3.6. RQ5 và giới hạn hiệu lực
 
-Top-5 feature name overlap với Tables 10–12 của XAI-IDS (2024) là 3/5 cho ba lớp SIMARGL, 1–4/5 theo lớp CICIDS và 0–3/5 theo lớp NSL. Đây là so sánh mô tả vì model, aggregation, schema và mẫu không được khóa giống bài gốc; không gọi là replication [1, 35].
+Top-5 feature name overlap với Tables 10–12 của XAI-IDS (2024) là 3/5 cho ba lớp SIMARGL, 1–4/5 theo lớp CICIDS và 0–3/5 theo lớp NSL. Đây là so sánh mô tả vì model, aggregation, schema và mẫu không được khóa giống bài gốc; không gọi là replication [1, 35]. Bài gốc cũng cảnh báo Destination Port và TCP_WIN_SCALE_IN có thể phản ánh bias trong quá trình sinh dữ liệu. Human evaluation của explanation được bài báo đề xuất cho nghiên cứu tương lai; hiện repo chưa có SOC ratings, nên overlap feature không nói lên analyst utility.
 
 Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng nghĩa hữu ích cho analyst; (ii) internal validity: SIMARGL cũ có lỗi curation, đã loại khỏi kết luận chính; (iii) external validity: split chính chưa theo capture/session; transfer ngoài miền có recall thấp và join/extractor limitations; (iv) statistical validity: 5 seeds trên cùng test không phải 5 holdout độc lập, lớp hiếm có support nhỏ; (v) operational validity: Core nhận flow-feature CSV, chưa đánh giá packet ingest/live SLA và chưa có SOC ratings.
 
@@ -139,7 +139,7 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 ## Tài liệu tham khảo
 
 1. O. Arreche, T. Guntur, and M. Abdallah, “XAI-IDS: Toward Proposing an Explainable Artificial Intelligence Framework for Enhancing Network Intrusion Detection Systems,” *Applied Sciences*, vol. 14, no. 10, 4170, 2024. [DOI: 10.3390/app14104170](https://doi.org/10.3390/app14104170). Bản PDF: [tài liệu gốc](handoff-original/XAI-IDS.pdf).
-2. M. M. Mahmoud, Y. O. Youssef, and A. A. Abdel-Hamid, “XI2S-IDS: An Explainable Intelligent 2-Stage Intrusion Detection System,” *Future Internet*, vol. 17, no. 1, 25, 2025. Bản PDF: [tài liệu gốc](handoff-original/XI2S-IDS.pdf).
+2. M. M. Mahmoud, Y. O. Youssef, and A. A. Abdel-Hamid, “XI2S-IDS: An Explainable Intelligent 2-Stage Intrusion Detection System,” *Future Internet*, vol. 17, no. 1, 25, 2025. [DOI: 10.3390/fi17010025](https://doi.org/10.3390/fi17010025). Bản PDF: [tài liệu gốc](handoff-original/XI2S-IDS.pdf).
 3. S. M. Lundberg and S.-I. Lee, “A Unified Approach to Interpreting Model Predictions,” *Advances in Neural Information Processing Systems*, 2017, pp. 4765–4774.
 4. M. T. Ribeiro, S. Singh, and C. Guestrin, “‘Why Should I Trust You?’: Explaining the Predictions of Any Classifier,” *Proceedings of KDD*, 2016, pp. 1135–1144.
 5. F. Last, G. Douzas, and F. Bacao, “Oversampling for Imbalanced Learning Based on K-means Clustering,” *Information Sciences*, vol. 425, pp. 62–71, 2018.

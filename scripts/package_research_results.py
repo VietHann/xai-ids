@@ -14,6 +14,7 @@ REPORT_FILES = (
     "HANDOFF.md",
     "final-research-report.md",
     "thesis-draft.md",
+    "source-literature-audit.md",
     "research-results-synthesis.md",
     "e1-cic-uncapped.md",
     "cicids-flowlint-sensitivity.md",
