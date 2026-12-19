@@ -1,11 +1,11 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
-**Suite phần mềm mới nhất (19/12/2026):** full packet suite đạt **445 passed,
-0 skipped, 19 warnings trong 57,07 giây**, trên source `3b2b38a`, gồm regression
-cho phép transfer CTU-IDSEVAL-6 và package inventory có bảng E6 chuẩn hóa. Xem
+**Suite phần mềm mới nhất (19/12/2026):** full packet suite đạt **448 passed,
+0 skipped, 19 warnings trong 61,43 giây**, trên source `133aeaa`, gồm regression
+cho phép transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261219-ctu-idseval6.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-ctu-idseval6-20261219/xai-ids-research-results-2026-12-19.zip` (794 thành viên; CRC và hash từng thành viên đã kiểm). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU, bảng so sánh E6 chuẩn hóa và runner/test; không chứa PCAP thô hay flow rows.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-ctu-idseval6-20261219/xai-ids-research-results-2026-12-19.zip` (thành viên và checksum được ghi sau khi dựng gói cuối). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU và IoMT v4, bảng so sánh E6 chuẩn hóa, aggregate transfer và runner/test; không chứa PCAP thô hay row-level traffic/scores.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
