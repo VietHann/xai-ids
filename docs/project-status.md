@@ -12,6 +12,8 @@
 
 **Bổ sung E6, 19/12/2026:** IoT-23 v1 Capture 3 packetization sample khóa 20 flow mỗi lớp trước scoring; 38/40 biến thể strict-join, 24/190 quyết định đổi qua CICIDS seed 42–46; paired TreeSHAP mean per-seed Top-5 Jaccard 0,797 ± 0,027 SD, additivity max 4,47×10⁻¹⁴. Đây là sensitivity ngoài E1/E6, balanced sample chứ không phải metric prevalence; publisher labels chưa được adjudicate độc lập ([báo cáo](e6-iot23-capture3-packetization.md)).
 
+**Bổ sung SIMARGL cross-version, 19/12/2026:** Core Stage 1 SIMARGL2021 public-LABEL với preprocessing/threshold đóng băng được chấm trên 30.148.258 SIMARGL2022 v1 ALERT rows: FPR 29,27%, FNR 60,64%, AUC 0,6840; DoS recall 0%, Port Scanning recall 99,998%. Đây là hậu kiểm trên archive đã dùng trước đó, không confirmatory và không đổi mẫu số E1; [protocol, report, receipt và runner](simargl-cross-version-transfer.md).
+
 `main` là mốc tiếp quản hiện tại. Xem [bàn giao cập nhật 18/12/2026](HANDOFF.md) để biết bằng chứng và giới hạn. Các nhánh lịch sử chỉ dùng để truy vết.
 
 Đọc [bản thảo luận văn 3 chương](thesis-draft.md) và [bản tổng hợp kết quả](research-results-synthesis.md) trước; [audit theo 10 yêu cầu tiếp nhận](completion-audit.md) đối chiếu trạng thái và bằng chứng từng nhóm. Thesis draft còn cần người hướng dẫn rà soát nội dung học thuật và thể thức.

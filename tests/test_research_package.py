@@ -170,6 +170,16 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/simargl2022-core-alert-seed42.json" in bundle.namelist()
         assert "report/results/simargl2022-core-portability-20261218.json" in bundle.namelist()
         assert "report/results/simargl2022-sensor-inventory.json" in bundle.namelist()
+        assert "report/simargl-cross-version-transfer.md" in bundle.namelist()
+        assert "report/simargl-cross-version-transfer-protocol.md" in bundle.namelist()
+        assert "report/results/simargl-cross-version-transfer-20261219.json" in bundle.namelist()
+        assert "source/Framework/simargl_cross_version_transfer.py" in bundle.namelist()
+        assert "source/tests/test_simargl_cross_version_transfer.py" in bundle.namelist()
+        transfer = json.loads(bundle.read("report/results/simargl-cross-version-transfer-20261219.json"))
+        assert transfer["evaluation"]["source_row_weighted"]["rows"] == 30_148_258
+        assert transfer["evaluation"]["source_row_weighted"]["fn"] == 6_425_793
+        assert "posthoc" in transfer["protocol"]
+        assert "not confirmatory" in readme
         assert "source/Framework/simargl2022_core.py" in bundle.namelist()
         assert "source/tests/test_simargl2022_core.py" in bundle.namelist()
         assert "report/results/simargl-core-public-seed42-receipt.json" in bundle.namelist()

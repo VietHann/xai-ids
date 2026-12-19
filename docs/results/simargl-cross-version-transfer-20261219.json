@@ -1,0 +1,617 @@
+{
+  "protocol": "simargl2021-core-to-simargl2022-v1-posthoc-v1",
+  "source_dataset": "SIMARGL2021 public v1 LABEL",
+  "target_dataset": "SIMARGL2022 sensor v1 ALERT",
+  "target_archive_sha256": "de5be9bf4f830472b829fc506769c14acc669c3d8a3e320e07f0363e5fc33a1a",
+  "target_inventory_sha256": "8963e2dd67beac1fb76caa50bc487ceb1ec50f7244cdff3c0b4d3fd49200a8fd",
+  "target_members": {
+    "dos-03-15-2022-15-44-32.csv": {
+      "bytes": 9180829,
+      "sha256": "db20b60035d1d649e0e8b52e88aeb2fc342ef907050af36786d561ffa74b5b28",
+      "rows": 51054,
+      "alert": "Denial of Service",
+      "capture_day": "2022-03-15"
+    },
+    "dos-03-16-2022-13-45-18.csv": {
+      "bytes": 4143217,
+      "sha256": "aed6b86043224c25e38d7fb6b193742e5946592f254719d7c0db06dc396b912d",
+      "rows": 24422,
+      "alert": "Denial of Service",
+      "capture_day": "2022-03-16"
+    },
+    "dos-03-17-2022-16-22-53.csv": {
+      "bytes": 219553867,
+      "sha256": "a30bca40afa4f35060d13cadff57f264d385c3a0ab71d0722fd17f941df0a476",
+      "rows": 1286188,
+      "alert": "Denial of Service",
+      "capture_day": "2022-03-17"
+    },
+    "dos-03-18-2022-19-27-05.csv": {
+      "bytes": 439388176,
+      "sha256": "6ae75fdae5209772231ab0688dace100fe063774251ffa53c3b266b373eb92b3",
+      "rows": 2573974,
+      "alert": "Denial of Service",
+      "capture_day": "2022-03-18"
+    },
+    "dos-03-19-2022-20-01-53.csv": {
+      "bytes": 226597302,
+      "sha256": "455caad2b4a6efc9d1af815a61a8771a6ecde0b717638e1a5991be894ee02f31",
+      "rows": 1297004,
+      "alert": "Denial of Service",
+      "capture_day": "2022-03-19"
+    },
+    "dos-03-20-2022-14-27-54.csv": {
+      "bytes": 205958368,
+      "sha256": "c009a99cb43c45507cf7fd62a3cec594f3036be041f8869c715def3ae13d9f18",
+      "rows": 1192519,
+      "alert": "Denial of Service",
+      "capture_day": "2022-03-20"
+    },
+    "malware-03-25-2022-17-57-07.csv": {
+      "bytes": 83731,
+      "sha256": "ee620341b6d0285a9fe40f8ca6e97563bee416faf0499360dbcfd558d7c801e7",
+      "rows": 571,
+      "alert": "Malware",
+      "capture_day": "2022-03-25"
+    },
+    "normal-03-15-2022-15-43-44.csv": {
+      "bytes": 202288530,
+      "sha256": "f060ccf5fdb1dd8c16084e9ed2fc4962e8fb174dd21b5f5267968e9025b06a73",
+      "rows": 1316832,
+      "alert": "None",
+      "capture_day": "2022-03-15"
+    },
+    "normal-03-16-2022-13-44-27.csv": {
+      "bytes": 220941857,
+      "sha256": "e4bfdd4bc4d8b33000ed0d929e4c6e6d9e693a2bea4b7cd43ecd0a2a541992c1",
+      "rows": 1448637,
+      "alert": "None",
+      "capture_day": "2022-03-16"
+    },
+    "normal-03-17-2022-16-21-30.csv": {
+      "bytes": 688702748,
+      "sha256": "66c55eded76fd83347c98967a65a0394f5922df1114e976e81fe55366aabf977",
+      "rows": 4502798,
+      "alert": "None",
+      "capture_day": "2022-03-17"
+    },
+    "normal-03-18-2022-19-17-31.csv": {
+      "bytes": 763396311,
+      "sha256": "1db4077477f21ab1696e905f3b31d493c2b6c49194f4ace05aa46715aeea105b",
+      "rows": 5000001,
+      "alert": "None",
+      "capture_day": "2022-03-18"
+    },
+    "normal-03-18-2022-19-25-48.csv": {
+      "bytes": 700251569,
+      "sha256": "22abec0e6ee99b0ad5e5011dcdee8cbdab01d9de46a02eedc5add572473bdc51",
+      "rows": 4588221,
+      "alert": "None",
+      "capture_day": "2022-03-18"
+    },
+    "normal-03-19-2022-20-01-16.csv": {
+      "bytes": 258265597,
+      "sha256": "263067f6ec5dae233a1fa41e8235d1c91713ff68398bb02c9f5c12753a2feed8",
+      "rows": 1661764,
+      "alert": "None",
+      "capture_day": "2022-03-19"
+    },
+    "normal-03-20-2022-14-27-30.csv": {
+      "bytes": 157712983,
+      "sha256": "c9644ce7a2c010c264a51cc6f931b41320bd916c38b77fdf2f0c906b442ace36",
+      "rows": 1033881,
+      "alert": "None",
+      "capture_day": "2022-03-20"
+    },
+    "portscanning-03-15-2022-15-44-06.csv": {
+      "bytes": 273186570,
+      "sha256": "30884e5f14afcd342e2f3a4e67c6676d4b9b5ffbbf5d9fc48370f96dd27eb788",
+      "rows": 1658370,
+      "alert": "Port Scanning",
+      "capture_day": "2022-03-15"
+    },
+    "portscanning-03-16-2022-13-44-50.csv": {
+      "bytes": 289527993,
+      "sha256": "99ffb4314b4d1ab86e4d0cc53fc4c562c9e3c9dca14338a1c32218ad29b32c65",
+      "rows": 1754219,
+      "alert": "Port Scanning",
+      "capture_day": "2022-03-16"
+    },
+    "portscanning-03-17-2022-16-22-53.csv": {
+      "bytes": 31389,
+      "sha256": "44d8c6963d39147b37a363a202d0cca0eb2dd3c1dcd17e4b833786c5ce2205ac",
+      "rows": 198,
+      "alert": "Port Scanning",
+      "capture_day": "2022-03-17"
+    },
+    "portscanning-03-18-2022-19-27-05.csv": {
+      "bytes": 62363,
+      "sha256": "e35375f8b8134ad203ad18c0e02ea4c0054ddfc521aec6715407c440d875028b",
+      "rows": 396,
+      "alert": "Port Scanning",
+      "capture_day": "2022-03-18"
+    },
+    "portscanning-03-19-2022-20-01-45.csv": {
+      "bytes": 78770932,
+      "sha256": "db9776a074bcfccd2970b8b83fea4b9b06936fc54a6d44725bf5f569c71de483",
+      "rows": 465907,
+      "alert": "Port Scanning",
+      "capture_day": "2022-03-19"
+    },
+    "portscanning-03-20-2022-14-27-49.csv": {
+      "bytes": 48668125,
+      "sha256": "2ee879daeb31e702090b953ba4bf4c793de07227b1cb9a08103be1352d296008",
+      "rows": 291302,
+      "alert": "Port Scanning",
+      "capture_day": "2022-03-20"
+    }
+  },
+  "source_bundle": {
+    "model_sha256": "8b4c690b30bd99fa369b4e0f534a45fd5e2b13014eb43b6e93c48596879128e6",
+    "bundle_manifest_sha256": "7c2a5d38408ef56c9b8ac5561f5866ad1d3a47db0eab9ffb5a6733b140ea5a12",
+    "threshold": 0.003195979440720362,
+    "selection_split": "part3 strict validation, FPR budget 1%",
+    "source_archive_sha256": "489dae3e6cae1851aa44fd56621d2e65e5742d22c9d32abbd52c7dc1e81d5d40"
+  },
+  "runtime": {
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.5.2",
+      "scipy": "1.16.3",
+      "lightgbm": "4.7.0",
+      "joblib": "1.5.3"
+    }
+  },
+  "evaluation": {
+    "rows": 30148258,
+    "class_support_rows": {
+      "Denial of Service": 6425161,
+      "Malware": 571,
+      "None": 19552134,
+      "Port Scanning": 4170392
+    },
+    "source_row_weighted": {
+      "rows": 30148258,
+      "normal_support": 19552134,
+      "attack_support": 10596124,
+      "tn": 13828444,
+      "fp": 5723690,
+      "fn": 6425793,
+      "tp": 4170331,
+      "fpr": 0.29273991268676863,
+      "fnr": 0.6064286337154983,
+      "recall": 0.3935713662845018,
+      "roc_auc": 0.6839765371910105
+    },
+    "by_publisher_alert": {
+      "Denial of Service": {
+        "support": 6425161,
+        "alert_rows": 0,
+        "normal_false_alarms": null,
+        "false_alarm_rate": null,
+        "attack_detected": 0,
+        "attack_missed": 6425161,
+        "attack_recall": 0.0,
+        "mean_score": 0.0006079360609874129
+      },
+      "Malware": {
+        "support": 571,
+        "alert_rows": 17,
+        "normal_false_alarms": null,
+        "false_alarm_rate": null,
+        "attack_detected": 17,
+        "attack_missed": 554,
+        "attack_recall": 0.0297723292469352,
+        "mean_score": 0.0032015694305300713
+      },
+      "None": {
+        "support": 19552134,
+        "alert_rows": 5723690,
+        "normal_false_alarms": 5723690,
+        "false_alarm_rate": 0.29273991268676863,
+        "attack_detected": null,
+        "attack_missed": null,
+        "attack_recall": null,
+        "mean_score": 0.017447948455810547
+      },
+      "Port Scanning": {
+        "support": 4170392,
+        "alert_rows": 4170314,
+        "normal_false_alarms": null,
+        "false_alarm_rate": null,
+        "attack_detected": 4170314,
+        "attack_missed": 78,
+        "attack_recall": 0.9999812967222266,
+        "mean_score": 0.8702459335327148
+      }
+    },
+    "by_capture_day": {
+      "2022-03-15": {
+        "rows": 3026256,
+        "normal_support": 1316832,
+        "attack_support": 1709424,
+        "tn": 996239,
+        "fp": 320593,
+        "fn": 51054,
+        "tp": 1658370,
+        "fpr": 0.24345778352895434,
+        "fnr": 0.029866200544744897,
+        "recall": 0.9701337994552551,
+        "roc_auc": 0.9848935393027569
+      },
+      "2022-03-16": {
+        "rows": 3227278,
+        "normal_support": 1448637,
+        "attack_support": 1778641,
+        "tn": 994080,
+        "fp": 454557,
+        "fn": 24430,
+        "tp": 1754211,
+        "fpr": 0.313782541796185,
+        "fnr": 0.013735205699182691,
+        "recall": 0.9862647943008173,
+        "roc_auc": 0.9908601926925338
+      },
+      "2022-03-17": {
+        "rows": 5789184,
+        "normal_support": 4502798,
+        "attack_support": 1286386,
+        "tn": 3279731,
+        "fp": 1223067,
+        "fn": 1286202,
+        "tp": 184,
+        "fpr": 0.27162377703818824,
+        "fnr": 0.9998569636174524,
+        "recall": 0.00014303638254769565,
+        "roc_auc": 0.48861581100978063
+      },
+      "2022-03-18": {
+        "rows": 12162592,
+        "normal_support": 9588222,
+        "attack_support": 2574370,
+        "tn": 6845025,
+        "fp": 2743197,
+        "fn": 2574002,
+        "tp": 368,
+        "fpr": 0.2861006972929913,
+        "fnr": 0.9998570524050544,
+        "recall": 0.0001429475949455595,
+        "roc_auc": 0.4816806719619945
+      },
+      "2022-03-19": {
+        "rows": 3424675,
+        "normal_support": 1661764,
+        "attack_support": 1762911,
+        "tn": 1075614,
+        "fp": 586150,
+        "fn": 1297018,
+        "tp": 465893,
+        "fpr": 0.3527275834595045,
+        "fnr": 0.7357251727398604,
+        "recall": 0.2642748272601396,
+        "roc_auc": 0.5929705371210446
+      },
+      "2022-03-20": {
+        "rows": 2517702,
+        "normal_support": 1033881,
+        "attack_support": 1483821,
+        "tn": 637755,
+        "fp": 396126,
+        "fn": 1192533,
+        "tp": 291288,
+        "fpr": 0.3831446752575973,
+        "fnr": 0.803690606885871,
+        "recall": 0.19630939311412898,
+        "roc_auc": 0.5333217575320641
+      },
+      "2022-03-25": {
+        "rows": 571,
+        "normal_support": 0,
+        "attack_support": 571,
+        "tn": 0,
+        "fp": 0,
+        "fn": 554,
+        "tp": 17,
+        "fpr": null,
+        "fnr": 0.9702276707530648,
+        "recall": 0.0297723292469352,
+        "roc_auc": null
+      }
+    },
+    "by_capture_file": {
+      "dos-03-15-2022-15-44-32.csv": {
+        "capture_day": "2022-03-15",
+        "alert": "Denial of Service",
+        "rows": 51054,
+        "normal_support": 0,
+        "attack_support": 51054,
+        "tn": 0,
+        "fp": 0,
+        "fn": 51054,
+        "tp": 0,
+        "fpr": null,
+        "fnr": 1.0,
+        "recall": 0.0
+      },
+      "dos-03-16-2022-13-45-18.csv": {
+        "capture_day": "2022-03-16",
+        "alert": "Denial of Service",
+        "rows": 24422,
+        "normal_support": 0,
+        "attack_support": 24422,
+        "tn": 0,
+        "fp": 0,
+        "fn": 24422,
+        "tp": 0,
+        "fpr": null,
+        "fnr": 1.0,
+        "recall": 0.0
+      },
+      "dos-03-17-2022-16-22-53.csv": {
+        "capture_day": "2022-03-17",
+        "alert": "Denial of Service",
+        "rows": 1286188,
+        "normal_support": 0,
+        "attack_support": 1286188,
+        "tn": 0,
+        "fp": 0,
+        "fn": 1286188,
+        "tp": 0,
+        "fpr": null,
+        "fnr": 1.0,
+        "recall": 0.0
+      },
+      "dos-03-18-2022-19-27-05.csv": {
+        "capture_day": "2022-03-18",
+        "alert": "Denial of Service",
+        "rows": 2573974,
+        "normal_support": 0,
+        "attack_support": 2573974,
+        "tn": 0,
+        "fp": 0,
+        "fn": 2573974,
+        "tp": 0,
+        "fpr": null,
+        "fnr": 1.0,
+        "recall": 0.0
+      },
+      "dos-03-19-2022-20-01-53.csv": {
+        "capture_day": "2022-03-19",
+        "alert": "Denial of Service",
+        "rows": 1297004,
+        "normal_support": 0,
+        "attack_support": 1297004,
+        "tn": 0,
+        "fp": 0,
+        "fn": 1297004,
+        "tp": 0,
+        "fpr": null,
+        "fnr": 1.0,
+        "recall": 0.0
+      },
+      "dos-03-20-2022-14-27-54.csv": {
+        "capture_day": "2022-03-20",
+        "alert": "Denial of Service",
+        "rows": 1192519,
+        "normal_support": 0,
+        "attack_support": 1192519,
+        "tn": 0,
+        "fp": 0,
+        "fn": 1192519,
+        "tp": 0,
+        "fpr": null,
+        "fnr": 1.0,
+        "recall": 0.0
+      },
+      "malware-03-25-2022-17-57-07.csv": {
+        "capture_day": "2022-03-25",
+        "alert": "Malware",
+        "rows": 571,
+        "normal_support": 0,
+        "attack_support": 571,
+        "tn": 0,
+        "fp": 0,
+        "fn": 554,
+        "tp": 17,
+        "fpr": null,
+        "fnr": 0.9702276707530648,
+        "recall": 0.0297723292469352
+      },
+      "normal-03-15-2022-15-43-44.csv": {
+        "capture_day": "2022-03-15",
+        "alert": "None",
+        "rows": 1316832,
+        "normal_support": 1316832,
+        "attack_support": 0,
+        "tn": 996239,
+        "fp": 320593,
+        "fn": 0,
+        "tp": 0,
+        "fpr": 0.24345778352895434,
+        "fnr": null,
+        "recall": null
+      },
+      "normal-03-16-2022-13-44-27.csv": {
+        "capture_day": "2022-03-16",
+        "alert": "None",
+        "rows": 1448637,
+        "normal_support": 1448637,
+        "attack_support": 0,
+        "tn": 994080,
+        "fp": 454557,
+        "fn": 0,
+        "tp": 0,
+        "fpr": 0.313782541796185,
+        "fnr": null,
+        "recall": null
+      },
+      "normal-03-17-2022-16-21-30.csv": {
+        "capture_day": "2022-03-17",
+        "alert": "None",
+        "rows": 4502798,
+        "normal_support": 4502798,
+        "attack_support": 0,
+        "tn": 3279731,
+        "fp": 1223067,
+        "fn": 0,
+        "tp": 0,
+        "fpr": 0.27162377703818824,
+        "fnr": null,
+        "recall": null
+      },
+      "normal-03-18-2022-19-17-31.csv": {
+        "capture_day": "2022-03-18",
+        "alert": "None",
+        "rows": 5000001,
+        "normal_support": 5000001,
+        "attack_support": 0,
+        "tn": 3588657,
+        "fp": 1411344,
+        "fn": 0,
+        "tp": 0,
+        "fpr": 0.2822687435462513,
+        "fnr": null,
+        "recall": null
+      },
+      "normal-03-18-2022-19-25-48.csv": {
+        "capture_day": "2022-03-18",
+        "alert": "None",
+        "rows": 4588221,
+        "normal_support": 4588221,
+        "attack_support": 0,
+        "tn": 3256368,
+        "fp": 1331853,
+        "fn": 0,
+        "tp": 0,
+        "fpr": 0.2902765581692774,
+        "fnr": null,
+        "recall": null
+      },
+      "normal-03-19-2022-20-01-16.csv": {
+        "capture_day": "2022-03-19",
+        "alert": "None",
+        "rows": 1661764,
+        "normal_support": 1661764,
+        "attack_support": 0,
+        "tn": 1075614,
+        "fp": 586150,
+        "fn": 0,
+        "tp": 0,
+        "fpr": 0.3527275834595045,
+        "fnr": null,
+        "recall": null
+      },
+      "normal-03-20-2022-14-27-30.csv": {
+        "capture_day": "2022-03-20",
+        "alert": "None",
+        "rows": 1033881,
+        "normal_support": 1033881,
+        "attack_support": 0,
+        "tn": 637755,
+        "fp": 396126,
+        "fn": 0,
+        "tp": 0,
+        "fpr": 0.3831446752575973,
+        "fnr": null,
+        "recall": null
+      },
+      "portscanning-03-15-2022-15-44-06.csv": {
+        "capture_day": "2022-03-15",
+        "alert": "Port Scanning",
+        "rows": 1658370,
+        "normal_support": 0,
+        "attack_support": 1658370,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "tp": 1658370,
+        "fpr": null,
+        "fnr": 0.0,
+        "recall": 1.0
+      },
+      "portscanning-03-16-2022-13-44-50.csv": {
+        "capture_day": "2022-03-16",
+        "alert": "Port Scanning",
+        "rows": 1754219,
+        "normal_support": 0,
+        "attack_support": 1754219,
+        "tn": 0,
+        "fp": 0,
+        "fn": 8,
+        "tp": 1754211,
+        "fpr": null,
+        "fnr": 4.560434016505351e-06,
+        "recall": 0.9999954395659835
+      },
+      "portscanning-03-17-2022-16-22-53.csv": {
+        "capture_day": "2022-03-17",
+        "alert": "Port Scanning",
+        "rows": 198,
+        "normal_support": 0,
+        "attack_support": 198,
+        "tn": 0,
+        "fp": 0,
+        "fn": 14,
+        "tp": 184,
+        "fpr": null,
+        "fnr": 0.0707070707070707,
+        "recall": 0.9292929292929293
+      },
+      "portscanning-03-18-2022-19-27-05.csv": {
+        "capture_day": "2022-03-18",
+        "alert": "Port Scanning",
+        "rows": 396,
+        "normal_support": 0,
+        "attack_support": 396,
+        "tn": 0,
+        "fp": 0,
+        "fn": 28,
+        "tp": 368,
+        "fpr": null,
+        "fnr": 0.0707070707070707,
+        "recall": 0.9292929292929293
+      },
+      "portscanning-03-19-2022-20-01-45.csv": {
+        "capture_day": "2022-03-19",
+        "alert": "Port Scanning",
+        "rows": 465907,
+        "normal_support": 0,
+        "attack_support": 465907,
+        "tn": 0,
+        "fp": 0,
+        "fn": 14,
+        "tp": 465893,
+        "fpr": null,
+        "fnr": 3.0048915341473727e-05,
+        "recall": 0.9999699510846586
+      },
+      "portscanning-03-20-2022-14-27-49.csv": {
+        "capture_day": "2022-03-20",
+        "alert": "Port Scanning",
+        "rows": 291302,
+        "normal_support": 0,
+        "attack_support": 291302,
+        "tn": 0,
+        "fp": 0,
+        "fn": 14,
+        "tp": 291288,
+        "fpr": null,
+        "fnr": 4.8060088842507086e-05,
+        "recall": 0.9999519399111575
+      }
+    },
+    "unknown_protocol_rows_encoded_all_zero": 287,
+    "note": "Rows are publisher source rows; repeated vectors are not independent observations."
+  },
+  "limitations": [
+    "Post-hoc exploratory transfer; the SIMARGL2022 archive and labels were used in prior work in this repository.",
+    "No target scaler, encoder, model, threshold, or feature selection is fit or tuned.",
+    "SIMARGL2021 is a different sensor version and label schema; this result does not replace the primary SIMARGL2021 E1 denominator.",
+    "Publisher source-row metrics include repeated and conflicting feature vectors and are not independent-capture confidence intervals.",
+    "This is a Stage 1 binary alert transfer only; it does not test attack-family classification, XAI, live traffic, or an SLA."
+  ],
+  "runner_sha256": "1871ab2c19e243b24e8f5c347b6345f6796a62b46bc24a7977e7a9fb3bf78c31"
+}

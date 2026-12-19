@@ -4,6 +4,8 @@
 
 **Mốc bằng chứng: 19/12/2026. Trạng thái: bản tổng hợp kết quả hiện có, chưa nghiệm thu toàn bộ đề án.** Tài liệu nguồn, protocol và số liệu từng phép vẫn là căn cứ gốc; trang này giúp đọc nhanh kết quả và điều kiện còn mở. Không gộp pilot, ma trận full, holdout theo ngày và chuyển nguồn thành một loại bằng chứng.
 
+**Bổ sung SIMARGL cross-version hậu kiểm:** frozen Core Stage 1 model/threshold từ SIMARGL2021 public-LABEL chấm 30.148.258 SIMARGL2022 v1 ALERT rows đạt FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; bỏ sót mọi DoS và bắt gần hết Port Scanning. Archive 2022 đã dùng trong các phép trước, nên kết quả này mô tả negative transfer theo phiên bản sensor, không phải holdout confirmatory hoặc lượt trong mẫu số E1 ([protocol/report/receipt](simargl-cross-version-transfer.md)).
+
 IoT-23 Capture 3 packetization là phép sensitivity exploratory mới nhất: 19 Normal + 19 Attack cặp strict-join, 24/190 model/flow decisions đổi qua 5 CICIDS seed; không đổi mẫu số E1/E6 ([báo cáo và receipts](e6-iot23-capture3-packetization.md)). Bản kết luận theo RQ1–RQ5 và điều kiện nghiệm thu được gom thành [báo cáo kết quả cuối hiện có](final-research-report.md).
 
 ## Kết luận chính

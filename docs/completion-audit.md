@@ -14,6 +14,8 @@
 
 **Rerun sau full-archive CICIDS2018 two-stage, 19/12/2026:** trên commit `a65e83b`, full packet suite đạt **435 passed, 0 skipped, 5 warnings trong 49,84 giây**; transfer-specific suite đạt 6/6. Receipt [ghi lệnh và runtime](results/test-suite-20261219-cicids2018-two-stage.md). Gói kết quả mới nhất được dựng lại và kiểm CRC/hash sau khi thêm report/protocol/freeze/source-replay/aggregate.
 
+**Bổ sung SIMARGL cross-version transfer, 19/12/2026:** Core Stage 1 bundle SIMARGL2021 public-LABEL được giữ nguyên khi chấm đủ 20 CSV/30.148.258 rows của SIMARGL2022 v1 ALERT. Archive SHA, inventory SHA, 20 member hashes/rows, model, threshold và runner đều được kiểm; kết quả FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840, với DoS recall 0%. Đây là hậu kiểm vì target SIMARGL2022 đã được dùng trong E1/Core trước đó; báo riêng, không đổi mẫu số chính. [Protocol](simargl-cross-version-transfer-protocol.md), [report](simargl-cross-version-transfer.md), [JSON receipt](results/simargl-cross-version-transfer-20261219.json).
+
 **Lịch sử IoMT-TrafficData v1:** preflight đầu tiên phát hiện CFM không hiểu SLL2 và khóa scorer trước khi sinh kết quả hợp lệ; đã được thay thế về mặt trạng thái bởi v3 bên trên. Receipt v1 và biên bản cũ được giữ để truy vết. Không lượt score sơ khởi nào được tính vào báo cáo, và mẫu số E1 chính không đổi.
 
 | # | Yêu cầu | Trạng thái hiện tại | Bằng chứng và phần còn mở |
