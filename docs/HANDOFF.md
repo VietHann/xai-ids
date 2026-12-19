@@ -7,7 +7,7 @@ không tải dữ liệu hoặc score model. Chi tiết schema/hash và căn c�
 nhưng hiện không có session chạy hay lượt train GPU còn thiếu.
 
 **Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **448 passed,
-0 skipped, 19 warnings trong 56,23 giây**, trên source `320dc6b`, gồm regression
+0 skipped, 19 warnings trong 56,30 giây**, trên source `a541b93`, gồm regression
 cho phép transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261220-current-head.md).
 
