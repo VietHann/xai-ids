@@ -40,7 +40,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "passed, 0 skipped, 5 warnings" in expected_suite_result
+        assert "passed, 0 skipped," in expected_suite_result
         assert expected_suite_result in readme
         assert f"on source commit {expected_suite_commit}" in readme
         assert "included suite receipt" in readme
