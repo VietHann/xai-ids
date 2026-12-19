@@ -133,11 +133,12 @@ extraction hay scoring. Cần archive test PCAP trực tiếp từ nguồn chín
 kèm file list, sizes và SHA-256, trước khi chạy transfer. Dữ liệu chỉ được giữ
 trong `.local/data/ciciomt2024/`, không đưa vào Git hoặc ZIP bàn giao.
 
-**Cập nhật 19/12/2026:** mở lại form nguồn chính thức vẫn thấy “Server error.
-Please try again later.”; kiểm tra lại workspace cũng chưa có thư mục dữ liệu
-`.local/data/ciciomt2024/`. Chưa có PCAP mới để inventory hay chấm điểm; kết quả
-ngày 18/12 phía trên vẫn là lần hash trang đã lưu, không gán hash cũ cho lần
-kiểm tra hôm nay.
+**Kiểm tra lại trực tiếp 20/12/2026:** GET chính thức qua `curl -L` trả HTTP 200,
+nhưng HTML vẫn chứa “Server error. Please try again later.”. Response hiện tại
+có đúng 10.535 byte và SHA-256
+`6df6a49b408a057ac2e43fcb76d8745e92ce40ab7500d66d5fcbf6d95c35a67e` như lần
+đã lưu. Không có link archive hay PCAP được trả về; workspace vẫn không có
+`.local/data/ciciomt2024/`, nên chưa chạy extraction/scoring.
 
 **Tiền kiểm thêm 19/12/2026:** Kaggle public API có metadata cho bản Wi-Fi/MQTT
 feature split riêng, gồm test Parquet 22.104.752 byte và test CSV 377.665.848
