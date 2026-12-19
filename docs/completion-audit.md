@@ -10,7 +10,7 @@
 
 **Cập nhật: 19/12/2026, sau kiểm Core CLI ba nguồn, full suite và gói kết quả.** Đây là traceability audit theo prompt tiếp nhận gốc, không phải tuyên bố nghiệm thu toàn đề án. “Đã kiểm” chỉ áp dụng cho phạm vi và artifact được dẫn.
 
-**Bổ sung sau runner audit 19/12/2026:** SIMARGL-only E6 Stage 1 nay lập kế hoạch không cần E2 manifest khi đã có split và E1 receipts. Full packet suite hiện hành đạt **428 passed, 0 skipped, 5 warnings trong 58,47 giây** ([receipt trên source `a397442`](results/test-suite-20261219-iomt-protocol-source-audit.md)); E1–E6 report audit sinh đủ **21 CSV, 11 PNG, 1 SVG**. Report dùng bản SIMARGL metadata-corrected có receipt; JSON gốc được giữ nguyên. ZIP hiện hành ở `.local/runs/final-delivery-comprehensive-audit-20261219/`; SHA-256 nằm trong sidecar kế bên. Các suite/ZIP cũ bên dưới được giữ làm lịch sử.
+**Bổ sung sau runner audit 19/12/2026:** SIMARGL-only E6 Stage 1 nay lập kế hoạch không cần E2 manifest khi đã có split và E1 receipts. Full packet suite hiện hành đạt **428 passed, 0 skipped, 5 warnings trong 58,47 giây** ([receipt trên source `9d10c30`](results/test-suite-20261219-iomt-protocol-source-audit.md)); E1–E6 report audit sinh đủ **21 CSV, 11 PNG, 1 SVG**. Report dùng bản SIMARGL metadata-corrected có receipt; JSON gốc được giữ nguyên. ZIP hiện hành ở `.local/runs/final-delivery-comprehensive-audit-20261219/`; SHA-256 nằm trong sidecar kế bên. Các suite/ZIP cũ bên dưới được giữ làm lịch sử.
 
 **Lịch sử IoMT-TrafficData v1:** preflight đầu tiên phát hiện CFM không hiểu SLL2 và khóa scorer trước khi sinh kết quả hợp lệ; đã được thay thế về mặt trạng thái bởi v3 bên trên. Receipt v1 và biên bản cũ được giữ để truy vết. Không lượt score sơ khởi nào được tính vào báo cáo, và mẫu số E1 chính không đổi.
 
