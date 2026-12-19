@@ -441,7 +441,6 @@ SOURCE_FILES = (
     "scripts/fetch_cyberflow_archive_members.py",
     "tests/test_cyberflow_stage1_transfer.py",
     "tests/test_cyberflow_cfm_join.py",
-    "tests/test_cyberflow_stage1_transfer.py",
     "scripts/run_study.py",
     "tests/test_run_study_plan.py",
     "scripts/audit_ciciomt2024_pcap_test.py",

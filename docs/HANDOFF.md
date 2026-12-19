@@ -6,8 +6,8 @@ không tải dữ liệu hoặc score model. Chi tiết schema/hash và căn c�
 [provenance/holdout](data-provenance-and-holdout.md). Colab CLI đã xác thực,
 nhưng hiện không có session chạy hay lượt train GPU còn thiếu.
 
-**Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **451 passed,
-0 skipped, 19 warnings trong 57,32 giây**, gồm test đầu vào CTU TreeSHAP,
+**Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **452 passed,
+0 skipped, 20 warnings trong 60,62 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
 transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261220-current-head.md).
 
