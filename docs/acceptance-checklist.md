@@ -14,7 +14,7 @@ thể train và nhận báo cáo cảnh báo từ CSV đặc trưng. Nó không 
 hình đạt mục tiêu báo giả trên dữ liệu mới, giải thích đúng nguyên nhân, hoặc
 xử lý được lưu lượng live.
 
-**Kiểm tra phần mềm mới nhất:** full suite trên source `8263808` đạt **423 passed, 0 skipped, 5 warnings trong 65,39 giây** ([receipt](results/test-suite-20261219-final-verification.md)). Đây là xác minh hồi quy code; các điều kiện nghiệm thu khoa học và vận hành phía dưới vẫn được đánh giá riêng.
+**Kiểm tra phần mềm mới nhất:** full packet suite trên source `2f9ba61` đạt **423 passed, 0 skipped, 5 warnings trong 51,61 giây** ([receipt](results/test-suite-20261219-simargl-plan-fix.md)). Report audit tổng hợp E1–E6 và ba nguồn E6 Stage 1 đã sinh 21 CSV, 11 PNG, 1 SVG. Đây là xác minh code và consistency của artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành phía dưới vẫn được đánh giá riêng.
 
 Đối chiếu đề cương, tài liệu bàn giao và kế hoạch hai tầng với bằng chứng
 trong repo. “Đã kiểm” chỉ áp dụng cho phạm vi ghi trên hàng; “Một phần”
