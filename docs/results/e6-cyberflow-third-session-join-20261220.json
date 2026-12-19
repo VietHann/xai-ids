@@ -1,0 +1,190 @@
+{
+  "archive_bytes": 18126534532,
+  "archive_members": {
+    "02_Pcap/01_BenignTraffic/Benign_IoT_Traffic_00003_20251203170328.pcap": {
+      "bytes": 92628558,
+      "crc32": "6d3e5f07",
+      "sha256": "f6ea5a879876eacab9c6f821570efe29e65358eca032be26500db0e410416b4d"
+    },
+    "02_Pcap/02_AttackTraffic/Nmap_Recon/30.NMAP_RECATK__00001_20251217232547.pcap": {
+      "bytes": 3617850,
+      "crc32": "c64849ca",
+      "sha256": "a7fa0fabc692395fa6b0a2b5b5f531823e1e65420dd3c1ccb5dcd57327f4602c"
+    },
+    "05_Labeled_Flows/01_BenignTraffic/Benign_IoT_Traffic_00003_20251203170328.csv": {
+      "bytes": 14296275,
+      "crc32": "6a0ae11c",
+      "sha256": "781c558aff25011a0bbe1abdb0924ec5091b5dea8f61dddd3eeb354bd82c60bc"
+    },
+    "05_Labeled_Flows/02_AttackTraffic/Nmap_Recon/30.NMAP_RECATK__00001_20251217232547.csv": {
+      "bytes": 1969859,
+      "crc32": "2670168b",
+      "sha256": "8cb0c3caa13d023db30e178e7888268019d45d2e226785be6fffb72db33fbb82"
+    },
+    "ATK_Metadata/Escaneo_Puertos/ground_truth_NMAP_30_20251217_232616_30687.json": {
+      "bytes": 611,
+      "crc32": "2f1e744c",
+      "sha256": "6bdbc5d3cc98cd8747884060945f450cfade66cd5b8b9246768e33b13ab140d4"
+    }
+  },
+  "archive_url": "https://ss3.scayle.es/riubu-1/GICAP/UBUGICAP_AI4SECIOT_v1-2026.zip",
+  "captures": {
+    "attack": {
+      "capture_id": "NMAP_30_20251217_232616_30687",
+      "cfm_candidate_rows_before_reuse_filter": 3559,
+      "cfm_conflicting_publisher_label_rows": 0,
+      "cfm_csv": {
+        "bytes": 1643702,
+        "path": ".local/runs/cyberflow-third-20261220/cfm-attack/30.NMAP_RECATK__00001_20251217232547.pcap_Flow.csv",
+        "sha256": "ce2d4dfcd01c38f3f1a4598e6824b89e42faa41e8dcab34475e16c8ac3adac3e"
+      },
+      "cfm_header_sha256": "fbab4e0e3be06629a21c27c733c495dc26a48df098663e5548474f607c54100b",
+      "cfm_input_rows": 3975,
+      "cfm_invalid_rows": 0,
+      "cfm_no_tuple_time_match_rows": 416,
+      "cfm_rows_removed_for_reused_publisher_rows": 360,
+      "mapped_detail_counts": {
+        "Benign": 197,
+        "Nmap_Recon": 3002
+      },
+      "mapped_label_counts": {
+        "Benign": 197,
+        "Malicious": 3002
+      },
+      "mapped_rows": 3199,
+      "publisher_header_sha256": "4aef1033858c22b83348af402e3be852560a5800c8b5235655d66b053cb6c945",
+      "publisher_input_rows": 3798,
+      "publisher_label_counts": {
+        "0": 793,
+        "1": 3005
+      },
+      "publisher_labelled_csv": {
+        "bytes": 1969859,
+        "path": ".local/data/cyberflow-third-20261220/30.NMAP_RECATK__00001_20251217232547.csv",
+        "sha256": "8cb0c3caa13d023db30e178e7888268019d45d2e226785be6fffb72db33fbb82"
+      },
+      "publisher_rows_used_by_multiple_cfm_rows": 180
+    },
+    "benign": {
+      "capture_id": "Benign_IoT_Traffic_00003_20251203170328",
+      "cfm_candidate_rows_before_reuse_filter": 16737,
+      "cfm_conflicting_publisher_label_rows": 0,
+      "cfm_csv": {
+        "bytes": 15102979,
+        "path": ".local/runs/cyberflow-third-20261220/cfm-benign/Benign_IoT_Traffic_00003_20251203170328.pcap_Flow.csv",
+        "sha256": "1326dd073f294660a23fb8cd1194ff6c7ba0e546170943be48f4dfb0057daaa5"
+      },
+      "cfm_header_sha256": "fbab4e0e3be06629a21c27c733c495dc26a48df098663e5548474f607c54100b",
+      "cfm_input_rows": 27666,
+      "cfm_invalid_rows": 0,
+      "cfm_no_tuple_time_match_rows": 10929,
+      "cfm_rows_removed_for_reused_publisher_rows": 12099,
+      "mapped_detail_counts": {
+        "Benign": 4638
+      },
+      "mapped_label_counts": {
+        "Benign": 4638,
+        "Malicious": 0
+      },
+      "mapped_rows": 4638,
+      "publisher_header_sha256": "691b0c115e199b1e71d814b2844d391e9ba8bc46b6756ea053e4aad30418e650",
+      "publisher_input_rows": 22360,
+      "publisher_label_counts": {
+        "0": 22360
+      },
+      "publisher_labelled_csv": {
+        "bytes": 14296275,
+        "path": ".local/data/cyberflow-third-20261220/Benign_IoT_Traffic_00003_20251203170328.csv",
+        "sha256": "781c558aff25011a0bbe1abdb0924ec5091b5dea8f61dddd3eeb354bd82c60bc"
+      },
+      "publisher_rows_used_by_multiple_cfm_rows": 6050
+    }
+  },
+  "dataset": "CyberFlowIoT-GICAP v1 (2026)",
+  "elapsed_seconds": 2.305646039,
+  "extractor": "CICFlowMeter 4.0",
+  "extractor_provenance": {
+    "container_image_id": "sha256:c6e149df9487c5bb77baf7bf23592e35fc3ac64e5ad186870c0310c9a8e042ec",
+    "distribution": "CICFlowMeter 4.0",
+    "jar_sha256": "dcdf25f5ad920fceecde780b7a241eef746add2abe5483ebf1b45e0219e4e1e2",
+    "java_version": "Temurin OpenJDK 1.8.0_452",
+    "jnetpcap_jar_sha256": "7dfff1e5abd453293415074dd09e10edbeb00cf37b8db9a07d44108e1a10c163",
+    "libpcap": "libpcap0.8-dev 1.10.4-4.1ubuntu3.2",
+    "logs": {
+      "attack": {
+        "bytes": 267153,
+        "path": ".local/runs/cyberflow-third-20261220/cfm-attack/extraction.log",
+        "sha256": "e2a49244cc9497b474f074e9e23e847e0da96af52350571ecae0ee435acbdc9e"
+      },
+      "benign": {
+        "bytes": 2870179,
+        "path": ".local/runs/cyberflow-third-20261220/cfm-benign/extraction.log",
+        "sha256": "edc42313f3119c06d7c0b66b91c844681e0d83896dd28eb21bf5095b262bc876"
+      }
+    },
+    "native_jnetpcap_sha256": "93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49"
+  },
+  "feature_names": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "join_protocol": {
+    "cfm_flow_duration_unit": "microseconds, converted to seconds",
+    "interval": "Inclusive overlap of CICFlowMeter [timestamp, timestamp + duration] and publisher [first_seen, last_seen]",
+    "multi_publisher_rows_per_cfm": "Allowed only when all overlapping publisher rows have the same binary and detail label",
+    "publisher_source_row_reuse": "Every CICFlowMeter row referencing a publisher row used by multiple CICFlowMeter rows is excluded",
+    "rounding_tolerance_seconds": 0.51,
+    "timestamp_format": "%d/%m/%Y %I:%M:%S %p",
+    "timestamp_timezone": "UTC, as used in the published marker/flow manifests",
+    "tuple": "IP protocol and canonical bidirectional (IP, port) endpoints"
+  },
+  "mapped_csv": {
+    "bytes": 1432238,
+    "path": ".local/runs/cyberflow-third-20261220/mapped.csv",
+    "sha256": "3210e66d7a9dce66caa10fc40ccd801d4cd29d7193e7f8312392ff5c00db67a4"
+  },
+  "pre_score_gate": {
+    "decision": "Score every eligible row using frozen source models and thresholds.",
+    "feature_count": 15,
+    "finite_features": true,
+    "minimum_per_required_class": 20,
+    "observed_support": {
+      "Benign": 4835,
+      "Malicious": 3002,
+      "by_detail_label": {
+        "Benign": 4835,
+        "Nmap_Recon": 3002
+      },
+      "total": 7837
+    },
+    "status": "passed_before_model_load"
+  },
+  "runtime": {
+    "python": "3.9.6"
+  },
+  "schema_version": 1,
+  "scope": "Selected benign and Nmap Recon capture files only. CICFlowMeter v4 rows are joined to publisher-labelled NFStream rows using canonical bidirectional endpoint tuples and interval overlap with a 0.51 second tolerance for CICFlowMeter second-resolution timestamps. Conflicting labels and any CICFlowMeter row that reuses a publisher row are dropped. The joined rows are exploratory and are outside the three-dataset E1 denominator.",
+  "status": "completed_exploratory_cyberflow_cfm_publisher_flow_join",
+  "support": {
+    "Benign": 4835,
+    "Malicious": 3002,
+    "by_detail_label": {
+      "Benign": 4835,
+      "Nmap_Recon": 3002
+    },
+    "total": 7837
+  }
+}

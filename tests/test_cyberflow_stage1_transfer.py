@@ -74,3 +74,23 @@ def test_load_mapped_rejects_transform_not_bound_by_bundle(tmp_path):
 
     with pytest.raises(ValueError, match="not bound by its bundle"):
         score_transfer.load_mapped(mapped, join, transform, bundle)
+
+
+def test_capture_metrics_reports_confusion_and_marks_single_class_auc_undefined():
+    benign = score_transfer.capture_metrics(
+        np.asarray([0, 0], dtype=np.uint8), np.asarray([0.1, 0.9]), 0.5
+    )
+    assert benign["tn"] == 1
+    assert benign["fp"] == 1
+    assert benign["fn"] == benign["tp"] == 0
+    assert benign["fpr"] == 0.5
+    assert benign["fnr"] is None
+    assert benign["roc_auc"] is benign["average_precision"] is None
+
+    mixed = score_transfer.capture_metrics(
+        np.asarray([0, 0, 1, 1], dtype=np.uint8),
+        np.asarray([0.1, 0.8, 0.2, 0.9]), 0.5,
+    )
+    assert (mixed["tn"], mixed["fp"], mixed["fn"], mixed["tp"]) == (1, 1, 1, 1)
+    assert mixed["fpr"] == mixed["fnr"] == 0.5
+    assert mixed["roc_auc"] == 0.75

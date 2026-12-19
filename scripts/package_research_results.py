@@ -203,10 +203,14 @@ REPORT_FILES = (
     "e6-cyberflow-external-transfer.md",
     "cyberflow-cross-capture-protocol-20261219.md",
     "e6-cyberflow-cross-capture-followup.md",
+    "cyberflow-third-session-transfer-protocol-20261220.md",
+    "e6-cyberflow-third-session-followup.md",
     "results/e6-cyberflow-cfm-join-20261217.json",
     "results/e6-cyberflow-stage1-transfer-20261217.json",
     "results/e6-cyberflow-cfm-join-20261219.json",
     "results/e6-cyberflow-stage1-transfer-20261219.json",
+    "results/e6-cyberflow-third-session-join-20261220.json",
+    "results/e6-cyberflow-third-session-transfer-20261220.json",
     "results/test-suite-20261217-cyberflow.md",
     "results/test-suite-20261218-post-strict-forward.md",
     "results/test-suite-20261218-final-delivery.md",
@@ -434,6 +438,8 @@ SOURCE_FILES = (
     "tests/test_e6_iot23_packetization_explanations.py",
     "scripts/audit_cyberflow_cfm_join.py",
     "scripts/score_cyberflow_stage1_transfer.py",
+    "scripts/fetch_cyberflow_archive_members.py",
+    "tests/test_cyberflow_stage1_transfer.py",
     "tests/test_cyberflow_cfm_join.py",
     "tests/test_cyberflow_stage1_transfer.py",
     "scripts/run_study.py",
@@ -635,6 +641,8 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "GeNIS PCAP transfer dùng CICFlowMeter 4.0 và strict tuple/window join trên capture chọn sau preflight. Phép 7 feature cũ cho FNR 100% ở SMB/UDP. Follow-up dùng 15 feature với saved CICIDS Core Stage 1 models có E1 metric parity: model khớp bundle và score-array hashes, replay dự đoán chính xác; threshold, best iteration và metrics validation/test nguồn khớp receipt E1. Receipt không lưu model SHA nên không xác nhận được bitwise identity với checkpoint E1 lịch sử. FNR transfer trung bình 0% ở FTP/UDP nhưng benign FPR 18,1–45,1% theo seed; SMB có độ biến thiên cao. Đây là transfer khám phá ngoài E1/E6, không evidence production. Xem report/genis-multicapture-transfer.md và JSON bổ sung.\n\n"
         "CyberFlowIoT-GICAP exploratory Stage 1 transfer: strict CICFlowMeter-to-publisher join mapped 4,660 benign and 1,002 Nmap Recon flows from two selected captures. Five frozen CICIDS models had mean FNR 67.625% (SD 24.399 pp), FPR 0.850% (SD 1.806 pp), and AUC 0.9845 (SD 0.0183). High ranking AUC did not produce stable thresholded recall. NFStream-to-CICFlowMeter extractor shift, capture selection, and label provenance limit inference. This result is outside E1/E6 denominators. See report/e6-cyberflow-external-transfer.md and aggregate receipts.\n\n"
         "CyberFlowIoT second-session follow-up used the score-blind protocol locked before reading target rows/scores. Five frozen CICIDS E1 models scored 7,956 strict-joined flows (4,955 benign, 3,001 Nmap malicious) from one additional benign and one Nmap session. Mean FNR was 52.209% (SD 28.477 pp), FPR 0.783% (SD 1.471 pp), recall 47.791% (SD 28.477 pp), and AUC 0.9941 (SD 0.0095). Per-seed recall varied sharply. This is post-hoc within-dataset evidence with NFStream-to-CICFlowMeter shift, outside E1/E6; it does not establish independent capture replication or operational fitness. See report/cyberflow-cross-capture-protocol-20261219.md and report/e6-cyberflow-cross-capture-followup.md.\n\n"
+
+        "CyberFlowIoT third-session follow-up locked its protocol before fetching target flows/scores. Five frozen CICIDS E1 models scored 7,837 strict-joined flows (4,835 benign, 3,002 Nmap malicious) from benign session 00003 and Nmap session 30. Mean FNR was 52.225% (SD 28.468 pp), FPR 0.534% (SD 1.000 pp), recall 47.775% (SD 28.468 pp), and AUC 0.9956 (SD 0.0064). Seed-level thresholded recall varied sharply. This is post-hoc within-dataset evidence with NFStream-to-CICFlowMeter shift, outside E1/E6; it is not a new-dataset holdout or operational validation. See report/cyberflow-third-session-transfer-protocol-20261220.md and report/e6-cyberflow-third-session-followup.md.\n\n"
         "A separate CTU-IDSEVAL-6 v1 cross-dataset/cross-extractor Stage 1 diagnostic scored the five frozen CICIDS E1 LightGBM models on six captures after a score-blind join gate. Of 182,931 CICFlowMeter 4.0 rows, 15,238 (8.33%) joined to publisher Zeek labels; the binary set contained 762 Normal and 12,264 Attack, with 2,212 Background rows excluded. Mean FPR was 0.63% (SD 0.06 pp), FNR 85.27% (SD 7.83 pp), and pooled AUC 0.871 (SD 0.035); malware-1 capture AUC was 0.008. Low, capture-dependent join coverage, publisher labels, and unknown source extractor provenance make this exploratory negative transfer evidence, not a confirmatory holdout or operational test. It does not alter E1's SIMARGL2021 LABEL denominator. See report/ctu-idseval6-stage1-transfer.md and the protocol/preflight/score receipts.\n\n"
         "A post-hoc CTU TreeSHAP diagnostic then explained all 13,026 binary-scored joined rows with each of the same five frozen CICIDS E1 LightGBM seeds (65,130 row-seed explanations). Raw-margin additivity error was at most 5.33e-14, under the locked 1e-8 tolerance. Among publisher-labeled attacks, 10,457 rows on average were missed at the frozen seed-specific thresholds; false-negative explanations most often ranked Destination Port, Packet Length Mean, Init_Win_bytes_backward and Bwd Packet Length Mean in their top five. These are descriptions of frozen model outputs, not causes of attacks or proof of explanation faithfulness; labels, join coverage and extractor provenance retain the limits above. This analysis is post-hoc and outside all acceptance denominators. See report/results/ctu-idseval6-posthoc-xai-20261220.md and its protocol/receipt.\n\n"
         "Không chứa PCAP thô, checkpoint, model bundle hoặc full per-flow "

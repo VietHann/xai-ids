@@ -10,8 +10,37 @@ import statistics
 import time
 
 import numpy as np
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 from score_genis_e1_15_transfer import FEATURES, load_source_models, sha256, summarize
+
+
+def capture_metrics(y: np.ndarray, scores: np.ndarray, threshold: float) -> dict:
+    alert = scores >= threshold
+    benign, attack = y == 0, y == 1
+    n_benign, n_attack = int(benign.sum()), int(attack.sum())
+    tn = int(np.count_nonzero(benign & ~alert))
+    fp = int(np.count_nonzero(benign & alert))
+    fn = int(np.count_nonzero(attack & ~alert))
+    tp = int(np.count_nonzero(attack & alert))
+    both_classes = n_benign > 0 and n_attack > 0
+    return {
+        "rows": int(len(y)),
+        "n_benign": n_benign,
+        "n_attack": n_attack,
+        "tn": tn,
+        "fp": fp,
+        "fn": fn,
+        "tp": tp,
+        "fpr": fp / n_benign if n_benign else None,
+        "fnr": fn / n_attack if n_attack else None,
+        "recall": tp / n_attack if n_attack else None,
+        "precision": tp / (tp + fp) if tp + fp else 0.0,
+        "roc_auc": float(roc_auc_score(y, scores)) if both_classes else None,
+        "average_precision": float(average_precision_score(y, scores))
+        if both_classes else None,
+        "alerts": int(alert.sum()),
+    }
 
 
 def load_mapped(path: Path, join_receipt_path: Path, transform_path: Path,
@@ -81,13 +110,9 @@ def score(mapped_path: Path, join_receipt_path: Path, transform_path: Path,
         per_capture = {}
         for capture_id in sorted(set(capture_ids)):
             mask = capture_ids == capture_id
-            # Per-capture binary metrics are descriptive; the benign capture has no attacks.
-            per_capture[capture_id] = {
-                "rows": int(mask.sum()),
-                "Benign": int(np.count_nonzero(y[mask] == 0)),
-                "Malicious": int(np.count_nonzero(y[mask] == 1)),
-                "alerts": int(np.count_nonzero(predictions[mask] >= source["threshold"])),
-            }
+            per_capture[capture_id] = capture_metrics(
+                y[mask], predictions[mask], source["threshold"]
+            )
         runs.append({
             "seed": source["seed"],
             "threshold": source["threshold"],
@@ -98,7 +123,7 @@ def score(mapped_path: Path, join_receipt_path: Path, transform_path: Path,
             "source_score_manifest_sha256": source["source_score_manifest_sha256"],
             "inference_seconds": elapsed,
             **metrics,
-            "per_capture_alert_counts": per_capture,
+            "per_capture_metrics": per_capture,
         })
 
     metrics = ("fpr", "fnr", "recall", "precision", "roc_auc", "average_precision",

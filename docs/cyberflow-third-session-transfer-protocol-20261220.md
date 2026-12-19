@@ -55,3 +55,9 @@ confirmatory evaluation. It cannot replace SIMARGL2021 public v1 `LABEL`,
 change an E1–E6 denominator, establish explanation faithfulness, or support a
 production claim. If the score-blind support gate fails, report the failure
 and do not substitute another capture.
+
+**Execution outcome (20/12/2026):** the join gate passed with 4,835 Benign and
+3,002 Nmap Recon rows. The five frozen source models were then scored. See the
+[per-capture report](e6-cyberflow-third-session-followup.md),
+[join/extraction receipt](results/e6-cyberflow-third-session-join-20261220.json)
+and [per-seed score receipt](results/e6-cyberflow-third-session-transfer-20261220.json).
