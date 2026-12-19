@@ -1,7 +1,7 @@
 # Full packet suite after E5 five-seed orchestration fix
 
-- Result: **461 passed, 0 skipped, 19 warnings in 65.19s**.
-- Source commit: `eb785fbb2e064e033f2ed25a5e0ab3b02bdc9de8` (`fix: schedule native E5 census for all seeds`).
+- Result: **461 passed, 0 skipped, 19 warnings in 67.12s**.
+- Source commit: `706c8361b8163a9731392bc3fe4fc8de38baec73` (`fix: schedule native E5 census for all seeds`).
 - Runtime: Docker image `xai-ids:packet`; Python 3.12; 2 vCPU; 7 GiB RAM.
 - Command: `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider`.
 - Scope: full repository packet suite. The added regression requires native E5 planning to schedule NSL-KDD and CICIDS-2017 for seeds 42–46, bind each job to the matching Core bundle, and reject a plan that would silently omit seeds.
