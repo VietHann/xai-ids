@@ -8,6 +8,11 @@ cross-dataset/cross-extractor diagnostic, nhãn publisher chưa adjudicate,
 không thuộc E1 và không chứng minh holdout confirmatory/SOC utility. [Report,
 protocol amendments and receipts](ctu-idseval6-stage1-transfer.md).
 
+**Bổ sung XAI hậu kiểm, 20/12/2026:** TreeSHAP giải thích 13.026 dòng
+Normal/Attack qua năm model seed frozen, sai số cộng tối đa `5.33e-14`.
+Các kết quả nằm ngoài mẫu số E1/E6 và không được tính là kiểm định
+faithfulness độc lập hay utility của SOC; xem [report và protocol](results/ctu-idseval6-posthoc-xai-20261220.md).
+
 **Bảng chuẩn hóa E6:** [so sánh fidelity, agreement/stability, latency và feature-deletion sensitivity](e6-cross-stage-summary.md) được tính theo receipts hiện hành, giữ riêng các estimand khác nhau và ghi rõ sample SD qua model seed.
 
 **IoMT-TrafficData v4 diagnostic:** [report](results/iomt-trafficdata-stage1-transfer-v4-20261219.md)
@@ -30,7 +35,7 @@ thể train và nhận báo cáo cảnh báo từ CSV đặc trưng. Nó không 
 hình đạt mục tiêu báo giả trên dữ liệu mới, giải thích đúng nguyên nhân, hoặc
 xử lý được lưu lượng live.
 
-**Kiểm tra phần mềm mới nhất:** full packet suite trên source `a541b93` đạt **448 passed, 0 skipped, 19 warnings trong 56,30 giây** ([receipt](results/test-suite-20261220-current-head.md)). Report audit E1–E6 và ba nguồn E6 Stage 1 đã sinh 21 CSV, 11 PNG, 1 SVG; SIMARGL metadata correction chỉ thay hai trường mô tả và có receipt xác nhận metric/provenance không đổi. Đây là xác minh code và artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành vẫn được đánh giá riêng.
+**Kiểm tra phần mềm mới nhất:** full packet suite đạt **449 passed, 0 skipped, 19 warnings trong 59,47 giây** ([receipt](results/test-suite-20261220-current-head.md)), gồm regression cho input/hash của CTU TreeSHAP. Report audit E1–E6 và ba nguồn E6 Stage 1 đã sinh 21 CSV, 11 PNG, 1 SVG; SIMARGL metadata correction chỉ thay hai trường mô tả và có receipt xác nhận metric/provenance không đổi. Đây là xác minh code và artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành vẫn được đánh giá riêng.
 
 **Bổ sung chuyển phiên bản sensor:** model Core Stage 1 SIMARGL2021 public-LABEL đã chấm nguyên trạng SIMARGL2022 v1 ALERT trên 30.148.258 publisher rows. FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; bỏ sót toàn bộ 6.425.161 DoS. Đây là negative transfer hậu kiểm vì target đã được dùng trong các phép 2022 trước đây; không thuộc mẫu số E1 và không xác nhận holdout độc lập. [Protocol](simargl-cross-version-transfer-protocol.md), [report](simargl-cross-version-transfer.md), [hash-bound receipt](results/simargl-cross-version-transfer-20261219.json).
 

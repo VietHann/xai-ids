@@ -6,18 +6,24 @@ không tải dữ liệu hoặc score model. Chi tiết schema/hash và căn c�
 [provenance/holdout](data-provenance-and-holdout.md). Colab CLI đã xác thực,
 nhưng hiện không có session chạy hay lượt train GPU còn thiếu.
 
-**Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **448 passed,
-0 skipped, 19 warnings trong 56,30 giây**, trên source `a541b93`, gồm regression
-cho phép transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
+**Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **449 passed,
+0 skipped, 19 warnings trong 59,47 giây**, gồm test đầu vào CTU TreeSHAP,
+transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261220-current-head.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (**802 thành viên**; CRC và hash từng thành viên đã kiểm). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU và IoMT v4, bảng so sánh E6 chuẩn hóa, aggregate transfer và runner/test; không chứa PCAP thô hay row-level traffic/scores.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (sẽ rebuild sau commit; CRC và hash từng thành viên sẽ được ghi ở sidecar `.zip.sha256`). Gói gồm CTU TreeSHAP protocol/report/aggregate receipt/runner/test cùng các nghiên cứu đã tổng hợp; không chứa PCAP thô hay row-level traffic/scores.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
 trong 6 capture, FPR 0,63%, FNR 85,27% ± 7,83 pp qua năm seed; malware-1 AUC
 0,008. Đây là diagnostic cross-extractor với coverage 8,33%, không thuộc E1.
 Xem [report, protocol và receipts](ctu-idseval6-stage1-transfer.md).
+
+Follow-up TreeSHAP hậu kiểm chạy trên 13.026 binary-scored rows × năm seed
+(65.130 explanations), max raw-margin additivity error `5.33e-14`. Kết quả
+aggregate-only đã đưa vào gói mới, ngoài mẫu số nghiệm thu và không được diễn
+giải là causal/faithfulness evidence. Xem
+[protocol và report](results/ctu-idseval6-posthoc-xai-20261220.md).
 
 **IoMT-TrafficData v4:** sau khi đối chiếu JAR/source, năm hàng `Protocol=0`
 được xác định là ICMP rows có toàn bộ feature bằng 0 do parser CICFlowMeter

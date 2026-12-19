@@ -96,3 +96,40 @@ SOC utility, operational alert quality, a production threshold, or an IDS SLA.
 It does provide another negative operating-point signal that the source E1
 threshold does not transfer reliably across capture and feature-extractor
 conditions.
+
+## Post-hoc TreeSHAP follow-up
+
+After the transfer score had been produced, a separate protocol was locked for
+descriptive post-hoc explanations. The runner verified the score receipt,
+score-blind preflight, mapped CSV, source transform and five source model
+identities, then explained all **13,026 binary-scored rows** (762 Normal,
+12,264 Attack) for each seed. The 2,212 publisher `Background` rows were
+excluded consistently with the original scoring policy. This produced 65,130
+row-seed explanations over all six captures. Maximum raw-margin additivity
+error was **5.33e-14**, below the `1e-8` tolerance.
+
+Across attack false-negative row-seed pairs, the five most frequent features
+in the local top five were Destination Port, Packet Length Mean,
+Init_Win_bytes_backward, Bwd Packet Length Mean, and Total Length of Bwd
+Packets. Weighted mean absolute SHAP magnitude ranked
+Init_Win_bytes_forward highest, followed by Destination Port and
+Init_Win_bytes_backward. These describe which input dimensions the frozen
+models used on this joined sample; they do not explain why the underlying
+traffic was malicious, establish causal effects, or validate explanation
+faithfulness. The transfer diagnostic's join and label limitations continue to
+apply, and this follow-up is outside the E1/E6 acceptance denominators.
+
+See the [post-hoc TreeSHAP report](results/ctu-idseval6-posthoc-xai-20261220.md),
+[aggregate receipt](results/ctu-idseval6-posthoc-xai-20261220.json), and
+[locked explanation protocol](ctu-idseval6-posthoc-xai-protocol.md). Reproduce
+the summaries with:
+
+```sh
+XAI_IMAGE=xai-ids:packet scripts/local.sh run python scripts/explain_ctu_idseval6_posthoc.py \
+  --score /workspace/docs/results/ctu-idseval6-stage1-transfer-20261219.json \
+  --preflight /workspace/docs/results/ctu-idseval6-join-preflight-20261219.json \
+  --mapped-csv /work/ctu-idseval6-stage1-transfer/mapped-joined-amendment2.csv \
+  --source-transform /workspace/.local/runs/cic-seed42/cic-transform.json \
+  --protocol /workspace/docs/ctu-idseval6-posthoc-xai-protocol.md \
+  --out-dir /work/ctu-idseval6-posthoc-xai
+```

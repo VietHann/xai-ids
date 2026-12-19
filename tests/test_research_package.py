@@ -49,6 +49,11 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "included suite receipt" in readme
         assert "The full packet suite passed" in readme
         assert "report/results/test-suite-20261220-current-head.md" in bundle.namelist()
+        assert "report/results/ctu-idseval6-posthoc-xai-20261220.json" in bundle.namelist()
+        assert "report/results/ctu-idseval6-posthoc-xai-20261220.md" in bundle.namelist()
+        assert "report/ctu-idseval6-posthoc-xai-protocol.md" in bundle.namelist()
+        assert "source/scripts/explain_ctu_idseval6_posthoc.py" in bundle.namelist()
+        assert "source/tests/test_ctu_posthoc_xai.py" in bundle.namelist()
         assert "source/README.md" in bundle.namelist()
         assert "report/handoff-original-index.md" in bundle.namelist()
         original_docs = {
