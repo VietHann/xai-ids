@@ -12,7 +12,7 @@
 
 Ma trận chính gồm 105 lượt E1 (7 mô hình × 3 nguồn × 5 seed), 40 lượt E2 và 40 lượt E3 trong scope NSL-KDD/CICIDS-2017. SIMARGL chính là archive public RoEduNet-SIMARGL2021 v1 `LABEL`, còn SIMARGL2022 v1 `ALERT` được báo riêng. Kết quả không chứng minh hai tầng hoặc k-Means SMOTE vượt trội ổn định: LightGBM một tầng có macro-F1 E3 cao hơn các đối chứng hai tầng ở các split đã chạy. Threshold đạt ngân sách validation không bảo đảm FPR test hay miền khác. E5 tạo được explanation cho alert qua gate trong census đã đo; E6 cho fidelity LIME trái chiều và sensitivity theo phép thay feature. SHAP additivity không đồng nghĩa với faithful explanation.
 
-CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet software suite trên source `a65e83b` đạt **435 passed, 0 skipped, 5 warnings**. Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. Chưa có capture/session holdout độc lập đủ support, packet-level labels được adjudicate độc lập, đánh giá SOC, hoặc SLA live; vì vậy chưa thể kết luận mô hình tổng quát hóa hay sẵn sàng production.
+CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet software suite trên source `d78e4f1` đạt **437 passed, 0 skipped, 5 warnings**. Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. Chưa có capture/session holdout độc lập đủ support, packet-level labels được adjudicate độc lập, đánh giá SOC, hoặc SLA live; vì vậy chưa thể kết luận mô hình tổng quát hóa hay sẵn sàng production.
 
 **Từ khóa:** IDS; XAI; LightGBM; TabNet; SHAP; LIME; mất cân bằng dữ liệu; chuyển miền.
 
@@ -126,7 +126,7 @@ Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng 
 
 ### 3.7. Kiểm thử phần mềm
 
-Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, Python 3.12.16, 2 vCPU, 7 GiB: **435 passed, 0 skipped, 5 warnings trong 49,84 giây**; sáu test CICIDS2018 riêng đạt 6/6. Test bao gồm code contract, CLI/package, hash tài liệu bàn giao, resume/parity, data/provenance guards, report/orchestration và packetization. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt](results/test-suite-20261219-cicids2018-two-stage.md).
+Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, Python 3.12.16, 2 vCPU, 7 GiB: **437 passed, 0 skipped, 5 warnings trong 48,33 giây**. Test bao gồm code contract, CLI/package, hash tài liệu bàn giao, resume/parity, data/provenance guards, report/orchestration và packetization. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt](results/test-suite-20261219-simargl-cross-version.md).
 
 ## Kết luận và hướng phát triển
 
@@ -149,7 +149,7 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 9. XAI-IDS, [data provenance and holdout audit](data-provenance-and-holdout.md).
 10. XAI-IDS, [local runtime and reproducibility](local-runtime.md).
 11. XAI-IDS, [Core NSL-KDD](core-nsl-reproduce.md), [CICIDS-2017](core-cicids-reproduce.md) and [SIMARGL Stage 1](core-simargl-reproduce.md) runbooks.
-12. XAI-IDS, [full packet suite receipt](results/test-suite-20261219-cicids2018-two-stage.md) and [handoff package](HANDOFF.md).
+12. XAI-IDS, [full packet suite receipt](results/test-suite-20261219-simargl-cross-version.md) and [handoff package](HANDOFF.md).
 13. XAI-IDS, [CICIDS2018 two-stage transfer](cicids2018-two-stage-transfer.md).
 14. XAI-IDS, [TRUST Lab transfer](trustlab-transfer-full.md).
 15. XAI-IDS, [CIC-ToN-IoT transfer](cic-ton-transfer-full.md).
