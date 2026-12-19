@@ -1,4 +1,4 @@
-# Full packet suite on Core epoch-resume source
+# Full packet suite before E5 five-seed planner fix
 
 - Result: **460 passed, 0 skipped, 19 warnings in 58.33s**.
 - Source commit: `397480494a419a78ae9aa9e31930ca5a49c55afd`.

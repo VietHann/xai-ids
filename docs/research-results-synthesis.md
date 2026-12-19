@@ -2,7 +2,7 @@
 
 **Cập nhật E6 packetization 18/12/2026:** lỗi packetizer đếm Ethernet padding như TCP payload đã được sửa và chạy lại; các số liệu cũ `+3 byte`, 100/100 overlap, Jaccard 0,785 là historical. Kết quả hiện hành: không có byte/window delta, 15/100 decision flips, paired Jaccard 0,769 và overlap 80/100. [Báo cáo/receipts corrected](e6-genis-packetization-corrected.md).
 
-**Mốc bằng chứng: 20/12/2026. Trạng thái: bản tổng hợp kết quả hiện có, chưa nghiệm thu toàn bộ đề án.** Tài liệu nguồn, protocol và số liệu từng phép vẫn là căn cứ gốc; trang này giúp đọc nhanh kết quả và điều kiện còn mở. Không gộp pilot, ma trận full, holdout theo ngày và chuyển nguồn thành một loại bằng chứng. Full packet suite hiện hành đạt **460 passed, 0 skipped, 19 warnings trong 58,33 giây** trên source `3974804`; đây là bằng chứng phần mềm, không phải metric nghiên cứu.
+**Mốc bằng chứng: 20/12/2026. Trạng thái: bản tổng hợp kết quả hiện có, chưa nghiệm thu toàn bộ đề án.** Tài liệu nguồn, protocol và số liệu từng phép vẫn là căn cứ gốc; trang này giúp đọc nhanh kết quả và điều kiện còn mở. Không gộp pilot, ma trận full, holdout theo ngày và chuyển nguồn thành một loại bằng chứng. Full packet suite hiện hành đạt **461 passed, 0 skipped, 19 warnings trong 65,19 giây** trên source `eb785fb`; đây là bằng chứng phần mềm, không phải metric nghiên cứu.
 
 **Bổ sung SIMARGL cross-version hậu kiểm:** frozen Core Stage 1 model/threshold từ SIMARGL2021 public-LABEL chấm 30.148.258 SIMARGL2022 v1 ALERT rows đạt FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; bỏ sót mọi DoS và bắt gần hết Port Scanning. Archive 2022 đã dùng trong các phép trước, nên kết quả này mô tả negative transfer theo phiên bản sensor, không phải holdout confirmatory hoặc lượt trong mẫu số E1 ([protocol/report/receipt](simargl-cross-version-transfer.md)).
 
@@ -102,5 +102,5 @@ FPR 20.35% ± 44.36 pp (seed 43: 99.70%), and 382 Mirai C&C rows had FNR
 marginal shifts of 18.00 for `Init_Win_bytes_backward` on benign and 9.53 for
 `Subflow Fwd Bytes` on attack. This is descriptive post-hoc evidence, not
 causal analysis or an E1/E6 denominator. The updated full packet suite passed
-**460 tests, 0 skipped, 19 warnings in 58.33 seconds** on source
-`397480494a419a78ae9aa9e31930ca5a49c55afd`; see the [run receipt](results/test-suite-20261220-current-head.md).
+**461 tests, 0 skipped, 19 warnings in 65.19 seconds** on source
+`eb785fbb2e064e033f2ed25a5e0ab3b02bdc9de8`; see the [run receipt](results/test-suite-20261220-e5-five-seed-runner.md).

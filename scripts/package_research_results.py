@@ -65,6 +65,7 @@ REPORT_FILES = (
     "results/test-suite-20261219-cicids2018-two-stage.md",
     "results/test-suite-20261219-simargl-cross-version.md",
     "results/test-suite-20261220-current-head.md",
+    "results/test-suite-20261220-e5-five-seed-runner.md",
     "e6-medbiot-mirai-lock-transfer.md",
     "medbiot-mirai-lock-transfer-protocol-20261220.md",
     "medbiot-mirai-lock-transfer-protocol-amendment-20261220.md",
@@ -570,7 +571,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261220-current-head.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261220-e5-five-seed-runner.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
