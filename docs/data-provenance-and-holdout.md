@@ -152,6 +152,8 @@ kết quả vào E1 hoặc mẫu số SIMARGL2021. Schema audit có SHA-256
 Nguồn hiện hành: [Zenodo IoT-PRISM r1.3](https://zenodo.org/records/24382005),
 [bài mô tả và phạm vi PCAP](https://arxiv.org/abs/2612.10484), và
 [trang dữ liệu UNB CICIoMT2024](https://www.unb.ca/cic/datasets/iomt-dataset-2024.html).
+Kiểm tra lại form PCAP chính thức của UNB cùng ngày vẫn hiển thị “Server error.
+Please try again later.”; chưa thể lấy test PCAP trực tiếp từ nhà phát hành.
 
 Khi archive đã có, preflight hash-only (không trích feature hoặc score model)
 có thể chạy bằng:
