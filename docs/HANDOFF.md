@@ -1,5 +1,7 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
+**Kiểm tra sau cập nhật runner 19/12/2026:** full packet suite đạt **423 passed, 0 skipped, 5 warnings trong 51,61 giây**; gói research mới ghi đúng receipt mới nhất. E6 Stage 1 có thể lập/chạy riêng trên split SIMARGL khi đã có E1 receipts, không còn phụ thuộc manifest E2. Xem [receipt](results/test-suite-20261219-simargl-plan-fix.md), [runbook local](local-runtime.md) và ZIP cuối trong `.local/runs/final-delivery-comprehensive-audit-20261219/`.
+
 **CLI NSL-KDD kiểm lại 19/12/2026:** bundle clean-room hiện có chạy được detect-and-explain trong Docker CPU: mixed 4 dòng/2 alert/2 giải thích; clear 2 dòng/0 alert/0 Stage 2. Bundle legacy có hard links bị verifier từ chối trước khi scoring; lượt kiểm dùng bundle độc lập và không sửa bản cũ. Đây là smoke test, không phải metric chất lượng hay SLA. Xem [receipt hash-bound](results/core-nsl-cli-post-audit-20261219.json) và [runbook](core-nsl-reproduce.md).
 
 **CLI CICIDS-2017 kiểm lại 19/12/2026:** seed-42 bundle chạy được trong Docker CPU sau khi tạo bản copy không hard link: mixed 4 dòng/2 alert/2 giải thích, clear 2 dòng/0 alert/0 Stage 2. Không fit lại model hoặc threshold; mẫu chỉ kiểm hai nhánh CLI. Xem [receipt hash-bound](results/core-cicids-cli-post-audit-20261219.json) và [runbook](core-cicids-reproduce.md).
