@@ -96,6 +96,8 @@ Trên NSL-KDD, LightGBM tại threshold chọn từ validation có FPR test 8,44
 
 SIMARGL2021 public `LABEL` grouped-vector có test support 380.959 feature/label pairs (345.102 Normal, 35.442 DoS, 415 Port Scanning). LightGBM mean FPR 0,9821% ± 0,0172%, FNR 0,01394% ± 0,00592% trên random split này. Strict capture-forward có 39 attack vector mới, toàn Port Scanning; 30/39 bị bỏ sót. Part-2 file/date holdout có DoS và Normal, nhưng FNR source-row-weighted 46,6280%, distinct-pair 23,8700%; không có session ID/PCAP provenance đủ xác nhận capture independence. SIMARGL2022 capture-day có 14 Port Scanning test, không DoS ở validation/test; báo riêng, không cộng mẫu số SIMARGL2021 [7–9].
 
+Bổ sung phép chuyển phiên bản hậu kiểm dùng Core Stage 1 SIMARGL2021 public `LABEL` với scaler, encoder và threshold nguồn giữ nguyên trên 30.148.258 dòng SIMARGL2022 v1 `ALERT`: FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; toàn bộ 6.425.161 DoS bị bỏ sót, còn Port Scanning recall 99,998%. Archive 2022 đã được dùng trong các phép E1/Core trước đó, nên kết quả này mô tả chuyển miền theo phiên bản sensor, không phải holdout confirmatory và không thay mẫu số E1 [8].
+
 CICIDS2017→CICIDS2018 two-stage transfer trên 63.195.145 rows/10 archive members có Stage 1 FNR 80,24% ± 8,95 điểm phần trăm, FPR 8,01% ± 2,03 điểm; Stage 2 accuracy có điều kiện 29,32% ± 12,57; end-to-end macro-F1 0,2778 ± 0,0797. Target archive đã được dùng trong một transfer nhị phân trước đó; đây là post-hoc exploratory. TRUST Lab, CIC-ToN-IoT và CIC-UNSW transfers cũng cho FNR cao. Những kết quả này là bằng chứng âm tính về chuyển miền, không nên sửa threshold hồi tưởng để biến chúng thành kết quả tốt [13–17].
 
 ### 3.3. E2, E3 và review policy
@@ -145,7 +147,7 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 5. F. Last, G. Douzas, and F. Bacao, “Oversampling for Imbalanced Learning Based on K-means Clustering,” *Information Sciences*, vol. 425, pp. 62–71, 2018.
 6. XAI-IDS, [experiment plan](experiment-plan.md) and [original two-stage protocol](handoff-original/TWO_STAGE_PLAN.md).
 7. XAI-IDS, [SIMARGL2021 grouped-vector E1](simargl-public-grouped-vector.md) and [strict-forward evaluation](simargl-public-e1-strict-forward.md).
-8. XAI-IDS, [SIMARGL part-2 holdout](simargl-public-part2-holdout.md) and [SIMARGL2022 capture-day report](simargl2022-e1-capture-day.md).
+8. XAI-IDS, [SIMARGL part-2 holdout](simargl-public-part2-holdout.md), [SIMARGL2022 capture-day report](simargl2022-e1-capture-day.md) and [cross-version transfer](simargl-cross-version-transfer.md).
 9. XAI-IDS, [data provenance and holdout audit](data-provenance-and-holdout.md).
 10. XAI-IDS, [local runtime and reproducibility](local-runtime.md).
 11. XAI-IDS, [Core NSL-KDD](core-nsl-reproduce.md), [CICIDS-2017](core-cicids-reproduce.md) and [SIMARGL Stage 1](core-simargl-reproduce.md) runbooks.
