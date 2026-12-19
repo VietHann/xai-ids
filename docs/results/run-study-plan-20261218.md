@@ -49,3 +49,18 @@ từng giai đoạn và receipts được báo ở các tài liệu E1–E6 tư�
 chuỗi lại sẽ fit lại nhiều lượt đã có kết quả, nên chưa thực hiện một rerun máy
 móc chỉ để tạo receipt orchestrator. Cần phân biệt “các giai đoạn đã chạy riêng
 và có artifacts” với “toàn chuỗi đã được chạy trong một invocation”.
+
+## Tái kiểm E5 full-census artifacts (20/12/2026)
+
+Đối chiếu trực tiếp mười thư mục `.local/runs/e5-full-{nsl,cicids}-seed42..46/`:
+cả 5 seed NSL-KDD đều có 89/89 shard, 22.544/22.544 dòng; cả 5 seed
+CICIDS-2017 đều có 136/136 shard, 277.776/277.776 dòng. Tổng số routed trong
+shard khớp `full-summary.json` ở cả mười thư mục. Các SHA mã trong mỗi manifest
+đều khớp một blob lịch sử trong Git (`e5_full_nsl.py`/`e3_matched_fpr.py` tại
+`a13e076a`, `e5_explain_alerts.py` tại `4fe73694`, `tabnet_model.py` tại
+`7a98b4a9`). Ba file phụ trợ hiện có SHA khác vì những cập nhật sau đó; do đó
+đây là xác minh tính toàn vẹn theo đúng snapshot mã lịch sử đã ghi trong receipt,
+không phải chạy lại bằng HEAD hiện tại. Các kết quả và shard nguyên bản được giữ
+nguyên; không cộng hay thay mẫu số E1. Việc này xác nhận lại E5 full-census, nhưng
+không thay thế ma trận E2/E3 còn thiếu trong output root của `run_study.py` và
+không chứng minh chuỗi E1–E6 đã chạy tự động một lần.
