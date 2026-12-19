@@ -1,5 +1,13 @@
 # XAI-IDS: checklist nghiệm thu và thứ tự làm tiếp
 
+**Bổ sung CTU-IDSEVAL-6, 19/12/2026:** chấm 5 model CICIDS E1 frozen qua
+6 capture sau score-blind gate. Chỉ 15.238/182.931 dòng CFM ghép được (8,33%);
+trên 762 Normal/12.264 Attack, FPR 0,63% nhưng FNR 85,27% ± 7,83 điểm phần
+trăm. Malware-1 có ROC-AUC 0,008; AUC gộp 0,871 che khác biệt capture. Đây là
+cross-dataset/cross-extractor diagnostic, nhãn publisher chưa adjudicate,
+không thuộc E1 và không chứng minh holdout confirmatory/SOC utility. [Report,
+protocol amendments and receipts](ctu-idseval6-stage1-transfer.md).
+
 **Cập nhật E6 18/12/2026:** số liệu GeNIS packetization đã được sửa sau khi phát hiện Ethernet padding bị đếm như TCP payload. Không dùng claim `+3 byte` hoặc paired Jaccard 0,785 trong ghi chú lịch sử phía dưới. Hiện có 15/100 decision flips, không có byte/window deltas, paired Jaccard 0,769. [Báo cáo corrected và receipts](e6-genis-packetization-corrected.md).
 
 **Bổ sung tiền kiểm E6 IoT-23 v2 18/12/2026:** Capture 48 có 0 Normal; Capture 7 có 3 Normal/19 Attack; Capture 60 có 0 Normal/51 Attack sau bộ lọc TCP/có byte/duration≤120s. Cả ba dừng trước packet extraction và model scoring theo protocol khóa trước. Capture 60 v1 dừng ở header thiếu cột nhãn; v2 dùng file publisher đánh dấu labeled trước khi đọc flow rows. Xem [Capture 48](results/e6-iot23-capture48-preflight-20261218.md), [Capture 7](results/e6-iot23-capture7-preflight-20261218.md) và [Capture 60](results/e6-iot23-capture60-preflight-20261218.md); không tính vào mẫu số E1/E6.

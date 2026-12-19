@@ -1,5 +1,11 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
+**Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
+đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
+trong 6 capture, FPR 0,63%, FNR 85,27% ± 7,83 pp qua năm seed; malware-1 AUC
+0,008. Đây là diagnostic cross-extractor với coverage 8,33%, không thuộc E1.
+Xem [report, protocol và receipts](ctu-idseval6-stage1-transfer.md).
+
 **Bổ sung SIMARGL cross-version transfer, 19/12/2026:** bundle Core Stage 1 SIMARGL2021 `LABEL` và threshold source-validation được giữ nguyên khi chấm SIMARGL2022 `ALERT` đủ 30.148.258 publisher rows. FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; model bỏ sót toàn bộ DoS, nhưng phát hiện gần như toàn bộ Port Scanning, cùng 29,27% false alarms trên Normal. Kết quả hậu kiểm vì target đã được dùng trước trong E1/Core 2022, không thay mẫu số E1 chính. Runner, protocol và aggregate-only hash-bound receipt nằm trong [report](simargl-cross-version-transfer.md) và [JSON](results/simargl-cross-version-transfer-20261219.json).
 
 **Kiểm tra full packet suite trên source `d78e4f1`, 19/12/2026:** **437 passed, 0 skipped, 5 warnings trong 48,33 giây**; receipt có lệnh và runtime. Kết quả này là hồi quy phần mềm, không phải metric nghiên cứu. Xem [receipt mới nhất](results/test-suite-20261219-simargl-cross-version.md), [report transfer](simargl-cross-version-transfer.md), [runbook local](local-runtime.md) và gói bàn giao đầy đủ trong `.local/runs/final-delivery-simargl-cross-version-20261219/`.

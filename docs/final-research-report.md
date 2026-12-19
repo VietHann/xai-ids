@@ -1,5 +1,11 @@
 # Báo cáo kết quả nghiên cứu XAI-IDS
 
+**Kết quả bổ sung CTU-IDSEVAL-6 (19/12/2026):** năm CICIDS E1 LightGBM
+frozen models đạt FPR 0,63% và FNR 85,27% ± 7,83 pp trên 762 Normal/12.264
+Attack rows ghép được. Join chỉ giữ 8,33% dòng CFM; AUC gộp 0,871 che capture
+malware-1 có AUC 0,008. Đây là diagnostic cross-dataset/cross-extractor,
+không thuộc mẫu số E1; xem [report, protocol và receipts](ctu-idseval6-stage1-transfer.md).
+
 **Ngày chốt bằng chứng: 19/12/2026.** Đây là báo cáo tổng hợp từ các lần chạy và artifact đã kiểm trong repository. Báo cáo kết luận trong đúng phạm vi dữ liệu/split được chạy; không xem đây là nghiệm thu chính thức hay bằng chứng triển khai production.
 
 ## Tóm tắt

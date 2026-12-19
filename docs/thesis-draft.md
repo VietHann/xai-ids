@@ -1,5 +1,13 @@
 # Bản thảo đề án tốt nghiệp: Nghiên cứu và ứng dụng XAI để giải thích cảnh báo trong phát hiện xâm nhập mạng
 
+**Cập nhật transfer ngoài miền (19/12/2026):** năm model LightGBM CICIDS-2017
+E1 đóng băng được đánh giá trên CTU-IDSEVAL-6 v1. Trên 762 benign và 12.264
+malicious flow ghép được (8,33% dòng CFM), FPR trung bình 0,63%, FNR 85,27%
+(SD seed 7,83 pp). AUC gộp 0,871 không phản ánh độ không đồng nhất giữa
+capture; malware-1 đạt 0,008. Vì source extractor CICIDS không được pin và join
+coverage thấp, đây là diagnostic cross-extractor, không phải ước lượng
+confirmatory. Chi tiết tại [report và receipts](ctu-idseval6-stage1-transfer.md).
+
 **Tác giả:** Thạch Tuấn Cường · **Chuyên ngành:** Hệ thống thông tin  
 **Trạng thái:** Bản thảo nghiên cứu để rà soát, chưa phải bản nộp chính thức  
 **Ngày chốt bằng chứng thực nghiệm:** 19/12/2026

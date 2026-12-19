@@ -234,6 +234,14 @@ REPORT_FILES = (
     "results/p0-simargl2021-grouped-v1/manifest.json",
     "results/p0-simargl2021-grouped-v1/verification-receipt.json",
 )
+REPORT_FILES += (
+    "ctu-idseval6-stage1-transfer.md",
+    "ctu-idseval6-transfer-protocol.md",
+    "ctu-idseval6-transfer-protocol-amendment.md",
+    "ctu-idseval6-transfer-protocol-amendment-2.md",
+    "results/ctu-idseval6-join-preflight-20261219.json",
+    "results/ctu-idseval6-stage1-transfer-20261219.json",
+)
 GROUPED_SIMARGL_MODELS = ("lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm")
 GROUPED_SIMARGL_RUN_FILES = tuple(
     f"results/e1-simargl2021-grouped-vector/simargl2021/{model}/seed{seed}.{suffix}"
@@ -455,6 +463,10 @@ SOURCE_FILES = (
     "tests/test_verify_simargl_strict_knn.py",
     "scripts/verify_simargl_scenario_holdout.py",
 )
+SOURCE_FILES += (
+    "Framework/ctu_idseval6_transfer.py",
+    "tests/test_ctu_idseval6_transfer.py",
+)
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)
 DEFAULT_AGGREGATE_DIR = Path(".local/runs/published-e6-simargl-grouped-20261218-v8")
@@ -594,6 +606,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "GeNIS PCAP transfer dùng CICFlowMeter 4.0 và strict tuple/window join trên capture chọn sau preflight. Phép 7 feature cũ cho FNR 100% ở SMB/UDP. Follow-up dùng 15 feature với saved CICIDS Core Stage 1 models có E1 metric parity: model khớp bundle và score-array hashes, replay dự đoán chính xác; threshold, best iteration và metrics validation/test nguồn khớp receipt E1. Receipt không lưu model SHA nên không xác nhận được bitwise identity với checkpoint E1 lịch sử. FNR transfer trung bình 0% ở FTP/UDP nhưng benign FPR 18,1–45,1% theo seed; SMB có độ biến thiên cao. Đây là transfer khám phá ngoài E1/E6, không evidence production. Xem report/genis-multicapture-transfer.md và JSON bổ sung.\n\n"
         "CyberFlowIoT-GICAP exploratory Stage 1 transfer: strict CICFlowMeter-to-publisher join mapped 4,660 benign and 1,002 Nmap Recon flows from two selected captures. Five frozen CICIDS models had mean FNR 67.625% (SD 24.399 pp), FPR 0.850% (SD 1.806 pp), and AUC 0.9845 (SD 0.0183). High ranking AUC did not produce stable thresholded recall. NFStream-to-CICFlowMeter extractor shift, capture selection, and label provenance limit inference. This result is outside E1/E6 denominators. See report/e6-cyberflow-external-transfer.md and aggregate receipts.\n\n"
         "CyberFlowIoT second-session follow-up used the score-blind protocol locked before reading target rows/scores. Five frozen CICIDS E1 models scored 7,956 strict-joined flows (4,955 benign, 3,001 Nmap malicious) from one additional benign and one Nmap session. Mean FNR was 52.209% (SD 28.477 pp), FPR 0.783% (SD 1.471 pp), recall 47.791% (SD 28.477 pp), and AUC 0.9941 (SD 0.0095). Per-seed recall varied sharply. This is post-hoc within-dataset evidence with NFStream-to-CICFlowMeter shift, outside E1/E6; it does not establish independent capture replication or operational fitness. See report/cyberflow-cross-capture-protocol-20261219.md and report/e6-cyberflow-cross-capture-followup.md.\n\n"
+        "A separate CTU-IDSEVAL-6 v1 cross-dataset/cross-extractor Stage 1 diagnostic scored the five frozen CICIDS E1 LightGBM models on six captures after a score-blind join gate. Of 182,931 CICFlowMeter 4.0 rows, 15,238 (8.33%) joined to publisher Zeek labels; the binary set contained 762 Normal and 12,264 Attack, with 2,212 Background rows excluded. Mean FPR was 0.63% (SD 0.06 pp), FNR 85.27% (SD 7.83 pp), and pooled AUC 0.871 (SD 0.035); malware-1 capture AUC was 0.008. Low, capture-dependent join coverage, publisher labels, and unknown source extractor provenance make this exploratory negative transfer evidence, not a confirmatory holdout or operational test. It does not alter E1's SIMARGL2021 LABEL denominator. See report/ctu-idseval6-stage1-transfer.md and the protocol/preflight/score receipts.\n\n"
         "Không chứa PCAP thô, checkpoint, model bundle hoặc full per-flow "
         "CICFlowMeter CSV. Một số receipts có per-case score/delta summaries "
         "và hashes. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "

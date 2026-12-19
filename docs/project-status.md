@@ -1,5 +1,12 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
+**Cập nhật 19/12/2026:** đã hoàn tất thêm phép transfer CICIDS E1 frozen sang
+CTU-IDSEVAL-6 v1. Kết quả cho thấy operating point không chuyển miền tốt
+(FNR 85,27%, FPR 0,63% trên phần ghép được; coverage CFM 8,33%). Đây là bằng
+chứng bổ sung, không đổi mẫu số SIMARGL2021 `LABEL` và không khép yêu cầu
+holdout capture/session, XAI faithfulness hoặc production acceptance.
+[Report và receipts](ctu-idseval6-stage1-transfer.md).
+
 **Cập nhật Core CLI và E2, 19/12/2026:** NSL-KDD, CICIDS-2017 và SIMARGL2021 public v1 `LABEL` đều chạy mixed/clear detect-and-explain từ bundle hiện có trong Docker CPU; receipts hash-bound ở [NSL](results/core-nsl-cli-post-audit-20261219.json), [CICIDS](results/core-cicids-cli-post-audit-20261219.json) và [SIMARGL](results/core-simargl-cli-post-audit-20261219.json). Đây là smoke tests, không đổi model/ngưỡng hoặc mẫu số E1. TabNet `stage2.py` và E2 runner hỗ trợ checkpoint/resume theo epoch; checkpoint khóa dữ liệu sau resampling, recipe, mã nguồn và runtime, đồng thời khôi phục optimizer/RNG/early stopping. Mô phỏng ngắt sau hai epoch cho xác suất và metadata khớp chính xác lượt liền mạch. Full packet suite mới nhất trên source `d78e4f1` đạt **437 passed, 0 skipped, 5 warnings trong 48,33 giây** ([receipt](results/test-suite-20261219-simargl-cross-version.md)); regression mới gồm phép SIMARGL cross-version và manifest đóng gói. Đây là kiểm software; regression SIMARGL E6 metadata vẫn giữ nguyên JSON gốc và correction receipt. Core CLI vẫn resume ở ranh giới stage.
 
 **Cập nhật CICIDS capture-day, 19/12/2026:** ma trận supplemental đã hoàn tất **140/140** (7 mô hình × 5 seed × 4 ngày), verifier kiểm source `3a52bc3`, hash tám raw CSV và mọi receipt. Dùng image khóa runtime package-matched, 2 vCPU/7 GiB; không đổi mẫu số E1 và không phải holdout mới. Xem [báo cáo, mean/SD và receipts](cicids-day-e1-multiseed-progress.md). Gói ZIP hiện hành có SIMARGL2021→2022 cross-version hậu kiểm cùng receipt suite 437 passed tại `.local/runs/final-delivery-simargl-cross-version-20261219/`; SHA-256 nằm trong sidecar. Colab tiếp tục giữ assignment G4 DNU-2Mix; phép thử T4 runtime mới cũng bị từ chối, không dùng session đó.
