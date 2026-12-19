@@ -224,7 +224,7 @@ làm holdout xác nhận khái quát hóa: extractor nguồn CICIDS không đư�
 Ba capture port-scan chỉ có 5, 2 và 84 attack rows được ghép; không capture nào
 có benign support để tính AUC riêng. Kết quả transfer vì vậy chỉ áp dụng cho
 phần dòng đã ghép theo protocol. Xem [protocol](ctu-idseval6-transfer-protocol.md),
-[amendment 1](ctu-idseval6-transfer-protocol-amendment-1.md) và
+[amendment 1](ctu-idseval6-transfer-protocol-amendment.md) và
 [amendment 2](ctu-idseval6-transfer-protocol-amendment-2.md),
 [report](ctu-idseval6-stage1-transfer.md),
 [preflight receipt](results/ctu-idseval6-join-preflight-20261219.json) và
