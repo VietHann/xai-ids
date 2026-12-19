@@ -51,6 +51,32 @@ Across the five frozen model seeds, the mean and sample SD were:
 | ROC-AUC | 0.871 | 0.035 |
 | Average precision | 0.990 | 0.002 |
 
+The five model-only scoring passes each took 0.048–0.099 seconds for 15,238
+joined rows (approximately 131,642–271,026 rows/second, mean 211,847). Feature
+scaling and join time are outside this timer, so this measures batch model
+inference only; it is not end-to-end latency or a live IDS throughput claim.
+
+The reproducible [report generator](../scripts/report_ctu_idseval6_transfer.py)
+exports [per-seed metrics and confusion counts](results/ctu-idseval6-seed-metrics-20261219.csv),
+[per-capture/per-seed metrics](results/ctu-idseval6-per-capture-seed-20261219.csv),
+[join coverage and exclusions](results/ctu-idseval6-capture-coverage-20261219.csv),
+and this [FNR-by-capture figure](results/ctu-idseval6-per-capture-fnr-20261219.png).
+The error bars are SD across five model seeds on the same capture rows, not
+independent capture-level uncertainty.
+
+Rebuild the aggregate artifacts from the included receipts with:
+
+```sh
+XAI_IMAGE=xai-ids:packet scripts/local.sh run python scripts/report_ctu_idseval6_transfer.py \
+  --score /workspace/docs/results/ctu-idseval6-stage1-transfer-20261219.json \
+  --preflight /workspace/docs/results/ctu-idseval6-join-preflight-20261219.json \
+  --out-dir /work/ctu-idseval6-report
+```
+
+The report runner verifies the exact preflight bytes against the score receipt,
+as well as the protocol/amendment/runner hashes and target support, before it
+writes these tables and the figure.
+
 Seed-level FNR ranged from 81.29% to 99.26%. The aggregate ROC-AUC conceals
 strong capture differences: malware-1 ROC-AUC was approximately **0.008**
 (mean across seeds), while malware-2 was 0.734; every attack-only port-scan

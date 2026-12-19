@@ -32,6 +32,7 @@
   },
   "mapped_csv": {
     "bytes": 1908360,
+    "path": "/work/ctu-idseval6-stage1-transfer/mapped-joined-amendment2.csv",
     "sha256": "c5d551f43ee40881373c9bfc3a9f216e5e59288f9729de459414783e0d804bdd"
   },
   "matching_policy": {

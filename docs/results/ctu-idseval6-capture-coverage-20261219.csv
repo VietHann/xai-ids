@@ -1,0 +1,7 @@
+capture_id,cfm_input_rows,mapped_rows,mapped_cfm_coverage,normal_support,attack_support,background_excluded,no_tuple_time_match_rows,ambiguous_candidate_rows,label_conflict_rows,reused_match_rows_removed
+ctu-idseval-6-benign-user-traffic-1,3369,1925,0.5713861680023746,745,0,1180,1061,380,0,383
+ctu-idseval-6-malicious-malware-1,10014,3740,0.37347713201517874,11,3700,29,6135,3666,0,139
+ctu-idseval-6-malicious-malware-2,169454,9482,0.05595618870017822,6,8473,1003,149824,16326,0,10148
+ctu-idseval-6-malicious-portscan-1,6,5,0.8333333333333334,0,5,0,1,0,0,0
+ctu-idseval-6-malicious-portscan-2,3,2,0.6666666666666666,0,2,0,1,0,0,0
+ctu-idseval-6-malicious-portscan-3,85,84,0.9882352941176471,0,84,0,1,0,0,0

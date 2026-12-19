@@ -106,6 +106,8 @@ SIMARGL2021 public `LABEL` grouped-vector có test support 380.959 feature/label
 
 Bổ sung phép chuyển phiên bản hậu kiểm dùng Core Stage 1 SIMARGL2021 public `LABEL` với scaler, encoder và threshold nguồn giữ nguyên trên 30.148.258 dòng SIMARGL2022 v1 `ALERT`: FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; toàn bộ 6.425.161 DoS bị bỏ sót, còn Port Scanning recall 99,998%. Archive 2022 đã được dùng trong các phép E1/Core trước đó, nên kết quả này mô tả chuyển miền theo phiên bản sensor, không phải holdout confirmatory và không thay mẫu số E1 [8].
 
+CTU-IDSEVAL-6 v1 bổ sung sáu capture external, nhưng source CICIDS extractor không được pin nên đây là cross-extractor diagnostic. Score-blind join giữ 15.238/182.931 CFM rows (8,33%), gồm 762 Normal, 12.264 Attack và 2.212 Background loại khỏi binary metrics. Năm model seed có FPR 0,63% ± 0,06 pp và FNR 85,27% ± 7,83 pp tại threshold E1 giữ nguyên. AUC gộp 0,871 che khác biệt capture; malware-1 AUC chỉ 0,008, trong khi malware-2 0,734. Ba port-scan capture có lần lượt 5, 2 và 84 joined attack rows, không có benign nên không tính within-capture AUC. Vì coverage thấp/không đồng đều và nhãn publisher chưa adjudicate độc lập, kết quả cho thấy operating point chuyển miền yếu trên phần ghép được nhưng không phải holdout confirmatory [36]. Bảng per-seed, confusion counts và biểu đồ FNR theo capture đi kèm trong receipt package.
+
 CICIDS2017→CICIDS2018 two-stage transfer trên 63.195.145 rows/10 archive members có Stage 1 FNR 80,24% ± 8,95 điểm phần trăm, FPR 8,01% ± 2,03 điểm; Stage 2 accuracy có điều kiện 29,32% ± 12,57; end-to-end macro-F1 0,2778 ± 0,0797. Target archive đã được dùng trong một transfer nhị phân trước đó; đây là post-hoc exploratory. TRUST Lab, CIC-ToN-IoT và CIC-UNSW transfers cũng cho FNR cao. Những kết quả này là bằng chứng âm tính về chuyển miền, không nên sửa threshold hồi tưởng để biến chúng thành kết quả tốt [13–17].
 
 ### 3.3. E2, E3 và review policy
@@ -118,7 +120,7 @@ E3 macro-F1 end-to-end: hai tầng + TabNet 0,6188 NSL/0,5283 CICIDS; hai tầng
 
 Stage 1 TreeSHAP/LIME census giải thích 382.190 alert qua gate trong scope ba nguồn/năm seed; SIMARGL grouped-vector Stage 1 LIME có coverage 196.207/196.207. Stage 2 masks/LIME trên NSL/CICIDS giải thích 185.983 alerts. KernelSHAP TabNet census có 56.960 NSL và 129.023 CICIDS alert; dùng 256 masks/alert tại seed 42, p50 latency khoảng 73,5–79,2 ms và p95 112,2–119,4 ms trên T4. Stage 1 LIME mean latency: 56,06 ms NSL, 27,41 ms CICIDS, 20,17 ms SIMARGL; mean R² lần lượt 0,2590, 0,1188, 0,1854. Coverage cho biết lời giải thích được tạo, không cho biết lời giải thích có đúng hay bao phủ attack bị gate bỏ sót [26–29].
 
-Core CLI chạy detect-and-explain từ bundle trên Docker CPU. Benchmark SIMARGL 249.293 rows đo transform+score p50/p95 0,374/0,419 giây; CLI cap hai TreeSHAP explanations hết 8,03 giây. Đây là benchmark offline cụ thể, không phải throughput/SLA live. XAI đồng thời giảm detect-only throughput khoảng 17% trong benchmark được báo [23–25].
+Core CLI chạy detect-and-explain từ bundle trên Docker CPU. Benchmark SIMARGL 249.293 rows đo transform+score p50/p95 0,374/0,419 giây; CLI cap hai TreeSHAP explanations hết 8,03 giây. Diagnostic CTU bổ sung đo model-only LightGBM inference trên 15.238 joined rows: 0,048–0,099 giây, khoảng 131.642–271.026 rows/s qua năm model seed; phép đo không gồm join, feature scaling hay XAI. Đây là batch throughput offline, không phải end-to-end latency/SLA live [23–25, 36]. XAI đồng thời giảm detect-only throughput khoảng 17% trong benchmark được báo [23–25].
 
 ### 3.5. E6 và chất lượng lời giải thích
 
@@ -136,7 +138,7 @@ Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng 
 
 ### 3.7. Kiểm thử phần mềm
 
-Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, Python 3.12.16, 2 vCPU, 7 GiB: **437 passed, 0 skipped, 5 warnings trong 48,33 giây**. Test bao gồm code contract, CLI/package, hash tài liệu bàn giao, resume/parity, data/provenance guards, report/orchestration và packetization. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt](results/test-suite-20261219-simargl-cross-version.md).
+Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, Python 3.12.16, 2 vCPU, 7 GiB: **443 passed, 0 skipped, 5 warnings trong 113,78 giây**. Test bao gồm code contract, CLI/package, hash tài liệu bàn giao, resume/parity, data/provenance guards, report/orchestration và packetization. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt](results/test-suite-20261219-ctu-idseval6.md).
 
 ## Kết luận và hướng phát triển
 
@@ -159,7 +161,7 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 9. XAI-IDS, [data provenance and holdout audit](data-provenance-and-holdout.md).
 10. XAI-IDS, [local runtime and reproducibility](local-runtime.md).
 11. XAI-IDS, [Core NSL-KDD](core-nsl-reproduce.md), [CICIDS-2017](core-cicids-reproduce.md) and [SIMARGL Stage 1](core-simargl-reproduce.md) runbooks.
-12. XAI-IDS, [full packet suite receipt](results/test-suite-20261219-simargl-cross-version.md) and [handoff package](HANDOFF.md).
+12. XAI-IDS, [full packet suite receipt](results/test-suite-20261219-ctu-idseval6.md) and [handoff package](HANDOFF.md).
 13. XAI-IDS, [CICIDS2018 two-stage transfer](cicids2018-two-stage-transfer.md).
 14. XAI-IDS, [TRUST Lab transfer](trustlab-transfer-full.md).
 15. XAI-IDS, [CIC-ToN-IoT transfer](cic-ton-transfer-full.md).
@@ -183,3 +185,4 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 33. XAI-IDS, [E6 feature-deletion ablation](e6-deletion-ablation.md).
 34. XAI-IDS, [IoT-23 Capture 3 packetization sensitivity](e6-iot23-capture3-packetization.md).
 35. XAI-IDS, [RQ5 feature-reference comparison](rq5-feature-reference.md).
+36. XAI-IDS, [CTU-IDSEVAL-6 cross-dataset Stage 1 transfer diagnostic](ctu-idseval6-stage1-transfer.md) and [hash-bound receipts](results/ctu-idseval6-stage1-transfer-20261219.json).

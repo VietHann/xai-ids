@@ -242,6 +242,10 @@ REPORT_FILES += (
     "ctu-idseval6-transfer-protocol-amendment-2.md",
     "results/ctu-idseval6-join-preflight-20261219.json",
     "results/ctu-idseval6-stage1-transfer-20261219.json",
+    "results/ctu-idseval6-seed-metrics-20261219.csv",
+    "results/ctu-idseval6-per-capture-seed-20261219.csv",
+    "results/ctu-idseval6-capture-coverage-20261219.csv",
+    "results/ctu-idseval6-per-capture-fnr-20261219.png",
 )
 GROUPED_SIMARGL_MODELS = ("lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm")
 GROUPED_SIMARGL_RUN_FILES = tuple(
@@ -467,6 +471,8 @@ SOURCE_FILES = (
 SOURCE_FILES += (
     "Framework/ctu_idseval6_transfer.py",
     "tests/test_ctu_idseval6_transfer.py",
+    "scripts/report_ctu_idseval6_transfer.py",
+    "tests/test_ctu_idseval6_report.py",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)
