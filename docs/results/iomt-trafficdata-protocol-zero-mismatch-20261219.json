@@ -1,0 +1,55 @@
+{
+  "audit": "score-blind-cfm-protocol-zero-source-mismatch",
+  "audit_script_sha256": "3b638094e7fb980f837dc4bf65afdc7aa1e30d3a13ab4bf2a7270b501bbc8402",
+  "cfm_csv_sha256": "0dc05c7d634fa1eac062340625b28aa18469ddac94ec9a8189b5f9d76876c4db",
+  "cfm_protocol_zero_rows": {
+    "bwd_bytes_min_max": [
+      0.0,
+      0.0
+    ],
+    "bwd_packet_count_min_max": [
+      40.0,
+      50.0
+    ],
+    "distinct_destination_ips": 1,
+    "distinct_flow_ids": 1,
+    "distinct_source_ips": 1,
+    "dst_port_zero_rows": 5,
+    "duration_min_max": [
+      87377911.0,
+      109865620.0
+    ],
+    "fwd_bytes_min_max": [
+      0.0,
+      0.0
+    ],
+    "fwd_packet_count_min_max": [
+      40.0,
+      50.0
+    ],
+    "rows": 5,
+    "src_port_zero_rows": 5
+  },
+  "conclusion": "The five CFM Protocol=0 rows do not correspond to Protocol=0 fields in the pinned raw-IP PCAP. Keep the frozen v3 score gate closed; this audit does not authorize scoring or establish flow-level label alignment.",
+  "extraction_audit_sha256": "94b29ba59a90a6f40ca677211f7bf23fabbfbb9576e7a6412db96972da391655",
+  "model_loaded": false,
+  "prepared_pcap_packet_audit": {
+    "ip_protocol_counts": {
+      "1": 600,
+      "17": 892,
+      "6": 3286272
+    },
+    "linktype": 101,
+    "malformed_or_non_ip_records": 0,
+    "packets": 3287764,
+    "protocol_zero_packets": 0,
+    "target_endpoint_pair_protocol_counts": {
+      "1": 600,
+      "17": 120,
+      "6": 3283858
+    }
+  },
+  "prepared_pcap_sha256": "04676268e4eb6ba5ee1be267be0989ddd737ca39d4ccd8604c2dc294519a1cdd",
+  "schema_version": 1,
+  "target_scores_computed": false
+}

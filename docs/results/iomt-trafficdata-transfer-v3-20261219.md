@@ -10,8 +10,11 @@ alert metric was produced.
 
 Nine captures passed the selected IP-protocol and Stage 1 feature checks.
 Net Scan contains five rows with `Protocol=0`; all five have source/destination
-port zero and lack packet-count values. Their presence blocks the full-capture
-gate under the frozen protocol. They were not dropped or scored.
+port zero, 40–50 packets in each direction, and zero total packet bytes. A
+separate score-blind check of the hash-pinned raw-IP PCAP found no packet with
+IP protocol field 0 (3,287,764 packets parsed; no malformed/non-IP records).
+This mismatch corroborates the frozen gate failure; it does not identify which
+source packets CFM grouped into those rows. They were not dropped or scored.
 
 The initial audit also reported one extra flow in the CFM completion count for
 each file. Review of the pinned `Cmd.readPcapFile` behavior showed that CFM's
@@ -25,6 +28,7 @@ remaining failure.
 
 - Frozen exploratory procedure: [v3 protocol](../iomt-trafficdata-transfer-protocol-v3.md)
 - Score-blind receipt: [v3 extraction audit](iomt-trafficdata-cfm-extraction-audit-v3-20261219.json)
+- Protocol-zero source check: [report and aggregate receipt](iomt-trafficdata-protocol-zero-mismatch-20261219.md)
 - Original source inventory: [source manifest](iomt-trafficdata-source-manifest.json)
 - Converter: [`convert_iomt_pcap_ip_to_raw.py`](../../scripts/convert_iomt_pcap_ip_to_raw.py)
 - Direct CFM runner: [`IoMTDirectCfmRunner.java`](../../scripts/IoMTDirectCfmRunner.java)

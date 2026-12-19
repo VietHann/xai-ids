@@ -166,7 +166,7 @@ exhaustion và MIME-based PCAP detection bỏ Apache Killer. Protocol v3 khóa c
 chuẩn hóa Ethernet/SLL2 sang raw-IP và tách JVM theo capture; Colab high-RAM
 hoàn tất 10/10 capture với 1.984.974 CSV rows. Audit đối chiếu đúng cách CFM
 đếm dòng gồm header, rồi chặn vì 5 hàng `Protocol=0` trong Net Scan (port 0,
-packet counts thiếu). Không nạp model và không phát sinh valid score. Xem
+packet count là 40–50 mỗi chiều nhưng tổng packet-byte length bằng 0). Không nạp model và không phát sinh valid score. Xem
 [v3 report](results/iomt-trafficdata-transfer-v3-20261219.md),
 [v3 receipt](results/iomt-trafficdata-cfm-extraction-audit-v3-20261219.json),
 [v3 protocol](iomt-trafficdata-transfer-protocol-v3.md) và
