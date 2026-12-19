@@ -31,14 +31,17 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
             (aggregate / f"plot-{index:02d}{extension}").write_bytes(f"{extension}-{index}".encode())
 
     archive, first_hash, counts = package.build_bundle(
-        repo, aggregate, tmp_path / "bundle", report_source_commit
+        repo, aggregate, tmp_path / "bundle", report_source_commit,
+        delivery_date="2026-12-20",
     )
+    assert archive.name == "xai-ids-research-results-2026-12-20.zip"
     assert counts == package.EXPECTED_COUNTS
     suite_receipt = (repo / "docs/results/test-suite-20261220-current-head.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     expected_suite_commit = suite_receipt.split("Source commit: `", 1)[1].split("`", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
+        assert "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-20" in readme
         assert f"report_research.py tại mã {report_source_commit}" in readme
         assert "passed, 0 skipped," in expected_suite_result
         assert expected_suite_result in readme
@@ -325,9 +328,16 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
             assert hashlib.sha256(bundle.read(name)).hexdigest() == expected
 
     _, second_hash, _ = package.build_bundle(
-        repo, aggregate, tmp_path / "bundle", report_source_commit
+        repo, aggregate, tmp_path / "bundle", report_source_commit,
+        delivery_date="2026-12-20",
     )
     assert first_hash == second_hash
+
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        package.build_bundle(
+            repo, aggregate, tmp_path / "bundle", report_source_commit,
+            delivery_date="20261220",
+        )
 
 
 def test_package_rejects_stale_report_source_commit(tmp_path, monkeypatch):
@@ -347,9 +357,10 @@ def test_package_cli_requires_report_source_commit(monkeypatch):
 def test_package_cli_defaults_to_full_verified_aggregate(tmp_path, monkeypatch):
     captured = {}
 
-    def fake_build_bundle(repo, aggregate_dir, out_dir, report_source_commit):
+    def fake_build_bundle(repo, aggregate_dir, out_dir, report_source_commit, delivery_date):
         captured["aggregate_dir"] = aggregate_dir
         captured["report_source_commit"] = report_source_commit
+        captured["delivery_date"] = delivery_date
         return tmp_path / "bundle.zip", "abc123", package.EXPECTED_COUNTS
 
     monkeypatch.chdir(tmp_path)
@@ -364,3 +375,4 @@ def test_package_cli_defaults_to_full_verified_aggregate(tmp_path, monkeypatch):
 
     assert captured["aggregate_dir"] == package.DEFAULT_AGGREGATE_DIR
     assert captured["report_source_commit"] == "abcdef0"
+    assert captured["delivery_date"] == "2026-12-19"

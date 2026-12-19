@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import hashlib
 from pathlib import Path
 import re
@@ -525,7 +526,14 @@ def verify_report_source_commit(repo: Path, report_source_commit: str) -> None:
 
 
 def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
-                 report_source_commit: str) -> tuple[Path, str, dict[str, int]]:
+                 report_source_commit: str,
+                 delivery_date: str = "2026-12-19") -> tuple[Path, str, dict[str, int]]:
+    try:
+        parsed_delivery_date = date.fromisoformat(delivery_date)
+    except ValueError as exc:
+        raise ValueError("Delivery date must use a valid YYYY-MM-DD date") from exc
+    if parsed_delivery_date.isoformat() != delivery_date:
+        raise ValueError("Delivery date must use YYYY-MM-DD format")
     verify_report_source_commit(repo, report_source_commit)
     docs = repo / "docs"
     aggregate_dir = aggregate_dir.resolve()
@@ -567,7 +575,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         raise ValueError(f"Aggregate inventory mismatch: expected {EXPECTED_COUNTS}, got {counts}")
 
     readme = (
-        "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-19\n\n"
+        f"XAI-IDS | Gói kết quả nghiên cứu | {delivery_date}\n\n"
         "Nội dung: report/ chứa handoff, thesis draft ba chương, audit văn liệu, năm tài liệu bàn giao gốc nguyên byte cùng index SHA-256, báo cáo tổng hợp, checklist nghiệm thu, "
         "báo cáo P0 đa lớp cùng bảng summary/per-seed/per-class/confusion/provenance, "
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
@@ -635,7 +643,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
     ).encode("utf-8")
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    archive_path = out_dir / "xai-ids-research-results-2026-12-19.zip"
+    archive_path = out_dir / f"xai-ids-research-results-{delivery_date}.zip"
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for name, content in members:
             add_member(archive, name, content)
@@ -670,9 +678,14 @@ def main() -> None:
         "--report-source-commit", required=True,
         help="Commit of Framework/report_research.py that generated the aggregate tables and plots.",
     )
+    parser.add_argument(
+        "--delivery-date", default="2026-12-19",
+        help="Date in YYYY-MM-DD format used for the archive filename and README (default: 2026-12-19).",
+    )
     args = parser.parse_args()
     archive, digest, counts = build_bundle(
-        Path.cwd(), args.aggregate_dir, args.out_dir, args.report_source_commit
+        Path.cwd(), args.aggregate_dir, args.out_dir, args.report_source_commit,
+        args.delivery_date,
     )
     print(f"archive={archive.resolve()}")
     print(f"aggregate_counts={counts}")

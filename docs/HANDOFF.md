@@ -11,7 +11,7 @@ nhưng hiện không có session chạy hay lượt train GPU còn thiếu.
 cho phép transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261220-current-head.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-ctu-idseval6-20261219/xai-ids-research-results-2026-12-19.zip` (**802 thành viên**; CRC và hash từng thành viên đã kiểm). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU và IoMT v4, bảng so sánh E6 chuẩn hóa, aggregate transfer và runner/test; không chứa PCAP thô hay row-level traffic/scores.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (**802 thành viên**; CRC và hash từng thành viên đã kiểm). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU và IoMT v4, bảng so sánh E6 chuẩn hóa, aggregate transfer và runner/test; không chứa PCAP thô hay row-level traffic/scores.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
@@ -29,7 +29,7 @@ protocol và audit](results/iomt-trafficdata-stage1-transfer-v4-20261219.md).
 
 **Bổ sung SIMARGL cross-version transfer, 19/12/2026:** bundle Core Stage 1 SIMARGL2021 `LABEL` và threshold source-validation được giữ nguyên khi chấm SIMARGL2022 `ALERT` đủ 30.148.258 publisher rows. FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; model bỏ sót toàn bộ DoS, nhưng phát hiện gần như toàn bộ Port Scanning, cùng 29,27% false alarms trên Normal. Kết quả hậu kiểm vì target đã được dùng trước trong E1/Core 2022, không thay mẫu số E1 chính. Runner, protocol và aggregate-only hash-bound receipt nằm trong [report](simargl-cross-version-transfer.md) và [JSON](results/simargl-cross-version-transfer-20261219.json).
 
-**Suite 437 lượt trên source `d78e4f1` và suite 443 lượt trước CTU** là các mốc lịch sử; receipts nằm tại [437 lượt](results/test-suite-20261219-simargl-cross-version.md) và [443 lượt](results/test-suite-20261219-iomt-protocol-source-audit.md). Suite mới nhất là 445 lượt, dẫn ở đầu tài liệu.
+**Suite 437 lượt trên source `d78e4f1`, 443 lượt trước CTU và 445 lượt trước bản sửa cuối** là các mốc lịch sử; receipts nằm tại [437 lượt](results/test-suite-20261219-simargl-cross-version.md) và [443 lượt](results/test-suite-20261219-iomt-protocol-source-audit.md). Suite hiện hành là 448 lượt, dẫn ở đầu tài liệu.
 
 **CLI NSL-KDD kiểm lại 19/12/2026:** bundle clean-room hiện có chạy được detect-and-explain trong Docker CPU: mixed 4 dòng/2 alert/2 giải thích; clear 2 dòng/0 alert/0 Stage 2. Bundle legacy có hard links bị verifier từ chối trước khi scoring; lượt kiểm dùng bundle độc lập và không sửa bản cũ. Đây là smoke test, không phải metric chất lượng hay SLA. Xem [receipt hash-bound](results/core-nsl-cli-post-audit-20261219.json) và [runbook](core-nsl-reproduce.md).
 

@@ -35,7 +35,7 @@ transfer post-hoc, không thay SIMARGL denominator hay tạo independent holdout
 
 **Mốc trước CTU, 19/12/2026:** SIMARGL-only E6 Stage 1 đã được sửa để lập kế hoạch không cần E2 manifest khi có split và E1 receipts. Suite khi đó đạt **428 passed, 0 skipped, 5 warnings trong 58,47 giây** trên source `9d10c30` ([receipt](results/test-suite-20261219-iomt-protocol-source-audit.md)); report audit E1–E6 sinh **21 CSV, 11 PNG, 1 SVG**. ZIP ở `.local/runs/final-delivery-comprehensive-audit-20261219/` là mốc trước CTU; SHA-256 ở sidecar. Mốc hiện hành là CTU suite và ZIP được dẫn ở đầu audit này.
 
-**Mốc lịch sử sau SIMARGL cross-version transfer, 19/12/2026:** trên commit `d78e4f1`, full packet suite đạt **437 passed, 0 skipped, 5 warnings trong 48,33 giây**. Receipt [ghi lệnh và runtime](results/test-suite-20261219-simargl-cross-version.md). Mốc này được supersede bởi suite 443 lượt rồi suite mới nhất 445 lượt ở đầu audit.
+**Mốc lịch sử sau SIMARGL cross-version transfer, 19/12/2026:** trên commit `d78e4f1`, full packet suite đạt **437 passed, 0 skipped, 5 warnings trong 48,33 giây**. Receipt [ghi lệnh và runtime](results/test-suite-20261219-simargl-cross-version.md). Mốc này được supersede bởi suite 443, 445 và hiện tại 448 lượt; các receipt theo từng source được lưu riêng.
 
 **Bổ sung SIMARGL cross-version transfer, 19/12/2026:** Core Stage 1 bundle SIMARGL2021 public-LABEL được giữ nguyên khi chấm đủ 20 CSV/30.148.258 rows của SIMARGL2022 v1 ALERT. Archive SHA, inventory SHA, 20 member hashes/rows, model, threshold và runner đều được kiểm; kết quả FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840, với DoS recall 0%. Đây là hậu kiểm vì target SIMARGL2022 đã được dùng trong E1/Core trước đó; báo riêng, không đổi mẫu số chính. [Protocol](simargl-cross-version-transfer-protocol.md), [report](simargl-cross-version-transfer.md), [JSON receipt](results/simargl-cross-version-transfer-20261219.json).
 
@@ -69,4 +69,4 @@ GeNIS multi-capture follow-up now has an additional post-score shift audit using
 
 Không tự lấp các điều kiện trên bằng cách gọi lại test đã xem là độc lập, dùng benchmark mô phỏng làm SOC load, hoặc trình bày attribution như quan hệ nhân quả.
 
-Gói bàn giao mới nhất được dựng lại tại `.local/runs/final-delivery-ctu-idseval6-20261219/`; 802 thành viên qua CRC, trong đó 801 mục được kiểm SHA-256 từ manifest. Gói gồm report/protocol/aggregate receipts CTU, IoMT v4, bảng so sánh E6 chuẩn hóa cùng runner/test và cập nhật provenance IoT-PRISM; không có PCAP hay flow rows. Sidecar ghi checksum ZIP.
+Gói bàn giao mới nhất được dựng lại tại `.local/runs/final-delivery-20261220/`; 802 thành viên qua CRC, trong đó 801 mục được kiểm SHA-256 từ manifest. Gói gồm report/protocol/aggregate receipts CTU, IoMT v4, bảng so sánh E6 chuẩn hóa cùng runner/test và cập nhật provenance IoT-PRISM; không có PCAP hay flow rows. Sidecar ghi checksum ZIP.
