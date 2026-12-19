@@ -14,7 +14,7 @@
 
 **Suite software:** mốc 387 passed ngày 18/12 là lịch sử ([receipt](results/test-suite-20261218-simargl2022-core.md)). Lần chạy sau Core CLI audits ngày 19/12 đạt **409 passed, 0 skipped, 5 warnings trong 54,12 giây**; receipt gồm kiểm tra resume TabNet theo epoch, retry E2 và snapshot source cho báo cáo lịch sử ([receipt](results/test-suite-20261219-core-cli-audit.md)). Đây là kiểm tra code và độ ổn định báo cáo, không phải metric nghiên cứu.
 
-**Rerun full suite sau audit bàn giao:** trên source commit `346173c`, Docker image packet đạt **409 passed, 0 skipped, 5 warnings trong 67,64 giây**. Xem [receipt gắn đúng commit](results/test-suite-20261219-final-verification.md); kết quả này xác minh code hiện tại, không thay thế kiểm định khoa học hoặc nghiệm thu vận hành.
+**Rerun full suite sau audit bàn giao:** trên source commit `6bdd75d`, Docker image packet đạt **409 passed, 0 skipped, 5 warnings trong 61,69 giây**. Xem [receipt gắn đúng commit](results/test-suite-20261219-final-verification.md); kết quả này xác minh code hiện tại, không thay thế kiểm định khoa học hoặc nghiệm thu vận hành.
 
 **Cập nhật E2 resume 19/12/2026:** `stage2.py` hỗ trợ checkpoint TabNet theo epoch; E2 `--retry-incomplete` giữ trạng thái optimizer/RNG và tiếp tục đúng seed khi receipt khớp. Mô phỏng gián đoạn hai epoch khớp chính xác xác suất/metadata với lượt liền mạch; full suite đạt **409 passed, 0 skipped, 5 warnings trong 54,12 giây** ([receipt](results/test-suite-20261219-core-cli-audit.md)). Core CLI vẫn resume ở ranh giới stage.
 
