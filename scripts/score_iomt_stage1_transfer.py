@@ -28,14 +28,13 @@ from audit_iomt_cfm_output import pcap_linktypes
 from score_genis_e1_15_transfer import load_source_models
 
 
-PROTOCOL_PATH = Path("docs/iomt-trafficdata-transfer-protocol.md")
+PROTOCOL_PATH = Path("docs/iomt-trafficdata-transfer-protocol-v3.md")
 DEFAULT_SOURCE_MANIFEST = Path("docs/results/iomt-trafficdata-source-manifest.json")
 DEFAULT_INPUT_DIR = Path(".local/data/iomt-trafficdata-v1/captures")
-DEFAULT_OUTPUT_DIR = Path(
-    ".local/data/iomt-trafficdata-v1/cfm-output-colab-20261219/out"
-)
+DEFAULT_PREPARED_INPUT_DIR = Path(".local/data/iomt-trafficdata-v3/raw-ip-captures")
+DEFAULT_OUTPUT_DIR = Path(".local/data/iomt-trafficdata-v3/colab-results/out-v3")
 DEFAULT_LOG = Path(
-    ".local/data/iomt-trafficdata-v1/cfm-output-colab-20261219/cfm-extraction-full.log"
+    ".local/data/iomt-trafficdata-v3/colab-results/cfm-extraction-v3.log"
 )
 DEFAULT_TRANSFORM = Path(".local/runs/cic-seed42/cic-transform.json")
 DEFAULT_TRANSFORM_BUNDLE = Path(".local/runs/cic-seed42/bundle.json")
@@ -43,9 +42,9 @@ DEFAULT_CFM_DIR = Path(
     ".local/runs/iot23-v2-capture21-20261218/cfm/CICFlowMeter-4.0"
 )
 DEFAULT_EXTRACTION_AUDIT = Path(
-    "docs/results/iomt-trafficdata-cfm-extraction-audit-20261219.json"
+    "docs/results/iomt-trafficdata-cfm-extraction-audit-v3-20261219.json"
 )
-DEFAULT_OUT = Path(".local/runs/iomt-trafficdata-v1-stage1-transfer-20261219.json")
+DEFAULT_OUT = Path(".local/runs/iomt-trafficdata-v3-stage1-transfer-20261219.json")
 
 
 def _finite_rows(path: Path, expected_columns: list[str]) -> tuple[np.ndarray, dict, list[str]]:
@@ -116,13 +115,24 @@ def _distribution(values: np.ndarray) -> dict:
 def score_all(*, source_manifest_path: Path, input_dir: Path, output_dir: Path,
               extraction_log_path: Path, transform_path: Path,
               transform_bundle_path: Path, cfm_dir: Path,
-              extraction_audit_path: Path) -> dict:
+              extraction_audit_path: Path,
+              prepared_input_dir: Path | None = None,
+              protocol_path: Path = PROTOCOL_PATH) -> dict:
     source_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
-    protocol_digest = sha256(PROTOCOL_PATH)
+    protocol_digest = sha256(protocol_path)
     extraction_audit = json.loads(extraction_audit_path.read_text(encoding="utf-8"))
     if (extraction_audit.get("status") != "preflight_passed"
             or extraction_audit.get("scoring_permitted") is not True):
         raise ValueError("Score-blind CICFlowMeter extraction audit did not pass")
+    if extraction_audit.get("protocol_sha256") != protocol_digest:
+        raise ValueError("Extraction audit is not bound to the selected transfer protocol")
+    if extraction_audit.get("source_manifest_sha256") != sha256(source_manifest_path):
+        raise ValueError("Extraction audit is not bound to the selected source manifest")
+    audit_schema_version = extraction_audit.get("schema_version")
+    expected_linktype = {1: 1, 2: 101}.get(audit_schema_version)
+    if expected_linktype is None:
+        raise ValueError(f"Unsupported extraction-audit schema version: {audit_schema_version}")
+    prepared_input_dir = prepared_input_dir or input_dir
     transform = json.loads(transform_path.read_text(encoding="utf-8"))
     bundle = json.loads(transform_bundle_path.read_text(encoding="utf-8"))
     if (bundle.get("files", {}).get("cic-transform.json") != sha256(transform_path)
@@ -140,6 +150,9 @@ def score_all(*, source_manifest_path: Path, input_dir: Path, output_dir: Path,
     actual_pcaps = {p.name for p in input_dir.glob("*.pcap")}
     if actual_pcaps != set(expected_by_name):
         raise ValueError("Local IP PCAP inventory differs from the frozen source manifest")
+    actual_prepared = {p.name for p in prepared_input_dir.glob("*.pcap")}
+    if actual_prepared != set(expected_by_name):
+        raise ValueError("Prepared PCAP inventory differs from the frozen source manifest")
     actual_csvs = {p.name for p in output_dir.glob("*_Flow.csv")}
     expected_csvs = {f"{name}_Flow.csv" for name in expected_by_name}
     if actual_csvs != expected_csvs:
@@ -154,19 +167,30 @@ def score_all(*, source_manifest_path: Path, input_dir: Path, output_dir: Path,
         raise ValueError("CICFlowMeter completion log does not show a clean full run")
     preflight = []
     common_header = None
+    audit_captures = {item.get("capture_id"): item
+                      for item in extraction_audit.get("captures", [])}
+    if set(audit_captures) != {name.removesuffix(".pcap") for name in expected_by_name}:
+        raise ValueError("Extraction audit does not cover the exact ten target captures")
     for capture_name in sorted(expected_by_name):
         member = expected_by_name[capture_name]
-        pcap = input_dir / capture_name
+        source_pcap = input_dir / capture_name
+        pcap = prepared_input_dir / capture_name
         csv_path = output_dir / f"{capture_name}_Flow.csv"
         linktypes = pcap_linktypes(pcap)
-        if not linktypes or any(linktype != 1 for linktype in linktypes):
+        if not linktypes or any(linktype != expected_linktype for linktype in linktypes):
             raise ValueError(
-                f"Unsupported PCAP linktype for CICFlowMeter 4.0 feature semantics: "
+                f"Unexpected prepared PCAP linktype for extraction audit v{audit_schema_version}: "
                 f"{capture_name} {linktypes}"
             )
-        if (pcap.stat().st_size != int(member["uncompressed_bytes"])
-                or sha256(pcap) != member["sha256"]):
-            raise ValueError(f"PCAP source size/hash mismatch: {capture_name}")
+        if (source_pcap.stat().st_size != int(member["uncompressed_bytes"])
+                or sha256(source_pcap) != member["sha256"]):
+            raise ValueError(f"Original PCAP source size/hash mismatch: {capture_name}")
+        audited = audit_captures[capture_name.removesuffix(".pcap")]
+        prepared_hash_key = "prepared_pcap_sha256" if audit_schema_version == 2 else "pcap_sha256"
+        output_hash_key = "csv_sha256" if audit_schema_version == 2 else "csv_sha256"
+        if (audited.get(prepared_hash_key) != sha256(pcap)
+                or audited.get(output_hash_key) != sha256(csv_path)):
+            raise ValueError(f"Prepared PCAP or CFM output differs from score-blind audit: {capture_name}")
         raw, row_counts, header = _finite_rows(csv_path, list(alias_columns.values()))
         if common_header is None:
             common_header = header
@@ -233,6 +257,8 @@ def score_all(*, source_manifest_path: Path, input_dir: Path, output_dir: Path,
             "publisher_scenario": capture_name.removesuffix(".pcap"),
             "pcap_sha256": member["sha256"],
             "pcap_bytes": int(member["uncompressed_bytes"]),
+            "prepared_pcap_sha256": sha256(pcap),
+            "prepared_linktypes": linktypes,
             "pcap_crc32": member["verified_zip_crc32"],
             "cfm_csv_sha256": sha256(csv_path),
             "cfm_csv_bytes": csv_path.stat().st_size,
@@ -249,7 +275,8 @@ def score_all(*, source_manifest_path: Path, input_dir: Path, output_dir: Path,
         })
 
     return {
-        "schema_version": 1,
+        "schema_version": audit_schema_version,
+        "protocol_version": extraction_audit.get("protocol_version", "v1"),
         "status": "completed_exploratory_capture_level_external_transfer",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "primary_denominator_changed": False,
@@ -264,6 +291,7 @@ def score_all(*, source_manifest_path: Path, input_dir: Path, output_dir: Path,
             "alert fractions and score distributions are reported."
         ),
         "protocol_sha256": protocol_digest,
+        "extraction_audit_sha256": sha256(extraction_audit_path),
         "source_manifest_sha256": sha256(source_manifest_path),
         "source_archive": {
             "bytes": int(source_manifest["archive_bytes"]),
@@ -284,6 +312,8 @@ def score_all(*, source_manifest_path: Path, input_dir: Path, output_dir: Path,
             "log_sha256": sha256(extraction_log_path),
             "score_blind_extraction_audit_sha256": sha256(extraction_audit_path),
             "all_ten_capture_completion_markers_present": True,
+            "prepared_pcap_linktype": expected_linktype,
+            "conversion_receipt_sha256": extraction_audit.get("conversion_receipt_sha256"),
         },
         "source_models": [
             {key: source[key] for key in (
@@ -322,12 +352,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-manifest", type=Path, default=DEFAULT_SOURCE_MANIFEST)
     parser.add_argument("--input-dir", type=Path, default=DEFAULT_INPUT_DIR)
+    parser.add_argument("--prepared-input-dir", type=Path,
+                        default=DEFAULT_PREPARED_INPUT_DIR)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--extraction-log", type=Path, default=DEFAULT_LOG)
     parser.add_argument("--transform", type=Path, default=DEFAULT_TRANSFORM)
     parser.add_argument("--transform-bundle", type=Path, default=DEFAULT_TRANSFORM_BUNDLE)
     parser.add_argument("--cfm-dir", type=Path, default=DEFAULT_CFM_DIR)
     parser.add_argument("--extraction-audit", type=Path, default=DEFAULT_EXTRACTION_AUDIT)
+    parser.add_argument("--protocol", type=Path, default=PROTOCOL_PATH)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
     result = score_all(
@@ -339,6 +372,8 @@ def main() -> None:
         transform_bundle_path=args.transform_bundle,
         cfm_dir=args.cfm_dir,
         extraction_audit_path=args.extraction_audit,
+        prepared_input_dir=args.prepared_input_dir,
+        protocol_path=args.protocol,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n",

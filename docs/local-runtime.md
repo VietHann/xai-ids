@@ -107,15 +107,17 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python scripts/run_study.py \
 
 ### IoMT-TrafficData extraction gate
 
-After retrieving the ten hashed PCAPs and their CICFlowMeter outputs to the
-paths in the frozen protocol, run `python3 scripts/audit_iomt_cfm_output.py`.
-This scan is score-blind and writes
-`docs/results/iomt-trafficdata-cfm-extraction-audit-20261219.json`. The scorer
-`scripts/score_iomt_stage1_transfer.py` refuses to load source models unless
-that receipt says `preflight_passed`. The current receipt fails because nine
-inputs are Linux SLL2 and the pinned CFM output has zero-valued Stage 1 feature
-vectors; it emits no valid metrics. Raw PCAPs, flow CSVs and execution logs
-remain under `.local/data/` and are not included in delivery packages.
+The latest post-hoc exploratory procedure is
+[`iomt-trafficdata-transfer-protocol-v3.md`](iomt-trafficdata-transfer-protocol-v3.md).
+The run converted ten pinned source captures to raw-IP PCAP and completed CFM
+4.0 extraction on a dedicated Colab high-RAM runtime. The score-blind receipt
+is `docs/results/iomt-trafficdata-cfm-extraction-audit-v3-20261219.json`; it
+fails on five `Protocol=0` rows in Net Scan. Consequently the scorer has not
+loaded the CICIDS source models and no target metrics exist. The audit accounts
+for CFM's completion log count including the CSV header. Reproduce the audit
+with `scripts/local.sh run python scripts/audit_iomt_cfm_output_v3.py` and the
+paths in the v3 protocol. Raw PCAPs, converted captures, flow CSVs, receipts,
+and extraction logs stay under `.local/data/` and are excluded from delivery.
 
 ### Đóng gói kết quả để bàn giao
 

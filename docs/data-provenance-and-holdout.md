@@ -160,16 +160,17 @@ Archive đầy đủ không được tải, nên MD5 archive do Zenodo công b�
 xác minh.
 
 Local CICFlowMeter 4.0 hết heap ở lần chạy cả thư mục; riêng CAM Table Overflow
-đọc khoảng 64,8/168,0 MB trước khi dừng ở heap 5 GB. Rerun score-blind trên
-Colab high-RAM đã hoàn tất 10/10 PCAP, nhưng preflight semantic thất bại: chín
-input có Linux cooked v2 (LINKTYPE 276), còn CFM output của các file này ghi
-`Protocol=0` và toàn bộ 15 đặc trưng E1 bằng 0. CAM Table Overflow là Ethernet
-và có feature values, nhưng còn một protocol-zero row. Một lần scoring sơ khởi
-được cách ly sau khi phát hiện lỗi này; SHA của JSON invalidated chỉ giữ trong
-audit, không đưa score vào kết quả. Scoring runner giờ yêu cầu audit score-blind
-đạt trước khi nạp model. Xem [biên bản và bảng theo capture](results/iomt-trafficdata-preflight-20261219.md),
-[receipt extraction/schema](results/iomt-trafficdata-cfm-extraction-audit-20261219.json)
-và [mã audit/scorer](../scripts/audit_iomt_cfm_output.py).
+đọc khoảng 64,8/168,0 MB trước khi dừng ở heap 5 GB. Các lượt v1/v2 score-blind
+không tạo đủ mười output hợp lệ: v1 xử lý sai SLL2, còn v2 gặp native memory
+exhaustion và MIME-based PCAP detection bỏ Apache Killer. Protocol v3 khóa cách
+chuẩn hóa Ethernet/SLL2 sang raw-IP và tách JVM theo capture; Colab high-RAM
+hoàn tất 10/10 capture với 1.984.974 CSV rows. Audit đối chiếu đúng cách CFM
+đếm dòng gồm header, rồi chặn vì 5 hàng `Protocol=0` trong Net Scan (port 0,
+packet counts thiếu). Không nạp model và không phát sinh valid score. Xem
+[v3 report](results/iomt-trafficdata-transfer-v3-20261219.md),
+[v3 receipt](results/iomt-trafficdata-cfm-extraction-audit-v3-20261219.json),
+[v3 protocol](iomt-trafficdata-transfer-protocol-v3.md) và
+[mã audit/scorer](../scripts/audit_iomt_cfm_output_v3.py).
 
 Bảng flow của publisher không có timestamp/capture ID để tạo row-level join.
 Ngay cả khi feature extraction đạt, protocol chỉ cho phép alert fractions và

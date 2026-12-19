@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import score_iomt_stage1_transfer as transfer
 import audit_iomt_cfm_output as audit
+import audit_iomt_cfm_output_v3 as audit_v3
 
 
 FEATURE_COLUMNS = list(transfer.E1_15_CFM_COLUMNS.get(name, name)
@@ -79,6 +80,9 @@ def test_pcap_linktype_reader_handles_classic_pcap_and_pcapng(tmp_path):
     classic = tmp_path / "ethernet.pcap"
     classic.write_bytes(struct.pack("<IHHIIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 1))
     assert audit.pcap_linktypes(classic) == [1]
+    raw = tmp_path / "raw-ip.pcap"
+    raw.write_bytes(struct.pack("<IHHIIII", 0xA1B23C4D, 2, 4, 0, 0, 65535, 101))
+    assert audit.pcap_linktypes(raw) == [101]
 
     pcapng = tmp_path / "linux-cooked-v2.pcapng"
     section_header = struct.pack("<IIIHHqI", 0x0A0D0D0A, 28, 0x1A2B3C4D,
@@ -93,6 +97,11 @@ def test_pcap_linktype_reader_rejects_unknown_container(tmp_path):
     path.write_bytes(b"not-a-pcap".ljust(24, b"\0"))
     with pytest.raises(ValueError, match="Unsupported PCAP"):
         audit.pcap_linktypes(path)
+
+
+def test_v3_cfm_log_count_includes_csv_header():
+    assert audit_v3._cfm_log_count_matches_csv(187, 188)
+    assert not audit_v3._cfm_log_count_matches_csv(187, 187)
 
 
 def test_failed_score_blind_audit_blocks_before_loading_models(tmp_path, monkeypatch):
@@ -118,4 +127,35 @@ def test_failed_score_blind_audit_blocks_before_loading_models(tmp_path, monkeyp
             transform_bundle_path=tmp_path / "unused-bundle.json",
             cfm_dir=tmp_path,
             extraction_audit_path=extraction_audit,
+        )
+
+
+def test_score_rejects_audit_bound_to_a_different_protocol_before_loading_models(tmp_path, monkeypatch):
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"dataset": "IoMT", "members": []}), encoding="utf-8")
+    protocol = tmp_path / "protocol.md"
+    protocol.write_text("selected v3 protocol", encoding="utf-8")
+    extraction_audit = tmp_path / "audit.json"
+    extraction_audit.write_text(json.dumps({
+        "schema_version": 2,
+        "status": "preflight_passed",
+        "scoring_permitted": True,
+        "protocol_sha256": "wrong-protocol-digest",
+    }), encoding="utf-8")
+
+    def unexpected_model_load():
+        raise AssertionError("source models must not load before audit/protocol binding checks")
+
+    monkeypatch.setattr(transfer, "load_source_models", unexpected_model_load)
+    with pytest.raises(ValueError, match="not bound to the selected transfer protocol"):
+        transfer.score_all(
+            source_manifest_path=manifest,
+            input_dir=tmp_path,
+            output_dir=tmp_path,
+            extraction_log_path=tmp_path / "unused.log",
+            transform_path=tmp_path / "unused-transform.json",
+            transform_bundle_path=tmp_path / "unused-bundle.json",
+            cfm_dir=tmp_path,
+            extraction_audit_path=extraction_audit,
+            protocol_path=protocol,
         )

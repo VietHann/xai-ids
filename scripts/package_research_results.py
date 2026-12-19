@@ -104,8 +104,12 @@ REPORT_FILES = (
     "data-provenance-and-holdout.md",
     "results/ciciomt-kaggle-schema-preflight-20261219.md",
     "iomt-trafficdata-transfer-protocol.md",
+    "iomt-trafficdata-transfer-protocol-v2.md",
+    "iomt-trafficdata-transfer-protocol-v3.md",
     "results/iomt-trafficdata-preflight-20261219.md",
     "results/iomt-trafficdata-cfm-extraction-audit-20261219.json",
+    "results/iomt-trafficdata-transfer-v3-20261219.md",
+    "results/iomt-trafficdata-cfm-extraction-audit-v3-20261219.json",
     "results/iomt-trafficdata-source-manifest.json",
     "local-runtime.md",
     "results/test-suite-20261216-cross-source-report.md",
@@ -330,8 +334,12 @@ SOURCE_FILES = (
     "tests/test_core_async_xai.py",
     "Framework/genis_cfm_join.py",
     "scripts/audit_iomt_cfm_output.py",
+    "scripts/audit_iomt_cfm_output_v3.py",
+    "scripts/convert_iomt_pcap_ip_to_raw.py",
+    "scripts/IoMTDirectCfmRunner.java",
     "scripts/score_iomt_stage1_transfer.py",
     "tests/test_iomt_stage1_transfer.py",
+    "tests/test_iomt_pcap_raw_conversion.py",
     "Framework/iot23_e1_checkpoint_transfer.py",
     "CICIDS-2017/cicids_preprocessing.py",
     "scripts/audit_iot23_cfm_join.py",
@@ -524,6 +532,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "Đã thêm controlled PCAP pipeline check riêng: 260 flow rows tạo sẵn, 60 biến thể nhãn-giữ-nguyên, 5 seed; classifier score không đổi. Runner không tính XAI trên flow tổng hợp; test chỉ kiểm pipeline, không phải faithfulness evidence. E6 feature deletion mới chạy đủ 5 seed trên real test anchors ở ba nguồn Stage 1 và hai nguồn Stage 2; top-5 có score sensitivity cao hơn random replacement controls. Vì feature replacement có thể tạo hybrid flow, đây không chứng minh operational faithfulness hoặc quan hệ nhân quả. "
         "IoT-23 Capture 8 transfer exploratory trên 2.498 hàng (FNR 100%, FPR 56,15%) được đưa vào report cùng join receipts, nhưng không thuộc E1 và không đóng E6. Chưa coi partial join CICIDS gốc hoặc interval join IoT-23 là flow mapping ground truth. Xem E6 PCAP pilot, IoT-23 audit, controlled-testbench report và JSON aggregate trong report/. "
         "A score-blind IoT-23 Capture 3 packetization sensitivity is also included: 38 label-window-matched pairs remained from the frozen 20-per-class sample, with 24/190 model/flow decisions changing across five CICIDS seeds. Paired TreeSHAP top-5 Jaccard was 0.797 ± 0.027 SD across seeds; all decision flips had a probability within 0.000629 of the locked threshold. This is exploratory external sensitivity, not a prevalence estimate, independently adjudicated holdout, or primary-denominator result. See report/e6-iot23-capture3-packetization.md and the aggregate TreeSHAP receipt. "
+        "Supplementary IoMT-TrafficData v3 extraction completed on all ten pinned captures (1,984,974 CSV rows) using raw-IP normalization and one CICFlowMeter JVM per capture. Its score-blind gate failed on five Protocol=0 Net Scan rows with no packet counts; no source model was loaded and no target metric is reported. It remains post-hoc exploratory and does not change the SIMARGL2021 LABEL denominator. See the included v3 protocol, audit receipt and report. "
         "IoT-23 v2 packetization support preflights failed before packet extraction or model scoring: Capture 48 had 0 Normal, Capture 7 had 3 Normal/19 Attack, and Capture 60 had 0 Normal/51 Attack under the frozen payload-bearing TCP rule. Capture 60 v1 stopped on an unlabeled conn.log header; protocol v2 used the publisher-labeled file before parsing flow rows. These are outside E1/E6 denominators; no rule was relaxed and classes were not mixed across captures. See the included score-blind protocols and aggregate receipts. "
         "Đọc acceptance-checklist.md và data-provenance-and-holdout.md trước khi "
         "trích dẫn. CICIDS2017 improved→TRUST Lab đã chấm đủ 4.501.678 dòng "

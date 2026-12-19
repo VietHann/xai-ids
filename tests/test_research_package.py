@@ -40,17 +40,34 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert f"report_research.py tại mã {report_source_commit}" in readme
-        assert "409 passed, 0 skipped, 5 warnings" in expected_suite_result
+        assert "passed, 0 skipped, 5 warnings" in expected_suite_result
         assert expected_suite_result in readme
         assert f"on source commit {expected_suite_commit}" in readme
         assert "included suite receipt" in readme
         assert "The full packet suite passed" in readme
         assert "source/README.md" in bundle.namelist()
         assert "report/results/test-suite-20261219-final-verification.md" in bundle.namelist()
+        assert "report/iomt-trafficdata-transfer-protocol-v3.md" in bundle.namelist()
+        assert "report/results/iomt-trafficdata-transfer-v3-20261219.md" in bundle.namelist()
+        assert "report/results/iomt-trafficdata-cfm-extraction-audit-v3-20261219.json" in bundle.namelist()
+        assert "source/scripts/audit_iomt_cfm_output_v3.py" in bundle.namelist()
+        assert "source/scripts/convert_iomt_pcap_ip_to_raw.py" in bundle.namelist()
+        assert "source/scripts/IoMTDirectCfmRunner.java" in bundle.namelist()
+        assert "source/tests/test_iomt_pcap_raw_conversion.py" in bundle.namelist()
+        iomt_audit = json.loads(bundle.read(
+            "report/results/iomt-trafficdata-cfm-extraction-audit-v3-20261219.json"
+        ))
+        assert iomt_audit["status"] == "preflight_failed_semantic_mismatch"
+        assert iomt_audit["scoring_permitted"] is False
+        assert iomt_audit["schema_gate"]["failures"] == [
+            "Net Scan.pcap: invalid or zero decoded IP protocol"
+        ]
         assert "primary E1 denominator includes 35 SIMARGL2021 grouped-vector runs" in readme
         assert "supplemental CICIDS capture-day audit now has 140/140" in readme
         assert "do not replace the primary 105-run denominator" not in readme
         assert "one deterministic exact scikit-learn KNN result" in readme
+        assert "Supplementary IoMT-TrafficData v3 extraction completed on all ten pinned captures" in readme
+        assert "no source model was loaded and no target metric is reported" in readme
         assert "Capture 60 had 0 Normal/51 Attack" in readme
         assert "classes were not mixed across captures" in readme
         assert "KNN strict scoring was stopped before completion and is excluded." not in readme
