@@ -6,10 +6,10 @@ không tải dữ liệu hoặc score model. Chi tiết schema/hash và căn c�
 [provenance/holdout](data-provenance-and-holdout.md). Colab CLI đã xác thực,
 nhưng hiện không có session chạy hay lượt train GPU còn thiếu.
 
-**Suite phần mềm mới nhất (19/12/2026):** full packet suite đạt **448 passed,
-0 skipped, 19 warnings trong 61,43 giây**, trên source `133aeaa`, gồm regression
+**Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **448 passed,
+0 skipped, 19 warnings trong 56,23 giây**, trên source `320dc6b`, gồm regression
 cho phép transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
-[receipt](results/test-suite-20261219-ctu-idseval6.md).
+[receipt](results/test-suite-20261220-current-head.md).
 
 **Gói bàn giao mới nhất:** `.local/runs/final-delivery-ctu-idseval6-20261219/xai-ids-research-results-2026-12-19.zip` (**802 thành viên**; CRC và hash từng thành viên đã kiểm). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU và IoMT v4, bảng so sánh E6 chuẩn hóa, aggregate transfer và runner/test; không chứa PCAP thô hay row-level traffic/scores.
 
