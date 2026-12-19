@@ -1,6 +1,6 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
-**Kiểm tra sau cập nhật runner 19/12/2026:** full packet suite đạt **423 passed, 0 skipped, 5 warnings trong 51,61 giây**; gói research mới ghi đúng receipt mới nhất. E6 Stage 1 có thể lập/chạy riêng trên split SIMARGL khi đã có E1 receipts, không còn phụ thuộc manifest E2. Xem [receipt](results/test-suite-20261219-simargl-plan-fix.md), [runbook local](local-runtime.md) và ZIP cuối trong `.local/runs/final-delivery-comprehensive-audit-20261219/`.
+**Kiểm tra sau cập nhật runner và E6 metadata 19/12/2026:** full packet suite đạt **425 passed, 0 skipped, 5 warnings trong 49,51 giây**; report audit tổng hợp đã dùng E6 SIMARGL metadata-corrected copy và ZIP kèm bản gốc, bản sửa, receipt hiệu chỉnh. E6 Stage 1 có thể lập/chạy riêng trên split SIMARGL khi đã có E1 receipts, không còn phụ thuộc manifest E2. Xem [receipt suite](results/test-suite-20261219-e6-metadata-correction.md), [report](e6-simargl-grouped-vector-stage1.md), [runbook local](local-runtime.md) và ZIP mới nhất trong `.local/runs/final-delivery-comprehensive-audit-20261219/`.
 
 **CLI NSL-KDD kiểm lại 19/12/2026:** bundle clean-room hiện có chạy được detect-and-explain trong Docker CPU: mixed 4 dòng/2 alert/2 giải thích; clear 2 dòng/0 alert/0 Stage 2. Bundle legacy có hard links bị verifier từ chối trước khi scoring; lượt kiểm dùng bundle độc lập và không sửa bản cũ. Đây là smoke test, không phải metric chất lượng hay SLA. Xem [receipt hash-bound](results/core-nsl-cli-post-audit-20261219.json) và [runbook](core-nsl-reproduce.md).
 
