@@ -14,7 +14,7 @@ thể train và nhận báo cáo cảnh báo từ CSV đặc trưng. Nó không 
 hình đạt mục tiêu báo giả trên dữ liệu mới, giải thích đúng nguyên nhân, hoặc
 xử lý được lưu lượng live.
 
-**Kiểm tra phần mềm mới nhất:** full suite trên source `5a4fe18` đạt 409 passed, 0 skipped, 5 warnings trong 57,84 giây ([receipt](results/test-suite-20261219-final-verification.md)). Đây là xác minh hồi quy code; các điều kiện nghiệm thu khoa học và vận hành phía dưới vẫn được đánh giá riêng.
+**Kiểm tra phần mềm mới nhất:** full suite trên source `6bdd75d` đạt 409 passed, 0 skipped, 5 warnings trong 61,69 giây ([receipt](results/test-suite-20261219-final-verification.md)). Đây là xác minh hồi quy code; các điều kiện nghiệm thu khoa học và vận hành phía dưới vẫn được đánh giá riêng.
 
 Đối chiếu đề cương, tài liệu bàn giao và kế hoạch hai tầng với bằng chứng
 trong repo. “Đã kiểm” chỉ áp dụng cho phạm vi ghi trên hàng; “Một phần”
