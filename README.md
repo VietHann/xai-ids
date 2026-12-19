@@ -36,6 +36,22 @@ retains conflicting-label vectors and assigns identical vectors to one split;
 its separate 35-run Colab matrix is complete and does not change the primary
 acceptance denominator.
 
+**Latest external transfer (19/12/2026):** five frozen CICIDS-2017 E1
+LightGBM models were scored on six CTU-IDSEVAL-6 v1 captures after a
+score-blind join gate. The joined subset retained 15,238/182,931 CICFlowMeter
+rows (8.33%); FPR was 0.63% and FNR 85.27% ± 7.83 percentage points across
+model seeds. Malware-1 AUC was 0.008, while pooled AUC was 0.871. This is a
+cross-dataset/cross-extractor diagnostic with publisher labels and uneven join
+coverage; it does not alter the SIMARGL2021 `LABEL` denominator or establish
+confirmatory capture generalization. See the [report, per-capture tables,
+figure and receipts](docs/ctu-idseval6-stage1-transfer.md).
+
+**Current software verification:** 445 tests passed, none skipped, 19 upstream
+or deprecation warnings on the local Docker packet image
+([receipt](docs/results/test-suite-20261219-ctu-idseval6.md)). The latest
+aggregate handoff is in `.local/runs/final-delivery-ctu-idseval6-20261219/`;
+it contains no raw PCAP or per-flow rows.
+
 The exploratory [GeNIS PCAP transfers](docs/genis-cicids-transfer.md) score frozen CICIDS-2017 Stage 1 models across multiple independently extracted attack scenarios. The [post-score shift diagnostic](docs/genis-shift-diagnostic.md) compares the mapped attack/benign flows with CICIDS training rows and reports sampled TreeSHAP summaries; both remain outside E1/E6 and make no causal claim.
 
 ---
