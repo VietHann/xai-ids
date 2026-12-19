@@ -8,6 +8,8 @@
 
 **Cập nhật: 19/12/2026, sau kiểm Core CLI ba nguồn, full suite và gói kết quả.** Đây là traceability audit theo prompt tiếp nhận gốc, không phải tuyên bố nghiệm thu toàn đề án. “Đã kiểm” chỉ áp dụng cho phạm vi và artifact được dẫn.
 
+**Bổ sung external IoMT-TrafficData:** high-RAM Colab extraction hoàn tất đủ 10/10 PCAP (CFM 4.0 exit 0), nhưng score-blind schema audit chặn trước khi có valid score: 9 capture dùng LINKTYPE 276/SLL2 và CFM cho Protocol 0 cùng feature vector E1 toàn zero; capture Ethernet còn 1 flow Protocol 0. Một lượt scoring sơ khởi được cách ly theo SHA và loại khỏi mọi kết luận. Xem [biên bản](results/iomt-trafficdata-preflight-20261219.md), [receipt](results/iomt-trafficdata-cfm-extraction-audit-20261219.json) và regression cho preflight/scorer. Điều này không đổi mẫu số E1 chính.
+
 | # | Yêu cầu | Trạng thái hiện tại | Bằng chứng và phần còn mở |
 |---|---|---|---|
 | 1 | Giữ repo `xai-ids` làm source chính; không trộn nguyên repo bàn giao | Đã làm | Lịch sử bàn giao được giữ để truy vết; source/code hiện tại ở repo chính. Tài liệu gốc lưu tại [handoff-original](handoff-original-index.md). |

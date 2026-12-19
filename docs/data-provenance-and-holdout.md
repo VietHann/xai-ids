@@ -159,15 +159,23 @@ Chỉ mười IP PCAP được lấy theo HTTP range; CRC-32 từng ZIP member v
 Archive đầy đủ không được tải, nên MD5 archive do Zenodo công bố chưa được tái
 xác minh.
 
-Preflight ngày 19/12/2026 dừng trước scoring: CICFlowMeter 4.0 hết heap ở lần
-chạy cả thư mục. Chạy riêng CAM Table Overflow với heap 5 GB chưa hoàn tất sau
-hơn 12 phút, đã đọc khoảng 64,8/168,0 MB và dùng xấp xỉ 4,85 GiB; partial CSV
-bị loại. Chưa extract các capture khác và chưa đọc nhãn dòng hay score. Bảng
-flow của publisher không có timestamp/capture ID trong header, nên chưa có
-row-level join; protocol chỉ cho phép báo alert fraction theo capture nếu
-extraction hoàn tất, không báo FPR/FNR theo flow nếu thiếu join. Xem
-[biên bản preflight](results/iomt-trafficdata-preflight-20261219.md). Đây chưa
-phải transfer result hay holdout evidence.
+Local CICFlowMeter 4.0 hết heap ở lần chạy cả thư mục; riêng CAM Table Overflow
+đọc khoảng 64,8/168,0 MB trước khi dừng ở heap 5 GB. Rerun score-blind trên
+Colab high-RAM đã hoàn tất 10/10 PCAP, nhưng preflight semantic thất bại: chín
+input có Linux cooked v2 (LINKTYPE 276), còn CFM output của các file này ghi
+`Protocol=0` và toàn bộ 15 đặc trưng E1 bằng 0. CAM Table Overflow là Ethernet
+và có feature values, nhưng còn một protocol-zero row. Một lần scoring sơ khởi
+được cách ly sau khi phát hiện lỗi này; SHA của JSON invalidated chỉ giữ trong
+audit, không đưa score vào kết quả. Scoring runner giờ yêu cầu audit score-blind
+đạt trước khi nạp model. Xem [biên bản và bảng theo capture](results/iomt-trafficdata-preflight-20261219.md),
+[receipt extraction/schema](results/iomt-trafficdata-cfm-extraction-audit-20261219.json)
+và [mã audit/scorer](../scripts/audit_iomt_cfm_output.py).
+
+Bảng flow của publisher không có timestamp/capture ID để tạo row-level join.
+Ngay cả khi feature extraction đạt, protocol chỉ cho phép alert fractions và
+score distributions theo capture; hiện không có valid score hay FPR/FNR. Phép
+bổ sung này không làm thay đổi mẫu số SIMARGL2021 `LABEL` và không phải
+independent holdout evidence.
 
 ## Nguồn dẫn xuất mới được thẩm định: IoT-PRISM release 1.3
 

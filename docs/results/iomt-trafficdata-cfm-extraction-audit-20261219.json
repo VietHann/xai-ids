@@ -1,0 +1,644 @@
+{
+  "captures": [
+    {
+      "capture_id": "ARP Spoofing 01",
+      "cfm_flow_count_log": 9506,
+      "csv_bytes": 4321694,
+      "csv_sha256": "6d12963c2511b8980c10d18dd675a3c504033a1fb043ae4a669e8fe3d7cb5dac",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Linux cooked capture v2 (SLL2)"
+      ],
+      "linktypes": [
+        276
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 0,
+        "Avg Bwd Segment Size": 0,
+        "Bwd Packet Length Max": 0,
+        "Bwd Packet Length Mean": 0,
+        "Destination Port": 0,
+        "Init_Win_bytes_backward": 0,
+        "Init_Win_bytes_forward": 0,
+        "Max Packet Length": 0,
+        "Packet Length Mean": 0,
+        "Packet Length Std": 0,
+        "Packet Length Variance": 0,
+        "Subflow Bwd Bytes": 0,
+        "Subflow Fwd Bytes": 0,
+        "Total Length of Bwd Packets": 0,
+        "Total Length of Fwd Packets": 0
+      },
+      "packet_stats": {
+        "discarded": 0,
+        "total": 378273,
+        "valid": 378273
+      },
+      "pcap_bytes": 31553627,
+      "pcap_sha256": "ab0a65d3ca987f73c281925adbbdd3a0329a31d8852752f995084cac1faccfa9",
+      "protocol_counts": {
+        "0": 9505
+      },
+      "publisher_crc32": "d11397ef",
+      "publisher_scenario": "ARP Spoofing 01",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 9505,
+        "rows": 9505,
+        "supported_ip_protocol_rows": 0
+      }
+    },
+    {
+      "capture_id": "ARP Spoofing 02",
+      "cfm_flow_count_log": 10155,
+      "csv_bytes": 4587839,
+      "csv_sha256": "4f76479494c79c3b9a2021fb1cbe1e5764e528e3f890638dde6bebdb17c3120b",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Linux cooked capture v2 (SLL2)"
+      ],
+      "linktypes": [
+        276
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 0,
+        "Avg Bwd Segment Size": 0,
+        "Bwd Packet Length Max": 0,
+        "Bwd Packet Length Mean": 0,
+        "Destination Port": 0,
+        "Init_Win_bytes_backward": 0,
+        "Init_Win_bytes_forward": 0,
+        "Max Packet Length": 0,
+        "Packet Length Mean": 0,
+        "Packet Length Std": 0,
+        "Packet Length Variance": 0,
+        "Subflow Bwd Bytes": 0,
+        "Subflow Fwd Bytes": 0,
+        "Total Length of Bwd Packets": 0,
+        "Total Length of Fwd Packets": 0
+      },
+      "packet_stats": {
+        "discarded": 0,
+        "total": 377914,
+        "valid": 377914
+      },
+      "pcap_bytes": 31543235,
+      "pcap_sha256": "accf4e6a1f273ee8e2a462bc794d4080b9a8d38f41779ddcc283f7521f66a2d5",
+      "protocol_counts": {
+        "0": 10154
+      },
+      "publisher_crc32": "db0220bf",
+      "publisher_scenario": "ARP Spoofing 02",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 10154,
+        "rows": 10154,
+        "supported_ip_protocol_rows": 0
+      }
+    },
+    {
+      "capture_id": "Apache Killer",
+      "cfm_flow_count_log": 11322,
+      "csv_bytes": 5324184,
+      "csv_sha256": "668c950714bb46eefe36ac3d7f20bb4bca949570d70d03c63bbf84b0384ae427",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Linux cooked capture v2 (SLL2)"
+      ],
+      "linktypes": [
+        276
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 0,
+        "Avg Bwd Segment Size": 0,
+        "Bwd Packet Length Max": 0,
+        "Bwd Packet Length Mean": 0,
+        "Destination Port": 0,
+        "Init_Win_bytes_backward": 0,
+        "Init_Win_bytes_forward": 0,
+        "Max Packet Length": 0,
+        "Packet Length Mean": 0,
+        "Packet Length Std": 0,
+        "Packet Length Variance": 0,
+        "Subflow Bwd Bytes": 0,
+        "Subflow Fwd Bytes": 0,
+        "Total Length of Bwd Packets": 0,
+        "Total Length of Fwd Packets": 0
+      },
+      "packet_stats": {
+        "discarded": 0,
+        "total": 1077195,
+        "valid": 1077195
+      },
+      "pcap_bytes": 1239894195,
+      "pcap_sha256": "0878a8ec19ba457e2c398295ed825c9851891316e4398a12577d4d71f9f41d32",
+      "protocol_counts": {
+        "0": 11321
+      },
+      "publisher_crc32": "985c6350",
+      "publisher_scenario": "Apache Killer",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 11321,
+        "rows": 11321,
+        "supported_ip_protocol_rows": 0
+      }
+    },
+    {
+      "capture_id": "CAM Table Overflow",
+      "cfm_flow_count_log": 103,
+      "csv_bytes": 54795,
+      "csv_sha256": "3fbb9423ec252bde13419ad3f7811b678677f602ebe42b019bd884cec31b66cd",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Ethernet"
+      ],
+      "linktypes": [
+        1
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 85,
+        "Avg Bwd Segment Size": 52,
+        "Bwd Packet Length Max": 52,
+        "Bwd Packet Length Mean": 52,
+        "Destination Port": 101,
+        "Init_Win_bytes_backward": 21,
+        "Init_Win_bytes_forward": 47,
+        "Max Packet Length": 85,
+        "Packet Length Mean": 85,
+        "Packet Length Std": 65,
+        "Packet Length Variance": 65,
+        "Subflow Bwd Bytes": 22,
+        "Subflow Fwd Bytes": 41,
+        "Total Length of Bwd Packets": 52,
+        "Total Length of Fwd Packets": 85
+      },
+      "packet_stats": {
+        "discarded": 24,
+        "total": 2398317,
+        "valid": 2398293
+      },
+      "pcap_bytes": 168028085,
+      "pcap_sha256": "8315294d119e50b827287f0e5ecf27601245c527c4290b5d0a7bd4f86ee237ac",
+      "protocol_counts": {
+        "0": 1,
+        "17": 54,
+        "6": 47
+      },
+      "publisher_crc32": "2df184ff",
+      "publisher_scenario": "CAM Table Overflow",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 1,
+        "rows": 102,
+        "supported_ip_protocol_rows": 101
+      }
+    },
+    {
+      "capture_id": "IP-Based Normal Capture",
+      "cfm_flow_count_log": 137207,
+      "csv_bytes": 64900344,
+      "csv_sha256": "b82ece9efc3f7f0081b84a49c4aca48db2a629fc42a8a1bbad84bff3b4f91b4a",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Linux cooked capture v2 (SLL2)"
+      ],
+      "linktypes": [
+        276
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 0,
+        "Avg Bwd Segment Size": 0,
+        "Bwd Packet Length Max": 0,
+        "Bwd Packet Length Mean": 0,
+        "Destination Port": 0,
+        "Init_Win_bytes_backward": 0,
+        "Init_Win_bytes_forward": 0,
+        "Max Packet Length": 0,
+        "Packet Length Mean": 0,
+        "Packet Length Std": 0,
+        "Packet Length Variance": 0,
+        "Subflow Bwd Bytes": 0,
+        "Subflow Fwd Bytes": 0,
+        "Total Length of Bwd Packets": 0,
+        "Total Length of Fwd Packets": 0
+      },
+      "packet_stats": {
+        "discarded": 23,
+        "total": 3032261,
+        "valid": 3032238
+      },
+      "pcap_bytes": 360681216,
+      "pcap_sha256": "bdcf33d5ee69780695427c35672804a1ce08d6d33bf23b91a31cad1bcead80ec",
+      "protocol_counts": {
+        "0": 137206
+      },
+      "publisher_crc32": "93e7f161",
+      "publisher_scenario": "IP-Based Normal Capture",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 137206,
+        "rows": 137206,
+        "supported_ip_protocol_rows": 0
+      }
+    },
+    {
+      "capture_id": "MQTT Malaria",
+      "cfm_flow_count_log": 160743,
+      "csv_bytes": 72553803,
+      "csv_sha256": "4159f6fd9ee53bd2ac89201e74176e9f67cf97c17a0586da0a5f8e8779b831ec",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Linux cooked capture v2 (SLL2)"
+      ],
+      "linktypes": [
+        276
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 0,
+        "Avg Bwd Segment Size": 0,
+        "Bwd Packet Length Max": 0,
+        "Bwd Packet Length Mean": 0,
+        "Destination Port": 0,
+        "Init_Win_bytes_backward": 0,
+        "Init_Win_bytes_forward": 0,
+        "Max Packet Length": 0,
+        "Packet Length Mean": 0,
+        "Packet Length Std": 0,
+        "Packet Length Variance": 0,
+        "Subflow Bwd Bytes": 0,
+        "Subflow Fwd Bytes": 0,
+        "Total Length of Bwd Packets": 0,
+        "Total Length of Fwd Packets": 0
+      },
+      "packet_stats": {
+        "discarded": 0,
+        "total": 6573397,
+        "valid": 6573397
+      },
+      "pcap_bytes": 1284262551,
+      "pcap_sha256": "b2db5cb0a6c7c26904783acd5cd9bf5f9a9908bd5114b1bebc7db0933298e8a6",
+      "protocol_counts": {
+        "0": 160742
+      },
+      "publisher_crc32": "4d099ca5",
+      "publisher_scenario": "MQTT Malaria",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 160742,
+        "rows": 160742,
+        "supported_ip_protocol_rows": 0
+      }
+    },
+    {
+      "capture_id": "Net Scan",
+      "cfm_flow_count_log": 6736,
+      "csv_bytes": 2862202,
+      "csv_sha256": "bcf6c06f270c9eb0ab5cced3f772aa4c6d2086b99c2a5dd328cbd0096bef86fc",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Linux cooked capture v2 (SLL2)"
+      ],
+      "linktypes": [
+        276
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 0,
+        "Avg Bwd Segment Size": 0,
+        "Bwd Packet Length Max": 0,
+        "Bwd Packet Length Mean": 0,
+        "Destination Port": 0,
+        "Init_Win_bytes_backward": 0,
+        "Init_Win_bytes_forward": 0,
+        "Max Packet Length": 0,
+        "Packet Length Mean": 0,
+        "Packet Length Std": 0,
+        "Packet Length Variance": 0,
+        "Subflow Bwd Bytes": 0,
+        "Subflow Fwd Bytes": 0,
+        "Total Length of Bwd Packets": 0,
+        "Total Length of Fwd Packets": 0
+      },
+      "packet_stats": {
+        "discarded": 0,
+        "total": 3287888,
+        "valid": 3287888
+      },
+      "pcap_bytes": 260840355,
+      "pcap_sha256": "2e26cd2bd7f6f97b1ac39bf3e727cc2f1a53fd5604977f7fc67157d435c1a825",
+      "protocol_counts": {
+        "0": 6735
+      },
+      "publisher_crc32": "7f0a29cd",
+      "publisher_scenario": "Net Scan",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 6735,
+        "rows": 6735,
+        "supported_ip_protocol_rows": 0
+      }
+    },
+    {
+      "capture_id": "RUDY",
+      "cfm_flow_count_log": 22339,
+      "csv_bytes": 10018319,
+      "csv_sha256": "de7369c689de63baa037402f7fe97a3f2a9e17ddaf6a998fc381c079d7193f07",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Linux cooked capture v2 (SLL2)"
+      ],
+      "linktypes": [
+        276
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 0,
+        "Avg Bwd Segment Size": 0,
+        "Bwd Packet Length Max": 0,
+        "Bwd Packet Length Mean": 0,
+        "Destination Port": 0,
+        "Init_Win_bytes_backward": 0,
+        "Init_Win_bytes_forward": 0,
+        "Max Packet Length": 0,
+        "Packet Length Mean": 0,
+        "Packet Length Std": 0,
+        "Packet Length Variance": 0,
+        "Subflow Bwd Bytes": 0,
+        "Subflow Fwd Bytes": 0,
+        "Total Length of Bwd Packets": 0,
+        "Total Length of Fwd Packets": 0
+      },
+      "packet_stats": {
+        "discarded": 0,
+        "total": 780895,
+        "valid": 780895
+      },
+      "pcap_bytes": 135457439,
+      "pcap_sha256": "14eaa9530764567078c7250921f25d72e8214fc87ac3dac36ed32c65f62ecb82",
+      "protocol_counts": {
+        "0": 22338
+      },
+      "publisher_crc32": "8355d1e5",
+      "publisher_scenario": "RUDY",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 22338,
+        "rows": 22338,
+        "supported_ip_protocol_rows": 0
+      }
+    },
+    {
+      "capture_id": "Slow Loris",
+      "cfm_flow_count_log": 18152,
+      "csv_bytes": 8045711,
+      "csv_sha256": "714e289c6e4f122690baa74ae5b929f93abd915d95ecacd1b05299d1ea76ad07",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Linux cooked capture v2 (SLL2)"
+      ],
+      "linktypes": [
+        276
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 0,
+        "Avg Bwd Segment Size": 0,
+        "Bwd Packet Length Max": 0,
+        "Bwd Packet Length Mean": 0,
+        "Destination Port": 0,
+        "Init_Win_bytes_backward": 0,
+        "Init_Win_bytes_forward": 0,
+        "Max Packet Length": 0,
+        "Packet Length Mean": 0,
+        "Packet Length Std": 0,
+        "Packet Length Variance": 0,
+        "Subflow Bwd Bytes": 0,
+        "Subflow Fwd Bytes": 0,
+        "Total Length of Bwd Packets": 0,
+        "Total Length of Fwd Packets": 0
+      },
+      "packet_stats": {
+        "discarded": 0,
+        "total": 377747,
+        "valid": 377747
+      },
+      "pcap_bytes": 41326122,
+      "pcap_sha256": "9c4a3d1e337b0560b230e37556fd21a60b1d2651ab29fdd6aba8b19d5ddc2066",
+      "protocol_counts": {
+        "0": 18151
+      },
+      "publisher_crc32": "b39e1573",
+      "publisher_scenario": "Slow Loris",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 18151,
+        "rows": 18151,
+        "supported_ip_protocol_rows": 0
+      }
+    },
+    {
+      "capture_id": "Slow Read",
+      "cfm_flow_count_log": 5635,
+      "csv_bytes": 2661117,
+      "csv_sha256": "a9bab11d7e7f9f96844f21f8191c1bf86e1a08cef462035a1d16415e0cca0747",
+      "header_columns": 84,
+      "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+      "linktype_names": [
+        "Linux cooked capture v2 (SLL2)"
+      ],
+      "linktypes": [
+        276
+      ],
+      "nonzero_rows_by_stage1_feature": {
+        "Average Packet Size": 0,
+        "Avg Bwd Segment Size": 0,
+        "Bwd Packet Length Max": 0,
+        "Bwd Packet Length Mean": 0,
+        "Destination Port": 0,
+        "Init_Win_bytes_backward": 0,
+        "Init_Win_bytes_forward": 0,
+        "Max Packet Length": 0,
+        "Packet Length Mean": 0,
+        "Packet Length Std": 0,
+        "Packet Length Variance": 0,
+        "Subflow Bwd Bytes": 0,
+        "Subflow Fwd Bytes": 0,
+        "Total Length of Bwd Packets": 0,
+        "Total Length of Fwd Packets": 0
+      },
+      "packet_stats": {
+        "discarded": 0,
+        "total": 139884,
+        "valid": 139884
+      },
+      "pcap_bytes": 23633024,
+      "pcap_sha256": "59e086ed5a3bffff8b8927ba725e1f07da1f91e9959e7ef768216392f0eeb988",
+      "protocol_counts": {
+        "0": 5634
+      },
+      "publisher_crc32": "c62354be",
+      "publisher_scenario": "Slow Read",
+      "row_counts": {
+        "nonfinite_feature_rows": 0,
+        "protocol_invalid_rows": 0,
+        "protocol_zero_rows": 5634,
+        "rows": 5634,
+        "supported_ip_protocol_rows": 0
+      }
+    }
+  ],
+  "created_at_utc": "2026-12-19T02:37:05.130099+00:00",
+  "dataset": "IoMT-TrafficData v1.0.0",
+  "extraction": {
+    "activity_timeout_seconds": 5,
+    "command": "./cfm /content/iomt/captures /content/iomt/out",
+    "completion_markers": 10,
+    "environment": {
+      "cpu_count": 8,
+      "hardware": "CPU high-RAM",
+      "memory_bytes": 54750392320,
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "provider": "Google Colab"
+    },
+    "execution_receipt_sha256": "968c1b32a7c05412829594420b40a80afd098942f894bfe36f468e110b959033",
+    "extractor": "CICFlowMeter 4.0",
+    "flow_timeout_seconds": 120,
+    "ipv4": true,
+    "ipv6": false,
+    "jar_sha256": "dcdf25f5ad920fceecde780b7a241eef746add2abe5483ebf1b45e0219e4e1e2",
+    "java_runtime": [
+      "openjdk version \"1.8.0_452\"",
+      "OpenJDK Runtime Environment (Temurin)(build 1.8.0_452-b09)"
+    ],
+    "log_sha256": "ac481701f65490e252870d11147d8fd3e41b0747b26174b37c95cdf8aab96a6c",
+    "native_library_sha256": "93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49",
+    "return_code": 0
+  },
+  "label_join": {
+    "per_flow_ground_truth_used": false,
+    "status": "not_performed_no_unique_publisher_flow_capture_timestamp_key"
+  },
+  "limits": [
+    "Capture scenario names do not establish per-flow ground truth.",
+    "The publisher IP-flow table has no unique capture/timestamp join key.",
+    "No FPR, FNR, recall, precision, AUC, or pooled flow-level metrics are permissible without a valid row-level join.",
+    "Captures are the independent target units; flow rows are not target-population replicates."
+  ],
+  "protocol_sha256": "98b0e74952726c0c87a078ae93ec7234ce08067c1e50a5670b6f7b6c1fe34f22",
+  "schema_gate": {
+    "all_selected_features_zero_captures": [
+      "ARP Spoofing 01",
+      "ARP Spoofing 02",
+      "Apache Killer",
+      "IP-Based Normal Capture",
+      "MQTT Malaria",
+      "Net Scan",
+      "RUDY",
+      "Slow Loris",
+      "Slow Read"
+    ],
+    "cfm_columns": [
+      "Packet Length Std",
+      "Total Length of Bwd Packet",
+      "Subflow Bwd Bytes",
+      "Dst Port",
+      "Packet Length Variance",
+      "Bwd Packet Length Mean",
+      "Bwd Segment Size Avg",
+      "Bwd Packet Length Max",
+      "Bwd Init Win Bytes",
+      "Total Length of Fwd Packet",
+      "Subflow Fwd Bytes",
+      "FWD Init Win Bytes",
+      "Average Packet Size",
+      "Packet Length Mean",
+      "Packet Length Max"
+    ],
+    "decision": "score only if every capture is Ethernet linktype 1 and CFM decodes supported IP protocol/features",
+    "header_columns": 84,
+    "header_sha256": "d0d3c78beb5bbf82c1232f968c878d142580cdf5536a8e0edbbebae249017aca",
+    "no_supported_ip_protocol_captures": [
+      "ARP Spoofing 01",
+      "ARP Spoofing 02",
+      "Apache Killer",
+      "IP-Based Normal Capture",
+      "MQTT Malaria",
+      "Net Scan",
+      "RUDY",
+      "Slow Loris",
+      "Slow Read"
+    ],
+    "protocol_zero_captures": [
+      "ARP Spoofing 01",
+      "ARP Spoofing 02",
+      "Apache Killer",
+      "CAM Table Overflow",
+      "IP-Based Normal Capture",
+      "MQTT Malaria",
+      "Net Scan",
+      "RUDY",
+      "Slow Loris",
+      "Slow Read"
+    ],
+    "stage1_feature_order": [
+      "Packet Length Std",
+      "Total Length of Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Destination Port",
+      "Packet Length Variance",
+      "Bwd Packet Length Mean",
+      "Avg Bwd Segment Size",
+      "Bwd Packet Length Max",
+      "Init_Win_bytes_backward",
+      "Total Length of Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Init_Win_bytes_forward",
+      "Average Packet Size",
+      "Packet Length Mean",
+      "Max Packet Length"
+    ],
+    "unsupported_linktype_captures": [
+      "ARP Spoofing 01",
+      "ARP Spoofing 02",
+      "Apache Killer",
+      "IP-Based Normal Capture",
+      "MQTT Malaria",
+      "Net Scan",
+      "RUDY",
+      "Slow Loris",
+      "Slow Read"
+    ]
+  },
+  "schema_version": 1,
+  "score_disposition": {
+    "classification_metrics_emitted": false,
+    "rejected_initial_scoring_sha256": "c6425a111e195293aa03ad66036850e67dbaf37856ebeb234a6c648bca26625b",
+    "rejection_reason": "An initial capture-level scoring output was invalidated after the score-blind linktype/feature-semantics audit found unsupported Linux SLL2 PCAP inputs and zero-decoded Stage 1 features. Its hash is retained only for audit traceability; none of its scores are reported or included in delivery results.",
+    "status": "blocked_no_model_scores_retained"
+  },
+  "scoring_permitted": false,
+  "source_archive": {
+    "archive_fully_downloaded": false,
+    "bytes": 2703517380,
+    "publisher_md5": "f074d72ee924c3307d188deb7c663661",
+    "retrieval": "HTTP byte ranges; only IP-based PCAP members fetched; each member CRC/SHA verified"
+  },
+  "source_manifest_sha256": "f589ae2d6db14e77fa76b43aeb02f285691faba1c165f81cc8e134b68a1225e3",
+  "status": "preflight_failed_semantic_mismatch"
+}
