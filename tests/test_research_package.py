@@ -46,6 +46,18 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "included suite receipt" in readme
         assert "The full packet suite passed" in readme
         assert "source/README.md" in bundle.namelist()
+        assert "report/handoff-original-index.md" in bundle.namelist()
+        original_docs = {
+            "Tai_Lieu_Ban_Giao_XAI_NIDS.docx": "7a59c2f3caeb5738c86e930e492396aa3efbce1e7c665f0b7547fdfda6f9e819",
+            "ThachTuanCuong_Decuong.pdf": "57cceb1a2c5137b1209719f18c035603956c76c427ea80db58320b388d55f1a5",
+            "TWO_STAGE_PLAN.md": "9780de0e6923a6e8a8018c067036dc5dc817a6c3e9b50c7dab372b66d853a886",
+            "XAI-IDS.pdf": "362eeb0cf2127124d1f962e4b19abfb31090b749754894c54a68f200646f8dea",
+            "XI2S-IDS.pdf": "1d0286d78ef2673fc9649445aa7a22fa860657cd1bf0d1f0b1d0a839a85b9d27",
+        }
+        for filename, expected_sha256 in original_docs.items():
+            member = f"report/handoff-original/{filename}"
+            assert member in bundle.namelist()
+            assert hashlib.sha256(bundle.read(member)).hexdigest() == expected_sha256
         assert "report/results/test-suite-20261219-final-verification.md" in bundle.namelist()
         assert "report/results/test-suite-20261219-e6-metadata-correction.md" in bundle.namelist()
         assert "report/results/test-suite-20261219-iomt-protocol-source-audit.md" in bundle.namelist()

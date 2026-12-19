@@ -15,6 +15,12 @@ REPORT_FILES = (
     "final-research-report.md",
     "thesis-draft.md",
     "source-literature-audit.md",
+    "handoff-original-index.md",
+    "handoff-original/Tai_Lieu_Ban_Giao_XAI_NIDS.docx",
+    "handoff-original/ThachTuanCuong_Decuong.pdf",
+    "handoff-original/TWO_STAGE_PLAN.md",
+    "handoff-original/XAI-IDS.pdf",
+    "handoff-original/XI2S-IDS.pdf",
     "rq5-feature-reference.md",
     "results/rq5-table10-12-feature-overlap.csv",
     "results/rq5-table10-12-feature-overlap.json",
@@ -528,7 +534,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
 
     readme = (
         "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-19\n\n"
-        "Nội dung: report/ chứa handoff, thesis draft ba chương, báo cáo tổng hợp, checklist nghiệm thu, "
+        "Nội dung: report/ chứa handoff, thesis draft ba chương, audit văn liệu, năm tài liệu bàn giao gốc nguyên byte cùng index SHA-256, báo cáo tổng hợp, checklist nghiệm thu, "
         "báo cáo P0 đa lớp cùng bảng summary/per-seed/per-class/confusion/provenance, "
         "inventory local, ma trận thí nghiệm, provenance, runtime và receipt suite; aggregate/ chứa "
         "21 CSV, 11 PNG, 1 SVG do Framework/report_research.py tại mã "
