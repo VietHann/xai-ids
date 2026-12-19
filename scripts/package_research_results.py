@@ -62,6 +62,7 @@ REPORT_FILES = (
     "results/test-suite-20261219-iomt-protocol-source-audit.md",
     "results/test-suite-20261219-iot23-det-label.md",
     "results/test-suite-20261219-cicids2018-two-stage.md",
+    "results/test-suite-20261219-simargl-cross-version.md",
     "results/test-suite-20261218-capture60-package.md",
     "source-snapshots/select_e6_iot23_packetization_candidates-pre-capture7-schema-fix.py",
     "results/iot23-ctu34-pcap-join-20261217.json",
@@ -511,7 +512,7 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261219-cicids2018-two-stage.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261219-simargl-cross-version.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
