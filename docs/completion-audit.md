@@ -3,9 +3,11 @@
 **Bổ sung CTU-IDSEVAL-6, 19/12/2026:** diagnostic trên sáu capture đạt
 preflight, rồi chấm năm model CICIDS E1 frozen một lần. FNR trung bình 85,27%
 (SD seed 7,83 pp), FPR 0,63%; chỉ 8,33% CFM rows ghép được, malware-1 AUC
-0,008. Kết quả negative transfer tăng bằng chứng về giới hạn ngoài miền;
-không đổi mẫu số E1 hay đóng gap capture/session holdout, adjudication độc lập,
-SOC review hoặc SLA. [Report và receipts](ctu-idseval6-stage1-transfer.md).
+0,008. Đây là phép external capture diagnostic đã chạy, nhưng độ phủ thấp,
+extractor CICIDS nguồn chưa pin, nhãn publisher chưa được adjudicate độc lập và
+port-scan support rất nhỏ; vì vậy chưa đủ làm holdout xác nhận. Kết quả negative
+transfer tăng bằng chứng về giới hạn ngoài miền, không đổi mẫu số E1. SOC review
+và SLA cũng còn mở. [Report và receipts](ctu-idseval6-stage1-transfer.md).
 
 **Full suite mới nhất, 19/12/2026:** sau tích hợp report/receipt CTU và đổi
 package builder sang suite receipt mới nhất, packet suite đạt **445 passed,

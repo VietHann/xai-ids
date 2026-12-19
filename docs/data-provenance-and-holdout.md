@@ -207,3 +207,25 @@ sau. Vì vậy ghi nguồn này vào danh sách đã thẩm định,
 nhưng chưa tải/chấm và không cộng vào E1/E6 hoặc báo cáo transfer. Cần một
 protocol feature bridge được định nghĩa trước và xác minh ngữ nghĩa nếu muốn
 dùng làm nghiên cứu bổ sung.
+
+## External capture diagnostic: CTU-IDSEVAL-6 v1
+
+CTU-IDSEVAL-6 là phép chẩn đoán ngoài miền trên sáu capture PCAP; protocol đã
+được khóa trước khi tải archive đích và chấm model. Dữ liệu PCAP/Zeek được đối
+chiếu với CICFlowMeter 4.0 theo tuple hai chiều và cửa sổ thời gian đã ghi trong
+protocol cùng hai amendment. Preflight score-blind giữ 15.238/182.931 dòng CFM
+(8,33%): 762 Normal, 12.264 Attack và 2.212 Background bị loại khỏi metric nhị
+phân. Năm CICIDS E1 Stage 1 models và source thresholds được giữ nguyên; không
+fit hoặc hiệu chỉnh trên đích.
+
+Đây là bằng chứng external capture diagnostic có giá trị mô tả, nhưng chưa đủ
+làm holdout xác nhận khái quát hóa: extractor nguồn CICIDS không được pin, nhãn
+đích là publisher labels chưa adjudicate độc lập, và độ phủ ghép thấp, không đều.
+Ba capture port-scan chỉ có 5, 2 và 84 attack rows được ghép; không capture nào
+có benign support để tính AUC riêng. Kết quả transfer vì vậy chỉ áp dụng cho
+phần dòng đã ghép theo protocol. Xem [protocol](ctu-idseval6-transfer-protocol.md),
+[amendment 1](ctu-idseval6-transfer-protocol-amendment-1.md) và
+[amendment 2](ctu-idseval6-transfer-protocol-amendment-2.md),
+[report](ctu-idseval6-stage1-transfer.md),
+[preflight receipt](results/ctu-idseval6-join-preflight-20261219.json) và
+[score receipt](results/ctu-idseval6-stage1-transfer-20261219.json).
