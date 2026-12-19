@@ -1,8 +1,9 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
 **Suite phần mềm mới nhất (19/12/2026):** full packet suite đạt **445 passed,
-0 skipped, 19 warnings trong 58,22 giây**, gồm regression cho phép transfer
-CTU-IDSEVAL-6 và package inventory. Xem [receipt](results/test-suite-20261219-ctu-idseval6.md).
+0 skipped, 19 warnings trong 57,07 giây**, trên source `3b2b38a`, gồm regression
+cho phép transfer CTU-IDSEVAL-6 và package inventory có bảng E6 chuẩn hóa. Xem
+[receipt](results/test-suite-20261219-ctu-idseval6.md).
 
 **Gói bàn giao mới nhất:** `.local/runs/final-delivery-ctu-idseval6-20261219/xai-ids-research-results-2026-12-19.zip` (793 thành viên; CRC và hash từng thành viên đã kiểm). SHA-256 nằm ở sidecar `.zip.sha256`. Gói có report/protocol/receipts CTU và runner/test; không chứa PCAP thô hay flow rows.
 
