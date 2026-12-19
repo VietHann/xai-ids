@@ -3633,6 +3633,7 @@
   },
   "dataset": "CTU-IDSEVAL-6 Zenodo 21027042 v1; publisher Normal/Attack labels",
   "input_sha256": {
+    "explanation_runner": "b51707d694758d943a462ded4e2691bc47be752516450fdc9d2fb7da2c1a7fb5",
     "locked_explanation_protocol": "fe6eb42730213268aab045ef84878c109b4596b76d82ab354001c54840aa941d",
     "mapped_joined_csv": "c5d551f43ee40881373c9bfc3a9f216e5e59288f9729de459414783e0d804bdd",
     "score_blind_preflight": "7bb6d6c0d02d25e3e40c26b03a3c6850480787eb091d343c1616901a817bc446",

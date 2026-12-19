@@ -7,11 +7,11 @@ không tải dữ liệu hoặc score model. Chi tiết schema/hash và căn c�
 nhưng hiện không có session chạy hay lượt train GPU còn thiếu.
 
 **Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **449 passed,
-0 skipped, 19 warnings trong 59,47 giây**, gồm test đầu vào CTU TreeSHAP,
+0 skipped, 19 warnings trong 56,49 giây**, gồm test đầu vào CTU TreeSHAP,
 transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261220-current-head.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (sẽ rebuild sau commit; CRC và hash từng thành viên sẽ được ghi ở sidecar `.zip.sha256`). Gói gồm CTU TreeSHAP protocol/report/aggregate receipt/runner/test cùng các nghiên cứu đã tổng hợp; không chứa PCAP thô hay row-level traffic/scores.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (**807 thành viên; CRC và 806 hash thành viên đã kiểm**). SHA-256 ZIP nằm trong sidecar `.zip.sha256`. Gói gồm CTU TreeSHAP protocol/report/aggregate receipt/runner/test cùng các nghiên cứu đã tổng hợp; không chứa PCAP thô hay row-level traffic/scores.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
