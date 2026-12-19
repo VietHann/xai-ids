@@ -12,8 +12,11 @@
     "source_json_sha256": {
       "nsl-kdd": "599cea27dc1bc1596f4f1602b240083c5170a311ad6848b38c224aaa7f755e50",
       "cicids-2017": "8c4a42253263cd7f3db56977a9292cb4ceced05799626abf7c61f04ace6f63cb",
-      "simargl2021-public-LABEL": "5c429f6da6ef0ecdf1d4ff39fb1f49b7d3ad40b441687656ec9f05003b01c6cf"
+      "simargl2021-public-LABEL": "f7bc5ae1001994c05e47e4e70f5fe04745fb9a5258189bcad5cabef48d10638b"
     },
+    "simargl_e5_artifact_receipt_sha256": "a76c9327d2d35854b02ce6dc26107c5f9b124483b2ff8ca8a933e55952c46cb6",
+    "simargl_e1_manifest_sha256": "11dc427dde3d32dcb334f34bc9d7d746d28e0da8cafa9358c998f80b731824a1",
+    "simargl_protocol": "e5-simargl2021-grouped-vector-v1",
     "feature_name_normalization": "case and punctuation removed; explicit aliases for FLOW_DURATION_MS, Init_Win_Bytes_Fwd/Bwd, and the apparent Packed/Packet Length Std typo",
     "interpretation": "Descriptive top-five feature-name overlap only. The paper table captions do not identify a single model or aggregation rule; local rankings mix binary LightGBM TreeSHAP and attack-only TabNet masks, use different subsets, and are not a reproduction or a quality score."
   },
@@ -30,20 +33,20 @@
         "TCP_WIN_MAX_IN"
       ],
       "local_top5": [
-        "TCP_WIN_MIN_OUT",
-        "TCP_WIN_MAX_IN",
         "TCP_WIN_MIN_IN",
+        "TCP_WIN_MAX_IN",
+        "FLOW_DURATION_MILLISECONDS",
         "SRC_TOS",
         "TCP_WIN_MAX_OUT"
       ],
       "overlap_features": [
-        "TCP_WIN_MIN_OUT",
         "TCP_WIN_MAX_IN",
+        "FLOW_DURATION_MILLISECONDS",
         "TCP_WIN_MAX_OUT"
       ],
       "overlap_count": 3,
       "jaccard_at_5": 0.42857142857142855,
-      "local_support": 2963,
+      "local_support": 3370,
       "local_seeds": [
         42,
         43,
@@ -75,18 +78,17 @@
       "local_top5": [
         "TCP_WIN_MIN_IN",
         "TCP_WIN_MAX_IN",
-        "TCP_WIN_MIN_OUT",
         "TCP_WIN_MAX_OUT",
-        "FLOW_DURATION_MILLISECONDS"
+        "TCP_WIN_MIN_OUT",
+        "TCP_WIN_MSS_IN"
       ],
       "overlap_features": [
         "TCP_WIN_MIN_IN",
-        "TCP_WIN_MAX_IN",
-        "FLOW_DURATION_MILLISECONDS"
+        "TCP_WIN_MAX_IN"
       ],
-      "overlap_count": 3,
-      "jaccard_at_5": 0.42857142857142855,
-      "local_support": 34897,
+      "overlap_count": 2,
+      "jaccard_at_5": 0.25,
+      "local_support": 35442,
       "local_seeds": [
         42,
         43,
@@ -119,17 +121,18 @@
         "TCP_WIN_MIN_IN",
         "TCP_WIN_MAX_IN",
         "TCP_WIN_MSS_IN",
-        "TCP_WIN_MAX_OUT",
-        "TCP_WIN_MIN_OUT"
+        "FLOW_DURATION_MILLISECONDS",
+        "TCP_WIN_MAX_OUT"
       ],
       "overlap_features": [
         "TCP_WIN_MIN_IN",
         "TCP_WIN_MAX_IN",
+        "FLOW_DURATION_MILLISECONDS",
         "TCP_WIN_MAX_OUT"
       ],
-      "overlap_count": 3,
-      "jaccard_at_5": 0.42857142857142855,
-      "local_support": 297,
+      "overlap_count": 4,
+      "jaccard_at_5": 0.6666666666666666,
+      "local_support": 412,
       "local_seeds": [
         42,
         43,

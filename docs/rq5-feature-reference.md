@@ -1,5 +1,7 @@
 # RQ5 · Đối chiếu top đặc trưng với XAI-IDS (2024)
 
+**Cập nhật 19/12/2026:** phép so sánh SIMARGL trước đây dùng E5 archive-wide đã bị supersede do nguồn đó theo split/curation cũ. Bảng dưới đây dùng TreeSHAP census trên grouped-vector E1 chính, với E5 artifact receipt xác nhận E1 manifest `11dc427d…`; script từ chối summary SIMARGL cũ.
+
 Đã trích trực tiếp Tables 10–12 ở trang in 21 của [PDF gốc](handoff-original/XAI-IDS.pdf)
 và đối chiếu top-5 theo lớp với global XAI đã lưu trong repo. Script
 [`Framework/compare_rq5_reference.py`](../Framework/compare_rq5_reference.py)
@@ -20,9 +22,9 @@ ranking năm seed 42–46.
 
 | Dataset / bảng | Lớp | Trùng | Support local | Nguồn ranking hiện tại |
 |---|---|---:|---:|---|
-| SIMARGL public-LABEL / 10 | Normal | 3/5 | 2.963 | TreeSHAP Stage 1, false positives qua gate |
-|  | DoS | 3/5 | 34.897 | TreeSHAP Stage 1, 5 seed |
-|  | Port Scanning | 3/5 | 297 | TreeSHAP Stage 1, 5 seed |
+| SIMARGL public-LABEL / 10 | Normal | 3/5 | 3.370 | TreeSHAP Stage 1 grouped-vector, false positives qua gate, 5 seed |
+|  | DoS | 2/5 | 35.442 | TreeSHAP Stage 1 grouped-vector, 5 seed |
+|  | Port Scanning | 4/5 | 412 | TreeSHAP Stage 1 grouped-vector, 5 seed |
 | CICIDS-2017 / 11 | BENIGN | 4/5 | 254.587 | TreeSHAP Stage 1, seed 42 |
 |  | DoS/DDoS | 1/5 | 22.018 | TabNet masks, seed 42 |
 |  | PortScan | 1/5 | 671 | TabNet masks, seed 42 |
@@ -36,7 +38,7 @@ ranking năm seed 42–46.
 |  | R2L | 0/5 | 1.120 | TabNet masks, seed 42 |
 |  | U2R | 0/5 | 48 | TabNet masks, seed 42 |
 
-SIMARGL local ranking không đưa `TCP_WIN_SCALE_IN` vào top-5 ở lớp nào, dù
+SIMARGL local ranking theo grouped-vector không đưa `TCP_WIN_SCALE_IN` vào top-5 ở lớp nào, dù
 bài báo ghi đây là đặc trưng đứng đầu chung ở Table 10. CICIDS overlap cao nhất
 ở BENIGN và Bot; NSL overlap thấp ở các lớp tấn công, đặc biệt 0/5 ở DoS, R2L
 và U2R. U2R chỉ có 48 dòng đúng lớp qua gate trong global XAI seed 42. Các
@@ -51,10 +53,12 @@ khác biệt này là quan sát để thảo luận, không dùng để chọn/t
   nhị phân Attack/Normal; Stage 2 TabNet masks giải thích phân lớp Attack.
   Bài báo trình bày IDS phân lớp đa lớp. Ranking Normal local do Stage 1 tạo,
   không phải giải thích Normal từ cùng một bộ phân loại đa lớp.
-- SIMARGL Normal local là **2.963 false positives được gate ở seed 42**, không phải
-  toàn bộ 344.078 Normal; SIMARGL dùng public v1 `LABEL` và curation đã xét
-  nhãn toàn archive trước split. Bài báo dùng RoEduNet-SIMARGL2021; nguồn/schema
-  và cách curation không được coi là đồng nhất.
+- SIMARGL Normal local là **3.370 false positives được gate ở seed 42**, không phải
+  toàn bộ 345.102 Normal; source summary là grouped-vector E1 hiện hành. E5
+  summary/artifact receipt gắn với E1 result manifest `11dc427d…`; bảng vẫn là
+  ranking feature mô tả, không phải capture holdout. Bài báo dùng
+  RoEduNet-SIMARGL2021, nhưng version, schema/curation và split không được coi
+  là đồng nhất.
 - CICIDS/NSL local dùng một Core bundle seed 42 và Stage 2 chỉ trên dòng qua
   gate; SIMARGL Stage 1 dùng 5 seed. Support do đó không tương ứng mẫu số của
   bài báo. Không diễn giải overlap thành fidelity, agreement giữa explainer,

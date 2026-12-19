@@ -34,7 +34,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         repo, aggregate, tmp_path / "bundle", report_source_commit
     )
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261219-iomt-protocol-source-audit.md").read_text()
+    suite_receipt = (repo / "docs/results/test-suite-20261219-cicids2018-two-stage.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     expected_suite_commit = suite_receipt.split("Source commit: `", 1)[1].split("`", 1)[0]
     with zipfile.ZipFile(archive) as bundle:

@@ -11,6 +11,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 PDF_SHA256 = "362eeb0cf2127124d1f962e4b19abfb31090b749754894c54a68f200646f8dea"
 PDF_PAGE = 21
+SIMARGL_ARTIFACT_RECEIPT = REPO / "docs/results/e5-stage1-lime/simargl2021-grouped-vector/artifact-receipt.json"
+SIMARGL_E1_VERIFICATION_RECEIPT = REPO / "docs/results/e1-simargl2021-grouped-vector/verification-receipt.json"
+SIMARGL_SUMMARY = REPO / "docs/results/e5-stage1-lime/simargl2021-grouped-vector/summary.json"
 FEATURE_ALIASES = {
     "flowdurationms": "flowdurationmilliseconds",
     "initwinbytesfwd": "initwinbytesforward",
@@ -94,7 +97,9 @@ def source_for(dataset, label, artifacts):
     return row["ranking"], row["support"], "Stage 2 TabNet masks by true class", "only true-class rows routed by Stage 1"
 
 
-def compare(reference_pdf, nsl_path, cicids_path, simargl_path):
+def compare(reference_pdf, nsl_path, cicids_path, simargl_path=SIMARGL_SUMMARY,
+            simargl_receipt_path=SIMARGL_ARTIFACT_RECEIPT,
+            simargl_e1_receipt_path=SIMARGL_E1_VERIFICATION_RECEIPT):
     if sha256(reference_pdf) != PDF_SHA256:
         raise ValueError("The supplied reference PDF does not match the archived handoff copy")
     paths = {"nsl-kdd": nsl_path, "cicids-2017": cicids_path,
@@ -107,6 +112,18 @@ def compare(reference_pdf, nsl_path, cicids_path, simargl_path):
             or artifacts["cicids-2017"].get("model_seed") != 42
             or artifacts["simargl2021-public-LABEL"].get("seeds") != [42, 43, 44, 45, 46]):
         raise ValueError("Unexpected result artifact dataset or seed scope")
+
+    simargl_receipt = json.loads(Path(simargl_receipt_path).read_text(encoding="utf-8"))
+    simargl_e1_receipt = json.loads(Path(simargl_e1_receipt_path).read_text(encoding="utf-8"))
+    if (simargl_receipt.get("status") != "verified"
+            or simargl_receipt.get("protocol") != "e5-simargl2021-grouped-vector-v1"
+            or simargl_receipt.get("seed_count") != 5
+            or simargl_receipt.get("source_schema") != "public-LABEL"
+            or simargl_receipt.get("published_sha256", {}).get("summary.json") != sha256(simargl_path)
+            or simargl_receipt.get("e1_manifest_sha256") != simargl_e1_receipt.get("result_manifest_sha256")
+            or simargl_e1_receipt.get("status") != "verified"
+            or simargl_e1_receipt.get("complete_runs") != 35):
+        raise ValueError("SIMARGL RQ5 artifact is not bound to the verified grouped-vector E1/E5 receipts")
 
     rows = []
     for dataset, table in REFERENCE.items():
@@ -145,6 +162,9 @@ def compare(reference_pdf, nsl_path, cicids_path, simargl_path):
         "reference_page": PDF_PAGE,
         "reference_tables": [10, 11, 12],
         "source_json_sha256": {name: sha256(path) for name, path in paths.items()},
+        "simargl_e5_artifact_receipt_sha256": sha256(simargl_receipt_path),
+        "simargl_e1_manifest_sha256": simargl_receipt["e1_manifest_sha256"],
+        "simargl_protocol": simargl_receipt["protocol"],
         "feature_name_normalization": "case and punctuation removed; explicit aliases for FLOW_DURATION_MS, Init_Win_Bytes_Fwd/Bwd, and the apparent Packed/Packet Length Std typo",
         "interpretation": (
             "Descriptive top-five feature-name overlap only. The paper table captions do not identify a single model or aggregation rule; "
@@ -159,10 +179,14 @@ def main():
     parser.add_argument("--reference-pdf", type=Path, default=REPO / "docs/handoff-original/XAI-IDS.pdf")
     parser.add_argument("--nsl", type=Path, default=REPO / "docs/results/core-local-global-nsl-seed42.json")
     parser.add_argument("--cicids", type=Path, default=REPO / "docs/results/core-local-global-cicids-seed42.json")
-    parser.add_argument("--simargl", type=Path, default=REPO / "docs/results/e5-simargl-public.json")
+    parser.add_argument("--simargl", type=Path,
+                        default=REPO / "docs/results/e5-stage1-lime/simargl2021-grouped-vector/summary.json")
+    parser.add_argument("--simargl-receipt", type=Path, default=SIMARGL_ARTIFACT_RECEIPT)
+    parser.add_argument("--simargl-e1-receipt", type=Path, default=SIMARGL_E1_VERIFICATION_RECEIPT)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    rows, provenance = compare(args.reference_pdf, args.nsl, args.cicids, args.simargl)
+    rows, provenance = compare(args.reference_pdf, args.nsl, args.cicids, args.simargl,
+                               args.simargl_receipt, args.simargl_e1_receipt)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     payload = {"schema_version": 1, "provenance": provenance, "comparisons": rows}
     args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n",

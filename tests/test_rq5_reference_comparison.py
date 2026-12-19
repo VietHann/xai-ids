@@ -26,7 +26,6 @@ def test_comparison_reconciles_all_reference_classes_and_caveats():
         ROOT / "docs/handoff-original/XAI-IDS.pdf",
         ROOT / "docs/results/core-local-global-nsl-seed42.json",
         ROOT / "docs/results/core-local-global-cicids-seed42.json",
-        ROOT / "docs/results/e5-simargl-public.json",
     )
     assert len(rows) == 15
     assert sum(row["dataset"] == "nsl-kdd" and row["class"] == "DoS"
@@ -34,7 +33,25 @@ def test_comparison_reconciles_all_reference_classes_and_caveats():
     sim_normal = next(row for row in rows if row["dataset"] == "simargl2021-public-LABEL"
                       and row["class"] == "Normal")
     assert "false positives" in sim_normal["local_subset"]
+    assert sim_normal["overlap_count"] == 3
+    assert provenance["simargl_protocol"] == "e5-simargl2021-grouped-vector-v1"
+    sim_dos = next(row for row in rows if row["dataset"] == "simargl2021-public-LABEL"
+                   and row["class"] == "Denial of Service")
+    assert sim_dos["overlap_count"] == 2
+    sim_portscan = next(row for row in rows if row["dataset"] == "simargl2021-public-LABEL"
+                        and row["class"] == "Port Scanning")
+    assert sim_portscan["overlap_count"] == 4
     assert "not a reproduction" in provenance["interpretation"]
+
+
+def test_comparison_rejects_superseded_simargl_public_e5():
+    with pytest.raises(ValueError, match="grouped-vector E1/E5 receipts"):
+        compare.compare(
+            ROOT / "docs/handoff-original/XAI-IDS.pdf",
+            ROOT / "docs/results/core-local-global-nsl-seed42.json",
+            ROOT / "docs/results/core-local-global-cicids-seed42.json",
+            ROOT / "docs/results/e5-simargl-public.json",
+        )
 
 
 def test_comparison_fails_if_reference_pdf_hash_changes(tmp_path):
