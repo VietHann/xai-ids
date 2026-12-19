@@ -14,7 +14,7 @@ thể train và nhận báo cáo cảnh báo từ CSV đặc trưng. Nó không 
 hình đạt mục tiêu báo giả trên dữ liệu mới, giải thích đúng nguyên nhân, hoặc
 xử lý được lưu lượng live.
 
-**Kiểm tra phần mềm mới nhất:** full packet suite trên source `9d10c30` đạt **428 passed, 0 skipped, 5 warnings trong 58,47 giây** ([receipt](results/test-suite-20261219-iomt-protocol-source-audit.md)). Report audit tổng hợp E1–E6 và ba nguồn E6 Stage 1 đã sinh 21 CSV, 11 PNG, 1 SVG; SIMARGL metadata correction chỉ thay hai trường mô tả và có receipt xác nhận nội dung metric/provenance không đổi. Đây là xác minh code và consistency của artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành phía dưới vẫn được đánh giá riêng.
+**Kiểm tra phần mềm mới nhất:** full packet suite trên source `42c1d96` đạt **434 passed, 0 skipped, 5 warnings trong 51,19 giây** ([receipt](results/test-suite-20261219-cicids2018-two-stage.md)); sáu test CICIDS2018 transfer riêng đạt 6/6. Report audit E1–E6 và ba nguồn E6 Stage 1 đã sinh 21 CSV, 11 PNG, 1 SVG; SIMARGL metadata correction chỉ thay hai trường mô tả và có receipt xác nhận nội dung metric/provenance không đổi. Đây là xác minh code và consistency của artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành phía dưới vẫn được đánh giá riêng.
 
 Đối chiếu đề cương, tài liệu bàn giao và kế hoạch hai tầng với bằng chứng
 trong repo. “Đã kiểm” chỉ áp dụng cho phạm vi ghi trên hàng; “Một phần”
