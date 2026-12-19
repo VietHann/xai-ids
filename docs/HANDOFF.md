@@ -25,7 +25,7 @@ nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-me
 MedBIoT preflight/PSI receipt binding, transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261220-current-head.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (build sau suite 460: 824 thành viên, 823 hash manifest; sẽ kiểm lại trước bàn giao). SHA-256 nằm ở sidecar `.zip.sha256`. Gói aggregate không chứa PCAP thô hoặc per-flow traffic/score.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (**824 thành viên; CRC và 823 manifest hash đã kiểm**). SHA-256 nằm ở sidecar `.zip.sha256`. Gói aggregate gồm suite 460 và MedBIoT PSI audit; không chứa PCAP thô hoặc per-flow traffic/score.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
