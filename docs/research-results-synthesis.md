@@ -2,7 +2,7 @@
 
 **Cập nhật E6 packetization 18/12/2026:** lỗi packetizer đếm Ethernet padding như TCP payload đã được sửa và chạy lại; các số liệu cũ `+3 byte`, 100/100 overlap, Jaccard 0,785 là historical. Kết quả hiện hành: không có byte/window delta, 15/100 decision flips, paired Jaccard 0,769 và overlap 80/100. [Báo cáo/receipts corrected](e6-genis-packetization-corrected.md).
 
-**Mốc bằng chứng: 20/12/2026. Trạng thái: bản tổng hợp kết quả hiện có, chưa nghiệm thu toàn bộ đề án.** Tài liệu nguồn, protocol và số liệu từng phép vẫn là căn cứ gốc; trang này giúp đọc nhanh kết quả và điều kiện còn mở. Không gộp pilot, ma trận full, holdout theo ngày và chuyển nguồn thành một loại bằng chứng. Full packet suite hiện hành đạt **448 passed, 0 skipped, 19 warnings trong 56,30 giây** trên source `a541b93`; đây là bằng chứng phần mềm, không phải metric nghiên cứu.
+**Mốc bằng chứng: 20/12/2026. Trạng thái: bản tổng hợp kết quả hiện có, chưa nghiệm thu toàn bộ đề án.** Tài liệu nguồn, protocol và số liệu từng phép vẫn là căn cứ gốc; trang này giúp đọc nhanh kết quả và điều kiện còn mở. Không gộp pilot, ma trận full, holdout theo ngày và chuyển nguồn thành một loại bằng chứng. Full packet suite hiện hành đạt **460 passed, 0 skipped, 19 warnings trong 53,22 giây** trên source `ed8d7d5`; đây là bằng chứng phần mềm, không phải metric nghiên cứu.
 
 **Bổ sung SIMARGL cross-version hậu kiểm:** frozen Core Stage 1 model/threshold từ SIMARGL2021 public-LABEL chấm 30.148.258 SIMARGL2022 v1 ALERT rows đạt FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; bỏ sót mọi DoS và bắt gần hết Port Scanning. Archive 2022 đã dùng trong các phép trước, nên kết quả này mô tả negative transfer theo phiên bản sensor, không phải holdout confirmatory hoặc lượt trong mẫu số E1 ([protocol/report/receipt](simargl-cross-version-transfer.md)).
 
@@ -92,3 +92,15 @@ supplementary multi-capture transfer receipts also now derive capture IDs from
 mapped rows and retain their scenario-specific provenance.
 
 GeNIS multi-capture has a supplementary 15-feature transfer using saved CICIDS Core Stage 1 models with E1 metric parity: all five artifacts were verified against their bundle and score-array hashes; replay predictions matched stored arrays exactly, and thresholds, best iterations, and source validation/test metrics matched E1 receipts. E1 receipts lack model hashes, so bitwise identity with historical E1 checkpoints is unproven. Frozen-threshold transfer FNR was 0% for SSH/FTP and UDP, but benign FPR was 18.1–45.1% by seed; SMB was unstable and SSH FNR was 50.2%. This remains exploratory and outside E1/E6; see [report](genis-multicapture-transfer.md) and [JSON](results/genis-e1-15-transfer-20261217.json).
+
+## Cập nhật bàn giao 20/12/2026
+
+MedBIoT Mirai lock supplemental transfer scored the five frozen CICIDS E1
+models on two score-blind-gated, capture-labeled files: 43,685 benign rows had
+FPR 20.35% ± 44.36 pp (seed 43: 99.70%), and 382 Mirai C&C rows had FNR
+29.32% ± 0.26 pp. A post-score source-train-decile PSI audit found largest
+marginal shifts of 18.00 for `Init_Win_bytes_backward` on benign and 9.53 for
+`Subflow Fwd Bytes` on attack. This is descriptive post-hoc evidence, not
+causal analysis or an E1/E6 denominator. The updated full packet suite passed
+**460 tests, 0 skipped, 19 warnings in 53.22 seconds** on source
+`ed8d7d5a99f4c6206644c895e6f8c8fe56b616a5`; see the [run receipt](results/test-suite-20261220-current-head.md).

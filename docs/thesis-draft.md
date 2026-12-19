@@ -8,6 +8,14 @@ capture; malware-1 đạt 0,008. Vì source extractor CICIDS không được pin
 coverage thấp, đây là diagnostic cross-extractor, không phải ước lượng
 confirmatory. Chi tiết tại [report và receipts](ctu-idseval6-stage1-transfer.md).
 
+MedBIoT Mirai lock bổ sung hai capture single-class được trích lại bằng
+CICFlowMeter 4.0: benign FPR 20,35% ± 44,36 pp và Mirai C&C FNR 29,32% ± 0,26
+pp; seed 43 báo nhầm 99,70% benign rows. Nhãn publisher gắn theo capture nên
+đây không phải flow-level adjudication. PSI hậu kiểm với bins fit trên
+CICIDS `X_train` cho thấy PSI lớn nhất 18,00 (`Init_Win_bytes_backward`)
+benign và 9,53 (`Subflow Fwd Bytes`) attack; đây là mô tả đơn biến, không
+chứng minh nguyên nhân. [Report/receipts](e6-medbiot-mirai-lock-transfer.md).
+
 **Tác giả:** Thạch Tuấn Cường · **Chuyên ngành:** Hệ thống thông tin  
 **Trạng thái:** Bản thảo nghiên cứu để rà soát, chưa phải bản nộp chính thức  
 **Ngày chốt bằng chứng thực nghiệm:** 20/12/2026
@@ -22,7 +30,7 @@ Ma trận chính gồm 105 lượt E1 (7 mô hình × 3 nguồn × 5 seed), 40 l
 
 Transfer CICIDS E1 frozen sang CTU-IDSEVAL-6 v1 bổ sung score-blind diagnostic trên sáu capture: join giữ 8,33% dòng CFM, FNR là 85,27% ± 7,83 pp và malware-1 AUC 0,008. Kết quả này cho thấy suy giảm operating point ở phần dữ liệu ghép được, nhưng coverage và nhãn publisher giới hạn mức suy rộng.
 
-CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet software suite trên source `a541b93` đạt **448 passed, 0 skipped, 19 warnings trong 56,30 giây**. Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
+CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet suite hiện tại trên source `ed8d7d5` đạt **460 passed, 0 skipped, 19 warnings trong 53,22 giây**. Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
 
 **Từ khóa:** IDS; XAI; LightGBM; TabNet; SHAP; LIME; mất cân bằng dữ liệu; chuyển miền.
 
@@ -110,6 +118,8 @@ Bổ sung phép chuyển phiên bản hậu kiểm dùng Core Stage 1 SIMARGL202
 
 CTU-IDSEVAL-6 v1 bổ sung sáu capture external, nhưng source CICIDS extractor không được pin nên đây là cross-extractor diagnostic. Score-blind join giữ 15.238/182.931 CFM rows (8,33%), gồm 762 Normal, 12.264 Attack và 2.212 Background loại khỏi binary metrics. Năm model seed có FPR 0,63% ± 0,06 pp và FNR 85,27% ± 7,83 pp tại threshold E1 giữ nguyên. AUC gộp 0,871 che khác biệt capture; malware-1 AUC chỉ 0,008, trong khi malware-2 0,734. Ba port-scan capture có lần lượt 5, 2 và 84 joined attack rows, không có benign nên không tính within-capture AUC. Vì coverage thấp/không đồng đều và nhãn publisher chưa adjudicate độc lập, kết quả cho thấy operating point chuyển miền yếu trên phần ghép được nhưng không phải holdout confirmatory [36]. Bảng per-seed, confusion counts và biểu đồ FNR theo capture đi kèm trong receipt package.
 
+MedBIoT Mirai lock là phép transfer single-class hậu kiểm khác, đã khóa cặp capture cùng thiết bị trước scoring. Trên 43.685 benign rows, năm seed cho FPR 20,35% ± 44,36 pp; seed 43 có FPR 99,70%, các seed còn lại 0,42–0,59%. Trên 382 Mirai C&C rows, FNR là 29,32% ± 0,26 pp. Do mỗi file có một capture-level class label, không gộp confusion matrix/AUC và không xem các flow là nhãn đã adjudicate độc lập. PSI sau scoring so sánh phân phối CICIDS source-train với target đã source-scale: `Init_Win_bytes_backward` có PSI 18,00 ở benign, `Subflow Fwd Bytes` PSI 9,53 ở attack. Kết quả đơn biến hậu nghiệm không xác định nguyên nhân sai báo seed và không vào denominator E1/E6 [37].
+
 CICIDS2017→CICIDS2018 two-stage transfer trên 63.195.145 rows/10 archive members có Stage 1 FNR 80,24% ± 8,95 điểm phần trăm, FPR 8,01% ± 2,03 điểm; Stage 2 accuracy có điều kiện 29,32% ± 12,57; end-to-end macro-F1 0,2778 ± 0,0797. Target archive đã được dùng trong một transfer nhị phân trước đó; đây là post-hoc exploratory. TRUST Lab, CIC-ToN-IoT và CIC-UNSW transfers cũng cho FNR cao. Những kết quả này là bằng chứng âm tính về chuyển miền, không nên sửa threshold hồi tưởng để biến chúng thành kết quả tốt [13–17].
 
 ### 3.3. E2, E3 và review policy
@@ -140,7 +150,7 @@ Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng 
 
 ### 3.7. Kiểm thử phần mềm
 
-Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, Python 3.12.16, 2 vCPU, 7 GiB: **448 passed, 0 skipped, 19 warnings trong 56,30 giây** trên source `a541b93`. Test bao gồm code contract, CLI/package, hash tài liệu bàn giao, resume/parity, data/provenance guards, report/orchestration, packetization, CTU transfer, IoMT v4 aggregate guard và E6/IoMT package inventory. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt](results/test-suite-20261220-current-head.md).
+Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, Python 3.12.16, 2 vCPU, 7 GiB: **460 passed, 0 skipped, 19 warnings trong 53,22 giây** trên source `ed8d7d5`. Test bao gồm code contract, CLI/package, hash tài liệu bàn giao, resume/parity, data/provenance guards, report/orchestration, packetization, CTU transfer, IoMT v4 aggregate guard, package inventory và MedBIoT PSI/receipt-binding checks. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt](results/test-suite-20261220-current-head.md).
 
 ## Kết luận và hướng phát triển
 
@@ -188,3 +198,4 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 34. XAI-IDS, [IoT-23 Capture 3 packetization sensitivity](e6-iot23-capture3-packetization.md).
 35. XAI-IDS, [RQ5 feature-reference comparison](rq5-feature-reference.md).
 36. XAI-IDS, [CTU-IDSEVAL-6 cross-dataset Stage 1 transfer diagnostic](ctu-idseval6-stage1-transfer.md) and [hash-bound receipts](results/ctu-idseval6-stage1-transfer-20261219.json).
+37. XAI-IDS, [MedBIoT Mirai lock transfer protocol/results](e6-medbiot-mirai-lock-transfer.md) and [preflight, score, and PSI receipts](results/e6-medbiot-mirai-lock-preflight-20261220.json).

@@ -3,8 +3,10 @@
 **Cập nhật 20/12/2026:** tiền kiểm IoT-PRISM r1.3 không đạt điều kiện transfer
 với model CICIDS E1 15 feature và không cung cấp partition test PCAP độc lập;
 không tải dữ liệu hoặc score model. Chi tiết schema/hash và căn cứ nguồn ở
-[provenance/holdout](data-provenance-and-holdout.md). Colab CLI đã xác thực,
-nhưng hiện không có session chạy hay lượt train GPU còn thiếu.
+[provenance/holdout](data-provenance-and-holdout.md). Colab CLI đã xác thực;
+`colab sessions` hiện liệt kê một assignment A100 ở trạng thái IDLE. Không có
+lệnh train đang chạy được ghi nhận và không có lượt GPU còn thiếu cho ma trận
+đã hoàn tất; session được giữ nguyên trạng.
 
 **Transfer MedBIoT Mirai lock, 20/12/2026:** protocol score-blind khóa một
 cặp benign/attack cùng thiết bị; CFM 4.0 tạo 43.685/382 dòng đủ 15 feature.
@@ -18,12 +20,12 @@ Audit PSI hậu kiểm mô tả độ lệch biên lớn nhất ở `Init_Win_by
 Bin lấy từ CICIDS `X_train`; audit không dùng nhãn, không giải thích nguyên
 nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-medbiot-mirai-lock-shift-20261220.json).
 
-**Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **456 passed,
-0 skipped, 19 warnings trong 66,86 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
-MedBIoT preflight, transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
+**Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **460 passed,
+0 skipped, 19 warnings trong 53,22 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
+MedBIoT preflight/PSI receipt binding, transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
 [receipt](results/test-suite-20261220-current-head.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (**823 thành viên; CRC và 822 manifest hash đã kiểm**). SHA-256 được ghi trong sidecar `.zip.sha256`. Gói gồm MedBIoT PSI receipt và mã audit; không chứa PCAP thô hoặc per-flow traffic/score.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (build sau suite 460: 824 thành viên, 823 hash manifest; sẽ kiểm lại trước bàn giao). SHA-256 nằm ở sidecar `.zip.sha256`. Gói aggregate không chứa PCAP thô hoặc per-flow traffic/score.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
@@ -75,7 +77,7 @@ protocol và audit](results/iomt-trafficdata-stage1-transfer-v4-20261219.md).
 
 **Cập nhật E6 Capture 3, 19/12/2026:** packetization sensitivity trên IoT-23 v1 đã chạy từ PCAP publisher, với 20 flow mỗi lớp khóa trước score. Sau hai guard failures còn 19+19 cặp; 24/190 decision changes qua năm CICIDS seed. Paired TreeSHAP mean per-seed Top-5 Jaccard 0,797 ± 0,027 SD, max additivity error 4,47×10⁻¹⁴. FPR/FNR/AUC chỉ là kết quả mô tả balanced sample; không phải capture-wide hoặc confirmatory holdout. Xem [báo cáo/receipts](e6-iot23-capture3-packetization.md); kết quả không đổi mẫu số E1/E6.
 
-**Bổ sung CICIDS theo capture-day 19/12/2026:** ma trận 7 mô hình × 5 seed × 4 ngày đã hoàn tất **140/140** lượt, xác minh lại source `3a52bc3`, tám raw CSV, manifest và từng receipt. Seed 42–43 được giữ nguyên; 82 lượt seed 44–46 chạy trong image package-matched, hai vCPU/7 GiB. FNR thứ Ba Brute Force còn 98–100% ở năm baseline; thứ Tư DoS/DDoS có chênh lệch lớn giữa mô hình; thứ Sáu FNR 86–89% trên mọi mô hình. Đây là mô tả theo ngày đã xem, ngoài mẫu số E1 và không phải holdout độc lập. Xem [CICIDS capture-day](cicids-day-e1-multiseed-progress.md) và [140 receipt](results/cicids-day-e1-multiseed-complete-20261219.json). Cập nhật 20/12: Colab CLI đã xác thực trên tài khoản hiện tại và không có active assignment; chưa có train GPU còn thiếu.
+**Bổ sung CICIDS theo capture-day 19/12/2026:** ma trận 7 mô hình × 5 seed × 4 ngày đã hoàn tất **140/140** lượt, xác minh lại source `3a52bc3`, tám raw CSV, manifest và từng receipt. Seed 42–43 được giữ nguyên; 82 lượt seed 44–46 chạy trong image package-matched, hai vCPU/7 GiB. FNR thứ Ba Brute Force còn 98–100% ở năm baseline; thứ Tư DoS/DDoS có chênh lệch lớn giữa mô hình; thứ Sáu FNR 86–89% trên mọi mô hình. Đây là mô tả theo ngày đã xem, ngoài mẫu số E1 và không phải holdout độc lập. Xem [CICIDS capture-day](cicids-day-e1-multiseed-progress.md) và [140 receipt](results/cicids-day-e1-multiseed-complete-20261219.json). Cập nhật 20/12: Colab CLI liệt kê một assignment A100 trạng thái IDLE; không có lệnh train đang chạy, chưa có train GPU còn thiếu.
 
 **Cập nhật bằng chứng ngày 18/12/2026.** **`main` là mốc chính để tiếp quản** repo `VietHann/xai-ids`; các commit audit/local mới nằm sau mốc bàn giao trước tích hợp [`19169d5`](https://github.com/VietHann/xai-ids/tree/19169d559551bc30aab67319cd13e6101bea2883). Không cần gộp các nhánh lịch sử; bắt đầu từ `main` và chỉ dùng một nhánh làm việc cho thay đổi kế tiếp.
 
