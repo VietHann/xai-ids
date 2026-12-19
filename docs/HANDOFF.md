@@ -1,5 +1,9 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
+**Suite phần mềm mới nhất (19/12/2026):** full packet suite đạt **443 passed,
+0 skipped, 5 warnings trong 89,62 giây**, gồm regression cho phép transfer
+CTU-IDSEVAL-6 và package inventory. Xem [receipt](results/test-suite-20261219-ctu-idseval6.md).
+
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
 trong 6 capture, FPR 0,63%, FNR 85,27% ± 7,83 pp qua năm seed; malware-1 AUC
