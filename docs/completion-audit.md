@@ -85,4 +85,4 @@ GeNIS multi-capture follow-up now has an additional post-score shift audit using
 
 Không tự lấp các điều kiện trên bằng cách gọi lại test đã xem là độc lập, dùng benchmark mô phỏng làm SOC load, hoặc trình bày attribution như quan hệ nhân quả.
 
-Gói aggregate lịch sử tại `.local/runs/final-delivery-20261220/` có 824 thành viên qua CRC và 823 mục SHA-256 trong manifest. Gói hiện hành tại `.local/runs/final-delivery-colab-20261220/` gồm source ZIP và archive Colab 2.465 file, report, checksum và manifest; không chứa PCAP hay per-flow traffic/scores.
+Gói aggregate lịch sử tại `.local/runs/final-delivery-20261220/` có 824 thành viên qua CRC và 823 mục SHA-256 trong manifest. Gói hiện hành tại `.local/runs/final-delivery-colab-20261220/` gồm source ZIP và archive Colab 2.465 file, report, checksum và manifest; không chứa raw PCAP; archive replay có model/checkpoint và score array dẫn xuất theo mẫu để tái lập, còn source ZIP không kèm dataset/output.

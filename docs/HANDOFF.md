@@ -36,7 +36,7 @@ nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-me
 MedBIoT preflight/PSI receipt binding, transfer CTU-IDSEVAL-6, gate IoMT v4 và E5 legacy resume. Xem
 [receipt](results/test-suite-20261220-e5-legacy-resume.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-colab-20261220/`; gồm source snapshot, full Colab output archive với 2.465 file, report, archive SHA-256 và manifest SHA-256. Gói aggregate lịch sử được giữ riêng. Raw PCAP không nằm trong gói.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-colab-20261220/`; gồm source snapshot, full Colab output archive với 2.465 file, report, archive SHA-256 và manifest SHA-256. Gói aggregate lịch sử được giữ riêng. Archive replay có model/checkpoint và score array theo từng mẫu để tái lập; không chứa raw PCAP. Source ZIP riêng không kèm dataset hay output theo dòng.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được

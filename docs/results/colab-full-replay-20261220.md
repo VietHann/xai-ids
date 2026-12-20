@@ -82,9 +82,10 @@ metadata input SHA khác nhau.
 
 ## Artifact và provenance
 
-Archive đầy đủ `output/` gồm 2.465 file E1, E2, E3, E4, E5, E6, report receipts, refit
-receipts và execution logs nằm cạnh gói ZIP cuối. SHA-256 của archive được
-ghi trong file `colab-full-replay-20261220.sha256`. Source validator fix nằm
+Archive `output/` gồm 2.465 file E1–E6, report/refit receipts và execution
+logs. Nó cũng giữ model/checkpoint cùng prediction arrays theo từng mẫu để
+tái lập; không có raw PCAP. SHA-256 nằm trong file
+`colab-full-replay-20261220.tar.gz.sha256`. Source validator fix nằm
 ở `Framework/e6_stage1_real_neighbors.py`; E5 legacy resume fix nằm ở
 `Framework/e5_simargl_public.py`. Hai source snapshot dùng để xác minh resume
 được giữ trong `docs/source-snapshots/`.
