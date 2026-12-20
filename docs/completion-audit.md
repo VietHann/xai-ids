@@ -10,7 +10,7 @@ hai tầng 0,62549. [Receipt](results/core-nsl-cleanroom-20261220.json).
 Full packet suite 465/0/19 warnings thuộc commit `6313a41`; targeted package
 suite đạt 4 passed trên handoff HEAD `0c62071`. Các commit sau đó chỉ thay
 tài liệu/receipt, không sửa executable source. [Receipt test mục tiêu](results/test-suite-package-20261220-current-head.md).
-Kiểm link nội bộ Markdown hiện có 1.394 target, không target nào thiếu. Đây là
+Kiểm link nội bộ Markdown hiện có 1.396 target, không target nào thiếu. Đây là
 traceability/packaging evidence; không chứng minh capture holdout độc lập,
 structural XAI faithfulness, SOC utility hay SLA. P8 vẫn là bản thảo chờ
 review học thuật và định dạng theo mẫu chính thức.
