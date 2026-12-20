@@ -8,10 +8,10 @@ Clean-room Core NSL từ source snapshot `0b4f412` tạo bundle mới có manife
 file và chạy cả hai nhánh mixed/clear; test FPR/FNR là 8,444%/17,619%, macro-F1
 hai tầng 0,62549. [Receipt](results/core-nsl-cleanroom-20261220.json).
 Full packet suite rerun trên commit `d66747c` đạt 465 passed, 0 skipped,
-19 warnings trong 54,86 giây. Targeted package suite đạt 4 passed trên handoff
-HEAD `0c62071`. [Receipt full suite](results/test-suite-20261220-current-head.md)
-và [receipt package](results/test-suite-package-20261220-current-head.md).
-Kiểm link nội bộ Markdown hiện có 1.398 target, không target nào thiếu. Đây là
+19 warnings trong 54,86 giây; targeted package suite đạt 4 passed trên HEAD
+`841b998`. [Receipt full suite](results/test-suite-20261220-current-head.md)
+và [receipt package hiện hành](results/test-suite-package-20261220-current-head.md).
+Kiểm link nội bộ Markdown hiện có 1.402 target, không target nào thiếu. Đây là
 traceability/packaging evidence; không chứng minh capture holdout độc lập,
 structural XAI faithfulness, SOC utility hay SLA. P8 vẫn là bản thảo chờ
 review học thuật và định dạng theo mẫu chính thức.
