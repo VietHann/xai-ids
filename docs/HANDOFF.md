@@ -46,6 +46,14 @@ nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-me
 0 skipped, 19 warnings trong 62,65 giây** trên commit `6313a41`; gồm ba test CUPID preflight mới và regression Core epoch resume, transfer, receipt binding, packetization, IoMT v4, E5 resume và package. Xem
 [receipt](results/test-suite-20261220-cupid-final.md).
 
+**Core demo clean-room cập nhật (20/12/2026):** source ZIP commit `0b4f412`
+được giải nén và chạy train seed 42 từ hai file NSL-KDD đã xác minh hash,
+trong thư mục bundle/work mới. Mixed đạt 4 dòng/2 alert/2 explanation; clear
+2 dòng/0 alert/0 Stage 2. Gate FPR test 8,444%, FNR 17,619%, end-to-end
+macro-F1 0,62549; R2L recall 32,86%, U2R 23,88%. [Receipt hash-bound](results/core-nsl-cleanroom-20261220.json)
+và [runbook cập nhật](core-nsl-reproduce.md). Đây là benchmark offline, không
+phải holdout mới, PCAP/live ingest hay SLA.
+
 **Holdout inventory re-audit:** toàn bộ 57 PCAP/PCAPNG paths trong `.local/data`
 gồm 47 nội dung hash duy nhất; mười path trùng là bản v2/v3 của cùng mười
 capture IoMT. Mọi nhóm capture đã có preflight/report; inventory hiện không có

@@ -151,3 +151,21 @@ clear path cho 2 dòng: 0 alert, 0 explanation, `stage2_ms=0`. JSON/HTML
 được sinh cho cả hai; mẫu chỉ được chọn để kích hoạt hai nhánh, không dùng
 làm metric. Receipt aggregate và hash nằm tại
 [core-nsl-source-zip-cleanroom-20261220.json](results/core-nsl-source-zip-cleanroom-20261220.json).
+
+### Xác nhận lại bằng source bàn giao hiện hành
+
+Ngày 20/12/2026, mình giải nén source ZIP ở commit `0b4f412` vào thư mục
+source mới, dùng đúng `scripts/local.sh` trong bản giải nén và một thư mục
+work mới. Seed 42 train từ hai file NSL-KDD đã kiểm hash, không đọc bundle hay
+checkpoint cũ. Docker `xai-ids:core` dùng Python 3.12.16, PyTorch CPU và hai
+luồng. Bundle mới có manifest hash cho 33 file; test có 22.544 dòng.
+
+Gate chọn threshold `0,00470169`, FPR validation `0,995%`; trên test FPR là
+`8,444%`, FNR `17,619%`, ROC-AUC `0,9609`, AP `0,9660`, end-to-end macro-F1
+`0,62549`. R2L recall là `32,86%` (support 2.885), U2R recall `23,88%`
+(support 67). Demo từ bundle này trả mixed **4 dòng / 2 alert / 2 explanation**
+và clear **2 dòng / 0 alert / 0 explanation**; clear không gọi Stage 2
+(`stage2_ms=0`). Receipt hash-bound là
+[core-nsl-cleanroom-20261220.json](results/core-nsl-cleanroom-20261220.json).
+Đây là xác nhận tái lập của người thực hiện, chưa phải đánh giá độc lập của
+bên nghiệm thu và không chứng minh SLA hay hiệu quả trên PCAP/live traffic.

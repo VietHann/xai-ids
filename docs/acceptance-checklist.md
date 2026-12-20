@@ -103,10 +103,13 @@ E6 follow-up GeNIS ngoài mẫu số: sau sửa padding, paired TreeSHAP trên 2
 
 ## Thứ tự để hoàn thiện
 
-1. **Khóa gói demo.** Dùng [kịch bản CPU NSL](demo-nsl-runbook.md), ghi commit,
-   phiên bản runtime, seed, dữ liệu, số cảnh báo/bypass và tải xem lại.
-   Xong khi người nghiệm thu chạy lại từ thư mục trống, không phải xin
-   checkpoint cũ; diễn giải rõ đây là demo nghiên cứu offline.
+1. **Khóa gói demo.** Đã chạy clean-room từ source ZIP hiện hành `0b4f412`,
+   thư mục bundle mới và NSL-KDD hash-verified; mixed có 2/4 alert và 2
+   explanation, clear có 0/2 alert và bỏ qua Stage 2. [Receipt đầy đủ](results/core-nsl-cleanroom-20261220.json)
+   và [runbook](demo-nsl-runbook.md) ghi runtime, hashes và giới hạn. Đây là
+   xác nhận tái lập của người thực hiện; còn chờ bên nghiệm thu chạy độc lập
+   nếu cần xác nhận ngoài nhóm nghiên cứu. Diễn giải như demo offline, không
+   phải PCAP/live IDS hay SLA.
 2. **Khóa một bài kiểm chuyển nguồn trước khi chỉnh model.** Cố định nguồn,
    nhãn, session/capture grouping, xử lý trùng và chính sách FPR/FNR.
    Chọn cấu hình và ngưỡng từ train/validation; giữ tập mới chưa xem.
