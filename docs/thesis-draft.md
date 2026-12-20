@@ -30,7 +30,7 @@ Ma trận chính gồm 105 lượt E1 (7 mô hình × 3 nguồn × 5 seed), 40 l
 
 Transfer CICIDS E1 frozen sang CTU-IDSEVAL-6 v1 bổ sung score-blind diagnostic trên sáu capture: join giữ 8,33% dòng CFM, FNR là 85,27% ± 7,83 pp và malware-1 AUC 0,008. Kết quả này cho thấy suy giảm operating point ở phần dữ liệu ghép được, nhưng coverage và nhãn publisher giới hạn mức suy rộng.
 
-CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet suite hiện tại đạt **462 passed, 0 skipped, 19 warnings trong 69,11 giây** ([receipt](results/test-suite-20261220-final-completion-audit.md)). Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
+CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet suite hiện tại đạt **465 passed, 0 skipped, 19 warnings trong 62,65 giây** ([receipt](results/test-suite-20261220-cupid-final.md)). Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
 
 **Từ khóa:** IDS; XAI; LightGBM; TabNet; SHAP; LIME; mất cân bằng dữ liệu; chuyển miền.
 
@@ -203,7 +203,7 @@ Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng 
 
 ### 3.7. Kiểm thử phần mềm
 
-Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, 2 vCPU, 7 GiB: **462 passed, 0 skipped, 19 warnings trong 69,11 giây**. Suite gồm code contract, CLI/package, provenance guards, resume/parity, report/orchestration, packetization và transfer receipts. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt mới nhất](results/test-suite-20261220-final-completion-audit.md).
+Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, 2 vCPU, 7 GiB: **465 passed, 0 skipped, 19 warnings trong 62,65 giây**. Suite gồm code contract, CLI/package, provenance guards, resume/parity, report/orchestration, packetization và transfer receipts. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt mới nhất](results/test-suite-20261220-cupid-final.md).
 
 ## Kết luận và hướng phát triển
 
@@ -226,7 +226,7 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 9. XAI-IDS, [data provenance and holdout audit](data-provenance-and-holdout.md).
 10. XAI-IDS, [local runtime and reproducibility](local-runtime.md).
 11. XAI-IDS, [Core NSL-KDD](core-nsl-reproduce.md), [CICIDS-2017](core-cicids-reproduce.md) and [SIMARGL Stage 1](core-simargl-reproduce.md) runbooks.
-12. XAI-IDS, [latest full packet suite receipt](results/test-suite-20261220-final-completion-audit.md) and [handoff package](HANDOFF.md).
+12. XAI-IDS, [latest full packet suite receipt](results/test-suite-20261220-cupid-final.md) and [handoff package](HANDOFF.md).
 13. XAI-IDS, [CICIDS2018 two-stage transfer](cicids2018-two-stage-transfer.md).
 14. XAI-IDS, [TRUST Lab transfer](trustlab-transfer-full.md).
 15. XAI-IDS, [CIC-ToN-IoT transfer](cic-ton-transfer-full.md).
