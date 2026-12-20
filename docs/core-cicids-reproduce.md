@@ -14,8 +14,12 @@ python Framework/cic_core.py train \
 
 Thư mục output phải mới hoặc rỗng cho lượt mới. Nếu bị ngắt, giữ output và
 chạy lại lệnh cùng tham số với `--resume`; stage đã hoàn tất chỉ được dùng
-lại khi hash/receipt khớp. Stage dở được giữ trong `.recovery/` rồi chạy lại
-từ đầu; TabNet không resume giữa epoch. Tái lập split cố định theo dòng 60/10/30 từ tập đã
+lại khi hash/receipt khớp. Stage 2 TabNet giữ checkpoint epoch khi inventory
+an toàn và tiếp tục sau khi kiểm lại identity của dữ liệu sau resampling,
+recipe, seed, runtime và source. Checkpoint thiếu/hỏng/không khớp được giữ
+trong `.recovery/` rồi Stage 2 chạy lại từ đầu; các stage khác chỉ resume ở
+ranh giới stage. Xem [receipt kiểm resume](results/core-tabnet-resume-recheck-20261220.md).
+Tái lập split cố định theo dòng 60/10/30 từ tập đã
 lọc/bỏ trùng. MaxAbs fit chỉ từ train và áp tới các tập còn lại; không
 resample trước khi chia. Chỉ TabNet tầng 2 cân bằng attack train; val/test
 giữ tự nhiên. Giữ kế hoạch ngân sách E2, trần danh nghĩa 1.600 bước tối

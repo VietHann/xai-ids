@@ -25,11 +25,15 @@ python Framework/nsl_core.py train \
 
 Nếu train bị gián đoạn, giữ nguyên thư mục output và chạy lại đúng lệnh với
 `--resume`. Resume chỉ tái sử dụng stage đã hoàn tất và khớp receipt SHA
-(preprocessing, Stage 1, Stage 2, E3); output dở hoặc sai hash được lưu dưới
-`.recovery/` trước khi stage tương ứng chạy lại. TabNet không resume từ giữa
-epoch; ngắt giữa Stage 2 sẽ bắt đầu lại Stage 2. Thay đổi file nguồn, seed,
-thread, package hoặc code làm lệnh từ chối resume; tạo thư mục output mới cho
-một cấu hình nghiên cứu mới.
+(preprocessing, Stage 1, Stage 2, E3). Nếu TabNet Stage 2 bị ngắt, Core giữ
+checkpoint epoch chỉ khi checkpoint có receipt và inventory an toàn; runner
+TabNet tiếp tục sau khi kiểm lại hash dữ liệu sau resampling, recipe, seed,
+runtime và mã nguồn. Nếu checkpoint thiếu, hỏng hoặc không khớp, dữ liệu dở
+được lưu dưới `.recovery/` rồi Stage 2 chạy lại từ đầu. Các stage khác không
+checkpoint giữa stage. Thay đổi file nguồn, seed, thread, package hoặc code
+làm Core từ chối resume; tạo thư mục output mới cho một cấu hình nghiên cứu
+mới. Phép thử ngắt sau hai epoch và đối chiếu xác suất/metadata được ghi trong
+[receipt kiểm resume](results/core-tabnet-resume-recheck-20261220.md).
 
 Tạo hai CSV **minh họa**, không phải tập đánh giá: chọn 2 dòng đi qua gate,
 2 dòng không qua, và một tệp riêng 2 dòng không qua. Chọn cố ý từ điểm
