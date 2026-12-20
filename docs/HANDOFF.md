@@ -19,7 +19,7 @@ threshold nguồn. Đây là transfer exploratory: CSV không giữ capture/sess
 key, CICFlowMeter version chưa pin và labels chưa adjudicate độc lập. Không
 đổi mẫu số SIMARGL2021 public `LABEL`; SIMARGL2022 và CUPID báo riêng.
 [Report, protocol, preflight và transfer receipt](cupid-human-stage1-transfer-20261220.md).
-Source ZIP được dựng lại tại commit `c0c08f3` và không chứa raw CUPID CSV.
+Source ZIP được dựng lại tại commit `219b961` và không chứa raw CUPID CSV.
 
 **Cập nhật 20/12/2026:** tiền kiểm IoT-PRISM r1.3 không đạt điều kiện transfer
 với model CICIDS E1 15 feature và không cung cấp partition test PCAP độc lập;
