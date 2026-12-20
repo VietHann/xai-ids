@@ -1,5 +1,12 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
+**Bàn giao PTIT, 21/12/2026:** đề cương gốc được xác nhận thuộc PTIT, lớp
+M25CQHT01-B; phần P8 đã có bản thảo PDF 19 trang và trích yếu PDF 4 trang
+(3 trang nội dung), cùng Markdown trong repo. Package test trên image packet
+đạt 4/4 sau khi đưa trích yếu vào inventory ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
+Source và gói kết quả đang theo commit `580907d`; chưa phải hồ sơ nộp chính thức
+vì còn chữ ký tác giả, front matter/hồ sơ của PTIT và review học thuật.
+
 **Cập nhật 20/12/2026:** đã tiền kiểm IoT-PRISM r1.3 bằng Zenodo metadata và
 feature-role schema; schema chưa tương thích đầy đủ với checkpoint E1 15 cột và
 release CICIoMT chỉ tái dựng PCAP Wi-Fi/MQTT train, nên không tải archive hoặc

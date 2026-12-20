@@ -54,6 +54,7 @@ Sau khi chốt source ZIP và receipt clean-room, test package chạy trên HEAD
 Full suite chạy lại trên source `ddbba523c47ae6b8ad98660d18864da090f65b5c`, đạt
 **465 passed, 0 skipped, 19 warnings trong 92,65 giây**
 ([receipt mới nhất](results/test-suite-20261220-current-head.md)).
+Sau khi đưa trích yếu PTIT vào inventory đóng gói, suite riêng `tests/test_research_package.py` đạt **4/4** trên image `xai-ids:packet` ([receipt](results/test-suite-package-20261221-ptit-handoff.md)); đây không thay full suite.
 Targeted package suite chạy tiếp trên HEAD `6ce092f` đạt **4 passed trong
 3,60 giây** ([receipt](results/test-suite-package-20261220-current-head.md)).
 
