@@ -30,7 +30,7 @@ Ma trận chính gồm 105 lượt E1 (7 mô hình × 3 nguồn × 5 seed), 40 l
 
 Transfer CICIDS E1 frozen sang CTU-IDSEVAL-6 v1 bổ sung score-blind diagnostic trên sáu capture: join giữ 8,33% dòng CFM, FNR là 85,27% ± 7,83 pp và malware-1 AUC 0,008. Kết quả này cho thấy suy giảm operating point ở phần dữ liệu ghép được, nhưng coverage và nhãn publisher giới hạn mức suy rộng.
 
-CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet suite hiện tại đạt **462 passed, 0 skipped, 19 warnings trong 78,31 giây** ([receipt](results/test-suite-20261220-final-handoff.md)). Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
+CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Full packet suite hiện tại đạt **462 passed, 0 skipped, 19 warnings trong 50,01 giây** ([receipt](results/test-suite-20261220-thesis-tables.md)). Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
 
 **Từ khóa:** IDS; XAI; LightGBM; TabNet; SHAP; LIME; mất cân bằng dữ liệu; chuyển miền.
 
@@ -118,6 +118,20 @@ Bổ sung phép chuyển phiên bản hậu kiểm dùng Core Stage 1 SIMARGL202
 
 CTU-IDSEVAL-6 v1 bổ sung sáu capture external, nhưng source CICIDS extractor không được pin nên đây là cross-extractor diagnostic. Score-blind join giữ 15.238/182.931 CFM rows (8,33%), gồm 762 Normal, 12.264 Attack và 2.212 Background loại khỏi binary metrics. Năm model seed có FPR 0,63% ± 0,06 pp và FNR 85,27% ± 7,83 pp tại threshold E1 giữ nguyên. AUC gộp 0,871 che khác biệt capture; malware-1 AUC chỉ 0,008, trong khi malware-2 0,734. Ba port-scan capture có lần lượt 5, 2 và 84 joined attack rows, không có benign nên không tính within-capture AUC. Vì coverage thấp/không đồng đều và nhãn publisher chưa adjudicate độc lập, kết quả cho thấy operating point chuyển miền yếu trên phần ghép được nhưng không phải holdout confirmatory [36]. Bảng per-seed, confusion counts và biểu đồ FNR theo capture đi kèm trong receipt package.
 
+**Bảng 3.1. LightGBM Stage 1 trên primary E1 (mean ± SD qua năm seed)**
+
+| Bộ dữ liệu / split | FPR test | FNR test |
+|---|---:|---:|
+| NSL-KDD, KDDTest+ | 8,44% ± 0,00% | 17,62% ± 0,00% |
+| CICIDS-2017, row split | 1,0281% ± 0,0192% | 0,0078% ± 0,0036% |
+| SIMARGL2021 public `LABEL`, grouped-vector | 0,982% ± 0,017% | 0,014% ± 0,006% |
+
+Threshold được chọn trên validation với ngân sách FPR 1%; đây là độ biến thiên seed trên cùng split, không phải độ bất định giữa các capture. Riêng SIMARGL grouped-vector là random vector split, không phải capture/session holdout [7–9].
+
+![Mean test FPR/FNR của bảy mô hình E1 trên ba benchmark](results/e1-primary-test-fpr-fnr-20261219.png)
+
+*Hình 3.1. Mean test FPR và FNR qua năm seed; mỗi benchmark dùng trục độc lập. Giá trị mean ± SD đầy đủ nằm trong [CSV tổng hợp E1](results/e1-primary-test-summary-20261219.csv).*
+
 MedBIoT Mirai lock là phép transfer single-class hậu kiểm khác, đã khóa cặp capture cùng thiết bị trước scoring. Trên 43.685 benign rows, năm seed cho FPR 20,35% ± 44,36 pp; seed 43 có FPR 99,70%, các seed còn lại 0,42–0,59%. Trên 382 Mirai C&C rows, FNR là 29,32% ± 0,26 pp. Do mỗi file có một capture-level class label, không gộp confusion matrix/AUC và không xem các flow là nhãn đã adjudicate độc lập. PSI sau scoring so sánh phân phối CICIDS source-train với target đã source-scale: `Init_Win_bytes_backward` có PSI 18,00 ở benign, `Subflow Fwd Bytes` PSI 9,53 ở attack. Kết quả đơn biến hậu nghiệm không xác định nguyên nhân sai báo seed và không vào denominator E1/E6 [37].
 
 CICIDS2017→CICIDS2018 two-stage transfer trên 63.195.145 rows/10 archive members có Stage 1 FNR 80,24% ± 8,95 điểm phần trăm, FPR 8,01% ± 2,03 điểm; Stage 2 accuracy có điều kiện 29,32% ± 12,57; end-to-end macro-F1 0,2778 ± 0,0797. Target archive đã được dùng trong một transfer nhị phân trước đó; đây là post-hoc exploratory. TRUST Lab, CIC-ToN-IoT và CIC-UNSW transfers cũng cho FNR cao. Những kết quả này là bằng chứng âm tính về chuyển miền, không nên sửa threshold hồi tưởng để biến chúng thành kết quả tốt [13–17].
@@ -128,15 +142,44 @@ E2 macro-F1 của TabNet+k-Means SMOTE là 0,5882 ± 0,0721 NSL và 0,6676 ± 0,
 
 E3 macro-F1 end-to-end: hai tầng + TabNet 0,6188 NSL/0,5283 CICIDS; hai tầng + LightGBM attack-only 0,6753/0,6000; LightGBM một tầng 0,7106/0,6447. Kiến trúc hai tầng tách nhiệm vụ nhưng chưa cho thấy cải thiện tổng thể ở các split đã đo. Review flag có thể được bật/tắt mà không đổi score, label hay alert ID; lợi ích SOC chưa được rating độc lập [20, 21].
 
+**Bảng 3.2. Macro-F1 end-to-end E3 trên cùng split/seed**
+
+| Bộ dữ liệu | Hai tầng + TabNet | Hai tầng + LightGBM attack-only | LightGBM một tầng |
+|---|---:|---:|---:|
+| NSL-KDD | 0,6188 | 0,6753 | 0,7106 |
+| CICIDS-2017 | 0,5283 | 0,6000 | 0,6447 |
+
+Các giá trị là mean qua năm seed; macro-F1 không làm mất đi lỗi gate: Stage 2 không thể khôi phục attack đã bị Stage 1 bỏ sót. Per-class/support và E2 oracle nằm trong [bảng E2](e2-matched-results.md) và [bảng E3](e3-matched-results.md).
+
 ### 3.4. E5 và hiệu năng
 
 Stage 1 TreeSHAP/LIME census giải thích 382.190 alert qua gate trong scope ba nguồn/năm seed; SIMARGL grouped-vector Stage 1 LIME có coverage 196.207/196.207. Stage 2 masks/LIME trên NSL/CICIDS giải thích 185.983 alerts. KernelSHAP TabNet census có 56.960 NSL và 129.023 CICIDS alert; dùng 256 masks/alert tại seed 42, p50 latency khoảng 73,5–79,2 ms và p95 112,2–119,4 ms trên T4. Stage 1 LIME mean latency: 56,06 ms NSL, 27,41 ms CICIDS, 20,17 ms SIMARGL; mean R² lần lượt 0,2590, 0,1188, 0,1854. Coverage cho biết lời giải thích được tạo, không cho biết lời giải thích có đúng hay bao phủ attack bị gate bỏ sót [26–29].
+
+**Bảng 3.3. Coverage và chỉ số Stage 1 LIME qua năm seed**
+
+| Nguồn | Alert được giải thích | Mean R² | Mean latency |
+|---|---:|---:|---:|
+| NSL-KDD | 56.960 | 0,2590 | 56,06 ms |
+| CICIDS-2017 | 129.023 | 0,1188 | 27,41 ms |
+| SIMARGL2021 grouped-vector | 196.207 | 0,1854 | 20,17 ms |
+
+R² là fidelity proxy trên các mẫu đã chọn, không phải tỷ lệ lời giải thích đúng. Kết quả theo lớp, seed, additivity và latency quantile nằm trong [E5 Stage 1 LIME census](e5-stage1-lime-full-census.md).
 
 Core CLI chạy detect-and-explain từ bundle trên Docker CPU. Benchmark SIMARGL 249.293 rows đo transform+score p50/p95 0,374/0,419 giây; CLI cap hai TreeSHAP explanations hết 8,03 giây. Diagnostic CTU bổ sung đo model-only LightGBM inference trên 15.238 joined rows: 0,048–0,099 giây, khoảng 131.642–271.026 rows/s qua năm model seed; phép đo không gồm join, feature scaling hay XAI. Đây là batch throughput offline, không phải end-to-end latency/SLA live [23–25, 36]. XAI đồng thời giảm detect-only throughput khoảng 17% trong benchmark được báo [23–25].
 
 ### 3.5. E6 và chất lượng lời giải thích
 
 Real-neighbor LIME Stage 1 MAE/baseline hằng lần lượt là 0,2436/0,4002 NSL, 0,6304/0,2123 CICIDS và 0,640/0,075 SIMARGL grouped-vector. LIME vượt baseline ở NSL nhưng kém ở CICIDS/SIMARGL; Stage 2 LIME cũng kém baseline aggregate trên NSL/CICIDS [30–32]. Không có fidelity tốt đồng đều.
+
+**Bảng 3.4. E6 Stage 1 LIME real-neighbor fidelity và feature-deletion sensitivity**
+
+| Nguồn | LIME MAE | Baseline hằng MAE | Top-5 score-change trừ random |
+|---|---:|---:|---:|
+| NSL-KDD | 0,2436 | 0,4002 | +0,219 |
+| CICIDS-2017 | 0,6304 | 0,2123 | +0,070 |
+| SIMARGL2021 grouped-vector | 0,640 | 0,075 | +0,224 |
+
+Deletion là mean qua năm seed; median/mode replacement có thể sinh flow lai. Vì vậy cột cuối là sensitivity theo intervention, không chứng minh causal hoặc operational faithfulness [30–33].
 
 Trong feature deletion, score-change top-5 trừ random dương ở các cấu hình đã đo: Stage 1 TreeSHAP/LIME là +0,347/+0,219 NSL, +0,311/+0,070 CICIDS, +0,245/+0,224 SIMARGL; Stage 2 masks/LIME là +0,450/+0,329 NSL (grouped; +0,465 standard) và +0,267/+0,377 CICIDS. Thay feature bằng median/mode có thể tạo flow lai không hợp lệ; kết quả là sensitivity theo intervention, không phải nguyên nhân/operational faithfulness [33].
 
@@ -146,11 +189,21 @@ IoT-23 Capture 3 packetization sensitivity khóa 20 flow mỗi lớp trước sc
 
 Top-5 feature name overlap với Tables 10–12 của XAI-IDS (2024) trên SIMARGL grouped-vector E5 là 3/5 Normal, 2/5 DoS, 4/5 Port Scanning; CICIDS là 1–4/5 theo lớp và NSL là 0–3/5. Bảng SIMARGL dùng E5 summary đã xác nhận bằng artifact receipt khớp E1 grouped-vector manifest; kết quả RQ5 trước đó dùng E5 legacy đã bị supersede. Đây vẫn là so sánh mô tả vì model, aggregation, schema và mẫu không được khóa giống bài gốc; không gọi là replication [1, 35]. Bài gốc cũng cảnh báo Destination Port và TCP_WIN_SCALE_IN có thể phản ánh bias trong quá trình sinh dữ liệu. Human evaluation của explanation được bài báo đề xuất cho nghiên cứu tương lai; hiện repo chưa có SOC ratings, nên overlap feature không nói lên analyst utility.
 
+**Bảng 3.5. Top-5 feature-name overlap với Tables 10–12 của XAI-IDS (2024)**
+
+| Nguồn | Kết quả overlap đã báo |
+|---|---|
+| SIMARGL2021 grouped-vector | Normal 3/5; DoS 2/5; Port Scanning 4/5 |
+| CICIDS-2017 | 1–4/5 theo lớp |
+| NSL-KDD | 0–3/5 theo lớp |
+
+Đây là so sánh theo tên đặc trưng, không phải tái lập cùng model, dữ liệu, aggregation hay phương pháp của bài gốc [1, 35].
+
 Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng nghĩa hữu ích cho analyst; (ii) internal validity: SIMARGL cũ có lỗi curation, đã loại khỏi kết luận chính; (iii) external validity: split chính chưa theo capture/session; transfer ngoài miền có recall thấp và join/extractor limitations; (iv) statistical validity: 5 seeds trên cùng test không phải 5 holdout độc lập, lớp hiếm có support nhỏ; (v) operational validity: Core nhận flow-feature CSV, chưa đánh giá packet ingest/live SLA và chưa có SOC ratings.
 
 ### 3.7. Kiểm thử phần mềm
 
-Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, 2 vCPU, 7 GiB: **462 passed, 0 skipped, 19 warnings trong 78,31 giây**. Suite gồm code contract, CLI/package, provenance guards, resume/parity, report/orchestration, packetization và transfer receipts. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt mới nhất](results/test-suite-20261220-final-handoff.md).
+Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, 2 vCPU, 7 GiB: **462 passed, 0 skipped, 19 warnings trong 50,01 giây**. Suite gồm code contract, CLI/package, provenance guards, resume/parity, report/orchestration, packetization và transfer receipts. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt mới nhất](results/test-suite-20261220-thesis-tables.md).
 
 ## Kết luận và hướng phát triển
 

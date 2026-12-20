@@ -23,6 +23,7 @@ Framework/KDDTest+.txt
 # Generated plots
 *.png
 !images/*.png
+!docs/results/e1-primary-test-fpr-fnr-20261219.png
 
 # Checkpoints / IDE
 .ipynb_checkpoints/
