@@ -26,12 +26,13 @@ anchor; kết quả seed 42 có surrogate R² trung bình 0,308 (NSL-KDD), 0,086
 không tái hiện ổn định điểm số quanh mọi anchor; không dùng chúng để tuyên bố
 faithfulness cao.
 
-Số 30 trong execution plan là số report commands E3, không phải toàn bộ số
-tổ hợp E3. Lệnh `e3_prepare.py` sinh 10 baseline TabNet một tầng ngoài 20
-evaluation report single-LightGBM/two-stage TabNet/two-stage LightGBM. Do đó
-canonical E3 gồm 4 hệ thống × 2 dataset × 5 seed = 40 tổ hợp; mỗi tổ hợp có
-validation và test rows trong [bảng E3](../e3-matched-results.md). Artifact
-audit đếm riêng report receipts với [test metrics](e3-matched-results.md).
+Số 30 trong execution plan là số report commands E3 cho single-LightGBM và
+hai cấu hình hai tầng. Lệnh prepare còn tạo baseline TabNet một tầng cho 10
+dataset/seed và artifacts Stage 1/Stage 2 dùng chung; vì vậy canonical E3 có
+4 hệ thống × 2 dataset × 5 seed = 40 tổ hợp, tương ứng 80 validation/test
+rows trong [bảng E3](../e3-matched-results.md) và
+[`metrics.csv`](e3-matched/metrics.csv). Đây là 30 report commands cộng 10
+baseline TabNet, không phải chỉ 30 tổ hợp E3.
 
 ## Kết quả E1 chính
 
