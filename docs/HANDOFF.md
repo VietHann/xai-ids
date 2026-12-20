@@ -51,8 +51,9 @@ nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-me
 Sau khi chốt source ZIP và receipt clean-room, test package chạy trên HEAD
 `0c62071` đạt **4 passed** ([receipt lịch sử](results/test-suite-package-20261220-0c62071.md));
 đây là kiểm tra bổ sung đúng phạm vi đóng gói, không phải full suite mới.
-Full suite sau đó chạy lại trên source `9ff215a`, tiếp tục đạt **465 passed,
-0 skipped, 19 warnings trong 56,27 giây** ([receipt mới nhất](results/test-suite-20261220-current-head.md)).
+Full suite chạy lại trên source `ddbba523c47ae6b8ad98660d18864da090f65b5c`, đạt
+**465 passed, 0 skipped, 19 warnings trong 92,65 giây**
+([receipt mới nhất](results/test-suite-20261220-current-head.md)).
 Targeted package suite chạy tiếp trên HEAD `6ce092f` đạt **4 passed trong
 3,60 giây** ([receipt](results/test-suite-package-20261220-current-head.md)).
 
