@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-20T14:29:21Z",
+  "source": "authenticated Colab CLI read-only status and usage",
+  "reported_hardware": "A100",
+  "reported_session_status": "IDLE",
+  "active_assignments": 1,
+  "compute_units_remaining": 283.73,
+  "reported_usage_rate_per_hour": 9.59,
+  "account_identifier_included": false,
+  "xai_ids_run_started_during_audit": false,
+  "conclusion": "The reauthenticated assignment is idle. Existing E1-E6 replay is complete, so no duplicate GPU run was started."
+}

@@ -24,6 +24,11 @@ còn yếu. SIMARGL public v1 `LABEL` vẫn là mẫu số chính; SIMARGL2022 b
 Colab replay dùng runtime thư viện khác nên không thay E1 canonical. Xem
 [báo cáo, provenance, artifact inventory và giới hạn](results/colab-full-replay-20261220.md).
 
+**Colab sau đăng nhập lại:** read-only CLI check lúc 14:29 UTC báo assignment
+A100 IDLE, balance 283,73 CU; không có lượt XAI-IDS mới được khởi chạy vì ma
+trận E1–E6 đã hoàn tất. Receipt không lưu email/account ID
+([status](results/colab-status-audit-20261220-reauth.json)).
+
 **Rà soát bản thảo P8, 20/12/2026:** bổ sung nguồn gốc học thuật cho TabNet,
 SMOTE, LightGBM, NSL-KDD, CICIDS-2017 và SIMARGL2021; thay tham chiếu suite
 cũ bằng receipt full-suite mới nhất. Số tham khảo 1–43 liên tục, mọi trích dẫn
