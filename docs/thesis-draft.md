@@ -24,7 +24,7 @@ chứng minh nguyên nhân. [Report/receipts](e6-medbiot-mirai-lock-transfer.md)
 
 ## Tóm tắt
 
-Đề án nghiên cứu pipeline phát hiện xâm nhập mạng có giải thích theo kiến trúc hai giai đoạn. LightGBM Stage 1 phân loại Normal/Attack với ngưỡng chọn trên validation theo ngân sách FPR; TabNet Stage 2 phân loại loại tấn công trên các mẫu attack đi qua gate. Stage 2 được so sánh giữa không resample, SMOTE, k-Means SMOTE và một số baseline. Khối XAI dùng TreeSHAP, LIME và TabNet masks; đánh giá coverage, fidelity, agreement, stability và runtime.
+Đề án nghiên cứu pipeline phát hiện xâm nhập mạng có giải thích theo kiến trúc hai giai đoạn. LightGBM Stage 1 phân loại Normal/Attack với ngưỡng chọn trên validation theo ngân sách FPR; TabNet Stage 2 phân loại loại tấn công trên các mẫu attack đi qua gate. Stage 2 được so sánh giữa không resample, SMOTE, k-Means SMOTE và một số baseline [38–40]. Khối XAI dùng TreeSHAP, LIME và TabNet masks [3, 4, 38]; đánh giá coverage, fidelity, agreement, stability và runtime.
 
 Ma trận chính gồm 105 lượt E1 (7 mô hình × 3 nguồn × 5 seed), 40 lượt E2 và 40 lượt E3 trong scope NSL-KDD/CICIDS-2017. SIMARGL chính là archive public RoEduNet-SIMARGL2021 v1 `LABEL`, còn SIMARGL2022 v1 `ALERT` được báo riêng. Kết quả không chứng minh hai tầng hoặc k-Means SMOTE vượt trội ổn định: LightGBM một tầng có macro-F1 E3 cao hơn các đối chứng hai tầng ở các split đã chạy. Threshold đạt ngân sách validation không bảo đảm FPR test hay miền khác. E5 tạo được explanation cho alert qua gate trong census đã đo; E6 cho fidelity LIME trái chiều và sensitivity theo phép thay feature. SHAP additivity không đồng nghĩa với faithful explanation.
 
@@ -64,7 +64,7 @@ Mục tiêu là xây dựng pipeline hai giai đoạn có khả năng giải th�
 - **RQ4:** SHAP, LIME và TabNet masks có fidelity, agreement, stability ra sao?
 - **RQ5:** Top features có trùng với các bảng theo attack type của XAI-IDS (2024) không?
 
-Phạm vi chính gồm NSL-KDD, CICIDS-2017 và RoEduNet-SIMARGL2021 public v1 `LABEL`. Đây không phải sensor CSV `ALERT`; SIMARGL2022 `ALERT` được báo riêng. Theo thiết kế gốc, SIMARGL chỉ dùng cho Stage 1 và giải thích alert; Stage 2 tập trung NSL/CICIDS. Nội dung LLM đã bị loại khỏi đề cương trong báo cáo giải trình chỉnh sửa, nên đề án dùng XAI tiêu chuẩn, không sinh diễn giải bằng LLM.
+Phạm vi chính gồm NSL-KDD [42], CICIDS-2017 [43] và RoEduNet-SIMARGL2021 public v1 `LABEL` [41]. Đây không phải sensor CSV `ALERT`; SIMARGL2022 `ALERT` được báo riêng. Theo thiết kế gốc, SIMARGL chỉ dùng cho Stage 1 và giải thích alert; Stage 2 tập trung NSL/CICIDS. Nội dung LLM đã bị loại khỏi đề cương trong báo cáo giải trình chỉnh sửa, nên đề án dùng XAI tiêu chuẩn, không sinh diễn giải bằng LLM.
 
 ### 1.5. Đóng góp và ranh giới
 
@@ -74,7 +74,7 @@ Phạm vi chính gồm NSL-KDD, CICIDS-2017 và RoEduNet-SIMARGL2021 public v1 `
 
 ### 2.1. Kiến trúc
 
-Đầu vào Core là CSV chứa flow features đã trích xuất. Bundle lưu schema, preprocessing đã fit, model, threshold và metadata. Stage 1 LightGBM quyết định Normal/Attack; alert chuyển sang Stage 2 TabNet để gán loại tấn công. Pipeline tạo prediction, score, cờ review tùy chọn và explanation payload; báo cáo có thể xuất JSON/HTML. Hiện đây là flow-feature offline, chưa có bằng chứng thu nhận PCAP trực tiếp hoặc SLA live.
+Đầu vào Core là CSV chứa flow features đã trích xuất. Bundle lưu schema, preprocessing đã fit, model, threshold và metadata. Stage 1 LightGBM [40] quyết định Normal/Attack; alert chuyển sang Stage 2 TabNet [38] để gán loại tấn công. Pipeline tạo prediction, score, cờ review tùy chọn và explanation payload; báo cáo có thể xuất JSON/HTML. Hiện đây là flow-feature offline, chưa có bằng chứng thu nhận PCAP trực tiếp hoặc SLA live.
 
 Do lỗi Stage 1 truyền sang toàn bộ hệ thống, báo cáo Stage 2 oracle (nhận true attack rows) tách biệt với end-to-end. Một mẫu bị gate bỏ không thể được phục hồi ở Stage 2.
 
@@ -90,11 +90,11 @@ E1 so sánh ADA, DNN, KNN, LightGBM, MLP, Random Forest và SVM trên 3 nguồn 
 
 ### 2.4. Stage 2
 
-TabNet được train trên attack-only data. Các recipe gồm không resample, SMOTE, k-Means SMOTE, với LightGBM attack-only và single-stage models làm đối chứng. Oversampling chỉ dùng train. Báo cáo oracle và end-to-end riêng; per-class metrics kèm support. Lớp không có support được đánh dấu unavailable, không gán metric giả.
+TabNet [38] được train trên attack-only data. Các recipe gồm không resample, SMOTE [39], k-Means SMOTE [5], với LightGBM attack-only và single-stage models làm đối chứng. Oversampling chỉ dùng train. Báo cáo oracle và end-to-end riêng; per-class metrics kèm support. Lớp không có support được đánh dấu unavailable, không gán metric giả.
 
 ### 2.5. XAI và đánh giá
 
-TreeSHAP giải thích Stage 1; LIME tạo giải thích cục bộ; TabNet masks mô tả phân bổ đặc trưng của Stage 2. E5 đo coverage alert, xếp hạng feature, output theo lớp và latency. E6 đo fidelity, agreement, stability, feature deletion và runtime trên anchors đã chọn theo protocol. Additivity là kiểm tra số học; deletion/donor tests là score sensitivity, chưa phải nhân quả. Cần đọc MAE so với baseline, support, seed variation và giới hạn neighborhood.
+TreeSHAP giải thích Stage 1; LIME tạo giải thích cục bộ; TabNet masks mô tả phân bổ đặc trưng của Stage 2 [38]. E5 đo coverage alert, xếp hạng feature, output theo lớp và latency. E6 đo fidelity, agreement, stability, feature deletion và runtime trên anchors đã chọn theo protocol. Additivity là kiểm tra số học; deletion/donor tests là score sensitivity, chưa phải nhân quả. Cần đọc MAE so với baseline, support, seed variation và giới hạn neighborhood.
 
 FNR = FN/(FN+TP), FPR = FP/(FP+TN). Kết quả nhiều seed báo mean ± SD và vẫn giữ receipt từng seed. Duplicate vectors có thể khiến row-weighted và unique-pair rate khác nhau; cả hai được nêu nếu có. Transfer report ghi dataset version, feature schema, source/target, support, threshold, label join và trạng thái exploratory.
 
@@ -226,7 +226,7 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 9. XAI-IDS, [data provenance and holdout audit](data-provenance-and-holdout.md).
 10. XAI-IDS, [local runtime and reproducibility](local-runtime.md).
 11. XAI-IDS, [Core NSL-KDD](core-nsl-reproduce.md), [CICIDS-2017](core-cicids-reproduce.md) and [SIMARGL Stage 1](core-simargl-reproduce.md) runbooks.
-12. XAI-IDS, [full packet suite receipt](results/test-suite-20261220-e5-five-seed-runner.md) and [handoff package](HANDOFF.md).
+12. XAI-IDS, [latest full packet suite receipt](results/test-suite-20261220-final-completion-audit.md) and [handoff package](HANDOFF.md).
 13. XAI-IDS, [CICIDS2018 two-stage transfer](cicids2018-two-stage-transfer.md).
 14. XAI-IDS, [TRUST Lab transfer](trustlab-transfer-full.md).
 15. XAI-IDS, [CIC-ToN-IoT transfer](cic-ton-transfer-full.md).
@@ -252,3 +252,9 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 35. XAI-IDS, [RQ5 feature-reference comparison](rq5-feature-reference.md).
 36. XAI-IDS, [CTU-IDSEVAL-6 cross-dataset Stage 1 transfer diagnostic](ctu-idseval6-stage1-transfer.md) and [hash-bound receipts](results/ctu-idseval6-stage1-transfer-20261219.json).
 37. XAI-IDS, [MedBIoT Mirai lock transfer protocol/results](e6-medbiot-mirai-lock-transfer.md) and [preflight, score, and PSI receipts](results/e6-medbiot-mirai-lock-preflight-20261220.json).
+38. S. Ö. Arık and T. Pfister, “TabNet: Attentive Interpretable Tabular Learning,” *Proceedings of the AAAI Conference on Artificial Intelligence*, vol. 35, no. 8, pp. 6679–6687, 2021. [AAAI paper](https://ojs.aaai.org/index.php/AAAI/article/view/16826).
+39. N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, “SMOTE: Synthetic Minority Over-sampling Technique,” *Journal of Artificial Intelligence Research*, vol. 16, pp. 321–357, 2002. [DOI: 10.1613/jair.953](https://doi.org/10.1613/jair.953).
+40. G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, “LightGBM: A Highly Efficient Gradient Boosting Decision Tree,” *Advances in Neural Information Processing Systems*, vol. 30, 2017. [NeurIPS paper](https://papers.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html).
+41. M.-E. Mihailescu, D. Mihai, M. Carabas, M. Komisarek, M. Pawlicki, W. Hołubowicz, and R. Kozik, “The Proposition and Evaluation of the RoEduNet-SIMARGL2021 Network Intrusion Detection Dataset,” *Sensors*, vol. 21, no. 13, 4319, 2021. [DOI: 10.3390/s21134319](https://doi.org/10.3390/s21134319).
+42. M. Tavallaee, E. Bagheri, W. Lu, and A. A. Ghorbani, “A Detailed Analysis of the KDD CUP 99 Data Set,” in *2009 IEEE Symposium on Computational Intelligence for Security and Defense Applications*, pp. 1–6, 2009. [DOI: 10.1109/CISDA.2009.5356528](https://doi.org/10.1109/CISDA.2009.5356528).
+43. I. Sharafaldin, A. H. Lashkari, and A. A. Ghorbani, “Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,” in *Proceedings of the 4th International Conference on Information Systems Security and Privacy (ICISSP)*, pp. 108–116, 2018. [DOI: 10.5220/0006639801080116](https://doi.org/10.5220/0006639801080116).
