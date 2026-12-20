@@ -14,5 +14,5 @@
 - Result: **4 passed in 3.47 seconds**.
 - Scope: research-results package construction, manifest and source-handoff
   checks, including extraction of the latest full-suite result and commit for
-  the generated README. The full packet suite was run on `d66747c`; this
+  the generated README. The full packet suite was run on `9ff215a`; this
   targeted run covers the later package/receipt changes.

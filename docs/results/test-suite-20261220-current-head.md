@@ -1,7 +1,7 @@
 # Full packet suite on current source commit
 
 - Date: 2026-12-20
-- Commit under test: `d66747cc66d12d2d5deca96c93ff5956930ab88a`
+- Commit under test: `9ff215a4280bca1219ee613f184f1904eefc2bf2`
 - Runtime: Docker image `xai-ids:packet`; Python 3.12; CPU, 2 threads
 - Command:
 
@@ -11,7 +11,7 @@
     pytest -q -p no:cacheprovider
   ```
 
-- Result: **465 passed, 0 skipped, 19 warnings in 54.86 seconds**.
+- Result: **465 passed, 0 skipped, 19 warnings in 56.27 seconds**.
 - Warnings are dependency deprecations and expected TabNet CPU/best-weight
   notices. No test failed.
 - Scope: complete tracked pytest suite on this commit. This verifies software

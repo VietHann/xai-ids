@@ -49,6 +49,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "included suite receipt" in readme
         assert "The full packet suite passed" in readme
         assert "report/results/test-suite-20261220-current-head.md" in bundle.namelist()
+        assert "report/results/test-suite-20261220-d66747c.md" in bundle.namelist()
         assert "report/results/test-suite-package-20261220-current-head.md" in bundle.namelist()
         assert "report/results/colab-status-audit-20261220-reauth.json" in bundle.namelist()
         assert "report/results/test-suite-20261220-e5-five-seed-runner.md" in bundle.namelist()

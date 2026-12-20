@@ -65,6 +65,7 @@ REPORT_FILES = (
     "results/test-suite-20261219-cicids2018-two-stage.md",
     "results/test-suite-20261219-simargl-cross-version.md",
     "results/test-suite-20261220-current-head.md",
+    "results/test-suite-20261220-d66747c.md",
     "results/test-suite-package-20261220-current-head.md",
     "results/colab-status-audit-20261220.json",
     "results/colab-status-audit-20261220-reauth.json",
