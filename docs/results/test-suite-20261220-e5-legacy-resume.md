@@ -10,3 +10,5 @@
 - Targeted check: `scripts/local.sh run python -m pytest -q -p no:cacheprovider tests/test_e5_simargl_public.py` → **3 passed in 4.79 seconds**.
 - The first full-suite attempt used the `core` image and stopped at collection because Scapy is absent there. The packet image run above completed the suite; the final-tree rerun confirms the repository after removing the NSL-KDD test file from Git tracking.
 - Warnings were Matplotlib/PyParsing and PyTorch TabNet deprecations/device notices; no test failed.
+
+Superseded as the latest suite receipt by [the final handoff tree verification](test-suite-20261220-final-handoff.md).

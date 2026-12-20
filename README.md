@@ -53,7 +53,7 @@ figure and receipts](docs/ctu-idseval6-stage1-transfer.md).
 
 **Current software verification:** 462 tests passed, none skipped, 19 upstream
 or deprecation warnings on the local Docker packet image
-([receipt](docs/results/test-suite-20261220-e5-legacy-resume.md)). The latest
+([receipt](docs/results/test-suite-20261220-final-handoff.md)). The latest
 source and Colab replay handoff is in
 `.local/runs/final-delivery-colab-20261220/`. The source ZIP excludes datasets;
 the replay archive includes derived per-sample scores and model artifacts, but

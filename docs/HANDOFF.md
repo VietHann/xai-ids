@@ -32,9 +32,9 @@ Bin lấy từ CICIDS `X_train`; audit không dùng nhãn, không giải thích 
 nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-medbiot-mirai-lock-shift-20261220.json).
 
 **Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **462 passed,
-0 skipped, 19 warnings trong 59,06 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
+0 skipped, 19 warnings trong 78,31 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
 MedBIoT preflight/PSI receipt binding, transfer CTU-IDSEVAL-6, gate IoMT v4 và E5 legacy resume. Xem
-[receipt](results/test-suite-20261220-e5-legacy-resume.md).
+[receipt](results/test-suite-20261220-final-handoff.md).
 
 **Gói bàn giao mới nhất:** `.local/runs/final-delivery-colab-20261220/`; gồm source snapshot, full Colab output archive với 2.465 file, report, archive SHA-256 và manifest SHA-256. Gói aggregate lịch sử được giữ riêng. Archive replay có model/checkpoint và score array theo từng mẫu để tái lập; không chứa raw PCAP. Source ZIP riêng không kèm dataset hay output theo dòng.
 
