@@ -6,6 +6,11 @@
 >
 > **Đối chiếu tài liệu gốc:** [audit 5 tài liệu bàn giao và 2 bài báo nền](docs/source-literature-audit.md), gồm scope, bảng số liệu, phương pháp và các giới hạn; file gốc có hash trong `docs/handoff-original/`.
 
+**Colab replay cuối ngày 20/12/2026:** ma trận E1 105/105, E2 40/40 và các
+artifact E3–E6 đã được lưu cùng report receipts. Primary SIMARGL vẫn dùng
+SIMARGL2021 public `LABEL`; E6 báo rõ surrogate fidelity còn yếu và chưa có
+SOC rating/capture holdout độc lập. Xem [báo cáo kết quả và giới hạn](docs/results/colab-full-replay-20261220.md).
+
 This repository implements and benchmarks **Explainable AI (SHAP, LIME, and Xplique)** methods across seven machine learning and deep learning classifiers on three network intrusion detection benchmarks:
 
 1. **NSL-KDD** (`Framework/` and `NSL-KDD/`)

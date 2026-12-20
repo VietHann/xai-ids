@@ -122,7 +122,7 @@ def verify_simargl_inputs(prepared_dir, e1_results, seeds):
     expected_identity = e1_manifest.get("input_sha256", {}).get("simargl2021")
     if expected_identity != hashes:
         raise ValueError("Prepared SIMARGL inputs do not match the E1 manifest")
-    if (e1_manifest.get("models") != ["lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm"]
+    if (set(e1_manifest.get("models", [])) != {"lgbm", "rf", "ada", "knn", "mlp", "dnn", "svm"}
             or e1_manifest.get("seeds") != SIMARGL_SEEDS
             or e1_manifest.get("options") != {"max_fpr": 0.01, "max_epochs": 30, "patience": 5,
                 "sample_seed": 42, "max_train_rows": None, "max_validation_rows": None,

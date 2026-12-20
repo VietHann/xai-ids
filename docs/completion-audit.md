@@ -1,5 +1,15 @@
 # Audit theo 10 yêu cầu tiếp nhận dự án
 
+**Colab replay ngày 20/12/2026:** E1–E5 artifacts trên ba benchmark đã được
+gom đủ (E1 105 lượt, E2 40, E3 30 stage outputs, E4 5 report/nguồn,
+E5 5 seed/nguồn); E6 Stage 1 có report và hash receipt cho cả ba nguồn.
+E6 seed 42 cho surrogate R² trung bình 0,308 NSL, 0,086 CICIDS và 0,126
+SIMARGL, nên kết quả faithfulness không mạnh. SIMARGL public v1 `LABEL` vẫn
+giữ mẫu số chính, SIMARGL2022 được báo riêng. Chuỗi 59 lệnh không kết thúc
+trong một invocation do E5 resume từ chối source fingerprint sau sửa validator;
+E6 SIMARGL sau đó chạy xong qua runner E6 riêng. Xem
+[báo cáo, artifact inventory và giới hạn](results/colab-full-replay-20261220.md).
+
 **Bổ sung CTU-IDSEVAL-6, 19/12/2026:** diagnostic trên sáu capture đạt
 preflight, rồi chấm năm model CICIDS E1 frozen một lần. FNR trung bình 85,27%
 (SD seed 7,83 pp), FPR 0,63%; chỉ 8,33% CFM rows ghép được, malware-1 AUC
