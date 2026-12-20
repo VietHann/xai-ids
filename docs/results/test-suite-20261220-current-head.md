@@ -1,7 +1,7 @@
 # Full packet suite on current handoff source
 
 - Date: 2026-12-20.
-- Tested source commit: `ddbba523c47ae6b8ad98660d18864da090f65b5c`.
+- Commit under test: `ddbba523c47ae6b8ad98660d18864da090f65b5c`.
 - Runtime: Docker image `xai-ids:packet`; Python 3.12; CPU, default 2 threads.
 - Command:
 
