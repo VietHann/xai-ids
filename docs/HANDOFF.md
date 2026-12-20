@@ -12,6 +12,15 @@ xác nhận tiếp theo reuse 56 report receipts. [Báo cáo replay, metric và 
 Full output archive, SHA-256 và ZIP handoff mới nằm trong
 `.local/runs/final-delivery-colab-20261220/`.
 
+**CUPID human-flow transfer (20/12/2026):** năm model CICIDS E1 Stage 1
+frozen được chấm trên 247.382 dòng official human CSV. FNR **89,85% ± 7,00
+pp**, FPR **7,79% ± 0,45 pp**, AUC **0,6716 ± 0,0496** tại transform và
+threshold nguồn. Đây là transfer exploratory: CSV không giữ capture/session
+key, CICFlowMeter version chưa pin và labels chưa adjudicate độc lập. Không
+đổi mẫu số SIMARGL2021 public `LABEL`; SIMARGL2022 và CUPID báo riêng.
+[Report, protocol, preflight và transfer receipt](cupid-human-stage1-transfer-20261220.md).
+Source ZIP được dựng lại tại commit `c0c08f3` và không chứa raw CUPID CSV.
+
 **Cập nhật 20/12/2026:** tiền kiểm IoT-PRISM r1.3 không đạt điều kiện transfer
 với model CICIDS E1 15 feature và không cung cấp partition test PCAP độc lập;
 không tải dữ liệu hoặc score model. Chi tiết schema/hash và căn cứ nguồn ở
