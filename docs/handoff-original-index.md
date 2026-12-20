@@ -11,3 +11,9 @@ Năm file dưới đây được sao chép byte-for-byte từ `VietHann/xai-ids-
 | `XI2S-IDS.pdf` | `1d0286d78ef2673fc9649445aa7a22fa860657cd1bf0d1f0b1d0a839a85b9d27` |
 
 **Phạm vi lưu:** cả năm file gốc và chỉ mục SHA được theo dõi trong Git để người tiếp quản có đủ tài liệu nguồn. Chúng được lưu nguyên trạng, không biên tập nội dung.
+
+**Kiểm kê thư mục Drive bàn giao (20/12/2026):** listing chỉ đọc qua link
+công khai `X-IDS` hiển thị đúng năm tên file trong bảng trên, không có file
+mẫu luận văn/định dạng trường. Đây là xác nhận inventory theo tên; checksum
+trên vẫn được chứng minh bằng Git object của commit bàn giao và bản local,
+không tuyên bố đã tải/đối chiếu từng blob Drive byte-for-byte.
