@@ -36,9 +36,10 @@ thêm trích yếu 3 trang nội dung, xuất PDF review 23 trang + 4 trang; PDF
 mục lục, danh mục viết tắt, danh mục 5 bảng/1 hình, và hình E1 đã được nhúng
 và kiểm tra trực quan.
 Package test cho inventory/ZIP hiện hành đạt 4/4 ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
-Các PDF cùng Markdown đã được đưa vào gói aggregate và source archive theo
-commit `580907d`. Chưa có chữ ký cam đoan, front matter chính thức hoặc duyệt
-học thuật; xem [bản thảo](thesis-draft.md) và [trích yếu](thesis-extract.md).
+Exporter và dependency pins đã đưa vào source; [receipt dựng PDF](results/thesis-export-20261221.md)
+ghi hash và bước kiểm trang. Các PDF cùng Markdown được đưa vào gói aggregate;
+source archive commit `a2e423a` chứa exporter và nguồn trích yếu. Chưa có chữ ký cam đoan, bìa
+chính thức hoặc duyệt học thuật; xem [bản thảo](thesis-draft.md) và [trích yếu](thesis-extract.md).
 
 **Rà soát bản thảo P8, 20/12/2026:** bổ sung nguồn gốc học thuật cho TabNet,
 SMOTE, LightGBM, NSL-KDD, CICIDS-2017 và SIMARGL2021; thay tham chiếu suite
