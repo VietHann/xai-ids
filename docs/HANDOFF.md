@@ -6,7 +6,8 @@ cả ba nguồn, và E6 Stage 1 có report/receipt cho NSL-KDD, CICIDS-2017 cùn
 SIMARGL2021 public v1 `LABEL`. SIMARGL2021 giữ mẫu số chính; SIMARGL2022
 `ALERT` được báo riêng. E6 fidelity chưa cao (seed 42 surrogate R² trung bình
 0,308/0,086/0,126 lần lượt trên NSL/CICIDS/SIMARGL) và không có capture độc
-lập, SOC ratings hoặc SLA. [Báo cáo replay, metric và giới hạn](results/colab-full-replay-20261220.md).
+lập, SOC ratings hoặc SLA. Runner E1–E6 đã hoàn tất 59/59 lệnh, 0 lỗi; lượt
+xác nhận tiếp theo reuse 56 report receipts. [Báo cáo replay, metric và giới hạn](results/colab-full-replay-20261220.md).
 Full output archive, SHA-256 và ZIP handoff mới nằm trong
 `.local/runs/final-delivery-colab-20261220/`.
 
@@ -30,12 +31,12 @@ Audit PSI hậu kiểm mô tả độ lệch biên lớn nhất ở `Init_Win_by
 Bin lấy từ CICIDS `X_train`; audit không dùng nhãn, không giải thích nguyên
 nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-medbiot-mirai-lock-shift-20261220.json).
 
-**Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **461 passed,
-0 skipped, 19 warnings trong 67,12 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
-MedBIoT preflight/PSI receipt binding, transfer CTU-IDSEVAL-6, gate IoMT v4 và package inventory E6/IoMT. Xem
-[receipt](results/test-suite-20261220-e5-five-seed-runner.md).
+**Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **462 passed,
+0 skipped, 19 warnings trong 61,71 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
+MedBIoT preflight/PSI receipt binding, transfer CTU-IDSEVAL-6, gate IoMT v4 và E5 legacy resume. Xem
+[receipt](results/test-suite-20261220-e5-legacy-resume.md).
 
-**Gói bàn giao mới nhất:** `.local/runs/final-delivery-20261220/xai-ids-research-results-2026-12-20.zip` (**824 thành viên; CRC và 823 manifest hash đã kiểm**). SHA-256 nằm ở sidecar `.zip.sha256`. Gói aggregate gồm suite 461 và MedBIoT PSI audit; không chứa PCAP thô hoặc per-flow traffic/score.
+**Gói bàn giao mới nhất:** `.local/runs/final-delivery-colab-20261220/`; gồm source snapshot, full Colab output archive với 2.465 file, report, archive SHA-256 và manifest SHA-256. Gói aggregate lịch sử được giữ riêng. Raw PCAP không nằm trong gói.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được

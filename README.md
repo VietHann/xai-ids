@@ -51,11 +51,12 @@ coverage; it does not alter the SIMARGL2021 `LABEL` denominator or establish
 confirmatory capture generalization. See the [report, per-capture tables,
 figure and receipts](docs/ctu-idseval6-stage1-transfer.md).
 
-**Current software verification:** 445 tests passed, none skipped, 19 upstream
+**Current software verification:** 462 tests passed, none skipped, 19 upstream
 or deprecation warnings on the local Docker packet image
-([receipt](docs/results/test-suite-20261219-ctu-idseval6.md)). The latest
-aggregate handoff is in `.local/runs/final-delivery-ctu-idseval6-20261219/`;
-it contains no raw PCAP or per-flow rows.
+([receipt](docs/results/test-suite-20261220-e5-legacy-resume.md)). The latest
+source and Colab replay handoff is in
+`.local/runs/final-delivery-colab-20261220/`; it contains no raw PCAP or
+per-flow rows.
 
 The exploratory [GeNIS PCAP transfers](docs/genis-cicids-transfer.md) score frozen CICIDS-2017 Stage 1 models across multiple independently extracted attack scenarios. The [post-score shift diagnostic](docs/genis-shift-diagnostic.md) compares the mapped attack/benign flows with CICIDS training rows and reports sampled TreeSHAP summaries; both remain outside E1/E6 and make no causal claim.
 

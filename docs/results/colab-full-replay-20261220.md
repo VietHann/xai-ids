@@ -6,7 +6,8 @@ Colab A100 đã tạo bộ kết quả offline cho ma trận E1–E5 trên NSL-K
 CICIDS-2017 và SIMARGL2021 public v1 `LABEL`; E6 Stage 1 có báo cáo trên cả
 ba nguồn. Mẫu số SIMARGL chính vẫn là 35 cấu hình (7 model × 5 seed) trên
 SIMARGL2021 `LABEL`. SIMARGL2022 `ALERT` nằm riêng trong các báo cáo transfer
-đã có, không gộp vào mẫu số này.
+đã có, không gộp vào mẫu số này. Colab E1 là replay ở runtime thứ hai, không
+thay thế kết quả E1 canonical đã kiểm receipt.
 
 | Giai đoạn | Artifact hoàn tất |
 | --- | --- |
@@ -42,6 +43,22 @@ LightGBM seed 42 có 3 false negative, toàn bộ thuộc Port Scanning, và 3.3
 false positive. Đây là random grouped-vector split, không phải capture/session
 holdout.
 
+## Ranh giới giữa replay và kết quả canonical
+
+Canonical SIMARGL E1 receipt ghi LightGBM 4.6.0, scikit-learn 1.6.1,
+NumPy 2.4.6, TensorFlow 2.21.0 và Python 3.13.18. Colab replay dùng LightGBM
+4.7.0, scikit-learn 1.5.2, NumPy 1.26.4, TensorFlow 2.16.2 và Python 3.12.3;
+TensorFlow nhận diện GPU. Feature/label pickle của grouped-vector replay có
+SHA-256 trùng với canonical split; `meta.json` khác vì canonical có thêm hai
+trường hash mã chuẩn bị. Runtime khác làm một số metric SIMARGL E1 của Ada,
+MLP, DNN và các model khác lệch khỏi canonical, nên hai bộ số không được gộp
+hay thay thế nhau. LGBM threshold lệch dưới `8e-14` và confusion counts khớp.
+
+E6 SIMARGL replay có cùng anchors, strata, neighbor protocol, metric fidelity,
+agreement và stability với JSON canonical; chỉ latency thay theo runtime. Đây
+là phép đối chiếu bổ sung, không thay receipt canonical vì E1 manifest và
+metadata input SHA khác nhau.
+
 ## Cách đọc kết quả và giới hạn
 
 - E1/E5/E6 primary SIMARGL dùng archive public SIMARGL2021 v1 với nhãn
@@ -49,24 +66,28 @@ holdout.
 - E6 chỉ là kiểm tra kỹ thuật offline. Anchor được lấy từ cùng gate seed 42;
   không có capture độc lập, human SOC rating hay SLA. Stage 1 giải thích
   `P(Attack)`, không giải thích subtype của Stage 2.
-- E5 receipts giữ lại hash code và input của lần tạo E5. E6 protocol validator
-  ban đầu từ chối manifest E1 chỉ vì thứ tự model list; kiểm tra đã sửa sang
-  so sánh tập bảy model, vẫn giữ nguyên yêu cầu đủ model/seed/options. Do khóa
-  resume E5 thấy source fingerprint khác sau sửa, lần chạy lại chuỗi dừng tại
-  E5 thay vì tuyên bố một lệnh orchestration 59 bước thành công. E1–E5
-  artifacts đã hoàn tất được lưu nguyên trạng; riêng SIMARGL E6 được chạy lại
-  qua `run_study.py --stages e6` và có receipt source/input/runtime.
-- Colab là A100 runtime nhưng PyTorch trong môi trường pin là CPU build;
-  log TabNet xác nhận CPU. Không diễn giải thời gian chạy như benchmark GPU.
+- E6 protocol validator ban đầu từ chối manifest E1 chỉ vì thứ tự model list;
+  kiểm tra đã sửa sang so sánh tập bảy model, vẫn giữ nguyên yêu cầu đủ
+  model/seed/options. E5 SIMARGL cũ fingerprint cả source E6 không được E5
+  import. Runner nay chỉ nhận legacy manifest nếu hai hash cũ khớp source
+  snapshot đã lưu và mọi E1 receipt, input, cấu hình cùng dependency khác khớp
+  chính xác; source E6 không còn nằm trong fingerprint E5 mới. Sau sửa, full
+  `run_study.py` hoàn tất **59 lệnh, 0 lỗi**. Lượt kiểm nhanh kế tiếp chạy 3
+  lệnh và reuse 56 report receipts; log tại `output/logs/run_study-final.log`.
+- Colab là A100 runtime; TensorFlow dùng được GPU, nhưng PyTorch trong môi
+  trường pin là CPU build và log TabNet xác nhận CPU. Không diễn giải thời gian
+  chạy như benchmark GPU.
 - Không tự tạo reviewer score. Bộ packet E6 SOC tùy chọn vẫn chưa có người
   chấm; mục này không phải điều kiện của mẫu số nghiên cứu.
 
 ## Artifact và provenance
 
-Archive đầy đủ `output/` gồm E1, E2, E3, E4, E5, E6, report receipts, refit
+Archive đầy đủ `output/` gồm 2.465 file E1, E2, E3, E4, E5, E6, report receipts, refit
 receipts và execution logs nằm cạnh gói ZIP cuối. SHA-256 của archive được
 ghi trong file `colab-full-replay-20261220.sha256`. Source validator fix nằm
-ở `Framework/e6_stage1_real_neighbors.py` trong cùng gói bàn giao.
+ở `Framework/e6_stage1_real_neighbors.py`; E5 legacy resume fix nằm ở
+`Framework/e5_simargl_public.py`. Hai source snapshot dùng để xác minh resume
+được giữ trong `docs/source-snapshots/`.
 
 Đây là kết quả tái lập nghiên cứu offline; không phải xác nhận production,
 SOC acceptance hoặc hoàn tất các điều kiện nghiệm thu về capture độc lập,
