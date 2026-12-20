@@ -11,4 +11,4 @@
 - The first full-suite attempt used the `core` image and stopped at collection because Scapy is absent there. The packet image run above completed the suite; the final-tree rerun confirms the repository after removing the NSL-KDD test file from Git tracking.
 - Warnings were Matplotlib/PyParsing and PyTorch TabNet deprecations/device notices; no test failed.
 
-Superseded as the latest suite receipt by [the final handoff tree verification](test-suite-20261220-final-handoff.md).
+Superseded as the latest suite receipt by [the thesis tables and figure full-suite run](test-suite-20261220-thesis-tables.md).
