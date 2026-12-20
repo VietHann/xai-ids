@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-20T10:52Z",
+  "source": "Colab CLI read-only status and run logs",
+  "reported_hardware": "A100",
+  "reported_session_status": "IDLE",
+  "xai_ids_run_study_pid": 202121,
+  "xai_ids_run_study_pid_alive": false,
+  "xai_ids_run_study_source_commit": "3a5993cc8cb7a0b89341d7ee54d99e89288b2de8",
+  "latest_run_completion": "3 commands finished, 56 verified reports reused.",
+  "latest_final_log_sha256": "0f0e2cbed8bf9117e37507cf9b630b6493044ee5e4c19ae4ffd065daf9b88855",
+  "other_user_process_visible": true,
+  "other_process_action": "left untouched; not treated as available compute for XAI-IDS",
+  "conclusion": "No XAI-IDS Colab job remains active; no additional GPU run was started."
+}

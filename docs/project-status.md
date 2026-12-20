@@ -4,8 +4,10 @@
 feature-role schema; schema chưa tương thích đầy đủ với checkpoint E1 15 cột và
 release CICIoMT chỉ tái dựng PCAP Wi-Fi/MQTT train, nên không tải archive hoặc
 chấm model. Ghi căn cứ tại [provenance/holdout](data-provenance-and-holdout.md).
-Colab CLI đã xác thực lại; `colab sessions` liệt kê một assignment A100 trạng
-thái IDLE. Không có job train đang chạy được ghi nhận; session được giữ nguyên.
+Colab CLI đã xác thực lại. `colab status` báo assignment A100 IDLE; snapshot
+read-only thấy PID XAI-IDS `run_study` đã kết thúc và log cuối có 3 lệnh/56
+report reused. Có một process train Python khác trên assignment nên không
+dùng hay dừng phiên đó. [Receipt trạng thái](results/colab-status-audit-20261220.json).
 Các hạng mục còn mở là audit nguồn/holdout và nghiệm thu XAI.
 
 **Transfer MedBIoT Mirai lock, 20/12/2026:** sau protocol score-blind, hai
@@ -49,7 +51,7 @@ trên Docker `xai-ids:packet`, gồm regression cho E5 legacy resume, CTU TreeSH
 
 **Rerun sạch từ source ZIP, 20/12/2026:** source archive `1b63f7f` được giải nén mới rồi train NSL-KDD seed 42 từ raw inputs trong Docker CPU, sau đó tạo JSON/HTML mixed và clear. E2E counts là 2/4 alert + explanation và 0/2 alert, Stage 2 bằng 0 ở clear. Test gate FPR/FNR là 8,444%/17,619%, macro-F1 hai tầng 0,62549; per-class R2L/U2R recall lần lượt 32,86%/23,88%. [Receipt](results/core-nsl-source-zip-cleanroom-20261220.json) hash-bind source archive, raw inputs, code fingerprints và report artifacts. Đây là clean-room package/Core evidence, không phải holdout độc lập hay SLA.
 
-**Cập nhật CICIDS capture-day, 19/12/2026:** ma trận supplemental đã hoàn tất **140/140** (7 mô hình × 5 seed × 4 ngày), verifier kiểm source `3a52bc3`, hash tám raw CSV và mọi receipt. Dùng image khóa runtime package-matched, 2 vCPU/7 GiB; không đổi mẫu số E1 và không phải holdout mới. Xem [báo cáo, mean/SD và receipts](cicids-day-e1-multiseed-progress.md). Gói ZIP hiện có 824 thành viên và 823 SHA manifest entries; CRC, member hashes và sidecar đã kiểm. Colab CLI hiện có một assignment A100 IDLE; chưa có công việc train GPU còn thiếu.
+**Cập nhật CICIDS capture-day, 19/12/2026:** ma trận supplemental đã hoàn tất **140/140** (7 mô hình × 5 seed × 4 ngày), verifier kiểm source `3a52bc3`, hash tám raw CSV và mọi receipt. Dùng image khóa runtime package-matched, 2 vCPU/7 GiB; không đổi mẫu số E1 và không phải holdout mới. Xem [báo cáo, mean/SD và receipts](cicids-day-e1-multiseed-progress.md). Gói ZIP hiện có 824 thành viên và 823 SHA manifest entries; CRC, member hashes và sidecar đã kiểm. Audit Colab ngày 20/12 xác nhận không còn job XAI-IDS chạy; assignment có process train khác nên được giữ nguyên ([receipt](results/colab-status-audit-20261220.json)).
 
 **Cập nhật full-archive CICIDS2018 two-stage, 19/12/2026:** năm cặp model E1/E2 CICIDS2017 đã được replay từ source artifact; E1 test probability khớp bitwise, E2 TabNet trong `1e-7` absolute tolerance. Đã freeze protocol trước score và chấm đủ **63.195.145 dòng / 10 trên 10 ngày** trên CPU. Transfer Stage 1 FNR **80,24% ± 8,95 pp**, FPR **8,01% ± 2,03 pp**, AUC **0,6552 ± 0,0629**; end-to-end macro-F1 **0,2778 ± 0,0797** trên lớp có support. Kết quả post-hoc vì archive đã dùng trong phép transfer 7-feature khác; không đổi mẫu số E1. Xem [protocol](cicids2018-two-stage-transfer-protocol.md), [report](cicids2018-two-stage-transfer.md), [freeze](results/cicids2018-two-stage-freeze-20261219.json), [source replay](results/cicids2018-two-stage-source-replay-20261219.json) và [aggregate](results/cicids2018-two-stage-transfer-20261219.json).
 
