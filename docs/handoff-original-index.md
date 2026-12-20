@@ -18,12 +18,34 @@ mẫu luận văn/định dạng trường. Đây là xác nhận inventory theo
 trên vẫn được chứng minh bằng Git object của commit bàn giao và bản local,
 không tuyên bố đã tải/đối chiếu từng blob Drive byte-for-byte.
 
-**Đối chiếu hướng dẫn chính thức về P8 (20/12/2026):** Khoa CNTT Học viện
-Kỹ thuật Mật mã công bố hướng dẫn ĐATN chung, trong đó yêu cầu viết theo mẫu
-chi tiết của Khoa và theo hướng dẫn GVHD; trang hướng dẫn CT7 đợt 1 cập nhật
-23/10/2026 tiếp tục nêu mẫu theo đợt và khuyến khích viết bằng LaTeX theo
-định hướng GVHD. Hai trang này không cung cấp một mẫu phổ quát gắn với đề án
-trong repo. Vì chưa có cohort/đợt của tác giả hoặc mẫu được GVHD giao, bản
-thảo P8 giữ ở dạng nội dung review; không tự thay bằng mẫu AT14 năm 2022.
-[Hướng dẫn chung của Khoa CNTT](https://cntt.actvn.edu.vn/news/huong-dan-chung-cho-do-an-tot-nghiep),
-[hướng dẫn CT7 đợt 1](https://cntt.actvn.edu.vn/news/do-an-tot-nghiep-ct-7-dot-1).
+**Nhận diện cơ sở đào tạo và chương trình từ đề cương gốc (20/12/2026):**
+PDF `ThachTuanCuong_Decuong.pdf` was re-read through PDFKit, including its
+cover and final schedule pages. It identifies Học viện Công nghệ Bưu chính
+Viễn thông (PTIT), a 2026 application-oriented Master of Engineering project,
+major Hệ thống thông tin, code `8.48.01.04`, class `M25CQHT01-B`, student
+Thạch Tuấn Cường, supervisors TS. Quản Trọng Thế and TS. Trịnh Ngọc Trúc.
+The proposal schedules final revisions through 08/01/2027, submission for
+defense 11–17/01/2027, and defense in Jan–Feb 2027. The earlier CT7/mobile
+check was based on the wrong institution and has been removed; it is not part
+of this project's acceptance criteria.
+
+The Drive inventory has no separate final-project template, but PTIT's official
+Decision 550/QĐ-HV (2022), Appendix VII, is a normative format guide. PTIT's
+March 2026 admissions notice still cites Decision 550 and its 2022 amendment
+for the 2026 round-1 cohort. OCR of the official scanned regulation confirms
+for the technical master's project: A4; Times New Roman 13; margins top 35 mm,
+bottom 30 mm, left 35 mm, right 20 mm; 1.5 line spacing; first-line indent
+12.7 mm; justified body; maximum 50 pages excluding appendices. Chapter titles
+are 16 pt uppercase bold centered; heading levels are 14 pt with prescribed
+bold/italic variants; table captions are above tables and figure captions below
+figures, centered, 12 pt bold. Required sequence includes inside cover,
+declaration, contents, abbreviation list if applicable, table/figure lists if
+applicable, introduction, chapters, conclusion, recommendations if applicable,
+published works if any, references and appendices. A separate 3–5 page research
+summary (trích yếu) is also required. The exact 2022 rules and a current PTIT
+round-1 2026 notice are linked below. A defended PTIT project from 2026 is only
+a visual/reference example, not the source of these rules.
+
+[Decision 550/QĐ-HV and official Appendix VII PDF](https://ptit.edu.vn/quy-dinh-tuyen-sinh-va-dao-tao-trinh-do-tien-si/),
+[PTIT 2026 round-1 notice citing the regulation](https://sdh.ptit.edu.vn/2026/03/13/thong-bao-tuyen-sinh-trinh-do-thac-si-dot-1-nam-2026/),
+[PTIT application-oriented project completed in 2026](https://gwdu.ptit.edu.vn/storage/file/6a6b3af8e5e29d426c2052fe/MinhChung_HNLT.pdf).

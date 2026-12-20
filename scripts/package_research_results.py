@@ -15,6 +15,7 @@ REPORT_FILES = (
     "HANDOFF.md",
     "final-research-report.md",
     "thesis-draft.md",
+    "thesis-extract.md",
     "source-literature-audit.md",
     "handoff-original-index.md",
     "handoff-original/Tai_Lieu_Ban_Giao_XAI_NIDS.docx",
