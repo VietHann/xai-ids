@@ -254,6 +254,7 @@ REPORT_FILES = (
     "results/p0-simargl2021-grouped-v1/verification-receipt.json",
 )
 REPORT_FILES += (
+    "results/test-suite-20261220-cupid-final.md",
     "cupid-human-transfer-protocol-20261220.md",
     "cupid-human-stage1-transfer-20261220.md",
     "results/cupid-human-preflight-20261220.json",
