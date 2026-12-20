@@ -41,6 +41,7 @@ styles = {
     "toc0": ParagraphStyle("TOC0", fontName="Review", fontSize=11, leading=16, leftIndent=0, firstLineIndent=0, spaceAfter=3),
     "toc1": ParagraphStyle("TOC1", fontName="Review", fontSize=10, leading=14, leftIndent=8*mm, firstLineIndent=0, spaceAfter=2),
     "list0": ParagraphStyle("List0", fontName="Review", fontSize=11, leading=16, leftIndent=0, firstLineIndent=0, spaceAfter=5),
+    "caption": ParagraphStyle("Caption", fontName="Review-Bold", fontSize=12, leading=18, alignment=TA_CENTER, firstLineIndent=0, spaceBefore=3, spaceAfter=6, keepWithNext=True),
 }
 
 def inline(nodes):
@@ -113,10 +114,13 @@ def walk(nodes, story):
                 if other_nodes:
                     story.append(Paragraph(inline(other_nodes), styles["body"]))
             else:
-                story.append(Paragraph(paragraph_text(node), styles["cover"] if cover else styles["body"]))
+                plain = html.unescape(re.sub(r"<[^>]+>", "", paragraph_text(node)))
+                match = re.match(r"^(Bảng|Hình)\s+\d+(?:\.\d+)*\.", plain) if not cover else None
+                if match:
+                    story.append(Paragraph(html.escape(plain), styles["caption"]))
+                else:
+                    story.append(Paragraph(paragraph_text(node), styles["cover"] if cover else styles["body"]))
                 if not cover:
-                    plain = html.unescape(re.sub(r"<[^>]+>", "", paragraph_text(node)))
-                    match = re.match(r"^(Bảng|Hình)\s+\d+(?:\.\d+)*\.", plain)
                     if match:
                         story[-1]._list_kind = "ListTablesEntry" if match.group(1) == "Bảng" else "ListFiguresEntry"
                         story[-1]._list_text = plain
