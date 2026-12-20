@@ -8,6 +8,16 @@ còn yếu. SIMARGL public v1 `LABEL` vẫn là mẫu số chính; SIMARGL2022 b
 Colab replay dùng runtime thư viện khác nên không thay E1 canonical. Xem
 [báo cáo, provenance, artifact inventory và giới hạn](results/colab-full-replay-20261220.md).
 
+**Rà soát bản thảo P8, 20/12/2026:** bổ sung nguồn gốc học thuật cho TabNet,
+SMOTE, LightGBM, NSL-KDD, CICIDS-2017 và SIMARGL2021; thay tham chiếu suite
+cũ bằng receipt full-suite mới nhất. Số tham khảo 1–43 liên tục, mọi trích dẫn
+đều trỏ tới mục tồn tại và các liên kết nội bộ trong bản thảo đều phân giải.
+Spot-check lại số E1 LightGBM từ `e1-primary-test-summary`, E2 từ `e2-matched`,
+E3 macro-F1 từ 80 dòng validation/test và E6 fidelity từ bảng chuẩn hóa; các
+giá trị được trích trong luận văn khớp aggregate hiện hành. Đây là rà soát
+trích dẫn/liên kết và các bảng chính, không thay phản biện học thuật/thể thức
+của người hướng dẫn. Chi tiết ở [bản thảo P8](thesis-draft.md).
+
 **Bổ sung CTU-IDSEVAL-6, 19/12/2026:** diagnostic trên sáu capture đạt
 preflight, rồi chấm năm model CICIDS E1 frozen một lần. FNR trung bình 85,27%
 (SD seed 7,83 pp), FPR 0,63%; chỉ 8,33% CFM rows ghép được, malware-1 AUC
