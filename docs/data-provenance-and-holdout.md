@@ -21,6 +21,26 @@ giao thức](simargl2022-sensor-source.md).
 | Nguồn sensor năm 2022 | [Kaggle SIMARGL2022 v1](https://www.kaggle.com/datasets/h2020simargl/simargl2022) có đúng 20 tên từ script gốc. Đã kiểm toàn bộ 30.148.258 dòng, schema, nhãn `ALERT`, SHA-256 và CRC-32 mỗi tệp. [Manifest tổng hợp](results/simargl2022-sensor-inventory.json) |
 | Bài XAI-IDS năm 2024 | [Repo tác giả](https://github.com/ogarreche/XAI_NIDS#how-to-use-the-programs) dẫn Kaggle. Bảng 5 ghi 31.433.875 mẫu, 29 đặc trưng, 3 lớp. Số mẫu này khác số đếm của cả hai archive đã xác minh. |
 
+### Kiểm kê capture đang có trong workspace
+
+Quét hash toàn bộ `.pcap`, `.pcapng` và `.cap` dưới `.local/data` ngày
+20/12/2026 tìm được **57 đường dẫn, 47 nội dung SHA-256 duy nhất**. Mười
+đường dẫn trùng hash là 10 capture IoMT-TrafficData được giữ ở cả thư mục v2
+và v3; đây không phải capture độc lập mới. Danh sách đường dẫn, byte size,
+SHA-256 và nhóm nguồn nằm trong [inventory hash-only](results/local-pcap-source-inventory-20261220.json).
+
+| Nhóm nguồn | Capture paths | Bằng chứng hiện có và lý do chưa đạt holdout xác nhận |
+|---|---:|---|
+| CICIDS-2017 | 2 | Tuesday full PCAP và lát cắt pilot cùng một capture. Audit ghép CFM chỉ có 0/77 vector khớp đủ feature; không tạo ground-truth flow holdout ([audit](results/e6-cicids-pcap-reproduction-pilot.md)). |
+| CTU-IDSEVAL-6 | 6 | Đã transfer; chỉ 8,33% CFM rows ghép được, source extractor chưa pin và publisher labels chưa được adjudicate độc lập ([report](ctu-idseval6-stage1-transfer.md)). |
+| CyberFlowIoT | 4 | Các lượt gồm session 00002/Nmap 29 và session 00003/Nmap 30 trong cùng collection đã khảo sát; phép join/transfer là exploratory, không phải collection mới ([report](e6-cyberflow-external-transfer.md), [session thứ ba](cyberflow-third-session-transfer-protocol-20261220.md)). |
+| GeNIS | 7 | Dùng cho transfer và packetization sensitivity; nhãn/provenance chưa adjudicate độc lập và có extractor/domain shift ([report](genis-multicapture-transfer.md), [packetization](e6-genis-packetization-corrected.md)). |
+| IoMT-TrafficData | 30 | Ba bản v1/v2/v3 của cùng mười capture; v2/v3 có mười cặp file giống byte. Bản v3 có 1.984.969 eligible rows nhưng chỉ capture-level alert fraction; Net Scan bị extraction gate, không có FPR/FNR per-flow ([protocol/report](results/iomt-trafficdata-stage1-transfer-v4-20261219.md)). |
+| IoT-23 | 6 | Capture 7 và 48 dừng ở support preflight; 3, 8, 21 và 34 chỉ có các phép sensitivity/transfer exploratory với join hoặc support hạn chế ([audit](results/e6-iot23-preflight-20261217.md)). |
+| MedBIoT | 2 | Một benign và một Mirai C&C capture được khóa trước score; nhãn ở cấp capture, chưa adjudicate theo flow, nên không phải holdout flow-level ([protocol/report](e6-medbiot-mirai-lock-transfer.md)). |
+
+Trong inventory hiện có không thấy một capture chưa dùng nào vừa có provenance độc lập, nhãn flow được xác minh, support Normal/Attack đủ theo protocol và extractor tương thích để đóng holdout confirmatory. Đây là kết luận chỉ trong phạm vi workspace tại thời điểm quét; nó không khẳng định không tồn tại nguồn PCAP khác bị giới hạn truy cập hoặc chưa được cấp.
+
 **Kiểm tra khả dụng PCAP/session, 20/12/2026:** Kaggle public API cho SIMARGL2021
 liệt kê đúng bốn tệp `dataset-part1.csv` đến `dataset-part4.csv`, tổng cộng
 40.263.811 bản ghi theo archive đã audit; không có PCAP trong danh mục tệp.

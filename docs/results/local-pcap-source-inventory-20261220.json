@@ -1,0 +1,440 @@
+{
+  "schema": "local-pcap-source-inventory-v1",
+  "as_of": "2026-12-20",
+  "scope_root": ".local/data",
+  "extensions": [
+    ".pcap",
+    ".pcapng",
+    ".cap"
+  ],
+  "file_count": 57,
+  "unique_sha256_count": 47,
+  "duplicate_copy_count": 10,
+  "family_path_counts": {
+    "cicids-2017": 2,
+    "ctu-idseval6": 6,
+    "cyberflow": 4,
+    "genis": 7,
+    "iomt-trafficdata-v1": 10,
+    "iomt-trafficdata-v2": 10,
+    "iomt-trafficdata-v3": 10,
+    "iot23": 6,
+    "medbiot": 2
+  },
+  "duplicate_hash_groups": [
+    {
+      "sha256": "04676268e4eb6ba5ee1be267be0989ddd737ca39d4ccd8604c2dc294519a1cdd",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/Net Scan.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/Net Scan.pcap"
+      ]
+    },
+    {
+      "sha256": "1194a6e62ba32b0b8b432de46cb6aeb836a5e363aec1b22b547003d6f7865441",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/Apache Killer.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/Apache Killer.pcap"
+      ]
+    },
+    {
+      "sha256": "4277af9983f5e6fd4beb6b0b8c4b4b97168f4d3802ec0be3f0a6ef96457b17f0",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/ARP Spoofing 01.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/ARP Spoofing 01.pcap"
+      ]
+    },
+    {
+      "sha256": "454a6dad7d57e85a0985e05ff728fe418de98b8a20668fb2b006f2c8f9d6faac",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/ARP Spoofing 02.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/ARP Spoofing 02.pcap"
+      ]
+    },
+    {
+      "sha256": "547d5eddfeddb933ea935d0a856c7c74d251fdc61fb2f56f89472cd03b8a5159",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/IP-Based Normal Capture.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/IP-Based Normal Capture.pcap"
+      ]
+    },
+    {
+      "sha256": "5e69bf75a1b83aaf0e99c4f0dfcb243482af562ad93faa64f818e065f6d47cfb",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/MQTT Malaria.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/MQTT Malaria.pcap"
+      ]
+    },
+    {
+      "sha256": "8a336c9a2baf62af18f42c755382b8cbffc1b2a4307c55c2d819af0c65cf130a",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/CAM Table Overflow.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/CAM Table Overflow.pcap"
+      ]
+    },
+    {
+      "sha256": "cb4fe94f27b4a5d581a1bd1ca6c1bd08e51fc8e80774bfc6a9a29c0fc138aa6f",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/Slow Loris.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/Slow Loris.pcap"
+      ]
+    },
+    {
+      "sha256": "dd31a12f55e04ba0d1c5541782b5befe13137d63363becacea3dbd9ad0437f12",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/RUDY.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/RUDY.pcap"
+      ]
+    },
+    {
+      "sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d",
+      "paths": [
+        "iomt-trafficdata-v2/raw-ip-captures/Slow Read.pcap",
+        "iomt-trafficdata-v3/raw-ip-captures/Slow Read.pcap"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "cicids-2017/pcaps/Tuesday-WorkingHours.pcap",
+      "family": "cicids-2017",
+      "size_bytes": 11048283608,
+      "sha256": "080c2250154c5a174c03660ed0f75a3858d41a27511ba716e780d7bcb1ec4c57"
+    },
+    {
+      "path": "cicids-2017/pcaps/pilot/tuesday-first-50000.pcap",
+      "family": "cicids-2017",
+      "size_bytes": 23501984,
+      "sha256": "16fa0264d5e26561f2efaec64bb8ec672ac8541a85df32aefba39392368c85c5"
+    },
+    {
+      "path": "ctu-idseval6/extracted/pcap/ctu-idseval-6-benign-user-traffic-1.pcap",
+      "family": "ctu-idseval6",
+      "size_bytes": 16753738,
+      "sha256": "e09df1ac62d9753ed2360373915427432292192dc06e20572e45716a2932c8ce"
+    },
+    {
+      "path": "ctu-idseval6/extracted/pcap/ctu-idseval-6-malicious-malware-1.pcap",
+      "family": "ctu-idseval6",
+      "size_bytes": 15598906,
+      "sha256": "ef51a29f19923e57ebb30cbe072e097c1136d940cf263a8e3ccb2deaf632f682"
+    },
+    {
+      "path": "ctu-idseval6/extracted/pcap/ctu-idseval-6-malicious-malware-2.pcap",
+      "family": "ctu-idseval6",
+      "size_bytes": 69890363,
+      "sha256": "ce9d45d2b5c0be8be56481cbd4d98a094a96e453328e9d88f88e882d94a79884"
+    },
+    {
+      "path": "ctu-idseval6/extracted/pcap/ctu-idseval-6-malicious-portscan-1.pcap",
+      "family": "ctu-idseval6",
+      "size_bytes": 148670,
+      "sha256": "a73fe9b1301c87432e7e614e98877ea3261c1741f9aa588826441b924c5cd549"
+    },
+    {
+      "path": "ctu-idseval6/extracted/pcap/ctu-idseval-6-malicious-portscan-2.pcap",
+      "family": "ctu-idseval6",
+      "size_bytes": 15246,
+      "sha256": "4651dde5b4402d397dba83004dd77fccd68dbf12fb2d67fb18bb0a4ef443d927"
+    },
+    {
+      "path": "ctu-idseval6/extracted/pcap/ctu-idseval-6-malicious-portscan-3.pcap",
+      "family": "ctu-idseval6",
+      "size_bytes": 9711700,
+      "sha256": "1d080fd632eca28138b1d101486688bbe7a6bd272ab5103a6a50caf900e4ebe4"
+    },
+    {
+      "path": "cyberflow-cross-capture-20261219/cyberflow-crosscapture/attack_pcap.pcap",
+      "family": "cyberflow",
+      "size_bytes": 4987689,
+      "sha256": "3768171524c0f7ab28057100fb4972732b9583727b3c34b4e7997db1b1a6f442"
+    },
+    {
+      "path": "cyberflow-cross-capture-20261219/cyberflow-crosscapture/benign_pcap.pcap",
+      "family": "cyberflow",
+      "size_bytes": 92623013,
+      "sha256": "4b5c2dea6abcdb18df21b829943b386ed9daa1d04fe1a178b126feeea15863fc"
+    },
+    {
+      "path": "cyberflow-third-20261220/30.NMAP_RECATK__00001_20251217232547.pcap",
+      "family": "cyberflow",
+      "size_bytes": 3617850,
+      "sha256": "a7fa0fabc692395fa6b0a2b5b5f531823e1e65420dd3c1ccb5dcd57327f4602c"
+    },
+    {
+      "path": "cyberflow-third-20261220/Benign_IoT_Traffic_00003_20251203170328.pcap",
+      "family": "cyberflow",
+      "size_bytes": 92628558,
+      "sha256": "f6ea5a879876eacab9c6f821570efe29e65358eca032be26500db0e410416b4d"
+    },
+    {
+      "path": "genis-preflight-20261217/captures/attack-dos-hulk.pcapng",
+      "family": "genis",
+      "size_bytes": 165985552,
+      "sha256": "a28c6351e9a7c02db955ce8ce914d108d0d3b5c7d736d1eec367bbd1579709a4"
+    },
+    {
+      "path": "genis-preflight-20261217/captures/benign-background-activity.pcapng",
+      "family": "genis",
+      "size_bytes": 29711488,
+      "sha256": "ad1713f44c4b532d90512136aba3283350a09e7bac717bdd938c54752746282b"
+    },
+    {
+      "path": "genis-preflight-20261217/multicapture/attack-bruteforce-smb.pcap",
+      "family": "genis",
+      "size_bytes": 16418576,
+      "sha256": "3895bd463bce4863642ed53924c66c53c7f475bebe042b0356fb21924847fc6c"
+    },
+    {
+      "path": "genis-preflight-20261217/multicapture/attack-bruteforce-ssh-ftp.pcap",
+      "family": "genis",
+      "size_bytes": 30262616,
+      "sha256": "438ad2779972904c5e75be8c626d4b32ec618e23a1c9261223ef8c2f1faad7b9"
+    },
+    {
+      "path": "genis-preflight-20261217/multicapture/attack-bruteforce-ssh.pcap",
+      "family": "genis",
+      "size_bytes": 18518420,
+      "sha256": "20497f24d492aa936ce44fcdfdeed1ee2413ab5cbf7f58dbb2144bad9b00c658"
+    },
+    {
+      "path": "genis-preflight-20261217/multicapture/attack-dos-slowloris.pcap",
+      "family": "genis",
+      "size_bytes": 95941252,
+      "sha256": "aaa2ef54330989a83e702b4005a8c3d05bd2cb7e6b29df210c9ba48840918acf"
+    },
+    {
+      "path": "genis-preflight-20261217/multicapture/attack-dos-udp.pcapng",
+      "family": "genis",
+      "size_bytes": 936166388,
+      "sha256": "cec643831fa7bdf3e34d20b3dd81ff83f7c6072be2ccd3206cbd2dcb20fe1517"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/ARP Spoofing 01.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 31553627,
+      "sha256": "ab0a65d3ca987f73c281925adbbdd3a0329a31d8852752f995084cac1faccfa9"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/ARP Spoofing 02.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 31543235,
+      "sha256": "accf4e6a1f273ee8e2a462bc794d4080b9a8d38f41779ddcc283f7521f66a2d5"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/Apache Killer.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 1239894195,
+      "sha256": "0878a8ec19ba457e2c398295ed825c9851891316e4398a12577d4d71f9f41d32"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/CAM Table Overflow.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 168028085,
+      "sha256": "8315294d119e50b827287f0e5ecf27601245c527c4290b5d0a7bd4f86ee237ac"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/IP-Based Normal Capture.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 360681216,
+      "sha256": "bdcf33d5ee69780695427c35672804a1ce08d6d33bf23b91a31cad1bcead80ec"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/MQTT Malaria.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 1284262551,
+      "sha256": "b2db5cb0a6c7c26904783acd5cd9bf5f9a9908bd5114b1bebc7db0933298e8a6"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/Net Scan.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 260840355,
+      "sha256": "2e26cd2bd7f6f97b1ac39bf3e727cc2f1a53fd5604977f7fc67157d435c1a825"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/RUDY.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 135457439,
+      "sha256": "14eaa9530764567078c7250921f25d72e8214fc87ac3dac36ed32c65f62ecb82"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/Slow Loris.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 41326122,
+      "sha256": "9c4a3d1e337b0560b230e37556fd21a60b1d2651ab29fdd6aba8b19d5ddc2066"
+    },
+    {
+      "path": "iomt-trafficdata-v1/captures/Slow Read.pcap",
+      "family": "iomt-trafficdata-v1",
+      "size_bytes": 23633024,
+      "sha256": "59e086ed5a3bffff8b8927ba725e1f07da1f91e9959e7ef768216392f0eeb988"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/ARP Spoofing 01.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 2087339,
+      "sha256": "4277af9983f5e6fd4beb6b0b8c4b4b97168f4d3802ec0be3f0a6ef96457b17f0"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/ARP Spoofing 02.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 2122893,
+      "sha256": "454a6dad7d57e85a0985e05ff728fe418de98b8a20668fb2b006f2c8f9d6faac"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/Apache Killer.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 1218335503,
+      "sha256": "1194a6e62ba32b0b8b432de46cb6aeb836a5e363aec1b22b547003d6f7865441"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/CAM Table Overflow.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 134448831,
+      "sha256": "8a336c9a2baf62af18f42c755382b8cbffc1b2a4307c55c2d819af0c65cf130a"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/IP-Based Normal Capture.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 243953127,
+      "sha256": "547d5eddfeddb933ea935d0a856c7c74d251fdc61fb2f56f89472cd03b8a5159"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/MQTT Malaria.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 1152786243,
+      "sha256": "5e69bf75a1b83aaf0e99c4f0dfcb243482af562ad93faa64f818e065f6d47cfb"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/Net Scan.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 195075933,
+      "sha256": "04676268e4eb6ba5ee1be267be0989ddd737ca39d4ccd8604c2dc294519a1cdd"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/RUDY.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 119825807,
+      "sha256": "dd31a12f55e04ba0d1c5541782b5befe13137d63363becacea3dbd9ad0437f12"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/Slow Loris.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 33759570,
+      "sha256": "cb4fe94f27b4a5d581a1bd1ca6c1bd08e51fc8e80774bfc6a9a29c0fc138aa6f"
+    },
+    {
+      "path": "iomt-trafficdata-v2/raw-ip-captures/Slow Read.pcap",
+      "family": "iomt-trafficdata-v2",
+      "size_bytes": 20819854,
+      "sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/ARP Spoofing 01.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 2087339,
+      "sha256": "4277af9983f5e6fd4beb6b0b8c4b4b97168f4d3802ec0be3f0a6ef96457b17f0"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/ARP Spoofing 02.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 2122893,
+      "sha256": "454a6dad7d57e85a0985e05ff728fe418de98b8a20668fb2b006f2c8f9d6faac"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/Apache Killer.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 1218335503,
+      "sha256": "1194a6e62ba32b0b8b432de46cb6aeb836a5e363aec1b22b547003d6f7865441"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/CAM Table Overflow.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 134448831,
+      "sha256": "8a336c9a2baf62af18f42c755382b8cbffc1b2a4307c55c2d819af0c65cf130a"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/IP-Based Normal Capture.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 243953127,
+      "sha256": "547d5eddfeddb933ea935d0a856c7c74d251fdc61fb2f56f89472cd03b8a5159"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/MQTT Malaria.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 1152786243,
+      "sha256": "5e69bf75a1b83aaf0e99c4f0dfcb243482af562ad93faa64f818e065f6d47cfb"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/Net Scan.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 195075933,
+      "sha256": "04676268e4eb6ba5ee1be267be0989ddd737ca39d4ccd8604c2dc294519a1cdd"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/RUDY.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 119825807,
+      "sha256": "dd31a12f55e04ba0d1c5541782b5befe13137d63363becacea3dbd9ad0437f12"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/Slow Loris.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 33759570,
+      "sha256": "cb4fe94f27b4a5d581a1bd1ca6c1bd08e51fc8e80774bfc6a9a29c0fc138aa6f"
+    },
+    {
+      "path": "iomt-trafficdata-v3/raw-ip-captures/Slow Read.pcap",
+      "family": "iomt-trafficdata-v3",
+      "size_bytes": 20819854,
+      "sha256": "e9f720f05c6cbb68f8fd0d20572dfb717814c99c654b7d9386bd7a684746913d"
+    },
+    {
+      "path": "iot23-ctu3-20261219/capture.pcap",
+      "family": "iot23",
+      "size_bytes": 57919772,
+      "sha256": "c674dc0c8d584fa66e6f00c60df973c5fbacad551c850a76d75ec9952641d00b"
+    },
+    {
+      "path": "iot23-preflight-ctu34-20261217/capture.pcap",
+      "family": "iot23",
+      "size_bytes": 126317980,
+      "sha256": "92ec7e2f6658ee4b007d0b816986c46cc0338bc5e2bec6ceaaca566c695e4699"
+    },
+    {
+      "path": "iot23-preflight-ctu8-20261217/capture.pcap",
+      "family": "iot23",
+      "size_bytes": 2098362,
+      "sha256": "80dcc2602519479ddcde889fa902fee19a76696630811452f8df38888af894f2"
+    },
+    {
+      "path": "iot23-v2-capture48-20261218/capture.pcap",
+      "family": "iot23",
+      "size_bytes": 1222967296,
+      "sha256": "ac2e41f0d5b2479ce5e1779fbaa6d6b73a6151050d86f04f80a872759034865c"
+    },
+    {
+      "path": "iot23-v2-capture7-20261218/capture.pcap",
+      "family": "iot23",
+      "size_bytes": 940133712,
+      "sha256": "722944176f45d7634e9b482141c02d3ebc0e6d0438c03979e0b3d00c9bbca212"
+    },
+    {
+      "path": "iot23-v2-transfer/CTU-IoT-Malware-Capture-21-1/capture.pcap",
+      "family": "iot23",
+      "size_bytes": 4063997,
+      "sha256": "40b6928cedcda03fe5ded8a9994ec007a6d784028f37cbc00bbe3a26a7893023"
+    },
+    {
+      "path": "medbiot-mirai-lock-20261220/mirai_leg_lock.pcap",
+      "family": "medbiot",
+      "size_bytes": 22084341,
+      "sha256": "61085584f55879bf0b4c75292a852fd5d4a27d0e165cfee18558eb74b67c3ec7"
+    },
+    {
+      "path": "medbiot-mirai-lock-20261220/mirai_mal_CC_lock.pcap",
+      "family": "medbiot",
+      "size_bytes": 41959188,
+      "sha256": "46c4aa646523fbe3cf8a804599a59af1b31ad835e59c5696071a1b382a6df70b"
+    }
+  ]
+}

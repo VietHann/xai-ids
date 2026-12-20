@@ -32,6 +32,11 @@ MedBIoT preflight, PSI và receipt binding. Xem
 [receipt](results/test-suite-20261220-final-handoff.md). Các mốc 445/448 lượt
 trước được giữ trong các receipt lịch sử riêng.
 
+**Kiểm kê holdout local:** scan hash-only ngày 20/12 ghi 57 PCAP/PCAPNG paths,
+47 nội dung duy nhất, trong đó mọi nhóm nguồn đã có report/preflight và không
+còn capture local chưa dùng đủ điều kiện confirmatory. Phạm vi/lý do chi tiết
+ở [inventory và provenance audit](data-provenance-and-holdout.md#kiểm-kê-capture-đang-có-trong-workspace).
+
 **Bổ sung MedBIoT Mirai lock, 20/12/2026:** protocol khóa trước score, CFM
 4.0 extract 43.685 benign/382 attack row đủ feature; năm CICIDS E1 seed frozen
 cho FPR benign 20,35% ± 44,36 pp (seed 43: 99,70%) và FNR C&C 29,32% ± 0,26
