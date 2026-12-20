@@ -74,6 +74,7 @@ REPORT_FILES = (
     "results/test-suite-package-20261220-current-head.md",
     "results/colab-status-audit-20261220.json",
     "results/colab-status-audit-20261220-reauth.json",
+    "results/colab-status-audit-20261221.json",
     "results/test-suite-20261220-e5-five-seed-runner.md",
     "e6-medbiot-mirai-lock-transfer.md",
     "medbiot-mirai-lock-transfer-protocol-20261220.md",

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-20T17:45:56Z",
+  "source": "authenticated Colab CLI read-only status and usage",
+  "reported_hardware": "A100",
+  "reported_session_status": "IDLE",
+  "active_assignments": 1,
+  "compute_units_remaining": 254.14,
+  "reported_usage_rate_per_hour": 9.59,
+  "account_identifier_included": false,
+  "session_name_included": false,
+  "xai_ids_run_started_during_audit": false,
+  "conclusion": "The existing A100 assignment is idle. The complete E1-E6 Colab replay already exists, and the available supplementary CIC-ToN-IoT v4 transfer is already completed. No duplicate GPU run was started; the idle assignment was left untouched."
+}

@@ -1,14 +1,18 @@
 # Chạy XAI-IDS trên máy local
 
-Kiểm tra hiện trạng ngày **20/12/2026**: Darwin 25.6.0, MacBookPro16,2,
-x86_64, 8 logical CPU, RAM 16 GiB và khoảng 70 GiB trống trên volume dữ liệu.
-Docker có các image nghiên cứu `core`, `benchmark`, `packet` và `cyberflow-cfm`;
-máy không có CUDA. Colab CLI xác thực thành công; `colab sessions` liệt kê một
-assignment A100. `colab status` báo IDLE và balance lúc đó là 464,32 CU. Audit
-read-only tiếp theo ngày 20/12 thấy PID XAI-IDS `run_study` đã kết thúc, log
-cuối ghi 3 lệnh/56 report được reuse; đồng thời có một process train Python
-khác trên assignment. Vì vậy không xem tài nguyên này là trống và không dừng
-process đó. Xem [receipt trạng thái Colab](results/colab-status-audit-20261220.json).
+Kiểm tra mới nhất ngày **21/12/2026**: Darwin 25.6.0, MacBookPro16,2,
+x86_64, 8 logical CPU, RAM 16 GiB, còn 64 GiB trên volume dữ liệu; Python host
+3.9.6 và không có NVIDIA/CUDA. Colab CLI xác thực tài khoản hiện tại; usage
+báo 254,14 CU còn lại, 9,59 CU/giờ và một assignment A100 ở trạng thái IDLE.
+Không bắt đầu job XAI-IDS trùng lặp vì replay E1–E6 và CIC-ToN-IoT v4 transfer
+đã hoàn tất; assignment hiện có được để nguyên. [Receipt read-only](results/colab-status-audit-20261221.json).
+
+Snapshot ngày 20/12: Docker có các image nghiên cứu `core`, `benchmark`,
+`packet` và `cyberflow-cfm`; Colab CLI khi đó báo balance 464,32 CU. Audit
+read-only cùng ngày xác nhận PID XAI-IDS `run_study` đã kết thúc, log cuối ghi
+3 lệnh/56 report được reuse; đồng thời thấy process Python khác trên
+assignment. Vì vậy không xem tài nguyên này là trống và không dừng process đó.
+Xem [receipt trạng thái Colab ngày 20/12](results/colab-status-audit-20261220.json).
 
 Kiểm tra lại ngày **17/12/2026**: macOS 26.7.3 (build 25G342, Darwin kernel 25.6.0), MacBookPro16,2, Intel Core i5-1038NG7 4 lõi vật lý/8 luồng, RAM 16 GiB, Intel Iris Plus Graphics (Metal 3, không có CUDA), còn **127 GiB** trên volume dữ liệu APFS lúc kiểm tra. Docker context `kiri` (Docker 27.5.1) chạy Linux x86_64 với 2 vCPU và 8.41 GiB RAM khả dụng; wrapper giới hạn từng job ở 2 CPU và 7 GiB. Container nghiên cứu dùng Python 3.12.16, PyTorch CPU 2.14.1, NumPy 1.26.4, pandas 2.2.3, scikit-learn 1.5.2 và LightGBM 4.7.0. Python có sẵn trên macOS là 3.9.6, không dùng làm môi trường chạy nghiên cứu. Bản PyTorch đã ghim thiếu wheel native cho macOS Intel.
 
