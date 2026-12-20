@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "run_id": "core-nsl-source-zip-cleanroom-20261220",
+  "purpose": "Train a fresh NSL-KDD seed-42 Core bundle from the delivered source ZIP, then exercise mixed and clear CLI JSON/HTML paths.",
+  "source_commit": "1b63f7fd400cfbeb30355354d79ddbafcab3d4ff",
+  "source_archive_sha256": "06e04771c0dc26f63687000a63982719dd3f942a806152f78c54013909e1d712",
+  "runtime": {
+    "container_image": "xai-ids:core",
+    "python": "3.12.16",
+    "device": "CPU",
+    "threads": 2,
+    "host_os": "macOS Docker"
+  },
+  "command": "scripts/local.sh run python Framework/nsl_core.py train --train-file /data/nsl-kdd/KDDTrain+.txt --test-file /data/nsl-kdd/KDDTest+.txt --out /work/nsl-kdd-seed42/bundle --seed 42 --threads 2",
+  "inputs": {
+    "KDDTrain+.txt": "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95",
+    "KDDTest+.txt": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+  },
+  "code_sha256": {
+    "Framework/nsl_core.py": "791dd9aa60a1c0469f3b8f1577d32a3b501b463a916a376e0ac3f63aa70c62c4",
+    "Framework/core_resume.py": "412598e2ee2c0f3a2315147ce2637a6b3b21710b7db45cc2332210569dfb16f2",
+    "Framework/NSL_preprossing.py": "2698530de723e58799d8b91ef8196e010c15910b823cb9b23f87c1970178e6f1",
+    "CICIDS-2017/cicids_preprocessing.py": "2e03a1acc6a06262cdd310c684b10c293553b55b971147caf8d11d6fba64473a",
+    "Framework/nsl_csv_transform.py": "536cf38a60acb0d8946c7f8cba1735b6e2441467cc9973902e507377c232b4b7",
+    "Framework/cic_csv_transform.py": "ff37ffd7ba280b39c11bcbb05b40ac789be06e445fa1644a3052958cc1231b4c",
+    "Framework/prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+    "Framework/two_stage.py": "74977cc268cf85e3e7c14d74bdf3f463275c100741077fa8b6b831119370db0c",
+    "Framework/All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+    "Framework/threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c",
+    "Framework/e2_budget_matrix.py": "9b42320c5fdd665896289c211a322bea8e091a045f095f485cbeb54421e339c4",
+    "Framework/experiment_identity.py": "a535ae5990936823c27e39db0504babb6212c6894463ed43b76337caceb561ac",
+    "Framework/core_job.py": "933c9f71b4e37a41f6276bfcb180ca1c4452b6b4a236d444efe5d3393e597663",
+    "Framework/stage2.py": "5fbe3c55526948207d43f9dd70bd1a6e127ef8a2b4756da51dd40dad13f21f80",
+    "Framework/tabnet_model.py": "8d22e1c6c4222c98dde7899f31937a2d861dfa1c7648b7474e15e7aed15e14bf",
+    "Framework/e3_matched_fpr.py": "8300d94b1b5744e98a78101a69b9b05d4b895aecdcc36558acf105734c063da6",
+    "Framework/e2_artifacts.py": "8668d6fedc587d036bcab5b4bdbb9e96a7d98f6e82957548d37e4c45702fcc1a",
+    "Framework/core_review_policy.py": "62400b4301ab1c611bce4cddada94944c1c349e748883233f8bf0d35c2e4a5d4"
+  },
+  "training": {
+    "seed": 42,
+    "prepared_rows": {
+      "train": 113375,
+      "validation": 12598,
+      "test": 22544
+    },
+    "validation_max_fpr": 0.01,
+    "threshold": 0.004701691526202992,
+    "validation_fpr": 0.009948032665181886,
+    "test_gate": {
+      "n_normal": 9711,
+      "n_attack": 12833,
+      "tn": 8891,
+      "fp": 820,
+      "fn": 2261,
+      "tp": 10572,
+      "fpr": 0.08444032540418082,
+      "fnr": 0.17618639445180395,
+      "roc_auc": 0.9608628224222058,
+      "average_precision": 0.9659924992913553
+    },
+    "two_stage_test_macro_f1": 0.6254872106906345,
+    "per_class": {
+      "Normal": {
+        "support": 9711,
+        "recall": 0.9155596745958192,
+        "f1": 0.8523222930546901,
+        "missed_at_gate": null
+      },
+      "DoS": {
+        "support": 7460,
+        "recall": 0.8475871313672922,
+        "f1": 0.8815615196932729,
+        "missed_at_gate": 452
+      },
+      "Probe": {
+        "support": 2421,
+        "recall": 0.8124741842213962,
+        "f1": 0.7269031781226903,
+        "missed_at_gate": 25
+      },
+      "R2L": {
+        "support": 2885,
+        "recall": 0.32859618717504335,
+        "f1": 0.43807763401109057,
+        "missed_at_gate": 1765
+      },
+      "U2R": {
+        "support": 67,
+        "recall": 0.23880597014925373,
+        "f1": 0.22857142857142856,
+        "missed_at_gate": 19
+      }
+    }
+  },
+  "cli_demo": {
+    "mixed": {
+      "rows": 4,
+      "alerts": 2,
+      "non_alerts": 2,
+      "explained": 2,
+      "flagged_for_review": null
+    },
+    "clear": {
+      "rows": 2,
+      "alerts": 0,
+      "non_alerts": 2,
+      "explained": 0,
+      "flagged_for_review": null
+    },
+    "mixed_timings_ms": {
+      "stage1_ms": 4.040877043735236,
+      "stage2_ms": 29.58190196659416,
+      "detection_ready_ms": 3838.786911976058,
+      "tree_shap_ms": 165.6487769796513,
+      "tabnet_masks_ms": 14.488084008917212,
+      "lime_ms": 336.74663899000734,
+      "explanations_ready_ms": 4551.667181018274
+    },
+    "clear_timings_ms": {
+      "stage1_ms": 10.669581999536604,
+      "stage2_ms": 0.0,
+      "detection_ready_ms": 482.32882999582216,
+      "explanations_ready_ms": 0.0
+    }
+  },
+  "artifacts_sha256": {
+    "bundle/bundle.json": "2f650a6d41175e67987d594755f0f6373e5ce709c9cee48a43ced5e3b4fac076",
+    "bundle/evaluation.json": "c46682161c8885ab75a530e57683fcc58f9ace948e411187fd22780fb5482dd8",
+    "demo/demo-counts.json": "2fbd96fd0a0584a708c3ade7ae955475a739192053f925a62463af81d6d08f9a",
+    "demo/mixed.json": "9aa3b63c7cce045f9c547f7017f74617329487a2e88267a40f8c52b1003fc430",
+    "demo/mixed.html": "f30da4fe163c286a9f7d0ba550731eff4b9f2af7162bd6e455b3ea5be23f2b5e",
+    "demo/clear.json": "4ad818e44f80638f5742ef4bc97d05a39a473d12d16499c23b00520711451baf",
+    "demo/clear.html": "9e83fb27adddfd0b2fb1f6f4e56f4d4bbac5cd26b487d13f9d284b82e471fefe"
+  },
+  "artifact_handling": {
+    "aggregate_only": true,
+    "row_level_demo_data_in_receipt": false,
+    "raw_data_in_git_or_zip": false
+  },
+  "limitations": [
+    "The two demo input files are selected from cached predictions only to exercise both CLI branches; their counts are not quality estimates.",
+    "This is a clean-source-package CPU replay, not an independent capture holdout, live traffic test, SLA, or SOC acceptance."
+  ]
+}

@@ -134,3 +134,20 @@ hợp, hash đầu vào/mã và hash báo cáo ở
 Một bundle local cũ bị verifier từ chối trước khi chấm vì các artifact của
 nó là hard link. Lượt kiểm hiện tại dùng bundle độc lập clean-room; không sửa
 hay thay thế bundle cũ. Xem receipt để biết đường dẫn và lý do chính xác.
+
+## Train và demo từ source ZIP bàn giao, 20/12/2026
+
+Đã giải nén source ZIP commit `1b63f7f` vào thư mục extraction mới, rồi dùng
+`scripts/local.sh` nằm trong chính thư mục đó để tạo bundle seed 42 từ hai
+raw file local trong Docker `xai-ids:core` (CPU, 2 luồng). Không đọc bundle
+hay checkpoint cũ. `evaluation.json` có 22.544 test rows; threshold 0,004702
+được chọn trên validation (FPR 0,995%). Trên test, gate FPR là 8,444%, FNR
+17,619%, ROC-AUC 0,9609, AP 0,9660; end-to-end macro-F1 là 0,62549. R2L
+recall 32,86% (support 2.885), U2R recall 23,88% (support 67); không gộp
+điểm này thành tuyên bố đạt SLA.
+
+Từ bundle vừa train, mixed path cho 4 dòng: 2 alert và 2 explanation;
+clear path cho 2 dòng: 0 alert, 0 explanation, `stage2_ms=0`. JSON/HTML
+được sinh cho cả hai; mẫu chỉ được chọn để kích hoạt hai nhánh, không dùng
+làm metric. Receipt aggregate và hash nằm tại
+[core-nsl-source-zip-cleanroom-20261220.json](results/core-nsl-source-zip-cleanroom-20261220.json).
