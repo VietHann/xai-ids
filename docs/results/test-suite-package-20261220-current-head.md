@@ -1,7 +1,7 @@
 # Package tests on current handoff commit
 
 - Date: 2026-12-20
-- Commit under test: `841b998cdc04f006554900dc0231a2044c7b1158`
+- Commit under test: `ae9a5b2`
 - Runtime: Docker `xai-ids:packet`, Python 3.12, CPU, 2 threads
 - Command:
 
@@ -11,7 +11,8 @@
     pytest -q -p no:cacheprovider tests/test_research_package.py
   ```
 
-- Result: **4 passed in 4.08 seconds**.
+- Result: **4 passed in 3.44 seconds**.
 - Scope: research-results package construction, manifest and source-handoff
-  checks. The full packet suite was run on `d66747c`; this targeted run covers
-  the later package/receipt updates on the current handoff commit.
+  checks, including extraction of the latest full-suite result and commit for
+  the generated README. The full packet suite was run on `d66747c`; this
+  targeted run covers the later package/receipt changes.
