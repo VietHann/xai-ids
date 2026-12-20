@@ -579,12 +579,13 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261220-e5-five-seed-runner.md").read_text(
+    suite_receipt = (docs / "results/test-suite-20261220-current-head.md").read_text(
         encoding="utf-8"
     )
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
     suite_commit_match = re.search(
-        r"(?:Source commit: `|Source base: `|based on commit `)([0-9a-f]+)", suite_receipt
+        r"(?:Commit under test: `|Source commit: `|Source base: `|based on commit `)([0-9a-f]+)",
+        suite_receipt,
     )
     if suite_match is None or suite_commit_match is None:
         raise ValueError("The latest full-suite receipt lacks a parseable result or commit line")
