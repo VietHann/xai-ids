@@ -103,7 +103,7 @@ E6 follow-up GeNIS ngoài mẫu số: sau sửa padding, paired TreeSHAP trên 2
 
 ## Thứ tự để hoàn thiện
 
-1. **Khóa gói demo.** Đã chạy clean-room từ source ZIP hiện hành `0b4f412`,
+1. **Khóa gói demo.** Đã chạy clean-room từ source ZIP commit `0b4f412`,
    thư mục bundle mới và NSL-KDD hash-verified; mixed có 2/4 alert và 2
    explanation, clear có 0/2 alert và bỏ qua Stage 2. [Receipt đầy đủ](results/core-nsl-cleanroom-20261220.json)
    và [runbook](demo-nsl-runbook.md) ghi runtime, hashes và giới hạn. Đây là
