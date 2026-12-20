@@ -1,5 +1,20 @@
 # Audit theo 10 yêu cầu tiếp nhận dự án
 
+**Trạng thái bàn giao cập nhật 20/12/2026:** source chính và GitHub `main`
+đang ở commit `b5091cf`; source ZIP/aggregate ZIP được tạo lại từ commit này,
+manifest SHA-256 và CRC của hai ZIP đều qua kiểm tra. Repo hiện không có
+`.github/workflows/`; các workflow cũ là lịch sử, không có job mới được tạo.
+Clean-room Core NSL từ source snapshot `0b4f412` tạo bundle mới có manifest 33
+file và chạy cả hai nhánh mixed/clear; test FPR/FNR là 8,444%/17,619%, macro-F1
+hai tầng 0,62549. [Receipt](results/core-nsl-cleanroom-20261220.json).
+Full packet suite 465/0/19 warnings thuộc commit `6313a41`; targeted package
+suite đạt 4 passed trên handoff HEAD `0c62071`. Các commit sau đó chỉ thay
+tài liệu/receipt, không sửa executable source. [Receipt test mục tiêu](results/test-suite-package-20261220-current-head.md).
+Kiểm link nội bộ Markdown hiện có 1.394 target, không target nào thiếu. Đây là
+traceability/packaging evidence; không chứng minh capture holdout độc lập,
+structural XAI faithfulness, SOC utility hay SLA. P8 vẫn là bản thảo chờ
+review học thuật và định dạng theo mẫu chính thức.
+
 **Colab replay ngày 20/12/2026:** `run_study.py` đã hoàn tất chuỗi 59 lệnh,
 0 lỗi; lượt xác nhận tiếp theo reused 56 report receipts. E1–E5 artifacts trên
 ba benchmark đủ, E6 Stage 1 có report/receipt cho cả ba nguồn. E6 seed 42 cho
