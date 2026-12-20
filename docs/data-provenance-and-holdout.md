@@ -56,6 +56,8 @@ SHA-256 và nhóm nguồn nằm trong [inventory hash-only](results/local-pcap-s
 
 Trong inventory hiện có không thấy một capture chưa dùng nào vừa có provenance độc lập, nhãn flow được xác minh, support Normal/Attack đủ theo protocol và extractor tương thích để đóng holdout confirmatory. Đây là kết luận chỉ trong phạm vi workspace tại thời điểm quét; nó không khẳng định không tồn tại nguồn PCAP khác bị giới hạn truy cập hoặc chưa được cấp.
 
+**Đối chiếu lại 21/12/2026:** đã re-hash toàn bộ 57 PCAP/PCAPNG/CAP hiện có (24.911.960.314 byte); path set, kích thước và cả 57 SHA-256 khớp inventory ngày 20/12 (47 nội dung duy nhất, 0 mismatch). Workspace không có capture mới kể từ lần audit trước ([receipt](results/local-pcap-recheck-20261221.json)). Do đó không khởi tạo lại một phép holdout từ các capture đã xem.
+
 Một nguồn ngoài inventory đáng tiền kiểm là CIC IoT-DIAD 2024: trang CIC/UNB
 mô tả flow CSV trích bằng CICFlowMeter, nhưng không có archive chính thức trong
 workspace. Candidate protocol hiện chỉ khóa cách tiếp cận, 15-feature map và

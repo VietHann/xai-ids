@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-20T17:52:17Z",
+  "scope_root": ".local/data",
+  "extensions": [".pcap", ".pcapng", ".cap"],
+  "previous_inventory": "docs/results/local-pcap-source-inventory-20261220.json",
+  "previous_inventory_as_of": "2026-12-20",
+  "method": "Stream each current file into SHA-256, then compare relative path, byte size, and digest with the prior full inventory; derive unique-content count from the fully matching digest set.",
+  "current_file_count": 57,
+  "previous_file_count": 57,
+  "current_unique_sha256_count": 47,
+  "previous_unique_sha256_count": 47,
+  "total_bytes_hashed": 24911960314,
+  "path_set_changed": false,
+  "size_changed": false,
+  "sha256_mismatch_count": 0,
+  "all_paths_sizes_and_sha256_match": true,
+  "conclusion": "All current local PCAP/PCAPNG/CAP files match the complete 2026-12-20 hash inventory. No new or changed capture is available in the workspace to create a previously unseen confirmatory holdout."
+}
