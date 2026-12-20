@@ -299,6 +299,20 @@ nhưng chưa tải/chấm và không cộng vào E1/E6 hoặc báo cáo transfer
 protocol feature bridge được định nghĩa trước và xác minh ngữ nghĩa nếu muốn
 dùng làm nghiên cứu bổ sung.
 
+## Candidate survey: CICIoT2023
+
+Trang CIC/UNB công bố CICIoT2023 ở cả PCAP và CSV, với 33 kịch bản tấn công
+thuộc bảy nhóm; CSV của publisher được dựng từ các cửa sổ packet bằng DPKT,
+không phải schema CICFlowMeter 15 cột của checkpoint Stage 1 hiện tại.
+Phương pháp gán nhãn trong bài gốc áp nhãn của kịch bản cho toàn bộ traffic
+được capture trong lượt tấn công. Vì vậy PCAP là traffic thật nhưng nhãn
+publisher không phải ground truth đã phân xử cho từng flow; traffic nền cùng
+capture có thể nhận nhãn Attack. Nguồn này không đạt tiêu chí holdout xác nhận
+cho operating-point/FNR/FPR hoặc structural E6 của dự án. Có thể nghiên cứu
+capture-level transfer riêng nếu sau này khóa protocol và công bố rõ giới hạn,
+nhưng không đưa vào mẫu số E1/E6 hiện tại. [Trang dataset CIC/UNB](https://www.unb.ca/cic/datasets/iotdataset-2023.html),
+[bài gốc, phần thu thập và gán nhãn](https://pmc.ncbi.nlm.nih.gov/articles/PMC10346235/).
+
 ## External capture diagnostic: CTU-IDSEVAL-6 v1
 
 CTU-IDSEVAL-6 là phép chẩn đoán ngoài miền trên sáu capture PCAP; protocol đã
