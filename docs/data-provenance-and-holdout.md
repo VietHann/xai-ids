@@ -49,6 +49,16 @@ chính thức được tải qua request form; third-party Parquet mirror bị l
 đã gộp source files và không đủ provenance theo capture. Xem [frozen transfer
 protocol](cic-iot-diad-2024-transfer-protocol.md).
 
+Hai audit công bố sau đó cùng mô tả 129 flow CSV và khoảng 19,5 triệu flows;
+Fadel (2027 issue, online 2026) ghi thêm 16 capture/sub-attack groups và cho
+biết trường `Label` luôn là placeholder `NeedManualLabel`. Ground-truth class
+được lấy từ folder, vì thế benign background trong attack capture có thể bị
+gắn Attack. Đây là giới hạn label, không chỉ là thiếu nhóm capture; mọi phép
+transfer dự kiến phải báo đúng là exploratory, không phải kiểm chứng độc lập
+với nhãn đã adjudicate. [Protocol/capture-aware audit
+(Alkhazaleh et al.)](https://www.iieta.org/journals/ijsse/paper/10.18280/ijsse.161002)
+và [identifier/label audit (Fadel)](https://doi.org/10.22266/ijies2027.0131.21).
+
 **Kiểm tra khả dụng PCAP/session, 20/12/2026:** Kaggle public API cho SIMARGL2021
 liệt kê đúng bốn tệp `dataset-part1.csv` đến `dataset-part4.csv`, tổng cộng
 40.263.811 bản ghi theo archive đã audit; không có PCAP trong danh mục tệp.

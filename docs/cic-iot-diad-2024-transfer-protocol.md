@@ -15,13 +15,20 @@ The current source model is trained on CICIDS-2017 and the target is a
 different, later IoT corpus; no target data may be used to refit, select
 features, choose the threshold, or choose among seeds.
 
-The dataset must be audited before scoring. A published independent protocol
-audit describes 129 flow CSVs, roughly 19.5 million records, and 16 capture
-groups, and identifies folder-derived labels and contamination/label-noise
-risks. File counts and capture groups are not interchangeable: preserve every
-original relative filename and group mapping. See the
-[official dataset description](https://www.unb.ca/cic/datasets/iot-diad-2024.html)
-and [independent protocol audit](https://www.iieta.org/journals/ijsse/paper/10.18280/ijsse.161002).
+The dataset must be audited before scoring. Independent reports describe the
+flow release as 129 CSV files with roughly 19.5 million records; one maps them
+to 16 capture/sub-attack groups, while another evaluates capture-aware
+partitioning over the source filenames. These counts are not interchangeable:
+preserve every original relative filename and record a source-backed map to
+any higher-level capture group before computing group summaries. The
+independent protocol audit also reports that the shipped `Label` field is the
+placeholder `NeedManualLabel`; labels are derived from class folders, so
+background traffic in an attack capture inherits the attack label. This makes
+the release unsuitable as independently adjudicated ground truth. Keep any
+result exploratory and disclose the label limitation. See the [official
+dataset description](https://www.unb.ca/cic/datasets/iot-diad-2024.html),
+[protocol audit](https://www.iieta.org/journals/ijsse/paper/10.18280/ijsse.161002)
+and [capture/label audit](https://doi.org/10.22266/ijies2027.0131.21).
 
 ## Data acquisition gate
 
@@ -83,9 +90,10 @@ without loading a model, threshold, target score, or target metric.
 5. Require at least 20 finite, eligible rows in each binary class across the
    complete release before scoring. Retain every file and capture group. Groups
    below 20 rows stay in the data inventory and aggregate scoring, but their
-   per-group rates are marked insufficient-support. If the complete release
-   fails either binary support gate or the exact feature contract, stop before
-   any model is loaded.
+   per-group rates are marked insufficient-support. This gate is a minimum for
+   describing the transfer; it does not validate folder-derived labels. If the
+   complete release fails either binary support gate or the exact feature
+   contract, stop before any model is loaded.
 6. Hash and freeze the completed preflight receipt. Only after it passes may
    a separate score command load the five existing CICIDS seed 42–46 bundles.
 

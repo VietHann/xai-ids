@@ -44,10 +44,13 @@ nguồn chưa dùng nào đạt đủ provenance độc lập, nhãn flow đã x
 hai lớp và extractor tương thích. Xem [hash inventory và phân loại nguồn](data-provenance-and-holdout.md#kiểm-kê-capture-đang-có-trong-workspace).
 
 **Ứng viên external mới, 20/12/2026:** CIC IoT-DIAD 2024 có flow files theo
-CICFlowMeter và capture groups, nhưng archive chính thức chưa có trong
-workspace. Protocol score-blind đã ghi rõ feature map 15 cột và stop gates;
-chưa chạy preflight hay scoring, không ảnh hưởng mẫu số E1. Tải chính thức
-yêu cầu form thông tin người yêu cầu. Xem [protocol](cic-iot-diad-2024-transfer-protocol.md).
+CICFlowMeter; hai audit độc lập ghi 129 CSV, một audit mô tả 16 nhóm
+capture/sub-attack. Audit nhãn cho biết cột `Label` là placeholder và nhãn
+suy từ folder, nên traffic nền trong capture attack có thể mang nhãn Attack.
+Archive chính thức chưa có trong workspace; trang tải yêu cầu thông tin người
+yêu cầu. Protocol score-blind khóa feature map 15 cột và stop gates; chưa chạy
+preflight/scoring, không ảnh hưởng mẫu số E1 và nếu chạy chỉ là transfer
+exploratory. Xem [protocol và giới hạn nhãn](cic-iot-diad-2024-transfer-protocol.md).
 
 **Gói bàn giao mới nhất:** `.local/runs/final-delivery-colab-20261220/`; gồm source snapshot, full Colab output archive với 2.465 file, report, archive SHA-256 và manifest SHA-256. Gói aggregate lịch sử được giữ riêng. Archive replay có model/checkpoint và score array theo từng mẫu để tái lập; không chứa raw PCAP. Source ZIP riêng không kèm dataset hay output theo dòng.
 
