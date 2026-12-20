@@ -32,7 +32,7 @@ Bin lấy từ CICIDS `X_train`; audit không dùng nhãn, không giải thích 
 nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-medbiot-mirai-lock-shift-20261220.json).
 
 **Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **462 passed,
-0 skipped, 19 warnings trong 61,71 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
+0 skipped, 19 warnings trong 59,06 giây**, gồm kiểm Core epoch resume, per-capture CyberFlow metrics, CTU TreeSHAP,
 MedBIoT preflight/PSI receipt binding, transfer CTU-IDSEVAL-6, gate IoMT v4 và E5 legacy resume. Xem
 [receipt](results/test-suite-20261220-e5-legacy-resume.md).
 
