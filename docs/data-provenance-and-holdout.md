@@ -41,6 +41,14 @@ SHA-256 và nhóm nguồn nằm trong [inventory hash-only](results/local-pcap-s
 
 Trong inventory hiện có không thấy một capture chưa dùng nào vừa có provenance độc lập, nhãn flow được xác minh, support Normal/Attack đủ theo protocol và extractor tương thích để đóng holdout confirmatory. Đây là kết luận chỉ trong phạm vi workspace tại thời điểm quét; nó không khẳng định không tồn tại nguồn PCAP khác bị giới hạn truy cập hoặc chưa được cấp.
 
+Một nguồn ngoài inventory đáng tiền kiểm là CIC IoT-DIAD 2024: trang CIC/UNB
+mô tả flow CSV trích bằng CICFlowMeter, nhưng không có archive chính thức trong
+workspace. Candidate protocol hiện chỉ khóa cách tiếp cận, 15-feature map và
+score-blind stop gates; chưa có label/metric target nào được đọc. Archive
+chính thức được tải qua request form; third-party Parquet mirror bị loại vì
+đã gộp source files và không đủ provenance theo capture. Xem [frozen transfer
+protocol](cic-iot-diad-2024-transfer-protocol.md).
+
 **Kiểm tra khả dụng PCAP/session, 20/12/2026:** Kaggle public API cho SIMARGL2021
 liệt kê đúng bốn tệp `dataset-part1.csv` đến `dataset-part4.csv`, tổng cộng
 40.263.811 bản ghi theo archive đã audit; không có PCAP trong danh mục tệp.
