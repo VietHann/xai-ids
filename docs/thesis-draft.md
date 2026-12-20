@@ -13,10 +13,25 @@
 
 ---
 
+## Lời cam đoan — mẫu chờ tác giả kiểm tra và ký
+
+**Bản mẫu chưa ký. Chỉ đưa vào hồ sơ chính thức sau khi tác giả tự xác nhận từng nội dung và ký tên.**
+
+Tôi cam đoan đây là công trình nghiên cứu của riêng tôi, được thực hiện dưới sự hướng dẫn khoa học đã ghi ở trang bìa. Các nguồn tài liệu, dữ liệu, phương pháp và giới hạn nghiên cứu được nêu trong đề án; các kết quả thực nghiệm được trình bày theo receipts và phạm vi của từng phép đo.
+
+Hà Nội, ngày …… tháng …… năm ……
+
+**Tác giả**
+
+(Ký và ghi rõ họ tên — hiện để trống)
+
+---
+
 **Bản review nghiên cứu, chưa phải bản nộp chính thức.** PDF review đã được
-dàn theo Appendix VII của Quyết định 550/QĐ-HV. Còn cần lời cam đoan được
-tác giả kiểm tra/ký, mục lục và danh mục sinh tự động, trích yếu riêng 3–5
-trang, các trang xác nhận theo hồ sơ bảo vệ và rà soát học thuật của GVHD.
+dàn theo Appendix VII của Quyết định 550/QĐ-HV. Có trang mẫu cam đoan chưa ký,
+mục lục và danh mục được sinh từ nội dung, cùng trích yếu riêng 3–5 trang.
+Tác giả cần kiểm tra/xác nhận lời cam đoan; còn thiếu bìa chính thức, các trang
+xác nhận theo hồ sơ bảo vệ và rà soát học thuật của GVHD.
 
 **Cập nhật bằng chứng và transfer ngoài miền (20/12/2026):** năm model LightGBM CICIDS-2017
 E1 đóng băng được đánh giá trên CTU-IDSEVAL-6 v1. Trên 762 benign và 12.264

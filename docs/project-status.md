@@ -1,8 +1,8 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
 **Bàn giao PTIT, 21/12/2026:** đề cương gốc được xác nhận thuộc PTIT, lớp
-M25CQHT01-B; phần P8 đã có bản thảo PDF 23 trang với mục lục, danh mục viết tắt,
-5 bảng và hình E1 được nhúng
+M25CQHT01-B; phần P8 đã có bản thảo PDF 24 trang với mẫu cam đoan chưa ký, mục lục,
+danh mục viết tắt, 5 bảng và hình E1 được nhúng
 và trích yếu PDF 4 trang
 (3 trang nội dung), cùng Markdown trong repo. Package test trên image packet
 đạt 4/4 sau khi đưa trích yếu vào inventory ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).

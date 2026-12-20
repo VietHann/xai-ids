@@ -75,6 +75,7 @@ def paragraph_text(node):
 
 def walk(nodes, story):
     cover = True
+    in_declaration = False
     for node in nodes:
         typ = node.get("type")
         if typ in ("blank_line", "thematic_break"):
@@ -82,6 +83,9 @@ def walk(nodes, story):
                 if cover:
                     story.append(PageBreak())
                     cover = False
+                elif in_declaration:
+                    story.append(PageBreak())
+                    in_declaration = False
                 elif not cover:
                     story.append(Spacer(1, 5*mm))
             continue
@@ -101,6 +105,8 @@ def walk(nodes, story):
                 paragraph._toc_level = 0 if level == 2 else 1
                 paragraph._toc_text = title
                 story.append(paragraph)
+                if level == 2 and title.startswith("Lời cam đoan"):
+                    in_declaration = True
         elif typ in ("paragraph", "block_text"):
             image_nodes = [child for child in node.get("children", []) if child.get("type") == "image"]
             if image_nodes:
@@ -215,8 +221,9 @@ lof = TableOfContents(notifyKind="ListFiguresEntry")
 lof.levelStyles = [styles["list0"]]
 lof.dotsMinLevel = 0
 if SRC.name == "thesis-draft.md":
-    cover_break = next(i for i, item in enumerate(story) if isinstance(item, PageBreak))
-    story[cover_break + 1:cover_break + 1] = [
+    section_breaks = [i for i, item in enumerate(story) if isinstance(item, PageBreak)]
+    insert_at = section_breaks[1] + 1 if len(section_breaks) > 1 else section_breaks[0] + 1
+    story[insert_at:insert_at] = [
         Paragraph("MỤC LỤC", styles["chapter"]), toc, PageBreak(),
         Paragraph("DANH MỤC BẢNG", styles["chapter"]), lot, PageBreak(),
         Paragraph("DANH MỤC HÌNH", styles["chapter"]), lof, PageBreak()
