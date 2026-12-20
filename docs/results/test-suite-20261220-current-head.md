@@ -1,11 +1,19 @@
-# Full packet suite before E5 five-seed planner fix
+# Full packet suite on current source commit
 
-- Result: **460 passed, 0 skipped, 19 warnings in 58.33s**.
-- Source commit: `397480494a419a78ae9aa9e31930ca5a49c55afd`.
-- Runtime: Docker image `xai-ids:packet`; Python 3.12; 2 vCPU; 7 GiB RAM.
-- Command: `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider`.
-- Scope: complete packet suite including Core/E2 checkpoint resume, data and model provenance guards, XAI parity, performance, orchestration, transfer receipts, MedBIoT preflight, source-train-only PSI calculation, MedBIoT receipt binding, and package inventory.
-- Resume coverage includes TabNet interruption/recovery parity and changed-data/recipe rejection; Core retains a safe incomplete checkpoint through the Core-to-E2 retry path under the launcher lock.
-- Warnings: dependency deprecations and expected TabNet CPU/best-weight notices; no test failures.
+- Date: 2026-12-20
+- Commit under test: `d66747cc66d12d2d5deca96c93ff5956930ab88a`
+- Runtime: Docker image `xai-ids:packet`; Python 3.12; CPU, 2 threads
+- Command:
 
-This verifies software and artifact checks. It does not establish independent capture/session generalization, explanation faithfulness, SOC utility, or production SLA.
+  ```sh
+  XAI_IMAGE=xai-ids:packet XAI_THREADS=2 scripts/local.sh run env \
+    PYTHONPATH=/workspace:/workspace/Framework:/workspace/scripts:/workspace/.local/tools/scapy-2.8.0 \
+    pytest -q -p no:cacheprovider
+  ```
+
+- Result: **465 passed, 0 skipped, 19 warnings in 54.86 seconds**.
+- Warnings are dependency deprecations and expected TabNet CPU/best-weight
+  notices. No test failed.
+- Scope: complete tracked pytest suite on this commit. This verifies software
+  contracts, runners, CLI, packaging, resume, reports and packetization tests;
+  it does not establish model quality or research validity.
