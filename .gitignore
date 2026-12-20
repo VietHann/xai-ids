@@ -18,6 +18,7 @@ venv/
 *.html
 Framework/outputs/
 Framework/KDDTrain+.txt
+Framework/KDDTest+.txt
 
 # Generated plots
 *.png

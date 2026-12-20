@@ -55,8 +55,9 @@ figure and receipts](docs/ctu-idseval6-stage1-transfer.md).
 or deprecation warnings on the local Docker packet image
 ([receipt](docs/results/test-suite-20261220-e5-legacy-resume.md)). The latest
 source and Colab replay handoff is in
-`.local/runs/final-delivery-colab-20261220/`; it contains no raw PCAP or
-per-flow rows.
+`.local/runs/final-delivery-colab-20261220/`. The source ZIP excludes datasets;
+the replay archive includes derived per-sample scores and model artifacts, but
+no raw PCAP.
 
 The exploratory [GeNIS PCAP transfers](docs/genis-cicids-transfer.md) score frozen CICIDS-2017 Stage 1 models across multiple independently extracted attack scenarios. The [post-score shift diagnostic](docs/genis-shift-diagnostic.md) compares the mapped attack/benign flows with CICIDS training rows and reports sampled TreeSHAP summaries; both remain outside E1/E6 and make no causal claim.
 
@@ -77,6 +78,7 @@ expect a writable host Python environment and create intermediate files under
 Ensure both `KDDTrain+.txt` and `KDDTest+.txt` are inside `Framework/`:
 ```bash
 curl -fL "https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTrain%2B.txt" -o Framework/KDDTrain+.txt
+curl -fL "https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTest%2B.txt" -o Framework/KDDTest+.txt
 ```
 
 ### Step 2: Leak-Free Preprocessing
