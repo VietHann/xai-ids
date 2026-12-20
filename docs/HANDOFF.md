@@ -45,6 +45,9 @@ nhân lỗi seed và không đổi kết quả transfer. [Receipt](results/e6-me
 **Suite phần mềm mới nhất (20/12/2026):** full packet suite đạt **465 passed,
 0 skipped, 19 warnings trong 62,65 giây** trên commit `6313a41`; gồm ba test CUPID preflight mới và regression Core epoch resume, transfer, receipt binding, packetization, IoMT v4, E5 resume và package. Xem
 [receipt](results/test-suite-20261220-cupid-final.md).
+Sau khi chốt source ZIP và receipt clean-room, test package chạy trên HEAD
+`0c62071` đạt **4 passed** ([receipt](results/test-suite-package-20261220-current-head.md));
+đây là kiểm tra bổ sung đúng phạm vi đóng gói, không phải full suite mới.
 
 **Core demo clean-room cập nhật (20/12/2026):** source ZIP commit `0b4f412`
 được giải nén và chạy train seed 42 từ hai file NSL-KDD đã xác minh hash,
