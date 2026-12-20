@@ -36,9 +36,9 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     )
     assert archive.name == "xai-ids-research-results-2026-12-20.zip"
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261220-e5-five-seed-runner.md").read_text()
+    suite_receipt = (repo / "docs/results/test-suite-20261220-current-head.md").read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
-    expected_suite_commit = suite_receipt.split("Source commit: `", 1)[1].split("`", 1)[0]
+    expected_suite_commit = suite_receipt.split("Commit under test: `", 1)[1].split("`", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
         readme = bundle.read("README.txt").decode("utf-8")
         assert "XAI-IDS | Gói kết quả nghiên cứu | 2026-12-20" in readme
