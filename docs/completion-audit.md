@@ -32,7 +32,9 @@ trận E1–E6 đã hoàn tất. Receipt không lưu email/account ID
 
 **Cập nhật P8, 21/12/2026:** đã đọc lại trang bìa/lịch đề cương PTIT, sửa
 metadata từ giả định trước đó, đối chiếu Appendix VII Quyết định 550/QĐ-HV,
-thêm trích yếu 3 trang nội dung, và xuất PDF review 19 trang + 4 trang.
+thêm trích yếu 3 trang nội dung, xuất PDF review 23 trang + 4 trang; PDF có
+mục lục, danh mục viết tắt, danh mục 5 bảng/1 hình, và hình E1 đã được nhúng
+và kiểm tra trực quan.
 Package test cho inventory/ZIP hiện hành đạt 4/4 ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
 Các PDF cùng Markdown đã được đưa vào gói aggregate và source archive theo
 commit `580907d`. Chưa có chữ ký cam đoan, front matter chính thức hoặc duyệt

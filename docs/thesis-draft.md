@@ -39,6 +39,23 @@ chứng minh nguyên nhân. [Report/receipts](e6-medbiot-mirai-lock-transfer.md)
 
 > Bản thảo này tổng hợp source và artifacts hiện có trong repository. Mọi kết luận áp dụng theo đúng dataset version, feature schema, split, support và protocol ở từng thí nghiệm. Không diễn giải kết quả exploratory thành nghiệm thu capture độc lập hoặc hiệu quả production. Cần người hướng dẫn rà soát nội dung học thuật, tài liệu tham khảo và thể thức trước khi nộp.
 
+## Danh mục từ viết tắt
+
+- **AUC** — diện tích dưới đường cong ROC.
+- **CFM** — CICFlowMeter.
+- **E1–E6** — các thực nghiệm được đánh số trong kế hoạch nghiên cứu.
+- **FNR** — tỷ lệ bỏ sót tấn công trong số mẫu tấn công thật.
+- **FPR** — tỷ lệ cảnh báo nhầm trong số mẫu bình thường thật.
+- **IDS / NIDS** — hệ thống phát hiện xâm nhập / hệ thống phát hiện xâm nhập mạng.
+- **LIME** — giải thích cục bộ dễ diễn giải, độc lập với mô hình.
+- **MAE** — sai số tuyệt đối trung bình.
+- **RQ1–RQ5** — các câu hỏi nghiên cứu được đánh số.
+- **SHAP** — Shapley Additive Explanations.
+- **SLA** — thỏa thuận mức dịch vụ.
+- **SMOTE** — kỹ thuật tăng mẫu lớp thiểu số tổng hợp.
+- **SOC** — trung tâm điều hành an ninh mạng.
+- **XAI** — trí tuệ nhân tạo có khả năng giải thích.
+
 ## Tóm tắt
 
 Đề án nghiên cứu pipeline phát hiện xâm nhập mạng có giải thích theo kiến trúc hai giai đoạn. LightGBM Stage 1 phân loại Normal/Attack với ngưỡng chọn trên validation theo ngân sách FPR; TabNet Stage 2 phân loại loại tấn công trên các mẫu attack đi qua gate. Stage 2 được so sánh giữa không resample, SMOTE, k-Means SMOTE và một số baseline [38–40]. Khối XAI dùng TreeSHAP, LIME và TabNet masks [3, 4, 38]; đánh giá coverage, fidelity, agreement, stability và runtime.
