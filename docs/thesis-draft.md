@@ -66,7 +66,7 @@ Transfer CICIDS E1 frozen sang CTU-IDSEVAL-6 v1 bổ sung score-blind diagnostic
 
 Phép chuyển miền exploratory bổ sung trên CUPID Human-Labeled.csv gồm 247.382 dòng (191.813 Normal, 55.569 Attack), dùng nguyên năm CICIDS E1 LightGBM, transform và validation thresholds: mean FNR **89,85% ± 7,00 pp**, FPR **7,79% ± 0,45 pp**, ROC-AUC **0,6716 ± 0,0496**. CSV không có capture/session key, nhãn chưa adjudicate độc lập, và tài liệu publisher không pin CICFlowMeter version; kết quả không vào mẫu số E1 [44, 45].
 
-CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Clean-room rerun từ source ZIP commit `0b4f412`, bundle mới và NSL-KDD seed 42 cho mixed **4 dòng/2 alert/2 explanation** và clear **2 dòng/0 alert/0 Stage 2**; trên 22.544 test rows FPR/FNR là **8,444%/17,619%**, macro-F1 hai tầng **0,62549** ([receipt](results/core-nsl-cleanroom-20261220.json)). Full packet suite trên source commit `ddbba523c47ae6b8ad98660d18864da090f65b5c` đạt **465 passed, 0 skipped, 19 warnings trong 92,65 giây** ([receipt](results/test-suite-20261220-current-head.md)). Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
+CLI offline train/package/load/detect/explain/report có thể chạy trên Docker CPU cho NSL-KDD, CICIDS-2017 và SIMARGL Stage 1. Clean-room rerun từ source ZIP commit `0b4f412`, bundle mới và NSL-KDD seed 42 cho mixed **4 dòng/2 alert/2 explanation** và clear **2 dòng/0 alert/0 Stage 2**; trên 22.544 test rows FPR/FNR là **8,444%/17,619%**, macro-F1 hai tầng **0,62549** ([receipt](results/core-nsl-cleanroom-20261220.json)). Full packet suite trên source commit `345217f` đạt **465 passed, 0 skipped, 19 warnings trong 68,15 giây** ([receipt](results/test-suite-20261221-current-head.md)). Đây là bằng chứng hồi quy phần mềm, không phải chất lượng nghiên cứu. IoMT v4 chấm 1.984.969 eligible flow rows trên mười capture nhưng chỉ có alert fractions; không có nhãn per-flow để tính FPR/FNR. Các transfer ra CICIDS2018 và nguồn ngoài miền cho thấy recall suy giảm đáng kể. CTU-IDSEVAL-6 cung cấp diagnostic mới trên sáu capture, nhưng join chỉ giữ 8,33% CFM rows, extractor nguồn chưa pin, và publisher labels chưa adjudicate độc lập; do đó chưa đủ làm holdout xác nhận generalization ổn định. Cũng chưa có packet-level labels adjudicated độc lập, đánh giá SOC hoặc SLA live; vì vậy chưa thể kết luận mô hình sẵn sàng production.
 
 **Từ khóa:** IDS; XAI; LightGBM; TabNet; SHAP; LIME; mất cân bằng dữ liệu; chuyển miền.
 
@@ -241,7 +241,7 @@ Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng 
 
 ### 3.7. Kiểm thử phần mềm
 
-Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, CPU, 2 threads: **465 passed, 0 skipped, 19 warnings trong 92,65 giây** trên source commit `ddbba523c47ae6b8ad98660d18864da090f65c2`. Suite đầy đủ gồm code contract, CLI/package, provenance guards, resume/parity, report/orchestration, packetization và transfer receipts. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt full suite](results/test-suite-20261220-current-head.md).
+Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, CPU, 2 threads: **465 passed, 0 skipped, 19 warnings trong 68,15 giây** trên source commit `345217f`. Suite đầy đủ gồm code contract, CLI/package, provenance guards, resume/parity, report/orchestration, packetization và transfer receipts. Warnings đến từ dependency deprecations và thông báo CPU/best-weights của TabNet. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt full suite](results/test-suite-20261221-current-head.md).
 
 ## Kết luận và hướng phát triển
 
@@ -264,7 +264,7 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 9. XAI-IDS, [data provenance and holdout audit](data-provenance-and-holdout.md).
 10. XAI-IDS, [local runtime and reproducibility](local-runtime.md).
 11. XAI-IDS, [Core NSL-KDD](core-nsl-reproduce.md), [CICIDS-2017](core-cicids-reproduce.md) and [SIMARGL Stage 1](core-simargl-reproduce.md) runbooks.
-12. XAI-IDS, [latest full packet suite receipt](results/test-suite-20261220-current-head.md) and [handoff package](HANDOFF.md).
+12. XAI-IDS, [latest full packet suite receipt](results/test-suite-20261221-current-head.md) and [handoff package](HANDOFF.md).
 13. XAI-IDS, [CICIDS2018 two-stage transfer](cicids2018-two-stage-transfer.md).
 14. XAI-IDS, [TRUST Lab transfer](trustlab-transfer-full.md).
 15. XAI-IDS, [CIC-ToN-IoT transfer](cic-ton-transfer-full.md).
