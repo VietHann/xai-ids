@@ -575,6 +575,16 @@ def verify_report_source_commit(repo: Path, report_source_commit: str) -> None:
         )
 
 
+def latest_full_suite_receipt(docs: Path) -> Path:
+    receipts = sorted(
+        path for path in (docs / "results").glob("test-suite-*-current-head.md")
+        if re.fullmatch(r"test-suite-\d{8}-current-head\.md", path.name)
+    )
+    if not receipts:
+        raise FileNotFoundError("No full-suite current-head receipt is available")
+    return receipts[-1]
+
+
 def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
                  report_source_commit: str,
                  delivery_date: str = "2026-12-19") -> tuple[Path, str, dict[str, int]]:
@@ -598,16 +608,17 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         if not source.is_file():
             raise FileNotFoundError(f"Required source file is missing: {source}")
         report_members.append((f"source/{relative}", source.read_bytes()))
-    suite_receipt = (docs / "results/test-suite-20261220-current-head.md").read_text(
-        encoding="utf-8"
-    )
+    suite_receipt_path = latest_full_suite_receipt(docs)
+    suite_receipt = suite_receipt_path.read_text(encoding="utf-8")
     suite_match = re.search(r"Result: \*\*([^*]+)\*\*", suite_receipt)
     suite_commit_match = re.search(
         r"(?:Commit under test: `|Source commit: `|Source base: `|based on commit `)([0-9a-f]+)",
         suite_receipt,
     )
     if suite_match is None or suite_commit_match is None:
-        raise ValueError("The latest full-suite receipt lacks a parseable result or commit line")
+        raise ValueError(
+            f"The latest full-suite receipt lacks a parseable result or commit line: {suite_receipt_path}"
+        )
     suite_result = suite_match.group(1)
     suite_commit = suite_commit_match.group(1)
 

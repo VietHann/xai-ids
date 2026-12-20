@@ -45,7 +45,8 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
     )
     assert archive.name == "xai-ids-research-results-2026-12-20.zip"
     assert counts == package.EXPECTED_COUNTS
-    suite_receipt = (repo / "docs/results/test-suite-20261220-current-head.md").read_text()
+    suite_receipt_path = package.latest_full_suite_receipt(repo / "docs")
+    suite_receipt = suite_receipt_path.read_text()
     expected_suite_result = suite_receipt.split("Result: **", 1)[1].split("**", 1)[0]
     expected_suite_commit = suite_receipt.split("Commit under test: `", 1)[1].split("`", 1)[0]
     with zipfile.ZipFile(archive) as bundle:
@@ -61,7 +62,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         for filename, content in expected_review_pdfs.items():
             member = f"review/{filename}"
             assert bundle.read(member) == content
-        assert "report/results/test-suite-20261220-current-head.md" in bundle.namelist()
+        assert f"report/{suite_receipt_path.relative_to(repo / 'docs')}" in bundle.namelist()
         assert "report/results/test-suite-20261220-d66747c.md" in bundle.namelist()
         assert "report/results/test-suite-package-20261220-current-head.md" in bundle.namelist()
         assert "report/results/colab-status-audit-20261220-reauth.json" in bundle.namelist()
