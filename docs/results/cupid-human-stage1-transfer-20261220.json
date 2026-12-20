@@ -1,0 +1,201 @@
+{
+  "aggregate": {
+    "average_precision": {
+      "mean": 0.3255434396579998,
+      "sd_sample": 0.047424035282499506
+    },
+    "f1": {
+      "mean": 0.14421270803079017,
+      "sd_sample": 0.09245759486443726
+    },
+    "fnr": {
+      "mean": 0.8984793679929457,
+      "sd_sample": 0.06995673822515608
+    },
+    "fpr": {
+      "mean": 0.07786020759802517,
+      "sd_sample": 0.004511722427932945
+    },
+    "precision": {
+      "mean": 0.25328034080467654,
+      "sd_sample": 0.1330217375581131
+    },
+    "recall": {
+      "mean": 0.1015206320070543,
+      "sd_sample": 0.06995673822515605
+    },
+    "roc_auc": {
+      "mean": 0.6716001588777167,
+      "sd_sample": 0.0495648866223196
+    }
+  },
+  "feature_names": [
+    "Packet Length Std",
+    "Total Length of Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Destination Port",
+    "Packet Length Variance",
+    "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size",
+    "Bwd Packet Length Max",
+    "Init_Win_bytes_backward",
+    "Total Length of Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Max Packet Length"
+  ],
+  "input_bytes": 142357216,
+  "input_sha256": "9edbad91725f7be307008fc7cb4c8cb95d682f259120173e6b315b17a8e1392a",
+  "limits": [
+    "The released CSV concatenates benign surfing and human DVWA attack flows; the same tester IP occurs in both labels.",
+    "The target CSV has no capture/session identifier suitable for capture-level metrics or independent holdout claims.",
+    "CUPID documentation identifies CICFlowMeter but does not pin the exact extractor version for this CSV.",
+    "Publisher labels are retained as released and have not been independently adjudicated.",
+    "This is binary Stage 1 only; it does not validate Stage 2, XAI faithfulness, live operation or production readiness."
+  ],
+  "preflight_receipt_sha256": "112a3258de00df837a36215a1b890665b76d7f340d40b6055dcb8f1cdb72b4c0",
+  "preflight_rows": 247382,
+  "preflight_script_sha256": "306b623818ce707ef714dee64faf01b801e6cd12330c362215f14631f2e6df34",
+  "protocol_sha256": "6e6ac0db35c88b35ebef46c3397fe000b69777a2d65179a512f77e7a283c5a61",
+  "schema_version": 1,
+  "scope": "Exploratory Stage 1 external transfer only. Frozen CICIDS LightGBM seeds 42-46, source-only max-absolute transform and source validation thresholds; no target fitting, tuning or threshold selection. Not a confirmatory holdout and does not change E1 denominator.",
+  "scorer_sha256": "938803f5847e3afe09735d27b289966530ff445f515c0076c1a71f95e6074fb7",
+  "source_dataset": "CICIDS-2017",
+  "source_models": [
+    {
+      "average_precision": 0.31493247851680767,
+      "best_iteration": 256,
+      "f1": 0.02975425917822914,
+      "fn": 54515,
+      "fnr": 0.9810325901131927,
+      "fp": 14224,
+      "fpr": 0.07415555775677353,
+      "inference_seconds": 1.5440772490110248,
+      "model_sha256": "94b8a4f8f9ed3e279278e8823bdd0dd61e288039662391749224a0a30c5b312d",
+      "precision": 0.06898808744600078,
+      "recall": 0.018967409886807392,
+      "roc_auc": 0.6629128049240045,
+      "seed": 42,
+      "source_bundle_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "source_e1_receipt_sha256": "877121814d501fa295ace19ebec0c726131000a9e5c01e58f88e3f6ed1b48241",
+      "source_score_manifest_sha256": "328007339b32662a65713f890c647ec83b31975d650b20d27d2330e22e015183",
+      "support": {
+        "Attack": 55569,
+        "Normal": 191813
+      },
+      "threshold": 0.0017242140531065443,
+      "tn": 177589,
+      "tp": 1054
+    },
+    {
+      "average_precision": 0.3210878006786309,
+      "best_iteration": 293,
+      "f1": 0.14450382479304202,
+      "fn": 50053,
+      "fnr": 0.9007360218827044,
+      "fp": 15259,
+      "fpr": 0.0795514381194184,
+      "inference_seconds": 1.8557987110107206,
+      "model_sha256": "e5cd45f30c7bcec619b4b1f6787af5bfdeeca87d217e08e42ccfaf1eddd9713e",
+      "precision": 0.26551143200962696,
+      "recall": 0.09926397811729562,
+      "roc_auc": 0.6590803490570687,
+      "seed": 43,
+      "source_bundle_sha256": "0350244cbf9abee96b7cc0f5ba8c1aae7bbefb5da72074afa1334b1429573f40",
+      "source_e1_receipt_sha256": "bd7eede2bfef242de7ab911325437067d16460606177df30ac791bbf9e8081b0",
+      "source_score_manifest_sha256": "499c0150c305dd2898a9a52b95170c5d1357e7cc050c0ef8d29d879b051fd832",
+      "support": {
+        "Attack": 55569,
+        "Normal": 191813
+      },
+      "threshold": 0.0011864844013057129,
+      "tn": 176554,
+      "tp": 5516
+    },
+    {
+      "average_precision": 0.3370277055208127,
+      "best_iteration": 257,
+      "f1": 0.14118621260739053,
+      "fn": 50113,
+      "fnr": 0.9018157605859382,
+      "fp": 16263,
+      "fpr": 0.08478570274173283,
+      "inference_seconds": 1.5636490110191517,
+      "model_sha256": "9f65db3cf951742e2cb4949164df386be7ce3637b9b857c81db95c28b427178b",
+      "precision": 0.25120861918136195,
+      "recall": 0.09818423941406179,
+      "roc_auc": 0.6897877429056849,
+      "seed": 44,
+      "source_bundle_sha256": "cbfed2a28b9f3b4f9ecdf52dc59c946e973a300ae8583617217ffddceda03ec6",
+      "source_e1_receipt_sha256": "b1ec9ac477454677816309672100ec7a35031f09eb9967f55e3e4cf38ec40621",
+      "source_score_manifest_sha256": "eb3581e26d7af464a2d96a5ed97177d62c1b475deacb02fd19be77a6b7cd4704",
+      "support": {
+        "Attack": 55569,
+        "Normal": 191813
+      },
+      "threshold": 0.0018825626839917753,
+      "tn": 175550,
+      "tp": 5456
+    },
+    {
+      "average_precision": 0.3933853689061478,
+      "best_iteration": 251,
+      "f1": 0.28711991134816545,
+      "fn": 43780,
+      "fnr": 0.7878493404596087,
+      "fp": 14761,
+      "fpr": 0.07695515945217478,
+      "inference_seconds": 1.3537891690502875,
+      "model_sha256": "c920e5a3050f1e061a02cecdd8088781857632ff323eb6a42cd7f3e54fe78cf6",
+      "precision": 0.444030131826742,
+      "recall": 0.21215065954039122,
+      "roc_auc": 0.7411509255339312,
+      "seed": 45,
+      "source_bundle_sha256": "174a1c11d9a11d3d72344c77ac70c9308c2d6facd278f5825550b8ccc33d0c11",
+      "source_e1_receipt_sha256": "10e5dd92e00eb03d7968b58573e5fd9ad0333dd9b45bf6b584d7ca992ed5afa3",
+      "source_score_manifest_sha256": "b750d6922e19c336f0892b33c3e8f0b4b93b17072a84895a83924b31d035af23",
+      "support": {
+        "Attack": 55569,
+        "Normal": 191813
+      },
+      "threshold": 0.0017993830970112104,
+      "tn": 177052,
+      "tp": 11789
+    },
+    {
+      "average_precision": 0.26128384466760024,
+      "best_iteration": 283,
+      "f1": 0.11849933222712372,
+      "fn": 51177,
+      "fnr": 0.9209631269232845,
+      "fp": 14166,
+      "fpr": 0.07385317992002628,
+      "inference_seconds": 1.8493877009605058,
+      "model_sha256": "876bcbd990f4cdcd92f475e9d4d84607c6271837de72bc75dd09c9cd5a438f58",
+      "precision": 0.23666343355965083,
+      "recall": 0.07903687307671543,
+      "roc_auc": 0.6050689719678944,
+      "seed": 46,
+      "source_bundle_sha256": "89ba54bd94a8804714c8e2675707d28e1b1f18c5f7d5510ec6163706fc37af50",
+      "source_e1_receipt_sha256": "f97a8000916e07a04150e683f13dfa1cd3cdf150e757f3f47986880837a94dd4",
+      "source_score_manifest_sha256": "9aa3da027b5275bb6a53525f69b641ff2f790dc6c98bd31f400d4de9dd619c2f",
+      "support": {
+        "Attack": 55569,
+        "Normal": 191813
+      },
+      "threshold": 0.0013771249236897796,
+      "tn": 177647,
+      "tp": 4392
+    }
+  ],
+  "source_transform_sha256": "efbddf2ebf1be0d7bbebf0c780b23bff73d5d10b3713f3daa581f86fe80524f4",
+  "status": "completed_exploratory_external_stage1_transfer",
+  "support": {
+    "0": 191813,
+    "1": 55569,
+    "other": 0
+  },
+  "target_dataset": "CUPID Human-Labeled.csv (publisher release; exact CICFlowMeter version unverified)"
+}

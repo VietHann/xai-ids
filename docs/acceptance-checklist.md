@@ -1,5 +1,13 @@
 # XAI-IDS: checklist nghiệm thu và thứ tự làm tiếp
 
+**Bổ sung CUPID, 20/12/2026:** phép Stage 1 exploratory trên human-flow CSV
+đã chạy 5 frozen CICIDS E1 LightGBM seeds với model, transform và validation
+threshold giữ nguyên. FNR 89,85% ± 7,00 điểm %, FPR 7,79% ± 0,45 điểm %,
+AUC 0,6716 ± 0,0496 trên 247.382 publisher-labelled rows. CSV không giữ
+capture/session key, phiên bản CICFlowMeter chưa được pin và nhãn chưa được
+adjudicate độc lập; vì vậy đây không phải holdout xác nhận và không thay đổi
+mẫu số SIMARGL2021 public `LABEL`. [Report, protocol và receipts](cupid-human-stage1-transfer-20261220.md).
+
 **Bổ sung CTU-IDSEVAL-6, 19/12/2026:** chấm 5 model CICIDS E1 frozen qua
 6 capture sau score-blind gate. Chỉ 15.238/182.931 dòng CFM ghép được (8,33%);
 trên 762 Normal/12.264 Attack, FPR 0,63% nhưng FNR 85,27% ± 7,83 điểm phần

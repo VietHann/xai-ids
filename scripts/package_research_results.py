@@ -254,6 +254,10 @@ REPORT_FILES = (
     "results/p0-simargl2021-grouped-v1/verification-receipt.json",
 )
 REPORT_FILES += (
+    "cupid-human-transfer-protocol-20261220.md",
+    "cupid-human-stage1-transfer-20261220.md",
+    "results/cupid-human-preflight-20261220.json",
+    "results/cupid-human-stage1-transfer-20261220.json",
     "ctu-idseval6-stage1-transfer.md",
     "ctu-idseval6-transfer-protocol.md",
     "ctu-idseval6-transfer-protocol-amendment.md",
@@ -417,6 +421,8 @@ SOURCE_FILES = (
     "Framework/e6_iot23_classic_pcap.py",
     "scripts/map_genis_e1_15.py",
     "scripts/score_genis_e1_15_transfer.py",
+    "scripts/audit_cupid_human_preflight.py",
+    "scripts/score_cupid_human_stage1_transfer.py",
     "scripts/explain_ctu_idseval6_posthoc.py",
     "scripts/e6_genis_packetization.py",
     "scripts/select_e6_genis_packetization_sample.py",
@@ -434,6 +440,7 @@ SOURCE_FILES = (
     "scripts/audit_e6_genis_packetization_noop.py",
     "requirements-e6-packet.txt",
     "tests/test_genis_cfm_join.py",
+    "tests/test_cupid_human_preflight.py",
     "tests/test_iot23_cfm_join.py",
     "tests/test_iot23_e1_checkpoint_transfer.py",
     "tests/test_e6_packetization.py",

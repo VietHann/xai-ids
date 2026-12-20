@@ -61,3 +61,22 @@ version uncertainty limits the claim to exploratory transfer.
 Sources: [CUPID project page and package list](https://www.cupid.directory/),
 [CUPID paper](https://doi.org/10.1016/j.sysarc.2022.102621), and
 [publisher processing notebook](https://cupid.directory/CUPID-Data-Processing.html).
+
+## Pre-score amendment: label/source-IP gate
+
+The first implementation of the preflight interpreted the notebook's two
+attacker source IPs as a global equivalence for `Label == Attack`. Its first
+score-blind scan stopped because 16,104 rows labelled Normal also used those
+source IPs. No model was loaded and no prediction was produced during that
+scan. Reading the publisher notebook clarified that benign surfing captures
+are labelled Normal separately, then concatenated with DVWA attack captures;
+therefore a tester IP can legitimately appear in both classes.
+
+The gate is corrected before scoring: require binary label support, finite
+values in all 15 frozen features, and require every Attack-labelled row to
+have one of the publisher-listed attacker IPs. Preserve all publisher labels,
+including Normal rows from those IPs. This amendment does not change model,
+feature map, transform, threshold, or metrics. The initial stop and corrected
+aggregate scan are documented in the preflight receipt. Since target labels
+were inspected to resolve the gate, all ensuing metrics remain explicitly
+exploratory and cannot be presented as a confirmatory blind holdout.

@@ -1,5 +1,20 @@
 # Nguồn SIMARGL bàn giao và ứng viên test độc lập
 
+## CUPID human-flow transfer (exploratory; 20/12/2026)
+
+The CUPID project publishes a human-generated labelled CICFlowMeter CSV under
+CC BY-SA 4.0 and describes separate benign surfing and DVWA attack captures.
+The official human CSV was available in the workspace and passed the frozen
+15-feature numeric/schema gate. It contains 247,382 rows, with 191,813 Normal
+and 55,569 Attack labels. Its CSV does not retain a capture/session key, and
+the exact CICFlowMeter version is not established. Frozen CICIDS E1 Stage 1
+transfer therefore remains exploratory and cannot provide capture-independent
+confirmation. The initial label/source-IP gate stop and its correction are
+recorded in the [preflight receipt](results/cupid-human-preflight-20261220.json);
+the [report](cupid-human-stage1-transfer-20261220.md) and [locked
+protocol](cupid-human-transfer-protocol-20261220.md) keep it separate from
+the SIMARGL2021 `LABEL` denominator.
+
 ## Đã xác minh nguồn nào
 
 Ngày 13/12/2026 đã xác định bộ **SIMARGL2022 v1** từ H2020 SIMARGL là

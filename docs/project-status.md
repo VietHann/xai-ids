@@ -10,6 +10,15 @@ report reused. Có một process train Python khác trên assignment nên không
 dùng hay dừng phiên đó. [Receipt trạng thái](results/colab-status-audit-20261220.json).
 Các hạng mục còn mở là audit nguồn/holdout và nghiệm thu XAI.
 
+**CUPID human-flow transfer, 20/12/2026:** sau protocol đóng băng và sửa
+score-blind label gate theo notebook publisher, năm LightGBM CICIDS E1 seed
+42–46 được chấm đúng một lượt trên 247.382 hàng CUPID. FNR **89,85% ± 7,00
+pp**, FPR **7,79% ± 0,45 pp**, AUC **0,6716 ± 0,0496** tại transform/ngưỡng
+nguồn giữ nguyên. Đây là exploratory row-level transfer: CSV không giữ capture
+key, phiên bản CICFlowMeter chưa pin và nhãn chưa adjudicate độc lập. Không
+đổi mẫu số E1; SIMARGL2021 public v1 `LABEL` tiếp tục là mẫu số chính, còn
+SIMARGL2022 `ALERT` và CUPID báo riêng. [Protocol, report và receipts](cupid-human-stage1-transfer-20261220.md).
+
 **Transfer MedBIoT Mirai lock, 20/12/2026:** sau protocol score-blind, hai
 PCAP cùng loại thiết bị được trích bằng CFM 4.0; gate giữ 43.685 benign và
 382 attack flows đủ 15 feature. Năm CICIDS E1 model/threshold đóng băng cho

@@ -1,0 +1,56 @@
+{
+  "status": "pass",
+  "file_bytes": 142357216,
+  "sha256": "9edbad91725f7be307008fc7cb4c8cb95d682f259120173e6b315b17a8e1392a",
+  "header_columns": 85,
+  "rows": 247382,
+  "label_support": {
+    "0": 191813,
+    "1": 55569,
+    "other": 0
+  },
+  "attack_label_source_ip_mismatches": 0,
+  "benign_rows_from_attack_hosts": 16104,
+  "unique_source_ip_count": 197,
+  "feature_map": {
+    "Destination Port": "Dst Port",
+    "Packet Length Std": "Packet Length Std",
+    "Total Length of Bwd Packets": "Total Length of Bwd Packet",
+    "Subflow Bwd Bytes": "Subflow Bwd Bytes",
+    "Packet Length Variance": "Packet Length Variance",
+    "Bwd Packet Length Mean": "Bwd Packet Length Mean",
+    "Avg Bwd Segment Size": "Bwd Segment Size Avg",
+    "Bwd Packet Length Max": "Bwd Packet Length Max",
+    "Init_Win_bytes_backward": "Bwd Init Win Bytes",
+    "Total Length of Fwd Packets": "Total Length of Fwd Packet",
+    "Subflow Fwd Bytes": "Subflow Fwd Bytes",
+    "Init_Win_bytes_forward": "FWD Init Win Bytes",
+    "Average Packet Size": "Average Packet Size",
+    "Packet Length Mean": "Packet Length Mean",
+    "Max Packet Length": "Packet Length Max"
+  },
+  "bad_numeric_or_nonfinite_by_feature": {
+    "Dst Port": 0,
+    "Packet Length Std": 0,
+    "Total Length of Bwd Packet": 0,
+    "Subflow Bwd Bytes": 0,
+    "Packet Length Variance": 0,
+    "Bwd Packet Length Mean": 0,
+    "Bwd Segment Size Avg": 0,
+    "Bwd Packet Length Max": 0,
+    "Bwd Init Win Bytes": 0,
+    "Total Length of Fwd Packet": 0,
+    "Subflow Fwd Bytes": 0,
+    "FWD Init Win Bytes": 0,
+    "Average Packet Size": 0,
+    "Packet Length Mean": 0,
+    "Packet Length Max": 0
+  },
+  "errors": [],
+  "model_loaded": false,
+  "version_note": "Publisher page states CICFlowMeter was used; exact version for this CSV was not established.",
+  "initial_gate_correction": {
+    "initial_stop": "A first score-blind check incorrectly required every row from attacker IPs 10.10.10.1/.2 to be Attack. It stopped on 16,104 publisher-labelled Normal rows; no model was loaded or scored.",
+    "resolution": "Publisher notebook separately labels benign surfing rows, then concatenates them with DVWA attack rows. Retain publisher labels; require every Attack row to use a listed attacker IP."
+  }
+}
