@@ -1,17 +1,16 @@
 # Audit theo 10 yêu cầu tiếp nhận dự án
 
 **Trạng thái bàn giao cập nhật 21/12/2026:** source chính, worktree và GitHub
-`main` đã được đồng bộ tại `580907d`; source ZIP/aggregate ZIP được dựng lại
+`main` đã được đồng bộ tại `345217f`; source ZIP/aggregate ZIP được dựng lại
 từ source HEAD và manifest SHA-256 cùng CRC của hai ZIP đều qua kiểm tra. Repo hiện không có
 `.github/workflows/`; các workflow cũ là lịch sử, không có job mới được tạo.
 Clean-room Core NSL từ source snapshot `0b4f412` tạo bundle mới có manifest 33
 file và chạy cả hai nhánh mixed/clear; test FPR/FNR là 8,444%/17,619%, macro-F1
 hai tầng 0,62549. [Receipt](results/core-nsl-cleanroom-20261220.json).
-Full packet suite rerun trên source commit `ddbba523c47ae6b8ad98660d18864da090f65b5c`
-đạt 465 passed, 0 skipped, 19 warnings trong 92,65 giây.
-[Receipt full suite](results/test-suite-20261220-current-head.md)
-Targeted package suite trước đó đạt 4 passed trên `6ce092f`.
-và [receipt package hiện hành](results/test-suite-package-20261220-current-head.md).
+Full packet suite trên source commit `345217f` đạt **465 passed, 0 skipped,
+19 warnings trong 68,15 giây** ([receipt mới](results/test-suite-20261221-current-head.md)).
+Package suite đạt 4/4 sau khi thêm extractor PTIT vào source inventory
+([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
 Kiểm link nội bộ Markdown hiện có 1.403 target, không target nào thiếu. Đây là
 traceability/packaging evidence; không chứng minh capture holdout độc lập,
 structural XAI faithfulness, SOC utility hay SLA. Bản thảo P8 và trích yếu
