@@ -11,7 +11,7 @@ Full packet suite trên source commit `345217f` đạt **465 passed, 0 skipped,
 19 warnings trong 68,15 giây** ([receipt mới](results/test-suite-20261221-current-head.md)).
 Package suite đạt 4/4 sau khi thêm extractor PTIT vào source inventory
 ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
-Rà soát 1.419 đường dẫn Markdown local trong `docs/` không thấy target thiếu; kiểm tra chỉ xác nhận path tồn tại, không kiểm anchor/external site ([receipt](results/markdown-link-audit-20261221.md)). Đây là
+Rà soát lại 1.422 đường dẫn Markdown local trong 219 file `docs/` không thấy target thiếu; kiểm tra chỉ xác nhận path tồn tại, không kiểm anchor/external site ([receipt](results/markdown-link-audit-20261221.md)). Đây là
 traceability/packaging evidence; không chứng minh capture holdout độc lập,
 structural XAI faithfulness, SOC utility hay SLA. Bản thảo P8 và trích yếu
 PTIT đã được dàn review; còn chờ hoàn thiện hồ sơ hình thức và review học thuật.
