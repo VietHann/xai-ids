@@ -9,7 +9,7 @@ file và chạy cả hai nhánh mixed/clear; test FPR/FNR là 8,444%/17,619%, ma
 hai tầng 0,62549. [Receipt](results/core-nsl-cleanroom-20261220.json).
 Full packet suite rerun trên commit `9ff215a` đạt 465 passed, 0 skipped,
 19 warnings trong 56,27 giây; targeted package suite đạt 4 passed trên HEAD
-`91ba2c1`. [Receipt full suite](results/test-suite-20261220-current-head.md)
+`6ce092f`. [Receipt full suite](results/test-suite-20261220-current-head.md)
 và [receipt package hiện hành](results/test-suite-package-20261220-current-head.md).
 Kiểm link nội bộ Markdown hiện có 1.403 target, không target nào thiếu. Đây là
 traceability/packaging evidence; không chứng minh capture holdout độc lập,

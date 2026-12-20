@@ -53,8 +53,8 @@ Sau khi chốt source ZIP và receipt clean-room, test package chạy trên HEAD
 đây là kiểm tra bổ sung đúng phạm vi đóng gói, không phải full suite mới.
 Full suite sau đó chạy lại trên source `9ff215a`, tiếp tục đạt **465 passed,
 0 skipped, 19 warnings trong 56,27 giây** ([receipt mới nhất](results/test-suite-20261220-current-head.md)).
-Targeted package suite chạy tiếp trên HEAD `91ba2c1` đạt **4 passed trong
-3,47 giây** ([receipt](results/test-suite-package-20261220-current-head.md)).
+Targeted package suite chạy tiếp trên HEAD `6ce092f` đạt **4 passed trong
+3,60 giây** ([receipt](results/test-suite-package-20261220-current-head.md)).
 
 **Core demo clean-room cập nhật (20/12/2026):** source ZIP commit `0b4f412`
 được giải nén và chạy train seed 42 từ hai file NSL-KDD đã xác minh hash,
