@@ -11,6 +11,12 @@ import subprocess
 import zipfile
 
 
+REVIEW_PDF_FILES = (
+    "thesis-draft-review.pdf",
+    "thesis-extract-review.pdf",
+)
+
+
 REPORT_FILES = (
     "HANDOFF.md",
     "final-research-report.md",
@@ -686,13 +692,32 @@ def build_bundle(repo: Path, aggregate_dir: Path, out_dir: Path,
         "và hashes. MANIFEST.sha256 ghi hash từng thành viên; file .zip.sha256 bên "
         "ngoài ghi hash ZIP.\n"
     ).encode("utf-8")
-    members = [("README.txt", readme), *report_members, *aggregate_members]
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    review_pdf_paths = [out_dir / filename for filename in REVIEW_PDF_FILES]
+    review_pdf_present = [path.is_file() for path in review_pdf_paths]
+    if any(review_pdf_present) and not all(review_pdf_present):
+        raise ValueError("Both PTIT review PDFs must be present to package them")
+    review_pdf_members: list[tuple[str, bytes]] = []
+    if all(review_pdf_present):
+        for path in review_pdf_paths:
+            if path.is_symlink():
+                raise ValueError(f"Review PDF must not be a symlink: {path}")
+            review_pdf_members.append((f"review/{path.name}", path.read_bytes()))
+        readme += (
+            "\nBoth PTIT review PDFs are included under review/. The declaration "
+            "remains unsigned.\n"
+        ).encode("utf-8")
+
+    members = [
+        ("README.txt", readme), *report_members, *aggregate_members,
+        *review_pdf_members,
+    ]
     manifest = "".join(
         f"{sha256(content)}  {name}\n"
         for name, content in sorted(members, key=lambda item: item[0])
     ).encode("utf-8")
 
-    out_dir.mkdir(parents=True, exist_ok=True)
     archive_path = out_dir / f"xai-ids-research-results-{delivery_date}.zip"
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for name, content in members:

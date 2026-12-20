@@ -30,8 +30,17 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         for index in range(count):
             (aggregate / f"plot-{index:02d}{extension}").write_bytes(f"{extension}-{index}".encode())
 
+    bundle_dir = tmp_path / "bundle"
+    bundle_dir.mkdir()
+    expected_review_pdfs = {
+        "thesis-draft-review.pdf": b"%PDF-test-thesis",
+        "thesis-extract-review.pdf": b"%PDF-test-extract",
+    }
+    for filename, content in expected_review_pdfs.items():
+        (bundle_dir / filename).write_bytes(content)
+
     archive, first_hash, counts = package.build_bundle(
-        repo, aggregate, tmp_path / "bundle", report_source_commit,
+        repo, aggregate, bundle_dir, report_source_commit,
         delivery_date="2026-12-20",
     )
     assert archive.name == "xai-ids-research-results-2026-12-20.zip"
@@ -48,6 +57,10 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert f"on source commit {expected_suite_commit}" in readme
         assert "included suite receipt" in readme
         assert "The full packet suite passed" in readme
+        assert "Both PTIT review PDFs are included under review/" in readme
+        for filename, content in expected_review_pdfs.items():
+            member = f"review/{filename}"
+            assert bundle.read(member) == content
         assert "report/results/test-suite-20261220-current-head.md" in bundle.namelist()
         assert "report/results/test-suite-20261220-d66747c.md" in bundle.namelist()
         assert "report/results/test-suite-package-20261220-current-head.md" in bundle.namelist()
@@ -336,15 +349,25 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
             expected, name = line.split("  ", 1)
             assert hashlib.sha256(bundle.read(name)).hexdigest() == expected
 
+    extract_pdf = bundle_dir / "thesis-extract-review.pdf"
+    extract_content = extract_pdf.read_bytes()
+    extract_pdf.unlink()
+    with pytest.raises(ValueError, match="Both PTIT review PDFs"):
+        package.build_bundle(
+            repo, aggregate, bundle_dir, report_source_commit,
+            delivery_date="2026-12-20",
+        )
+    extract_pdf.write_bytes(extract_content)
+
     _, second_hash, _ = package.build_bundle(
-        repo, aggregate, tmp_path / "bundle", report_source_commit,
+        repo, aggregate, bundle_dir, report_source_commit,
         delivery_date="2026-12-20",
     )
     assert first_hash == second_hash
 
     with pytest.raises(ValueError, match="YYYY-MM-DD"):
         package.build_bundle(
-            repo, aggregate, tmp_path / "bundle", report_source_commit,
+            repo, aggregate, bundle_dir, report_source_commit,
             delivery_date="20261220",
         )
 
