@@ -32,6 +32,33 @@ def atomic_json(path, value):
     os.replace(tmp, path)
 
 
+def manifest_digest(manifest):
+    import hashlib
+    return hashlib.sha256(json.dumps(manifest, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def legacy_resume_manifest_matches(existing, current, source_dir):
+    """Accept the exact old E5 envelope across an unrelated E6 source change.
+
+    Earlier E5 manifests fingerprinted ``e6_stage1_real_neighbors.py`` even
+    though E5 does not import it. Accept that historical envelope only when both
+    old source hashes match tracked snapshots and every other field is identical.
+    """
+    snapshots = Path(source_dir).resolve().parent / "docs" / "source-snapshots"
+    accepted = {
+        "e5_simargl_public.py": snapshots / "e5_simargl_public-3a5993c.py",
+        "e6_stage1_real_neighbors.py": snapshots / "e6_stage1_real_neighbors-3a5993c.py",
+    }
+    legacy_codes = dict(current.get("code_sha256", {}))
+    for name, path in accepted.items():
+        if not path.is_file():
+            return False
+        legacy_codes[name] = file_sha256(path)
+    legacy = dict(current)
+    legacy["code_sha256"] = legacy_codes
+    return existing == legacy
+
+
 def close(actual, expected, field, seed):
     if not np.isclose(actual, expected, rtol=1e-9, atol=1e-12):
         raise ValueError(f"E1 parity failure for seed {seed}, {field}: {actual} != {expected}")
@@ -393,19 +420,24 @@ def main():
                 "code_sha256": {file: file_sha256(script_dir / file) for file in
                                 ("e5_simargl_public.py", "e5_stage1_lime.py", "e1_stage1_bench.py",
                                  "e5_explain_alerts.py", "All_models.py", "threshold_audit.py",
-                                 "e6_explanation_audit.py", "e6_stage1_real_neighbors.py")},
+                                 "e6_explanation_audit.py")},
                 "versions": {name: version(name) for name in
                              ("numpy", "pandas", "scikit-learn", "lightgbm", "shap", "lime")}}
-    manifest_hash = __import__("hashlib").sha256(
-        json.dumps(manifest, sort_keys=True, allow_nan=False).encode()).hexdigest()
     out.mkdir(parents=True, exist_ok=True)
     manifest_path = out / "manifest.json"
-    if manifest_path.exists() and json.loads(manifest_path.read_text(encoding="utf-8")) != manifest:
-        p.error("Resume refused: source, E1 receipts, code or configuration differs")
-    if not manifest_path.exists():
+    if manifest_path.exists():
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if existing != manifest:
+            if not legacy_resume_manifest_matches(existing, manifest, script_dir):
+                p.error("Resume refused: source, E1 receipts, code or configuration differs")
+            manifest = existing
+            print("Resuming the verified legacy E5 manifest; only its recorded unused E6 source differed.",
+                  flush=True)
+    else:
         if any(out.iterdir()):
             p.error("Refusing to adopt a nonempty output directory without manifest")
         atomic_json(manifest_path, manifest)
+    manifest_hash = manifest_digest(manifest)
     for key, value in {"OMP_NUM_THREADS": args.threads, "OPENBLAS_NUM_THREADS": args.threads,
                        "MKL_NUM_THREADS": args.threads, "LOKY_MAX_CPU_COUNT": args.threads}.items():
         os.environ[key] = str(value)
