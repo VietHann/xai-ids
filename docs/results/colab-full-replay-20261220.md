@@ -13,7 +13,7 @@ thay thế kết quả E1 canonical đã kiểm receipt.
 | --- | --- |
 | E1 | 105/105 lượt (3 nguồn × 7 model × 5 seed), manifest và summary CSV |
 | E2 | 40/40 lượt CICIDS-2017, receipt và summary |
-| E3 | 30 stage output NSL-KDD/CICIDS-2017, seed 42–46 |
+| E3 | 40 tổ hợp cấu hình/dataset/seed: 30 report JSON cho single LightGBM và hai cấu hình hai tầng; 10 baseline TabNet một tầng được tạo trong lệnh prepare. Bảng canonical có 80 dòng metric: validation + test. |
 | E4 | 5 báo cáo/receipt mỗi nguồn NSL-KDD và CICIDS-2017 |
 | E5 | 5 seed mỗi nguồn; toàn bộ alert trong từng split test được giải thích |
 | E6 Stage 1 | NSL-KDD 150, CICIDS-2017 191, SIMARGL2021 90 anchor; 5 model seed mỗi nguồn |
@@ -25,6 +25,13 @@ anchor; kết quả seed 42 có surrogate R² trung bình 0,308 (NSL-KDD), 0,086
 (CICIDS-2017) và 0,126 (SIMARGL). Các giá trị này cho thấy surrogate LIME
 không tái hiện ổn định điểm số quanh mọi anchor; không dùng chúng để tuyên bố
 faithfulness cao.
+
+Số 30 trong execution plan là số report commands E3, không phải toàn bộ số
+tổ hợp E3. Lệnh `e3_prepare.py` sinh 10 baseline TabNet một tầng ngoài 20
+evaluation report single-LightGBM/two-stage TabNet/two-stage LightGBM. Do đó
+canonical E3 gồm 4 hệ thống × 2 dataset × 5 seed = 40 tổ hợp; mỗi tổ hợp có
+validation và test rows trong [bảng E3](../e3-matched-results.md). Artifact
+audit đếm riêng report receipts với [test metrics](e3-matched-results.md).
 
 ## Kết quả E1 chính
 

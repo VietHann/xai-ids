@@ -1,7 +1,8 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
-**Colab replay E1–E6, 20/12/2026:** E1 có 105/105 lượt, E2 40/40, E3 có
-30 stage outputs, E4 có năm report mỗi nguồn NSL/CICIDS, E5 có năm seed trên
+**Colab replay E1–E6, 20/12/2026:** E1 có 105/105 lượt, E2 40/40, E3 đủ
+40 tổ hợp (30 report JSON và 10 baseline TabNet được tạo trong bước prepare),
+E4 có năm report mỗi nguồn NSL/CICIDS, E5 có năm seed trên
 cả ba nguồn, và E6 Stage 1 có report/receipt cho NSL-KDD, CICIDS-2017 cùng
 SIMARGL2021 public v1 `LABEL`. SIMARGL2021 giữ mẫu số chính; SIMARGL2022
 `ALERT` được báo riêng. E6 fidelity chưa cao (seed 42 surrogate R² trung bình
