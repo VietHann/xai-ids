@@ -320,3 +320,23 @@ phần dòng đã ghép theo protocol. Xem [protocol](ctu-idseval6-transfer-prot
 [report](ctu-idseval6-stage1-transfer.md),
 [preflight receipt](results/ctu-idseval6-join-preflight-20261219.json) và
 [score receipt](results/ctu-idseval6-stage1-transfer-20261219.json).
+
+## Ứng viên ngoài workspace đã đối chiếu thêm, 20/12/2026
+
+Hai nguồn công khai có PCAP/nhãn được kiểm tra ở mức provenance và feature
+bridge, không tải hoặc chấm thêm model. **CTU-13** cung cấp bidirectional
+NetFlows có nhãn, nhưng nhà phát hành nêu rõ PCAP hoàn chỉnh chỉ có cho botnet;
+PCAP chứa toàn bộ traffic gồm benign/background không công bố do riêng tư.
+Các flow file dùng Argus, không phải CICFlowMeter. Vì vậy không thể dựng
+capture-level test feature-aligned cho bundle E1 15 cột từ PCAP đã mô tả
+[nguồn CTU-13](https://www.stratosphereips.org/datasets-ctu13/).
+
+**UNSW-NB15** công bố raw PCAP, CSV và ground truth của IXIA PerfectStorm,
+nhưng 49 feature được tạo bằng Argus và Bro/Zeek, không có bridge đã xác minh
+sang toàn bộ 15 đầu vào CICFlowMeter của bundle E1. Nguồn cũng mô tả khoảng
+100 GB raw traffic; dung lượng local ở lần kiểm gần nhất chỉ còn khoảng 67 GiB.
+Project đã có phép CICIDS→UNSW với feature subset 7 cột, được báo riêng là
+transfer exploratory và FNR 95,7820%; không coi đó là xác nhận capture mới hay
+điều kiện dùng lại checkpoint 15 cột [UNSW-NB15](https://research.unsw.edu.au/projects/unsw-nb15-dataset),
+[kết quả transfer hiện có](cic-unsw-transfer-full.md). Không tải PCAP hoặc
+chạy thêm scoring trong lần rà soát này.

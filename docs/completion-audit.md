@@ -11,7 +11,7 @@ Full packet suite rerun trên commit `d66747c` đạt 465 passed, 0 skipped,
 19 warnings trong 54,86 giây; targeted package suite đạt 4 passed trên HEAD
 `841b998`. [Receipt full suite](results/test-suite-20261220-current-head.md)
 và [receipt package hiện hành](results/test-suite-package-20261220-current-head.md).
-Kiểm link nội bộ Markdown hiện có 1.402 target, không target nào thiếu. Đây là
+Kiểm link nội bộ Markdown hiện có 1.403 target, không target nào thiếu. Đây là
 traceability/packaging evidence; không chứng minh capture holdout độc lập,
 structural XAI faithfulness, SOC utility hay SLA. P8 vẫn là bản thảo chờ
 review học thuật và định dạng theo mẫu chính thức.
