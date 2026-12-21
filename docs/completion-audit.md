@@ -9,6 +9,9 @@ Sau thay đổi CIC-DDoS2019 access-gate, full suite trên commit `a6226b0` đ�
 **473 passed, 0 skipped, 19 warnings trong 98,81 giây**; package suite đạt
 **4/4 trong 6,55 giây** sau khi refresh receipt current-head ([receipt mới](results/test-suite-20261221-a6226b0.md)).
 Các suite trước đây được giữ trong [lịch sử](results/test-suite-20261221-current-head.md).
+Source ZIP `478f417` được giải nén sạch và đạt **472 passed, 1 skipped, 19
+warnings trong 68,97 giây**; skip cần prepared SIMARGL local-only không đóng
+gói ([receipt source archive](results/test-suite-source-archive-20261221.md)).
 Clean-room Core NSL từ source snapshot `0b4f412` tạo bundle mới có manifest 33
 file và chạy cả hai nhánh mixed/clear; test FPR/FNR là 8,444%/17,619%, macro-F1
 hai tầng 0,62549. [Receipt](results/core-nsl-cleanroom-20261220.json).

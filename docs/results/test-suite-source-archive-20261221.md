@@ -1,15 +1,17 @@
 # Full suite on the handoff source archive
 
 - Date: 2026-12-21 (Asia/Ho_Chi_Minh).
-- Latest full-suite source snapshot tested: commit `c8b5e1d` (`docs: refresh current runtime and handoff status`), SHA-256 `f0af196ebd3b14dd5f8d46a322d14f1ad4d7837682f60266f351691d1d3a8ea8`.
+- Latest full-suite source snapshot tested: commit `478f417` (`docs: sync thesis review with latest suite evidence`), SHA-256 `66f7f7c934b420367c1605724a553d332450af2eeca160aa7bfe8c8a0d17c9ff`.
 - Runtime: Docker image `xai-ids:packet` (`sha256:af12c4ce84f401effbf46f2aec1539ea20447aad239385afa0258970bdd23dbc`); Python 3.12; CPU, default 2 threads.
 - Full-suite command from the extracted source directory: `scripts/local.sh run python -m pytest -q -p no:cacheprovider`.
-- Full-suite result: **472 passed, 1 skipped, 19 warnings in 142.66 seconds**.
+- Full-suite result: **472 passed, 1 skipped, 19 warnings in 68.97 seconds**.
 - The sole skip is `test_supplemental_exact_knn_receipt_matches_prepared_data`: its prepared SIMARGL artifact is local-only and intentionally excluded from the source archive. The full local checkout passed that verifier; its full suite on code commit `04fb483` was **473 passed, 0 skipped, 19 warnings in 78.18 seconds** ([receipt](test-suite-20261221-current-head.md)). The verifier remains strict when run directly with a prepared directory.
-- Targeted package suite from the same extracted source: **4 passed in 6.36 seconds** (`tests/test_research_package.py`).
+- The full suite includes `tests/test_research_package.py`; the separate package-focused checkout run passed **4 tests in 6.55 seconds**.
 - Scope: verifies the source-only pytest surface and package builder after extraction. The archive does not include raw datasets, run outputs, or the local prepared SIMARGL artifact. These tests do not establish independent holdout validity, model quality, XAI faithfulness, SOC utility, or live SLA.
 
 Earlier source snapshot `9f04a09` (SHA-256 `f5ce5b13135fb5781015f4221a2eb4a6a0cf11a9658ed0c901ce271b9f589e1b`) passed **472 passed, 1 skipped, 19 warnings in 100.18 seconds** and package **4/4 in 5.65 seconds**. The newer tested snapshot changes documentation only.
+
+The `c8b5e1d`, `c59d2ad`, and `cea6e42` runs below are historical source-archive checks.
 
 ## Latest extracted source ZIP package suite
 
