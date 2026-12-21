@@ -8,3 +8,9 @@
 - Scope: result-package construction, automatic inclusion and hash verification of both PTIT review PDFs, including the framed covers and embedded official logo, E3 preparation runner/marker tests/runbook, archive CRC/member manifest verification, deterministic rebuild and CLI argument handling. The source inventory includes the PTIT exporter, pinned documentation dependencies, thesis extract, current full-suite/export receipts, Markdown local-link audit receipt, IoT-PRISM preflight report and JSON receipt, local runtime and Colab status rechecks, local PCAP hash recheck, official CICIoMT2024 form and Kaggle feature rechecks, CICIoT2023 official access recheck, and CIC-DDoS2019 official/mirror access audit. This targeted suite is not a rerun of the full 470-test suite.
 - Captured output: `.... [100%]` / `4 passed in 5.11s`.
 - Recheck from the extracted source archive at commit `544b61f` (pre-receipt-update ZIP SHA-256 `2b4158c8fc0f1ad6b86dab61749f9504344e2905d48ba0a5de157f4df1f74b6d`): the package suite passed **4/4 in 4.98s** in `xai-ids:packet`.
+
+## Current handoff recheck
+
+- Full checkout suite on code commit `04fb483`: **473 passed, 0 skipped, 19 warnings in 78.18s** ([receipt](test-suite-20261221-current-head.md)).
+- Extracted source snapshot at `858a432`: **472 passed, 1 skipped, 19 warnings in 70.32s**; the package suite passed **4/4 in 4.24s** ([source archive receipt](test-suite-source-archive-20261221.md)). The skip is the verifier for a prepared SIMARGL artifact that is local-only.
+- Final source snapshot `84b5d94` changes documentation only after that full-suite run. Its exact extracted archive passed this package suite **4/4 in 7.94s**.
