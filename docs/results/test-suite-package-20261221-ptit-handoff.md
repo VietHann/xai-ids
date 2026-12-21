@@ -7,7 +7,7 @@
 - Result: **4 passed in 5.11s** on the 27-page thesis PDF, E3 runner/tests, citation audit, current local-runtime recheck, and IoT-PRISM v1.3 feature-preflight receipts.
 - Scope: result-package construction, automatic inclusion and hash verification of both PTIT review PDFs, including the framed covers and embedded official logo, E3 preparation runner/marker tests/runbook, archive CRC/member manifest verification, deterministic rebuild and CLI argument handling. The source inventory includes the PTIT exporter, pinned documentation dependencies, thesis extract, current full-suite/export receipts, Markdown local-link audit receipt, IoT-PRISM preflight report and JSON receipt, local runtime and Colab status rechecks, local PCAP hash recheck, official CICIoMT2024 form and Kaggle feature rechecks, CICIoT2023 official access recheck, and CIC-DDoS2019 official/mirror access audit. This targeted suite is not a rerun of the full 470-test suite.
 - Captured output: `.... [100%]` / `4 passed in 5.11s`.
-- Recheck from the extracted source archive at commit `544b61f` (pre-receipt-update ZIP SHA-256 `2b4158c8fc0f1ad6b86dab61749f9504344e2905d48ba0a5de157f4df1f74b6d`): the package suite passed **4/4 in 4.98s** in `xai-ids:packet`.
+- Recheck from the extracted source archive at commit `9f04a09` (ZIP SHA-256 `f5ce5b13135fb5781015f4221a2eb4a6a0cf11a9658ed0c901ce271b9f589e1b`): the package suite passed **4/4 in 5.65s** in `xai-ids:packet`.
 
 ## Current handoff recheck
 

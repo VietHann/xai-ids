@@ -43,9 +43,12 @@ source archive được dựng từ `main` có exporter và nguồn trích yếu
 RQ1–RQ5, phạm vi/phương pháp và bố cục. Bibliography có 45 mục liên tục; kiểm
 source thấy mọi mục đều được trích dẫn và mọi citation số đều trỏ tới mục tồn
 tại. Các target Markdown nội bộ được rà bằng receipt link audit (kiểm path,
-không kiểm anchor/external site). PDF 27 trang được dựng lại và kiểm số trang,
-text/mục lục bằng PDFKit, đồng thời render trang Mở đầu để rà layout. Thay tham
-chiếu suite cũ bằng receipt full-suite mới nhất.
+không kiểm anchor/external site). Sau lần xuất cuối, PDF 27 trang và trích yếu
+4 trang được render ở 2× và kiểm tra trực quan toàn bộ; receipt ghi hash, số
+trang và phạm vi rà. Thay tham chiếu suite cũ bằng receipt full-suite mới
+nhất. Source ZIP commit `9f04a09` đã được giải nén và kiểm đúng SHA: full
+suite 472 passed, 1 skipped, 19 warnings; package suite 4/4. Skip cần artifact
+SIMARGL local-only không nằm trong source ZIP ([receipt](results/test-suite-source-archive-20261221.md)).
 Spot-check lại số E1 LightGBM từ `e1-primary-test-summary`, E2 từ `e2-matched`,
 E3 macro-F1 từ 80 dòng validation/test và E6 fidelity từ bảng chuẩn hóa; các
 giá trị được trích trong luận văn khớp aggregate hiện hành. Đây là rà soát

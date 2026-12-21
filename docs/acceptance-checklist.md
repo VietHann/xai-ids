@@ -55,11 +55,13 @@ xử lý được lưu lượng live.
 
 **Kiểm tra phần mềm hiện hành, 21/12/2026:** commit `04fb483` đạt **473
 passed, 0 skipped, 19 warnings trong 78,18 giây**; các regression mới đối
-chiếu cả bốn bảng Stage 1 LIME với receipts grouped-vector. Source ZIP được
-dựng từ commit đó cùng receipt docs-only `b2b074c`; xem
-[receipt suite](results/test-suite-20261221-current-head.md) và
+chiếu cả bốn bảng Stage 1 LIME với receipts grouped-vector. Source ZIP hiện
+hành tại commit `9f04a09` đã chạy lại sau giải nén: 472 passed, 1 skipped,
+19 warnings; package suite 4/4. Skip duy nhất cần artifact SIMARGL local-only
+không đưa vào source ZIP. Xem [receipt source ZIP](results/test-suite-source-archive-20261221.md),
+[receipt suite full checkout](results/test-suite-20261221-current-head.md) và
 [receipt đối soát](results/e5-stage1-lime-summary-rebuild-20261221.md).
-Link audit có 227 Markdown file, 1.459 local targets, 0 missing.
+Link audit có 227 Markdown file, 1.449 local targets, 0 missing.
 
 **Kiểm tra phần mềm mới nhất:** full packet suite trên commit `04fb483` đạt **473 passed, 0 skipped, 19 warnings trong 78,18 giây** ([receipt](results/test-suite-20261221-current-head.md)). Regression kiểm tra E5 legacy resume, CTU TreeSHAP, MedBIoT PSI/receipt binding, score-blind preflight và bốn bảng LIME theo grouped receipts. Report audit E1–E6 và ba nguồn E6 Stage 1 sinh 21 CSV, 11 PNG, 1 SVG; SIMARGL metadata correction chỉ thay hai trường mô tả và có receipt xác nhận metric/provenance không đổi. Đây là xác minh code và artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành vẫn được đánh giá riêng.
 
