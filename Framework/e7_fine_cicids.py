@@ -115,13 +115,14 @@ def clean_fine(raw_dir: str, features):
     }
 
 
-def per_class_metrics(y_true, y_pred):
+def per_class_metrics(y_true, y_pred, class_names=None):
     from sklearn.metrics import f1_score, precision_recall_fscore_support
 
-    labels = list(range(len(CLASS_NAMES)))
+    class_names = CLASS_NAMES if class_names is None else class_names
+    labels = list(range(len(class_names)))
     p, r, f, s = precision_recall_fscore_support(y_true, y_pred, labels=labels, zero_division=0)
     rows = []
-    for i, name in enumerate(CLASS_NAMES):
+    for i, name in enumerate(class_names):
         rows.append({
             "class": name,
             "support_test": int(s[i]),
