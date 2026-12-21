@@ -83,6 +83,7 @@ REPORT_FILES = (
     "results/iot-prism-v13-preflight-20261221.json",
     "results/local-runtime-recheck-20261221.md",
     "results/test-suite-20261221-current-head.md",
+    "results/github-actions-local-only-recheck-20261221.md",
     "results/thesis-export-20261221.md",
     "results/test-suite-20261220-d66747c.md",
     "results/test-suite-package-20261220-current-head.md",

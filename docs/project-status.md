@@ -28,6 +28,8 @@ Các hạng mục còn mở là audit nguồn/holdout và nghiệm thu XAI.
 
 **Colab sau khi đổi tài khoản, 21/12/2026:** CLI xác thực thành công, còn 245,35 CU, usage 0 CU/giờ và không có assignment. Không mở GPU vì không có lượt E1–E6 đã phê duyệt nào còn thiếu; xem [receipt](results/colab-status-audit-20261221-reauth.json).
 
+**Recheck Actions, 21/12/2026:** không có workflow YAML trong checkout; GitHub CLI trả rỗng cho workflow list và run đang chạy. Sau khi receipt được thêm vào package inventory, full suite đạt **473 passed, 0 skipped, 19 warnings trong 121,94 giây** ([receipt Actions](results/github-actions-local-only-recheck-20261221.md), [receipt suite](results/test-suite-20261221-current-head.md)).
+
 **CUPID human-flow transfer, 20/12/2026:** sau protocol đóng băng và sửa
 score-blind label gate theo notebook publisher, năm LightGBM CICIDS E1 seed
 42–46 được chấm đúng một lượt trên 247.382 hàng CUPID. FNR **89,85% ± 7,00
