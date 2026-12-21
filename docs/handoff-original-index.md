@@ -44,8 +44,12 @@ applicable, introduction, chapters, conclusion, recommendations if applicable,
 published works if any, references and appendices. A separate 3–5 page research
 summary (trích yếu) is also required. The exact 2022 rules and a current PTIT
 round-1 2026 notice are linked below. A defended PTIT project from 2026 is only
-a visual/reference example, not the source of these rules.
+a visual/reference example, not the source of these rules. Its outer and inner cover
+structure informed the review cover; its logo, author fields, and project metadata
+were not copied as facts about this thesis. The generated review cover uses a
+plain-text PTIT placeholder because no official cover template was present in the
+handoff inventory.
 
 [Decision 550/QĐ-HV and official Appendix VII PDF](https://ptit.edu.vn/quy-dinh-tuyen-sinh-va-dao-tao-trinh-do-tien-si/),
 [PTIT 2026 round-1 notice citing the regulation](https://sdh.ptit.edu.vn/2026/03/13/thong-bao-tuyen-sinh-trinh-do-thac-si-dot-1-nam-2026/),
-[PTIT application-oriented project completed in 2026](https://gwdu.ptit.edu.vn/storage/file/6a6b3af8e5e29d426c2052fe/MinhChung_HNLT.pdf).
+[PTIT 2026 defended application-oriented master’s project (visual reference)](https://gwdu.ptit.edu.vn/storage/file/6a6af719e5e29d426c204e7c/Nguyen_Tuan_Anh-De_an_thac_si_B23CHCS001_scan.pdf).

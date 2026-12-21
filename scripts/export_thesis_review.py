@@ -36,6 +36,13 @@ styles = {
     "h4": ParagraphStyle("H4", fontName="Review", fontSize=14, leading=21, alignment=TA_LEFT, spaceBefore=8, spaceAfter=4, keepWithNext=True),
     "chapter": ParagraphStyle("Chapter", fontName="Review-Bold", fontSize=16, leading=24, alignment=TA_CENTER, spaceBefore=12, spaceAfter=18, keepWithNext=True),
     "cover": ParagraphStyle("Cover", fontName="Review", fontSize=13, leading=19.5, alignment=TA_CENTER, spaceBefore=2, spaceAfter=5),
+    "cover_institution": ParagraphStyle("CoverInstitution", fontName="Review-Bold", fontSize=15, leading=22, alignment=TA_CENTER, spaceAfter=6),
+    "cover_logo": ParagraphStyle("CoverLogo", fontName="Review-Bold", fontSize=25, leading=34, alignment=TA_CENTER, spaceAfter=8),
+    "cover_author": ParagraphStyle("CoverAuthor", fontName="Review-Bold", fontSize=15, leading=23, alignment=TA_CENTER, spaceAfter=8),
+    "cover_title": ParagraphStyle("CoverTitle", fontName="Review-Bold", fontSize=18, leading=27, alignment=TA_CENTER, spaceAfter=10),
+    "cover_degree": ParagraphStyle("CoverDegree", fontName="Review-Bold", fontSize=14, leading=21, alignment=TA_CENTER, spaceAfter=5),
+    "cover_meta": ParagraphStyle("CoverMeta", fontName="Review", fontSize=13, leading=20, alignment=TA_CENTER, spaceAfter=4),
+    "cover_supervisor": ParagraphStyle("CoverSupervisor", fontName="Review", fontSize=13, leading=20, alignment=TA_LEFT, leftIndent=35*mm, spaceAfter=3),
     "small": ParagraphStyle("Small", fontName="Review", fontSize=12, leading=18, alignment=TA_LEFT),
     "quote": ParagraphStyle("Quote", fontName="Review-Italic", fontSize=13, leading=19.5, leftIndent=20*mm, rightIndent=7*mm, spaceBefore=3, spaceAfter=9),
     "toc0": ParagraphStyle("TOC0", fontName="Review", fontSize=11, leading=16, leftIndent=0, firstLineIndent=0, spaceAfter=3),
@@ -73,8 +80,8 @@ def inline(nodes):
 def paragraph_text(node):
     return inline(node.get("children", []))
 
-def walk(nodes, story):
-    cover = True
+def walk(nodes, story, start_cover=True):
+    cover = start_cover
     in_declaration = False
     for node in nodes:
         typ = node.get("type")
@@ -135,7 +142,7 @@ def walk(nodes, story):
                 if child.get("type") in ("paragraph", "block_text"):
                     story.append(Paragraph(paragraph_text(child), styles["quote"]))
                 else:
-                    walk([child], story)
+                    walk([child], story, start_cover=cover)
         elif typ == "list":
             if cover:
                 for item in node.get("children", []):
@@ -146,7 +153,7 @@ def walk(nodes, story):
             items = []
             for item in node.get("children", []):
                 substory = []
-                walk(item.get("children", []), substory)
+                walk(item.get("children", []), substory, start_cover=cover)
                 if not substory:
                     continue
                 items.append(ListItem(substory, leftIndent=3*mm, rightIndent=1*mm))
@@ -209,8 +216,95 @@ class ReviewDoc(BaseDocTemplate):
 
 doc = mistune.create_markdown(renderer="ast", plugins=["table", "url"])
 tree = doc(SRC.read_text(encoding="utf-8"))
+
+def plain_node_text(node):
+    if node.get("type") in ("paragraph", "block_text", "heading"):
+        return html.unescape(re.sub(r"<[^>]+>", "", paragraph_text(node))).strip()
+    return ""
+
+def parse_thesis_front_matter(nodes):
+    separator = next((i for i, node in enumerate(nodes) if node.get("type") == "thematic_break"), None)
+    if separator is None:
+        raise ValueError("Thesis Markdown has no front-matter separator")
+    headings = [plain_node_text(node) for node in nodes[:separator] if node.get("type") == "heading"]
+    values = [plain_node_text(node) for node in nodes[:separator] if node.get("type") in ("paragraph", "block_text")]
+    for node in nodes[:separator]:
+        if node.get("type") == "list":
+            for item in node.get("children", []):
+                values.extend(plain_node_text(child) for child in item.get("children", []) if plain_node_text(child))
+    title = next((value for value in headings if value.startswith("NGHIÊN CỨU VÀ ỨNG DỤNG XAI")), None)
+    degree = next((value for value in headings if value.startswith("ĐỀ ÁN TỐT NGHIỆP THẠC SĨ")), None)
+    author = next((v.split(":", 1)[1].strip() for v in values if v.startswith("Tác giả:")), None)
+    major = next((v.split("·", 1)[0].split(":", 1)[1].strip() for v in values if v.startswith("Chuyên ngành:")), None)
+    major_code = next((m.group(1).strip() for v in values if (m := re.search(r"Mã số:\s*([^·]+)", v))), None)
+    cohort = next((v.split(":", 1)[1].strip() for v in values if v.startswith("Lớp:")), None)
+    direction = next((v.split(":", 1)[1].strip() for v in values if v.startswith("Định hướng:")), None)
+    supervisors = next((v.split(":", 1)[1].strip() for v in values if v.startswith("Người hướng dẫn khoa học:")), None)
+    location_year = next((v for v in values if v.startswith("Hà Nội")), "HÀ NỘI - NĂM 2026")
+    required = {"title": title, "degree": degree, "author": author, "major": major, "major_code": major_code, "supervisors": supervisors}
+    missing = [key for key, value in required.items() if not value]
+    if missing:
+        raise ValueError(f"Missing PTIT title-page metadata: {missing}")
+    return {
+        "title": title.upper(), "degree": degree.upper(), "author": author,
+        "major": major, "major_code": major_code, "cohort": cohort,
+        "direction": direction or "Ứng dụng", "supervisors": supervisors,
+        "location_year": location_year.upper(), "body": nodes[separator + 1:],
+    }
+
+def formal_thesis_covers(metadata):
+    author = html.escape(metadata["author"])
+    title = html.escape(metadata["title"])
+    degree = html.escape(metadata["degree"])
+    direction = html.escape(metadata["direction"])
+    location_year = html.escape(metadata["location_year"])
+    story = [
+        Spacer(1, 9*mm),
+        Paragraph("HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG", styles["cover_institution"]),
+        Spacer(1, 5*mm),
+        Paragraph("PTIT", styles["cover_logo"]),
+        Spacer(1, 18*mm),
+        Paragraph(author.upper(), styles["cover_author"]),
+        Spacer(1, 14*mm),
+        Paragraph(title, styles["cover_title"]),
+        Spacer(1, 14*mm),
+        Paragraph(degree, styles["cover_degree"]),
+        Paragraph(f"(Theo định hướng {direction.lower()})", styles["cover_meta"]),
+        Spacer(1, 18*mm),
+        Paragraph(location_year, styles["cover_degree"]),
+        PageBreak(),
+        Spacer(1, 6*mm),
+        Paragraph("HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG", styles["cover_institution"]),
+        Paragraph("PTIT", styles["cover_logo"]),
+        Spacer(1, 10*mm),
+        Paragraph(author.upper(), styles["cover_author"]),
+        Spacer(1, 8*mm),
+        Paragraph(title, styles["cover_title"]),
+        Spacer(1, 9*mm),
+        Paragraph(f"CHUYÊN NGÀNH: {html.escape(metadata['major'].upper())}", styles["cover_meta"]),
+        Paragraph(f"MÃ SỐ: {html.escape(metadata['major_code'])}", styles["cover_meta"]),
+    ]
+    if metadata["cohort"]:
+        story.append(Paragraph(f"LỚP: {html.escape(metadata['cohort'])}", styles["cover_meta"]))
+    story.extend([
+        Spacer(1, 6*mm),
+        Paragraph(degree, styles["cover_degree"]),
+        Paragraph(f"(Theo định hướng {direction.lower()})", styles["cover_meta"]),
+        Spacer(1, 7*mm),
+        Paragraph("NGƯỜI HƯỚNG DẪN KHOA HỌC", styles["cover_supervisor"]),
+    ])
+    for supervisor in metadata["supervisors"].split(";"):
+        story.append(Paragraph(html.escape(supervisor.strip()), styles["cover_supervisor"]))
+    story.extend([Spacer(1, 8*mm), Paragraph(location_year, styles["cover_degree"]), PageBreak()])
+    return story
+
 story = []
-walk(tree, story)
+if SRC.name == "thesis-draft.md":
+    metadata = parse_thesis_front_matter(tree)
+    story.extend(formal_thesis_covers(metadata))
+    walk(metadata["body"], story, start_cover=False)
+else:
+    walk(tree, story)
 toc = TableOfContents()
 toc.levelStyles = [styles["toc0"], styles["toc1"]]
 toc.dotsMinLevel = 0
@@ -221,8 +315,9 @@ lof = TableOfContents(notifyKind="ListFiguresEntry")
 lof.levelStyles = [styles["list0"]]
 lof.dotsMinLevel = 0
 if SRC.name == "thesis-draft.md":
-    section_breaks = [i for i, item in enumerate(story) if isinstance(item, PageBreak)]
-    insert_at = section_breaks[1] + 1 if len(section_breaks) > 1 else section_breaks[0] + 1
+    declaration = next(i for i, item in enumerate(story) if isinstance(item, Paragraph) and item.getPlainText().startswith("Lời cam đoan"))
+    declaration_end = next(i for i in range(declaration + 1, len(story)) if isinstance(story[i], PageBreak))
+    insert_at = declaration_end + 1
     story[insert_at:insert_at] = [
         Paragraph("MỤC LỤC", styles["chapter"]), toc, PageBreak(),
         Paragraph("DANH MỤC BẢNG", styles["chapter"]), lot, PageBreak(),

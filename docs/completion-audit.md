@@ -33,14 +33,14 @@ GPU cho rerun E1–E6 vì ma trận đã có receipt; các phần còn thiếu l
 **Cập nhật P8, 21/12/2026:** đã đọc lại trang bìa/lịch đề cương PTIT, sửa
 metadata từ giả định trước đó, đối chiếu Appendix VII Quyết định 550/QĐ-HV,
 thêm trích yếu 3 trang nội dung và mẫu cam đoan chưa ký, xuất PDF review
-24 trang + 4 trang; PDF có mục lục, danh mục viết tắt, danh mục 5 bảng/1 hình,
-và hình E1 đã được nhúng
-và kiểm tra trực quan.
+24 trang + 4 trang. Bản thảo có bìa ngoài/phụ bìa review theo bố cục tham khảo
+PTIT 2026, mục lục, danh mục viết tắt, danh mục 5 bảng/1 hình; hình E1 được
+nhúng. Bìa đã kiểm tra trực quan; chữ PTIT là placeholder chữ, chưa phải logo
+chính thức và chưa có mẫu bìa của trường trong inventory.
 Package test cho inventory/ZIP hiện hành đạt 4/4 ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
 Exporter và dependency pins đã đưa vào source; [receipt dựng PDF](results/thesis-export-20261221.md)
 ghi hash và bước kiểm trang. Các PDF cùng Markdown được đưa vào gói aggregate;
-source archive được dựng từ `main` có exporter và nguồn trích yếu. Chưa có chữ ký cam đoan, bìa
-chính thức hoặc duyệt học thuật; xem [bản thảo](thesis-draft.md) và [trích yếu](thesis-extract.md).
+source archive được dựng từ `main` có exporter và nguồn trích yếu. Chưa có chữ ký cam đoan, xác nhận bìa theo mẫu PTIT chính thức hoặc duyệt học thuật; xem [bản thảo](thesis-draft.md) và [trích yếu](thesis-extract.md).
 
 **Rà soát bản thảo P8, 20/12/2026:** bổ sung nguồn gốc học thuật cho TabNet,
 SMOTE, LightGBM, NSL-KDD, CICIDS-2017 và SIMARGL2021; thay tham chiếu suite

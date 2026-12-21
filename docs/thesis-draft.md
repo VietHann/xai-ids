@@ -28,10 +28,13 @@ Hà Nội, ngày …… tháng …… năm ……
 ---
 
 **Bản review nghiên cứu, chưa phải bản nộp chính thức.** PDF review đã được
-dàn theo Appendix VII của Quyết định 550/QĐ-HV. Có trang mẫu cam đoan chưa ký,
+dàn theo Appendix VII của Quyết định 550/QĐ-HV, có bìa ngoài và phụ bìa review
+dựa trên thông tin đề cương gốc và bố cục một đề án PTIT năm 2026 đã bảo vệ.
+Logo trên bản review là chữ “PTIT”, chưa thay bằng dấu/logo đồ họa chính thức;
+trường chưa cung cấp mẫu bìa trong inventory bàn giao. Có trang cam đoan chưa ký,
 mục lục và danh mục được sinh từ nội dung, cùng trích yếu riêng 3–5 trang.
-Tác giả cần kiểm tra/xác nhận lời cam đoan; còn thiếu bìa chính thức, các trang
-xác nhận theo hồ sơ bảo vệ và rà soát học thuật của GVHD.
+Tác giả cần kiểm tra bìa theo mẫu chính thức, xác nhận/ký cam đoan; hồ sơ xác nhận
+theo thủ tục bảo vệ và rà soát học thuật của GVHD vẫn còn thiếu.
 
 **Cập nhật bằng chứng và transfer ngoài miền (20/12/2026):** năm model LightGBM CICIDS-2017
 E1 đóng băng được đánh giá trên CTU-IDSEVAL-6 v1. Trên 762 benign và 12.264
