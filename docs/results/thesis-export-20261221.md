@@ -3,7 +3,7 @@
 - Date: 2026-12-21 (Asia/Ho_Chi_Minh)
 - Source Markdown: `docs/thesis-draft.md`, SHA-256 `175e6235fa1dc0eb6268594061d01c517806e196e259c09f3bd435f03ea8c1f9`
 - Extract Markdown: `docs/thesis-extract.md`, SHA-256 `bd7ef4de89b9e4b514393ff8be225a0f3cc4eadc44b134a1cd8d4738ce85cf11`
-- Exporter: `scripts/export_thesis_review.py`, SHA-256 `6721076bfe4f258e40b96b88b9acef5c958d281fab83314874a01cbd63401ff8`
+- Exporter: `scripts/export_thesis_review.py`, SHA-256 `9c241dcabeff20c16c74c86b0923a53bff6e67ee2c5f6ebe7dae6478ea25f6e2`
 - Python dependencies are pinned in `requirements-docs.txt` (`mistune==3.3.4`, `reportlab==4.5.1`). Fonts use macOS Times New Roman for this local PTIT review export.
 - Commands:
   - `THESIS_REVIEW_SRC=docs/thesis-draft.md THESIS_REVIEW_OUT=.local/runs/final-delivery-colab-20261220/thesis-draft-review.pdf python scripts/export_thesis_review.py`

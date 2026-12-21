@@ -203,6 +203,18 @@ class ReviewDoc(BaseDocTemplate):
     def page_chrome(self, canvas, doc):
         canvas.saveState()
         w, h = A4
+        if doc.page <= 2:
+            if doc.page == 1:
+                canvas.setFillColor(colors.HexColor("#eaf5e9"))
+                canvas.rect(0, 0, w, h, stroke=0, fill=1)
+            canvas.setStrokeColor(colors.HexColor("#263238"))
+            canvas.setLineWidth(0.7)
+            canvas.rect(14*mm, 14*mm, w-28*mm, h-28*mm, stroke=1, fill=0)
+            canvas.setFillColor(colors.HexColor("#476171"))
+            canvas.setFont("Review-Bold", 8)
+            canvas.drawCentredString(w/2, h-20*mm, "BẢN REVIEW — CHƯA DUYỆT THỂ THỨC")
+            canvas.restoreState()
+            return
         canvas.setFillColor(colors.HexColor("#476171"))
         canvas.setFont("Review", 8)
         canvas.drawString(35*mm, h-20*mm, "XAI-IDS  |  BẢN REVIEW PTIT — CHƯA DUYỆT THỂ THỨC")
