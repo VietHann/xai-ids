@@ -1,5 +1,13 @@
 # Local runtime and Colab recheck
 
+## Host-only recheck, 14:28 ICT
+
+- Host: macOS 26.7.3, Darwin 25.6.0, MacBookPro16,2 x86_64; Intel Core i5-1038NG7, 4 physical cores / 8 logical CPUs, 16 GiB RAM, Intel Iris Plus integrated GPU (Metal 3; no CUDA). The host Python is 3.9.6 and PyTorch is not installed there.
+- Storage: 60 GiB available on the 466 GiB data volume. Per-directory sizes were not remeasured.
+- Docker: server 27.5.1, Linux/amd64, 2 CPUs, 8,414,224,384 bytes reported memory. Project training and test jobs remain in the existing CPU container configuration, limited to 2 CPUs and 7 GiB.
+- Commands: `sw_vers`; `sysctl -n machdep.cpu.brand_string`; `system_profiler SPHardwareDataType SPDisplaysDataType`; `df -h / /Users/viethann/xai-ids`; `python3 --version`; host Python import probe for PyTorch; `docker info`.
+- Privacy: this receipt omits the hardware serial number, UUID and user-specific machine identifiers printed by macOS tools.
+
 - Checked: 2026-12-21 12:51 Asia/Ho_Chi_Minh.
 - Host: macOS 26.7.3, Darwin 25.6.0, MacBookPro16,2 x86_64; Intel Core i5-1038NG7, 4 physical cores / 8 threads, 16 GiB RAM, Intel Iris Plus Graphics with Metal 3 and no CUDA device.
 - Storage: data volume 466 GiB total, 63 GiB available; `.local/data` uses 41 GiB and `.local/runs` uses 17 GiB.
