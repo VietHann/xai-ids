@@ -209,6 +209,8 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         )
         assert three_benchmark_receipt["status"] == "passed"
         assert three_benchmark_receipt["source"]["commit"] == "3c00c34"
+        assert three_benchmark_receipt["inputs"]["labels_used_to_select_demo_paths"] is False
+        assert "label columns were removed" in three_benchmark_receipt["inputs"]["nsl"]["note"]
         for dataset in ("nsl", "cicids", "simargl"):
             assert three_benchmark_receipt["results"][dataset]["mixed"]["counts"]["alerts"] == 2
             assert three_benchmark_receipt["results"][dataset]["mixed"]["counts"]["explained"] == 2

@@ -26,14 +26,14 @@
   },
   "inputs": {
     "training_or_refit": false,
-    "labels_read_for_selection": false,
     "nsl": {
       "dataset": "NSL-KDD",
       "test_file": "KDDTest+.txt",
       "test_file_sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84",
       "bundle_json_sha256": "348f7110cd6e48a32d2fb22ac886d9130fb79ea10006d404eddc7efd6fe8988b",
       "bundle_files": 29,
-      "selection": "Demo helper selected cached test-score rows to exercise mixed and clear paths; not a representative evaluation sample."
+      "selection": "Demo helper selected cached test-score rows to exercise mixed and clear paths; not a representative evaluation sample.",
+      "note": "KDDTest+ includes labels, but demo rows were chosen only from cached Stage 1 scores versus the frozen threshold; the final two label columns were removed before the inference CLI input CSV was written."
     },
     "cicids": {
       "dataset": "CICIDS-2017",
@@ -41,7 +41,8 @@
       "bundle_files": 31,
       "mixed_csv_sha256": "1ac06baaea75b003f33410989dc8f6675c97adc8707c8686107aaa54125799e5",
       "clear_csv_sha256": "5ec1e3b3cc918ea87cb93cef2cd7ca7b4c496a840ca789159502c31a68209496",
-      "selection": "Existing feature-only demonstration CSVs; the clear rows were selected from frozen decision indices without labels."
+      "selection": "Existing feature-only demonstration CSVs; the clear rows were selected from frozen decision indices without labels.",
+      "note": "Feature-only demonstration CSV; labels were not available to the CLI."
     },
     "simargl": {
       "dataset": "SIMARGL2021 public v1",
@@ -50,8 +51,10 @@
       "bundle_files": 3,
       "mixed_csv_sha256": "04c4863f53411e2a120470ad38b3f63828fd7e539029c21f8c65d071db425de0",
       "clear_csv_sha256": "d6e0e1371bd25b9e75b182126bbc1f2ff8ba114c9b993ba91282c9be4f113ffd",
-      "selection": "Existing unlabeled feature-only demonstrations; labels not read."
-    }
+      "selection": "Existing unlabeled feature-only demonstrations; labels not read.",
+      "note": "Feature-only CSV; labels were not available to the CLI."
+    },
+    "labels_used_to_select_demo_paths": false
   },
   "results": {
     "nsl": {
