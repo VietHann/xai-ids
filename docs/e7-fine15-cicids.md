@@ -8,7 +8,7 @@ Written for: người tiếp quản repo và người hướng dẫn đọc kế
 
 - Cùng 8 CSV CICIDS-2017, cùng 15 đặc trưng `top` và cùng bước làm sạch của baseline 7 nhóm (bỏ dòng không hữu hạn, bỏ trùng lặp chính xác).
 - 15 nhãn gốc được giữ riêng: `Web Attack` tách thành Brute Force, XSS, Sql Injection. Các nhãn DoS và DDoS giữ nguyên.
-- Chia dữ liệu theo dòng, phân tầng, 70/10/20, cùng seed. MaxAbs fit trên train. Không oversampling.
+- Chia dữ liệu theo dòng, phân tầng, 60/10/30 (train/validation/test, tính trên tổng số dòng sau làm sạch), cùng seed. MaxAbs fit trên train. Không oversampling.
 - Mô hình: LightGBM đa lớp, cấu hình giống baseline E1/P0 (`class_weight=balanced`, `n_estimators=1000`, early stopping trên validation multi_logloss, patience 50).
 - Không dò ngưỡng. Tập test chỉ được chấm một lần cho mỗi seed.
 - Mã: [Framework/e7_fine_cicids.py](../Framework/e7_fine_cicids.py). Test ánh xạ nhãn: [tests/test_e7_fine_cicids.py](../tests/test_e7_fine_cicids.py).
