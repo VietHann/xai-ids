@@ -1,10 +1,10 @@
 # Full suite on the handoff source archive
 
 - Date: 2026-12-21 (Asia/Ho_Chi_Minh).
-- Latest full-suite source snapshot tested: commit `478f417` (`docs: sync thesis review with latest suite evidence`), SHA-256 `66f7f7c934b420367c1605724a553d332450af2eeca160aa7bfe8c8a0d17c9ff`.
+- Latest full-suite source snapshot tested: commit `6aa95f1` (`docs: reconcile handoff and thesis with source suite`), SHA-256 `dae89a82871f0f159529f967776930d12e58c81eec00aa03ad7aa3c86c0a6bd8`.
 - Runtime: Docker image `xai-ids:packet` (`sha256:af12c4ce84f401effbf46f2aec1539ea20447aad239385afa0258970bdd23dbc`); Python 3.12; CPU, default 2 threads.
 - Full-suite command from the extracted source directory: `scripts/local.sh run python -m pytest -q -p no:cacheprovider`.
-- Full-suite result: **472 passed, 1 skipped, 19 warnings in 68.97 seconds**.
+- Full-suite result: **472 passed, 1 skipped, 19 warnings in 101.89 seconds**.
 - The sole skip is `test_supplemental_exact_knn_receipt_matches_prepared_data`: its prepared SIMARGL artifact is local-only and intentionally excluded from the source archive. The full local checkout passed that verifier; its full suite on code commit `04fb483` was **473 passed, 0 skipped, 19 warnings in 78.18 seconds** ([receipt](test-suite-20261221-current-head.md)). The verifier remains strict when run directly with a prepared directory.
 - The full suite includes `tests/test_research_package.py`; the separate package-focused checkout run passed **4 tests in 6.55 seconds**.
 - Scope: verifies the source-only pytest surface and package builder after extraction. The archive does not include raw datasets, run outputs, or the local prepared SIMARGL artifact. These tests do not establish independent holdout validity, model quality, XAI faithfulness, SOC utility, or live SLA.

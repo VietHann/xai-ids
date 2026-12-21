@@ -3,7 +3,7 @@
 **Suite source mới nhất:** commit `a6226b0` đạt 473 passed, 0 skipped, 19
 warnings trong 98,81 giây; package suite sau refresh receipt đạt 4/4 trong 6,55 giây
 ([receipt](results/test-suite-20261221-a6226b0.md)).
-Source ZIP `478f417` đạt 472 passed, 1 skipped, 19 warnings trong 68,97 giây
+Source ZIP `6aa95f1` đạt 472 passed, 1 skipped, 19 warnings trong 101,89 giây
 sau khi giải nén sạch; skip cần artifact SIMARGL local-only
 ([receipt](results/test-suite-source-archive-20261221.md)).
 
