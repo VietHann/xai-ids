@@ -1,5 +1,15 @@
 # Full packet suite on current handoff source
 
+## Latest full-suite run: 2026-12-21
+
+- Commit under test: `a6226b0` (`docs: record CIC-DDoS2019 transfer access gate`).
+- Runtime: Docker image `xai-ids:packet`; Python 3.12; CPU, default 2 threads.
+- Command: `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider`.
+- Result: **473 passed, 0 skipped, 19 warnings in 98.81 seconds**. The package-focused suite passed 4 tests in 6.55 seconds after the current-head receipt was refreshed; see [the detailed receipt](test-suite-20261221-a6226b0.md).
+- The full suite includes the CIC-DDoS2019 frozen protocol and access-recheck package inventory assertion. No CIC-DDoS2019 rows were read or scored.
+
+The earlier runs below are preserved as history.
+
 - Date: 2026-12-21 (Asia/Ho_Chi_Minh).
 - Commit under test: `d3204af` (`docs: correct final E2E receipt dates`). The latest full checkout suite was run against this committed source snapshot.
 - Runtime: Docker image `xai-ids:packet` (`sha256:af12c4ce84f401effbf46f2aec1539ea20447aad239385afa0258970bdd23dbc`); Python 3.12; CPU, default 2 threads.

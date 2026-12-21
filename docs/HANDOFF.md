@@ -2,7 +2,7 @@
 
 **Kiểm thử source hiện hành:** trên commit `a6226b0`, full packet suite đạt
 473 passed, 0 skipped, 19 warnings trong 98,81 giây; package suite sau khi
-thêm receipt vào inventory đạt 4/4 trong 8,32 giây. Xem
+refresh receipt current-head đạt 4/4 trong 6,55 giây. Xem
 [receipt](results/test-suite-20261221-a6226b0.md).
 
 **Colab replay E1–E6, 20/12/2026:** E1 có 105/105 lượt, E2 40/40, E3 đủ
