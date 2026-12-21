@@ -1,8 +1,14 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
-**Suite source hiện hành:** full suite trên checkout local commit `be8f26b` đạt
-473 passed, 0 skipped, 19 warnings trong 76,87 giây; verifier SIMARGL strict-forward
-cũng xác minh được nhờ artifact local-only. Source ZIP sạch bỏ qua đúng verifier strict-forward vì artifact không được đóng gói; package-focused suite của archive bàn giao được ghi trong receipt bên dưới. Xem [receipt checkout](results/test-suite-local-checkout-final-20261221.md), [receipt source ZIP](results/test-suite-final-source-archive-20261221.md) và [receipt full-suite snapshot](results/test-suite-source-archive-20261221.md).
+**Suite source hiện hành:** source ZIP đúng commit `57e592b` đạt 472 passed,
+1 skipped, 19 warnings trong 82,85 giây; package suite đạt 4/4 trong 7,92 giây.
+Skip duy nhất cần prepared SIMARGL artifact local-only. Checkout code `be8f26b`
+đạt riêng 473 passed, 0 skipped, 19 warnings trong 76,87 giây khi artifact đó
+có sẵn ([receipt source](results/test-suite-final-source-archive-20261221.md),
+[receipt checkout](results/test-suite-local-checkout-final-20261221.md)). Report
+generator được chạy lại từ các receipt E1/E6 hiện hành: 21 CSV, 11 PNG, 1 SVG;
+32 artifact khớp byte-for-byte với aggregate, SVG khớp sau khi chuẩn hóa
+metadata/id tự sinh ([receipt](results/report-generator-rerun-20261221.md)).
 
 **Bàn giao PTIT, 21/12/2026:** đề cương gốc được xác nhận thuộc PTIT, lớp
 M25CQHT01-B; phần P8 đã có bản thảo PDF 28 trang gồm Mở đầu và ba chương,
