@@ -1,8 +1,11 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
-**Kiểm thử source:** source archive `f81df8a` được giải nén sạch và full suite đạt
-472 passed, 1 skipped, 19 warnings trong 155,25 giây; package suite đạt 4/4 trong
-6,16 giây. Skip cần prepared SIMARGL local-only artifact không được đóng gói.
+**Kiểm thử source:** full suite trên checkout local commit `9481270` đạt 473 passed,
+0 skipped, 19 warnings trong 71,88 giây. Verifier SIMARGL strict-forward qua vì
+prepared artifact có ở checkout. Source ZIP sạch cùng commit chạy package suite 4/4
+trong 6,05 giây; full suite trên ZIP sạch có một skip đúng verifier local-only.
+[Receipt checkout](results/test-suite-local-checkout-final-20261221.md),
+[receipt source ZIP](results/test-suite-final-source-archive-20261221.md).
 [Receipt cuối](results/test-suite-final-source-archive-20261221.md).
 
 **Colab replay E1–E6, 20/12/2026:** E1 có 105/105 lượt, E2 40/40, E3 đủ

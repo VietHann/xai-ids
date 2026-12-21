@@ -1,9 +1,11 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
-**Suite source hiện hành:** source ZIP commit `f81df8a` được giải nén sạch và full suite
-đạt 472 passed, 1 skipped, 19 warnings trong 155,25 giây; package suite đạt 4/4 trong
-6,16 giây. Skip cần artifact SIMARGL local-only không có trong source ZIP. Thay đổi
-sau code commit `1243c7d` chỉ là tài liệu/receipt, không đổi code hay test. Xem
+**Suite source hiện hành:** full suite trên checkout local commit `9481270` đạt
+473 passed, 0 skipped, 19 warnings trong 71,88 giây; verifier SIMARGL strict-forward
+cũng xác minh được nhờ artifact local-only. Source ZIP cuối commit `9481270` có package
+suite 4/4 trong 6,05 giây; full suite chạy trên ZIP sạch bỏ qua đúng verifier đó vì
+artifact không được đóng gói. Xem [receipt checkout](results/test-suite-local-checkout-final-20261221.md)
+và [receipt source ZIP](results/test-suite-final-source-archive-20261221.md). Xem
 [receipt archive cuối](results/test-suite-final-source-archive-20261221.md)
 và [receipt full suite](results/test-suite-source-archive-20261221.md).
 
