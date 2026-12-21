@@ -283,11 +283,17 @@ def study_plan(args):
         for dataset, directory in prepared.items():
             stage1 = e3 / dataset / "stage1/seed42"
             out = args.work / "reports/e6" / f"{dataset}.json"
-            jobs.append(command("e6_real_neighbors.py", "--prepared-dir", directory, "--e2-root", e2,
-                                "--stage1-dir", stage1, "--dataset", dataset, "--out", out, report=out,
-                                input_roots=(directory, e2, stage1)))
+            prefix = {"nsl-kdd": "nsl-seed", "cicids-2017": "cic-seed"}[dataset]
+            e6_extra = []
+            e6_roots = (directory, e2, stage1)
             if args.core_bundles_root is not None:
-                prefix = {"nsl-kdd": "nsl-seed", "cicids-2017": "cic-seed"}[dataset]
+                # Same configuration as the published E6 report: 30 anchors per class, Core bundles for seeds 42-46.
+                e6_extra = ["--per-class", "30", "--core-bundles-root", args.core_bundles_root]
+                e6_roots = e6_roots + tuple(args.core_bundles_root / f"{prefix}{seed}" for seed in range(42, 47))
+            jobs.append(command("e6_real_neighbors.py", "--prepared-dir", directory, "--e2-root", e2,
+                                "--stage1-dir", stage1, "--dataset", dataset, "--out", out, *e6_extra,
+                                report=out, input_roots=e6_roots))
+            if args.core_bundles_root is not None:
                 bundle = args.core_bundles_root / f"{prefix}42"
                 core_gate = (bundle / "experiment" / dataset /
                              "stage1" / "seed42")

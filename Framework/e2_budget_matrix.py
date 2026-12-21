@@ -22,6 +22,12 @@ BATCH = DEFAULT_PARAMS["batch_size"]
 ARTIFACTS = ["meta.json", *(f"{kind}_{part}.pkl" for part in ("train", "val", "test") for kind in ("X", "Y"))]
 
 
+def expected_stage2_label_map(names, normal_index):
+    """Attack-only Stage 2 taxonomy, as written by stage2.label_map; normal may sit at any index."""
+    ids = [i for i in range(len(names)) if i != normal_index]
+    return {"names": [names[i] for i in ids], "original_ids": ids,
+            "normal_class": names[normal_index], "all_classes": False}
+
 def epoch_plan(plain_rows, balanced_rows, limit, tolerance=0.02, patience_updates=600):
     """Maximize the smaller matched budget, under a relative mismatch cap."""
     steps = {"none": plain_rows // BATCH, "balanced": balanced_rows // BATCH}
@@ -79,6 +85,7 @@ def bound_inputs(code, out, ds, folder, model, sample, seed, plan, expected_rows
         raise ValueError("E2 inputs or requested job do not match the trusted experiment manifest")
     return {"manifest_sha256":file_sha256(out/"manifest.json"), "data_sha256":hashes, "code_sha256":recorded_code,
             "dataset":ds,"canonical_dataset":meta["dataset"],"classes":meta["class_names"],
+            "normal_index":meta["class_names"].index(meta["normal_class"]),
             "model":model,"sampler":sample,"seed":seed,"threads":threads,"device":"cpu","all_classes":False,
             "expected_rows":expected_rows,"original_rows":suite["attack_rows"],
             "budget":plan["none" if sample=="none" else "balanced"] if model=="tabnet" else None}
@@ -98,8 +105,7 @@ def verified_record(raw, bound, root):
     lm = json.loads((raw/"label_map.json").read_text())
     metrics.pop("model_path",None)
     names = bound["classes"]
-    expected_map = {"names":names[1:],"original_ids":list(range(1,len(names))),
-                    "normal_class":names[0],"all_classes":False}
+    expected_map = expected_stage2_label_map(names, bound["normal_index"])
     if (lm != expected_map or metrics.get("dataset") != bound["canonical_dataset"]
             or metrics.get("seed") != seed or metrics.get("estimator") != model
             or metrics.get("model") != f"{model}_{sample}" or metrics.get("resample") != sample
@@ -113,7 +119,7 @@ def verified_record(raw, bound, root):
     entries = sampler.get("classes",[])
     if (original != bound["original_rows"] or observed != bound["expected_rows"]
             or [e["class"] for e in entries] != list(range(len(names)-1))
-            or [e["class_name"] for e in entries] != names[1:]
+            or [e["class_name"] for e in entries] != expected_map["names"]
             or any(type(e[k]) is not int or e[k] < 0 for e in entries for k in ("n_before","n_after"))
             or sum(e["n_before"] for e in entries) != original or sum(e["n_after"] for e in entries) != observed):
         raise ValueError("E2 sampler/metric counts do not match bound experiment")
