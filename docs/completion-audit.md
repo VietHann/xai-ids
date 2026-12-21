@@ -1,9 +1,9 @@
 # Audit theo 10 yêu cầu tiếp nhận dự án
 
-**Cập nhật source archive cuối:** source ZIP `c84e3ec` đã qua package-focused suite
-4/4 trong 5,39 giây; full-suite receipt gần nhất trên code commit `1243c7d` đạt
-472 passed, 1 skipped, 19 warnings trong 103,95 giây. Bản `c84e3ec` chỉ thêm citation
-cho bìa PTIT, không đổi code/test. Xem [receipt archive cuối](results/test-suite-final-source-archive-20261221.md).
+**Cập nhật source archive cuối:** full-suite receipt gần nhất trên code `1243c7d` đạt
+472 passed, 1 skipped, 19 warnings trong 103,95 giây; skip cần artifact SIMARGL local-only.
+Source commit `4a5876b` qua package-focused suite 4/4 trong 8,90 giây; commit này chỉ chỉnh
+receipt/handoff docs. Xem [receipt source archive](results/test-suite-final-source-archive-20261221.md).
 Các số suite ở phần audit dưới đây ghi lại mốc lịch sử tương ứng.
 
 **Trạng thái bàn giao cập nhật 21/12/2026:** source chính, worktree và GitHub
