@@ -2,8 +2,8 @@
 
 **Cập nhật source archive cuối:** full-suite receipt gần nhất trên code `1243c7d` đạt
 472 passed, 1 skipped, 19 warnings trong 103,95 giây; skip cần artifact SIMARGL local-only.
-Source commit `4a5876b` qua package-focused suite 4/4 trong 8,90 giây; commit này chỉ chỉnh
-receipt/handoff docs. Xem [receipt source archive](results/test-suite-final-source-archive-20261221.md).
+Source commit `d9214ce` qua package-focused suite 4/4 trong 6,01 giây; commit này chỉ cập nhật
+receipt runtime local và đồng bộ tài liệu bàn giao. Xem [receipt source archive](results/test-suite-final-source-archive-20261221.md).
 Các số suite ở phần audit dưới đây ghi lại mốc lịch sử tương ứng.
 
 **Trạng thái bàn giao cập nhật 21/12/2026:** source chính, worktree và GitHub

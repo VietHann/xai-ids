@@ -1,13 +1,12 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
-**Suite source hiện hành:** source ZIP commit `c84e3ec` đã chạy package-focused suite
-trên đúng archive, đạt 4/4 trong 5,39 giây. Full suite gần nhất trên code commit
+**Suite source hiện hành:** source ZIP commit `d9214ce` đã chạy package-focused suite
+trên đúng archive, đạt 4/4 trong 6,01 giây. Full suite gần nhất trên code commit
 `1243c7d` đạt 472 passed, 1 skipped, 19 warnings trong 103,95 giây; skip cần
 artifact SIMARGL local-only không có trong source ZIP. Thay đổi sau `1243c7d` chỉ
-bổ sung nguồn tham khảo bìa PTIT, không đổi code hay test. Xem
+chỉnh tài liệu/receipt, không đổi code hay test. Xem
 [receipt archive cuối](results/test-suite-final-source-archive-20261221.md)
 và [receipt full suite](results/test-suite-source-archive-20261221.md).
-Các mốc `a6226b0`, `6aa95f1` và trước đó bên dưới là lịch sử.
 
 **Bàn giao PTIT, 21/12/2026:** đề cương gốc được xác nhận thuộc PTIT, lớp
 M25CQHT01-B; phần P8 đã có bản thảo PDF 28 trang gồm Mở đầu và ba chương,
