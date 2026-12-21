@@ -253,7 +253,7 @@ def parse_thesis_front_matter(nodes):
     cohort = next((v.split(":", 1)[1].strip() for v in values if v.startswith("Lớp:")), None)
     direction = next((v.split(":", 1)[1].strip() for v in values if v.startswith("Định hướng:")), None)
     supervisors = next((v.split(":", 1)[1].strip() for v in values if v.startswith("Người hướng dẫn khoa học:")), None)
-    location_year = next((v for v in values if v.startswith("Hà Nội")), "HÀ NỘI - NĂM 2026")
+    location_year = next((v for v in values if v.startswith("Hà Nội")), "HÀ NỘI - NĂM 2027")
     required = {"title": title, "degree": degree, "author": author, "major": major, "major_code": major_code, "supervisors": supervisors}
     missing = [key for key, value in required.items() if not value]
     if missing:

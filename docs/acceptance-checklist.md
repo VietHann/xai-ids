@@ -53,20 +53,9 @@ thể train và nhận báo cáo cảnh báo từ CSV đặc trưng. Nó không 
 hình đạt mục tiêu báo giả trên dữ liệu mới, giải thích đúng nguyên nhân, hoặc
 xử lý được lưu lượng live.
 
-**Kiểm tra phần mềm, 21/12/2026:** code commit `04fb483` đạt **473
-passed, 0 skipped, 19 warnings trong 78,18 giây**; lượt full-checkout recheck
-sau đó cũng đạt **473 passed, 0 skipped, 19 warnings trong 102,67 giây**.
-Các regression mới đối chiếu cả bốn bảng Stage 1 LIME với receipts grouped-vector. Snapshot source
-commit `c8b5e1d` đã chạy full suite sau giải nén: 472 passed, 1 skipped,
-19 warnings; skip duy nhất cần artifact SIMARGL local-only. Source ZIP ở
-`main` có bổ sung docs-only audit receipts và package suite trên đúng archive
-đạt 4/4. Xem [receipt source suite](results/test-suite-source-archive-20261221.md),
-[receipt package hiện hành](results/test-suite-package-20261221-ptit-handoff.md),
-[receipt suite full checkout](results/test-suite-20261221-current-head.md) và
-[receipt đối soát](results/e5-stage1-lime-summary-rebuild-20261221.md).
-Link audit có 227 Markdown file, 1.449 local targets, 0 missing.
+**Kiểm tra phần mềm, 21/12/2026:** full suite trên local checkout code `9481270` đạt **473 passed, 0 skipped, 19 warnings trong 71,88 giây**; verifier SIMARGL strict-forward chạy vì prepared artifact local-only còn trên máy. Full suite trên source ZIP sạch có một skip vì artifact này không đóng gói; package-focused suite trên archive `fa3705e` đạt **4/4 trong 7,12 giây**. Xem [receipt checkout](results/test-suite-local-checkout-final-20261221.md), [receipt source suite](results/test-suite-final-source-archive-20261221.md) và [receipt đối soát](results/e5-stage1-lime-summary-rebuild-20261221.md). Audit liên kết trước đó rà 227 Markdown file, 1.449 local targets, 0 missing.
 
-**Kiểm tra phần mềm gần nhất:** full-suite receipt trên code commit `1243c7d` đạt **472 passed, 1 skipped, 19 warnings trong 103,95 giây**; skip cần artifact SIMARGL local-only. Source ZIP `c84e3ec` sau đó chỉ thêm citation cho bìa PTIT, không đổi code/test; package-focused suite trên archive đạt **4/4 trong 5,39 giây** ([receipt archive cuối](results/test-suite-final-source-archive-20261221.md)). Regression full suite kiểm tra E5 legacy resume, CTU TreeSHAP, MedBIoT PSI/receipt binding, score-blind preflight và bốn bảng LIME theo grouped receipts. Report audit E1–E6 và ba nguồn E6 Stage 1 sinh 21 CSV, 11 PNG, 1 SVG; SIMARGL metadata correction chỉ thay hai trường mô tả và có receipt xác nhận metric/provenance không đổi. Đây là xác minh code và artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành vẫn được đánh giá riêng.
+**Phân biệt phạm vi test:** checkout có prepared SIMARGL artifact nên chạy 473 tests; source ZIP sạch giữ một skip cho verifier artifact đó. Package-focused suite kiểm inventory archive riêng.  Regression full suite kiểm tra E5 legacy resume, CTU TreeSHAP, MedBIoT PSI/receipt binding, score-blind preflight và bốn bảng LIME theo grouped receipts. Report audit E1–E6 và ba nguồn E6 Stage 1 sinh 21 CSV, 11 PNG, 1 SVG; SIMARGL metadata correction chỉ thay hai trường mô tả và có receipt xác nhận metric/provenance không đổi. Đây là xác minh code và artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành vẫn được đánh giá riêng.
 
 Các lượt 473/0/19 trong 121,94 giây và 102,67 giây ở receipt current-head là các mốc trước đó; xem receipt archive cuối phía trên để biết trạng thái source ZIP hiện hành.
 

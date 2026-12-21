@@ -9,7 +9,7 @@
 - Lớp: M25CQHT01-B
 - Định hướng: Ứng dụng
 - Người hướng dẫn khoa học: TS. Quản Trọng Thế; TS. Trịnh Ngọc Trúc
-- Hà Nội — 2026
+- Hà Nội — 2027
 
 ---
 
@@ -285,7 +285,7 @@ Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng 
 
 ### 3.7. Kiểm thử phần mềm
 
-Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, CPU, 2 threads. Trên code commit `a6226b0`, kết quả là **473 passed, 0 skipped, 19 warnings trong 98,81 giây**; package-focused suite sau khi refresh receipt đạt **4 passed trong 6,55 giây**. Full suite trên source ZIP commit `6aa95f1` đạt **472 passed, 1 skipped, 19 warnings trong 101,89 giây**; skip cần artifact SIMARGL local-only không nằm trong ZIP. Suite gồm code contract, CLI/package, provenance guards, resume/parity, report/orchestration, packetization, transfer receipts và regression đối soát E5 Stage 1 LIME CSV. Warnings đến từ dependency deprecations và thông báo CPU/best-weights của TabNet. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt full suite](results/test-suite-20261221-current-head.md).
+Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker `xai-ids:packet`, CPU, 2 threads. Trên local checkout commit `9481270`, kết quả là **473 passed, 0 skipped, 19 warnings trong 71,88 giây**; prepared SIMARGL strict-forward artifact hiện diện và verifier chạy thành công. Source ZIP sạch không đóng gói artifact đó nên lượt full suite trích xuất bỏ qua đúng một verifier; trên archive cuối `fa3705e`, package-focused suite đạt **4/4 trong 7,12 giây**. Warnings đến từ dependency deprecations và thông báo CPU/best-weights của TabNet. Đây không phải bằng chứng model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt full checkout](results/test-suite-local-checkout-final-20261221.md) và [receipt source archive](results/test-suite-final-source-archive-20261221.md).
 
 E2E smoke test bổ sung chạy từ source ZIP commit `3c00c34` trên bundle có sẵn của NSL-KDD, CICIDS-2017 và SIMARGL2021 public-LABEL. Mỗi nguồn xuất mixed 4 dòng/2 alert/2 explanation và clear 2 dòng/0 alert; Stage 2 được bỏ qua với clear NSL/CICIDS. Các dòng demo chỉ kích hoạt hai nhánh, không phải metric đại diện hay holdout mới. [Receipt gắn hash](results/core-three-benchmark-source-zip-e2e-20261221.json).
 
