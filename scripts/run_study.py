@@ -240,8 +240,17 @@ def study_plan(args):
                             "--max-fpr", 0.01, "--max-epochs", 30, "--patience", 5,
                             input_roots=(*prepared.values(), *((args.simargl2021,) if args.simargl2021 else ()))))
     if "e2" in selected:
+        # Validation-tuned settings (optional). Without them E2 keeps DEFAULT_PARAMS and 100 clusters / k=2.
+        tuned = []
+        for attr, flag in (("nsl_tabnet_config", "--nsl-tabnet-config"),
+                           ("cicids_tabnet_config", "--cicids-tabnet-config"),
+                           ("nsl_kmeans_config", "--nsl-kmeans-config"),
+                           ("cicids_kmeans_config", "--cicids-kmeans-config")):
+            value = getattr(args, attr, None)
+            if value is not None:
+                tuned += [flag, value]
         jobs.append(command("e2_budget_matrix.py", *splits, "--out", e2, "--workers", 1,
-                            "--threads-per-worker", args.threads))
+                            "--threads-per-worker", args.threads, *tuned))
     if "e3" in selected:
         jobs.append(command("e3_prepare.py", *splits, "--e2-root", e2, "--out", e3, "--workers", 1))
         for dataset, directory in prepared.items():
@@ -398,7 +407,8 @@ def main():
     parser.add_argument("--stages", nargs="+", choices=PHASES, default=PHASES)
     parser.add_argument("--work", type=Path, required=True)
     for flag in ("nsl-kdd", "cicids-2017", "simargl2021", "nsl-bundle", "nsl-test", "cic-bundle",
-                 "cic-raw", "e2-root", "e3-root", "core-bundles-root", "e5-bundles-root"):
+                 "cic-raw", "e2-root", "e3-root", "core-bundles-root", "e5-bundles-root",
+                 "nsl-tabnet-config", "cicids-tabnet-config", "nsl-kmeans-config", "cicids-kmeans-config"):
         parser.add_argument(f"--{flag}", type=lambda value: Path(value).resolve())
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--plan-only", action="store_true", help="Print commands without running them or writing outputs")

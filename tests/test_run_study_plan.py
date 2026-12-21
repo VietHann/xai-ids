@@ -170,3 +170,27 @@ def test_runner_invalidates_report_when_runtime_identity_changes(tmp_path, monke
     assert len(calls) == 2
     recovered = list((tmp_path / ".recovery").glob("report.json.*.bak"))
     assert any(path.read_text(encoding="utf-8") == '{"run": 1}\n' for path in recovered)
+
+
+def test_e2_plan_has_no_tuned_flags_by_default(tmp_path):
+    value = args(tmp_path)
+    value.stages = ["e2"]
+    jobs, _ = run_study.study_plan(value)
+    e2 = [job for job in jobs if "e2_budget_matrix.py" in job.argv[1]]
+    assert len(e2) == 1
+    assert not any(flag.startswith("--") and "config" in flag for flag in e2[0].argv)
+
+
+def test_e2_plan_passes_tuned_configs_when_given(tmp_path):
+    value = args(tmp_path)
+    value.stages = ["e2"]
+    value.nsl_tabnet_config = tmp_path / "nsl-tabnet.json"
+    value.cicids_tabnet_config = tmp_path / "cic-tabnet.json"
+    value.nsl_kmeans_config = tmp_path / "nsl-kmeans.json"
+    value.cicids_kmeans_config = tmp_path / "cic-kmeans.json"
+    jobs, _ = run_study.study_plan(value)
+    argv = [job for job in jobs if "e2_budget_matrix.py" in job.argv[1]][0].argv
+    assert argv[argv.index("--nsl-tabnet-config") + 1] == str(tmp_path / "nsl-tabnet.json")
+    assert argv[argv.index("--cicids-tabnet-config") + 1] == str(tmp_path / "cic-tabnet.json")
+    assert argv[argv.index("--nsl-kmeans-config") + 1] == str(tmp_path / "nsl-kmeans.json")
+    assert argv[argv.index("--cicids-kmeans-config") + 1] == str(tmp_path / "cic-kmeans.json")

@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "selected_on": "validation macro-F1",
+  "best": {
+    "trial": 23,
+    "config": {
+      "n_d": 32,
+      "n_steps": 5,
+      "lambda_sparse": 0.0001,
+      "learning_rate": 0.02,
+      "n_a": 32
+    },
+    "val_macro_f1": 0.93537391391164,
+    "best_epoch": 60,
+    "seconds": 214.13
+  },
+  "note": "Selected from the 24-trial grid after resumes; see protocol doc."
+}

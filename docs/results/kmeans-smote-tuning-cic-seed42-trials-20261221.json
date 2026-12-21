@@ -1,0 +1,135 @@
+{
+  "seed": 42,
+  "data_dir": "/content/prepared",
+  "tabnet": {
+    "n_d": 32,
+    "n_steps": 5,
+    "lambda_sparse": 0.0001,
+    "learning_rate": 0.02,
+    "n_a": 32
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "config": {
+        "kmeans_clusters": 50,
+        "k_neighbors": 2
+      },
+      "val_macro_f1": 0.7841544766904689,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 264222,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 2. Try lowering the cluster_balance_threshold or increasing the number of clusters.",
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters.",
+        "RuntimeError: No clusters found with sufficient samples of class 5. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 10,
+      "seconds": 353.35
+    },
+    {
+      "trial": 2,
+      "config": {
+        "kmeans_clusters": 50,
+        "k_neighbors": 5
+      },
+      "val_macro_f1": 0.7412676963379098,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 264222,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 2. Try lowering the cluster_balance_threshold or increasing the number of clusters.",
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters.",
+        "RuntimeError: No clusters found with sufficient samples of class 5. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 18,
+      "seconds": 466.09
+    },
+    {
+      "trial": 3,
+      "config": {
+        "kmeans_clusters": 100,
+        "k_neighbors": 2
+      },
+      "val_macro_f1": 0.7660066837426937,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 264222,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters.",
+        "RuntimeError: No clusters found with sufficient samples of class 5. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 6,
+      "seconds": 282.24
+    },
+    {
+      "trial": 4,
+      "config": {
+        "kmeans_clusters": 100,
+        "k_neighbors": 5
+      },
+      "val_macro_f1": 0.7735201426803603,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 264222,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters.",
+        "RuntimeError: No clusters found with sufficient samples of class 5. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 11,
+      "seconds": 360.6
+    },
+    {
+      "trial": 5,
+      "config": {
+        "kmeans_clusters": 200,
+        "k_neighbors": 2
+      },
+      "val_macro_f1": 0.7874979206476705,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 264222,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters.",
+        "RuntimeError: No clusters found with sufficient samples of class 5. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 14,
+      "seconds": 407.88
+    },
+    {
+      "trial": 6,
+      "config": {
+        "kmeans_clusters": 200,
+        "k_neighbors": 5
+      },
+      "val_macro_f1": 0.7784267493866048,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 264222,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters.",
+        "RuntimeError: No clusters found with sufficient samples of class 5. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 6,
+      "seconds": 279.36
+    }
+  ]
+}

@@ -72,6 +72,28 @@ def attack_subset(X, y, normal_index, original_ids):
     return X[mask], y_new
 
 
+TABNET_TUNABLE = ("n_d", "n_a", "n_steps", "gamma", "lambda_sparse", "learning_rate")
+
+
+def load_tabnet_hyperparameters(path):
+    """TabNet overrides from a JSON file (flat, or the `best.json` written by tabnet_tuning.py).
+
+    Only the architecture/optimizer keys tuned on validation are accepted; batch sizes, epochs and
+    patience stay with the CLI and DEFAULT_PARAMS. None means no overrides (current defaults).
+    """
+    if not path:
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    cfg = data.get("best", {}).get("config", data) if isinstance(data, dict) else None
+    if not isinstance(cfg, dict):
+        raise SystemExit(f"Invalid TabNet config file: {path}")
+    unknown = sorted(set(cfg) - set(TABNET_TUNABLE))
+    if unknown:
+        raise SystemExit(f"Unsupported TabNet keys in {path}: {unknown}")
+    return dict(cfg)
+
+
 def train_stage2(model_key, X_train, y_train, X_val, y_val, n_classes, seed, args,
                  checkpoint_dir=None):
     """Returns (model, predict_proba function, training_info, train_time)."""
@@ -85,6 +107,7 @@ def train_stage2(model_key, X_train, y_train, X_val, y_val, n_classes, seed, arg
             verbose=0 if args.quiet else 1,
             max_epochs=args.max_epochs,
             patience=args.patience,
+            **load_tabnet_hyperparameters(getattr(args, "tabnet_config", None)),
         )
         if checkpoint_dir is None:
             model.fit(X_train, y_train, X_val, y_val)
@@ -126,6 +149,12 @@ def main():
     parser.add_argument("--checkpoint-dir", default=None,
                         help="Optional base directory for identity-bound TabNet epoch checkpoints.")
     parser.add_argument("--device", default="cpu", help="TabNet device (cpu gives reproducible runs).")
+    parser.add_argument("--kmeans-clusters", type=int, default=100,
+                        help="k-Means SMOTE clusters (validation-tuned value in docs/tabnet-tuning-protocol.md).")
+    parser.add_argument("--k-neighbors", type=int, default=2, help="k-Means SMOTE k_neighbors (SMOTE step).")
+    parser.add_argument("--tabnet-config", default=None,
+                        help="TabNet only: JSON with validation-tuned n_d/n_a/n_steps/gamma/lambda_sparse/learning_rate "
+                             "(flat, or best.json from tabnet_tuning.py). Default: DEFAULT_PARAMS.")
     parser.add_argument("--quiet", action="store_true", help="Only print headline metrics.")
     parser.add_argument(
         "--all-classes", action="store_true",
@@ -181,7 +210,9 @@ def main():
         print(f"\n==================== Stage 2: {run_name.upper()} | seed={seed} ====================")
         random.seed(seed)
         np.random.seed(seed)
-        X_res, y_res, is_synthetic, resampling_log = resample_attacks(X_train, y_train, args.resample, seed)
+        X_res, y_res, is_synthetic, resampling_log = resample_attacks(
+            X_train, y_train, args.resample, seed,
+            kmeans_clusters=args.kmeans_clusters, k_neighbors=args.k_neighbors)
         for entry in resampling_log:
             entry["class_name"] = attack_names[entry["class"]]
             print(

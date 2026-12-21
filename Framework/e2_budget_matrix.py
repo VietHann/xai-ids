@@ -67,6 +67,27 @@ def matching_recipe(recorded, current):
     return recorded == current or recorded == {**current, "e2_budget_matrix.py": PRIOR_LAUNCHER_SHA256}
 
 
+TABNET_TUNABLE = ("n_d", "n_a", "n_steps", "gamma", "lambda_sparse", "learning_rate")
+
+
+def read_tabnet_config(path):
+    """Validation-tuned TabNet overrides from a best.json (tabnet_tuning.py); same keys as stage2."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    cfg = data.get("best", {}).get("config")
+    if not isinstance(cfg, dict) or set(cfg) - set(TABNET_TUNABLE):
+        raise ValueError(f"Invalid tuned TabNet config: {path}")
+    return {k: cfg[k] for k in sorted(cfg)}
+
+
+def read_kmeans_config(path):
+    """Validation-tuned k-Means SMOTE settings from kmeans_smote_tuning.py best.json."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    cfg = data.get("best", {}).get("config")
+    if not isinstance(cfg, dict) or set(cfg) != {"kmeans_clusters", "k_neighbors"}:
+        raise ValueError(f"Invalid tuned k-Means SMOTE config: {path}")
+    return {k: int(cfg[k]) for k in ("k_neighbors", "kmeans_clusters")}
+
+
 def bound_inputs(code, out, ds, folder, model, sample, seed, plan, expected_rows, threads):
     if (ds not in ("nsl-kdd","cicids-2017") or (model,sample) not in TASKS or type(seed) is not int
             or not 0 <= seed < 2**32 or type(threads) is not int or threads < 1):
@@ -83,12 +104,18 @@ def bound_inputs(code, out, ds, folder, model, sample, seed, plan, expected_rows
             or manifest.get("cpu_threads_per_worker",threads) != threads
             or not matching_recipe(recorded_code,code_hashes)):
         raise ValueError("E2 inputs or requested job do not match the trusted experiment manifest")
-    return {"manifest_sha256":file_sha256(out/"manifest.json"), "data_sha256":hashes, "code_sha256":recorded_code,
+    bound = {"manifest_sha256":file_sha256(out/"manifest.json"), "data_sha256":hashes, "code_sha256":recorded_code,
             "dataset":ds,"canonical_dataset":meta["dataset"],"classes":meta["class_names"],
             "normal_index":meta["class_names"].index(meta["normal_class"]),
             "model":model,"sampler":sample,"seed":seed,"threads":threads,"device":"cpu","all_classes":False,
             "expected_rows":expected_rows,"original_rows":suite["attack_rows"],
             "budget":plan["none" if sample=="none" else "balanced"] if model=="tabnet" else None}
+    if suite.get("tabnet_config") is not None and model == "tabnet":
+        # Only tuned runs carry these keys, so untuned bindings keep their original shape.
+        bound["tabnet_config"] = suite["tabnet_config"]
+    if suite.get("kmeans_config") is not None and sample == "kmeans_smote":
+        bound["kmeans_config"] = suite["kmeans_config"]
+    return bound
 
 
 def verified_record(raw, bound, root):
@@ -135,11 +162,13 @@ def verified_record(raw, bound, root):
     if budget:
         config = json.loads((raw/"model.json").read_text())
         epochs = metrics["training_info"]["epochs_run"]
+        tuned = bound.get("tabnet_config") or {}
         if (config.get("seed") != seed or config.get("n_classes") != len(names)-1
                 or type(epochs) is not int or not 1 <= epochs <= budget["epochs"]
                 or config["params"]["max_epochs"] != budget["epochs"]
                 or config["params"]["patience"] != budget["patience_epochs"]
-                or config["params"]["batch_size"] != BATCH):
+                or config["params"]["batch_size"] != BATCH
+                or any(config["params"].get(k) != v for k, v in tuned.items())):
             raise ValueError("Wrong TabNet checkpoint configuration or epochs")
         actual = epochs * (observed // BATCH)
         if actual > budget["max_updates"]:
@@ -204,6 +233,13 @@ def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, 
         argv += ["--max-epochs", str(budget["epochs"]), "--patience", str(budget["patience_epochs"])]
         if model == "tabnet":
             argv += ["--checkpoint-dir", str((job/".checkpoints").resolve())]
+            if bound.get("tabnet_config"):
+                cfg_path = job / "tabnet_config.json"
+                atomic_text(cfg_path, json.dumps(bound["tabnet_config"], indent=2, sort_keys=True) + "\n", out)
+                argv += ["--tabnet-config", str(cfg_path.resolve())]
+        if bound.get("kmeans_config"):
+            argv += ["--kmeans-clusters", str(bound["kmeans_config"]["kmeans_clusters"]),
+                     "--k-neighbors", str(bound["kmeans_config"]["k_neighbors"])]
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), OPENBLAS_NUM_THREADS=str(threads),
                MKL_NUM_THREADS=str(threads), LOKY_MAX_CPU_COUNT=str(threads))
     with (job / "run.log").open("x") as log:
@@ -238,6 +274,12 @@ def matrix_plan(args,out):
         plan=epoch_plan(before,after,args.step_cap)
         manifest["datasets"][ds]={"canonical_dataset":meta["dataset"],"attack_rows":before,"balanced_rows":after,"tabnet_budget":plan,
                                    "data_sha256":{f:file_sha256(folder/f) for f in ARTIFACTS}}
+        tuned = getattr(args, "tabnet_configs", {}).get(ds)
+        if tuned is not None:
+            manifest["datasets"][ds]["tabnet_config"] = tuned
+        kmeans = getattr(args, "kmeans_configs", {}).get(ds)
+        if kmeans is not None:
+            manifest["datasets"][ds]["kmeans_config"] = kmeans
         for seed in args.seeds:
             for model, sample in TASKS:
                 queue.append((src, out, ds, folder, model, sample, seed, plan,
@@ -289,7 +331,24 @@ def main():
     p.add_argument("--threads-per-worker", type=int, default=2)
     p.add_argument("--retry-incomplete", action="store_true",
                    help="Preserve unfinished job directories and restart only those jobs in a validated matrix")
+    p.add_argument("--nsl-tabnet-config", type=Path, default=None,
+                   help="best.json from tabnet_tuning.py for NSL-KDD TabNet runs (default: DEFAULT_PARAMS)")
+    p.add_argument("--cicids-tabnet-config", type=Path, default=None,
+                   help="best.json from tabnet_tuning.py for CICIDS-2017 TabNet runs (default: DEFAULT_PARAMS)")
+    p.add_argument("--nsl-kmeans-config", type=Path, default=None,
+                   help="best.json from kmeans_smote_tuning.py for NSL-KDD k-Means SMOTE runs (default: 100/2)")
+    p.add_argument("--cicids-kmeans-config", type=Path, default=None,
+                   help="best.json from kmeans_smote_tuning.py for CICIDS-2017 k-Means SMOTE runs (default: 100/2)")
     args = p.parse_args()
+    args.tabnet_configs, args.kmeans_configs = {}, {}
+    if args.nsl_tabnet_config:
+        args.tabnet_configs["nsl-kdd"] = read_tabnet_config(args.nsl_tabnet_config)
+    if args.cicids_tabnet_config:
+        args.tabnet_configs["cicids-2017"] = read_tabnet_config(args.cicids_tabnet_config)
+    if args.nsl_kmeans_config:
+        args.kmeans_configs["nsl-kdd"] = read_kmeans_config(args.nsl_kmeans_config)
+    if args.cicids_kmeans_config:
+        args.kmeans_configs["cicids-2017"] = read_kmeans_config(args.cicids_kmeans_config)
     if args.workers < 1 or args.threads_per_worker < 1 or len(set(args.seeds)) != len(args.seeds):
         p.error("Workers/threads must be positive and seeds must be unique")
     out = args.out.absolute()

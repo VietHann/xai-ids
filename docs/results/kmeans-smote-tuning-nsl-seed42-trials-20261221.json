@@ -1,0 +1,115 @@
+{
+  "seed": 42,
+  "data_dir": "/work/nsl-seed42/prepared",
+  "tabnet": {
+    "n_d": 16,
+    "n_steps": 3,
+    "lambda_sparse": 0.0001,
+    "learning_rate": 0.02,
+    "n_a": 16
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "config": {
+        "kmeans_clusters": 50,
+        "k_neighbors": 2
+      },
+      "val_macro_f1": 0.9730206240763586,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 17,
+      "seconds": 323.83
+    },
+    {
+      "trial": 2,
+      "config": {
+        "kmeans_clusters": 50,
+        "k_neighbors": 5
+      },
+      "val_macro_f1": 0.9349561985895936,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 20,
+      "seconds": 317.28
+    },
+    {
+      "trial": 3,
+      "config": {
+        "kmeans_clusters": 100,
+        "k_neighbors": 2
+      },
+      "val_macro_f1": 0.9672968530411156,
+      "methods_used": [
+        "kmeans_smote",
+        "none"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [],
+      "best_epoch": 14,
+      "seconds": 210.57
+    },
+    {
+      "trial": 4,
+      "config": {
+        "kmeans_clusters": 100,
+        "k_neighbors": 5
+      },
+      "val_macro_f1": 0.9955421534680668,
+      "methods_used": [
+        "kmeans_smote",
+        "none"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [],
+      "best_epoch": 8,
+      "seconds": 179.34
+    },
+    {
+      "trial": 5,
+      "config": {
+        "kmeans_clusters": 200,
+        "k_neighbors": 2
+      },
+      "val_macro_f1": 0.9983675376158694,
+      "methods_used": [
+        "kmeans_smote",
+        "none"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [],
+      "best_epoch": 14,
+      "seconds": 222.59
+    },
+    {
+      "trial": 6,
+      "config": {
+        "kmeans_clusters": 200,
+        "k_neighbors": 5
+      },
+      "val_macro_f1": 0.9725806466499299,
+      "methods_used": [
+        "kmeans_smote",
+        "none"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [],
+      "best_epoch": 21,
+      "seconds": 265.57
+    }
+  ]
+}
