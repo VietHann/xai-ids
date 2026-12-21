@@ -17,6 +17,10 @@ def read_csv(path):
         return list(csv.DictReader(source))
 
 
+def mean_sd(values):
+    return statistics.mean(values), statistics.stdev(values)
+
+
 def test_benchmark_report_includes_all_three_e1_sources(tmp_path):
     confusion, e1 = report_research.benchmark_tables(ROOT, tmp_path)
     assert e1.groupby("dataset").size().to_dict() == {
@@ -124,7 +128,10 @@ def test_stage1_lime_receipts_reconcile_and_export_all_three_sources(tmp_path):
     assert summary.set_index("dataset").loc["nsl-kdd", "r2_mean_across_seeds"] == pytest.approx(0.2589689335)
     assert summary.set_index("dataset").loc["cicids-2017", "r2_mean_across_seeds"] == pytest.approx(0.1188064093)
     grouped_e5 = json.loads((ROOT / "e5-stage1-lime" / "simargl2021-grouped-vector" / "summary.json").read_text())
-    assert summary.set_index("dataset").loc["simargl2021-public-LABEL", "r2_mean_across_seeds"] == pytest.approx(
+    simargl_summary = summary.set_index("dataset").loc["simargl2021-public-LABEL"]
+    assert simargl_summary["input_rows_per_seed"] == grouped_e5["input_rows"] == 380959
+    assert simargl_summary["alerts_total"] == 196207
+    assert simargl_summary["r2_mean_across_seeds"] == pytest.approx(
         grouped_e5["stage1_lime"]["r2_mean_by_seed"]["mean"])
     assert classes.query("dataset == 'cicids-2017' and true_class == 'Infiltration'").test_support.unique().tolist() == [11]
     infiltration = classes.query("dataset == 'cicids-2017' and true_class == 'Infiltration'").iloc[0]
@@ -136,6 +143,84 @@ def test_stage1_lime_receipts_reconcile_and_export_all_three_sources(tmp_path):
     ]
     assert infiltration.r2_mean_mean_across_seeds == pytest.approx(statistics.mean(per_seed_class))
     assert infiltration.r2_mean_sd_across_seeds == pytest.approx(statistics.stdev(per_seed_class))
+
+
+def test_stage1_lime_published_tables_match_current_grouped_receipts(tmp_path):
+    import pandas as pd
+
+    report_research.e5_stage1_lime_tables(ROOT, tmp_path)
+    for filename in (
+        "e5-stage1-lime-summary.csv",
+        "e5-stage1-lime-per-seed.csv",
+        "e5-stage1-lime-by-class.csv",
+        "e5-stage1-lime-by-class-per-seed.csv",
+    ):
+        pd.testing.assert_frame_equal(
+            pd.read_csv(ROOT / "e5-stage1-lime" / filename),
+            pd.read_csv(tmp_path / filename),
+            check_dtype=False,
+            check_exact=False,
+            rtol=1e-12,
+            atol=1e-14,
+        )
+
+
+def test_rq1_e3_macro_f1_claims_reconcile_across_five_seeds():
+    metrics = read_csv(ROOT / "e3-matched" / "metrics.csv")
+    expected = {
+        ("nsl-kdd", "two_tabnet"): (0.6188, 0.0534),
+        ("nsl-kdd", "two_lgbm"): (0.6753, 0.0000),
+        ("nsl-kdd", "single_tabnet"): (0.5131, 0.0266),
+        ("nsl-kdd", "single_lgbm"): (0.7106, 0.0000),
+        ("cicids-2017", "two_tabnet"): (0.5283, 0.0309),
+        ("cicids-2017", "two_lgbm"): (0.6000, 0.0030),
+        ("cicids-2017", "single_tabnet"): (0.3258, 0.0175),
+        ("cicids-2017", "single_lgbm"): (0.6447, 0.0093),
+    }
+    for (dataset, system), (expected_mean, expected_sd) in expected.items():
+        values = [
+            float(row["macro_f1"]) for row in metrics
+            if row["dataset"] == dataset and row["system"] == system and row["split"] == "test"
+        ]
+        assert len(values) == 5
+        actual_mean, actual_sd = mean_sd(values)
+        assert actual_mean == pytest.approx(expected_mean, abs=0.00005)
+        assert actual_sd == pytest.approx(expected_sd, abs=0.00005)
+
+
+def test_rq2_e2_macro_f1_and_rare_u2r_claims_reconcile_across_five_seeds():
+    runs = read_csv(ROOT / "e2-matched" / "e2-matched-runs.csv")
+    expected = {
+        ("nsl-kdd", "tabnet", "none"): (0.5939, 0.0395),
+        ("nsl-kdd", "tabnet", "smote"): (0.5760, 0.0454),
+        ("nsl-kdd", "tabnet", "kmeans_smote"): (0.5882, 0.0721),
+        ("nsl-kdd", "lgbm", "none"): (0.7000, 0.0000),
+        ("cicids-2017", "tabnet", "none"): (0.6697, 0.1502),
+        ("cicids-2017", "tabnet", "smote"): (0.7410, 0.0780),
+        ("cicids-2017", "tabnet", "kmeans_smote"): (0.6676, 0.0418),
+        ("cicids-2017", "lgbm", "none"): (0.9815, 0.0000),
+    }
+    for (dataset, model, resampling), (expected_mean, expected_sd) in expected.items():
+        values = [
+            float(row["test_macro_f1"]) for row in runs
+            if row["dataset"] == dataset and row["model"] == model and row["resampling"] == resampling
+        ]
+        assert len(values) == 5
+        actual_mean, actual_sd = mean_sd(values)
+        assert actual_mean == pytest.approx(expected_mean, abs=0.00005)
+        assert actual_sd == pytest.approx(expected_sd, abs=0.00005)
+
+    classes = read_csv(ROOT / "e2-matched" / "e2-matched-classes.csv")
+    for resampling, expected_recall in (("none", 0.3433), ("kmeans_smote", 0.5672)):
+        rows = [
+            row for row in classes
+            if row["dataset"] == "nsl-kdd" and row["model"] == "tabnet"
+            and row["resampling"] == resampling and row["class"] == "U2R"
+        ]
+        assert len(rows) == 5
+        assert {int(row["support"]) for row in rows} == {67}
+        assert statistics.mean(float(row["recall"]) for row in rows) == pytest.approx(
+            expected_recall, abs=0.00005)
 
 
 def test_stage1_lime_manifest_mismatch_fails_closed(tmp_path):

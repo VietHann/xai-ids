@@ -67,6 +67,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/results/test-suite-package-20261220-current-head.md" in bundle.namelist()
         assert "report/results/test-suite-package-20261221-ptit-handoff.md" in bundle.namelist()
         assert "report/results/test-suite-source-archive-20261221.md" in bundle.namelist()
+        assert "report/results/e5-stage1-lime-summary-rebuild-20261221.md" in bundle.namelist()
         assert "report/results/markdown-link-audit-20261221.md" in bundle.namelist()
         assert "report/results/iot-prism-v13-preflight-20261221.md" in bundle.namelist()
         assert "report/results/iot-prism-v13-preflight-20261221.json" in bundle.namelist()
