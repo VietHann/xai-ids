@@ -2,7 +2,7 @@
 
 **Kiểm thử source:** full suite gần nhất trên code commit `1243c7d` đạt 472 passed,
 1 skipped, 19 warnings trong 103,95 giây; skip cần prepared SIMARGL local-only.
-Source archive commit `d9214ce` chạy package-focused suite đạt 4/4 trong 6,01 giây.
+Source archive commit `938628c` chạy package-focused suite đạt 4/4 trong 7,00 giây.
 [Receipt cuối](results/test-suite-final-source-archive-20261221.md).
 
 **Colab replay E1–E6, 20/12/2026:** E1 có 105/105 lượt, E2 40/40, E3 đủ
