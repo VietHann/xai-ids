@@ -6,7 +6,7 @@ chưa ký, mục lục, danh mục viết tắt, 5 bảng và hình E1 được 
 và trích yếu PDF 4 trang
 (3 trang nội dung), cùng Markdown trong repo. Package test trên image packet
 đạt 4/4 sau khi đưa trích yếu vào inventory ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
-Source và gói kết quả đang theo commit `580907d`; chưa phải hồ sơ nộp chính thức
+Source và gói kết quả được cập nhật tiếp theo tại commit `873c5a6`; chưa phải hồ sơ nộp chính thức
 vì còn chữ ký tác giả, xác nhận bìa theo mẫu PTIT chính thức, hồ sơ bảo vệ và review học thuật.
 
 **Cập nhật 20/12/2026:** đã tiền kiểm IoT-PRISM r1.3 bằng Zenodo metadata và
