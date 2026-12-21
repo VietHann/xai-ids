@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-21T03:47:23Z",
+  "dataset": "CIC-DDoS2019",
+  "official_dataset_page": "https://www.unb.ca/cic/datasets/ddos-2019.html",
+  "official_download_url": "https://cicresearch.ca/CICDataset/CICDDoS2019/",
+  "official_page_describes": ["raw PCAP", "CICFlowMeter-V3 flow CSV", "tuple/time label joins", "multiple capture days"],
+  "official_download_form_status": "server error",
+  "former_direct_csv_and_pcap_paths": "redirect to UNB datasets index",
+  "kaggle_metadata_ref": "dhoogla/cicddos2019",
+  "kaggle_license": "CC BY-NC-SA 4.0",
+  "kaggle_file_count": 17,
+  "kaggle_file_scope": "attack-named train/test parquet files; no benign file listed",
+  "mendeley_data_v1_file_inventory": "one 147 MB aggregate CSV; CC BY 4.0; no raw PCAP in inventory summary",
+  "dataset_file_body_downloaded": false,
+  "rows_or_labels_read": false,
+  "form_submitted": false,
+  "model_scored": false,
+  "conclusion": "No accessible publisher PCAP plus benign/attack source for a two-class capture-level preflight in this check. Keep outside E1 denominator."
+}

@@ -108,6 +108,18 @@ chuyển từ R-U-Dead-Yet sang Slowloris, không phải holdout thời gian ti�
 session hay xác nhận nguồn độc lập; không cộng vào mẫu số E1. Chi tiết, runtime,
 manifest và verifier ở [báo cáo/receipts](simargl-public-scenario-holdout.md).
 
+## CIC-DDoS2019 source and access audit (21/12/2026)
+
+The official [UNB page](https://www.unb.ca/cic/datasets/ddos-2019.html)
+describes PCAP plus CICFlowMeter-V3 flow CSVs and tuple/time label joins, but
+the official download portal currently shows a server-error form; former direct
+CSV/PCAP paths redirect to the dataset index. The checked public Kaggle mirror
+exposes only attack-named train/test files and no benign file, and its license
+is CC BY-NC-SA 4.0. A Mendeley V1 listing describes one aggregate CSV but no raw
+PCAP inventory. No dataset rows or labels were read. The source therefore cannot
+currently support a two-class PCAP-backed holdout preflight; see the [access
+audit](results/cicddos2019-access-audit-20261221.md) and [structured receipt](results/cicddos2019-access-audit-20261221.json).
+
 ## Recheck CICIoT2023 access (21/12/2026)
 
 The official UNB page currently describes raw PCAP and feature CSV directories,
