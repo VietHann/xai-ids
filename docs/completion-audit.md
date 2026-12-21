@@ -3,7 +3,11 @@
 **Cập nhật kiểm thử cuối:** full suite trên checkout local `be8f26b` đạt 473 passed,
 0 skipped, 19 warnings trong 76,87 giây; verifier SIMARGL strict-forward dùng artifact
 local-only và đã xác minh 39/39 test attack bị bỏ sót, ngoài mẫu số E1 chính. Source ZIP sạch có một skip vì artifact local-only không được đóng gói; package suite của ZIP bàn giao được ghi tại [receipt source archive](results/test-suite-final-source-archive-20261221.md). Xem [receipt checkout](results/test-suite-local-checkout-final-20261221.md).
-Các số suite ở phần audit dưới đây ghi lại mốc lịch sử tương ứng.
+Các số suite ở phần audit dưới đây ghi lại mốc lịch sử tương ứng. Code-level
+data leakage audit đã đọc trực tiếp preprocessing, Stage 1 threshold, Stage 2
+resampling và XAI background paths; focused suite đạt 50/50
+([receipt và lệnh](results/data-leakage-code-audit-20261221.md)). Kết quả này
+không thay cho capture/session holdout độc lập.
 
 **Trạng thái bàn giao cập nhật 21/12/2026:** source chính, worktree và GitHub
 `main` đã được đồng bộ; source ZIP/aggregate ZIP được dựng lại từ `main` và
