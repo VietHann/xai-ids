@@ -18,7 +18,7 @@ reproduction, capture holdout, or operational evaluation.
 - Publisher record: [Mendeley Data, CIC-DDoS2019 Dataset, V1](https://data.mendeley.com/datasets/ssnc74xm6r/1), DOI `10.17632/ssnc74xm6r.1`, CC BY 4.0.
 - Expected target file: `cicddos2019_dataset.csv`, 154,662,153 bytes, SHA-256 `97af3b16e45f5309a6492cc16d947a74fdc135267f03756b8cea2eb13f4b2379` (public file metadata, checked before download).
 - Official CIC description says the dataset includes benign and DDoS traffic, flow CSVs labeled using time and network tuple, and flows extracted with CICFlowMeter-V3; record those as publisher claims, not independently verified provenance ([UNB dataset page](https://www.unb.ca/cic/datasets/ddos-2019.html)).
-- Stop before model loading if the downloaded bytes do not match the pinned size/hash, the CSV has duplicate/missing headers, required feature columns are not an exact match, labels are absent/blank, numeric features are non-finite, or both binary classes are not present. Report failed preflight only; do not repair, rename, impute, or sample target rows.
+- Stop before model loading if the downloaded bytes do not match the pinned size/hash, the CSV has duplicate/missing headers, any of the 15 frozen source feature names is absent, labels are absent/blank, numeric features are non-finite, or both binary classes are not present. Additional target columns are ignored; do not alias/rename columns, repair, impute, or sample target rows. Report failed preflight only.
 
 ## Frozen source models and transform
 

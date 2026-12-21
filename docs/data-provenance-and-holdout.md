@@ -120,6 +120,17 @@ PCAP inventory. No dataset rows or labels were read. The source therefore cannot
 currently support a two-class PCAP-backed holdout preflight; see the [access
 audit](results/cicddos2019-access-audit-20261221.md) and [structured receipt](results/cicddos2019-access-audit-20261221.json).
 
+## CIC-DDoS2019 Mendeley transfer access recheck (21/12/2026)
+
+The Mendeley V1 public API exposes one aggregate CSV with a pinned size and
+SHA-256, but a direct unauthenticated request for its file body received a
+Cloudflare challenge (HTTP 403) before any bytes were downloaded. No challenge
+was bypassed; no rows or labels were read and no model was loaded or scored.
+The frozen CICIDS seed-42–46 transfer protocol is preserved for a later normal
+public-access retry, but this candidate remains outside E1 and has no transfer
+result. See the [locked protocol](cic-ddos2019-transfer-protocol.md) and
+[access recheck receipt](results/cicddos2019-transfer-access-recheck-20261221.md).
+
 ## Recheck CICIoT2023 access (21/12/2026)
 
 The official UNB page currently describes raw PCAP and feature CSV directories,

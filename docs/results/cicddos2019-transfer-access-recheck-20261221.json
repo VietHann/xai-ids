@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-21T08:37:18Z",
+  "dataset": "CIC-DDoS2019",
+  "dataset_record": "https://data.mendeley.com/datasets/ssnc74xm6r/1",
+  "doi": "10.17632/ssnc74xm6r.1",
+  "version": 1,
+  "license": "CC BY 4.0",
+  "file_name": "cicddos2019_dataset.csv",
+  "metadata_size_bytes": 154662153,
+  "metadata_sha256": "97af3b16e45f5309a6492cc16d947a74fdc135267f03756b8cea2eb13f4b2379",
+  "file_body_request_status": "HTTP 403 Cloudflare challenge",
+  "file_body_bytes_received": 0,
+  "challenge_bypassed": false,
+  "rows_read": false,
+  "labels_read": false,
+  "model_loaded": false,
+  "model_scored": false,
+  "e1_denominator_changed": false,
+  "conclusion": "Pinned public metadata is available but file-body access did not pass the gate. No transfer result; keep outside E1 denominator."
+}
