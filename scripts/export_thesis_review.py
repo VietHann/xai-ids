@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(os.environ.get("THESIS_REVIEW_SRC", ROOT / "docs" / "thesis-draft.md"))
 OUT = Path(os.environ.get("THESIS_REVIEW_OUT", ROOT / ".local" / "runs" / "final-delivery-colab-20261220" / "thesis-draft-review.pdf"))
 FONT_DIR = Path("/System/Library/Fonts/Supplemental")
+PTIT_LOGO = ROOT / "docs" / "assets" / "ptit-logo-official.jpg"
 
 pdfmetrics.registerFont(TTFont("Review", str(FONT_DIR / "Times New Roman.ttf")))
 pdfmetrics.registerFont(TTFont("Review-Bold", str(FONT_DIR / "Times New Roman Bold.ttf")))
@@ -274,7 +275,7 @@ def formal_thesis_covers(metadata):
         Spacer(1, 9*mm),
         Paragraph("HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG", styles["cover_institution"]),
         Spacer(1, 5*mm),
-        Paragraph("PTIT", styles["cover_logo"]),
+        Image(str(PTIT_LOGO), width=35*mm, height=44*mm, kind="proportional", hAlign="CENTER"),
         Spacer(1, 18*mm),
         Paragraph(author.upper(), styles["cover_author"]),
         Spacer(1, 14*mm),
@@ -287,7 +288,7 @@ def formal_thesis_covers(metadata):
         PageBreak(),
         Spacer(1, 6*mm),
         Paragraph("HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG", styles["cover_institution"]),
-        Paragraph("PTIT", styles["cover_logo"]),
+        Image(str(PTIT_LOGO), width=32*mm, height=40*mm, kind="proportional", hAlign="CENTER"),
         Spacer(1, 10*mm),
         Paragraph(author.upper(), styles["cover_author"]),
         Spacer(1, 8*mm),

@@ -55,7 +55,7 @@ Full suite trên source `ddbba523c47ae6b8ad98660d18864da090f65b5c` ngày 20/12 �
 **465 passed, 0 skipped, 19 warnings trong 92,65 giây**
 ([receipt lịch sử](results/test-suite-20261220-current-head.md)).
 Sau khi đưa trích yếu PTIT vào inventory đóng gói, suite riêng `tests/test_research_package.py` đạt **4/4** trên image `xai-ids:packet` ([receipt](results/test-suite-package-20261221-ptit-handoff.md)); đây không thay full suite.
-Targeted package suite trên source `ddc53c4` và cover renderer đạt **4/4 trong 4,47 giây**
+Targeted package suite trên source `b13f88a` và logo cover đạt **4/4 trong 3,76 giây**
 ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
 Full suite hiện hành trên source `af9ebdc` ngày 21/12 đạt **465 passed,
 0 skipped, 19 warnings trong 79,34 giây** ([receipt](results/test-suite-20261221-current-head.md)).

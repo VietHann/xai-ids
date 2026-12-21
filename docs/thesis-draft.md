@@ -30,7 +30,7 @@ Hà Nội, ngày …… tháng …… năm ……
 **Bản review nghiên cứu, chưa phải bản nộp chính thức.** PDF review đã được
 dàn theo Appendix VII của Quyết định 550/QĐ-HV, có bìa ngoài nền xanh nhạt, khung viền và phụ bìa review dựa trên thông tin
 đề cương gốc cùng bố cục đề án PTIT năm 2026 đã bảo vệ.
-Logo trên bản review là chữ “PTIT”, chưa thay bằng dấu/logo đồ họa chính thức;
+Logo được lấy từ trang nhận diện thương hiệu trên website chính thức PTIT;
 trường chưa cung cấp mẫu bìa trong inventory bàn giao. Có trang cam đoan chưa ký,
 mục lục và danh mục được sinh từ nội dung, cùng trích yếu riêng 3–5 trang.
 Tác giả cần kiểm tra bìa theo mẫu chính thức, xác nhận/ký cam đoan; hồ sơ xác nhận
