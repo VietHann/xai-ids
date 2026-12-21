@@ -80,5 +80,5 @@ mã và output cùng lệnh đầy đủ ở
 Trên source ZIP hiện hành commit `3c00c34`, đã chạy lại mixed 4/2 alert/2
 explanation và clear 2/0 alert/0 explanation bằng bundle CICIDS seed 42 hiện có.
 Hash source ZIP, code, bundle, input và output được ghi chung tại
-[biên nhận E2E ba benchmark](results/core-three-benchmark-final-source-zip-e2e-20261222.json);
+[biên nhận E2E ba benchmark](results/core-three-benchmark-source-zip-e2e-20261221.json);
 đây là software smoke test, không phải đánh giá chất lượng.

@@ -139,5 +139,5 @@ thiếu capture độc lập, reviewer SOC, perturbation bảo toàn cấu trúc
 Trên source ZIP hiện hành commit `3c00c34`, bundle SIMARGL2021 public v1
 `LABEL` chạy lại mixed 4 dòng/2 alert/2 TreeSHAP và clear 2 dòng/0 alert.
 Receipt chung gồm hash archive, code, bundle, input và JSON/HTML ở
-[biên nhận E2E ba benchmark](results/core-three-benchmark-final-source-zip-e2e-20261222.json).
+[biên nhận E2E ba benchmark](results/core-three-benchmark-source-zip-e2e-20261221.json).
 Đây là kiểm thử offline Stage 1, không đổi mẫu số E1 và không phải holdout mới.

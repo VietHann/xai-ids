@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "status": "passed",
-  "run_id": "core-three-benchmark-final-source-zip-e2e-20261222",
-  "date": "2026-12-22",
+  "run_id": "core-three-benchmark-source-zip-e2e-20261221",
+  "date": "2026-12-21",
   "purpose": "End-to-end software smoke test of the final source ZIP across all three primary benchmarks, using existing verified bundles and no refit.",
   "source": {
     "repository": "VietHann/xai-ids",
     "commit": "3c00c34",
-    "archive": "xai-ids-source-2026-12-22.zip",
+    "archive": "xai-ids-source-2026-12-21-e2e-3c00c34.zip",
     "archive_sha256": "087153f6c37487dc267a744349e5c43224950c619ad23cd6c11f84fb4cfb1e0c",
     "files_sha256": {
       "Framework/nsl_core.py": "791dd9aa60a1c0469f3b8f1577d32a3b501b463a916a376e0ac3f63aa70c62c4",

@@ -185,21 +185,12 @@ Metrics không đổi: threshold `0,00470169`, validation FPR `0,995%`, test FPR
 Đây là xác nhận CLI của source đã giải nén; các dòng demo chỉ kích hoạt hai
 nhánh và không phải phép đánh giá holdout.
 
-## E2E từ source ZIP bàn giao cuối, 22/12/2026
+## E2E từ source ZIP bàn giao, 21/12/2026
 
-Từ source ZIP commit `ce0ccf7`, `scripts/local.sh` đã gọi `scripts/nsl_demo.py`
-với bundle seed-42 clean-room và `KDDTest+.txt` đã kiểm SHA-256. Không train
-lại hoặc refit. CLI tạo JSON và HTML cho mixed (4 dòng, 2 alert, 2 explanation)
-và clear (2 dòng, không alert, không explanation, Stage 2 không chạy).
-Các dòng được chọn từ score cache để kích hoạt hai nhánh, nên đây là kiểm thử
-luồng phần mềm, không phải metric đại diện hay lượt E1/E3 mới. Đầu vào là CSV
-đặc trưng flow, không phải PCAP/live traffic. Hash source, bundle và output:
-[biên nhận E2E source ZIP cuối](results/core-nsl-final-source-zip-e2e-20261222.json).
-
-Kiểm tra lại trên source ZIP commit `3c00c34` cũng chạy đủ ba benchmark chính
+Từ source ZIP commit `3c00c34`, đã chạy đủ ba benchmark chính
 NSL-KDD, CICIDS-2017 và SIMARGL2021 public-LABEL; cả ba có mixed 4 dòng/2 alert/
 2 explanation và clear 2 dòng/0 alert/0 explanation. Biên nhận chung ràng buộc
 hash archive, code, bundle, input và JSON/HTML, tại
-[core-three-benchmark E2E receipt](results/core-three-benchmark-final-source-zip-e2e-20261222.json).
+[core-three-benchmark E2E receipt](results/core-three-benchmark-source-zip-e2e-20261221.json).
 Các mẫu chỉ dùng kiểm tra hai nhánh CLI, không phải metric đại diện; SIMARGL
 Core chỉ có Stage 1.

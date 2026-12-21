@@ -30,7 +30,7 @@ CICIDS-2017 và SIMARGL2021 public v1 `LABEL`. Cả ba nguồn xuất mixed 4 d�
 2 alert, 2 explanation và clear 2 dòng, không alert/giải thích; NSL/CICIDS
 Stage 2 không chạy trên clear. Không train/refit và không đọc nhãn để chọn
 demo. Hash archive, source, bundle, inputs và JSON/HTML nằm trong
-[receipt E2E chung](results/core-three-benchmark-final-source-zip-e2e-20261222.json).
+[receipt E2E chung](results/core-three-benchmark-source-zip-e2e-20261221.json).
 Đây là kiểm tra offline CSV/software branches, không phải metric đại diện,
 PCAP/live test hay bằng chứng holdout độc lập.
 
