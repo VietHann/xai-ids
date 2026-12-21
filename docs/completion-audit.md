@@ -46,7 +46,7 @@ tại. Các target Markdown nội bộ được rà bằng receipt link audit (k
 không kiểm anchor/external site). Sau lần xuất cuối, PDF 27 trang và trích yếu
 4 trang được render ở 2× và kiểm tra trực quan toàn bộ; receipt ghi hash, số
 trang và phạm vi rà. Thay tham chiếu suite cũ bằng receipt full-suite mới
-nhất. Snapshot source commit `9f04a09` đã được giải nén và kiểm đúng SHA:
+nhất. Snapshot source commit `c8b5e1d` đã được giải nén và kiểm đúng SHA:
 full suite 472 passed, 1 skipped, 19 warnings; package suite 4/4. Source ZIP
 hiện hành trên `main` có thêm các cập nhật docs-only và package suite trên
 đúng archive cũng đạt 4/4. Skip ở full suite cần artifact SIMARGL local-only

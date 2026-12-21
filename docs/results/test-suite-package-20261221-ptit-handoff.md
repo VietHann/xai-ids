@@ -14,3 +14,7 @@
 - Full checkout suite on code commit `04fb483`: **473 passed, 0 skipped, 19 warnings in 78.18s** ([receipt](test-suite-20261221-current-head.md)).
 - Extracted source snapshot at `858a432`: **472 passed, 1 skipped, 19 warnings in 70.32s**; the package suite passed **4/4 in 4.24s** ([source archive receipt](test-suite-source-archive-20261221.md)). The skip is the verifier for a prepared SIMARGL artifact that is local-only.
 - Final source snapshot `84b5d94` changes documentation only after that full-suite run. Its exact extracted archive passed this package suite **4/4 in 7.94s**.
+
+## Latest source archive
+
+- Commit `c8b5e1d`, source ZIP SHA-256 `f0af196ebd3b14dd5f8d46a322d14f1ad4d7837682f60266f351691d1d3a8ea8`: extracted full suite **472 passed, 1 skipped, 19 warnings in 142.66s** and package suite **4 passed in 6.36s**. The skipped verifier requires prepared SIMARGL data excluded from the source-only ZIP.

@@ -56,7 +56,7 @@ xử lý được lưu lượng live.
 **Kiểm tra phần mềm hiện hành, 21/12/2026:** commit `04fb483` đạt **473
 passed, 0 skipped, 19 warnings trong 78,18 giây**; các regression mới đối
 chiếu cả bốn bảng Stage 1 LIME với receipts grouped-vector. Snapshot source
-commit `9f04a09` đã chạy full suite sau giải nén: 472 passed, 1 skipped,
+commit `c8b5e1d` đã chạy full suite sau giải nén: 472 passed, 1 skipped,
 19 warnings; skip duy nhất cần artifact SIMARGL local-only. Source ZIP ở
 `main` có bổ sung docs-only audit receipts và package suite trên đúng archive
 đạt 4/4. Xem [receipt source suite](results/test-suite-source-archive-20261221.md),

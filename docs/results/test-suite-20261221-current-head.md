@@ -8,9 +8,11 @@
 - Warning sources: Matplotlib/PyParsing and pytorch-tabnet/SciPy deprecations, plus expected TabNet CPU and best-weights notices. No test failed.
 - Scope: complete pytest suite on the full local checkout (where the optional prepared SIMARGL artifact is present), including E3 manifest/marker checks, incomplete-output preservation, TabNet checkpoint-dir wiring, report regeneration and E5 Stage 1 LIME table reconciliation against all current grouped receipts, E3/E2 five-seed report checks, CLI/package, provenance, checkpoint resume/parity, transfer receipts, packetization, and handoff receipt inclusion. This verifies software behavior; it does not establish model quality, independent holdout validity, explanation faithfulness, SOC utility or live SLA.
 
-## Extracted handoff source archive recheck
+## Latest extracted handoff source archive recheck
 
-- Source ZIP SHA-256 `f5ce5b13135fb5781015f4221a2eb4a6a0cf11a9658ed0c901ce271b9f589e1b`, snapshot commit `9f04a09`.
-- Full suite after extraction: **472 passed, 1 skipped, 19 warnings in 100.18 seconds**; the only skip requires a prepared SIMARGL artifact intentionally excluded from the source-only ZIP.
-- Package suite after extraction: **4 passed in 5.65 seconds**.
+- Source ZIP SHA-256 `f0af196ebd3b14dd5f8d46a322d14f1ad4d7837682f60266f351691d1d3a8ea8`, snapshot commit `c8b5e1d`.
+- Full suite after extraction: **472 passed, 1 skipped, 19 warnings in 142.66 seconds**; the only skip requires a prepared SIMARGL artifact intentionally excluded from the source-only ZIP.
+- Package suite after extraction: **4 passed in 6.36 seconds**.
 - See the dedicated [source archive receipt](test-suite-source-archive-20261221.md). These checks cover the exact source ZIP SHA above; they do not replace the full local checkout run recorded above.
+
+Earlier source snapshot `9f04a09` also passed the full suite; see the source archive receipt.
