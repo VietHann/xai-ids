@@ -24,6 +24,16 @@ còn yếu. SIMARGL public v1 `LABEL` vẫn là mẫu số chính; SIMARGL2022 b
 Colab replay dùng runtime thư viện khác nên không thay E1 canonical. Xem
 [báo cáo, provenance, artifact inventory và giới hạn](results/colab-full-replay-20261220.md).
 
+**E2E source ZIP, 22/12/2026:** source archive commit `3c00c34` được giải nén
+riêng và chạy bằng Docker CPU trên bundle seed-42 đã có cho cả NSL-KDD,
+CICIDS-2017 và SIMARGL2021 public v1 `LABEL`. Cả ba nguồn xuất mixed 4 dòng,
+2 alert, 2 explanation và clear 2 dòng, không alert/giải thích; NSL/CICIDS
+Stage 2 không chạy trên clear. Không train/refit và không đọc nhãn để chọn
+demo. Hash archive, source, bundle, inputs và JSON/HTML nằm trong
+[receipt E2E chung](results/core-three-benchmark-final-source-zip-e2e-20261222.json).
+Đây là kiểm tra offline CSV/software branches, không phải metric đại diện,
+PCAP/live test hay bằng chứng holdout độc lập.
+
 **Colab sau khi đổi tài khoản, 21/12/2026:** read-only CLI xác nhận auth,
 balance 245,35 CU, usage 0 CU/giờ và không có active assignment. Không cần
 GPU cho rerun E1–E6 vì ma trận đã có receipt; các phần còn thiếu là holdout

@@ -192,6 +192,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/demo-nsl-runbook.md" in bundle.namelist()
         assert "report/results/core-nsl-cli-post-audit-20261219.json" in bundle.namelist()
         assert "report/results/core-nsl-final-source-zip-e2e-20261222.json" in bundle.namelist()
+        assert "report/results/core-three-benchmark-final-source-zip-e2e-20261222.json" in bundle.namelist()
         assert "report/results/core-cicids-cli-post-audit-20261219.json" in bundle.namelist()
         assert "report/results/core-simargl-cli-post-audit-20261219.json" in bundle.namelist()
         cli_receipt = json.loads(bundle.read("report/results/core-nsl-cli-post-audit-20261219.json"))
@@ -203,6 +204,16 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert final_zip_receipt["results"]["mixed"]["alerts"] == 2
         assert final_zip_receipt["results"]["mixed"]["explained"] == 2
         assert final_zip_receipt["results"]["clear"]["stage2_ms"] == 0
+        three_benchmark_receipt = json.loads(
+            bundle.read("report/results/core-three-benchmark-final-source-zip-e2e-20261222.json")
+        )
+        assert three_benchmark_receipt["status"] == "passed"
+        assert three_benchmark_receipt["source"]["commit"] == "3c00c34"
+        for dataset in ("nsl", "cicids", "simargl"):
+            assert three_benchmark_receipt["results"][dataset]["mixed"]["counts"]["alerts"] == 2
+            assert three_benchmark_receipt["results"][dataset]["mixed"]["counts"]["explained"] == 2
+            assert three_benchmark_receipt["results"][dataset]["clear"]["counts"]["alerts"] == 0
+            assert three_benchmark_receipt["results"][dataset]["clear"]["counts"]["explained"] == 0
         cic_cli_receipt = json.loads(bundle.read("report/results/core-cicids-cli-post-audit-20261219.json"))
         assert cic_cli_receipt["status"] == "passed"
         assert cic_cli_receipt["results"]["mixed"]["counts"]["alerts"] == 2

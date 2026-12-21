@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "run_id": "core-three-benchmark-final-source-zip-e2e-20261222",
+  "date": "2026-12-22",
+  "purpose": "End-to-end software smoke test of the final source ZIP across all three primary benchmarks, using existing verified bundles and no refit.",
+  "source": {
+    "repository": "VietHann/xai-ids",
+    "commit": "3c00c34",
+    "archive": "xai-ids-source-2026-12-22.zip",
+    "archive_sha256": "087153f6c37487dc267a744349e5c43224950c619ad23cd6c11f84fb4cfb1e0c",
+    "files_sha256": {
+      "Framework/nsl_core.py": "791dd9aa60a1c0469f3b8f1577d32a3b501b463a916a376e0ac3f63aa70c62c4",
+      "Framework/nsl_csv_transform.py": "536cf38a60acb0d8946c7f8cba1735b6e2441467cc9973902e507377c232b4b7",
+      "scripts/nsl_demo.py": "8871b3ce928f5b024655d1187a52767c4dc9634573bc8bbf5284703211432806",
+      "Framework/cic_core.py": "249ca675e6dc1a2690253f4326963c3d82ad3e8e1f41ef1471368dcbe4a2deba",
+      "Framework/simargl_core.py": "4c2d19165c27c07c1ee3f67af56a0e8aa147c6b112d72ce2849b602fe9a36e11"
+    }
+  },
+  "runtime": {
+    "image": "xai-ids:core",
+    "image_id": "sha256:cbd582be6b3bd84be84fb0456beac536b18e8ce21b1207b823629a0365151b88",
+    "python": "3.12.16",
+    "device": "CPU",
+    "threads": 2
+  },
+  "inputs": {
+    "training_or_refit": false,
+    "labels_read_for_selection": false,
+    "nsl": {
+      "dataset": "NSL-KDD",
+      "test_file": "KDDTest+.txt",
+      "test_file_sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84",
+      "bundle_json_sha256": "348f7110cd6e48a32d2fb22ac886d9130fb79ea10006d404eddc7efd6fe8988b",
+      "bundle_files": 29,
+      "selection": "Demo helper selected cached test-score rows to exercise mixed and clear paths; not a representative evaluation sample."
+    },
+    "cicids": {
+      "dataset": "CICIDS-2017",
+      "bundle_manifest_sha256": "3ca92e4f188b67358e71a6b0b41dfcb7ee614752328b7fbf6f4ed3745c3ed245",
+      "bundle_files": 31,
+      "mixed_csv_sha256": "1ac06baaea75b003f33410989dc8f6675c97adc8707c8686107aaa54125799e5",
+      "clear_csv_sha256": "5ec1e3b3cc918ea87cb93cef2cd7ca7b4c496a840ca789159502c31a68209496",
+      "selection": "Existing feature-only demonstration CSVs; the clear rows were selected from frozen decision indices without labels."
+    },
+    "simargl": {
+      "dataset": "SIMARGL2021 public v1",
+      "schema": "LABEL",
+      "bundle_manifest_sha256": "7c2a5d38408ef56c9b8ac5561f5866ad1d3a47db0eab9ffb5a6733b140ea5a12",
+      "bundle_files": 3,
+      "mixed_csv_sha256": "04c4863f53411e2a120470ad38b3f63828fd7e539029c21f8c65d071db425de0",
+      "clear_csv_sha256": "d6e0e1371bd25b9e75b182126bbc1f2ff8ba114c9b993ba91282c9be4f113ffd",
+      "selection": "Existing unlabeled feature-only demonstrations; labels not read."
+    }
+  },
+  "results": {
+    "nsl": {
+      "mixed": {
+        "counts": {
+          "rows": 4,
+          "alerts": 2,
+          "non_alerts": 2,
+          "explained": 2
+        },
+        "json_bytes": 11477,
+        "json_sha256": "00e4a2ba0a5f85470a59eb563dcbd9b28bf21ce25db8d065cd7117557d022562",
+        "html_bytes": 3073,
+        "html_sha256": "f30da4fe163c286a9f7d0ba550731eff4b9f2af7162bd6e455b3ea5be23f2b5e"
+      },
+      "clear": {
+        "counts": {
+          "rows": 2,
+          "alerts": 0,
+          "non_alerts": 2,
+          "explained": 0,
+          "stage2_ms": 0
+        },
+        "json_bytes": 1232,
+        "json_sha256": "6d440703cce3f7943104fdd483115e15adbb3482584ee85c1aafe46b7da7d2b1",
+        "html_bytes": 360,
+        "html_sha256": "9e83fb27adddfd0b2fb1f6f4e56f4d4bbac5cd26b487d13f9d284b82e471fefe"
+      }
+    },
+    "cicids": {
+      "mixed": {
+        "counts": {
+          "rows": 4,
+          "alerts": 2,
+          "non_alerts": 2,
+          "explained": 2
+        },
+        "json_bytes": 12166,
+        "json_sha256": "dd0ca790d6616549dc36f610d6f1cce8a942221c63d868165a40d0722de02e8b",
+        "html_bytes": 3458,
+        "html_sha256": "fffdc012af872007e253f043c32ef9c00cfd4368abaae8858d0c95bf9816602b"
+      },
+      "clear": {
+        "counts": {
+          "rows": 2,
+          "alerts": 0,
+          "non_alerts": 2,
+          "explained": 0,
+          "stage2_ms": 0
+        },
+        "json_bytes": 1580,
+        "json_sha256": "cd3fa46a0c4aadd5920f48f56aea8dc50fe8801dcfc4075e161d4558357dc2f6",
+        "html_bytes": 440,
+        "html_sha256": "6fdd1fc6e3e3205c2ed86999bc66917ff7f06c81bbe4f5efd3e875aa63aa03cf"
+      }
+    },
+    "simargl": {
+      "mixed": {
+        "counts": {
+          "rows": 4,
+          "alerts": 2,
+          "non_alerts": 2,
+          "explained": 2,
+          "max_tree_shap_additivity_error": 6.661338147750939e-15
+        },
+        "json_bytes": 3069,
+        "json_sha256": "45e987829cc54c6913e2cecd41d94aaaa8d70f32f22429d944b2ceac001cc286",
+        "html_bytes": 978,
+        "html_sha256": "b5e52df42ad9f1bc8fd28b6a5be80686ef1c5fd7b40169a1c379de11bfefdd77"
+      },
+      "clear": {
+        "counts": {
+          "rows": 2,
+          "alerts": 0,
+          "non_alerts": 2,
+          "explained": 0,
+          "stage2_ms": "not_applicable; Stage 2 is outside SIMARGL Core"
+        },
+        "json_bytes": 1095,
+        "json_sha256": "23d8c46a25af9ff1c37c8e7578736f5538134499ca53a7508b83ea4c68208d3f",
+        "html_bytes": 431,
+        "html_sha256": "094342d8bcd102df6a28bdc2d69944de02b08cdb9c41e383e98a97c6e9f1103e"
+      }
+    }
+  },
+  "limitations": [
+    "This is a software E2E smoke test, not model-quality evaluation or a new E1/E3 sample.",
+    "The mixed and clear inputs are small demonstration samples selected to exercise both branches, not representative evaluation samples.",
+    "Inputs are dataset-specific feature CSVs or NSL-KDD test rows, not raw PCAP/live network traffic.",
+    "SIMARGL Core is Stage 1 only; Stage 2 is not applicable.",
+    "This does not establish independent capture/session holdout, SOC utility, or an operational SLA."
+  ]
+}

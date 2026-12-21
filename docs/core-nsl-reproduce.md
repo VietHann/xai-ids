@@ -195,3 +195,11 @@ Các dòng được chọn từ score cache để kích hoạt hai nhánh, nên 
 luồng phần mềm, không phải metric đại diện hay lượt E1/E3 mới. Đầu vào là CSV
 đặc trưng flow, không phải PCAP/live traffic. Hash source, bundle và output:
 [biên nhận E2E source ZIP cuối](results/core-nsl-final-source-zip-e2e-20261222.json).
+
+Kiểm tra lại trên source ZIP commit `3c00c34` cũng chạy đủ ba benchmark chính
+NSL-KDD, CICIDS-2017 và SIMARGL2021 public-LABEL; cả ba có mixed 4 dòng/2 alert/
+2 explanation và clear 2 dòng/0 alert/0 explanation. Biên nhận chung ràng buộc
+hash archive, code, bundle, input và JSON/HTML, tại
+[core-three-benchmark E2E receipt](results/core-three-benchmark-final-source-zip-e2e-20261222.json).
+Các mẫu chỉ dùng kiểm tra hai nhánh CLI, không phải metric đại diện; SIMARGL
+Core chỉ có Stage 1.
