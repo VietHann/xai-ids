@@ -311,15 +311,18 @@ score distributions theo capture; hiện không có valid score hay FPR/FNR. Ph�
 bổ sung này không làm thay đổi mẫu số SIMARGL2021 `LABEL` và không phải
 independent holdout evidence.
 
-## Nguồn dẫn xuất mới được thẩm định: IoT-PRISM release 1.3
+## Nguồn dẫn xuất được thẩm định: IoT-PRISM release 1.3
 
-Ngày 18/12/2026, rà soát thêm IoT-PRISM release 1.3, DOI
+Rà soát ngày 20–21/12/2026 IoT-PRISM release 1.3, DOI
 [10.5281/zenodo.24382005](https://doi.org/10.5281/zenodo.24382005), và bài mô tả
 phương pháp [arXiv:2612.10484](https://arxiv.org/abs/2612.10484). Zenodo API xác nhận
 release 1.3, giấy phép CC BY 4.0; README của release nói các điều khoản nguồn
 CIC vẫn áp dụng. README công bố `ciciomt2024_v13.zip` có 2.177.296 flow records,
 được dựng lại từ 19 capture Wi-Fi/MQTT, kèm labels suy ra bằng luật và split
-theo thời gian có gap. SHA-256 ghi trong manifest phát hành là
+theo thời gian có gap. Kiểm tra lại ngày 21/12 chỉ đọc metadata, README,
+checksum list và feature schema; archive không được tải. Receipt khóa hash của
+các metadata artifact và lý do dừng tại
+[preflight ngày 21/12](results/iot-prism-v13-preflight-20261221.md). SHA-256 ghi trong manifest phát hành là
 `28709108a2fe463e982534207d1435b0ca2b227cc8d949c5ae0490f12aee0d23`; archive
 chưa được tải hoặc kiểm checksum trong workspace.
 

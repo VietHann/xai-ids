@@ -127,3 +127,11 @@ No official CIC IoT-DIAD 2024 archive or source-file inventory is present in
 the workspace. The official request form needs user-provided requester
 details. Until the original archive is available with its metadata, this
 protocol must remain unexecuted and no score should be produced.
+
+A separate, newly indexed derivative release, IoT-PRISM v1.3, was checked on
+2026-12-21. Its public schema and README were available from the Zenodo record,
+but its one-second slice features do not satisfy the frozen CICIDS E1 15-column
+feature contract (destination port is an evaluation key, not a model input).
+Its rule-derived labels are not adjudicated record by record. The source was
+rejected before data download or scoring; see the [feature-compatibility
+preflight and receipt](results/iot-prism-v13-preflight-20261221.md).

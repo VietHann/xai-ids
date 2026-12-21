@@ -87,6 +87,9 @@ Archive chính thức chưa có trong workspace; trang tải yêu cầu thông t
 yêu cầu. Protocol score-blind khóa feature map 15 cột và stop gates; chưa chạy
 preflight/scoring, không ảnh hưởng mẫu số E1 và nếu chạy chỉ là transfer
 exploratory. Xem [protocol và giới hạn nhãn](cic-iot-diad-2024-transfer-protocol.md).
+IoT-PRISM v1.3 cũng đã dừng ở feature preflight: record là lát cắt 1 giây,
+`dport` không phải feature model và nhãn được suy ra bằng luật; không tải hay
+chấm model ([receipt](results/iot-prism-v13-preflight-20261221.md)).
 
 **Gói bàn giao mới nhất:** `.local/runs/final-delivery-colab-20261220/`; gồm source snapshot, full Colab output archive với 2.465 file, report, archive SHA-256 và manifest SHA-256. Gói aggregate lịch sử được giữ riêng. Archive replay có model/checkpoint và score array theo từng mẫu để tái lập; không chứa raw PCAP. Source ZIP riêng không kèm dataset hay output theo dòng.
 

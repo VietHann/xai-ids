@@ -1,0 +1,51 @@
+{
+  "checked_at_utc": "2026-12-21",
+  "ciciomt2024_file": {
+    "downloaded": false,
+    "name": "ciciomt2024_v13.zip",
+    "sha256_from_source_checksums": "28709108a2fe463e982534207d1435b0ca2b227cc8d949c5ae0490f12aee0d23",
+    "size_bytes": 250451878,
+    "zenodo_md5": "13ef78b2a151db62f8da208bde6ec273"
+  },
+  "dataset": "IoT-PRISM v1.3, CICIoMT2024 subset",
+  "limitations": [
+    "This new derivative release is outside the original three-dataset E1 denominator.",
+    "Rule-derived labels and temporal splits do not establish independent human-adjudicated ground truth or capture-independent validation by themselves.",
+    "The CC BY 4.0 derivative record states that original CIC dataset terms still apply.",
+    "A separate, preregistered supplementary model/feature protocol would be needed to use its data; it cannot replace SIMARGL2021 public v1 LABEL as the primary denominator."
+  ],
+  "locked_model_preflight": {
+    "decision": "reject frozen 15-feature scoring; no feature name remapping or target score was attempted",
+    "destination_port": "not a feature in IoT-PRISM; dport is eval_key and key files are not included",
+    "model": "CICIDS-2017 E1 Stage 1 LightGBM, 15 fixed features",
+    "unit_mismatch": "one-second slices do not match the full-flow feature unit used by CICIDS E1"
+  },
+  "metadata_artifacts_sha256": {
+    "features_v13": "7b24b7077d32cab84d39f1d6bcae0a6120eda3c10ba5efb9c05588273d7e225c",
+    "readme_v13": "38d860cc07c062bdf0cbcd161bfc188bb0d7c7fe444e1c622f6b6883ac07785c",
+    "sha256sums": "86a3014c6ddab0ff50ca6b0a788fdb159088caf7ec82d68a28360e4b779bbb1f",
+    "zenodo_api_record": "ea7ee4f93ffe8849446273a4922c65be59ee97b04a5600bf4dccc2c2915caf44"
+  },
+  "published_scope": {
+    "capture_pieces": 51,
+    "ciciomt_flow_records": 2177296,
+    "classes": 19,
+    "feature_columns": 209,
+    "key_fields": "port, addresses and absolute timestamps excluded from model features; dport has role eval_key",
+    "labels": "rule-derived reference labels; not adjudicated record by record",
+    "record_unit": "one-second slices of bidirectional flows",
+    "temporal_split": "time blocks separated by gap records"
+  },
+  "schema_version": 1,
+  "source": {
+    "access_right": "open",
+    "data_paper": "https://arxiv.org/abs/2612.10484",
+    "doi": "10.5281/zenodo.24382005",
+    "license": "cc-by-4.0",
+    "official_original_dataset": "https://www.unb.ca/cic/datasets/iomt-dataset-2024.html",
+    "publication_date": "2026-12-02",
+    "record_url": "https://zenodo.org/records/24382005",
+    "version": "1.3"
+  },
+  "status": "preflight_stopped_feature_contract_mismatch"
+}
