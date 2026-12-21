@@ -23,13 +23,23 @@ CSV hay dữ liệu được gắn nhãn đúng độc lập.
   (`model.joblib` hoặc `model.zip` kèm `model.json`), label map, metrics,
   log resample và `test_proba.npy`. Lúc chạy tiếp, runner tính lại từ
   artifact trên đĩa; **một marker đứng một mình không phải kết quả**.
-- **E3–E6:** kiểm dấu vân tay của checkpoint, label map và metadata trước
+- **E3:** runner chuẩn bị E3 hiện dùng manifest schema 2, hash cả wrapper
+  `e3_prepare.py`, stage runners, data E2, recipe, seed set, ngân sách và số
+  luồng. `done.json` có inventory cố định; mọi lần reuse đều băm lại các
+  artifact thay vì tin vào sự tồn tại của marker. Output dở được lưu vào
+  `.incomplete/`; TabNet giữ checkpoint epoch identity-bound để resume, còn
+  Stage 1/LightGBM chạy lại sau khi lưu phần dở. Mặc định chỉ chạy một
+  subprocess/two threads trên profile 2 CPU. Manifest v1 không tự được nâng
+  cấp; tạo output root mới cho một lần chạy theo recipe mới.
+- **E4–E6:** kiểm dấu vân tay của checkpoint, label map và metadata trước
   khi nạp model. Receipt v2 phải khớp dataset, seed, cấu hình và manifest
   E2. Kiểm thêm hash của `test_proba.npy` khi E6 dùng bảng xác suất đó.
   Với receipt lịch sử, tái lập từ E2 cần đúng split và checkpoint trong
   [audit E3](results/e3-matched/audit.json) và hash E6 khi đọc bảng xác
   suất. Lối vào Core vẫn đọc bundle lịch sử nguyên vẹn từ manifest của
-  bundle. Cả hai đường đều dừng khi file hoặc hash cần dùng bị thiếu.
+  bundle. Các runner/downstream stage giữ hợp đồng cụ thể cho artifact của
+  mình; chưa có một manifest byte-level chung cho toàn E3–E6. Các đường chạy
+  đều dừng khi file hoặc hash cần dùng bị thiếu.
 - **E2 tiếp tục sau gián đoạn:** chạy lại lệnh E2 với đúng output, dữ
   liệu, seed và cấu hình, thêm `--retry-incomplete`. Sau khi xác minh
   manifest, runner chuyển log và output dở vào

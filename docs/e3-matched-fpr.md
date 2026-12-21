@@ -27,6 +27,19 @@ python Framework/e3_prepare.py --nsl-kdd DATA_NSL --cicids-2017 DATA_CIC   --e2-
 python Framework/e3_matched_fpr.py --data-dir DATA_NSL --e2-root E2_RUNS   --run-root E3_RUNS --dataset nsl-kdd --kind two-tabnet --seed 42 --out audit.json
 ```
 
+Runner `e3_prepare.py` phiên bản manifest schema 2 ràng buộc split/dataset,
+recipe, nguồn mã (gồm chính wrapper), số luồng và policy checkpoint. Mỗi
+`done.json` được kiểm lại cả inventory lẫn SHA-256 của từng artifact trước khi
+reuse; marker còn tồn tại nhưng artifact bị đổi sẽ dừng và giữ nguyên output.
+TabNet dùng checkpoint epoch có identity validation của `tabnet_model.py`.
+Khi job bị gián đoạn, log/artifact dở được chuyển vào `.incomplete/`, còn
+checkpoint giữ tại chỗ để tiếp tục đúng seed; Stage 1 và LightGBM chưa có
+checkpoint nên chạy lại từ đầu sau khi phần dở được lưu. Mặc định runner dùng
+một subprocess với hai luồng, phù hợp profile Docker local 2 CPU; có thể chỉ
+định `--workers` và `--threads-per-worker`. Manifest v1 cũ không tự đổi sang
+schema mới: dùng output root mới khi chạy lại recipe này. Artifact E3 lịch sử
+vẫn được downstream validator đọc theo manifest/receipt gốc.
+
 Lặp với `two-lgbm` và `single`, cả 5 seed hai bộ. Chỉ dùng dữ liệu và
 checkpoint đáng tin cậy do pipeline tạo. Không đăng trọng số, dòng dữ liệu
 hay log có thông tin riêng. [Trạng thái dự án](project-status.md).
