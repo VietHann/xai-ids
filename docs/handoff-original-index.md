@@ -44,8 +44,8 @@ applicable, introduction, chapters, conclusion, recommendations if applicable,
 published works if any, references and appendices. A separate 3–5 page research
 summary (trích yếu) is also required. The exact 2022 rules and a current PTIT
 round-1 2026 notice are linked below. A defended PTIT project from 2026 is only
-a visual/reference example, not the source of these rules. Its outer and inner cover
-structure informed the review cover; its logo, author fields, and project metadata
+a visual/reference example, not the source of these rules. Its pale-green outer cover, frame, and outer/inner cover structure informed
+the review cover; its logo, author fields, and project metadata
 were not copied as facts about this thesis. The generated review cover uses a
 plain-text PTIT placeholder because no official cover template was present in the
 handoff inventory.

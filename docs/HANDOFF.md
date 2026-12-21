@@ -55,7 +55,7 @@ Full suite trên source `ddbba523c47ae6b8ad98660d18864da090f65b5c` ngày 20/12 �
 **465 passed, 0 skipped, 19 warnings trong 92,65 giây**
 ([receipt lịch sử](results/test-suite-20261220-current-head.md)).
 Sau khi đưa trích yếu PTIT vào inventory đóng gói, suite riêng `tests/test_research_package.py` đạt **4/4** trên image `xai-ids:packet` ([receipt](results/test-suite-package-20261221-ptit-handoff.md)); đây không thay full suite.
-Targeted package suite trên source `e5906b4` đạt **4/4 trong 4,43 giây**
+Targeted package suite trên source `2593f82` đạt **4/4 trong 3,97 giây**
 ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
 Full suite hiện hành trên source `af9ebdc` ngày 21/12 đạt **465 passed,
 0 skipped, 19 warnings trong 79,34 giây** ([receipt](results/test-suite-20261221-current-head.md)).
@@ -85,7 +85,7 @@ exploratory. Xem [protocol và giới hạn nhãn](cic-iot-diad-2024-transfer-pr
 
 **Gói bàn giao mới nhất:** `.local/runs/final-delivery-colab-20261220/`; gồm source snapshot, full Colab output archive với 2.465 file, report, archive SHA-256 và manifest SHA-256. Gói aggregate lịch sử được giữ riêng. Archive replay có model/checkpoint và score array theo từng mẫu để tái lập; không chứa raw PCAP. Source ZIP riêng không kèm dataset hay output theo dòng.
 
-**Bản review P8:** bản thảo PDF 24 trang và trích yếu PDF 4 trang (3 trang nội dung) đã dựng theo khổ/lề/chữ Appendix VII. Bản thảo có bìa ngoài, phụ bìa review, trang cam đoan mẫu chưa ký, mục lục, danh mục viết tắt, danh mục 5 bảng và 1 hình; biểu đồ E1 được nhúng và kiểm tra trực quan ([export receipt](results/thesis-export-20261221.md)). Có thể dựng lại bằng `python -m pip install -r requirements-docs.txt` rồi `python scripts/export_thesis_review.py`; biến `THESIS_REVIEW_SRC` và `THESIS_REVIEW_OUT` dùng để chọn bản trích yếu hoặc output khác. Tệp hiện có tại `.local/runs/final-delivery-colab-20261220/`. Tài liệu PTIT gốc xác định lớp M25CQHT01-B, hướng ứng dụng; metadata đã được đưa vào cả hai bản. Markdown tương ứng là `docs/thesis-draft.md` và `docs/thesis-extract.md`. Bìa review dựa trên bố cục tham khảo PTIT 2026, chưa được xác nhận bằng mẫu bìa chính thức; bản cam đoan cần tác giả xác nhận/ký và còn thiếu duyệt học thuật. GVHD cần kiểm tra số liệu, tài liệu tham khảo và yêu cầu hồ sơ trước khi nộp.
+**Bản review P8:** bản thảo PDF 24 trang và trích yếu PDF 4 trang (3 trang nội dung) đã dựng theo khổ/lề/chữ Appendix VII. Bản thảo có bìa ngoài nền xanh nhạt có khung, phụ bìa review, trang cam đoan mẫu chưa ký, mục lục, danh mục viết tắt, danh mục 5 bảng và 1 hình; biểu đồ E1 được nhúng và kiểm tra trực quan ([export receipt](results/thesis-export-20261221.md)). Có thể dựng lại bằng `python -m pip install -r requirements-docs.txt` rồi `python scripts/export_thesis_review.py`; biến `THESIS_REVIEW_SRC` và `THESIS_REVIEW_OUT` dùng để chọn bản trích yếu hoặc output khác. Tệp hiện có tại `.local/runs/final-delivery-colab-20261220/`. Tài liệu PTIT gốc xác định lớp M25CQHT01-B, hướng ứng dụng; metadata đã được đưa vào cả hai bản. Markdown tương ứng là `docs/thesis-draft.md` và `docs/thesis-extract.md`. Bìa review dựa trên bố cục tham khảo PTIT 2026, chưa được xác nhận bằng mẫu bìa chính thức; bản cam đoan cần tác giả xác nhận/ký và còn thiếu duyệt học thuật. GVHD cần kiểm tra số liệu, tài liệu tham khảo và yêu cầu hồ sơ trước khi nộp.
 
 **Kết quả bổ sung 19/12/2026:** transfer CICIDS E1 frozen → CTU-IDSEVAL-6 v1
 đã hoàn tất sau preflight khóa trước score. Trên 15.238 dòng CFM ghép được
