@@ -1,8 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at_utc": "2026-12-20T17:52:17Z",
+  "checked_at_utc": "2026-12-21T03:16:57Z",
   "scope_root": ".local/data",
-  "extensions": [".pcap", ".pcapng", ".cap"],
+  "extensions": [
+    ".pcap",
+    ".pcapng",
+    ".cap"
+  ],
   "previous_inventory": "docs/results/local-pcap-source-inventory-20261220.json",
   "previous_inventory_as_of": "2026-12-20",
   "method": "Stream each current file into SHA-256, then compare relative path, byte size, and digest with the prior full inventory; derive unique-content count from the fully matching digest set.",
