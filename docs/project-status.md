@@ -1,13 +1,19 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
 **Bàn giao PTIT, 21/12/2026:** đề cương gốc được xác nhận thuộc PTIT, lớp
-M25CQHT01-B; phần P8 đã có bản thảo PDF 24 trang với bìa ngoài/phụ bìa review, mẫu cam đoan
-chưa ký, mục lục, danh mục viết tắt, 5 bảng và hình E1 được nhúng
+M25CQHT01-B; phần P8 đã có bản thảo PDF 27 trang gồm Mở đầu và ba chương,
+với bìa ngoài/phụ bìa review, mẫu cam đoan chưa ký, mục lục, danh mục viết tắt, 5 bảng và hình E1 được nhúng
 và trích yếu PDF 4 trang
 (3 trang nội dung), cùng Markdown trong repo. Package test trên image packet
 đạt 4/4 sau khi đưa trích yếu vào inventory ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
 Bìa review được bổ sung ở `873c5a6`, package suite 4/4 được ghi nhận ở `b852cb6`; chưa phải hồ sơ nộp chính thức
 vì còn chữ ký tác giả, xác nhận bìa theo mẫu PTIT chính thức, hồ sơ bảo vệ và review học thuật.
+
+**Bổ sung P8, 21/12/2026:** phần Mở đầu riêng nêu mục tiêu, RQ1–RQ5,
+phạm vi/phương pháp và bố cục. PDFKit xác nhận bản 27 trang cùng mục lục
+trỏ đến trang 11; trang Mở đầu đã được render để kiểm bố cục. Hash mới và
+kết quả package suite 4/4 nằm trong [export receipt](results/thesis-export-20261221.md)
+và [suite receipt](results/test-suite-package-20261221-ptit-handoff.md).
 
 **Cập nhật 20/12/2026:** đã tiền kiểm IoT-PRISM r1.3 bằng Zenodo metadata và
 feature-role schema; schema chưa tương thích đầy đủ với checkpoint E1 15 cột và

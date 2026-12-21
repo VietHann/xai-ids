@@ -32,8 +32,8 @@ GPU cho rerun E1–E6 vì ma trận đã có receipt; các phần còn thiếu l
 
 **Cập nhật P8, 21/12/2026:** đã đọc lại trang bìa/lịch đề cương PTIT, sửa
 metadata từ giả định trước đó, đối chiếu Appendix VII Quyết định 550/QĐ-HV,
-thêm trích yếu 3 trang nội dung và mẫu cam đoan chưa ký, xuất PDF review
-24 trang + 4 trang. Bản thảo có bìa ngoài xanh nhạt có khung/phụ bìa review theo bố cục tham khảo
+thêm phần Mở đầu riêng, trích yếu 3 trang nội dung và mẫu cam đoan chưa ký,
+xuất PDF review 27 trang + 4 trang. Bản thảo có bìa ngoài xanh nhạt có khung/phụ bìa review theo bố cục tham khảo
 PTIT 2026, mục lục, danh mục viết tắt, danh mục 5 bảng/1 hình; hình E1 được
 nhúng. Bìa đã kiểm tra trực quan và dùng logo từ trang nhận diện chính thức
 của PTIT; inventory bàn giao vẫn không có mẫu bìa chính thức.

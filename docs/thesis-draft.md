@@ -88,6 +88,32 @@ CLI offline train/package/load/detect/explain/report có thể chạy trên Dock
 
 **Từ khóa:** IDS; XAI; LightGBM; TabNet; SHAP; LIME; mất cân bằng dữ liệu; chuyển miền.
 
+---
+
+## MỞ ĐẦU
+
+### Lý do chọn đề tài
+
+Hệ thống phát hiện xâm nhập dựa trên học máy có thể nhận diện các mẫu lưu lượng phức tạp, nhưng đầu ra của mô hình thường khó kiểm tra trực tiếp. Với một cảnh báo, người vận hành cần biết mô hình đã dựa vào tín hiệu nào và mức độ tin cậy của lời giải thích đó. Bài toán càng khó khi dữ liệu mất cân bằng, tấn công hiếm có ít mẫu, còn ngưỡng chọn trên validation có thể không giữ nguyên tỷ lệ báo giả khi đổi tập kiểm tra hoặc nguồn dữ liệu. Vì vậy, đánh giá một hệ thống IDS có giải thích cần xét đồng thời hiệu năng phát hiện, phân loại, chất lượng lời giải thích và giới hạn chuyển miền.
+
+### Mục tiêu và câu hỏi nghiên cứu
+
+Đề án xây dựng và đánh giá pipeline offline hai giai đoạn: LightGBM làm cổng Normal/Attack, sau đó TabNet phân loại loại tấn công trên các mẫu được chuyển tiếp. TreeSHAP, LIME và TabNet attention masks được dùng để giải thích đầu ra theo đúng vai trò của từng phương pháp. Nghiên cứu kiểm tra các câu hỏi sau:
+
+- **RQ1:** Hai giai đoạn có giảm bỏ sót tấn công hiếm so với mô hình một tầng không?
+- **RQ2:** k-Means SMOTE có cải thiện TabNet so với không resample hoặc SMOTE không?
+- **RQ3:** Alert qua gate có thể được giải thích với chi phí thời gian phù hợp không?
+- **RQ4:** SHAP, LIME và TabNet masks có fidelity, agreement, stability ra sao?
+- **RQ5:** Top features có trùng với các bảng theo attack type của XAI-IDS (2024) không?
+
+### Phạm vi và phương pháp
+
+Thực nghiệm chính dùng NSL-KDD, CICIDS-2017 và archive RoEduNet-SIMARGL2021 public v1 với nhãn `LABEL`; SIMARGL2022 v1 `ALERT` được báo cáo riêng. Theo phạm vi thiết kế, Stage 2 được đánh giá trên NSL-KDD và CICIDS-2017, còn SIMARGL dùng cho Stage 1 và giải thích cảnh báo. Các lựa chọn mô hình và ngưỡng được tách khỏi test; kết quả báo theo lớp, support và seed khi phù hợp. Các phép transfer bổ sung được ghi riêng khi có khác biệt về extractor, coverage, provenance hoặc mức xác nhận nhãn. Đầu vào ứng dụng là flow-feature CSV; đề án chưa đánh giá thu nhận PCAP trực tiếp hay SLA live.
+
+### Bố cục đề án
+
+Chương 1 trình bày cơ sở, công trình liên quan, mục tiêu và ranh giới nghiên cứu. Chương 2 mô tả kiến trúc, dữ liệu, split, mô hình, khối XAI và quy trình tái lập. Chương 3 báo cáo kết quả thực nghiệm, kiểm thử phần mềm và các giới hạn hiệu lực. Phần kết luận tổng hợp câu trả lời cho câu hỏi nghiên cứu và nêu hướng cần xác nhận tiếp.
+
 ## Chương 1. Cơ sở và vấn đề nghiên cứu
 
 ### 1.1. Bối cảnh và vấn đề
