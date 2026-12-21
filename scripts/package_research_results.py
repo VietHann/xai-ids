@@ -76,6 +76,7 @@ REPORT_FILES = (
     "results/test-suite-20261219-simargl-cross-version.md",
     "results/test-suite-20261220-current-head.md",
     "results/test-suite-package-20261221-ptit-handoff.md",
+    "results/test-suite-source-archive-20261221.md",
     "results/markdown-link-audit-20261221.md",
     "results/iot-prism-v13-preflight-20261221.md",
     "results/iot-prism-v13-preflight-20261221.json",
