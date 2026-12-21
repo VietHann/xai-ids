@@ -5,8 +5,10 @@
 manifest SHA-256 cùng CRC của hai ZIP đều qua kiểm tra. Recheck ngày 21/12
 không thấy workflow YAML trong checkout, `gh workflow list --all` không trả
 workflow và `gh run list --status in_progress` không trả job ([receipt](results/github-actions-local-only-recheck-20261221.md)).
-Sau khi đưa receipt này vào inventory đóng gói, latest full suite đạt **473 passed,
-0 skipped, 19 warnings trong 102,67 giây** ([receipt](results/test-suite-20261221-current-head.md)).
+Sau thay đổi CIC-DDoS2019 access-gate, full suite trên commit `a6226b0` đạt
+**473 passed, 0 skipped, 19 warnings trong 98,81 giây**; package suite đạt
+**4/4 trong 8,32 giây** sau khi thêm receipt vào inventory ([receipt mới](results/test-suite-20261221-a6226b0.md)).
+Các suite trước đây được giữ trong [lịch sử](results/test-suite-20261221-current-head.md).
 Clean-room Core NSL từ source snapshot `0b4f412` tạo bundle mới có manifest 33
 file và chạy cả hai nhánh mixed/clear; test FPR/FNR là 8,444%/17,619%, macro-F1
 hai tầng 0,62549. [Receipt](results/core-nsl-cleanroom-20261220.json).

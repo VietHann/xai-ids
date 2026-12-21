@@ -1,5 +1,10 @@
 # Báo cáo kết quả nghiên cứu XAI-IDS
 
+**Kiểm thử phần mềm cập nhật 21/12/2026:** commit `a6226b0` đạt 473 passed,
+0 skipped, 19 warnings trong 98,81 giây; package suite sau cập nhật inventory
+đạt 4/4 trong 8,32 giây ([receipt](results/test-suite-20261221-a6226b0.md)). Kết quả xác nhận
+regression phần mềm, không thay đổi số liệu thực nghiệm.
+
 **Kết quả bổ sung CTU-IDSEVAL-6 (19/12/2026):** năm CICIDS E1 LightGBM
 frozen models đạt FPR 0,63% và FNR 85,27% ± 7,83 pp trên 762 Normal/12.264
 Attack rows ghép được. Join chỉ giữ 8,33% dòng CFM; AUC gộp 0,871 che capture

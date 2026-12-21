@@ -167,6 +167,7 @@ REPORT_FILES = (
     "cic-ddos2019-transfer-protocol.md",
     "results/cicddos2019-transfer-access-recheck-20261221.md",
     "results/cicddos2019-transfer-access-recheck-20261221.json",
+    "results/test-suite-20261221-a6226b0.md",
     "results/ciciomt2024-form-recheck-20261221.md",
     "iomt-trafficdata-transfer-protocol.md",
     "iomt-trafficdata-transfer-protocol-v2.md",

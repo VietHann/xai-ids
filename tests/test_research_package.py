@@ -74,6 +74,7 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/cic-ddos2019-transfer-protocol.md" in bundle.namelist()
         assert "report/results/cicddos2019-transfer-access-recheck-20261221.md" in bundle.namelist()
         assert "report/results/cicddos2019-transfer-access-recheck-20261221.json" in bundle.namelist()
+        assert "report/results/test-suite-20261221-a6226b0.md" in bundle.namelist()
         assert "report/results/local-runtime-recheck-20261221.md" in bundle.namelist()
         assert "report/results/colab-status-audit-20261220-reauth.json" in bundle.namelist()
         assert "report/results/test-suite-20261220-e5-five-seed-runner.md" in bundle.namelist()

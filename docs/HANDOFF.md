@@ -1,5 +1,10 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
+**Kiểm thử source hiện hành:** trên commit `a6226b0`, full packet suite đạt
+473 passed, 0 skipped, 19 warnings trong 98,81 giây; package suite sau khi
+thêm receipt vào inventory đạt 4/4 trong 8,32 giây. Xem
+[receipt](results/test-suite-20261221-a6226b0.md).
+
 **Colab replay E1–E6, 20/12/2026:** E1 có 105/105 lượt, E2 40/40, E3 đủ
 40 tổ hợp (30 report JSON và 10 baseline TabNet được tạo trong bước prepare),
 E4 có năm report mỗi nguồn NSL/CICIDS, E5 có năm seed trên

@@ -1,5 +1,9 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
+**Suite source mới nhất:** commit `a6226b0` đạt 473 passed, 0 skipped, 19
+warnings trong 98,81 giây; package suite sau cập nhật inventory đạt 4/4 trong 8,32 giây
+([receipt](results/test-suite-20261221-a6226b0.md)).
+
 **Bàn giao PTIT, 21/12/2026:** đề cương gốc được xác nhận thuộc PTIT, lớp
 M25CQHT01-B; phần P8 đã có bản thảo PDF 28 trang gồm Mở đầu và ba chương,
 với bìa ngoài/phụ bìa review, mẫu cam đoan chưa ký, mục lục, danh mục viết tắt, 5 bảng và hình E1 được nhúng
