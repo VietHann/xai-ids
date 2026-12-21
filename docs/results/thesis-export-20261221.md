@@ -5,6 +5,7 @@
 - Extract Markdown: `docs/thesis-extract.md`, SHA-256 `48f4babd1f6e52a6c2454b59c9b8ed00c7c38c6c52c82a78c5d1cf79c9e80350`
 - Exporter: `scripts/export_thesis_review.py`, SHA-256 `bfb6380f91187c582278913ab637eb75c72390849b12f31d96ba04805acdb713`
 - Python dependencies are pinned in `requirements-docs.txt` (`mistune==3.3.4`, `reportlab==4.5.1`). Fonts use macOS Times New Roman for this local PTIT review export.
+- Cover reference: PTIT's public [2026 master's application thesis exemplar](https://gwdu.ptit.edu.vn/storage/file/6a6af719e5e29d426c204e7c/Nguyen_Tuan_Anh-De_an_thac_si_B23CHCS001_scan.pdf), pages i–ii. Its pale-cyan framed outer cover and framed inner title page informed the review layout. It is a published exemplar, not an official blank template; exact acceptance still requires PTIT/supervisor confirmation.
 - Commands:
   - `THESIS_REVIEW_SRC=docs/thesis-draft.md THESIS_REVIEW_OUT=.local/runs/final-delivery-colab-20261220/thesis-draft-review.pdf python scripts/export_thesis_review.py`
   - `THESIS_REVIEW_SRC=docs/thesis-extract.md THESIS_REVIEW_OUT=.local/runs/final-delivery-colab-20261220/thesis-extract-review.pdf python scripts/export_thesis_review.py`
