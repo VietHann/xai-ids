@@ -1,11 +1,8 @@
 # Chạy XAI-IDS trên máy local
 
-Kiểm tra mới nhất ngày **21/12/2026**: Darwin 25.6.0, MacBookPro16,2,
-x86_64, 8 logical CPU, RAM 16 GiB, còn 64 GiB trên volume dữ liệu; Python host
-3.9.6 và không có NVIDIA/CUDA. Colab CLI xác thực tài khoản hiện tại; usage
-báo 254,14 CU còn lại, 9,59 CU/giờ và một assignment A100 ở trạng thái IDLE.
-Không bắt đầu job XAI-IDS trùng lặp vì replay E1–E6 và CIC-ToN-IoT v4 transfer
-đã hoàn tất; assignment hiện có được để nguyên. [Receipt read-only](results/colab-status-audit-20261221.json).
+Kiểm tra host mới nhất **21/12/2026, 09:11 ICT**: macOS/Darwin 25.6.0, MacBookPro16,2 x86_64, Intel Core i5-1038NG7 (4 lõi/8 luồng), RAM 16 GiB, Intel Iris Plus Graphics (không CUDA), còn **63 GiB/466 GiB**. Docker context `kiri` đang chạy Linux amd64 với 2 CPU/8,41 GiB; image `xai-ids:packet` là `sha256:af12c4ce84f401effbf46f2aec1539ea20447aad239385afa0258970bdd23dbc`. Host Python 3.9.6 có dependency export tài liệu; các job nghiên cứu vẫn chạy trong container Python 3.12. `.local/data` hiện chiếm khoảng 41 GiB và có 57 PCAP/PCAPNG/CAP paths; inventory gần nhất chưa tìm thấy capture đủ điều kiện làm holdout độc lập.
+
+Colab CLI status receipt ngày 21/12 báo 254,14 CU, 9,59 CU/giờ và một assignment A100 IDLE. Không khởi chạy job trùng vì replay E1–E6 và CIC-ToN-IoT v4 transfer đã hoàn tất; assignment hiện có được để nguyên. [Receipt read-only](results/colab-status-audit-20261221.json).
 
 Snapshot ngày 20/12: Docker có các image nghiên cứu `core`, `benchmark`,
 `packet` và `cyberflow-cfm`; Colab CLI khi đó báo balance 464,32 CU. Audit
