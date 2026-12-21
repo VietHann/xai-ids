@@ -1,4 +1,4 @@
-# Receipt: package suite after PTIT handoff update
+# Receipt: research package suite on current handoff
 
 - Date: 2026-12-21 (Asia/Ho_Chi_Minh)
 - Code base: `939c013`; tested packaging-script SHA-256: `b7e2a39ba5e15da018401a2121fa62c15c03b04257ee057ae118a9168a619409`
