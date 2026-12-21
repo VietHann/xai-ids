@@ -55,10 +55,12 @@ xử lý được lưu lượng live.
 
 **Kiểm tra phần mềm hiện hành, 21/12/2026:** commit `04fb483` đạt **473
 passed, 0 skipped, 19 warnings trong 78,18 giây**; các regression mới đối
-chiếu cả bốn bảng Stage 1 LIME với receipts grouped-vector. Source ZIP hiện
-hành tại commit `9f04a09` đã chạy lại sau giải nén: 472 passed, 1 skipped,
-19 warnings; package suite 4/4. Skip duy nhất cần artifact SIMARGL local-only
-không đưa vào source ZIP. Xem [receipt source ZIP](results/test-suite-source-archive-20261221.md),
+chiếu cả bốn bảng Stage 1 LIME với receipts grouped-vector. Snapshot source
+commit `9f04a09` đã chạy full suite sau giải nén: 472 passed, 1 skipped,
+19 warnings; skip duy nhất cần artifact SIMARGL local-only. Source ZIP ở
+`main` có bổ sung docs-only audit receipts và package suite trên đúng archive
+đạt 4/4. Xem [receipt source suite](results/test-suite-source-archive-20261221.md),
+[receipt package hiện hành](results/test-suite-package-20261221-ptit-handoff.md),
 [receipt suite full checkout](results/test-suite-20261221-current-head.md) và
 [receipt đối soát](results/e5-stage1-lime-summary-rebuild-20261221.md).
 Link audit có 227 Markdown file, 1.449 local targets, 0 missing.
