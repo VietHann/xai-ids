@@ -77,6 +77,8 @@ REPORT_FILES = (
     "results/test-suite-20261220-current-head.md",
     "results/test-suite-package-20261221-ptit-handoff.md",
     "results/markdown-link-audit-20261221.md",
+    "results/iot-prism-v13-preflight-20261221.md",
+    "results/iot-prism-v13-preflight-20261221.json",
     "results/test-suite-20261221-current-head.md",
     "results/thesis-export-20261221.md",
     "results/test-suite-20261220-d66747c.md",
