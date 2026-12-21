@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-21T03:33:01Z",
+  "source": "authenticated Colab CLI read-only whoami, usage, sessions and version",
+  "cli_version": "0.8.1",
+  "authentication_confirmed": true,
+  "account_identifier_included": false,
+  "active_assignments": 0,
+  "compute_units_remaining": 245.35,
+  "reported_usage_rate_per_hour": 0.0,
+  "xai_ids_gpu_job_started_during_audit": false,
+  "conclusion": "The reauthenticated Colab account has no active assignment. E1-E6 and the approved supplementary transfer runs already have completed receipts; no duplicate or idle GPU session was provisioned."
+}

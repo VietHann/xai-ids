@@ -31,7 +31,7 @@ kết thúc và log cuối ghi 3 lệnh/56 report reused; có một process trai
 trên assignment nên không dùng hoặc dừng phiên đó. Xem
 [receipt trạng thái](results/colab-status-audit-20261220.json).
 
-**Kiểm tra sau khi đăng nhập lại Colab, 20/12/2026:** CLI xác thực được; assignment hiện báo A100 IDLE, còn 283,73 compute units, usage rate 9,59 units/giờ. Mẫu số E1–E6 đã hoàn tất nên không khởi chạy lượt GPU trùng; không ghi email/account ID vào receipt. [Receipt status mới](results/colab-status-audit-20261220-reauth.json).
+**Kiểm tra Colab sau khi đổi tài khoản, 21/12/2026:** CLI xác thực được, còn 245,35 CU, usage 0 CU/giờ và không có assignment đang chạy. E1–E6 và các transfer đã được chạy có receipt; không dựng GPU trống. [Receipt mới](results/colab-status-audit-20261221-reauth.json). Email/account ID không được ghi vào receipt.
 
 **Transfer MedBIoT Mirai lock, 20/12/2026:** protocol score-blind khóa một
 cặp benign/attack cùng thiết bị; CFM 4.0 tạo 43.685/382 dòng đủ 15 feature.

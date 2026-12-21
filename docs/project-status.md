@@ -19,6 +19,8 @@ report reused. Có một process train Python khác trên assignment nên không
 dùng hay dừng phiên đó. [Receipt trạng thái](results/colab-status-audit-20261220.json).
 Các hạng mục còn mở là audit nguồn/holdout và nghiệm thu XAI.
 
+**Colab sau khi đổi tài khoản, 21/12/2026:** CLI xác thực thành công, còn 245,35 CU, usage 0 CU/giờ và không có assignment. Không mở GPU vì không có lượt E1–E6 đã phê duyệt nào còn thiếu; xem [receipt](results/colab-status-audit-20261221-reauth.json).
+
 **CUPID human-flow transfer, 20/12/2026:** sau protocol đóng băng và sửa
 score-blind label gate theo notebook publisher, năm LightGBM CICIDS E1 seed
 42–46 được chấm đúng một lượt trên 247.382 hàng CUPID. FNR **89,85% ± 7,00

@@ -24,10 +24,11 @@ còn yếu. SIMARGL public v1 `LABEL` vẫn là mẫu số chính; SIMARGL2022 b
 Colab replay dùng runtime thư viện khác nên không thay E1 canonical. Xem
 [báo cáo, provenance, artifact inventory và giới hạn](results/colab-full-replay-20261220.md).
 
-**Colab sau đăng nhập lại:** read-only CLI check lúc 14:29 UTC báo assignment
-A100 IDLE, balance 283,73 CU; không có lượt XAI-IDS mới được khởi chạy vì ma
-trận E1–E6 đã hoàn tất. Receipt không lưu email/account ID
-([status](results/colab-status-audit-20261220-reauth.json)).
+**Colab sau khi đổi tài khoản, 21/12/2026:** read-only CLI xác nhận auth,
+balance 245,35 CU, usage 0 CU/giờ và không có active assignment. Không cần
+GPU cho rerun E1–E6 vì ma trận đã có receipt; các phần còn thiếu là holdout
+độc lập/provenance và human review. Receipt không lưu email/account ID
+([status](results/colab-status-audit-20261221-reauth.json)).
 
 **Cập nhật P8, 21/12/2026:** đã đọc lại trang bìa/lịch đề cương PTIT, sửa
 metadata từ giả định trước đó, đối chiếu Appendix VII Quyết định 550/QĐ-HV,
