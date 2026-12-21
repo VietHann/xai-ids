@@ -209,6 +209,17 @@ local/hash để thẩm định. Đối chiếu bộ đặc trưng do UNB công 
 `Destination Port` và các trường CICFlowMeter có hướng); dừng trước khi đọc
 nhãn hoặc chấm model. Xem [biên bản tiền kiểm](results/ciciomt-kaggle-schema-preflight-20261219.md).
 
+**Kiểm tra lại Kaggle feature mirror ngày 21/12/2026:** file-specific public
+route hiện tải được `CIC_IoMT_2024_WiFi_MQTT_test.csv` (377.665.848 byte
+uncompressed) trong ZIP 25.947.645 byte; CRC/SHA-256 đã kiểm. Header 46 cột
+có `label` nhưng không trùng tên chính xác với bất cứ feature nào trong vector
+CICFlowMeter E1 15 cột. Không đọc nhãn/row, không load hay score model. Đây là
+publisher-split feature test, không phải raw PCAP; không thay được gate tái
+trích xuất capture theo CICFlowMeter hoặc holdout xác nhận của model E1. Xem
+[receipt và schema gate](results/ciciomt-kaggle-test-feature-recheck-20261221.md).
+Bản recheck 19/12 ghi các route tải đã trả 404; kết quả mới chỉ áp dụng cho
+file-specific CSV route và không làm thay đổi quyết định schema.
+
 **Tiền kiểm IoT-PRISM r1.3 ngày 20/12/2026:** Zenodo API hiện liệt kê archive
 `ciciomt2024_v13.zip` (250.451.878 byte) và schema `features_v13.json`; chỉ
 metadata và schema được truy vấn, archive dữ liệu không được tải. Schema có
