@@ -9,7 +9,7 @@ file và chạy cả hai nhánh mixed/clear; test FPR/FNR là 8,444%/17,619%, ma
 hai tầng 0,62549. [Receipt](results/core-nsl-cleanroom-20261220.json).
 Full packet suite trên checkout commit `bbe4b34` đạt **470 passed, 0 skipped, 19 warnings trong 63,93 giây**; trên source ZIP giải nén đạt **469 passed, 1 skipped** vì artifact SIMARGL chuẩn bị cục bộ không đóng gói ([receipt checkout](results/test-suite-20261221-current-head.md), [receipt source ZIP](results/test-suite-source-archive-20261221.md)).
 Package suite đạt 4/4 trên source ZIP đã giải nén; full suite source-only đạt 469/1 skip vì prepared SIMARGL local-only không nằm trong ZIP ([receipt](results/test-suite-source-archive-20261221.md), [package receipt](results/test-suite-package-20261221-ptit-handoff.md)).
-Rà soát lại 1.452 đường dẫn Markdown local trong 225 file `docs/` không thấy target thiếu; kiểm tra chỉ xác nhận path tồn tại, không kiểm anchor/external site ([receipt](results/markdown-link-audit-20261221.md)). Đây là
+Rà soát lại 1.453 đường dẫn Markdown local trong 226 file `docs/` không thấy target thiếu; kiểm tra chỉ xác nhận path tồn tại, không kiểm anchor/external site ([receipt](results/markdown-link-audit-20261221.md)). Đây là
 traceability/packaging evidence; không chứng minh capture holdout độc lập,
 structural XAI faithfulness, SOC utility hay SLA. Bản thảo P8 và trích yếu
 PTIT đã được dàn review; còn chờ hoàn thiện hồ sơ hình thức và review học thuật.
