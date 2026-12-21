@@ -23,3 +23,15 @@
 
 - Runtime recheck: macOS host remains Intel CPU-only for this workload; current disk snapshot is 60 GiB available. Project jobs use the existing Docker Linux/amd64 runtime (2 CPUs, 7 GiB job limit). Full hardware evidence is in [local runtime receipt](local-runtime-recheck-20261221.md); machine serial/UUID are excluded.
 - Current source commit: `5772f4d` (`docs: refresh local host runtime audit`). The extracted source archive's research-package suite passed **4/4 in 23.54s** using `xai-ids:packet`. The same suite passed on the checkout **4/4 in 20.53s**. These targeted checks cover package construction, required report inventory, original-document hashes, ZIP integrity and deterministic packaging; they are not a full-suite rerun.
+
+## Current P8 review export recheck, 21/12/2026
+
+- The thesis Markdown and extract were updated to distinguish the earlier full suite on code commit `04fb483` (78.18s) from the later full-checkout recheck (121.94s). The review PDF was regenerated from those Markdown files: draft **28 pages**, extract **4 pages** (3 content pages). PDFKit extracted the current suite value from both files.
+- All pages were rendered at approximately 2× and the complete contact sheets inspected; updated draft pages 10 and 24 and extract page 4 were also inspected individually. Both PDFs remain review copies: unsigned declaration and no academic/formal approval.
+- Package test on the refreshed PDFs: `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider tests/test_research_package.py` → **4 passed in 8.17s**.
+
+## Cross-document consistency recheck
+
+- Updated the handoff, acceptance checklist, completion audit, local runtime, local research checklist, project status and research summaries so current-suite statements distinguish the 78.18s run on code commit `04fb483` from the later 121.94s full-checkout recheck. Historical receipts remain unchanged.
+- Re-exported review PDFs: draft **28 pages**, extract **4 pages**; output hashes and visual verification are recorded in [the thesis export receipt](thesis-export-20261221.md).
+- `git diff --check` passed. Package tests on the refreshed checkout passed **4/4 in 5.76s** using `xai-ids:packet`.
