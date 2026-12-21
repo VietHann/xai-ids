@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-21T03:37:58Z",
+  "dataset": "CICIoT2023",
+  "official_dataset_page": "https://www.unb.ca/cic/datasets/iotdataset-2023.html",
+  "official_download_url": "https://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/",
+  "publisher_describes": ["raw PCAP", "feature CSV", "supplementary material"],
+  "published_feature_extractor_claim": "UNB page says DPKT was used in processing; does not establish CICFlowMeter-generated CSVs",
+  "download_form_status": "server error; please try again later",
+  "form_fields_observed": ["first name", "last name", "email", "organization/company", "job title", "country"],
+  "form_submitted": false,
+  "personal_information_sent": false,
+  "archive_downloaded": false,
+  "rows_or_labels_read": false,
+  "model_scored": false,
+  "conclusion": "No accessible data artifact for preflight in this check. If access is restored, extractor and label alignment must be audited before any frozen-model transfer; this is not an independent holdout result."
+}

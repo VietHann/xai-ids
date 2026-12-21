@@ -108,6 +108,17 @@ chuyển từ R-U-Dead-Yet sang Slowloris, không phải holdout thời gian ti�
 session hay xác nhận nguồn độc lập; không cộng vào mẫu số E1. Chi tiết, runtime,
 manifest và verifier ở [báo cáo/receipts](simargl-public-scenario-holdout.md).
 
+## Recheck CICIoT2023 access (21/12/2026)
+
+The official UNB page currently describes raw PCAP and feature CSV directories,
+but says supplementary processing used DPKT rather than establishing that the
+published features use CICFlowMeter. The linked official download request page
+currently returns “Server error. Please try again later.” No request form was
+submitted, no personal data was sent, and no archive/row/label was read. This
+source cannot enter preflight until the official access route works and the
+feature/label mapping is audited. See the [access receipt](results/ciciot2023-access-recheck-20261221.md)
+and [structured receipt](results/ciciot2023-access-recheck-20261221.json).
+
 ## Tập kiểm độc lập: ứng viên CICIDS 2018 cho mô hình CICIDS 2017
 
 [CSE-CIC-IDS2018 tại UNB](https://www.unb.ca/cic/datasets/ids-2018.html)
