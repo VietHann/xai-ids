@@ -34,4 +34,4 @@
 
 - Updated the handoff, acceptance checklist, completion audit, local runtime, local research checklist, project status and research summaries so current-suite statements distinguish the 78.18s run on code commit `04fb483` from the later 121.94s full-checkout recheck. Historical receipts remain unchanged.
 - Re-exported review PDFs: draft **28 pages**, extract **4 pages**; output hashes and visual verification are recorded in [the thesis export receipt](thesis-export-20261221.md).
-- `git diff --check` passed. Package tests on the refreshed checkout passed **4/4 in 5.76s** using `xai-ids:packet`.
+- `git diff --check` passed. After normalizing the latest suite receipt used by the package README, package tests on the refreshed checkout passed **4/4 in 7.41s** using `xai-ids:packet`; the generated README reports the 121.94s full-checkout recheck.
