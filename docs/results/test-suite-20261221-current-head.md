@@ -28,3 +28,13 @@
 - See the dedicated [source archive receipt](test-suite-source-archive-20261221.md). These checks cover the exact source ZIP SHA above; they do not replace the full local checkout run recorded above.
 
 Earlier source snapshot `9f04a09` also passed the full suite; see the source archive receipt.
+
+## Latest full checkout run after three-benchmark E2E updates
+
+- Date: 2026-12-21 (Asia/Ho_Chi_Minh).
+- Commit under test: `d3204af` (`docs: correct final E2E receipt dates`).
+- Runtime: Docker image `xai-ids:packet` (`sha256:af12c4ce84f401effbf46f2aec1539ea20447aad239385afa0258970bdd23dbc`); Python 3.12; CPU, 2 threads.
+- Command: `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider`.
+- Result: **473 passed, 0 skipped, 19 warnings in 102.67 seconds**.
+- Warnings: existing Matplotlib/PyParsing and SciPy deprecations plus TabNet best-weights and CPU notices.
+- Scope: complete checkout pytest suite, including all package receipt inventory/regression checks and the current three-benchmark E2E receipt. It verifies software behavior; it does not establish independent holdout validity, model quality, explanation faithfulness, SOC utility, or live SLA.
