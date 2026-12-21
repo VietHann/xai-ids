@@ -1,8 +1,8 @@
 # Receipt: PTIT thesis review exports
 
 - Date: 2026-12-21 (Asia/Ho_Chi_Minh)
-- Source Markdown: `docs/thesis-draft.md`, SHA-256 `d54c554cef03a5415c9e52aab4f5b7ce32ea60bd9e67277bca219f336bba5e3f`
-- Extract Markdown: `docs/thesis-extract.md`, SHA-256 `bd7ef4de89b9e4b514393ff8be225a0f3cc4eadc44b134a1cd8d4738ce85cf11`
+- Source Markdown: `docs/thesis-draft.md`, SHA-256 `460b0e599f1271cbd61f9cd3ed915f725ebe528dc06a87ef21144528361c3593`
+- Extract Markdown: `docs/thesis-extract.md`, SHA-256 `ab1e65cebab1212d01f7d59d39c835d03e814d04b1f7552408550fed2f3a0661`
 - Exporter: `scripts/export_thesis_review.py`, SHA-256 `a67dda1c41c4136c37f20a53d9e4e108bab7a25c84cb11de04dd6efc0cae2f43`
 - Python dependencies are pinned in `requirements-docs.txt` (`mistune==3.3.4`, `reportlab==4.5.1`). Fonts use macOS Times New Roman for this local PTIT review export.
 - Commands:

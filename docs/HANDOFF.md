@@ -55,10 +55,10 @@ Full suite trên source `ddbba523c47ae6b8ad98660d18864da090f65b5c` ngày 20/12 �
 **465 passed, 0 skipped, 19 warnings trong 92,65 giây**
 ([receipt lịch sử](results/test-suite-20261220-current-head.md)).
 Sau khi đưa trích yếu PTIT vào inventory đóng gói, suite riêng `tests/test_research_package.py` đạt **4/4** trên image `xai-ids:packet` ([receipt](results/test-suite-package-20261221-ptit-handoff.md)); đây không thay full suite.
-Targeted package suite trên source `b13f88a` và logo cover đạt **4/4 trong 3,76 giây**
+Targeted package suite trên source `b13f88a` và logo cover đạt **4/4 trong 5,19 giây**
 ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
-Full suite hiện hành trên source `af9ebdc` ngày 21/12 đạt **465 passed,
-0 skipped, 19 warnings trong 79,34 giây** ([receipt](results/test-suite-20261221-current-head.md)).
+Full suite hiện hành trên source `a41b2a0` ngày 21/12 đạt **465 passed,
+0 skipped, 19 warnings trong 94,67 giây** ([receipt](results/test-suite-20261221-current-head.md)).
 
 **Core demo clean-room cập nhật (20/12/2026):** source ZIP commit `0b4f412`
 được giải nén và chạy train seed 42 từ hai file NSL-KDD đã xác minh hash,
