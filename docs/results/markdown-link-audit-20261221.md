@@ -4,5 +4,5 @@
 - Scope: every `*.md` below `docs/` in the current checkout.
 - Method: scan Markdown link/image destinations, ignore external schemes and fragment-only references, URL-decode local paths, then check each target relative to its source document.
 - Scope: **227 Markdown files**.
-- Result: **1,459 local target paths checked; 0 missing**. There were 161 external, fragment-only, or empty destinations excluded from filesystem checking.
+- Result: **1,448 local target paths checked; 0 missing**. There were 161 external, fragment-only, or empty destinations excluded from filesystem checking.
 - Limitation: this checks target existence only. It does not validate that an in-page fragment anchor exists or that an external website is currently reachable.

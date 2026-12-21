@@ -53,7 +53,15 @@ thể train và nhận báo cáo cảnh báo từ CSV đặc trưng. Nó không 
 hình đạt mục tiêu báo giả trên dữ liệu mới, giải thích đúng nguyên nhân, hoặc
 xử lý được lưu lượng live.
 
-**Kiểm tra phần mềm mới nhất:** full packet suite trên checkout commit `bbe4b34` đạt **470 passed, 0 skipped, 19 warnings trong 63,93 giây**; từ source ZIP giải nén đạt **469 passed, 1 skipped** do prepared SIMARGL local-only không đóng gói ([receipt checkout](results/test-suite-20261221-current-head.md), [receipt source ZIP](results/test-suite-source-archive-20261221.md)); regression gồm E5 legacy resume, CTU TreeSHAP, MedBIoT PSI/receipt binding và score-blind preflight. Report audit E1–E6 và ba nguồn E6 Stage 1 đã sinh 21 CSV, 11 PNG, 1 SVG; SIMARGL metadata correction chỉ thay hai trường mô tả và có receipt xác nhận metric/provenance không đổi. Đây là xác minh code và artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành vẫn được đánh giá riêng.
+**Kiểm tra phần mềm hiện hành, 21/12/2026:** commit `04fb483` đạt **473
+passed, 0 skipped, 19 warnings trong 78,18 giây**; các regression mới đối
+chiếu cả bốn bảng Stage 1 LIME với receipts grouped-vector. Source ZIP được
+dựng từ commit đó cùng receipt docs-only `b2b074c`; xem
+[receipt suite](results/test-suite-20261221-current-head.md) và
+[receipt đối soát](results/e5-stage1-lime-summary-rebuild-20261221.md).
+Link audit có 227 Markdown file, 1.459 local targets, 0 missing.
+
+**Kiểm tra phần mềm mới nhất:** full packet suite trên commit `04fb483` đạt **473 passed, 0 skipped, 19 warnings trong 78,18 giây** ([receipt](results/test-suite-20261221-current-head.md)). Regression kiểm tra E5 legacy resume, CTU TreeSHAP, MedBIoT PSI/receipt binding, score-blind preflight và bốn bảng LIME theo grouped receipts. Report audit E1–E6 và ba nguồn E6 Stage 1 sinh 21 CSV, 11 PNG, 1 SVG; SIMARGL metadata correction chỉ thay hai trường mô tả và có receipt xác nhận metric/provenance không đổi. Đây là xác minh code và artifacts hiện có; các điều kiện nghiệm thu khoa học và vận hành vẫn được đánh giá riêng.
 
 **Bổ sung chuyển phiên bản sensor:** model Core Stage 1 SIMARGL2021 public-LABEL đã chấm nguyên trạng SIMARGL2022 v1 ALERT trên 30.148.258 publisher rows. FPR 29,27%, FNR 60,64%, ROC-AUC 0,6840; bỏ sót toàn bộ 6.425.161 DoS. Đây là negative transfer hậu kiểm vì target đã được dùng trong các phép 2022 trước đây; không thuộc mẫu số E1 và không xác nhận holdout độc lập. [Protocol](simargl-cross-version-transfer-protocol.md), [report](simargl-cross-version-transfer.md), [hash-bound receipt](results/simargl-cross-version-transfer-20261219.json).
 

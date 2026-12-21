@@ -67,8 +67,10 @@ macro-F1 0,62549; R2L recall 32,86%, U2R 23,88%. [Receipt hash-bound](results/co
 và [runbook cập nhật](core-nsl-reproduce.md). Đây là benchmark offline, không
 phải holdout mới, PCAP/live ingest hay SLA.
 
-**Kiểm lại source ZIP hiện hành:** snapshot `bbe4b34` giải nén chạy 469 test và
-skip một kiểm receipt cần artifact SIMARGL local-only; package suite đạt 4/4.
+**Kiểm lại source ZIP lịch sử trước E5 reconciliation:** snapshot `bbe4b34`
+giải nén chạy 469 test và skip một kiểm receipt cần artifact SIMARGL local-only;
+package suite đạt 4/4. Snapshot bàn giao hiện hành được dẫn ở đầu file và có
+receipt suite mới sau reconciliation.
 CLI NSL từ bản giải nén xuất mixed 4/2/2 và clear 2/0/0; các hash mã train
 khớp bundle. [Smoke receipt](results/core-nsl-source-zip-smoke-20261221.json),
 [receipt suite](results/test-suite-source-archive-20261221.md).
