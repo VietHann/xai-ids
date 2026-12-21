@@ -1,0 +1,158 @@
+{
+  "protocol": "e7-fine15-v1",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "macro_f1_mean": 0.8245324725840983,
+  "macro_f1_sd": 0.033956588744083166,
+  "clean_info": {
+    "rows_raw": 2830743,
+    "rows_unlabelled_or_outside_15": 0,
+    "rows_nonfinite_dropped": 0,
+    "rows_exact_duplicates_dropped": 1904812,
+    "rows_remaining": 925931,
+    "class_counts": {
+      "BENIGN": 848620,
+      "DoS Hulk": 67066,
+      "DoS GoldenEye": 5599,
+      "DoS slowloris": 88,
+      "DoS Slowhttptest": 204,
+      "DDoS": 438,
+      "PortScan": 2237,
+      "FTP-Patator": 571,
+      "SSH-Patator": 136,
+      "Bot": 785,
+      "Web Attack Brute Force": 91,
+      "Web Attack XSS": 32,
+      "Web Attack Sql Injection": 17,
+      "Infiltration": 36,
+      "Heartbleed": 11
+    }
+  },
+  "per_class": [
+    {
+      "class": "BENIGN",
+      "support_test_per_seed": 254587,
+      "fnr_mean": 0.001822559675081581,
+      "fnr_sd": 0.0003632114510770916,
+      "f1_mean": 0.9990179503729568,
+      "f1_sd": 0.00018207071576630712
+    },
+    {
+      "class": "DoS Hulk",
+      "support_test_per_seed": 20120,
+      "fnr_mean": 0.0002783300198807348,
+      "fnr_sd": 0.00012960640964616353,
+      "f1_mean": 0.9996868949016676,
+      "f1_sd": 9.395833604686598e-05
+    },
+    {
+      "class": "DoS GoldenEye",
+      "support_test_per_seed": 1680,
+      "fnr_mean": 0.001904761904761898,
+      "fnr_sd": 0.0011449633370042426,
+      "f1_mean": 0.9976202855287564,
+      "f1_sd": 0.0008665201616400059
+    },
+    {
+      "class": "DoS slowloris",
+      "support_test_per_seed": 26,
+      "fnr_mean": 0.21538461538461542,
+      "fnr_sd": 0.09262765060609458,
+      "f1_mean": 0.6948790415958035,
+      "f1_sd": 0.07828919179729134
+    },
+    {
+      "class": "DoS Slowhttptest",
+      "support_test_per_seed": 61,
+      "fnr_mean": 0.1180327868852459,
+      "fnr_sd": 0.0862799827340378,
+      "f1_mean": 0.8285255063397443,
+      "f1_sd": 0.03851975128626857
+    },
+    {
+      "class": "DDoS",
+      "support_test_per_seed": 131,
+      "fnr_mean": 0.030534351145038174,
+      "fnr_sd": 0.01706922120228845,
+      "f1_mean": 0.7658490765454038,
+      "f1_sd": 0.2047874267778888
+    },
+    {
+      "class": "PortScan",
+      "support_test_per_seed": 671,
+      "fnr_mean": 0.012220566318926984,
+      "fnr_sd": 0.005810309594520971,
+      "f1_mean": 0.8127744325595012,
+      "f1_sd": 0.005398145923797846
+    },
+    {
+      "class": "FTP-Patator",
+      "support_test_per_seed": 171,
+      "fnr_mean": 0.0035087719298245944,
+      "fnr_sd": 0.003203055891843107,
+      "f1_mean": 0.9930096264439671,
+      "f1_sd": 0.0015800048293310495
+    },
+    {
+      "class": "SSH-Patator",
+      "support_test_per_seed": 41,
+      "fnr_mean": 0.024390243902439046,
+      "fnr_sd": 0.017246506858208492,
+      "f1_mean": 0.9482615877340432,
+      "f1_sd": 0.023329427555552187
+    },
+    {
+      "class": "Bot",
+      "support_test_per_seed": 236,
+      "fnr_mean": 0.03220338983050848,
+      "fnr_sd": 0.014860743997245907,
+      "f1_mean": 0.9404028772928035,
+      "f1_sd": 0.009242768557168888
+    },
+    {
+      "class": "Web Attack Brute Force",
+      "support_test_per_seed": 27,
+      "fnr_mean": 0.17037037037037037,
+      "fnr_sd": 0.03312693299999689,
+      "f1_mean": 0.8027419109358036,
+      "f1_sd": 0.08476725658138316
+    },
+    {
+      "class": "Web Attack XSS",
+      "support_test_per_seed": 10,
+      "fnr_mean": 0.48,
+      "fnr_sd": 0.1643167672515498,
+      "f1_mean": 0.44901185770750984,
+      "f1_sd": 0.15503260490381898
+    },
+    {
+      "class": "Web Attack Sql Injection",
+      "support_test_per_seed": 5,
+      "fnr_mean": 0.43999999999999995,
+      "fnr_sd": 0.3577708763999664,
+      "f1_mean": 0.3678321678321678,
+      "f1_sd": 0.20564672756042296
+    },
+    {
+      "class": "Infiltration",
+      "support_test_per_seed": 11,
+      "fnr_mean": 0.09090909090909091,
+      "fnr_sd": 0.06428243465332248,
+      "f1_mean": 0.796945301542777,
+      "f1_sd": 0.11168024869484197
+    },
+    {
+      "class": "Heartbleed",
+      "support_test_per_seed": 3,
+      "fnr_mean": 0.0,
+      "fnr_sd": 0.0,
+      "f1_mean": 0.9714285714285715,
+      "f1_sd": 0.063887656499994
+    }
+  ]
+}

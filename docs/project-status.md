@@ -1,5 +1,7 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
+**Sổ đóng 21/12/2026:** xem [closeout-20261221.md](closeout-20261221.md) cho trạng thái đã đóng và bị chặn của từng mục. E7 CICIDS 15 nhãn đã chạy xong ([e7-fine15-cicids.md](e7-fine15-cicids.md)).
+
 **Suite source đã kiểm trên snapshot `d1675f6`:** 472 passed, 1 skipped,
 19 warnings trong 70,56 giây; package suite đạt 4/4 trong 5,36 giây. Skip duy
 nhất cần prepared SIMARGL artifact local-only. Checkout code `be8f26b` đạt riêng
