@@ -265,7 +265,7 @@ Deletion là mean qua năm seed; median/mode replacement có thể sinh flow lai
 
 Trong feature deletion, score-change top-5 trừ random dương ở các cấu hình đã đo: Stage 1 TreeSHAP/LIME là +0,347/+0,219 NSL, +0,311/+0,070 CICIDS, +0,245/+0,224 SIMARGL; Stage 2 masks/LIME là +0,450/+0,329 NSL (grouped; +0,465 standard) và +0,267/+0,377 CICIDS. Thay feature bằng median/mode có thể tạo flow lai không hợp lệ; kết quả là sensitivity theo intervention, không phải nguyên nhân/operational faithfulness [33].
 
-IoT-23 Capture 3 packetization sensitivity khóa 20 flow mỗi lớp trước scoring; sau guard còn 19 Normal + 19 Attack. Thay segmentation giữ hash directional payload nhưng làm đổi feature CICFlowMeter; 24/190 model-flow comparisons đổi quyết định. TreeSHAP top-5 Jaccard trung bình theo seed 0,797 ± 0,027 SD; maximum additivity error 4,47×10⁻¹⁴. Cùng 38 flows được dùng lại qua seed, publisher label-window chưa adjudicate độc lập; đây không phải holdout hay faithfulness evidence [34].
+IoT-23 Capture 3 packetization sensitivity khóa 20 flow mỗi lớp trước scoring; sau guard còn 19 Normal + 19 Attack. Thay segmentation giữ hash directional payload nhưng làm đổi feature CICFlowMeter; 24/190 model-flow comparisons đổi quyết định. TreeSHAP top-5 Jaccard trung bình theo seed 0,797 ± 0,027 SD; maximum additivity error 4.47e-14. Cùng 38 flows được dùng lại qua seed, publisher label-window chưa adjudicate độc lập; đây không phải holdout hay faithfulness evidence [34].
 
 ### 3.6. RQ5 và giới hạn hiệu lực
 
