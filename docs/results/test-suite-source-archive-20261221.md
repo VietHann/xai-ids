@@ -17,3 +17,11 @@ Earlier source snapshot `9f04a09` (SHA-256 `f5ce5b13135fb5781015f4221a2eb4a6a0cf
 - The exact archive was extracted to a clean directory and `tests/test_research_package.py` ran with `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider tests/test_research_package.py`.
 - Result: **4 passed in 8.35 seconds**.
 - Scope: checks the receipt and report inventory/aggregate packaging regression on the exact extracted source archive. It is not a model-quality evaluation.
+
+## Full suite on the current source ZIP
+
+- Source archive: `xai-ids-source-2026-12-21-cea6e42.zip`, commit `cea6e42`, SHA-256 `9e7654f757881cc718b9bca322afb4127447a8efb60a554e32f48f11b9ed3d00`.
+- Command from its clean extraction: `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider`.
+- Result: **472 passed, 1 skipped, 19 warnings in 72.00 seconds**. The sole skip is the exact KNN receipt verifier that requires the local prepared SIMARGL artifact, which is excluded from source ZIP.
+- The same archive's package suite passed **4/4 in 7.83 seconds** (see the previous subsection).
+- Scope: full source-only software suite on the hash-bound extracted archive; it does not replace the full local checkout suite or establish model quality/holdout validity.
