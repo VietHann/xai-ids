@@ -1,11 +1,8 @@
 # Audit theo 10 yêu cầu tiếp nhận dự án
 
-**Cập nhật kiểm thử cuối:** full suite trên checkout local `9481270` đạt 473 passed,
-0 skipped, 19 warnings trong 71,88 giây; verifier SIMARGL strict-forward dùng artifact
-local-only và đã xác minh 39/39 test attack bị bỏ sót, ngoài mẫu số E1 chính. Source ZIP
-commit `9481270` chạy package suite 4/4 trong 6,05 giây; full suite trên ZIP sạch có
-một skip vì artifact local-only không được đóng gói. Xem [receipt checkout](results/test-suite-local-checkout-final-20261221.md)
-và [receipt ZIP](results/test-suite-final-source-archive-20261221.md). Xem [receipt source archive](results/test-suite-final-source-archive-20261221.md).
+**Cập nhật kiểm thử cuối:** full suite trên checkout local `be8f26b` đạt 473 passed,
+0 skipped, 19 warnings trong 76,87 giây; verifier SIMARGL strict-forward dùng artifact
+local-only và đã xác minh 39/39 test attack bị bỏ sót, ngoài mẫu số E1 chính. Source ZIP sạch có một skip vì artifact local-only không được đóng gói; package suite của ZIP bàn giao được ghi tại [receipt source archive](results/test-suite-final-source-archive-20261221.md). Xem [receipt checkout](results/test-suite-local-checkout-final-20261221.md).
 Các số suite ở phần audit dưới đây ghi lại mốc lịch sử tương ứng.
 
 **Trạng thái bàn giao cập nhật 21/12/2026:** source chính, worktree và GitHub

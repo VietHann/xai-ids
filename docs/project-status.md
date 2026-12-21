@@ -1,13 +1,8 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
-**Suite source hiện hành:** full suite trên checkout local commit `9481270` đạt
-473 passed, 0 skipped, 19 warnings trong 71,88 giây; verifier SIMARGL strict-forward
-cũng xác minh được nhờ artifact local-only. Source ZIP cuối commit `9481270` có package
-suite 4/4 trong 6,05 giây; full suite chạy trên ZIP sạch bỏ qua đúng verifier đó vì
-artifact không được đóng gói. Xem [receipt checkout](results/test-suite-local-checkout-final-20261221.md)
-và [receipt source ZIP](results/test-suite-final-source-archive-20261221.md). Xem
-[receipt archive cuối](results/test-suite-final-source-archive-20261221.md)
-và [receipt full suite](results/test-suite-source-archive-20261221.md).
+**Suite source hiện hành:** full suite trên checkout local commit `be8f26b` đạt
+473 passed, 0 skipped, 19 warnings trong 76,87 giây; verifier SIMARGL strict-forward
+cũng xác minh được nhờ artifact local-only. Source ZIP sạch bỏ qua đúng verifier strict-forward vì artifact không được đóng gói; package-focused suite của archive bàn giao được ghi trong receipt bên dưới. Xem [receipt checkout](results/test-suite-local-checkout-final-20261221.md), [receipt source ZIP](results/test-suite-final-source-archive-20261221.md) và [receipt full-suite snapshot](results/test-suite-source-archive-20261221.md).
 
 **Bàn giao PTIT, 21/12/2026:** đề cương gốc được xác nhận thuộc PTIT, lớp
 M25CQHT01-B; phần P8 đã có bản thảo PDF 28 trang gồm Mở đầu và ba chương,

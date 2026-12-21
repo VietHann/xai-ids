@@ -1,10 +1,9 @@
 # Báo cáo kết quả nghiên cứu XAI-IDS
 
 **Kiểm thử phần mềm cập nhật 21/12/2026:** full suite trên checkout local code
-commit `9481270` đạt **473 passed, 0 skipped, 19 warnings trong 71,88 giây**;
+commit `be8f26b` đạt **473 passed, 0 skipped, 19 warnings trong 76,87 giây**;
 prepared SIMARGL artifact local-only cho phép chạy verifier strict-forward. Source ZIP
-sạch bỏ qua đúng verifier cần artifact đó; package suite trên archive cuối `fa3705e`
-đạt **4/4 trong 7,12 giây** ([receipt checkout](results/test-suite-local-checkout-final-20261221.md),
+sạch bỏ qua đúng verifier cần artifact đó; package suite của source ZIP được ghi trong receipt archive ([receipt checkout](results/test-suite-local-checkout-final-20261221.md),
 [receipt archive](results/test-suite-final-source-archive-20261221.md)). Đây là regression
 phần mềm, không thay đổi số liệu thực nghiệm.
 
@@ -175,7 +174,7 @@ Follow-up trên năm capture dùng các model CICIDS Core Stage 1 đã lưu thay
 
 Dùng threshold E1 khóa, FNR mean ± SD là SMB **60,00% ± 54,77%** (10.000 flows), SSH **50,16% ± 0%** (3.989), capture SSH/FTP **0% ± 0%** (10.101), Slowloris **13,32% ± 1,30%** (29.095), UDP **0% ± 0%** (65.536). Benign FPR là **28,87% ± 14,78%** trên cùng 6.753 flow ở từng scenario; seed-level 45,06% (42–43) và 18,08% (44–46). Đây là transfer khám phá ngoài mẫu số E1/E6, không chứng nhận vận hành. Xem [báo cáo/protocol](genis-multicapture-transfer.md) và [JSON chứa per-seed model, bundle, score, join hashes](results/genis-e1-15-transfer-20261217.json).
 
-**Suite software hiện tại:** full packet suite trên local checkout code `9481270` đạt **473 passed, 0 skipped, 19 warnings trong 71,88 giây**, gồm regression đối soát bốn bảng E5 Stage 1 LIME với receipts, E5 legacy resume, CTU TreeSHAP, MedBIoT preflight/PSI, receipt binding, resume và packetization. Đây là kiểm code/report, không phải metric nghiên cứu ([receipt](results/test-suite-local-checkout-final-20261221.md)); các số thấp hơn phía trên là mốc lịch sử.
+**Suite software hiện tại:** full packet suite trên local checkout code `be8f26b` đạt **473 passed, 0 skipped, 19 warnings trong 76,87 giây**, gồm regression đối soát bốn bảng E5 Stage 1 LIME với receipts, E5 legacy resume, CTU TreeSHAP, MedBIoT preflight/PSI, receipt binding, resume và packetization. Đây là kiểm code/report, không phải metric nghiên cứu ([receipt](results/test-suite-local-checkout-final-20261221.md)); các số thấp hơn phía trên là mốc lịch sử.
 
 ## GeNIS packetization sensitivity
 
