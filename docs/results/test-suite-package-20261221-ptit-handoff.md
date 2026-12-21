@@ -18,3 +18,8 @@
 ## Latest source archive
 
 - Commit `c8b5e1d`, source ZIP SHA-256 `f0af196ebd3b14dd5f8d46a322d14f1ad4d7837682f60266f351691d1d3a8ea8`: extracted full suite **472 passed, 1 skipped, 19 warnings in 142.66s** and package suite **4 passed in 6.36s**. The skipped verifier requires prepared SIMARGL data excluded from the source-only ZIP.
+
+## Host recheck and current source archive, 21/12/2026
+
+- Runtime recheck: macOS host remains Intel CPU-only for this workload; current disk snapshot is 60 GiB available. Project jobs use the existing Docker Linux/amd64 runtime (2 CPUs, 7 GiB job limit). Full hardware evidence is in [local runtime receipt](local-runtime-recheck-20261221.md); machine serial/UUID are excluded.
+- Current source commit: `5772f4d` (`docs: refresh local host runtime audit`). The extracted source archive's research-package suite passed **4/4 in 23.54s** using `xai-ids:packet`. The same suite passed on the checkout **4/4 in 20.53s**. These targeted checks cover package construction, required report inventory, original-document hashes, ZIP integrity and deterministic packaging; they are not a full-suite rerun.
