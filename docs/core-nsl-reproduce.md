@@ -169,3 +169,18 @@ và clear **2 dòng / 0 alert / 0 explanation**; clear không gọi Stage 2
 [core-nsl-cleanroom-20261220.json](results/core-nsl-cleanroom-20261220.json).
 Đây là xác nhận tái lập của người thực hiện, chưa phải đánh giá độc lập của
 bên nghiệm thu và không chứng minh SLA hay hiệu quả trên PCAP/live traffic.
+
+## Source ZIP smoke kiểm lại sau E3, 21/12/2026
+
+Source ZIP commit `bbe4b34` được giải nén riêng và full suite chạy **469/470**;
+test SIMARGL bổ sung skip vì prepared artifact đó local-only. Package suite
+trong cùng bản giải nén đạt **4/4**. Bundle NSL seed 42 được train từ source
+snapshot `a0330bf` ngay trước thay đổi test-only; mọi hash mã train ghi trong
+bundle khớp source `bbe4b34`. Từ source `bbe4b34`, CLI lại xuất mixed
+**4 dòng / 2 alert / 2 explanation** và clear **2 dòng / 0 alert / 0 Stage 2**.
+Metrics không đổi: threshold `0,00470169`, validation FPR `0,995%`, test FPR
+`8,444%`, FNR `17,619%`, ROC-AUC `0,9609`, AP `0,9660`, macro-F1 hai tầng
+`0,62549`. Receipt hash-bound: [source ZIP smoke](results/core-nsl-source-zip-smoke-20261221.json) và
+[hệ test source-only](results/test-suite-source-archive-20261221.md).
+Đây là xác nhận CLI của source đã giải nén; các dòng demo chỉ kích hoạt hai
+nhánh và không phải phép đánh giá holdout.

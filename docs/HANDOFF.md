@@ -57,8 +57,7 @@ Full suite trên source `ddbba523c47ae6b8ad98660d18864da090f65b5c` ngày 20/12 �
 Sau khi đưa trích yếu PTIT vào inventory đóng gói, suite riêng `tests/test_research_package.py` đạt **4/4** trên image `xai-ids:packet` ([receipt](results/test-suite-package-20261221-ptit-handoff.md)); đây không thay full suite.
 Targeted package suite trên source `b13f88a` và logo cover đạt **4/4 trong 5,19 giây**
 ([receipt](results/test-suite-package-20261221-ptit-handoff.md)).
-Full suite hiện hành trên source `eab5ac6` ngày 21/12 đạt **470 passed,
-0 skipped, 19 warnings trong 54,32 giây** ([receipt](results/test-suite-20261221-current-head.md)).
+Full suite trên checkout `bbe4b34` đạt **470 passed, 0 skipped, 19 warnings trong 63,93 giây** ([receipt](results/test-suite-20261221-current-head.md)). Bản source ZIP giải nén đạt **469 passed, 1 skipped** vì prepared SIMARGL là artifact local-only; package suite đạt 4/4 ([receipt source ZIP](results/test-suite-source-archive-20261221.md)).
 
 **Core demo clean-room cập nhật (20/12/2026):** source ZIP commit `0b4f412`
 được giải nén và chạy train seed 42 từ hai file NSL-KDD đã xác minh hash,
@@ -67,6 +66,12 @@ trong thư mục bundle/work mới. Mixed đạt 4 dòng/2 alert/2 explanation; 
 macro-F1 0,62549; R2L recall 32,86%, U2R 23,88%. [Receipt hash-bound](results/core-nsl-cleanroom-20261220.json)
 và [runbook cập nhật](core-nsl-reproduce.md). Đây là benchmark offline, không
 phải holdout mới, PCAP/live ingest hay SLA.
+
+**Kiểm lại source ZIP hiện hành:** snapshot `bbe4b34` giải nén chạy 469 test và
+skip một kiểm receipt cần artifact SIMARGL local-only; package suite đạt 4/4.
+CLI NSL từ bản giải nén xuất mixed 4/2/2 và clear 2/0/0; các hash mã train
+khớp bundle. [Smoke receipt](results/core-nsl-source-zip-smoke-20261221.json),
+[receipt suite](results/test-suite-source-archive-20261221.md).
 
 **Holdout inventory re-audit:** toàn bộ 57 PCAP/PCAPNG paths trong `.local/data`
 gồm 47 nội dung hash duy nhất; mười path trùng là bản v2/v3 của cùng mười
