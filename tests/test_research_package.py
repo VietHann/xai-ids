@@ -191,12 +191,18 @@ def test_package_embeds_explicit_report_source_and_rebuilds_deterministically(tm
         assert "report/core-cicids-reproduce.md" in bundle.namelist()
         assert "report/demo-nsl-runbook.md" in bundle.namelist()
         assert "report/results/core-nsl-cli-post-audit-20261219.json" in bundle.namelist()
+        assert "report/results/core-nsl-final-source-zip-e2e-20261222.json" in bundle.namelist()
         assert "report/results/core-cicids-cli-post-audit-20261219.json" in bundle.namelist()
         assert "report/results/core-simargl-cli-post-audit-20261219.json" in bundle.namelist()
         cli_receipt = json.loads(bundle.read("report/results/core-nsl-cli-post-audit-20261219.json"))
         assert cli_receipt["status"] == "passed"
         assert cli_receipt["results"]["mixed"]["counts"]["alerts"] == 2
         assert cli_receipt["results"]["clear"]["timings_ms"]["stage2_ms"] == 0
+        final_zip_receipt = json.loads(bundle.read("report/results/core-nsl-final-source-zip-e2e-20261222.json"))
+        assert final_zip_receipt["status"] == "passed"
+        assert final_zip_receipt["results"]["mixed"]["alerts"] == 2
+        assert final_zip_receipt["results"]["mixed"]["explained"] == 2
+        assert final_zip_receipt["results"]["clear"]["stage2_ms"] == 0
         cic_cli_receipt = json.loads(bundle.read("report/results/core-cicids-cli-post-audit-20261219.json"))
         assert cic_cli_receipt["status"] == "passed"
         assert cic_cli_receipt["results"]["mixed"]["counts"]["alerts"] == 2

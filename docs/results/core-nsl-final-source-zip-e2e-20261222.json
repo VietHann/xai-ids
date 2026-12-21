@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "run_id": "core-nsl-final-source-zip-e2e-20261222",
+  "date": "2026-12-22",
+  "purpose": "Exercise the detect-and-explain CLI from the final delivered source ZIP using a previously verified clean-room NSL-KDD bundle.",
+  "source": {
+    "repository": "VietHann/xai-ids",
+    "commit": "ce0ccf7ba37b88335c0870555112c1440b86c857",
+    "archive": "xai-ids-source-2026-12-21.zip",
+    "archive_sha256": "794edcf9e92d966d4422ce30f146d045c0f3ba7904926a873cf88bb76f4e900f",
+    "files_sha256": {
+      "Framework/nsl_core.py": "791dd9aa60a1c0469f3b8f1577d32a3b501b463a916a376e0ac3f63aa70c62c4",
+      "Framework/nsl_csv_transform.py": "536cf38a60acb0d8946c7f8cba1735b6e2441467cc9973902e507377c232b4b7",
+      "scripts/nsl_demo.py": "8871b3ce928f5b024655d1187a52767c4dc9634573bc8bbf5284703211432806"
+    }
+  },
+  "runtime": {
+    "image": "xai-ids:core",
+    "image_id": "sha256:cbd582be6b3bd84be84fb0456beac536b18e8ce21b1207b823629a0365151b88",
+    "python": "3.12.16",
+    "device": "CPU",
+    "threads": 2
+  },
+  "inputs": {
+    "dataset": "NSL-KDD",
+    "test_file": "KDDTest+.txt",
+    "test_file_sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84",
+    "bundle": "previously verified clean-room seed-42 bundle, copied to fresh work directory before this run",
+    "bundle_json_sha256": "348f7110cd6e48a32d2fb22ac886d9130fb79ea10006d404eddc7efd6fe8988b",
+    "training_or_refit": false
+  },
+  "command": "XAI_IMAGE=xai-ids:core scripts/local.sh run python scripts/nsl_demo.py --bundle /work/bundle --test-file /data/nsl-kdd/KDDTest+.txt --out /work/demo --threads 2",
+  "results": {
+    "mixed": {"rows": 4, "alerts": 2, "non_alerts": 2, "explained": 2, "json_bytes": 11476, "json_sha256": "3beca263c7f3642df1e160ab8c6c03aaec1495470dbecbf2764113a6f24be235", "html_bytes": 3073, "html_sha256": "f30da4fe163c286a9f7d0ba550731eff4b9f2af7162bd6e455b3ea5be23f2b5e"},
+    "clear": {"rows": 2, "alerts": 0, "non_alerts": 2, "explained": 0, "stage2_ms": 0, "json_bytes": 1231, "json_sha256": "d70c31c4aeb3d852131e256f246a25a5ba0816cc1f44e76ffce2357eb3827c8c", "html_bytes": 360, "html_sha256": "9e83fb27adddfd0b2fb1f6f4e56f4d4bbac5cd26b487d13f9d284b82e471fefe"}
+  },
+  "limitations": [
+    "This is an end-to-end software smoke test, not a model-quality evaluation or a new E1/E3 sample.",
+    "The four mixed and two clear feature rows were selected from cached NSL-KDD test scores to exercise both CLI branches; they are not a representative evaluation sample.",
+    "The application input is an NSL-KDD flow-feature CSV, not raw PCAP or live network traffic."
+  ]
+}
