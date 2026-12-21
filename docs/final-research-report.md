@@ -1,9 +1,11 @@
 # Báo cáo kết quả nghiên cứu XAI-IDS
 
-**Kiểm thử phần mềm cập nhật 21/12/2026:** commit `a6226b0` đạt 473 passed,
-0 skipped, 19 warnings trong 98,81 giây; package suite sau cập nhật inventory
-đạt 4/4 trong 6,55 giây ([receipt](results/test-suite-20261221-a6226b0.md)). Kết quả xác nhận
-regression phần mềm, không thay đổi số liệu thực nghiệm.
+**Kiểm thử phần mềm cập nhật 21/12/2026:** full-suite receipt đầy đủ gần nhất
+trên code commit `1243c7d` đạt 472 passed, 1 skipped, 19 warnings trong 103,95
+giây; skip cần artifact SIMARGL local-only. Source archive `c84e3ec` chỉ thêm citation
+cho bìa PTIT, không đổi code/test; package suite trên archive đạt 4/4 trong 5,39 giây
+([receipt](results/test-suite-final-source-archive-20261221.md)). Đây là regression
+phần mềm, không thay đổi số liệu thực nghiệm.
 
 **Kết quả bổ sung CTU-IDSEVAL-6 (19/12/2026):** năm CICIDS E1 LightGBM
 frozen models đạt FPR 0,63% và FNR 85,27% ± 7,83 pp trên 762 Normal/12.264

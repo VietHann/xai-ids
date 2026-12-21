@@ -1,11 +1,13 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
-**Suite source mới nhất:** commit `a6226b0` đạt 473 passed, 0 skipped, 19
-warnings trong 98,81 giây; package suite sau refresh receipt đạt 4/4 trong 6,55 giây
-([receipt](results/test-suite-20261221-a6226b0.md)).
-Source ZIP `6aa95f1` đạt 472 passed, 1 skipped, 19 warnings trong 101,89 giây
-sau khi giải nén sạch; skip cần artifact SIMARGL local-only
-([receipt](results/test-suite-source-archive-20261221.md)).
+**Suite source hiện hành:** source ZIP commit `c84e3ec` đã chạy package-focused suite
+trên đúng archive, đạt 4/4 trong 5,39 giây. Full suite gần nhất trên code commit
+`1243c7d` đạt 472 passed, 1 skipped, 19 warnings trong 103,95 giây; skip cần
+artifact SIMARGL local-only không có trong source ZIP. Thay đổi sau `1243c7d` chỉ
+bổ sung nguồn tham khảo bìa PTIT, không đổi code hay test. Xem
+[receipt archive cuối](results/test-suite-final-source-archive-20261221.md)
+và [receipt full suite](results/test-suite-source-archive-20261221.md).
+Các mốc `a6226b0`, `6aa95f1` và trước đó bên dưới là lịch sử.
 
 **Bàn giao PTIT, 21/12/2026:** đề cương gốc được xác nhận thuộc PTIT, lớp
 M25CQHT01-B; phần P8 đã có bản thảo PDF 28 trang gồm Mở đầu và ba chương,
@@ -35,7 +37,7 @@ Các hạng mục còn mở là audit nguồn/holdout và nghiệm thu XAI.
 
 **Colab sau khi đổi tài khoản, 21/12/2026:** CLI xác thực thành công, còn 245,35 CU, usage 0 CU/giờ và không có assignment. Không mở GPU vì không có lượt E1–E6 đã phê duyệt nào còn thiếu; xem [receipt](results/colab-status-audit-20261221-reauth.json).
 
-**Recheck Actions, 21/12/2026:** không có workflow YAML trong checkout; GitHub CLI trả rỗng cho workflow list và run đang chạy. Sau khi receipt được thêm vào package inventory, full suite đạt **473 passed, 0 skipped, 19 warnings trong 102,67 giây** ([receipt Actions](results/github-actions-local-only-recheck-20261221.md), [receipt suite](results/test-suite-20261221-current-head.md)).
+**Recheck Actions, 21/12/2026:** không có workflow YAML trong checkout; GitHub CLI trả rỗng cho workflow list và run đang chạy. Receipt Actions ghi lại lượt full suite lịch sử 473/0/19 trong 102,67 giây; mốc source mới hơn nằm ở đầu trang và trong [receipt archive cuối](results/test-suite-final-source-archive-20261221.md).
 
 **CUPID human-flow transfer, 20/12/2026:** sau protocol đóng băng và sửa
 score-blind label gate theo notebook publisher, năm LightGBM CICIDS E1 seed
@@ -80,9 +82,9 @@ fraction theo capture, không có nhãn per-flow nên không báo FPR/FNR. Kết
 biến thiên mạnh theo model seed ở một số scenario và vẫn là exploratory
 transfer. [Protocol, audit và bảng tổng hợp](results/iomt-trafficdata-stage1-transfer-v4-20261219.md).
 
-Full packet suite trên code commit `04fb483` đạt **473 passed, 0 skipped, 19 warnings trong 78,18 giây**; bao gồm regression đối soát bốn bảng E5 Stage 1 LIME. Snapshot source commit `c8b5e1d` đã được giải nén và chạy lại: **472 passed, 1 skipped, 19 warnings**; skip cần prepared SIMARGL artifact local-only không đóng gói. Source ZIP hiện hành có thêm cập nhật docs-only và package suite trên archive đạt **4/4** ([receipt suite](results/test-suite-20261221-current-head.md), [receipt source ZIP](results/test-suite-source-archive-20261221.md), [receipt package](results/test-suite-package-20261221-ptit-handoff.md), [receipt đối soát](results/e5-stage1-lime-summary-rebuild-20261221.md)).
+Các mốc `04fb483`, `c8b5e1d` và các receipt suite liên quan là lịch sử; source hiện hành `c84e3ec` có package suite **4/4 trong 5,39 giây**. Full suite gần nhất trên code `1243c7d` đạt **472 passed, 1 skipped, 19 warnings trong 103,95 giây**. Xem [receipt cuối](results/test-suite-final-source-archive-20261221.md), [receipt source archive](results/test-suite-source-archive-20261221.md), và [đối soát E5](results/e5-stage1-lime-summary-rebuild-20261221.md).
 
-**Cập nhật Core CLI và E2, 19/12/2026:** NSL-KDD, CICIDS-2017 và SIMARGL2021 public v1 `LABEL` đều chạy mixed/clear detect-and-explain từ bundle hiện có trong Docker CPU; receipts hash-bound ở [NSL](results/core-nsl-cli-post-audit-20261219.json), [CICIDS](results/core-cicids-cli-post-audit-20261219.json) và [SIMARGL](results/core-simargl-cli-post-audit-20261219.json). Đây là smoke tests, không đổi model/ngưỡng hoặc mẫu số E1. TabNet `stage2.py` và E2 runner hỗ trợ checkpoint/resume theo epoch; checkpoint khóa dữ liệu sau resampling, recipe, mã nguồn và runtime, đồng thời khôi phục optimizer/RNG/early stopping. Mô phỏng ngắt sau hai epoch cho xác suất và metadata khớp chính xác lượt liền mạch. Full packet suite trên code commit `04fb483` đạt **473 passed, 0 skipped, 19 warnings trong 78,18 giây**; lượt recheck full checkout mới nhất đạt **473 passed, 0 skipped, 19 warnings trong 102,67 giây**; regression gồm bảng Stage 1 LIME/receipt, legacy E5 resume, CTU TreeSHAP, IoMT v4, MedBIoT preflight/PSI, E6 và package inventory ([receipt](results/test-suite-20261221-current-head.md)). Đây là kiểm phần mềm; regression SIMARGL E6 metadata vẫn giữ nguyên JSON gốc và correction receipt. Core CLI nay giữ checkpoint TabNet Stage 2 an toàn và resume giữa epoch khi identity còn khớp.
+**Cập nhật Core CLI và E2, 19/12/2026:** NSL-KDD, CICIDS-2017 và SIMARGL2021 public v1 `LABEL` đều chạy mixed/clear detect-and-explain từ bundle hiện có trong Docker CPU; receipts hash-bound ở [NSL](results/core-nsl-cli-post-audit-20261219.json), [CICIDS](results/core-cicids-cli-post-audit-20261219.json) và [SIMARGL](results/core-simargl-cli-post-audit-20261219.json). Đây là smoke tests, không đổi model/ngưỡng hoặc mẫu số E1. TabNet `stage2.py` và E2 runner hỗ trợ checkpoint/resume theo epoch; checkpoint khóa dữ liệu sau resampling, recipe, mã nguồn và runtime, đồng thời khôi phục optimizer/RNG/early stopping. Mô phỏng ngắt sau hai epoch cho xác suất và metadata khớp chính xác lượt liền mạch. Mốc suite `04fb483` (473/0/19 trong 78,18 giây) và recheck 102,67 giây là lịch sử. Full suite gần nhất trên code `1243c7d` đạt 472 passed, 1 skipped, 19 warnings trong 103,95 giây; source ZIP `c84e3ec` đạt package suite 4/4 trong 5,39 giây ([receipt cuối](results/test-suite-final-source-archive-20261221.md)). Đây là kiểm phần mềm; regression SIMARGL E6 metadata vẫn giữ nguyên JSON gốc và correction receipt. Core CLI nay giữ checkpoint TabNet Stage 2 an toàn và resume giữa epoch khi identity còn khớp.
 
 **Rerun sạch từ source ZIP, 20/12/2026:** source archive `1b63f7f` được giải nén mới rồi train NSL-KDD seed 42 từ raw inputs trong Docker CPU, sau đó tạo JSON/HTML mixed và clear. E2E counts là 2/4 alert + explanation và 0/2 alert, Stage 2 bằng 0 ở clear. Test gate FPR/FNR là 8,444%/17,619%, macro-F1 hai tầng 0,62549; per-class R2L/U2R recall lần lượt 32,86%/23,88%. [Receipt](results/core-nsl-source-zip-cleanroom-20261220.json) hash-bind source archive, raw inputs, code fingerprints và report artifacts. Đây là clean-room package/Core evidence, không phải holdout độc lập hay SLA.
 
