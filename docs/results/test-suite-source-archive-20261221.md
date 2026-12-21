@@ -10,3 +10,10 @@
 - Scope: verifies the source-only pytest surface and package builder after extraction. The archive does not include raw datasets, run outputs, or the local prepared SIMARGL artifact. These tests do not establish independent holdout validity, model quality, XAI faithfulness, SOC utility, or live SLA.
 
 Earlier source snapshot `9f04a09` (SHA-256 `f5ce5b13135fb5781015f4221a2eb4a6a0cf11a9658ed0c901ce271b9f589e1b`) passed **472 passed, 1 skipped, 19 warnings in 100.18 seconds** and package **4/4 in 5.65 seconds**. The newer tested snapshot changes documentation only.
+
+## Latest extracted source ZIP package suite
+
+- Source archive commit: `c59d2ad` (`docs: promote latest full suite result`), SHA-256 `c338881e8196b8cd3e65ee92897d47da0cde9bb289b6533b9a731b37fb92b392`.
+- The exact archive was extracted to a clean directory and `tests/test_research_package.py` ran with `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider tests/test_research_package.py`.
+- Result: **4 passed in 8.35 seconds**.
+- Scope: checks the receipt and report inventory/aggregate packaging regression on the exact extracted source archive. It is not a model-quality evaluation.
