@@ -148,6 +148,7 @@ REPORT_FILES = (
     "experiment-plan.md",
     "data-provenance-and-holdout.md",
     "results/ciciomt-kaggle-schema-preflight-20261219.md",
+    "results/ciciomt2024-form-recheck-20261221.md",
     "iomt-trafficdata-transfer-protocol.md",
     "iomt-trafficdata-transfer-protocol-v2.md",
     "iomt-trafficdata-transfer-protocol-v3.md",

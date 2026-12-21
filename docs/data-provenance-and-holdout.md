@@ -195,6 +195,11 @@ có đúng 10.535 byte và SHA-256
 đã lưu. Không có link archive hay PCAP được trả về; workspace vẫn không có
 `.local/data/ciciomt2024/`, nên chưa chạy extraction/scoring.
 
+**Kiểm tra lại trực tiếp 21/12/2026:** cùng URL vẫn trả HTTP 200 với body
+10.535 byte và SHA-256 không đổi; trang vẫn báo lỗi máy chủ trước các trường
+thông tin người tải. Không có archive URL/PCAP; chưa chạy extraction/scoring.
+Lệnh, status và hash được ghi trong [receipt](results/ciciomt2024-form-recheck-20261221.md).
+
 **Tiền kiểm thêm 19/12/2026:** Kaggle public API có metadata cho bản Wi-Fi/MQTT
 feature split riêng, gồm test Parquet 22.104.752 byte và test CSV 377.665.848
 byte. Đây là feature files của bên thứ ba, không phải PCAP test. Download API
