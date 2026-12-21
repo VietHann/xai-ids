@@ -223,7 +223,7 @@ class ReviewDoc(BaseDocTemplate):
         canvas.line(35*mm, h-22*mm, w-20*mm, h-22*mm)
         canvas.line(35*mm, 20*mm, w-20*mm, 20*mm)
         canvas.setFont("Review", 8)
-        canvas.drawString(35*mm, 14*mm, "Bản thảo theo artifacts đã kiểm đến 20/12/2026; cần review học thuật.")
+        canvas.drawString(35*mm, 14*mm, "Số liệu nghiên cứu chốt 20/12/2026; suite cập nhật 21/12/2026.")
         canvas.drawRightString(w-20*mm, 14*mm, str(doc.page))
         canvas.restoreState()
 
