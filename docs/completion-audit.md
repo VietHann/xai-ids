@@ -160,6 +160,6 @@ GeNIS multi-capture follow-up now has an additional post-score shift audit using
 
 Không tự lấp các điều kiện trên bằng cách gọi lại test đã xem là độc lập, dùng benchmark mô phỏng làm SOC load, hoặc trình bày attribution như quan hệ nhân quả.
 
-Gói aggregate lịch sử tại `.local/runs/final-delivery-20261220/` có 824 thành viên qua CRC và 823 mục SHA-256 trong manifest. Gói hiện hành tại `.local/runs/final-delivery-colab-20261220/` gồm source ZIP và archive Colab 2.465 file, report, checksum và manifest; không chứa raw PCAP; archive replay có model/checkpoint và score array dẫn xuất theo mẫu để tái lập, còn source ZIP không kèm dataset/output.
+Gói aggregate lịch sử tại `.local/runs/final-delivery-20261220/` có 824 thành viên qua CRC và 823 mục SHA-256 trong manifest. Gói hiện hành tại `.local/runs/final-delivery-colab-20261221/` gồm source ZIP và archive Colab 2.465 file, report, checksum và manifest; không chứa raw PCAP; archive replay có model/checkpoint và score array dẫn xuất theo mẫu để tái lập, còn source ZIP không kèm dataset/output.
 
 **Core sạch từ source ZIP:** commit `1b63f7f` được giải nén vào thư mục mới; train seed 42 từ raw NSL-KDD và chạy mixed/clear CLI trong Docker CPU. Kết quả mixed 2/4 alert và explanation; clear 0/2, không load Stage 2. FPR/FNR test 8,444%/17,619%; macro-F1 hai tầng 0,62549. Receipt hash-bound: [clean-room source ZIP run](results/core-nsl-source-zip-cleanroom-20261220.json). Mọi commit sau đó trong đoạn bàn giao này chỉ sửa tài liệu/receipt; không sửa executable source.

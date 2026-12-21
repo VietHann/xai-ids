@@ -55,7 +55,7 @@ figure and receipts](docs/ctu-idseval6-stage1-transfer.md).
 or deprecation warnings on the local Docker packet image
 ([receipt](docs/results/test-suite-20261220-final-completion-audit.md)). The latest
 source and Colab replay handoff is in
-`.local/runs/final-delivery-colab-20261220/`. The source ZIP excludes datasets;
+`.local/runs/final-delivery-colab-20261221/`. The source ZIP excludes datasets;
 the replay archive includes derived per-sample scores and model artifacts, but
 no raw PCAP.
 
