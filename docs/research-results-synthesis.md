@@ -2,6 +2,8 @@
 
 **Cập nhật E6 packetization 18/12/2026:** lỗi packetizer đếm Ethernet padding như TCP payload đã được sửa và chạy lại; các số liệu cũ `+3 byte`, 100/100 overlap, Jaccard 0,785 là historical. Kết quả hiện hành: không có byte/window delta, 15/100 decision flips, paired Jaccard 0,769 và overlap 80/100. [Báo cáo/receipts corrected](e6-genis-packetization-corrected.md).
 
+**Suite mới nhất, 22/12/2026:** 553 passed, 0 skipped ([receipt](results/test-suite-20261222-current-head.md)); E2–E4 lấy theo [lượt replay 22/12](results/colab-full-replay-20261222.md).
+
 **Mốc bằng chứng: 21/12/2026. Trạng thái: bản tổng hợp kết quả hiện có, chưa nghiệm thu toàn bộ đề án.** Tài liệu nguồn, protocol và số liệu từng phép vẫn là căn cứ gốc; trang này giúp đọc nhanh kết quả và điều kiện còn mở. Không gộp pilot, ma trận full, holdout theo ngày và chuyển nguồn thành một loại bằng chứng. Full suite trên local checkout commit `be8f26b` đạt **473 passed, 0 skipped, 19 warnings trong 76,87 giây**; source ZIP sạch bỏ qua verifier SIMARGL local-only; package suite của source ZIP được ghi trong receipt archive ([receipt checkout](results/test-suite-local-checkout-final-20261221.md), [receipt archive](results/test-suite-final-source-archive-20261221.md)). Đây là bằng chứng phần mềm, không phải metric nghiên cứu.
 
 **Chốt cấu hình báo cáo, 22/12/2026:** kết quả chính của Core và E2–E6 là cấu hình TabNet/k-Means SMOTE cố định (mặc định). Lượt E2/E3 dùng tham số tune trên validation ([báo cáo](e2-e3-tuned-tabnet.md)) là phép bổ sung về độ nhạy, không thay số liệu chính. Tuning đã chạy lại có gắn hash dữ liệu, mã nguồn và phiên bản thư viện; 60 trial trùng khớp lượt 21/12 ([protocol](tabnet-tuning-protocol.md)). E5 lưu được giải thích từng cảnh báo (`--save-alerts`), Core SIMARGL mới có LIME Stage 1, và báo cáo tự động từ chối khi E1/E5/E6 thiếu bộ dữ liệu.
@@ -39,15 +41,15 @@ CICIDS-2017→CIC-ToN-IoT UQ v4 đã chấm 5 seed trên 5.351.760 flow sau khi 
 
 ### E2 · phân loại dạng tấn công, oracle
 
-Đủ **40/40** lượt: hai dataset × năm seed × bốn cấu hình. Macro-F1 test mean ± SD của TabNet+k-Means SMOTE là **0,5882 ± 0,0721** trên NSL và **0,6676 ± 0,0418** trên CICIDS; LightGBM attack-only lần lượt **0,7000** và **0,9815**. NSL U2R support 67: recall mean **56,72%** với TabNet+k-Means SMOTE, **46,27%** với LightGBM. CICIDS Infiltration support 11: các mean recall đều cao nhưng precision/F1 biến động mạnh do support nhỏ. Ghi rõ fallback SMOTE thực tế theo seed/lớp.
+Đủ **40/40** lượt: hai dataset × năm seed × bốn cấu hình. Macro-F1 test mean ± SD của TabNet+k-Means SMOTE là **0,5845 ± 0,0938** trên NSL và **0,7124 ± 0,0668** trên CICIDS (số của lượt 22/12/2026, [đối chiếu](results/colab-full-replay-20261222.md)); LightGBM attack-only lần lượt **0,7000** và **0,9815**. NSL U2R support 67: recall mean **50,45%** với TabNet+k-Means SMOTE, **46,27%** với LightGBM. CICIDS Infiltration support 11: SMOTE, k-Means SMOTE và LightGBM đạt recall mean 100%, TabNet không resample chỉ 18,18%; precision/F1 biến động mạnh do support nhỏ. Ghi rõ fallback SMOTE thực tế theo seed/lớp.
 
 ### E3 · toàn hệ hai tầng
 
-Đủ **40** báo cáo cấu hình/dataset/seed. Ở NSL, macro-F1 test mean của hai tầng là **0,6188** (TabNet) và **0,6753** (LightGBM attack-only), thấp hơn LightGBM một tầng **0,7106**. Ở CICIDS, lần lượt **0,5283** và **0,6000**, so với LightGBM một tầng **0,6447**. Gate hai tầng có FPR test NSL **8,444%** và CICIDS **1,028%** theo các split tương ứng. Ngưỡng chọn trên validation; không ép lại test về 1%.
+Đủ **40** báo cáo cấu hình/dataset/seed. Ở NSL, macro-F1 test mean của hai tầng là **0,6167** (TabNet) và **0,6753** (LightGBM attack-only), thấp hơn LightGBM một tầng **0,7106**. Ở CICIDS, lần lượt **0,5406** và **0,6000**, so với LightGBM một tầng **0,6447**. Gate hai tầng có FPR test NSL **8,444%** và CICIDS **1,028%** theo các split tương ứng. Ngưỡng chọn trên validation; không ép lại test về 1%.
 
 ### E4 · tải review và lỗi lớp hiếm
 
-Cutoff được fit trên validation và chỉ gắn cờ, không xóa alert. Ở mức mục tiêu review 10%, CICIDS gắn cờ **10,27%** alert test, thu hồi **57,69%** báo giả với precision báo giả **57,05%**. NSL phải xem lại **29,52%** alert để thu hồi **38,00%** báo giả; precision báo giả **9,62%**, gần mức nền 7,20%. Chưa có mức tải chung/SLA được chấp nhận cho nguồn mới.
+Cutoff được fit trên validation và chỉ gắn cờ, không xóa alert. Ở mức mục tiêu review 10%, CICIDS gắn cờ **10,31%** alert test, thu hồi **57,55%** báo giả với precision báo giả **56,70%**. NSL phải xem lại **29,62%** alert để thu hồi **51,49%** báo giả; precision báo giả **13,00%**, so với mức nền 7,20%. Chưa có mức tải chung/SLA được chấp nhận cho nguồn mới.
 
 ### E5–E6 · XAI
 

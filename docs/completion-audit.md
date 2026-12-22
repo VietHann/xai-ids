@@ -1,5 +1,7 @@
 # Audit theo 10 yêu cầu tiếp nhận dự án
 
+**Suite mới nhất, 22/12/2026:** 553 passed, 0 skipped trên image `packet` ([receipt](results/test-suite-20261222-current-head.md)). Đoạn dưới là mốc 21/12.
+
 **Cập nhật kiểm thử cuối:** full suite trên checkout local `be8f26b` đạt 473 passed,
 0 skipped, 19 warnings trong 76,87 giây; verifier SIMARGL strict-forward dùng artifact
 local-only và đã xác minh 39/39 test attack bị bỏ sót, ngoài mẫu số E1 chính. Source ZIP sạch có một skip vì artifact local-only không được đóng gói; package suite của ZIP bàn giao được ghi tại [receipt source archive](results/test-suite-final-source-archive-20261221.md). Xem [receipt checkout](results/test-suite-local-checkout-final-20261221.md).
@@ -81,7 +83,8 @@ không nằm trong source ZIP ([source receipt](results/test-suite-source-archiv
 [package receipt](results/test-suite-package-20261221-ptit-handoff.md)).
 Spot-check lại số E1 LightGBM từ `e1-primary-test-summary`, E2 từ `e2-matched`,
 E3 macro-F1 từ 80 dòng validation/test và E6 fidelity từ bảng chuẩn hóa; các
-giá trị được trích trong luận văn khớp aggregate hiện hành. Đây là rà soát
+giá trị được trích trong luận văn khớp aggregate tại thời điểm đó (từ 22/12,
+E2–E4 lấy theo [lượt replay mới](results/colab-full-replay-20261222.md)). Đây là rà soát
 cấu trúc, citation resolution và các bảng chính, không thay phản biện học
 thuật/thể thức của người hướng dẫn. Chi tiết ở [bản thảo P8](thesis-draft.md)
 và [receipt xuất PDF](results/thesis-export-20261221.md).

@@ -166,15 +166,15 @@ def test_stage1_lime_published_tables_match_current_grouped_receipts(tmp_path):
 
 
 def test_rq1_e3_macro_f1_claims_reconcile_across_five_seeds():
-    metrics = read_csv(ROOT / "e3-matched" / "metrics.csv")
+    metrics = read_csv(ROOT / "e3-matched-20261222" / "metrics.csv")
     expected = {
-        ("nsl-kdd", "two_tabnet"): (0.6188, 0.0534),
+        ("nsl-kdd", "two_tabnet"): (0.6167, 0.0541),
         ("nsl-kdd", "two_lgbm"): (0.6753, 0.0000),
-        ("nsl-kdd", "single_tabnet"): (0.5131, 0.0266),
+        ("nsl-kdd", "single_tabnet"): (0.5086, 0.0233),
         ("nsl-kdd", "single_lgbm"): (0.7106, 0.0000),
-        ("cicids-2017", "two_tabnet"): (0.5283, 0.0309),
+        ("cicids-2017", "two_tabnet"): (0.5406, 0.0356),
         ("cicids-2017", "two_lgbm"): (0.6000, 0.0030),
-        ("cicids-2017", "single_tabnet"): (0.3258, 0.0175),
+        ("cicids-2017", "single_tabnet"): (0.3240, 0.0380),
         ("cicids-2017", "single_lgbm"): (0.6447, 0.0093),
     }
     for (dataset, system), (expected_mean, expected_sd) in expected.items():
@@ -189,15 +189,15 @@ def test_rq1_e3_macro_f1_claims_reconcile_across_five_seeds():
 
 
 def test_rq2_e2_macro_f1_and_rare_u2r_claims_reconcile_across_five_seeds():
-    runs = read_csv(ROOT / "e2-matched" / "e2-matched-runs.csv")
+    runs = read_csv(ROOT / "e2-matched-20261222" / "e2-matched-runs.csv")
     expected = {
-        ("nsl-kdd", "tabnet", "none"): (0.5939, 0.0395),
-        ("nsl-kdd", "tabnet", "smote"): (0.5760, 0.0454),
-        ("nsl-kdd", "tabnet", "kmeans_smote"): (0.5882, 0.0721),
+        ("nsl-kdd", "tabnet", "none"): (0.6115, 0.0240),
+        ("nsl-kdd", "tabnet", "smote"): (0.5732, 0.0515),
+        ("nsl-kdd", "tabnet", "kmeans_smote"): (0.5845, 0.0938),
         ("nsl-kdd", "lgbm", "none"): (0.7000, 0.0000),
-        ("cicids-2017", "tabnet", "none"): (0.6697, 0.1502),
-        ("cicids-2017", "tabnet", "smote"): (0.7410, 0.0780),
-        ("cicids-2017", "tabnet", "kmeans_smote"): (0.6676, 0.0418),
+        ("cicids-2017", "tabnet", "none"): (0.7345, 0.1030),
+        ("cicids-2017", "tabnet", "smote"): (0.7532, 0.1225),
+        ("cicids-2017", "tabnet", "kmeans_smote"): (0.7124, 0.0668),
         ("cicids-2017", "lgbm", "none"): (0.9815, 0.0000),
     }
     for (dataset, model, resampling), (expected_mean, expected_sd) in expected.items():
@@ -210,8 +210,8 @@ def test_rq2_e2_macro_f1_and_rare_u2r_claims_reconcile_across_five_seeds():
         assert actual_mean == pytest.approx(expected_mean, abs=0.00005)
         assert actual_sd == pytest.approx(expected_sd, abs=0.00005)
 
-    classes = read_csv(ROOT / "e2-matched" / "e2-matched-classes.csv")
-    for resampling, expected_recall in (("none", 0.3433), ("kmeans_smote", 0.5672)):
+    classes = read_csv(ROOT / "e2-matched-20261222" / "e2-matched-classes.csv")
+    for resampling, expected_recall in (("none", 0.1373), ("kmeans_smote", 0.5045)):
         rows = [
             row for row in classes
             if row["dataset"] == "nsl-kdd" and row["model"] == "tabnet"

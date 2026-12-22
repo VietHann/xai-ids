@@ -222,16 +222,16 @@ CICIDS2017→CICIDS2018 two-stage transfer trên 63.195.145 rows/10 archive memb
 
 ### 3.3. E2, E3 và review policy
 
-E2 macro-F1 của TabNet+k-Means SMOTE là 0,5882 ± 0,0721 NSL và 0,6676 ± 0,0418 CICIDS; TabNet+SMOTE trên CICIDS đạt 0,7410 ± 0,0780. NSL U2R recall tăng lên 56,72% với k-Means SMOTE so với 34,33% không resample, nhưng support test là 67. LightGBM attack-only đạt 0,7000 NSL và 0,9815 CICIDS macro-F1 [18, 19]. Không có recipe thắng ổn định trên mọi data/class.
+E2 macro-F1 của TabNet+k-Means SMOTE là 0,5845 ± 0,0938 NSL và 0,7124 ± 0,0668 CICIDS, đều thấp hơn TabNet không resample (0,6115 ± 0,0240 và 0,7345 ± 0,1030); TabNet+SMOTE trên CICIDS đạt 0,7532 ± 0,1225. NSL U2R recall là 50,45% với k-Means SMOTE, 47,76% với SMOTE thường và 13,73% khi không resample, nhưng support test chỉ là 67. LightGBM attack-only đạt 0,7000 NSL và 0,9815 CICIDS macro-F1 [18, 19]. Không có recipe thắng ổn định trên mọi data/class. Các số TabNet của E2–E4 lấy từ lượt chạy ngày 22/12/2026; lượt 09/12/2026 cho số TabNet khác và không tái lập được trong môi trường hiện tại [49].
 
-E3 macro-F1 end-to-end: hai tầng + TabNet 0,6188 NSL/0,5283 CICIDS; hai tầng + LightGBM attack-only 0,6753/0,6000; LightGBM một tầng 0,7106/0,6447. Kiến trúc hai tầng tách nhiệm vụ nhưng chưa cho thấy cải thiện tổng thể ở các split đã đo. Review flag có thể được bật/tắt mà không đổi score, label hay alert ID; lợi ích SOC chưa được rating độc lập [20, 21].
+E3 macro-F1 end-to-end: hai tầng + TabNet 0,6167 NSL/0,5406 CICIDS; hai tầng + LightGBM attack-only 0,6753/0,6000; LightGBM một tầng 0,7106/0,6447. Kiến trúc hai tầng tách nhiệm vụ nhưng chưa cho thấy cải thiện tổng thể ở các split đã đo. Review flag có thể được bật/tắt mà không đổi score, label hay alert ID; lợi ích SOC chưa được rating độc lập [20, 21].
 
 **Bảng 3.2. Macro-F1 end-to-end E3 trên cùng split/seed**
 
 | Bộ dữ liệu | Hai tầng + TabNet | Hai tầng + LightGBM attack-only | LightGBM một tầng |
 |---|---:|---:|---:|
-| NSL-KDD | 0,6188 | 0,6753 | 0,7106 |
-| CICIDS-2017 | 0,5283 | 0,6000 | 0,6447 |
+| NSL-KDD | 0,6167 | 0,6753 | 0,7106 |
+| CICIDS-2017 | 0,5406 | 0,6000 | 0,6447 |
 
 **Thí nghiệm bổ sung với siêu tham số chọn trên validation.** E2 và E3 được chạy lại trên cùng split, năm seed và cùng ngân sách cập nhật, dùng cấu hình chọn theo mục 2.2 [47].
 
@@ -239,16 +239,16 @@ E3 macro-F1 end-to-end: hai tầng + TabNet 0,6188 NSL/0,5283 CICIDS; hai tầng
 
 | Bộ dữ liệu | Phép đo | Cấu hình chính | Siêu tham số đã chọn |
 |---|---|---:|---:|
-| NSL-KDD | E2, không resample | 0,5939 ± 0,0395 | 0,5822 ± 0,0573 |
-| NSL-KDD | E2, SMOTE | 0,5760 ± 0,0454 | 0,5632 ± 0,0343 |
-| NSL-KDD | E2, k-Means SMOTE | 0,5882 ± 0,0721 | 0,6046 ± 0,0522 |
-| NSL-KDD | E3, hai tầng + TabNet | 0,6188 ± 0,0534 | 0,6392 ± 0,0328 |
-| CICIDS-2017 | E2, không resample | 0,6697 ± 0,1502 | 0,6524 ± 0,0904 |
-| CICIDS-2017 | E2, SMOTE | 0,7410 ± 0,0780 | 0,7726 ± 0,0734 |
-| CICIDS-2017 | E2, k-Means SMOTE | 0,6676 ± 0,0418 | 0,7158 ± 0,1021 |
-| CICIDS-2017 | E3, hai tầng + TabNet | 0,5283 ± 0,0309 | 0,5563 ± 0,0710 |
+| NSL-KDD | E2, không resample | 0,6115 ± 0,0240 | 0,5822 ± 0,0573 |
+| NSL-KDD | E2, SMOTE | 0,5732 ± 0,0515 | 0,5632 ± 0,0343 |
+| NSL-KDD | E2, k-Means SMOTE | 0,5845 ± 0,0938 | 0,6046 ± 0,0522 |
+| NSL-KDD | E3, hai tầng + TabNet | 0,6167 ± 0,0541 | 0,6392 ± 0,0328 |
+| CICIDS-2017 | E2, không resample | 0,7345 ± 0,1030 | 0,6524 ± 0,0904 |
+| CICIDS-2017 | E2, SMOTE | 0,7532 ± 0,1225 | 0,7726 ± 0,0734 |
+| CICIDS-2017 | E2, k-Means SMOTE | 0,7124 ± 0,0668 | 0,7158 ± 0,1021 |
+| CICIDS-2017 | E3, hai tầng + TabNet | 0,5406 ± 0,0356 | 0,5563 ± 0,0710 |
 
-Các mức tăng đều nhỏ hơn độ lệch chuẩn giữa seed của ít nhất một trong hai cấu hình, và một số cấu hình giảm. Vì vậy thí nghiệm này không đủ cơ sở để kết luận việc chọn siêu tham số cải thiện kiến trúc. Thứ hạng chính cũng không đổi: LightGBM một tầng (0,7106 NSL-KDD; 0,6447 CICIDS-2017) vẫn cao hơn hai tầng dùng TabNet. Đề án giữ cấu hình chính cho Core và E2–E6 để mọi thí nghiệm XAI mô tả cùng một mô hình; bảng 3.2a đóng vai trò kiểm tra độ nhạy. Việc tìm kiếm chỉ dùng một seed, chọn TabNet trước rồi mới chọn bộ lấy mẫu, và không đổi `gamma` hay `virtual_batch_size`.
+Các mức tăng đều nhỏ hơn độ lệch chuẩn giữa seed của ít nhất một trong hai cấu hình; ba phép đo giảm, rõ nhất là CICIDS không resample (0,7345 xuống 0,6524). Vì vậy thí nghiệm này không đủ cơ sở để kết luận việc chọn siêu tham số cải thiện kiến trúc. Thứ hạng chính cũng không đổi: LightGBM một tầng (0,7106 NSL-KDD; 0,6447 CICIDS-2017) vẫn cao hơn hai tầng dùng TabNet. Đề án giữ cấu hình chính cho Core và E2–E6 để mọi thí nghiệm XAI mô tả cùng một mô hình; bảng 3.2a đóng vai trò kiểm tra độ nhạy. Việc tìm kiếm chỉ dùng một seed, chọn TabNet trước rồi mới chọn bộ lấy mẫu, và không đổi `gamma` hay `virtual_batch_size`.
 
 Các giá trị là mean qua năm seed; macro-F1 không làm mất đi lỗi gate: Stage 2 không thể khôi phục attack đã bị Stage 1 bỏ sót. Per-class/support và E2 oracle nằm trong [bảng E2](e2-matched-results.md) và [bảng E3](e3-matched-results.md).
 
@@ -305,6 +305,8 @@ Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng 
 **Dòng trùng trong CSV gốc CICIDS-2017.** Các kết quả CICIDS-2017 theo dòng được chấm sau khi bỏ dòng trùng, trong khi CSV gốc lặp lại rất nhiều: 7.938 dòng FTP-Patator chỉ có 571 vector 15 đặc trưng khác nhau. Trên một mẫu tối đa 200 dòng mỗi nhãn với mô hình seed 42, Stage 2 gán đúng loại FTP-Patator cho 99/200 dòng lấy từ CSV gốc, so với 199/200 vector khác nhau; với DDoS là 129/200 so với 185/200. Do đó, độ chính xác theo loại tấn công trên tập đã khử trùng không suy ra được cho lưu lượng gốc. Mẫu này gồm cả dòng thuộc tập train nên chỉ là chẩn đoán, không phải kết quả holdout [48].
 
 ### 3.7. Kiểm thử phần mềm
+
+Mốc ngày 22/12/2026: full packet suite đạt **553 passed, 0 skipped** ([receipt](results/test-suite-20261222-current-head.md)). Cùng ngày, E1–E6 được chạy lại trên Colab và đối chiếu với số đã công bố [49]. Các số bên dưới là những mốc trước đó.
 
 Full packet suite chạy bằng `XAI_IMAGE=xai-ids:packet scripts/local.sh run python -m pytest -q -p no:cacheprovider` trên Docker CPU, 2 threads. Trên đúng source ZIP commit `b2ef2bd`, kết quả là **472 passed, 1 skipped, 19 warnings trong 55,46 giây**; package-focused suite đạt **4/4 trong 4,58 giây**. Skip duy nhất cần prepared SIMARGL strict-forward artifact local-only, không được đóng gói. Local checkout code `be8f26b` có artifact đó và đạt **473 passed, 0 skipped, 19 warnings trong 76,87 giây**. Audit trực tiếp các đường preprocessing, threshold, Stage 2 resampling và XAI background có focused regression **50 passed, 4 warnings trong 10,42 giây**. Đây là bằng chứng phần mềm, không phải model quality, dataset independence, XAI faithfulness, SOC utility hay SLA. Xem [receipt full source suite](results/test-suite-final-source-archive-20261221.md), [receipt checkout](results/test-suite-local-checkout-final-20261221.md) và [receipt leakage audit](results/data-leakage-code-audit-20261221.md).
 
@@ -368,3 +370,4 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 46. XAI-IDS, [hyperparameter search protocol](tabnet-tuning-protocol.md).
 47. XAI-IDS, [E2/E3 with validation-selected settings](e2-e3-tuned-tabnet.md).
 48. XAI-IDS, [CICIDS-2017 duplicate-row diagnostic](results/cicids-raw-duplicates-stage2-20261222.json).
+49. XAI-IDS, [full E1–E6 replay of 22 December 2026](results/colab-full-replay-20261222.md).

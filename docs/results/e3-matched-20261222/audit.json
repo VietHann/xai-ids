@@ -1,0 +1,2791 @@
+{
+  "manifest": {
+    "code_sha256": {
+      "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+      "e3_prepare.py": "b78cdec89cef99c303ec6031a375af532c65b468f2d69de078db51278783809c",
+      "stage2.py": "7691d28b3ff0740a07434466a85185bfbbd9ceda8bf1b73b4893711835ff652e",
+      "tabnet_model.py": "8d22e1c6c4222c98dde7899f31937a2d861dfa1c7648b7474e15e7aed15e14bf",
+      "threshold_audit.py": "48ba58cb6a6be2f956d47042565adcefafff9b3f6eb98bfbae92136f73402c3c",
+      "two_stage.py": "74977cc268cf85e3e7c14d74bdf3f463275c100741077fa8b6b831119370db0c"
+    },
+    "cpu_threads_per_worker": 2,
+    "datasets": {
+      "cicids-2017": {
+        "data_sha256": {
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "single_tabnet_max_epochs": 3,
+        "single_tabnet_patience": 2
+      },
+      "nsl-kdd": {
+        "data_sha256": {
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "X_train.pkl": "0aaa6273a1a55ed7b2cc554a90e572f2e2e60c5dc57bc978b845ce183758d144",
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "Y_train.pkl": "34ae81f22cb9121c175dda2659b1200fab532089432c520d364c81dedd785d52",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "single_tabnet_max_epochs": 13,
+        "single_tabnet_patience": 6
+      }
+    },
+    "mode": "raw-row-split (CICIDS), official test (NSL)",
+    "policy": "single TabNet no resampling, update-cap-matched approximation; LightGBM native",
+    "schema_version": 2,
+    "tabnet_checkpoint_policy": "identity-bound atomic epoch checkpoints; preserve across interrupted jobs"
+  },
+  "runs": [
+    {
+      "dataset": "nsl-kdd",
+      "seed": 42,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "d6e9b35f188d6881dd8bd49bc293b04793e6195e960be1c9ffc70a2183063da9",
+        "proba_test_all.npy": "73d33c13f650b98d4781e09c6116d2b7dd1c6709160cccf0dae0ce8059a47941",
+        "proba_val_all.npy": "223bc6c98d4c87d0b543c9103b9714ea8f5f8ffa1120fa28fe9d68b85069d8c9"
+      },
+      "test_confusion": [
+        [
+          9395,
+          66,
+          248,
+          2,
+          0
+        ],
+        [
+          1456,
+          5941,
+          63,
+          0,
+          0
+        ],
+        [
+          725,
+          137,
+          1495,
+          64,
+          0
+        ],
+        [
+          2533,
+          1,
+          58,
+          293,
+          0
+        ],
+        [
+          48,
+          0,
+          0,
+          19,
+          0
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 42,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "21fee0987fd584c6283925fa85e0382fae4479f6c10452a23b1a36e71f24b936",
+        "proba_test_all.npy": "2d0162a4a87c36d5a90bf369d2e06a19e6476da4215efec20375d21188f4fd71",
+        "proba_val_all.npy": "832ca9bc5be8c88a87af3268a7b879493748ea19c57f02d780fb81b6df078015"
+      },
+      "test_confusion": [
+        [
+          9310,
+          77,
+          297,
+          19,
+          8
+        ],
+        [
+          484,
+          6371,
+          604,
+          1,
+          0
+        ],
+        [
+          59,
+          174,
+          2188,
+          0,
+          0
+        ],
+        [
+          1709,
+          1,
+          196,
+          961,
+          18
+        ],
+        [
+          16,
+          0,
+          4,
+          15,
+          32
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 42,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.joblib": "6ecace27fa5c9a11e786b75ffdca9dd655eaf45409876c31b7a66077dcfc0d56",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          491,
+          307,
+          15,
+          7
+        ],
+        [
+          452,
+          6190,
+          708,
+          110,
+          0
+        ],
+        [
+          25,
+          164,
+          2232,
+          0,
+          0
+        ],
+        [
+          1765,
+          3,
+          302,
+          806,
+          9
+        ],
+        [
+          19,
+          0,
+          3,
+          18,
+          27
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 42,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.zip": "39b3ea9bb52cb0b0556bc9f417aae772408c15f68303d37687b484d6393a70c2",
+        "model.json": "23e6c4efdb24fa07a199cfc70cd909f880d61ec1d04d95c5b317b81f575322e1",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          77,
+          722,
+          15,
+          6
+        ],
+        [
+          452,
+          6323,
+          193,
+          459,
+          33
+        ],
+        [
+          25,
+          428,
+          1967,
+          1,
+          0
+        ],
+        [
+          1765,
+          47,
+          107,
+          948,
+          18
+        ],
+        [
+          19,
+          10,
+          2,
+          20,
+          16
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 43,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "0aa50adbce56c6c5bb0ba105cf38b9997e05a67f252311744363f8374f5c8f4c",
+        "proba_test_all.npy": "23f07b061014ba6dfb8c6adb1cf092516d62a400c9042dee52a45c96ce169639",
+        "proba_val_all.npy": "47df00d85e65b845f9503f4e1c27d318bc97fe631da7121030319a95684eb68e"
+      },
+      "test_confusion": [
+        [
+          8982,
+          55,
+          668,
+          6,
+          0
+        ],
+        [
+          1673,
+          5729,
+          58,
+          0,
+          0
+        ],
+        [
+          716,
+          306,
+          1399,
+          0,
+          0
+        ],
+        [
+          2373,
+          12,
+          187,
+          311,
+          2
+        ],
+        [
+          54,
+          3,
+          0,
+          10,
+          0
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 43,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "26d3b9339e9ad2559ecb08745b343923e0886deea7be1bf1381d2f56a1e12e6a",
+        "proba_test_all.npy": "2d0162a4a87c36d5a90bf369d2e06a19e6476da4215efec20375d21188f4fd71",
+        "proba_val_all.npy": "832ca9bc5be8c88a87af3268a7b879493748ea19c57f02d780fb81b6df078015"
+      },
+      "test_confusion": [
+        [
+          9310,
+          77,
+          297,
+          19,
+          8
+        ],
+        [
+          484,
+          6371,
+          604,
+          1,
+          0
+        ],
+        [
+          59,
+          174,
+          2188,
+          0,
+          0
+        ],
+        [
+          1709,
+          1,
+          196,
+          961,
+          18
+        ],
+        [
+          16,
+          0,
+          4,
+          15,
+          32
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 43,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.joblib": "622ddb977a092e48237262ab8a2ef15402dad2711f6cc2f86a7a425c89b38039",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          491,
+          307,
+          15,
+          7
+        ],
+        [
+          452,
+          6190,
+          708,
+          110,
+          0
+        ],
+        [
+          25,
+          164,
+          2232,
+          0,
+          0
+        ],
+        [
+          1765,
+          3,
+          302,
+          806,
+          9
+        ],
+        [
+          19,
+          0,
+          3,
+          18,
+          27
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 43,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.zip": "b25d1870353ae186e22fd99ea1a16f1e395b947628436ed0ff3f1ea4f3f58613",
+        "model.json": "d747d2fbeb46d0dfa79ef7a8737141cb7ca6c9a94352017acd644e3a358f5807",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          70,
+          696,
+          48,
+          6
+        ],
+        [
+          452,
+          6310,
+          239,
+          456,
+          3
+        ],
+        [
+          25,
+          282,
+          1719,
+          395,
+          0
+        ],
+        [
+          1765,
+          85,
+          161,
+          868,
+          6
+        ],
+        [
+          19,
+          0,
+          13,
+          10,
+          25
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 44,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "8451174b774d625b6858f6f4439aaf5ecbf1b9545881730e9dd117c4d9653a5a",
+        "proba_test_all.npy": "37693a19a2cf9fb6abbcef1a1f0dbe2976cefb77b858b71b64ce5ea615392a25",
+        "proba_val_all.npy": "773244c6f3b9609ff43d52fca5b5d4da9c876dbc47cf6031fb87b485a2e6930e"
+      },
+      "test_confusion": [
+        [
+          9310,
+          62,
+          327,
+          12,
+          0
+        ],
+        [
+          1221,
+          6165,
+          74,
+          0,
+          0
+        ],
+        [
+          490,
+          350,
+          1581,
+          0,
+          0
+        ],
+        [
+          2302,
+          4,
+          24,
+          555,
+          0
+        ],
+        [
+          48,
+          2,
+          3,
+          14,
+          0
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 44,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "9112a36097cd57a1473500d4063c2091ba06f75ac24a1c8b1e332fc601212bf8",
+        "proba_test_all.npy": "2d0162a4a87c36d5a90bf369d2e06a19e6476da4215efec20375d21188f4fd71",
+        "proba_val_all.npy": "832ca9bc5be8c88a87af3268a7b879493748ea19c57f02d780fb81b6df078015"
+      },
+      "test_confusion": [
+        [
+          9310,
+          77,
+          297,
+          19,
+          8
+        ],
+        [
+          484,
+          6371,
+          604,
+          1,
+          0
+        ],
+        [
+          59,
+          174,
+          2188,
+          0,
+          0
+        ],
+        [
+          1709,
+          1,
+          196,
+          961,
+          18
+        ],
+        [
+          16,
+          0,
+          4,
+          15,
+          32
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 44,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.joblib": "2955db6d2b584fdd8d3e6022511d74fb307cc33b74fad137e8d991375a409d44",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          491,
+          307,
+          15,
+          7
+        ],
+        [
+          452,
+          6190,
+          708,
+          110,
+          0
+        ],
+        [
+          25,
+          164,
+          2232,
+          0,
+          0
+        ],
+        [
+          1765,
+          3,
+          302,
+          806,
+          9
+        ],
+        [
+          19,
+          0,
+          3,
+          18,
+          27
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 44,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.zip": "94ee0f69871de4f55de91962b0efad0f35a1d6182545288d965e37d69dd4f035",
+        "model.json": "b394242d764d7c8e106896402ff47f2c65ec5d661daba1d133df2b60791480f4",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          376,
+          421,
+          15,
+          8
+        ],
+        [
+          452,
+          6342,
+          270,
+          396,
+          0
+        ],
+        [
+          25,
+          205,
+          2177,
+          14,
+          0
+        ],
+        [
+          1765,
+          3,
+          212,
+          900,
+          5
+        ],
+        [
+          19,
+          0,
+          12,
+          12,
+          24
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 45,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "3ec21fd49dbb3d9e50f6b574f1cb08398940991b29cf1ff5a6bbe55247744eb7",
+        "proba_test_all.npy": "92abe16580c338fdcc4d6abc0582e2716fe94e00905bb82d037e63b2169bb698",
+        "proba_val_all.npy": "728f58b9e61f43838bc975ad6d47a72f5d6c81639ec40f553f2a8d5c2b168dc1"
+      },
+      "test_confusion": [
+        [
+          9410,
+          94,
+          203,
+          2,
+          2
+        ],
+        [
+          1235,
+          6112,
+          113,
+          0,
+          0
+        ],
+        [
+          509,
+          201,
+          1566,
+          145,
+          0
+        ],
+        [
+          2667,
+          0,
+          27,
+          191,
+          0
+        ],
+        [
+          61,
+          0,
+          1,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 45,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "2bea9117056fe95371a4280cf39ba006b6401eadf1f6c72e970e75762da8a05b",
+        "proba_test_all.npy": "2d0162a4a87c36d5a90bf369d2e06a19e6476da4215efec20375d21188f4fd71",
+        "proba_val_all.npy": "832ca9bc5be8c88a87af3268a7b879493748ea19c57f02d780fb81b6df078015"
+      },
+      "test_confusion": [
+        [
+          9310,
+          77,
+          297,
+          19,
+          8
+        ],
+        [
+          484,
+          6371,
+          604,
+          1,
+          0
+        ],
+        [
+          59,
+          174,
+          2188,
+          0,
+          0
+        ],
+        [
+          1709,
+          1,
+          196,
+          961,
+          18
+        ],
+        [
+          16,
+          0,
+          4,
+          15,
+          32
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 45,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.joblib": "89760df0ec522b3504f869eb3e35f27f57fab9610145e65b6404d4163f302fc6",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          491,
+          307,
+          15,
+          7
+        ],
+        [
+          452,
+          6190,
+          708,
+          110,
+          0
+        ],
+        [
+          25,
+          164,
+          2232,
+          0,
+          0
+        ],
+        [
+          1765,
+          3,
+          302,
+          806,
+          9
+        ],
+        [
+          19,
+          0,
+          3,
+          18,
+          27
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 45,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.zip": "8729bd430b9c373f0b6ac23d324588896b6579aa983aa25c3413d2f007619791",
+        "model.json": "2dc158064394e0d4c529c09844fd76a4814405230a676b4fb3f02063be5a3c1c",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          69,
+          449,
+          282,
+          20
+        ],
+        [
+          452,
+          6261,
+          347,
+          120,
+          280
+        ],
+        [
+          25,
+          421,
+          1929,
+          0,
+          46
+        ],
+        [
+          1765,
+          1,
+          197,
+          351,
+          571
+        ],
+        [
+          19,
+          0,
+          10,
+          4,
+          34
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 46,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "48b0f2d7a7957f0804caa0deefd55851f7da92a1e4f6648ae49d7513ffcddce3",
+        "proba_test_all.npy": "2e5baf2c6851f502077ee4b5c1b6076fa1ebf87cb0f843a10c23f72fc9c8531b",
+        "proba_val_all.npy": "1f699c95beadc05a702cd36f81cde148f6918529265a3cf8ced8a2e07ad79b53"
+      },
+      "test_confusion": [
+        [
+          9297,
+          67,
+          337,
+          10,
+          0
+        ],
+        [
+          1187,
+          6241,
+          32,
+          0,
+          0
+        ],
+        [
+          611,
+          152,
+          1451,
+          207,
+          0
+        ],
+        [
+          2587,
+          1,
+          47,
+          250,
+          0
+        ],
+        [
+          30,
+          0,
+          4,
+          33,
+          0
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 46,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "daac9cc24acb92036b6486d01758d43be3c1a363c966258930c69767e840bcf5",
+        "metrics.json": "36a709573141b2b9cb0eda242038e06d1b919e5f932848c88962192338a95d5a",
+        "proba_test_all.npy": "2d0162a4a87c36d5a90bf369d2e06a19e6476da4215efec20375d21188f4fd71",
+        "proba_val_all.npy": "832ca9bc5be8c88a87af3268a7b879493748ea19c57f02d780fb81b6df078015"
+      },
+      "test_confusion": [
+        [
+          9310,
+          77,
+          297,
+          19,
+          8
+        ],
+        [
+          484,
+          6371,
+          604,
+          1,
+          0
+        ],
+        [
+          59,
+          174,
+          2188,
+          0,
+          0
+        ],
+        [
+          1709,
+          1,
+          196,
+          961,
+          18
+        ],
+        [
+          16,
+          0,
+          4,
+          15,
+          32
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 46,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.joblib": "117e32ee93521b4880585b40d18c072180e71d5b729c89da0c31e8904cda1664",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          491,
+          307,
+          15,
+          7
+        ],
+        [
+          452,
+          6190,
+          708,
+          110,
+          0
+        ],
+        [
+          25,
+          164,
+          2232,
+          0,
+          0
+        ],
+        [
+          1765,
+          3,
+          302,
+          806,
+          9
+        ],
+        [
+          19,
+          0,
+          3,
+          18,
+          27
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl-kdd",
+      "seed": 46,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+          "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421",
+          "X_test.pkl": "af3071c0a3667c2894cab198099fb1a72f4939876c39abc4e6586635ad9dec21",
+          "Y_test.pkl": "5783442da00d63f9e615b6b8c2255eb22eec5d6ac8ae39d59dbfec29d9d1f7cd",
+          "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "2053e690685fc00ed50d4c320ecf4e2f2bf97d9f3380657edb813b036768d281",
+          "p_attack_test.npy": "d3cfb2919b0373b5c306ca6932320fabac79559497d32a30c5dc296aefc3c5f5"
+        }
+      },
+      "stage2": {
+        "model.zip": "3dd672d55b3fdfddaa1dec4ae655ea9b0f2d2b4f769ca472f820e4d65298d992",
+        "model.json": "cbb2e028c6eaa28fcd921cd92ae5498718e3735f6265d9168e13c873c7197741",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "test_confusion": [
+        [
+          8891,
+          354,
+          443,
+          16,
+          7
+        ],
+        [
+          452,
+          6512,
+          248,
+          205,
+          43
+        ],
+        [
+          25,
+          176,
+          2010,
+          191,
+          19
+        ],
+        [
+          1765,
+          94,
+          523,
+          406,
+          97
+        ],
+        [
+          19,
+          0,
+          7,
+          7,
+          34
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 42,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "44efe8b66f679514cc1a0c2050ca826ff2e402375a34277c391404b56d678b20",
+        "proba_test_all.npy": "727b694164e5431fa141a3e1dd8334861b2b411cadf05a63151e33232a7890cc",
+        "proba_val_all.npy": "4dbf53d76a81cd3d6392fb3ddcfadd7f8ad443d518ab983bad764c37ba6719cf"
+      },
+      "test_confusion": [
+        [
+          252142,
+          1172,
+          1059,
+          186,
+          28,
+          0,
+          0
+        ],
+        [
+          350,
+          21669,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          336,
+          2,
+          333,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          38,
+          0,
+          174,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          40,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          235,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 42,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "a6924b0a37c6b9755555327dd25a94ab2b86d95c2cc2cd71ba1cc630b9210f2f",
+        "proba_test_all.npy": "946a0ea72517542efd6a77ab23979abbca5085e18e5170eb5ab19d169518d53a",
+        "proba_val_all.npy": "6818f9d2f4575dbe225853017eda19e18f39ca378ed08100966df5b8c5fcaedb"
+      },
+      "test_confusion": [
+        [
+          252033,
+          945,
+          455,
+          42,
+          387,
+          672,
+          53
+        ],
+        [
+          1,
+          22012,
+          1,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          667,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          38,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 42,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "8200869d6555d63f943aa23cc283d119e22851ec53809833966c50204282325f",
+          "p_attack_test.npy": "acec8c7f90ce0dfa522fbac0af1f801ef26f63e476ca0347aed526eefa6e4898"
+        }
+      },
+      "stage2": {
+        "model.joblib": "c9e22d490871a9d1d1523676ab8bdbe71d649c23858abdaf28f88f014133b946",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          251947,
+          655,
+          597,
+          67,
+          470,
+          664,
+          187
+        ],
+        [
+          1,
+          22009,
+          3,
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          669,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          38,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 42,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "8200869d6555d63f943aa23cc283d119e22851ec53809833966c50204282325f",
+          "p_attack_test.npy": "acec8c7f90ce0dfa522fbac0af1f801ef26f63e476ca0347aed526eefa6e4898"
+        }
+      },
+      "stage2": {
+        "model.zip": "6ec51015bd56f25c462bc567a59f111411444cf8b0db8e63ed3bde24cb79aed0",
+        "model.json": "78a03ab8c3a421c4208346102f7f2f9c37765844daa2bc46660eb53f54ea4f4d",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          251947,
+          83,
+          846,
+          109,
+          896,
+          455,
+          251
+        ],
+        [
+          1,
+          21510,
+          0,
+          0,
+          464,
+          0,
+          44
+        ],
+        [
+          0,
+          14,
+          601,
+          4,
+          19,
+          10,
+          23
+        ],
+        [
+          0,
+          0,
+          0,
+          209,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          47,
+          0,
+          0,
+          188,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 43,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "ecd544fcc84f7fd9fca54eb01174e4d1ef48e9550935654373b928315e8b975b",
+        "proba_test_all.npy": "6b916ecc1f27ad49eea356d0b64fb19a80870e3e3bd393ae2d7b7fadec6457a4",
+        "proba_val_all.npy": "d9f040435cc326c4dfc5da63763ae6b47505c1cd06f53180e9b049340e04ae68"
+      },
+      "test_confusion": [
+        [
+          252110,
+          2468,
+          8,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          212,
+          21807,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          669,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          212,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          37,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          231,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 43,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "104da29d3542eefaaac9c9b28d0b931e3e4f61a5f635a96bf7168add66da73d6",
+        "proba_test_all.npy": "2b27b524c9e43a70af1706816c3cc9c8dba044a741fe52f239a6dc6fedd293a0",
+        "proba_val_all.npy": "4edf08d2143f845d3834e60bb53b6a0bc08fadf13c285d7a5cee60837c00b587"
+      },
+      "test_confusion": [
+        [
+          252074,
+          960,
+          474,
+          38,
+          350,
+          646,
+          45
+        ],
+        [
+          0,
+          22015,
+          1,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          665,
+          0,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          39,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 43,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "e7d3c95ba7f52009806d0af6c9846032ddae1ef492c05e1ebb3c916cd517592e",
+          "p_attack_test.npy": "718aef0be8a888410db2058e9b818840022ed2ac55ceb3f7d113035da938fa03"
+        }
+      },
+      "stage2": {
+        "model.joblib": "39a11d1ec34313530e7b05e240d9e97e268bc3f03c2f9c96e95ad644ffe3763c",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          251894,
+          717,
+          724,
+          57,
+          442,
+          586,
+          167
+        ],
+        [
+          0,
+          22010,
+          3,
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          669,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          38,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 43,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "e7d3c95ba7f52009806d0af6c9846032ddae1ef492c05e1ebb3c916cd517592e",
+          "p_attack_test.npy": "718aef0be8a888410db2058e9b818840022ed2ac55ceb3f7d113035da938fa03"
+        }
+      },
+      "stage2": {
+        "model.zip": "afd98b6b90ceac56778b65767e8e8212e5311fefbd5e686b4812a8436a3c43b8",
+        "model.json": "b84960ca66c7e6dc3fd747e0c5693debe2193a7081c859255b1912742d270af6",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          251894,
+          118,
+          908,
+          59,
+          1039,
+          381,
+          188
+        ],
+        [
+          0,
+          21842,
+          1,
+          28,
+          146,
+          0,
+          2
+        ],
+        [
+          0,
+          5,
+          624,
+          1,
+          23,
+          0,
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          209,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          49,
+          0,
+          0,
+          186,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 44,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "18cbccf82a3581bdb3d635f9818a241aceb4443979a389c51a1b7e809d526186",
+        "proba_test_all.npy": "5c86de20e8afdcf639dce638d4d060cb86180da90b730964944e46320a47c9f9",
+        "proba_val_all.npy": "361f9836e11f04e43f55f2f0662f96ea2529cfaf5d6d7fdb19a6db78400f5506"
+      },
+      "test_confusion": [
+        [
+          252156,
+          522,
+          1831,
+          0,
+          0,
+          78,
+          0
+        ],
+        [
+          339,
+          21647,
+          33,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          362,
+          3,
+          306,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          38,
+          0,
+          174,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          228,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 44,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "d228f9bbc6604421c34ad24fcc9fd58e878d64aa436f1e000acfa21b5a63f399",
+        "proba_test_all.npy": "a29e0a2a1b42d92638c080e7d259374c55bda929fefe9f0b9ddb86be23d0ddc8",
+        "proba_val_all.npy": "30c2b7602ca73611d4746d43b3a5221f594844d7f5775ba901a815bf87a101e2"
+      },
+      "test_confusion": [
+        [
+          252032,
+          1054,
+          484,
+          39,
+          347,
+          593,
+          38
+        ],
+        [
+          1,
+          22014,
+          1,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          665,
+          0,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          38,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 44,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "9113dc6412a882428b7f2a689aa914749a75c1ae042f7d58d71830261e4a8277",
+          "p_attack_test.npy": "7949437668a1520ec6673f63fdb7c3ac7f594e2368eb9a230ac2db02816ea88d"
+        }
+      },
+      "stage2": {
+        "model.joblib": "21618dd53056546453b9c7b008dad0600acead6dbe083259dccdf562dfcacb5d",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          252006,
+          561,
+          593,
+          70,
+          466,
+          749,
+          142
+        ],
+        [
+          1,
+          22009,
+          3,
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          669,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          38,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 44,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "9113dc6412a882428b7f2a689aa914749a75c1ae042f7d58d71830261e4a8277",
+          "p_attack_test.npy": "7949437668a1520ec6673f63fdb7c3ac7f594e2368eb9a230ac2db02816ea88d"
+        }
+      },
+      "stage2": {
+        "model.zip": "706996f109535b4ce8c0350eddb8b346139c262f26fcadaa42d3269fec69ffe7",
+        "model.json": "aa6a6a2b094379054eec4472d8dee980605a89740bfdc633de9283363eb04681",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          252006,
+          71,
+          75,
+          953,
+          504,
+          389,
+          589
+        ],
+        [
+          1,
+          21784,
+          3,
+          49,
+          176,
+          0,
+          6
+        ],
+        [
+          0,
+          2,
+          368,
+          289,
+          3,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          209,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          72,
+          0,
+          148,
+          14
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 45,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "8ca15ff1d7f553128f8ff9d59ec81feb41c3148c309b933c3acd323185b6b0a9",
+        "proba_test_all.npy": "b51044309572af2bf688f42b45464f04984d231250408fb5b6619f7c0008a079",
+        "proba_val_all.npy": "a5b14bb9c1d4f017491c9bd5f39c1bfb24b0690b7db70212b16af67a5ba22be7"
+      },
+      "test_confusion": [
+        [
+          252203,
+          836,
+          1161,
+          387,
+          0,
+          0,
+          0
+        ],
+        [
+          319,
+          21695,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          339,
+          2,
+          330,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          38,
+          0,
+          174,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          40,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          235,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 45,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "a4e4856fea9f45b5c8e23abef8baaf63fd28ce87f99056bca5bef898eea60150",
+        "proba_test_all.npy": "5d5c5a80829d63b7a89b2d74aaea066ab995c14f4103eef611e52c0921d26a8b",
+        "proba_val_all.npy": "80e0254be9b94d94ca2c59c423d7d569b594c481d5c152ac965bab229baac997"
+      },
+      "test_confusion": [
+        [
+          252101,
+          897,
+          451,
+          54,
+          436,
+          571,
+          77
+        ],
+        [
+          1,
+          22012,
+          1,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          665,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          39,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 45,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "c16d401d851b67172b1af1d19216766b52a2a84cdc82218c2eb781e8fba89e47",
+          "p_attack_test.npy": "21d80fc8b78cfe39fadf44bf9cca3da71cd44485bd83e58d41b7c7ab09834cdc"
+        }
+      },
+      "stage2": {
+        "model.joblib": "c40567b682076b101f910ec9e416161ce0989926cc0d50bc5a15bbc7ef2c6508",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          252007,
+          589,
+          626,
+          66,
+          470,
+          632,
+          197
+        ],
+        [
+          1,
+          22009,
+          3,
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          669,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          0,
+          37,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 45,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "c16d401d851b67172b1af1d19216766b52a2a84cdc82218c2eb781e8fba89e47",
+          "p_attack_test.npy": "21d80fc8b78cfe39fadf44bf9cca3da71cd44485bd83e58d41b7c7ab09834cdc"
+        }
+      },
+      "stage2": {
+        "model.zip": "aa83d5b5d8aeb588f25e902a7ddd7a7b31ab3b123fc0fabf46a6d7231afd60ca",
+        "model.json": "7ccb1f9a1ab324fe4ec23930531e3f49562a90075e2cb6039ce3c7987ce1f90d",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          252007,
+          106,
+          555,
+          256,
+          96,
+          630,
+          937
+        ],
+        [
+          1,
+          21852,
+          7,
+          1,
+          2,
+          0,
+          156
+        ],
+        [
+          0,
+          3,
+          604,
+          13,
+          0,
+          0,
+          51
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          11,
+          0,
+          0,
+          24,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 46,
+      "system": "single_tabnet",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "19a2750d1d6dca649a4affe761d8e099731fb39781a44a9a05664983c3afdc4c",
+        "proba_test_all.npy": "741ded581b84b0d0ed5b213562340dac4d6184cb650c8559c20e27422817b2a2",
+        "proba_val_all.npy": "425c9432781ffc3482777c0d95a7d332879822a2c75d03f50251e5817ac169a0"
+      },
+      "test_confusion": [
+        [
+          252177,
+          1394,
+          241,
+          663,
+          0,
+          112,
+          0
+        ],
+        [
+          237,
+          21781,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          355,
+          2,
+          204,
+          110,
+          0,
+          0,
+          0
+        ],
+        [
+          38,
+          0,
+          0,
+          174,
+          0,
+          0,
+          0
+        ],
+        [
+          37,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          225,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 46,
+      "system": "single_lgbm",
+      "artifacts": {
+        "label_map.json": "8bed0685f4f86348ffcf9b21b1d69700440b81fa8653028947f07128ffa13237",
+        "metrics.json": "ced895a66b9f93d9a9bf548be7c9ab27b90887034ed9eab364afc1d9e2bd7acb",
+        "proba_test_all.npy": "e82ff313181b3f067272daafd48b7c1958809d4d26691db77b9300d6f6567013",
+        "proba_val_all.npy": "610ac513c280ae18c77cd60deb9f5b0be7a7c89529f1af8805cadab252a531d9"
+      },
+      "test_confusion": [
+        [
+          252098,
+          849,
+          494,
+          42,
+          352,
+          702,
+          50
+        ],
+        [
+          1,
+          22014,
+          1,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          666,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          39,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 46,
+      "system": "two_lgbm",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "56dc74d3267897e284fb4fb8d99108d42af2aab61a15e30430510ebe3e680961",
+          "p_attack_test.npy": "09be3403658fa95abe78cb32f903295c99c1b2729355d248f7b6b8cb68240f4d"
+        }
+      },
+      "stage2": {
+        "model.joblib": "17f08d5f680e9fef5895d1aaeb50eded125caa62dd511304c4274f0031e7be46",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          251994,
+          685,
+          591,
+          53,
+          444,
+          628,
+          192
+        ],
+        [
+          0,
+          22010,
+          3,
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          669,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          38,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          235,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids-2017",
+      "seed": 46,
+      "system": "two_tabnet",
+      "stage1": {
+        "version": 1,
+        "data_sha256": {
+          "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+          "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2",
+          "X_test.pkl": "1ac158fe81e4f62ee02a21024af89333f62f6031dc78ba52f5139d53c9636e9d",
+          "Y_test.pkl": "f6031203f6bcc2aa8adea5f941ed81777ef75a80e03e272df5c2ebf02f672198",
+          "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e"
+        },
+        "scores_sha256": {
+          "p_attack_val.npy": "56dc74d3267897e284fb4fb8d99108d42af2aab61a15e30430510ebe3e680961",
+          "p_attack_test.npy": "09be3403658fa95abe78cb32f903295c99c1b2729355d248f7b6b8cb68240f4d"
+        }
+      },
+      "stage2": {
+        "model.zip": "94e24ff514395d95cfdb3b52483dafdb7ea94aff3d434df0186a33bf9138e9a2",
+        "model.json": "bc8599c3b2bce7717211c9f509ada04d0b79751312c5c665d5a4124b419e6bbb",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "test_confusion": [
+        [
+          251994,
+          47,
+          670,
+          351,
+          495,
+          564,
+          466
+        ],
+        [
+          0,
+          21726,
+          8,
+          37,
+          241,
+          0,
+          7
+        ],
+        [
+          0,
+          2,
+          576,
+          18,
+          3,
+          0,
+          72
+        ],
+        [
+          0,
+          0,
+          0,
+          210,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          230,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    }
+  ]
+}

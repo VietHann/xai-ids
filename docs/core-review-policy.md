@@ -54,7 +54,9 @@ phải policy của Core. Không ghi đè hoặc tự nâng cấp bundle cũ t�
 | NSL-KDD | 585/5.929; 0,997782289981842 | 472/5.929; 0,9991520643234253 |
 | CICIDS-2017 | 857/8.575; 0,9088053703308105 | 857/8.575; 0,9604939222335815 |
 
-Dòng cùng checkpoint khớp đúng [thí nghiệm E4](e4-review-flag.md).
+Dòng cùng checkpoint khớp đúng lượt E4 ngày 09/12/2026
+([bảng](results/e4-review/review-flag.csv)). Trang [E4](e4-review-flag.md)
+hiện lấy số lượt 22/12/2026, cutoff khác.
 Hai bundle mới được train từ tệp nguồn và tạo policy riêng; số liệu
 khác lần huấn luyện trước không được gọi là tái lập *cùng checkpoint*.
 Không hard-code cutoff của một seed vào model mới.

@@ -1,5 +1,7 @@
 # E3: mặc định và ngưỡng theo ngân sách báo giả
 
+Trang này so trên mô hình của lượt 09/12/2026. Bảng E3 hiện hành lấy từ [lượt 22/12/2026](results/colab-full-replay-20261222.md), số TabNet khác.
+
 Bảng E3 trước chỉ trả lời **ở cùng mục tiêu FPR trên validation**. Với
 chính các mô hình và split đó, cách quyết định mặc định có thể cho thứ
 hạng khác. Đây là phép tính lại từ artifact đã có, không train hay chọn

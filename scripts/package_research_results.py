@@ -586,8 +586,27 @@ REPORT_FILES += (
       for dataset in ("cicids-2017", "nsl-kdd") for kind in ("single", "two-lgbm", "two-tabnet")
       for seed in range(42, 47)),
 )
+REPORT_FILES += (
+    # Full E1-E6 replay of 22/12 and the E2-E4 aggregates that are now the reported ones.
+    "results/colab-full-replay-20261222.md",
+    *(f"results/colab-full-replay-20261222/{name}" for name in (
+        "e1.csv", "e2.csv", "e3.csv", "e4.csv", "e5.csv", "e6.csv",
+        "manifest.json", "pip-freeze.txt", "report.md")),
+    *(f"results/e2-matched-20261222/{name}" for name in (
+        "e2-matched-runs.csv", "e2-matched-classes.csv", "e2-matched-audit.json")),
+    *(f"results/e3-matched-20261222/{name}" for name in ("metrics.csv", "classes.csv", "audit.json")),
+    *(f"results/e4-review-20261222/{name}" for name in (
+        "review-flag.csv", "rare-gate-sweep.csv", "false-alarms-by-type.json")),
+    # The 09/12 aggregates stay linked from the result pages as history.
+    *(f"results/{folder}/{name}" for folder, names in (
+        ("e2-matched", ("e2-matched-runs.csv", "e2-matched-classes.csv", "e2-matched-audit.json")),
+        ("e3-matched", ("metrics.csv", "classes.csv", "audit.json")),
+        ("e4-review", ("review-flag.csv", "rare-gate-sweep.csv", "false-alarms-by-type.json")),
+    ) for name in names),
+)
 SOURCE_FILES += (
     "Framework/study_report.py",
+    "scripts/export_matched_results.py", "tests/test_export_matched_results.py",
     "Framework/alert_narrative.py",
     "Framework/stage1_lime.py",
     "Framework/tabnet_tuning.py", "Framework/tuning_identity.py", "tests/test_tuning_identity.py",

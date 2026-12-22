@@ -157,16 +157,16 @@ def benchmark_tables(root, out):
                    [f"test_{k}" for k in ("fpr", "fnr", "f1", "roc_auc", "average_precision")],
                    out / "e1-test-summary.csv")
 
-    e2 = pd.read_csv(root / "e2-matched/e2-matched-classes.csv")
+    e2 = pd.read_csv(root / "e2-matched-20261222/e2-matched-classes.csv")
     e2["fnr"] = 1 - e2["recall"]
     if not np.allclose(e2["support"] * e2["fnr"], e2["missed"]):
         raise ValueError("E2 support and missed counts do not match recall")
-    verify_seed_matrix(pd.read_csv(root / "e2-matched/e2-matched-runs.csv"),
+    verify_seed_matrix(pd.read_csv(root / "e2-matched-20261222/e2-matched-runs.csv"),
                        ["dataset", "model", "resampling"], 8)
     export_summary(e2, ["dataset", "model", "resampling", "class"], ["support", "recall", "f1", "fnr"],
                    out / "e2-test-by-class.csv")
 
-    e3 = pd.read_csv(root / "e3-matched/metrics.csv").query("split == 'test'")
+    e3 = pd.read_csv(root / "e3-matched-20261222/metrics.csv").query("split == 'test'")
     verify_seed_matrix(e3, ["dataset", "system"], 8)
     if set(e3.dataset) != DATASETS or any(set(group.system) != SYSTEMS for _, group in e3.groupby("dataset")):
         raise ValueError("E3 system inventory differs from the protocol")
@@ -174,10 +174,10 @@ def benchmark_tables(root, out):
         e3.fn / (e3.fn + e3.tp), e3.fnr
     ):
         raise ValueError("E3 confusion counts do not match FPR and FNR")
-    classes = pd.read_csv(root / "e3-matched/classes.csv")
+    classes = pd.read_csv(root / "e3-matched-20261222/classes.csv")
     classes["gate_fnr"] = classes.missed_at_gate / classes.test_support
     rows = []
-    for run in json.loads((root / "e3-matched/audit.json").read_text())["runs"]:
+    for run in json.loads((root / "e3-matched-20261222/audit.json").read_text())["runs"]:
         keys = ["dataset", "seed", "system"]
         fields = {key: run[key] for key in keys}
         support = classes
@@ -1080,7 +1080,7 @@ def e6_stage1_tables(root, paths, out):
 
 def draw_e4(root, out):
     plt, PercentFormatter = plotting()
-    sweep = pd.read_csv(root / "e4-review/rare-gate-sweep.csv").query("split == 'test'")
+    sweep = pd.read_csv(root / "e4-review-20261222/rare-gate-sweep.csv").query("split == 'test'")
     if not np.allclose(sweep.missed / sweep.support, sweep.fnr):
         raise ValueError("E4 support, misses and FNR do not reconcile")
     rows = sweep.groupby(["dataset", "class", "max_validation_fpr"], as_index=False).agg(

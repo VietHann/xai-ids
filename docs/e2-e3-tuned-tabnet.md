@@ -7,6 +7,8 @@ Hai bước tuning trên validation (seed 42) được đưa vào toàn bộ ma 
 
 Toàn bộ chạy trên CPU (Docker cục bộ, 8 lõi), vì giao thức yêu cầu CPU để tái lập. GPU chỉ dùng cho bước tuning trên Colab T4.
 
+Cột "trước tuning" lấy từ lượt cấu hình mặc định ngày 22/12/2026, cùng môi trường với lượt tuning: TabNet một tầng không được tuning và cho đúng cùng số ở hai lượt. Bản trước đây so với lượt 09/12/2026, lượt có số TabNet không tái lập được, nhiều khả năng do môi trường đã đổi ([đối chiếu](results/colab-full-replay-20261222.md)).
+
 ## Điều kiện chạy
 
 - Lưới E2 đầy đủ: 2 bộ × 4 cấu hình × 5 seed = 40 lượt, 0 lỗi.
@@ -19,13 +21,13 @@ Toàn bộ chạy trên CPU (Docker cục bộ, 8 lõi), vì giao thức yêu c�
 
 | Bộ | Cấu hình | Trước tuning | Sau tuning | Thay đổi |
 |---|---|---:|---:|---:|
-| NSL-KDD | TabNet không resample | 0,5939 ± 0,0395 | 0,5822 ± 0,0573 | −0,012 |
-| NSL-KDD | TabNet + SMOTE | 0,5760 ± 0,0454 | 0,5632 ± 0,0343 | −0,013 |
-| NSL-KDD | TabNet + k-Means SMOTE | 0,5882 ± 0,0721 | 0,6046 ± 0,0522 | +0,016 |
+| NSL-KDD | TabNet không resample | 0,6115 ± 0,0240 | 0,5822 ± 0,0573 | −0,029 |
+| NSL-KDD | TabNet + SMOTE | 0,5732 ± 0,0515 | 0,5632 ± 0,0343 | −0,010 |
+| NSL-KDD | TabNet + k-Means SMOTE | 0,5845 ± 0,0938 | 0,6046 ± 0,0522 | +0,020 |
 | NSL-KDD | LightGBM attack-only | 0,7000 | 0,7000 | 0 (không tuning) |
-| CICIDS-2017 | TabNet không resample | 0,6697 ± 0,1502 | 0,6524 ± 0,0904 | −0,017 |
-| CICIDS-2017 | TabNet + SMOTE | 0,7410 ± 0,0780 | 0,7726 ± 0,0734 | +0,032 |
-| CICIDS-2017 | TabNet + k-Means SMOTE | 0,6676 ± 0,0418 | 0,7158 ± 0,1021 | +0,048 |
+| CICIDS-2017 | TabNet không resample | 0,7345 ± 0,1030 | 0,6524 ± 0,0904 | −0,082 |
+| CICIDS-2017 | TabNet + SMOTE | 0,7532 ± 0,1225 | 0,7726 ± 0,0734 | +0,019 |
+| CICIDS-2017 | TabNet + k-Means SMOTE | 0,7124 ± 0,0668 | 0,7158 ± 0,1021 | +0,003 |
 | CICIDS-2017 | LightGBM attack-only | 0,9815 | 0,9815 | 0 (không tuning) |
 
 Số liệu chi tiết từng lượt: [docs/results/e2-tuned-20261221/runs.csv](results/e2-tuned-20261221/runs.csv),
@@ -38,20 +40,20 @@ vì Stage 1 không thay đổi.
 
 | Bộ | Hệ thống | Macro-F1 trước | Macro-F1 sau | FNR test sau | FPR test sau |
 |---|---|---:|---:|---:|---:|
-| NSL-KDD | Hai tầng + TabNet k-Means SMOTE | 0,6188 ± 0,0534 | 0,6392 ± 0,0328 | 17,62% | 8,44% |
+| NSL-KDD | Hai tầng + TabNet k-Means SMOTE | 0,6167 ± 0,0541 | 0,6392 ± 0,0328 | 17,62% | 8,44% |
 | NSL-KDD | Hai tầng + LightGBM | 0,6753 | 0,6753 | 17,62% | 8,44% |
 | NSL-KDD | LightGBM một tầng | 0,7106 | 0,7106 | 17,67% | 4,13% |
-| NSL-KDD | TabNet một tầng, không resample | 0,5131 ± 0,0266 | 0,5086 ± 0,0233 | 35,11% | 4,45% |
-| CICIDS-2017 | Hai tầng + TabNet k-Means SMOTE | 0,5283 ± 0,0309 | 0,5563 ± 0,0710 | 0,01% | 1,03% |
+| NSL-KDD | TabNet một tầng, không resample | 0,5086 ± 0,0233 | 0,5086 ± 0,0233 | 35,11% | 4,45% |
+| CICIDS-2017 | Hai tầng + TabNet k-Means SMOTE | 0,5406 ± 0,0356 | 0,5563 ± 0,0710 | 0,01% | 1,03% |
 | CICIDS-2017 | Hai tầng + LightGBM | 0,6000 | 0,6000 | 0,01% | 1,03% |
 | CICIDS-2017 | LightGBM một tầng | 0,6447 | 0,6447 | 0,01% | 0,99% |
-| CICIDS-2017 | TabNet một tầng, không resample | 0,3258 ± 0,0175 | 0,3240 ± 0,0380 | 4,55% | 0,95% |
+| CICIDS-2017 | TabNet một tầng, không resample | 0,3240 ± 0,0380 | 0,3240 ± 0,0380 | 4,55% | 0,95% |
 
 Receipt từng seed: [docs/results/e3-tuned-20261221/](results/e3-tuned-20261221/) (30 file audit JSON và script chạy).
 
 ## Đọc đúng kết quả
 
-- **Tuning có giúp không?** Không đồng đều. TabNet k-Means SMOTE tăng ở cả hai bộ (+0,016 NSL, +0,048 CIC). TabNet SMOTE tăng trên CIC (+0,032) nhưng giảm nhẹ trên NSL. Các cấu hình không resample giảm nhẹ. Với 5 seed, chênh lệch thường nằm trong khoảng SD, nên không nên kết luận là tuning cải thiện rõ rệt.
+- **Tuning có giúp không?** Không đồng đều. TabNet k-Means SMOTE tăng +0,020 trên NSL và gần như không đổi trên CIC (+0,003). TabNet SMOTE tăng trên CIC (+0,019) nhưng giảm nhẹ trên NSL. Không resample giảm trên cả hai bộ, rõ nhất trên CIC (−0,082). Với 5 seed, chênh lệch thường nằm trong khoảng SD, nên không có cơ sở kết luận tuning cải thiện.
 - **So trong cùng bản đã tuning:** k-Means SMOTE cao hơn không resample +0,022 (NSL) và +0,063 (CIC). Trên CIC, SMOTE thường (0,7726) cao hơn k-Means SMOTE (0,7158).
 - **LightGBM vẫn cao hơn TabNet trên E2 và E3 ở cả hai bộ.** Macro-F1 end-to-end của hai tầng TabNet thấp hơn LightGBM một tầng trên cả hai bộ, và thấp hơn hai tầng dùng LightGBM làm Stage 2.
 - **Tuning chỉ dùng seed 42, validation.** Các seed 43–46 không được dùng để chọn cấu hình, nhưng vẫn cùng một split dữ liệu. Phương sai giữa seed của CIC vẫn lớn (SD tới 0,10).

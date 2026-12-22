@@ -1,0 +1,1726 @@
+{
+  "nsl-kdd": [
+    {
+      "seed": 42,
+      "stage2": {
+        "model.zip": "39b3ea9bb52cb0b0556bc9f417aae772408c15f68303d37687b484d6393a70c2",
+        "model.json": "23e6c4efdb24fa07a199cfc70cd909f880d61ec1d04d95c5b317b81f575322e1",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.9987890124320984,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 577,
+            "flagged_false_alarms": 52,
+            "fraction_reviewed": 0.09731826614943498,
+            "precision": 0.09012131715771231,
+            "recall": 0.7761194029850746,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 7.975064021314571,
+            "false_alarms_by_assigned_type": {
+              "DoS": 12,
+              "Probe": 32,
+              "R2L": 21,
+              "U2R": 2
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 10,
+              "Probe": 27,
+              "R2L": 15,
+              "U2R": 0
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 3526,
+            "flagged_false_alarms": 500,
+            "fraction_reviewed": 0.30951544943820225,
+            "precision": 0.14180374361883152,
+            "recall": 0.6097560975609756,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.9700344479338154,
+            "false_alarms_by_assigned_type": {
+              "DoS": 77,
+              "Probe": 722,
+              "R2L": 15,
+              "U2R": 6
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 45,
+              "Probe": 445,
+              "R2L": 9,
+              "U2R": 1
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.9997979998588562,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 1475,
+            "flagged_false_alarms": 55,
+            "fraction_reviewed": 0.24877719682914487,
+            "precision": 0.03728813559322034,
+            "recall": 0.8208955223880597,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 3.299721730331394,
+            "false_alarms_by_assigned_type": {
+              "DoS": 12,
+              "Probe": 32,
+              "R2L": 21,
+              "U2R": 2
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 10,
+              "Probe": 28,
+              "R2L": 17,
+              "U2R": 0
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 4326,
+            "flagged_false_alarms": 595,
+            "fraction_reviewed": 0.37974016853932585,
+            "precision": 0.13754045307443366,
+            "recall": 0.725609756097561,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.9108059041755465,
+            "false_alarms_by_assigned_type": {
+              "DoS": 77,
+              "Probe": 722,
+              "R2L": 15,
+              "U2R": 6
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 47,
+              "Probe": 535,
+              "R2L": 12,
+              "U2R": 1
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.9999933242797852,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 2964,
+            "flagged_false_alarms": 61,
+            "fraction_reviewed": 0.49991566874683757,
+            "precision": 0.02058029689608637,
+            "recall": 0.9104477611940298,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 1.821202690998449,
+            "false_alarms_by_assigned_type": {
+              "DoS": 12,
+              "Probe": 32,
+              "R2L": 21,
+              "U2R": 2
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 12,
+              "Probe": 29,
+              "R2L": 20,
+              "U2R": 0
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 6862,
+            "flagged_false_alarms": 689,
+            "fraction_reviewed": 0.6023525280898876,
+            "precision": 0.10040804430195278,
+            "recall": 0.8402439024390244,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.3949371227900562,
+            "false_alarms_by_assigned_type": {
+              "DoS": 77,
+              "Probe": 722,
+              "R2L": 15,
+              "U2R": 6
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 70,
+              "Probe": 602,
+              "R2L": 14,
+              "U2R": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "stage2": {
+        "model.zip": "b25d1870353ae186e22fd99ea1a16f1e395b947628436ed0ff3f1ea4f3f58613",
+        "model.json": "d747d2fbeb46d0dfa79ef7a8737141cb7ca6c9a94352017acd644e3a358f5807",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.9998667240142822,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 592,
+            "flagged_false_alarms": 62,
+            "fraction_reviewed": 0.09984820374430764,
+            "precision": 0.10472972972972973,
+            "recall": 0.9253731343283582,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 9.267799515933843,
+            "false_alarms_by_assigned_type": {
+              "DoS": 5,
+              "Probe": 29,
+              "R2L": 24,
+              "U2R": 9
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 4,
+              "Probe": 27,
+              "R2L": 22,
+              "U2R": 9
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 4507,
+            "flagged_false_alarms": 440,
+            "fraction_reviewed": 0.39562851123595505,
+            "precision": 0.0976259152429554,
+            "recall": 0.5365853658536586,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.3562858859118876,
+            "false_alarms_by_assigned_type": {
+              "DoS": 70,
+              "Probe": 696,
+              "R2L": 48,
+              "U2R": 6
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 18,
+              "Probe": 371,
+              "R2L": 46,
+              "U2R": 5
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.9999085664749146,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 1011,
+            "flagged_false_alarms": 62,
+            "fraction_reviewed": 0.17051779389441726,
+            "precision": 0.06132542037586548,
+            "recall": 0.9253731343283582,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 5.426842050873231,
+            "false_alarms_by_assigned_type": {
+              "DoS": 5,
+              "Probe": 29,
+              "R2L": 24,
+              "U2R": 9
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 4,
+              "Probe": 27,
+              "R2L": 22,
+              "U2R": 9
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 5219,
+            "flagged_false_alarms": 643,
+            "fraction_reviewed": 0.45812851123595505,
+            "precision": 0.12320367886568308,
+            "recall": 0.7841463414634147,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.7116296458998312,
+            "false_alarms_by_assigned_type": {
+              "DoS": 70,
+              "Probe": 696,
+              "R2L": 48,
+              "U2R": 6
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 18,
+              "Probe": 573,
+              "R2L": 47,
+              "U2R": 5
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.9999496936798096,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 2964,
+            "flagged_false_alarms": 63,
+            "fraction_reviewed": 0.49991566874683757,
+            "precision": 0.02125506072874494,
+            "recall": 0.9402985074626866,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 1.8809142546377422,
+            "false_alarms_by_assigned_type": {
+              "DoS": 5,
+              "Probe": 29,
+              "R2L": 24,
+              "U2R": 9
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 5,
+              "Probe": 27,
+              "R2L": 22,
+              "U2R": 9
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 9260,
+            "flagged_false_alarms": 757,
+            "fraction_reviewed": 0.8128511235955056,
+            "precision": 0.08174946004319654,
+            "recall": 0.9231707317073171,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.135719327819628,
+            "false_alarms_by_assigned_type": {
+              "DoS": 70,
+              "Probe": 696,
+              "R2L": 48,
+              "U2R": 6
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 70,
+              "Probe": 635,
+              "R2L": 47,
+              "U2R": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "stage2": {
+        "model.zip": "94ee0f69871de4f55de91962b0efad0f35a1d6182545288d965e37d69dd4f035",
+        "model.json": "b394242d764d7c8e106896402ff47f2c65ec5d661daba1d133df2b60791480f4",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.9985471367835999,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 592,
+            "flagged_false_alarms": 39,
+            "fraction_reviewed": 0.09984820374430764,
+            "precision": 0.06587837837837837,
+            "recall": 0.582089552238806,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 5.829744856797094,
+            "false_alarms_by_assigned_type": {
+              "DoS": 5,
+              "Probe": 40,
+              "R2L": 19,
+              "U2R": 3
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 2,
+              "Probe": 30,
+              "R2L": 7,
+              "U2R": 0
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 3007,
+            "flagged_false_alarms": 514,
+            "fraction_reviewed": 0.2639571629213483,
+            "precision": 0.1709344861988693,
+            "recall": 0.6268292682926829,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 2.3747386180213645,
+            "false_alarms_by_assigned_type": {
+              "DoS": 376,
+              "Probe": 421,
+              "R2L": 15,
+              "U2R": 8
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 322,
+              "Probe": 184,
+              "R2L": 8,
+              "U2R": 0
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.9998406171798706,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 1482,
+            "flagged_false_alarms": 58,
+            "fraction_reviewed": 0.24995783437341879,
+            "precision": 0.03913630229419703,
+            "recall": 0.8656716417910447,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 3.4632706910790176,
+            "false_alarms_by_assigned_type": {
+              "DoS": 5,
+              "Probe": 40,
+              "R2L": 19,
+              "U2R": 3
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 3,
+              "Probe": 34,
+              "R2L": 19,
+              "U2R": 2
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 5468,
+            "flagged_false_alarms": 568,
+            "fraction_reviewed": 0.4799859550561798,
+            "precision": 0.10387710314557425,
+            "recall": 0.6926829268292682,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.443131657359002,
+            "false_alarms_by_assigned_type": {
+              "DoS": 376,
+              "Probe": 421,
+              "R2L": 15,
+              "U2R": 8
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 328,
+              "Probe": 223,
+              "R2L": 15,
+              "U2R": 2
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.99997878074646,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 2964,
+            "flagged_false_alarms": 63,
+            "fraction_reviewed": 0.49991566874683757,
+            "precision": 0.02125506072874494,
+            "recall": 0.9402985074626866,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 1.8809142546377422,
+            "false_alarms_by_assigned_type": {
+              "DoS": 5,
+              "Probe": 40,
+              "R2L": 19,
+              "U2R": 3
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 3,
+              "Probe": 38,
+              "R2L": 19,
+              "U2R": 3
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 7426,
+            "flagged_false_alarms": 650,
+            "fraction_reviewed": 0.6518609550561798,
+            "precision": 0.08753029894963642,
+            "recall": 0.7926829268292683,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.2160306897978757,
+            "false_alarms_by_assigned_type": {
+              "DoS": 376,
+              "Probe": 421,
+              "R2L": 15,
+              "U2R": 8
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 336,
+              "Probe": 291,
+              "R2L": 15,
+              "U2R": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 45,
+      "stage2": {
+        "model.zip": "8729bd430b9c373f0b6ac23d324588896b6579aa983aa25c3413d2f007619791",
+        "model.json": "2dc158064394e0d4c529c09844fd76a4814405230a676b4fb3f02063be5a3c1c",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.9944989085197449,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 592,
+            "flagged_false_alarms": 40,
+            "fraction_reviewed": 0.09984820374430764,
+            "precision": 0.06756756756756757,
+            "recall": 0.5970149253731343,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 5.979225494150867,
+            "false_alarms_by_assigned_type": {
+              "DoS": 9,
+              "Probe": 25,
+              "R2L": 8,
+              "U2R": 25
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 5,
+              "Probe": 16,
+              "R2L": 3,
+              "U2R": 16
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 2608,
+            "flagged_false_alarms": 489,
+            "fraction_reviewed": 0.22893258426966293,
+            "precision": 0.1875,
+            "recall": 0.5963414634146341,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 2.604878048780488,
+            "false_alarms_by_assigned_type": {
+              "DoS": 69,
+              "Probe": 449,
+              "R2L": 282,
+              "U2R": 20
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 4,
+              "Probe": 194,
+              "R2L": 279,
+              "U2R": 12
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.9997411370277405,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 1482,
+            "flagged_false_alarms": 49,
+            "fraction_reviewed": 0.24995783437341879,
+            "precision": 0.033063427800269905,
+            "recall": 0.7313432835820896,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 2.925866618325377,
+            "false_alarms_by_assigned_type": {
+              "DoS": 9,
+              "Probe": 25,
+              "R2L": 8,
+              "U2R": 25
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 8,
+              "Probe": 17,
+              "R2L": 5,
+              "U2R": 19
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 4800,
+            "flagged_false_alarms": 550,
+            "fraction_reviewed": 0.42134831460674155,
+            "precision": 0.11458333333333333,
+            "recall": 0.6707317073170732,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.591869918699187,
+            "false_alarms_by_assigned_type": {
+              "DoS": 69,
+              "Probe": 449,
+              "R2L": 282,
+              "U2R": 20
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 24,
+              "Probe": 232,
+              "R2L": 279,
+              "U2R": 15
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.9999226331710815,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 2959,
+            "flagged_false_alarms": 55,
+            "fraction_reviewed": 0.49907235621521334,
+            "precision": 0.01858736059479554,
+            "recall": 0.8208955223880597,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 1.6448427009931754,
+            "false_alarms_by_assigned_type": {
+              "DoS": 9,
+              "Probe": 25,
+              "R2L": 8,
+              "U2R": 25
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 9,
+              "Probe": 21,
+              "R2L": 5,
+              "U2R": 20
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 7890,
+            "flagged_false_alarms": 610,
+            "fraction_reviewed": 0.6925912921348315,
+            "precision": 0.07731305449936629,
+            "recall": 0.7439024390243902,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 1.0740857522643668,
+            "false_alarms_by_assigned_type": {
+              "DoS": 69,
+              "Probe": 449,
+              "R2L": 282,
+              "U2R": 20
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 69,
+              "Probe": 247,
+              "R2L": 279,
+              "U2R": 15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 46,
+      "stage2": {
+        "model.zip": "3dd672d55b3fdfddaa1dec4ae655ea9b0f2d2b4f769ca472f820e4d65298d992",
+        "model.json": "cbb2e028c6eaa28fcd921cd92ae5498718e3735f6265d9168e13c873c7197741",
+        "label_map.json": "7fffa6d50baa40cbdf5f691e727431453f8a8f8c1b685cd4f2f65d7b304023f1"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.997425377368927,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 592,
+            "flagged_false_alarms": 52,
+            "fraction_reviewed": 0.09984820374430764,
+            "precision": 0.08783783783783784,
+            "recall": 0.7761194029850746,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 7.772993142396127,
+            "false_alarms_by_assigned_type": {
+              "DoS": 7,
+              "Probe": 32,
+              "R2L": 13,
+              "U2R": 15
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 5,
+              "Probe": 24,
+              "R2L": 13,
+              "U2R": 10
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 3226,
+            "flagged_false_alarms": 168,
+            "fraction_reviewed": 0.2831811797752809,
+            "precision": 0.052076875387476754,
+            "recall": 0.2048780487804878,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 0.7234875175782136,
+            "false_alarms_by_assigned_type": {
+              "DoS": 354,
+              "Probe": 443,
+              "R2L": 16,
+              "U2R": 7
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 44,
+              "Probe": 108,
+              "R2L": 15,
+              "U2R": 1
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.9998894929885864,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 1482,
+            "flagged_false_alarms": 61,
+            "fraction_reviewed": 0.24995783437341879,
+            "precision": 0.04116059379217274,
+            "recall": 0.9104477611940298,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 3.642405381996898,
+            "false_alarms_by_assigned_type": {
+              "DoS": 7,
+              "Probe": 32,
+              "R2L": 13,
+              "U2R": 15
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 7,
+              "Probe": 28,
+              "R2L": 13,
+              "U2R": 13
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 5806,
+            "flagged_false_alarms": 244,
+            "fraction_reviewed": 0.5096558988764045,
+            "precision": 0.04202549087151223,
+            "recall": 0.2975609756097561,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 0.5838468195222772,
+            "false_alarms_by_assigned_type": {
+              "DoS": 354,
+              "Probe": 443,
+              "R2L": 16,
+              "U2R": 7
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 57,
+              "Probe": 169,
+              "R2L": 16,
+              "U2R": 2
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.9999933242797852,
+          "validation": {
+            "alerts": 5929,
+            "false_alarms": 67,
+            "flagged": 2958,
+            "flagged_false_alarms": 66,
+            "fraction_reviewed": 0.49890369370888854,
+            "precision": 0.02231237322515213,
+            "recall": 0.9850746268656716,
+            "baseline_false_alarm_rate": 0.011300387923764548,
+            "precision_enrichment": 1.9744785201780144,
+            "false_alarms_by_assigned_type": {
+              "DoS": 7,
+              "Probe": 32,
+              "R2L": 13,
+              "U2R": 15
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 7,
+              "Probe": 31,
+              "R2L": 13,
+              "U2R": 15
+            }
+          },
+          "test": {
+            "alerts": 11392,
+            "false_alarms": 820,
+            "flagged": 7589,
+            "flagged_false_alarms": 392,
+            "fraction_reviewed": 0.6661692415730337,
+            "precision": 0.05165370931611543,
+            "recall": 0.47804878048780486,
+            "baseline_false_alarm_rate": 0.07198033707865169,
+            "precision_enrichment": 0.7176086055233988,
+            "false_alarms_by_assigned_type": {
+              "DoS": 354,
+              "Probe": 443,
+              "R2L": 16,
+              "U2R": 7
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS": 61,
+              "Probe": 309,
+              "R2L": 16,
+              "U2R": 6
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "cicids-2017": [
+    {
+      "seed": 42,
+      "stage2": {
+        "model.zip": "6ec51015bd56f25c462bc567a59f111411444cf8b0db8e63ed3bde24cb79aed0",
+        "model.json": "78a03ab8c3a421c4208346102f7f2f9c37765844daa2bc46660eb53f54ea4f4d",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.9298368692398071,
+          "validation": {
+            "alerts": 8575,
+            "false_alarms": 846,
+            "flagged": 857,
+            "flagged_false_alarms": 459,
+            "fraction_reviewed": 0.09994169096209912,
+            "precision": 0.5355892648774796,
+            "recall": 0.5425531914893617,
+            "baseline_false_alarm_rate": 0.09865889212827988,
+            "precision_enrichment": 5.428697336080837,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 34,
+              "PortScan": 269,
+              "Brute Force": 34,
+              "Web Attack": 297,
+              "Bot": 130,
+              "Infiltration": 82
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 30,
+              "PortScan": 125,
+              "Brute Force": 25,
+              "Web Attack": 130,
+              "Bot": 127,
+              "Infiltration": 22
+            }
+          },
+          "test": {
+            "alerts": 25827,
+            "false_alarms": 2640,
+            "flagged": 2713,
+            "flagged_false_alarms": 1466,
+            "fraction_reviewed": 0.10504510783288806,
+            "precision": 0.5403612237375599,
+            "recall": 0.5553030303030303,
+            "baseline_false_alarm_rate": 0.1022186084330352,
+            "precision_enrichment": 5.286329289950743,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 83,
+              "PortScan": 846,
+              "Brute Force": 109,
+              "Web Attack": 896,
+              "Bot": 455,
+              "Infiltration": 251
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 66,
+              "PortScan": 404,
+              "Brute Force": 85,
+              "Web Attack": 431,
+              "Bot": 436,
+              "Infiltration": 44
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.9992135763168335,
+          "validation": {
+            "alerts": 8575,
+            "false_alarms": 846,
+            "flagged": 2143,
+            "flagged_false_alarms": 830,
+            "fraction_reviewed": 0.24991253644314868,
+            "precision": 0.38730751283247783,
+            "recall": 0.9810874704491725,
+            "baseline_false_alarm_rate": 0.09865889212827988,
+            "precision_enrichment": 3.9257233126932594,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 34,
+              "PortScan": 269,
+              "Brute Force": 34,
+              "Web Attack": 297,
+              "Bot": 130,
+              "Infiltration": 82
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 31,
+              "PortScan": 267,
+              "Brute Force": 29,
+              "Web Attack": 293,
+              "Bot": 130,
+              "Infiltration": 80
+            }
+          },
+          "test": {
+            "alerts": 25827,
+            "false_alarms": 2640,
+            "flagged": 6572,
+            "flagged_false_alarms": 2581,
+            "fraction_reviewed": 0.25446238432648005,
+            "precision": 0.392726719415703,
+            "recall": 0.9776515151515152,
+            "baseline_false_alarm_rate": 0.1022186084330352,
+            "precision_enrichment": 3.8420276448293036,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 83,
+              "PortScan": 846,
+              "Brute Force": 109,
+              "Web Attack": 896,
+              "Bot": 455,
+              "Infiltration": 251
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 82,
+              "PortScan": 835,
+              "Brute Force": 91,
+              "Web Attack": 881,
+              "Bot": 454,
+              "Infiltration": 238
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.9999061822891235,
+          "validation": {
+            "alerts": 8575,
+            "false_alarms": 846,
+            "flagged": 4287,
+            "flagged_false_alarms": 838,
+            "fraction_reviewed": 0.4999416909620991,
+            "precision": 0.19547469092605552,
+            "recall": 0.9905437352245863,
+            "baseline_false_alarm_rate": 0.09865889212827988,
+            "precision_enrichment": 1.9813185280034586,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 34,
+              "PortScan": 269,
+              "Brute Force": 34,
+              "Web Attack": 297,
+              "Bot": 130,
+              "Infiltration": 82
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 32,
+              "PortScan": 267,
+              "Brute Force": 31,
+              "Web Attack": 297,
+              "Bot": 130,
+              "Infiltration": 81
+            }
+          },
+          "test": {
+            "alerts": 25827,
+            "false_alarms": 2640,
+            "flagged": 13169,
+            "flagged_false_alarms": 2620,
+            "fraction_reviewed": 0.509892747899485,
+            "precision": 0.19895208444073204,
+            "recall": 0.9924242424242424,
+            "baseline_false_alarm_rate": 0.1022186084330352,
+            "precision_enrichment": 1.9463391988071161,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 83,
+              "PortScan": 846,
+              "Brute Force": 109,
+              "Web Attack": 896,
+              "Bot": 455,
+              "Infiltration": 251
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 82,
+              "PortScan": 838,
+              "Brute Force": 106,
+              "Web Attack": 896,
+              "Bot": 455,
+              "Infiltration": 243
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "stage2": {
+        "model.zip": "afd98b6b90ceac56778b65767e8e8212e5311fefbd5e686b4812a8436a3c43b8",
+        "model.json": "b84960ca66c7e6dc3fd747e0c5693debe2193a7081c859255b1912742d270af6",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.9891235828399658,
+          "validation": {
+            "alerts": 8575,
+            "false_alarms": 847,
+            "flagged": 857,
+            "flagged_false_alarms": 367,
+            "fraction_reviewed": 0.09994169096209912,
+            "precision": 0.4282380396732789,
+            "recall": 0.4332939787485242,
+            "baseline_false_alarm_rate": 0.09877551020408164,
+            "precision_enrichment": 4.335467757022864,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 48,
+              "PortScan": 291,
+              "Brute Force": 14,
+              "Web Attack": 326,
+              "Bot": 111,
+              "Infiltration": 57
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 41,
+              "PortScan": 140,
+              "Brute Force": 11,
+              "Web Attack": 67,
+              "Bot": 102,
+              "Infiltration": 6
+            }
+          },
+          "test": {
+            "alerts": 25881,
+            "false_alarms": 2693,
+            "flagged": 2759,
+            "flagged_false_alarms": 1220,
+            "fraction_reviewed": 0.1066032997179398,
+            "precision": 0.44218919898513953,
+            "recall": 0.45302636464909024,
+            "baseline_false_alarm_rate": 0.10405316641551718,
+            "precision_enrichment": 4.249646735586482,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 118,
+              "PortScan": 908,
+              "Brute Force": 59,
+              "Web Attack": 1039,
+              "Bot": 381,
+              "Infiltration": 188
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 112,
+              "PortScan": 477,
+              "Brute Force": 55,
+              "Web Attack": 196,
+              "Bot": 359,
+              "Infiltration": 21
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.9998354911804199,
+          "validation": {
+            "alerts": 8575,
+            "false_alarms": 847,
+            "flagged": 2143,
+            "flagged_false_alarms": 720,
+            "fraction_reviewed": 0.24991253644314868,
+            "precision": 0.3359776014932338,
+            "recall": 0.8500590318772137,
+            "baseline_false_alarm_rate": 0.09877551020408164,
+            "precision_enrichment": 3.401426130819929,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 48,
+              "PortScan": 291,
+              "Brute Force": 14,
+              "Web Attack": 326,
+              "Bot": 111,
+              "Infiltration": 57
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 44,
+              "PortScan": 177,
+              "Brute Force": 14,
+              "Web Attack": 318,
+              "Bot": 111,
+              "Infiltration": 56
+            }
+          },
+          "test": {
+            "alerts": 25881,
+            "false_alarms": 2693,
+            "flagged": 6604,
+            "flagged_false_alarms": 2298,
+            "fraction_reviewed": 0.25516788377574284,
+            "precision": 0.3479709267110842,
+            "recall": 0.8533234311177126,
+            "baseline_false_alarm_rate": 0.10405316641551718,
+            "precision_enrichment": 3.3441647063533493,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 118,
+              "PortScan": 908,
+              "Brute Force": 59,
+              "Web Attack": 1039,
+              "Bot": 381,
+              "Infiltration": 188
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 117,
+              "PortScan": 546,
+              "Brute Force": 58,
+              "Web Attack": 1016,
+              "Bot": 378,
+              "Infiltration": 183
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.9999333620071411,
+          "validation": {
+            "alerts": 8575,
+            "false_alarms": 847,
+            "flagged": 4282,
+            "flagged_false_alarms": 789,
+            "fraction_reviewed": 0.4993586005830904,
+            "precision": 0.18425969173283513,
+            "recall": 0.9315230224321134,
+            "baseline_false_alarm_rate": 0.09877551020408164,
+            "precision_enrichment": 1.865439027873744,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 48,
+              "PortScan": 291,
+              "Brute Force": 14,
+              "Web Attack": 326,
+              "Bot": 111,
+              "Infiltration": 57
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 45,
+              "PortScan": 237,
+              "Brute Force": 14,
+              "Web Attack": 326,
+              "Bot": 111,
+              "Infiltration": 56
+            }
+          },
+          "test": {
+            "alerts": 25881,
+            "false_alarms": 2693,
+            "flagged": 12931,
+            "flagged_false_alarms": 2550,
+            "fraction_reviewed": 0.49963293535798464,
+            "precision": 0.197200525868069,
+            "recall": 0.9468993687337541,
+            "baseline_false_alarm_rate": 0.10405316641551718,
+            "precision_enrichment": 1.8951900519834732,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 118,
+              "PortScan": 908,
+              "Brute Force": 59,
+              "Web Attack": 1039,
+              "Bot": 381,
+              "Infiltration": 188
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 117,
+              "PortScan": 771,
+              "Brute Force": 58,
+              "Web Attack": 1039,
+              "Bot": 380,
+              "Infiltration": 185
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "stage2": {
+        "model.zip": "706996f109535b4ce8c0350eddb8b346139c262f26fcadaa42d3269fec69ffe7",
+        "model.json": "aa6a6a2b094379054eec4472d8dee980605a89740bfdc633de9283363eb04681",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.9206690788269043,
+          "validation": {
+            "alerts": 8577,
+            "false_alarms": 848,
+            "flagged": 857,
+            "flagged_false_alarms": 545,
+            "fraction_reviewed": 0.0999183863821849,
+            "precision": 0.6359393232205367,
+            "recall": 0.6426886792452831,
+            "baseline_false_alarm_rate": 0.09886906843884809,
+            "precision_enrichment": 6.432136291583188,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 25,
+              "PortScan": 28,
+              "Brute Force": 307,
+              "Web Attack": 181,
+              "Bot": 123,
+              "Infiltration": 184
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 13,
+              "PortScan": 18,
+              "Brute Force": 273,
+              "Web Attack": 82,
+              "Bot": 0,
+              "Infiltration": 159
+            }
+          },
+          "test": {
+            "alerts": 25768,
+            "false_alarms": 2581,
+            "flagged": 2545,
+            "flagged_false_alarms": 1629,
+            "fraction_reviewed": 0.09876591120769947,
+            "precision": 0.6400785854616896,
+            "recall": 0.6311507167764432,
+            "baseline_false_alarm_rate": 0.10016299285936045,
+            "precision_enrichment": 6.390370007817442,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 71,
+              "PortScan": 75,
+              "Brute Force": 953,
+              "Web Attack": 504,
+              "Bot": 389,
+              "Infiltration": 589
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 46,
+              "PortScan": 51,
+              "Brute Force": 834,
+              "Web Attack": 209,
+              "Bot": 4,
+              "Infiltration": 485
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.999594509601593,
+          "validation": {
+            "alerts": 8577,
+            "false_alarms": 848,
+            "flagged": 2141,
+            "flagged_false_alarms": 693,
+            "fraction_reviewed": 0.24962107963157282,
+            "precision": 0.32368052312003737,
+            "recall": 0.8172169811320755,
+            "baseline_false_alarm_rate": 0.09886906843884809,
+            "precision_enrichment": 3.273830008019529,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 25,
+              "PortScan": 28,
+              "Brute Force": 307,
+              "Web Attack": 181,
+              "Bot": 123,
+              "Infiltration": 184
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 23,
+              "PortScan": 25,
+              "Brute Force": 286,
+              "Web Attack": 177,
+              "Bot": 1,
+              "Infiltration": 181
+            }
+          },
+          "test": {
+            "alerts": 25768,
+            "false_alarms": 2581,
+            "flagged": 6562,
+            "flagged_false_alarms": 2079,
+            "fraction_reviewed": 0.2546569388388699,
+            "precision": 0.31682413898201767,
+            "recall": 0.8055017435102674,
+            "baseline_false_alarm_rate": 0.10016299285936045,
+            "precision_enrichment": 3.1630857858537897,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 71,
+              "PortScan": 75,
+              "Brute Force": 953,
+              "Web Attack": 504,
+              "Bot": 389,
+              "Infiltration": 589
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 68,
+              "PortScan": 70,
+              "Brute Force": 877,
+              "Web Attack": 490,
+              "Bot": 10,
+              "Infiltration": 564
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.9999549388885498,
+          "validation": {
+            "alerts": 8577,
+            "false_alarms": 848,
+            "flagged": 4284,
+            "flagged_false_alarms": 703,
+            "fraction_reviewed": 0.4994753410283316,
+            "precision": 0.16409897292250233,
+            "recall": 0.8290094339622641,
+            "baseline_false_alarm_rate": 0.09886906843884809,
+            "precision_enrichment": 1.659760484382432,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 25,
+              "PortScan": 28,
+              "Brute Force": 307,
+              "Web Attack": 181,
+              "Bot": 123,
+              "Infiltration": 184
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 23,
+              "PortScan": 27,
+              "Brute Force": 292,
+              "Web Attack": 177,
+              "Bot": 1,
+              "Infiltration": 183
+            }
+          },
+          "test": {
+            "alerts": 25768,
+            "false_alarms": 2581,
+            "flagged": 13045,
+            "flagged_false_alarms": 2155,
+            "fraction_reviewed": 0.5062480596088171,
+            "precision": 0.16519739363740896,
+            "recall": 0.8349476946919798,
+            "baseline_false_alarm_rate": 0.10016299285936045,
+            "precision_enrichment": 1.649285718422609,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 71,
+              "PortScan": 75,
+              "Brute Force": 953,
+              "Web Attack": 504,
+              "Bot": 389,
+              "Infiltration": 589
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 71,
+              "PortScan": 75,
+              "Brute Force": 916,
+              "Web Attack": 493,
+              "Bot": 17,
+              "Infiltration": 583
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 45,
+      "stage2": {
+        "model.zip": "aa83d5b5d8aeb588f25e902a7ddd7a7b31ab3b123fc0fabf46a6d7231afd60ca",
+        "model.json": "7ccb1f9a1ab324fe4ec23930531e3f49562a90075e2cb6039ce3c7987ce1f90d",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.992621660232544,
+          "validation": {
+            "alerts": 8577,
+            "false_alarms": 848,
+            "flagged": 857,
+            "flagged_false_alarms": 480,
+            "fraction_reviewed": 0.0999183863821849,
+            "precision": 0.5600933488914819,
+            "recall": 0.5660377358490566,
+            "baseline_false_alarm_rate": 0.09886906843884809,
+            "precision_enrichment": 5.665000770568679,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 44,
+              "PortScan": 189,
+              "Brute Force": 82,
+              "Web Attack": 29,
+              "Bot": 203,
+              "Infiltration": 301
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 32,
+              "PortScan": 86,
+              "Brute Force": 40,
+              "Web Attack": 23,
+              "Bot": 77,
+              "Infiltration": 222
+            }
+          },
+          "test": {
+            "alerts": 25766,
+            "false_alarms": 2580,
+            "flagged": 2665,
+            "flagged_false_alarms": 1484,
+            "fraction_reviewed": 0.10343087790111,
+            "precision": 0.5568480300187617,
+            "recall": 0.5751937984496124,
+            "baseline_false_alarm_rate": 0.10013195684235038,
+            "precision_enrichment": 5.561141992815277,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 106,
+              "PortScan": 555,
+              "Brute Force": 256,
+              "Web Attack": 96,
+              "Bot": 630,
+              "Infiltration": 937
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 56,
+              "PortScan": 300,
+              "Brute Force": 135,
+              "Web Attack": 77,
+              "Bot": 223,
+              "Infiltration": 693
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.9997115731239319,
+          "validation": {
+            "alerts": 8577,
+            "false_alarms": 848,
+            "flagged": 2144,
+            "flagged_false_alarms": 759,
+            "fraction_reviewed": 0.24997085227935176,
+            "precision": 0.35401119402985076,
+            "recall": 0.8950471698113207,
+            "baseline_false_alarm_rate": 0.09886906843884809,
+            "precision_enrichment": 3.5806061452759788,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 44,
+              "PortScan": 189,
+              "Brute Force": 82,
+              "Web Attack": 29,
+              "Bot": 203,
+              "Infiltration": 301
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 40,
+              "PortScan": 180,
+              "Brute Force": 78,
+              "Web Attack": 29,
+              "Bot": 133,
+              "Infiltration": 299
+            }
+          },
+          "test": {
+            "alerts": 25766,
+            "false_alarms": 2580,
+            "flagged": 6696,
+            "flagged_false_alarms": 2283,
+            "fraction_reviewed": 0.25987735775828613,
+            "precision": 0.3409498207885305,
+            "recall": 0.8848837209302326,
+            "baseline_false_alarm_rate": 0.10013195684235038,
+            "precision_enrichment": 3.405005070712123,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 106,
+              "PortScan": 555,
+              "Brute Force": 256,
+              "Web Attack": 96,
+              "Bot": 630,
+              "Infiltration": 937
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 89,
+              "PortScan": 538,
+              "Brute Force": 233,
+              "Web Attack": 96,
+              "Bot": 402,
+              "Infiltration": 925
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.9998536109924316,
+          "validation": {
+            "alerts": 8577,
+            "false_alarms": 848,
+            "flagged": 4286,
+            "flagged_false_alarms": 833,
+            "fraction_reviewed": 0.4997085227935176,
+            "precision": 0.19435370975268315,
+            "recall": 0.9823113207547169,
+            "baseline_false_alarm_rate": 0.09886906843884809,
+            "precision_enrichment": 1.9657685949867492,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 44,
+              "PortScan": 189,
+              "Brute Force": 82,
+              "Web Attack": 29,
+              "Bot": 203,
+              "Infiltration": 301
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 41,
+              "PortScan": 182,
+              "Brute Force": 80,
+              "Web Attack": 29,
+              "Bot": 201,
+              "Infiltration": 300
+            }
+          },
+          "test": {
+            "alerts": 25766,
+            "false_alarms": 2580,
+            "flagged": 13007,
+            "flagged_false_alarms": 2523,
+            "fraction_reviewed": 0.5048125436621905,
+            "precision": 0.19397247635888368,
+            "recall": 0.977906976744186,
+            "baseline_false_alarm_rate": 0.10013195684235038,
+            "precision_enrichment": 1.9371685371562004,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 106,
+              "PortScan": 555,
+              "Brute Force": 256,
+              "Web Attack": 96,
+              "Bot": 630,
+              "Infiltration": 937
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 93,
+              "PortScan": 539,
+              "Brute Force": 244,
+              "Web Attack": 96,
+              "Bot": 623,
+              "Infiltration": 928
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 46,
+      "stage2": {
+        "model.zip": "94e24ff514395d95cfdb3b52483dafdb7ea94aff3d434df0186a33bf9138e9a2",
+        "model.json": "bc8599c3b2bce7717211c9f509ada04d0b79751312c5c665d5a4124b419e6bbb",
+        "label_map.json": "0a23485415403f0f75e24f9e2a0b1fb57ef4ff72c1243de0c4109469f57672bb"
+      },
+      "results": [
+        {
+          "review_fraction_target_validation": 0.1,
+          "cutoff": 0.989190936088562,
+          "validation": {
+            "alerts": 8577,
+            "false_alarms": 848,
+            "flagged": 857,
+            "flagged_false_alarms": 558,
+            "fraction_reviewed": 0.0999183863821849,
+            "precision": 0.6511085180863477,
+            "recall": 0.6580188679245284,
+            "baseline_false_alarm_rate": 0.09886906843884809,
+            "precision_enrichment": 6.58556339578609,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 18,
+              "PortScan": 246,
+              "Brute Force": 104,
+              "Web Attack": 166,
+              "Bot": 173,
+              "Infiltration": 141
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 11,
+              "PortScan": 54,
+              "Brute Force": 89,
+              "Web Attack": 132,
+              "Bot": 137,
+              "Infiltration": 135
+            }
+          },
+          "test": {
+            "alerts": 25781,
+            "false_alarms": 2593,
+            "flagged": 2622,
+            "flagged_false_alarms": 1719,
+            "fraction_reviewed": 0.10170280439083046,
+            "precision": 0.6556064073226545,
+            "recall": 0.6629386810644041,
+            "baseline_false_alarm_rate": 0.10057794499825452,
+            "precision_enrichment": 6.518391356415487,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 47,
+              "PortScan": 670,
+              "Brute Force": 351,
+              "Web Attack": 495,
+              "Bot": 564,
+              "Infiltration": 466
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 31,
+              "PortScan": 154,
+              "Brute Force": 298,
+              "Web Attack": 399,
+              "Bot": 412,
+              "Infiltration": 425
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.25,
+          "cutoff": 0.9995744824409485,
+          "validation": {
+            "alerts": 8577,
+            "false_alarms": 848,
+            "flagged": 2144,
+            "flagged_false_alarms": 827,
+            "fraction_reviewed": 0.24997085227935176,
+            "precision": 0.38572761194029853,
+            "recall": 0.9752358490566038,
+            "baseline_false_alarm_rate": 0.09886906843884809,
+            "precision_enrichment": 3.9013982636933258,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 18,
+              "PortScan": 246,
+              "Brute Force": 104,
+              "Web Attack": 166,
+              "Bot": 173,
+              "Infiltration": 141
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 16,
+              "PortScan": 242,
+              "Brute Force": 98,
+              "Web Attack": 158,
+              "Bot": 173,
+              "Infiltration": 140
+            }
+          },
+          "test": {
+            "alerts": 25781,
+            "false_alarms": 2593,
+            "flagged": 6456,
+            "flagged_false_alarms": 2542,
+            "fraction_reviewed": 0.25041697374035143,
+            "precision": 0.3937422552664188,
+            "recall": 0.9803316621673737,
+            "baseline_false_alarm_rate": 0.10057794499825452,
+            "precision_enrichment": 3.9147971781810815,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 47,
+              "PortScan": 670,
+              "Brute Force": 351,
+              "Web Attack": 495,
+              "Bot": 564,
+              "Infiltration": 466
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 44,
+              "PortScan": 665,
+              "Brute Force": 338,
+              "Web Attack": 478,
+              "Bot": 564,
+              "Infiltration": 453
+            }
+          }
+        },
+        {
+          "review_fraction_target_validation": 0.5,
+          "cutoff": 0.9999134540557861,
+          "validation": {
+            "alerts": 8577,
+            "false_alarms": 848,
+            "flagged": 4288,
+            "flagged_false_alarms": 841,
+            "fraction_reviewed": 0.4999417045587035,
+            "precision": 0.19612873134328357,
+            "recall": 0.9917452830188679,
+            "baseline_false_alarm_rate": 0.09886906843884809,
+            "precision_enrichment": 1.9837218499190366,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 18,
+              "PortScan": 246,
+              "Brute Force": 104,
+              "Web Attack": 166,
+              "Bot": 173,
+              "Infiltration": 141
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 18,
+              "PortScan": 243,
+              "Brute Force": 104,
+              "Web Attack": 162,
+              "Bot": 173,
+              "Infiltration": 141
+            }
+          },
+          "test": {
+            "alerts": 25781,
+            "false_alarms": 2593,
+            "flagged": 12938,
+            "flagged_false_alarms": 2569,
+            "fraction_reviewed": 0.5018424421085296,
+            "precision": 0.19856237440098934,
+            "recall": 0.9907443116081759,
+            "baseline_false_alarm_rate": 0.10057794499825452,
+            "precision_enrichment": 1.9742138736721582,
+            "false_alarms_by_assigned_type": {
+              "DoS/DDoS": 47,
+              "PortScan": 670,
+              "Brute Force": 351,
+              "Web Attack": 495,
+              "Bot": 564,
+              "Infiltration": 466
+            },
+            "flagged_false_alarms_by_type": {
+              "DoS/DDoS": 46,
+              "PortScan": 666,
+              "Brute Force": 348,
+              "Web Attack": 489,
+              "Bot": 564,
+              "Infiltration": 456
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
