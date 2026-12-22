@@ -590,6 +590,7 @@ REPORT_FILES += (
     # Full E1-E6 replay of 22/12 and the E2-E4 aggregates that are now the reported ones.
     "results/colab-full-replay-20261222.md",
     "results/thesis-export-20261222.md",
+    "e5-nsl-full-multiseed.md", "e5-cicids-full-multiseed.md",
     *(f"results/colab-full-replay-20261222/{name}" for name in (
         "e1.csv", "e2.csv", "e3.csv", "e4.csv", "e5.csv", "e6.csv",
         "manifest.json", "pip-freeze.txt", "report.md")),
