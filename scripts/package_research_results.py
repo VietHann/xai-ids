@@ -561,6 +561,7 @@ SOURCE_FILES += (
 REPORT_FILES += (
     # E7/E8, validation tuning, and the E2/E3 rerun with the tuned settings.
     "closeout-20261221.md",
+    "results/test-suite-20261222-current-head.md",
     "e7-fine15-cicids.md",
     "e8-unsw-nb15.md",
     "e2-e3-tuned-tabnet.md",
