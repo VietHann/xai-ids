@@ -200,6 +200,7 @@ REPORT_FILES = (
     "results/test-suite-20261217-run-study-orchestration.md",
     "source-snapshots/e6_stage1_simargl_refit-c507af8.py",
     "source-snapshots/tabnet_model-2ae7adc.py",
+    "source-snapshots/e5_explain_alerts-17bd38b.py",
     "source-snapshots/e6_stage1_real_neighbors-grouped-e5-f5b1a36b.py",
     "results/cicids-flowlint-audit-20261217.json",
     "results/cicids-flowlint-labels-v4-20261217.txt",
@@ -556,6 +557,51 @@ SOURCE_FILES += (
     "scripts/report_ctu_idseval6_transfer.py",
     "tests/test_ctu_idseval6_report.py",
     "tests/test_ctu_posthoc_xai.py",
+)
+REPORT_FILES += (
+    # E7/E8, validation tuning, and the E2/E3 rerun with the tuned settings.
+    "closeout-20261221.md",
+    "e7-fine15-cicids.md",
+    "e8-unsw-nb15.md",
+    "e2-e3-tuned-tabnet.md",
+    "tabnet-tuning-protocol.md",
+    "results/cicids-raw-duplicates-stage2-20261222.json",
+    "results/e2-tuned-20261221/runs.csv",
+    "results/e2-tuned-20261221/summary.json",
+    "results/e7-fine15-cicids-20261221.json",
+    "results/e7-fine15-cicids-per-class-20261221.csv",
+    "results/e8-unsw-nb15-20261221.json",
+    "results/e8-unsw-nb15-per-class-20261221.csv",
+    "results/kmeans-smote-tuning-cic-seed42-best-20261221.json",
+    "results/kmeans-smote-tuning-cic-seed42-trials-20261221.json",
+    "results/kmeans-smote-tuning-nsl-seed42-best-20261221.json",
+    "results/kmeans-smote-tuning-nsl-seed42-trials-20261221.json",
+    "results/tabnet-tuning-cic-seed42-best-20261221.json",
+    "results/tabnet-tuning-cic-seed42-trials-20261221.json",
+    "results/tabnet-tuning-nsl-seed42-best-20261221.json",
+    "results/tabnet-tuning-nsl-seed42-trials-20261221.json",
+    "results/e3-tuned-20261221/run_e3_all.sh",
+    *(f"results/e3-tuned-20261221/{dataset}_{kind}_seed{seed}.json"
+      for dataset in ("cicids-2017", "nsl-kdd") for kind in ("single", "two-lgbm", "two-tabnet")
+      for seed in range(42, 47)),
+)
+SOURCE_FILES += (
+    "Framework/study_report.py",
+    "Framework/alert_narrative.py",
+    "Framework/stage1_lime.py",
+    "Framework/tabnet_tuning.py",
+    "Framework/kmeans_smote_tuning.py",
+    "Framework/e7_fine_cicids.py",
+    "Framework/e8_unsw_nb15.py",
+    "tests/test_study_report.py",
+    "tests/test_alert_narrative.py",
+    "tests/test_stage1_lime.py",
+    "tests/test_tabnet_tuning.py",
+    "tests/test_kmeans_smote_tuning.py",
+    "tests/test_stage2_tabnet_config.py",
+    "tests/test_e2_tabnet_config.py",
+    "tests/test_e7_fine_cicids.py",
+    "tests/test_e8_unsw_nb15.py",
 )
 EXPECTED_COUNTS = {".csv": 21, ".png": 11, ".svg": 1}
 FIXED_ZIP_TIMESTAMP = (2026, 12, 18, 0, 0, 0)

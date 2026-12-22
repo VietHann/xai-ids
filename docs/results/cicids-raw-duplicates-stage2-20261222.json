@@ -1,0 +1,87 @@
+{
+  "scope": "cic_core.py detect-and-explain, seed-42 Core bundle, one sample; not a full census",
+  "sampling": "random.seed(0); up to 200 rows per label, once from all raw rows and once from distinct 15-feature vectors",
+  "source_files": [
+    "Friday-WorkingHours-Afternoon-DDos",
+    "Friday-WorkingHours-Afternoon-PortScan",
+    "Tuesday-WorkingHours"
+  ],
+  "population": {
+    "DDoS": {
+      "rows": 128027,
+      "distinct_vectors": 438
+    },
+    "PortScan": {
+      "rows": 158930,
+      "distinct_vectors": 2237
+    },
+    "FTP-Patator": {
+      "rows": 7938,
+      "distinct_vectors": 571
+    },
+    "SSH-Patator": {
+      "rows": 5897,
+      "distinct_vectors": 136
+    }
+  },
+  "counts": {
+    "rows": 1536,
+    "alerts": 1535,
+    "non_alerts": 1,
+    "explained": 0,
+    "flagged_for_review": 649
+  },
+  "sampled": {
+    "DDoS/raw": 200,
+    "DDoS/distinct": 200,
+    "PortScan/raw": 200,
+    "PortScan/distinct": 200,
+    "FTP-Patator/raw": 200,
+    "FTP-Patator/distinct": 200,
+    "SSH-Patator/raw": 200,
+    "SSH-Patator/distinct": 136
+  },
+  "predicted_attack_class": {
+    "DDoS/raw": {
+      "DoS/DDoS": 129,
+      "Web Attack": 71
+    },
+    "DDoS/distinct": {
+      "DoS/DDoS": 185,
+      "Web Attack": 13,
+      "Bot": 1
+    },
+    "PortScan/raw": {
+      "Infiltration": 5,
+      "PortScan": 175,
+      "DoS/DDoS": 4,
+      "Brute Force": 5,
+      "Web Attack": 4,
+      "Bot": 7
+    },
+    "PortScan/distinct": {
+      "PortScan": 172,
+      "Infiltration": 12,
+      "Web Attack": 6,
+      "Bot": 5,
+      "DoS/DDoS": 4,
+      "Brute Force": 1
+    },
+    "FTP-Patator/raw": {
+      "Brute Force": 99,
+      "Web Attack": 101
+    },
+    "FTP-Patator/distinct": {
+      "Brute Force": 199,
+      "Web Attack": 1
+    },
+    "SSH-Patator/raw": {
+      "Brute Force": 105,
+      "Web Attack": 95
+    },
+    "SSH-Patator/distinct": {
+      "Brute Force": 124,
+      "Web Attack": 12
+    }
+  }
+}

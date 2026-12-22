@@ -54,6 +54,7 @@ Receipt từng seed: [docs/results/e3-tuned-20261221/](results/e3-tuned-20261221
 ## Đọc đúng kết quả
 
 - **Tuning có giúp không?** Không đồng đều. TabNet k-Means SMOTE tăng ở cả hai bộ (+0,016 NSL, +0,048 CIC). TabNet SMOTE tăng trên CIC (+0,032) nhưng giảm nhẹ trên NSL. Các cấu hình không resample giảm nhẹ. Với 5 seed, chênh lệch thường nằm trong khoảng SD, nên không nên kết luận là tuning cải thiện rõ rệt.
+- **So trong cùng bản đã tuning:** k-Means SMOTE cao hơn không resample +0,022 (NSL) và +0,063 (CIC). Trên CIC, SMOTE thường (0,7726) cao hơn k-Means SMOTE (0,7158).
 - **LightGBM vẫn cao hơn TabNet trên E2 và E3 ở cả hai bộ.** Macro-F1 end-to-end của hai tầng TabNet thấp hơn LightGBM một tầng trên cả hai bộ, và thấp hơn hai tầng dùng LightGBM làm Stage 2.
 - **Tuning chỉ dùng seed 42, validation.** Các seed 43–46 không được dùng để chọn cấu hình, nhưng vẫn cùng một split dữ liệu. Phương sai giữa seed của CIC vẫn lớn (SD tới 0,10).
 - **CIC là chia theo dòng, không phải holdout theo ngày.** Số liệu này không chứng minh chất lượng khi chuyển capture.
@@ -61,6 +62,6 @@ Receipt từng seed: [docs/results/e3-tuned-20261221/](results/e3-tuned-20261221
 ## Giới hạn
 
 - TabNet được tuning với `resample=none`, rồi cố định khi tuning bộ lấy mẫu. Không có tuning kết hợp.
-- k-Means SMOTE trên NSL có lỗi cụm (lớp R2L, U2R) và chuyển sang SMOTE dự phòng ở cấu hình 50 cụm. Nhật ký nằm trong receipt tuning.
+- k-Means SMOTE trên NSL có lỗi cụm (lớp U2R) và chuyển sang SMOTE dự phòng ở cấu hình 50 cụm. Nhật ký nằm trong receipt tuning.
 - Kết quả E2 CIC có thể phụ thuộc vào chia ngẫu nhiên theo dòng.
 - Chưa có holdout độc lập hay E6 đầy đủ. Các mục đó vẫn bị chặn như trong [sổ đóng dự án](closeout-20261221.md).

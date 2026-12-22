@@ -86,8 +86,9 @@ python Framework/nsl_core.py detect-and-explain \
 CSV cần 41 cột đặc trưng có tên, không nhãn và không difficulty. Xem
 [schema](../Framework/NSL_preprossing.py) và [kiểm chứng CSV thô](core-nsl-raw-csv.md).
 Thêm `--use-alert-id` nếu có cột `alert_id` duy nhất. CLI chấm toàn bộ
-các dòng, mặc định giải thích tối đa 20 cảnh báo theo thứ tự CSV (điều
-chỉnh bằng `--max-explained`). Nhánh không có cảnh báo không khởi tạo TabNet.
+các dòng và mặc định giải thích mọi cảnh báo, gồm LIME Stage 1, xác suất từng
+lớp và ghi chú cho analyst. Dùng `--max-explained N` để chỉ giải thích N cảnh
+báo đầu theo thứ tự CSV, `--no-stage1-lime` để bỏ LIME Stage 1. Nhánh không có cảnh báo không khởi tạo TabNet.
 Đặt hai file báo cáo ngoài thư mục bundle.
 
 ## Kết quả kiểm chứng lại từ đầu

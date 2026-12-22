@@ -331,6 +331,8 @@ def detect(args, dataset=DATASET):
     extra.extend(["--portable-bundle", root])
     if getattr(args, "stage1_lime", False):
         extra.append("--stage1-lime")
+    if args.max_explained is not None:
+        extra.extend(["--max-explained", args.max_explained])
     if schema == 2:
         extra.extend(["--review-policy", root / "review_policy.json"])
     if detections:
@@ -349,7 +351,7 @@ def detect(args, dataset=DATASET):
         run("e5_explain_alerts.py", "--input-csv", args.input_csv, flag, p["transform"],
             "--prepared-dir", p["prepared"], "--stage1-dir", p["stage1"], "--e2-root", p["experiment"],
             "--dataset", dataset, "--seed", seed, "--out-json", args.out_json, "--out-html", args.out_html,
-            "--max-explained", args.max_explained, *extra)
+            *extra)
     except (OSError, subprocess.CalledProcessError) as exc:
         if async_xai:
             update_job(job_status, state="failed", phase="failed", error=str(exc),
@@ -381,15 +383,15 @@ def main(dataset=DATASET):
     d.add_argument("--async-xai", action="store_true",
                    help="Run explanation work in a detached local Docker job; requires detections and job status paths")
     d.add_argument("--job-status-json", type=Path, help="Durable status receipt for --async-xai")
-    if dataset == DATASET:
-        d.add_argument("--stage1-lime", action="store_true")
+    d.add_argument("--stage1-lime", action=argparse.BooleanOptionalAction, default=True,
+                   help="Include LIME for the Stage 1 Attack probability in every explained alert")
     d.add_argument("--use-alert-id", action="store_true")
-    d.add_argument("--max-explained", type=int, default=20)
+    d.add_argument("--max-explained", type=int, help="Default: explain every alert")
     for cmd in (t, d):
         cmd.add_argument("--threads", type=int, default=2, help="CPU thread budget")
     a = p.parse_args()
     if a.threads < 1 or (a.command == "train" and not 0 <= a.seed < 2**32) or (
-        a.command == "detect-and-explain" and a.max_explained < 0
+        a.command == "detect-and-explain" and a.max_explained is not None and a.max_explained < 0
     ):
         p.error("Invalid CPU budget, seed or explanation limit")
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "LOKY_MAX_CPU_COUNT"):

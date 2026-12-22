@@ -1,4 +1,4 @@
-"""Run the offline E1–E6 research commands in dependency order."""
+"""Run the offline E1–E6 research commands in dependency order, then verify outputs and build tables and charts."""
 import argparse
 from dataclasses import dataclass
 import fcntl
@@ -16,7 +16,7 @@ import sys
 import tempfile
 
 CODE = Path(__file__).resolve().parents[1] / "Framework"
-PHASES = ("e1", "e2", "e3", "e4", "e5", "e6")
+PHASES = ("e1", "e2", "e3", "e4", "e5", "e6", "report")
 SEEDS = range(42, 47)
 
 
@@ -290,27 +290,28 @@ def study_plan(args):
                         input_roots=(seed_bundle, source)))
     if "e6" in selected:
         for dataset, directory in prepared.items():
-            stage1 = e3 / dataset / "stage1/seed42"
             out = args.work / "reports/e6" / f"{dataset}.json"
             prefix = {"nsl-kdd": "nsl-seed", "cicids-2017": "cic-seed"}[dataset]
-            e6_extra = []
-            e6_roots = (directory, e2, stage1)
             if args.core_bundles_root is not None:
-                # Same configuration as the published E6 report: 30 anchors per class, Core bundles for seeds 42-46.
+                # Published E6 configuration: 30 anchors per class, with both the models (seeds 42-46) and the
+                # seed-42 reference gate taken from the Core bundles. Every bundle is a declared input.
+                bundles = tuple(args.core_bundles_root / f"{prefix}{seed}" for seed in SEEDS)
+                stage1 = bundles[0] / "experiment" / dataset / "stage1" / "seed42"
                 e6_extra = ["--per-class", "30", "--core-bundles-root", args.core_bundles_root]
-                e6_roots = e6_roots + tuple(args.core_bundles_root / f"{prefix}{seed}" for seed in range(42, 47))
+                e6_roots = (directory, e2, *bundles)
+            else:
+                stage1 = e3 / dataset / "stage1/seed42"
+                e6_extra = []
+                e6_roots = (directory, e2, stage1)
             jobs.append(command("e6_real_neighbors.py", "--prepared-dir", directory, "--e2-root", e2,
                                 "--stage1-dir", stage1, "--dataset", dataset, "--out", out, *e6_extra,
                                 report=out, input_roots=e6_roots))
             if args.core_bundles_root is not None:
-                bundle = args.core_bundles_root / f"{prefix}42"
-                core_gate = (bundle / "experiment" / dataset /
-                             "stage1" / "seed42")
                 stage1_out = args.work / "reports/e6-stage1" / f"{dataset}.json"
                 jobs.append(command("e6_stage1_real_neighbors.py", "--prepared-dir", directory,
-                                    "--stage1-dir", core_gate, "--core-bundles-root", args.core_bundles_root,
+                                    "--stage1-dir", stage1, "--core-bundles-root", args.core_bundles_root,
                                     "--dataset", dataset, "--out", stage1_out, report=stage1_out,
-                                    input_roots=(directory, bundle)))
+                                    input_roots=(directory, *bundles)))
         if args.simargl2021 is not None:
             out = args.work / "reports/e6-stage1/simargl2021-public-LABEL.json"
             rebuild = args.work / "e6-stage1/simargl2021-public-LABEL-rebuild"
@@ -320,8 +321,26 @@ def study_plan(args):
                 "--stage1-rebuild-dir", rebuild, "--out", out,
                 report=out, input_roots=(args.simargl2021, args.work / "e1")))
 
+    if "report" in selected:
+        # Covers the experiments of this command, or all six when only the report is requested.
+        covered = [phase for phase in PHASES[:-1] if phase in selected] or list(PHASES[:-1])
+        out = args.work / "report/manifest.json"
+        folders = {"e1": ("e1",), "e2": (), "e3": ("reports/e3",), "e4": ("reports/e4",), "e5": ("e5",)}
+        roots = [args.work / folder for phase in covered for folder in folders.get(phase, ())]
+        if "e6" in covered:
+            # The report reads every E6 file, including those of earlier commands, so declare both folders.
+            stage2, stage1 = args.work / "reports/e6", args.work / "reports/e6-stage1"
+            if prepared or stage2.exists():
+                roots.append(stage2)
+            if args.core_bundles_root is not None or args.simargl2021 is not None or stage1.exists():
+                roots.append(stage1)
+        if "e2" in covered:
+            roots.append(e2)
+        jobs.append(command("study_report.py", "--work", args.work, "--e2-root", e2, "--stages", *covered,
+                            "--out", out, report=out, input_roots=tuple(roots)))
+
     inputs = []
-    if selected - {"e5"}:
+    if selected - {"e5", "report"}:
         inputs.extend(directory / "meta.json" for directory in prepared.values())
     if "e1" in selected and args.simargl2021:
         inputs.append(args.simargl2021 / "meta.json")
@@ -331,7 +350,8 @@ def study_plan(args):
     # E2 is only a prerequisite for the NSL/CICIDS Stage 2 E6 path.
     if "e2" not in selected and (selected & {"e3", "e4"} or (prepared and "e6" in selected)):
         inputs.append(e2 / "manifest.json")
-    if "e3" not in selected and selected & {"e4", "e6"}:
+    e6_uses_e3_gate = "e6" in selected and args.core_bundles_root is None
+    if "e3" not in selected and ("e4" in selected or e6_uses_e3_gate):
         seeds = SEEDS if "e4" in selected else (42,)
         inputs.extend(e3 / dataset / "stage1" / f"seed{seed}/score_manifest.json"
                       for dataset in prepared for seed in seeds)

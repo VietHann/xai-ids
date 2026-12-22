@@ -51,8 +51,12 @@ E6_STAGE1_RECORDED_SOURCE_HASHES = {
         ("861f893abb4b674569952a9df65018952a7366845296bfe5b5920fdee9780757",
          "All_models-f394d44.py"),
     ),
-    "e5_explain_alerts.py": ("fa59381844cb94fbb8514bb896a9893acd9da285a1788d0a1706e04325edc70b",
-                             "e5_explain_alerts-2657a68.py"),
+    "e5_explain_alerts.py": (
+        ("fa59381844cb94fbb8514bb896a9893acd9da285a1788d0a1706e04325edc70b",
+         "e5_explain_alerts-2657a68.py"),
+        ("b0eeaa5055d4b0957cb09fbb61453a7e73fe53fb894d61c966716404f901ac00",
+         "e5_explain_alerts-17bd38b.py"),
+    ),
     "e6_stage1_real_neighbors.py": ("6e795b63e96f21c87fe5587505b1c4be40d86e19352d53d1ea4f84362088e9b3",
                                     "e6_stage1_real_neighbors-37f40bf.py"),
     "e6_explanation_audit.py": (

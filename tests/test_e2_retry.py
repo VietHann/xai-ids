@@ -11,8 +11,9 @@ import pytest
 FW = Path(__file__).resolve().parents[1] / "Framework"
 sys.path.insert(0, str(FW))
 
-from e2_budget_matrix import (ARTIFACTS, PRIOR_LAUNCHER_SHA256, SOURCES, archive_incomplete, epoch_plan, launch_run,
-                              launcher_lock, matrix_plan, run_matrix)
+from e2_budget_matrix import (ARTIFACTS, COMPATIBLE_RECIPES, PRIOR_LAUNCHER_SHA256, SOURCES, archive_incomplete,
+                              epoch_plan, launch_run, launcher_lock, matching_recipe, matrix_plan, run_matrix,
+                              same_record)
 from experiment_identity import DATASETS
 from threshold_audit import file_sha256
 import e2_budget_matrix
@@ -157,3 +158,52 @@ def test_e2_tabnet_launch_passes_checkpoint_directory(tmp_path, monkeypatch):
     option = argv.index("--checkpoint-dir")
     assert Path(argv[option + 1]) == job / ".checkpoints"
     assert result == {"ok": True}
+
+
+def test_recipe_accepts_only_reviewed_earlier_versions():
+    current = {name: f"current {name}" for name in SOURCES}
+    assert matching_recipe(dict(current), current)
+    for prior in COMPATIBLE_RECIPES:
+        assert set(prior) <= {"e2_budget_matrix.py", "stage2.py"}
+        assert matching_recipe({**current, **prior}, current)
+        # A reviewed launcher does not excuse any other changed file.
+        assert not matching_recipe({**current, **prior, "stage2.py": "unknown"}, current)
+        assert not matching_recipe({**current, **prior, "All_models.py": "unknown"}, current)
+    assert not matching_recipe({**current, "e2_budget_matrix.py": "unknown"}, current)
+    old_stage2 = COMPATIBLE_RECIPES[1]["stage2.py"]
+    assert not matching_recipe({**current, "stage2.py": old_stage2}, current)
+
+
+def test_receipt_without_normal_index_is_valid_only_for_index_zero():
+    record = {"binding": {"seed": 42, "normal_index": 0}, "files_sha256": {"a": "1"}}
+    legacy = {"binding": {"seed": 42}, "files_sha256": {"a": "1"}}
+    assert same_record(record, record) and same_record(legacy, record)
+    assert not same_record(legacy, {**record, "binding": {"seed": 42, "normal_index": 3}})
+    assert not same_record({**legacy, "files_sha256": {"a": "2"}}, record)
+    assert not same_record({**legacy, "binding": {"seed": 43}}, record)
+
+
+@pytest.mark.parametrize("prior", COMPATIBLE_RECIPES)
+def test_e2_resume_reuses_receipt_written_by_an_earlier_version(tmp_path, prior):
+    data = prepared(tmp_path / "prepared", "nsl-kdd")
+    out = tmp_path / "matrix"
+    out.mkdir()
+    plan = epoch_plan(2048, 2048, 2)
+    code = {**{name: file_sha256(FW / name) for name in SOURCES}, **prior}
+    (out / "manifest.json").write_text(json.dumps({"code_sha256": code, "datasets": {"nsl-kdd": {
+        "seeds": [42], "attack_rows": 96, "balanced_rows": 96, "tabnet_budget": plan,
+        "data_sha256": {name: file_sha256(data / name) for name in ARTIFACTS}}}}), encoding="utf-8")
+    args = (FW, out, "nsl-kdd", data, "lgbm", "none", 42, plan, 96, 1)
+    launch_run(*args)
+    marker = out / "nsl-kdd/lgbm_none/seed42/complete.json"
+    executed = json.loads((marker.parent / "executed_code.json").read_text(encoding="utf-8"))
+    assert executed == {"matrix_recipe_sha256": code,
+                        "executed_sha256": {name: file_sha256(FW / name) for name in SOURCES}}
+    legacy = json.loads(marker.read_text(encoding="utf-8"))
+    del legacy["binding"]["normal_index"]
+    marker.write_text(json.dumps(legacy), encoding="utf-8")
+    assert launch_run(*args) == legacy
+    legacy["metrics"]["test"]["macro_f1"] = 0.123
+    marker.write_text(json.dumps(legacy), encoding="utf-8")
+    with pytest.raises(ValueError, match="Resume refused"):
+        launch_run(*args)

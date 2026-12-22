@@ -1,7 +1,5 @@
 # Giao thức tuning TabNet Stage 2 (khóa trước khi chạy, 21/12/2026)
 
-Written for: người đọc kết quả tuning và người rà soát E2.
-
 ## Mục tiêu
 
 Yêu cầu gốc (DOCX mục 4.1, E2) là tinh chỉnh siêu tham số TabNet trên validation. Trước đây TabNet dùng tham số cố định, nên E2 chỉ so các phương pháp resampling với một cấu hình duy nhất. Tài liệu này khóa cách tuning, để kết quả không phụ thuộc vào việc chọn sau khi đã xem test.
@@ -10,7 +8,7 @@ Yêu cầu gốc (DOCX mục 4.1, E2) là tinh chỉnh siêu tham số TabNet tr
 
 - Dữ liệu: NSL-KDD và CICIDS-2017, seed 42 (bộ prepared hiện có).
 - Stage 2, chỉ tấn công (attack-only), giống `Framework/stage2.py`.
-- Không resampling (`resample=none`). k-Means SMOTE chưa được tuning trong đợt này, sẽ ghi riêng.
+- Không resampling (`resample=none`). k-Means SMOTE được tuning ở đợt riêng, ghi ở cuối tài liệu.
 - Tuning chỉ trên seed 42. Cấu hình chọn được sẽ dùng để chạy lại E2 trên 5 seed ở bước sau, không thay bảng E2 cũ.
 
 ## Lưới tìm kiếm (24 cấu hình, cố định)
@@ -58,7 +56,7 @@ Receipt: `docs/results/tabnet-tuning-*-20261221.json` (trials và best).
 Ghi chú vận hành:
 - CICIDS trên Colab bị ngắt kết nối giữa chừng (lần đầu sau 16 cấu hình, lần hai sau 18). Phần còn lại được chạy tiếp bằng `--resume`, không chạy lại cấu hình đã có. Các cấu hình đã ghi không đổi.
 - Validation NSL rất sát 1 (0,9997 cho cấu hình tốt nhất, và nhiều cấu hình khác trên 0,95). Điều này khớp với ghi chú đã có trong sổ: validation NSL tách quá dễ.
-- Tuning chỉ trên seed 42. Chưa chạy lại E2/E3 với cấu hình mới; đó là bước tiếp theo và chưa làm.
+- Tuning chỉ trên seed 42. E2/E3 đã chạy lại với cấu hình mới trên 5 seed: [kết quả](e2-e3-tuned-tabnet.md).
 
 ## Tuning k-Means SMOTE (21/12/2026, seed 42)
 
@@ -75,8 +73,8 @@ Receipt: `docs/results/kmeans-smote-tuning-{nsl,cic}-seed42-{trials,best}-202612
 
 Ghi chú:
 - Mặc định cũ (100 cụm, k=2) không được chọn ở cả hai bộ. Trên NSL nó đạt 0,9673, thấp hơn lựa chọn.
-- Ở NSL, cấu hình 50 cụm gặp lỗi của k-Means SMOTE với lớp 3 (R2L) và lớp 4 (U2R): không đủ mẫu trong cụm, nên dùng SMOTE dự phòng. Nhật ký lưu trong `fallback_reasons`.
-- Ở CIC, cả 6 cấu hình đều có dự phòng SMOTE cho 2–3 lớp. Chênh lệch giữa các cấu hình (0,74–0,79) lớn hơn chênh lệch trên NSL, nên không nên diễn giải lựa chọn 200/2 là tối ưu ổn định; chỉ có một seed.
+- Ở NSL, cấu hình 50 cụm gặp lỗi của k-Means SMOTE với lớp 3 của Stage 2 (U2R): không đủ mẫu trong cụm, nên dùng SMOTE dự phòng. Nhật ký lưu trong `fallback_reasons`.
+- Ở CIC, cả 6 cấu hình đều có dự phòng SMOTE cho 2–3 lớp. Khoảng macro-F1 giữa các cấu hình là 0,74–0,79 (NSL: 0,94–1,00) và ba cấu hình đầu chỉ cách nhau 0,009, nên không nên diễn giải lựa chọn 200/2 là tối ưu ổn định; chỉ có một seed.
 - TabNet được cố định theo cấu hình tuning với `resample=none`, không tuning lại cùng lúc với bộ lấy mẫu. Đây là hạn chế của giao thức này.
 - Validation NSL tiếp tục rất sát 1.
-- Chưa chạy E2/E3 với bộ lấy mẫu hoặc cấu hình TabNet mới. Đây là bước còn lại.
+- E2/E3 đã chạy lại với bộ lấy mẫu và cấu hình TabNet này: [kết quả](e2-e3-tuned-tabnet.md).

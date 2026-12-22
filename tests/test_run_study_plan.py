@@ -194,3 +194,52 @@ def test_e2_plan_passes_tuned_configs_when_given(tmp_path):
     assert argv[argv.index("--cicids-tabnet-config") + 1] == str(tmp_path / "cic-tabnet.json")
     assert argv[argv.index("--nsl-kmeans-config") + 1] == str(tmp_path / "nsl-kmeans.json")
     assert argv[argv.index("--cicids-kmeans-config") + 1] == str(tmp_path / "cic-kmeans.json")
+
+
+def test_e6_with_core_bundles_declares_every_bundle_and_uses_the_core_gate(tmp_path):
+    root = tmp_path / "core"
+    jobs, inputs = run_study.study_plan(args(tmp_path, root))
+    for dataset, prefix in (("nsl-kdd", "nsl-seed"), ("cicids-2017", "cic-seed")):
+        bundles = {root / f"{prefix}{seed}" for seed in range(42, 47)}
+        for job in (job for job in jobs if dataset in job.argv):
+            assert bundles <= set(job.input_roots)
+            gate = root / f"{prefix}42/experiment" / dataset / "stage1/seed42"
+            assert job.argv[job.argv.index("--stage1-dir") + 1] == str(gate)
+    assert not any(tmp_path / "e3" in path.parents for path in inputs)
+
+
+def test_e6_without_core_bundles_still_uses_and_requires_the_e3_gate(tmp_path):
+    jobs, inputs = run_study.study_plan(args(tmp_path))
+    gate = tmp_path / "e3/nsl-kdd/stage1/seed42"
+    job = next(job for job in jobs if "nsl-kdd" in job.argv)
+    assert job.argv[job.argv.index("--stage1-dir") + 1] == str(gate) and gate in job.input_roots
+    assert gate / "score_manifest.json" in inputs
+
+
+def test_report_runs_last_and_covers_the_selected_experiments(tmp_path):
+    value = args(tmp_path, tmp_path / "core")
+    value.stages = ["e3", "e6", "report"]
+    jobs, _ = run_study.study_plan(value)
+    job = jobs[-1]
+    assert "study_report.py" in job.argv[1] and job.report == value.work / "report/manifest.json"
+    start = job.argv.index("--stages") + 1
+    assert job.argv[start:job.argv.index("--out")] == ("e3", "e6")
+    assert set(job.input_roots) == {value.work / "reports" / name for name in ("e3", "e6", "e6-stage1")}
+    assert "report" in run_study.PHASES
+
+
+def test_report_alone_needs_no_dataset_and_covers_all_experiments(tmp_path):
+    value = args(tmp_path)
+    value.stages, value.nsl_kdd, value.cicids_2017 = ["report"], None, None
+    jobs, inputs = run_study.study_plan(value)
+    assert len(jobs) == 1 and inputs == []
+    assert all(phase in jobs[0].argv for phase in ("e1", "e2", "e3", "e4", "e5", "e6"))
+
+
+def test_report_alone_declares_existing_stage1_e6_reports(tmp_path):
+    value = args(tmp_path)
+    value.stages, value.nsl_kdd, value.cicids_2017 = ["report"], None, None
+    folder = value.work / "reports/e6-stage1"
+    folder.mkdir(parents=True)
+    jobs, _ = run_study.study_plan(value)
+    assert folder in jobs[0].input_roots

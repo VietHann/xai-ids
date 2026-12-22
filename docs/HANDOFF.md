@@ -1,6 +1,6 @@
 # XAI-IDS | Bàn giao cho người tiếp quản
 
-**Sổ đóng 21/12/2026:** trạng thái đã đóng, đã trả lời có giới hạn và bị chặn của từng mục nằm ở [closeout-20261221.md](closeout-20261221.md). Bổ sung E7 (CICIDS 15 nhãn, 5 seed, macro-F1 0,8245 ± 0,034) và suite 490 passed trên image `packet`. E8 UNSW-NB15 10 lớp đã chạy 5 seed (macro-F1 0,5014 ± 0,0031) trên mirror Hugging Face chưa xác minh với bản gốc; nguồn chính thức trả 503 khi kiểm tra. Xem [e8-unsw-nb15.md](e8-unsw-nb15.md).
+**Sổ đóng 21/12/2026:** trạng thái đã đóng, đã trả lời có giới hạn và bị chặn của từng mục nằm ở [closeout-20261221.md](closeout-20261221.md). Bổ sung E7 (CICIDS 15 nhãn, 5 seed, macro-F1 0,8245 ± 0,034) và suite 490 passed trên image `packet` tại thời điểm đó; suite hiện hành ở [receipt 22/12](results/test-suite-20261222-current-head.md). TabNet và k-Means SMOTE đã được tuning trên validation, E2/E3 đã chạy lại ([kết quả](e2-e3-tuned-tabnet.md)). E8 UNSW-NB15 10 lớp đã chạy 5 seed (macro-F1 0,5014 ± 0,0031) trên mirror Hugging Face chưa xác minh với bản gốc; nguồn chính thức trả 503 khi kiểm tra. Xem [e8-unsw-nb15.md](e8-unsw-nb15.md).
 
 **Kiểm thử source:** full suite trên checkout local commit `be8f26b` đạt 473 passed,
 0 skipped, 19 warnings trong 76,87 giây. Verifier SIMARGL strict-forward qua vì

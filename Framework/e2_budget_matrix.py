@@ -61,10 +61,36 @@ SOURCES = ("e2_budget_matrix.py", "experiment_identity.py", "stage2.py", "All_mo
 PRIOR_LAUNCHER_SHA256 = "651567ee26b5c8c18588cbdc76c640f0786838a6b63423b3d63dd15f524be12f"
 
 
+STAGE2_WITHOUT_TUNED_FLAGS_SHA256 = "5fbe3c55526948207d43f9dd70bd1a6e127ef8a2b4756da51dd40dad13f21f80"
+# Earlier recipes that train identically to the current one. Each entry is an exact set of file hashes; all other
+# recipe files, the data and the configuration must still match. Add an entry only after reviewing the diff.
+COMPATIBLE_RECIPES = (
+    # Launcher-only recovery change, accepted since then; all other files must be the current ones.
+    {"e2_budget_matrix.py": PRIOR_LAUNCHER_SHA256},
+    # 24f261a: before the normal_index binding and before the optional tuned-setting flags in stage2.py.
+    {"e2_budget_matrix.py": "9b42320c5fdd665896289c211a322bea8e091a045f095f485cbeb54421e339c4",
+     "stage2.py": STAGE2_WITHOUT_TUNED_FLAGS_SHA256},
+    # c337d06: normal_index binding added, tuned-setting flags not yet present.
+    {"e2_budget_matrix.py": "3455f18ac2873ad3f2f00f15957c5a14d63045c17bff2b71631b5bb8db9b4f65",
+     "stage2.py": STAGE2_WITHOUT_TUNED_FLAGS_SHA256},
+    # 9645165: tuned-setting flags; only the resume rules changed afterwards.
+    {"e2_budget_matrix.py": "798c5688d5b2f5b6907742fe7a3e547506b8e4e4c13875cde9aca96d9f475794"},
+)
+
+
 def matching_recipe(recorded, current):
-    # Recovery changes scheduling only. Retain the prior receipt binding when
-    # every other recipe file and every input/configuration still matches.
-    return recorded == current or recorded == {**current, "e2_budget_matrix.py": PRIOR_LAUNCHER_SHA256}
+    return recorded == current or any(recorded == {**current, **prior} for prior in COMPATIBLE_RECIPES)
+
+
+def same_record(stored, record):
+    """Compare a stored receipt with a fresh verification; receipts before c337d06 did not record normal_index.
+
+    Those launchers only supported the normal class at index 0, so the key may be absent only in that case.
+    """
+    binding = stored.get("binding")
+    if isinstance(binding, dict) and "normal_index" not in binding and record["binding"].get("normal_index") == 0:
+        stored = {**stored, "binding": {**binding, "normal_index": 0}}
+    return stored == record
 
 
 TABNET_TUNABLE = ("n_d", "n_a", "n_steps", "gamma", "lambda_sparse", "learning_rate")
@@ -217,7 +243,7 @@ def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, 
         stored = json.loads(marker.read_text())
         if stored.get("marker_version") != 2:
             raise ValueError("Unverifiable legacy E2 marker: preserve as historical, select a new output")
-        if stored.get("binding") != bound or verified_record(raw,bound,out) != stored:
+        if not same_record(stored, verified_record(raw,bound,out)):
             raise ValueError("Resume refused: E2 marker, inputs, settings or run artifacts differ")
         return stored
     if retry_incomplete and job.exists():
@@ -240,6 +266,11 @@ def launch_run(code, out, ds, folder, model, sample, seed, plan, expected_rows, 
         if bound.get("kmeans_config"):
             argv += ["--kmeans-clusters", str(bound["kmeans_config"]["kmeans_clusters"]),
                      "--k-neighbors", str(bound["kmeans_config"]["k_neighbors"])]
+    executed = {f: file_sha256(code/f) for f in SOURCES}
+    if executed != bound.get("code_sha256", executed):
+        # The receipt keeps the matrix recipe; state separately which files trained this job.
+        jsonify(job / "executed_code.json", {"matrix_recipe_sha256": bound["code_sha256"],
+                                             "executed_sha256": executed}, out)
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), OPENBLAS_NUM_THREADS=str(threads),
                MKL_NUM_THREADS=str(threads), LOKY_MAX_CPU_COUNT=str(threads))
     with (job / "run.log").open("x") as log:

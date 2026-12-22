@@ -1,4 +1,4 @@
-"""Optional Stage 1 LIME for grouped, prepared NSL-KDD features."""
+"""Stage 1 LIME on prepared features; NSL-KDD one-hot columns are grouped, CICIDS-2017 columns are all numeric."""
 from itertools import combinations
 from time import perf_counter
 
@@ -13,19 +13,19 @@ from e6_explanation_audit import PREFIXES, compact_rows, expand_rows, group_magn
 class Stage1Lime:
     """Fit a local surrogate of P(Attack), not the raw margin or the gate."""
 
-    def __init__(self, model, background, seed):
+    def __init__(self, model, background, seed, groups=None):
         from lime.lime_tabular import LimeTabularExplainer
 
         self.columns = list(background.columns)
         validate_stage1_schema(model, self.columns)
         self.model = model
-        self.groups = nsl_groups(self.columns)
+        self.groups = nsl_groups(self.columns) if groups is None else groups
         self.names = [self.columns[g[0]] if len(g) == 1 else PREFIXES[i].rstrip("_")
                       for i, g in enumerate(self.groups)]
         cat = [i for i, g in enumerate(self.groups) if len(g) > 1]
         self.engine = LimeTabularExplainer(
             compact_rows(background.to_numpy(), self.groups), feature_names=self.names,
-            categorical_features=cat, categorical_names={
+            categorical_features=cat or None, categorical_names={
                 i: ["unknown", *[self.columns[c] for c in self.groups[i]]] for i in cat
             }, class_names=["Normal", "Attack"], mode="classification", random_state=seed,
         )
@@ -53,13 +53,13 @@ class Stage1Lime:
         }, chosen
 
 
-def add_stage1_lime(alerts, flagged, stage1, background, count, top_k, samples, seed):
+def add_stage1_lime(alerts, flagged, stage1, background, count, top_k, samples, seed, *, groups=None):
     if not count:
         return 0.0
     if list(flagged.columns) != list(background.columns) or count > min(len(flagged), len(alerts)):
         raise ValueError("Stage 1 LIME background or row alignment mismatch")
     start = perf_counter()
-    engine = Stage1Lime(stage1, background, seed)
+    engine = Stage1Lime(stage1, background, seed, groups)
     for i, row in enumerate(flagged.iloc[:count].to_numpy()):
         alert = alerts[i]
         payload, _ = engine.explain(row, alert["stage1_attack_score"], top_k, samples)

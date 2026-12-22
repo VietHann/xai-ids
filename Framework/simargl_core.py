@@ -330,7 +330,7 @@ def _load_bundle(directory):
 
 def detect(args):
     manifest, model, scaler, encoder, model_features = _load_bundle(args.bundle)
-    if args.max_explained < 0 or args.top_k <= 0:
+    if (args.max_explained is not None and args.max_explained < 0) or args.top_k <= 0:
         raise ValueError("Explanation limits must be nonnegative and top-k must be positive")
     x, ids = _read_input(args.input_csv, args.id_column)
     transformed = pd.DataFrame(
@@ -435,7 +435,7 @@ def parser():
     detect_p.add_argument("--out-json", type=Path, required=True)
     detect_p.add_argument("--out-html", type=Path, required=True)
     detect_p.add_argument("--id-column")
-    detect_p.add_argument("--max-explained", type=int, default=2)
+    detect_p.add_argument("--max-explained", type=int, help="Default: explain every alert")
     detect_p.add_argument("--top-k", type=int, default=5)
     return p
 

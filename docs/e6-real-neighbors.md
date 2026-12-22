@@ -203,7 +203,8 @@ Mặc định khóa năm model seed, ba LIME seed, 30 alert/lớp tối đa, 24 
 512 train background, 500 perturbation và top-5. Muốn dùng dữ liệu khác, tạo
 bundle mới riêng và ghi nhận đó là lần chạy mới; không ghi đè kết quả đã công bố.
 Trong chuỗi tự động E1–E6, truyền `--core-bundles-root` vào
-`scripts/run_study.py` để thêm cả Stage 1 audit cùng E6 Stage 2.
+`scripts/run_study.py` để thêm cả Stage 1 audit cùng E6 Stage 2. Khi có cờ này, cả hai dùng
+gate Core seed 42 và khai báo đủ năm bundle seed 42–46 trong receipt.
 
 Kiểm vector đầu vào chính xác ghi nhận **0/150** anchor và **3/1.296**
 neighbor khác nhau của NSL từng có trong train; CICIDS là **6/191** anchor

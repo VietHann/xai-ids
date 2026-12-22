@@ -82,6 +82,7 @@ def detect_rows(x, ids, stage1, load_stage2, attack_names, threshold, review_cut
             "alert_id": ids[i], "input_row_index": int(i), "stage1_attack_score": float(p[i]),
             "stage1_threshold": threshold, "predicted_attack_class": attack_names[chosen[j]],
             "stage2_class_index": int(chosen[j]), "stage2_top_score": score,
+            "stage2_class_probabilities": {name: float(v) for name, v in zip(attack_names, q[j])},
             "low_stage2_confidence": None if review_cutoff is None else score <= review_cutoff,
         })
     return alerts, flagged, stage2, {"stage1_ms": stage1_ms, "stage2_ms": stage2_ms}
@@ -206,11 +207,28 @@ def render_html(report, limit):
         parts += [f'<section><h2>{e(row["alert_id"])}</h2>',
                   f'<p>Class: {e(row["predicted_attack_class"])}. Gate score '
                   f'{e(row["stage1_attack_score"])}; threshold {e(row["stage1_threshold"])}.</p>']
+        if "stage2_class_probabilities" in row:
+            ranked = sorted(row["stage2_class_probabilities"].items(), key=lambda item: -item[1])
+            parts.append("<p>Stage 2 probabilities: "
+                         + "; ".join(f"{e(name)} {e(format(v, '.3f'))}" for name, v in ranked) + ".</p>")
         if "review_policy" in report:
             parts.append(f'<p>Low Stage 2 confidence: {e(row["low_stage2_confidence"])}.</p>')
         x = row["explanation"]
         if x["status"] == "explained":
-            if "summary" in x:
+            if "analyst_note" in x:
+                note = x["analyst_note"]
+                parts.append(f'<h3>Analyst note</h3><p>{e(note["assessment"])}</p>')
+                for title, items in (("Why it was flagged", note["why_flagged"]),
+                                     ("Why this attack type", note["why_this_type"])):
+                    parts.append(f"<p>{e(title)}:</p><ul>")
+                    parts.extend(f'<li>{e(i["feature"])} ({e(i["meaning"])}): {e(i["effect"])}</li>' for i in items)
+                    parts.append("</ul>")
+                if note["suggested_checks"]:
+                    parts.append("<p>Suggested checks:</p><ul>")
+                    parts.extend(f"<li>{e(check)}</li>" for check in note["suggested_checks"])
+                    parts.append("</ul>")
+                parts.append(f'<p><small>{e(" ".join(note["caveats"]))}</small></p>')
+            elif "summary" in x:
                 parts.append(f'<p>{e(x["summary"])}</p>')
             if "stage1_lime" in x:
                 local = x["stage1_lime"]
@@ -268,7 +286,7 @@ def main():
     review = p.add_mutually_exclusive_group()
     review.add_argument("--review-cutoff", type=float, help="Manual research cutoff; not a fitted Core policy")
     review.add_argument("--review-policy", type=Path, help="Frozen, validation-fitted Core review policy")
-    p.add_argument("--stage1-lime", action="store_true", help="Optional grouped Stage 1 LIME (NSL-KDD only)")
+    p.add_argument("--stage1-lime", action="store_true", help="Also explain the Stage 1 Attack probability with LIME")
     p.add_argument("--max-explained", type=int, help="Default: explain every alert; set a cap only for a demo")
     p.add_argument("--html-alert-limit", type=int, default=20)
     p.add_argument("--top-k", type=int, default=8)
@@ -294,8 +312,6 @@ def main():
         a.dataset != "cicids-2017" or a.cic_transform_spec.resolve() in outputs
     ):
         p.error("The CIC transform requires --dataset cicids-2017 and a separate output path")
-    if a.stage1_lime and a.dataset != "nsl-kdd":
-        p.error("--stage1-lime currently supports NSL-KDD only")
     m = verify_e2_split(a.e2_root, a.dataset, a.prepared_dir)
     verify_score_manifest(a.prepared_dir, a.stage1_dir)
     threshold = float(json.loads((a.stage1_dir / "threshold.json").read_text())["threshold"])
@@ -380,9 +396,13 @@ def main():
         times.update(explain_rows(alerts, flagged, stage1, stage2, attack_names, bg, count,
                                   a.top_k, a.lime_samples, a.seed))
         if a.stage1_lime:
+            from e6_explanation_audit import dataset_groups
             from stage1_lime import add_stage1_lime
             times["stage1_lime_ms"] = add_stage1_lime(alerts, flagged, stage1, bg, count,
-                                                      a.top_k, a.lime_samples, a.seed)
+                                                      a.top_k, a.lime_samples, a.seed,
+                                                      groups=dataset_groups(a.dataset, meta, train))
+        from alert_narrative import add_analyst_notes
+        add_analyst_notes(alerts, a.dataset, count)
     times["explanations_ready_ms"] = (perf_counter() - xai_started) * 1000 if count else 0.0
     report["counts"]["explained"] = count
     write_json(a.out_json, report)
