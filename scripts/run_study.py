@@ -69,6 +69,16 @@ def input_fingerprint(path):
     return {"path": str(root), "files": count, "sha256": digest.hexdigest()}
 
 
+def refuse_linked_inputs(jobs):
+    """Fail before the first job, not hours later, when an input that already exists contains links."""
+    for root in sorted({Path(root).absolute() for job in jobs for root in job.input_roots}):
+        if root.is_symlink():
+            raise ValueError(f"Linked study input: {root}")
+        for item in ([root] if root.is_file() else root.rglob("*")):
+            if item.is_symlink() or (item.is_file() and item.stat().st_nlink != 1):
+                raise ValueError(f"Linked study input: {item}. Use a real copy (cp -R) instead of links")
+
+
 def report_receipt_path(report):
     report = Path(report)
     return report.with_name(report.name + ".receipt.json")
@@ -215,6 +225,11 @@ def study_plan(args):
         raise ValueError("E1 requires at least one prepared dataset")
     if "e5" in selected and not e5_inputs:
         raise ValueError("E5 requires at least one prepared dataset or original source")
+    if "e5" in selected:
+        # A prepared dataset without its original source would silently drop out of the census.
+        for dataset in prepared:
+            if census[dataset][1] is None:
+                raise ValueError(f"E5 {dataset} requires its original test file or raw directory")
     for dataset, values in e5_inputs.items():
         if dataset == "simargl2021-public-LABEL":
             if not all(values[:2]):
@@ -286,7 +301,7 @@ def study_plan(args):
                     work = args.work / "e5" / dataset / f"seed{seed}"
                     jobs.append(command(
                         script, "--bundle", seed_bundle, source_flag, source, "--work", work,
-                        "--threads", args.threads, report=work / "full-summary.json",
+                        "--threads", args.threads, "--save-alerts", report=work / "full-summary.json",
                         input_roots=(seed_bundle, source)))
     if "e6" in selected:
         for dataset, directory in prepared.items():
@@ -336,8 +351,21 @@ def study_plan(args):
                 roots.append(stage1)
         if "e2" in covered:
             roots.append(e2)
+        # Name the datasets this command must have produced. A report on its own compares the stages instead.
+        expected = []
+        if selected != {"report"}:
+            both, simargl = list(prepared), ["simargl2021"] if args.simargl2021 is not None else []
+            planned = {"e1": both + simargl, "e2": both, "e3": both, "e4": both,
+                       "e5": [name.removesuffix("-public-LABEL") for name in e5_inputs]}
+            planned = {phase: names for phase, names in planned.items() if phase in covered}
+            if "e6" in covered:
+                planned["e6-stage1"] = (both if args.core_bundles_root is not None else []) + simargl
+                planned["e6-stage2"] = both
+            for phase, names in planned.items():
+                if names:
+                    expected += ["--expect", f"{phase}={','.join(names)}"]
         jobs.append(command("study_report.py", "--work", args.work, "--e2-root", e2, "--stages", *covered,
-                            "--out", out, report=out, input_roots=tuple(roots)))
+                            *expected, "--out", out, report=out, input_roots=tuple(roots)))
 
     inputs = []
     if selected - {"e5", "report"}:
@@ -384,6 +412,7 @@ def run_study(jobs, inputs, work, threads):
     missing = [str(path) for path in inputs if not path.exists()]
     if missing:
         raise ValueError("Missing required input: " + ", ".join(missing))
+    refuse_linked_inputs(jobs)
     work.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, TF_NUM_INTEROP_THREADS="1")
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",

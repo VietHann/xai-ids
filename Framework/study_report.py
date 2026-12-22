@@ -13,7 +13,6 @@ import numpy as np
 import pandas as pd
 
 SEEDS = (42, 43, 44, 45, 46)
-PREPARED = ("nsl-kdd", "cicids-2017")
 STAGES = ("e1", "e2", "e3", "e4", "e5", "e6")
 RECEIPT = ".receipt.json"
 # First two slots of the validated categorical palette, in fixed order, and the text inks.
@@ -75,10 +74,16 @@ def mean_sd(frame, keys):
 
 
 def collect_e1(work, sources):
-    sources.add(work / "e1/manifest.json")
+    planned = set(json.loads(sources.add(work / "e1/manifest.json").read_text(encoding="utf-8"))["models"])
     summary = pd.read_csv(sources.add(work / "e1/summary.csv"))
     if summary.empty or not (summary["seed_count"] == len(SEEDS)).all():
         raise ValueError("E1 summary does not cover five seeds for every model")
+    for dataset, rows in summary.groupby("dataset"):
+        if set(rows["model"]) != planned:
+            raise ValueError(f"E1 summary for {dataset} lacks planned models: {sorted(planned - set(rows['model']))}")
+        for model in planned:
+            for seed in SEEDS:
+                sources.add(work / "e1" / dataset / model / f"seed{seed}.json")
     fields = ["validation_fpr", "test_fpr", "test_fnr", "test_f1", "test_roc_auc"]
     return summary[["dataset", "model", *(f"{f}_{s}" for f in fields for s in ("mean", "sd"))]]
 
@@ -154,6 +159,13 @@ def collect_e5(work, sources):
             report = sources.receipted(work / "e5" / dataset / f"seed{seed}" / "full-summary.json")
             if report["model_seed"] != seed or report["explained"] != report["routed"]:
                 raise ValueError(f"E5 {dataset} seed {seed} did not explain every routed alert")
+            saved = report.get("per_alert_explanations")
+            if saved is not None:
+                for item in saved:
+                    if sha256(regular(work / "e5" / dataset / f"seed{seed}" / item["file"])) != item["sha256"]:
+                        raise ValueError(f"E5 alert explanations changed after the summary: {item['file']}")
+                if sum(item["alerts"] for item in saved) != report["routed"]:
+                    raise ValueError(f"E5 {dataset} seed {seed} did not save every alert explanation")
             values.append((report["routed"], report["explained"], report["lime_r2"]["mean"],
                            report["lime_per_alert_ms"]["mean"], report["max_treeshap_additivity_error"]))
         routed, explained, r2, ms, error = map(np.array, zip(*values))
@@ -267,20 +279,40 @@ def markdown_table(table):
     return "\n".join(lines)
 
 
-def check_coverage(tables):
-    """Datasets per stage; NSL/CICIDS stages that share one split must cover the same datasets."""
-    coverage = {stage: sorted(set(table["dataset"])) for stage, table in tables.items()}
-    paired = {stage: set(coverage[stage]) for stage in ("e2", "e3", "e4") if stage in coverage}
-    if "e6" in tables:
-        parts = {name: set(data["dataset"]) & set(PREPARED) for name, data in tables["e6"].groupby("stage")}
-        paired.update({f"e6 {name}": found for name, found in parts.items() if found})
-    if len({frozenset(found) for found in paired.values()}) > 1:
-        raise ValueError("Stages cover different datasets: "
-                         + "; ".join(f"{name}: {', '.join(sorted(found))}" for name, found in paired.items()))
-    return coverage
+def coverage_of(tables):
+    """Datasets found per stage, with E6 split because its two parts cover different datasets."""
+    found = {}
+    for stage, table in tables.items():
+        parts = {"e6-stage1": "Stage 1", "e6-stage2": "Stage 2"} if stage == "e6" else {stage: None}
+        for name, part in parts.items():
+            rows = table if part is None else table[table["stage"] == part]
+            found[name] = sorted({value.removesuffix("-public-LABEL") for value in rows["dataset"]})
+    return found
 
 
-def build(work, e2_root, stages, out):
+def coverage_gaps(coverage, expected=None):
+    """Missing datasets per stage: against the study plan, or against the other stages when no plan is given."""
+    if expected is None:
+        expected = {}
+        for group in (("e1", "e5", "e6-stage1"), ("e2", "e3", "e4", "e6-stage2")):
+            present = [stage for stage in group if stage in coverage]
+            union = set().union(*(coverage[stage] for stage in present))
+            expected.update({stage: union for stage in present})
+    return {stage: missing for stage, names in expected.items()
+            if (missing := sorted(set(names) - set(coverage.get(stage, []))))}
+
+
+def tuned_settings(e2_root, stages, sources):
+    """Datasets whose E2 runs used validation-tuned settings; E3/E4 and E6 Stage 2 build on E2."""
+    path = e2_root / "manifest.json"
+    if not set(stages) & {"e2", "e3", "e4", "e6"} or not path.exists():
+        return {}
+    suites = json.loads(sources.add(path).read_text(encoding="utf-8")).get("datasets", {})
+    return {name: used for name, suite in sorted(suites.items())
+            if (used := [key for key in ("tabnet_config", "kmeans_config") if suite.get(key) is not None])}
+
+
+def build(work, e2_root, stages, out, expected=None, allow_partial=False):
     if not stages or set(stages) - set(STAGES):
         raise ValueError("Select stages from E1 to E6")
     sources = Sources()
@@ -289,11 +321,20 @@ def build(work, e2_root, stages, out):
                "e5": lambda: collect_e5(work, sources), "e6": lambda: collect_e6(work, sources)}
     # Verify and read everything before writing any output.
     tables = {stage: collect[stage]() for stage in STAGES if stage in stages}
-    coverage = check_coverage(tables)
+    coverage = coverage_of(tables)
+    gaps = coverage_gaps(coverage, expected)
+    listed = "; ".join(f"{stage.upper()}: {', '.join(names)}" for stage, names in gaps.items())
+    if gaps and not allow_partial:
+        raise ValueError(f"Study outputs do not cover every expected dataset. Missing {listed}")
+    tuned = tuned_settings(e2_root, stages, sources)
     out.mkdir(parents=True, exist_ok=True)
     text = ["# Study report", "",
             "Generated from verified study outputs. Values are mean ± sample SD over seeds 42-46.", "",
-            "Datasets covered: " + "; ".join(f"{s.upper()} {', '.join(names)}" for s, names in coverage.items()) + ".", ""]
+            "Datasets covered: " + "; ".join(f"{s.upper()} {', '.join(names)}" for s, names in coverage.items()) + ".", "",
+            *([f"**Incomplete study.** Missing {listed}.", ""] if gaps else []),
+            *(["**Tuned E2 settings** (" + "; ".join(f"{name}: {', '.join(used)}" for name, used in tuned.items())
+               + "). E3 and E4 use these E2 models. E5, and E6 when run from Core bundles, use the settings stored in "
+               "those bundles, so do not read the stages as one configuration.", ""] if tuned else [])]
     outputs = []
     for stage, table in tables.items():
         title, note, chart = SPEC[stage]
@@ -303,7 +344,7 @@ def build(work, e2_root, stages, out):
         text += [f"## {title}", "", note, "", markdown_table(table), "", f"![{title}]({stage}.png)", ""]
     (out / "report.md").write_text("\n".join(text), encoding="utf-8")
     outputs.append("report.md")
-    manifest = {"schema_version": 1, "stages": list(tables), "datasets": coverage, "seeds": list(SEEDS),
+    manifest = {"schema_version": 1, "stages": list(tables), "datasets": coverage, "missing": gaps, "tuned_e2_settings": tuned, "seeds": list(SEEDS),
                 "generator_sha256": sha256(__file__), "verified_inputs_sha256": dict(sorted(sources.files.items())),
                 "outputs_sha256": {name: sha256(out / name) for name in outputs}}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -316,11 +357,22 @@ def main():
     parser.add_argument("--e2-root", type=Path, help="Default: WORK/e2")
     parser.add_argument("--stages", nargs="+", choices=STAGES, default=STAGES)
     parser.add_argument("--out", type=Path, required=True, help="Path of manifest.json; other files go next to it")
+    parser.add_argument("--expect", action="append", metavar="STAGE=DATASET[,DATASET]",
+                        help="Datasets the study plan requires for a stage; repeat per stage")
+    parser.add_argument("--allow-partial", action="store_true",
+                        help="Write a report that names the missing datasets instead of refusing")
     args = parser.parse_args()
+    expected = None
+    if args.expect:
+        pairs = [item.partition("=") for item in args.expect]
+        if any(not names or stage not in (*STAGES[:-1], "e6-stage1", "e6-stage2") for stage, _, names in pairs):
+            parser.error("--expect needs STAGE=DATASET[,DATASET]")
+        expected = {stage: names.split(",") for stage, _, names in pairs}
     if args.out.name != "manifest.json":
         parser.error("--out must end in manifest.json")
     try:
-        manifest = build(args.work, args.e2_root or args.work / "e2", args.stages, args.out.parent)
+        manifest = build(args.work, args.e2_root or args.work / "e2", args.stages, args.out.parent,
+                         expected, args.allow_partial)
     except (ValueError, KeyError, OSError) as exc:
         parser.exit(1, f"Study report refused: {exc}\n")
     print(f"Verified {len(manifest['verified_inputs_sha256'])} files; wrote {args.out.parent / 'report.md'}")

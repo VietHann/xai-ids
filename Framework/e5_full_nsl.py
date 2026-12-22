@@ -1,6 +1,7 @@
 """Census all routed alerts of the verified offline benchmark test split."""
 import argparse
 from collections import Counter
+import gzip
 from importlib.metadata import version
 import json
 from pathlib import Path
@@ -32,6 +33,25 @@ def shard_ranges(n, size):
     if n < 1 or size < 1:
         raise ValueError("Positive row and shard lengths are required")
     return [(i, min(i + size, n)) for i in range(0, n, size)]
+
+
+def write_alerts(path, alerts, start, prefix):
+    """Write one JSON line per alert with test-split row numbers; return the fields that bind the file."""
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as stream:
+        for alert in alerts:
+            row = start + alert["input_row_index"]
+            record = {**alert, "alert_id": f"{prefix}-row{row}", "input_row_index": row}
+            stream.write((json.dumps(record, allow_nan=False, separators=(",", ":")) + "\n").encode("utf-8"))
+    tmp.replace(path)
+    return {"file": path.name, "sha256": file_sha256(path), "alerts": len(alerts)}
+
+
+def verify_alerts(work, result):
+    saved = result.get("alerts_file")
+    if (not saved or saved["alerts"] != result["routed"] or not (work / saved["file"]).is_file()
+            or file_sha256(work / saved["file"]) != saved["sha256"]):
+        raise ValueError(f"Saved alert explanations are missing or changed for shard {result['start']}")
 
 
 def validate_shard(report, start, stop, expected):
@@ -72,7 +92,8 @@ def collect_summary(reports, manifest):
             "background_rows":BACKGROUND,"top_k":TOP_K,"lime_samples_per_alert":LIME_SAMPLES,
             "lime_r2":stats(r2), "lime_r2_na":n_na, "lime_per_alert_ms":stats(times),
             "measured_shard_seconds":elapsed,"max_treeshap_additivity_error":worst,
-            "threads":manifest["threads"],"versions":manifest["versions"]}
+            "threads":manifest["threads"],"versions":manifest["versions"],
+            **({"per_alert_explanations": [row["alerts_file"] for row in reports]} if manifest.get("save_alerts") else {})}
 
 
 def validate_sources(args, dataset, expected):
@@ -118,6 +139,10 @@ def run(args, dataset=DATASET):
         "code_sha256":{n:file_sha256(Path(__file__).with_name(n)) for n in
                        ("e5_full_nsl.py","e5_explain_alerts.py","e3_matched_fpr.py","tabnet_model.py")},
     }
+    if args.save_alerts:
+        manifest["save_alerts"] = True
+        manifest["code_sha256"].update({n: file_sha256(Path(__file__).with_name(n))
+                                        for n in ("stage1_lime.py", "alert_narrative.py", "e6_explanation_audit.py")})
     meta_path = args.work / "manifest.json"
     if meta_path.exists():
         if json.loads(meta_path.read_text()) != manifest:
@@ -168,16 +193,28 @@ def run(args, dataset=DATASET):
                     na += 1
                 else:
                     scores_r2.append(r2)
-            # Discard alert payloads. Independent sorted metric values keep percentiles exact
+            saved = {}
+            if args.save_alerts:
+                from alert_narrative import add_analyst_notes
+                from e6_explanation_audit import dataset_groups
+                from stage1_lime import add_stage1_lime
+                add_stage1_lime(alerts, flagged, gate, background, len(alerts), TOP_K, LIME_SAMPLES, seed + start,
+                                groups=dataset_groups(dataset, meta, train))
+                add_analyst_notes(alerts, dataset, len(alerts))
+                saved["alerts_file"] = write_alerts(args.work / f"alerts-{start:06d}.jsonl.gz", alerts, start,
+                                                    f"{dataset}-test-seed{seed}")
+            # Alert payloads leave this process only through --save-alerts. Independent sorted metric values keep percentiles exact
             # without retaining row IDs, row order, top features, or paired per-alert metrics.
             result = {"start":start,"stop":stop,"routed":len(alerts),"explained":len(shap_errors),
                       "predicted_class_counts":dict(Counter(a["predicted_attack_class"] for a in alerts)),
                       "lime_r2_na":na,"lime_r2_sorted":sorted(scores_r2),"lime_ms_sorted":sorted(ms),
-                      "max_shap_error":max(shap_errors, default=0.),"measured_seconds":perf_counter()-begin}
+                      "max_shap_error":max(shap_errors, default=0.),"measured_seconds":perf_counter()-begin, **saved}
             validate_shard(result, start, stop, int(expected.sum()))
             write(checkpoint, result)
             print(f"Rows {stop}/{len(test)}; last shard {len(alerts)} alerts", flush=True)
         validate_shard(result, start, stop, int(expected.sum()))
+        if args.save_alerts:
+            verify_alerts(args.work, result)
         reports.append(result)
     write(args.work / "full-summary.json", collect_summary(reports, manifest))
 
@@ -197,6 +234,8 @@ def main(dataset=DATASET):
     p.add_argument("--shard-rows", type=int, default=256 if dataset == DATASET else 2048)
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--max-seconds", type=int, default=0, help="Pause between shards; 0 is unlimited")
+    p.add_argument("--save-alerts", action="store_true",
+                   help="Keep the full explanation of every alert, with Stage 1 LIME and the analyst note")
     a = p.parse_args()
     if min(a.shard_rows, a.threads) < 1 or a.max_seconds < 0 or a.work.resolve().is_relative_to(a.bundle.resolve()):
         p.error("Invalid limits or work directory inside model bundle")

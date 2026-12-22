@@ -1,5 +1,6 @@
 """Stage 1 LIME on prepared features; NSL-KDD one-hot columns are grouped, CICIDS-2017 columns are all numeric."""
 from itertools import combinations
+import os
 from time import perf_counter
 
 import numpy as np
@@ -7,7 +8,7 @@ import pandas as pd
 
 from e3_matched_fpr import validated_probs
 from e5_explain_alerts import shap_margin_parts, validate_stage1_schema
-from e6_explanation_audit import PREFIXES, compact_rows, expand_rows, group_magnitudes, jaccard, lime_weight, nsl_groups, stats, top_groups
+from e6_explanation_audit import compact_rows, expand_rows, group_magnitudes, jaccard, lime_weight, nsl_groups, stats, top_groups
 
 
 class Stage1Lime:
@@ -20,7 +21,9 @@ class Stage1Lime:
         validate_stage1_schema(model, self.columns)
         self.model = model
         self.groups = nsl_groups(self.columns) if groups is None else groups
-        self.names = [self.columns[g[0]] if len(g) == 1 else PREFIXES[i].rstrip("_")
+        # One-hot columns are named "<field>_<level>"; the shared prefix is the field.
+        self.names = [self.columns[g[0]] if len(g) == 1
+                      else os.path.commonprefix([self.columns[j] for j in g]).rpartition("_")[0] or f"group {i}"
                       for i, g in enumerate(self.groups)]
         cat = [i for i, g in enumerate(self.groups) if len(g) > 1]
         self.engine = LimeTabularExplainer(

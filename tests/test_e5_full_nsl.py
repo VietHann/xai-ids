@@ -55,3 +55,23 @@ def test_census_source_identity_for_both_datasets(tmp_path, monkeypatch):
     runner.validate_sources(a,"cicids-2017",{"one":"software-test"})
     with pytest.raises(ValueError, match="not match"):
         runner.validate_sources(a,"cicids-2017",{"one":"different"})
+
+
+def test_saved_alerts_use_split_rows_and_changes_are_refused(tmp_path):
+    import gzip
+    import json
+    from e5_full_nsl import verify_alerts, write_alerts
+
+    alerts=[{"alert_id":"1","input_row_index":1,"x":"a"},{"alert_id":"3","input_row_index":3,"x":"b"}]
+    saved=write_alerts(tmp_path/"alerts-000256.jsonl.gz",alerts,256,"nsl-kdd-test-seed42")
+    with gzip.open(tmp_path/saved["file"],"rt") as stream:
+        rows=[json.loads(line) for line in stream]
+    assert [r["input_row_index"] for r in rows]==[257,259]
+    assert rows[0]["alert_id"]=="nsl-kdd-test-seed42-row257" and alerts[0]["alert_id"]=="1"
+    result={"start":256,"routed":2,"alerts_file":saved}
+    verify_alerts(tmp_path,result)
+    assert write_alerts(tmp_path/"again.jsonl.gz",alerts,256,"nsl-kdd-test-seed42")["sha256"]==saved["sha256"]
+    (tmp_path/saved["file"]).write_bytes(b"changed")
+    for bad in (result,{"start":256,"routed":2},{"start":256,"routed":3,"alerts_file":saved}):
+        with pytest.raises(ValueError,match="missing or changed"):
+            verify_alerts(tmp_path,bad)

@@ -82,6 +82,10 @@ def main():
     n_classes = len(attack_names)
     print(f"Stage 2 classes: {attack_names}; train={len(y_train)}, val={len(y_val)}; TabNet fixed: {tabnet_cfg}")
 
+    from tuning_identity import tuning_identity
+    identity = tuning_identity(__file__, args.data_dir, args.seed, args.device, GRID, {"tabnet": tabnet_cfg})
+    if (out / "trials.json").is_file():
+        raise SystemExit("--out-dir already has trials.json; use a new directory")
     trials = []
     for i, cfg in enumerate(grid_configs(), 1):
         t0 = time.time()
@@ -102,14 +106,14 @@ def main():
         print(f"[{i}/{len(list(grid_configs()))}] {cfg} -> val macro-F1 {score:.4f} methods={methods} "
               f"({trial['seconds']}s)", flush=True)
         (out / "trials.json").write_text(json.dumps({"seed": args.seed, "data_dir": args.data_dir,
-                                                     "tabnet": tabnet_cfg, "trials": trials}, indent=2),
+                                                     "identity": identity, "tabnet": tabnet_cfg, "trials": trials}, indent=2),
                                          encoding="utf-8")
 
     # Ties: fewer clusters, then smaller k_neighbors (as written in the protocol).
     best = max(trials, key=lambda t: (t["val_macro_f1"], -t["config"]["kmeans_clusters"],
                                       -t["config"]["k_neighbors"]))
     (out / "best.json").write_text(json.dumps({"seed": args.seed, "selected_on": "validation macro-F1",
-                                               "tabnet": tabnet_cfg, "best": best}, indent=2), encoding="utf-8")
+                                               "identity": identity, "tabnet": tabnet_cfg, "best": best}, indent=2), encoding="utf-8")
     print(f"Selected: {best['config']} with val macro-F1 {best['val_macro_f1']:.4f}")
 
 

@@ -107,7 +107,54 @@ def test_report_refuses_stages_that_cover_different_datasets(tmp_path):
     e2(tmp_path / "e2")
     e3(tmp_path)
     e3(tmp_path, "cicids-2017")
-    with pytest.raises(ValueError, match="cover different datasets"):
+    with pytest.raises(ValueError, match="Missing E2: cicids-2017"):
         build(tmp_path, tmp_path / "e2", ["e2", "e3"], tmp_path / "out")
+    partial = build(tmp_path, tmp_path / "e2", ["e2", "e3"], tmp_path / "partial", allow_partial=True)
+    assert partial["missing"] == {"e2": ["cicids-2017"]}
+    assert "**Incomplete study.** Missing E2: cicids-2017." in (tmp_path / "partial/report.md").read_text()
+    with pytest.raises(ValueError, match="Missing E3: other"):
+        build(tmp_path, tmp_path / "e2", ["e3"], tmp_path / "out", {"e3": ["nsl-kdd", "other"]})
     assert build(tmp_path, tmp_path / "e2", ["e3"], tmp_path / "out")["datasets"] == {
         "e3": ["cicids-2017", "nsl-kdd"]}
+
+
+def test_coverage_checks_e1_e5_and_both_e6_parts():
+    frame = lambda *names: pd.DataFrame({"dataset": names})
+    e6 = pd.DataFrame({"dataset": ["nsl-kdd", "simargl2021-public-LABEL"], "stage": ["Stage 2", "Stage 1"]})
+    tables = {"e1": frame("nsl-kdd", "simargl2021"), "e5": frame("simargl2021-public-LABEL"), "e6": e6}
+    found = study_report.coverage_of(tables)
+    assert found["e6-stage1"] == ["simargl2021"] and found["e6-stage2"] == ["nsl-kdd"]
+    assert study_report.coverage_gaps(found) == {"e5": ["nsl-kdd"], "e6-stage1": ["nsl-kdd"]}
+    assert study_report.coverage_gaps(found, {"e1": ["nsl-kdd"], "e5": ["simargl2021"]}) == {}
+
+
+def test_report_requires_every_planned_e1_model(tmp_path):
+    write(tmp_path / "e1/manifest.json", {"models": ["lgbm", "rf"]})
+    row = {"dataset": "nsl-kdd", "model": "lgbm", "seed_count": 5}
+    pd.DataFrame([row]).to_csv(tmp_path / "e1/summary.csv", index=False)
+    with pytest.raises(ValueError, match="lacks planned models: \\['rf'\\]"):
+        build(tmp_path, tmp_path / "e2", ["e1"], tmp_path / "out")
+
+
+def test_report_checks_saved_alert_explanations(tmp_path):
+    for seed in SEEDS:
+        folder = tmp_path / "e5/nsl-kdd" / f"seed{seed}"
+        alerts = write(folder / "alerts-000000.jsonl.gz", seed)
+        receipted(folder / "full-summary.json", {
+            "model_seed": seed, "routed": 2, "explained": 2, "lime_r2": {"mean": .1},
+            "lime_per_alert_ms": {"mean": 5}, "max_treeshap_additivity_error": 0,
+            "per_alert_explanations": [{"file": alerts.name, "sha256": sha256(alerts), "alerts": 2}]})
+    assert build(tmp_path, tmp_path / "e2", ["e5"], tmp_path / "out")
+    write(tmp_path / "e5/nsl-kdd/seed44/alerts-000000.jsonl.gz", "changed")
+    with pytest.raises(ValueError, match="changed after the summary"):
+        build(tmp_path, tmp_path / "e2", ["e5"], tmp_path / "out")
+
+
+def test_report_states_when_e2_used_tuned_settings(tmp_path):
+    root = tmp_path / "e2"
+    e2(root)
+    assert build(tmp_path, root, ["e2"], tmp_path / "plain")["tuned_e2_settings"] == {}
+    assert "Tuned E2 settings" not in (tmp_path / "plain/report.md").read_text()
+    write(root / "manifest.json", {"datasets": {"nsl-kdd": {"tabnet_config": {"params": {}}}, "cicids-2017": {}}})
+    assert build(tmp_path, root, ["e2"], tmp_path / "tuned")["tuned_e2_settings"] == {"nsl-kdd": ["tabnet_config"]}
+    assert "Tuned E2 settings" in (tmp_path / "tuned/report.md").read_text()

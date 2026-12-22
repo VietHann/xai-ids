@@ -2,6 +2,8 @@ from argparse import Namespace
 from pathlib import Path
 import sys
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import run_study
 
@@ -95,6 +97,7 @@ def test_native_e5_plan_censuses_every_seed_and_requires_seed_bundle_root(tmp_pa
         for seed in range(42, 47):
             job = next(row for row in rows if f"seed{seed}" in str(row.report))
             assert str(value.core_bundles_root / f"{prefix}{seed}") in job.argv
+            assert "--save-alerts" in job.argv
             assert job.report == value.work / "e5" / dataset / f"seed{seed}" / "full-summary.json"
             bundle_json = value.core_bundles_root / f"{prefix}{seed}" / "bundle.json"
             assert bundle_json in inputs
@@ -223,7 +226,9 @@ def test_report_runs_last_and_covers_the_selected_experiments(tmp_path):
     job = jobs[-1]
     assert "study_report.py" in job.argv[1] and job.report == value.work / "report/manifest.json"
     start = job.argv.index("--stages") + 1
-    assert job.argv[start:job.argv.index("--out")] == ("e3", "e6")
+    assert job.argv[start:job.argv.index("--expect")] == ("e3", "e6")
+    names = [job.argv[i + 1] for i, item in enumerate(job.argv) if item == "--expect"]
+    assert names == ["e3=nsl-kdd,cicids-2017", "e6-stage1=nsl-kdd,cicids-2017", "e6-stage2=nsl-kdd,cicids-2017"]
     assert set(job.input_roots) == {value.work / "reports" / name for name in ("e3", "e6", "e6-stage1")}
     assert "report" in run_study.PHASES
 
@@ -243,3 +248,29 @@ def test_report_alone_declares_existing_stage1_e6_reports(tmp_path):
     folder.mkdir(parents=True)
     jobs, _ = run_study.study_plan(value)
     assert folder in jobs[0].input_roots
+
+
+def test_e5_refuses_a_prepared_dataset_without_its_original_source(tmp_path):
+    value = args(tmp_path, tmp_path / "core")
+    value.stages = ["e1", "e5", "report"]
+    value.simargl2021 = tmp_path / "simargl"
+    value.nsl_test = tmp_path / "KDDTest+.txt"
+    with pytest.raises(ValueError, match="E5 cicids-2017 requires"):
+        run_study.study_plan(value)
+    value.cic_raw = tmp_path / "raw"
+    report = run_study.study_plan(value)[0][-1]
+    assert "e5=nsl-kdd,cicids-2017,simargl2021" in report.argv
+
+
+def test_runner_refuses_linked_inputs_before_the_first_job(tmp_path, monkeypatch):
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    (bundle / "a").write_text("x")
+    (bundle / "b").hardlink_to(bundle / "a")
+    started = []
+    monkeypatch.setattr(run_study.subprocess, "run", lambda *a, **k: started.append(a))
+    jobs = [run_study.command("first.py"),
+            run_study.command("later.py", report=tmp_path / "work/r.json", input_roots=(bundle,))]
+    with pytest.raises(ValueError, match="Linked study input"):
+        run_study.run_study(jobs, [], tmp_path / "work", 1)
+    assert not started

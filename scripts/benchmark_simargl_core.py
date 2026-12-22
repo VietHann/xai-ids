@@ -110,7 +110,7 @@ def run(args):
         sys.executable, str(ROOT / "Framework/simargl_core.py"), "detect-and-explain",
         "--bundle", str(bundle), "--input-csv", str(input_csv),
         "--out-json", str(out_json), "--out-html", str(out_html),
-        "--max-explained", str(args.max_explained),
+        "--max-explained", str(args.max_explained), "--no-stage1-lime",  # keeps timings comparable: TreeSHAP only
     ]
     start = perf_counter()
     completed = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)

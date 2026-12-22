@@ -85,12 +85,15 @@ def main():
     n_classes = len(attack_names)
     print(f"Stage 2 classes: {attack_names}; train={len(y_train)}, val={len(y_val)}")
 
+    from tuning_identity import refuse_changed, tuning_identity
+    identity = tuning_identity(__file__, args.data_dir, args.seed, args.device, GRID)
+    if (out / "trials.json").is_file() and not args.resume:
+        raise SystemExit("--out-dir already has trials.json; pass --resume or use a new directory")
     trials = []
     done = {}
     if args.resume and (out / "trials.json").is_file():
         previous = json.loads((out / "trials.json").read_text(encoding="utf-8"))
-        if previous.get("seed") != args.seed or previous.get("data_dir") != args.data_dir:
-            raise SystemExit("trials.json belongs to another seed or data directory; refusing to resume")
+        refuse_changed(previous.get("identity"), identity)
         trials = previous["trials"]
         done = {json.dumps(t["config"], sort_keys=True): t for t in trials}
         print(f"Resuming: {len(done)} finished configs will be kept as recorded")
@@ -109,11 +112,12 @@ def main():
         trials.append(trial)
         print(f"[{i:02d}/24] {cfg} -> val macro-F1 {score:.4f} ({trial['seconds']}s)")
         (out / "trials.json").write_text(json.dumps({"seed": args.seed, "data_dir": args.data_dir,
-                                                     "trials": trials}, indent=2), encoding="utf-8")
+                                                     "identity": identity, "trials": trials}, indent=2), encoding="utf-8")
 
     # Ties on validation macro-F1 go to the smaller n_d, as stated in docs/tabnet-tuning-protocol.md.
     best = max(trials, key=lambda t: (t["val_macro_f1"], -t["config"]["n_d"]))
     (out / "best.json").write_text(json.dumps({"seed": args.seed, "selected_on": "validation macro-F1",
+                                               "identity": identity,
                                                "best": best}, indent=2), encoding="utf-8")
     print(f"Selected: {best['config']} with val macro-F1 {best['val_macro_f1']:.4f}")
 

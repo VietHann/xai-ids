@@ -47,6 +47,58 @@ def _json_write(path, value):
     temp.replace(path)
 
 
+LIME_BACKGROUND_ROWS = 512
+LIME_SAMPLES = 500
+
+
+def save_lime_background(directory, x_train, seed):
+    """Store genuine transformed train rows for Stage 1 LIME and return the bundle fields that bind them."""
+    rows = np.sort(np.random.default_rng(seed).choice(
+        len(x_train), min(LIME_BACKGROUND_ROWS, len(x_train)), replace=False))
+    path = Path(directory) / "lime-background.npy"
+    np.save(path, x_train.iloc[rows].to_numpy(dtype=np.float64), allow_pickle=False)
+    return {"lime_background_file": path.name, "lime_background_sha256": _sha256(path),
+            "lime_background_rows": len(rows)}
+
+
+def load_lime_background(directory, manifest, model_features):
+    """Return the background frame, or None for a bundle trained before LIME support."""
+    if "lime_background_file" not in manifest:
+        return None
+    directory = Path(directory).resolve()
+    path = directory / manifest["lime_background_file"]
+    if path.parent.resolve() != directory or _sha256(path) != manifest.get("lime_background_sha256"):
+        raise ValueError("SIMARGL LIME background is missing or its checksum differs")
+    values = np.load(path, allow_pickle=False)
+    if values.ndim != 2 or values.shape[1] != len(model_features) or not np.isfinite(values).all():
+        raise ValueError("SIMARGL LIME background does not match the model schema")
+    return pd.DataFrame(values, columns=model_features)
+
+
+def add_lime(explanations, transformed, scores, model, background, categorical, top_k, seed):
+    """Add a P(Attack) LIME surrogate to each explained alert; one-hot columns of a field move together."""
+    from stage1_lime import Stage1Lime
+
+    columns = list(transformed.columns)
+    grouped = [tuple(j for j, name in enumerate(columns) if name.startswith(f"{field}_")) for field in categorical]
+    used = {j for group in grouped for j in group}
+    groups = [group for group in grouped if group] + [(j,) for j in range(len(columns)) if j not in used]
+    engine = Stage1Lime(model, background, seed, groups)
+    started = perf_counter()
+    for i, explanation in explanations.items():
+        explanation["stage1_lime"], _ = engine.explain(
+            transformed.iloc[i].to_numpy(dtype=np.float64), scores[i], min(top_k, len(groups)), LIME_SAMPLES)
+    return (perf_counter() - started) * 1000
+
+
+def lime_html(explanation):
+    if "stage1_lime" not in explanation:
+        return ""
+    lime = explanation["stage1_lime"]
+    return (f"<p>LIME for P(Attack), surrogate R2 {lime['surrogate_r2']:.3g}</p><ul>" + "".join(
+        f"<li>{html.escape(part['group'])}: {part['weight']:+.6g}</li>" for part in lime["top_groups"]) + "</ul>")
+
+
 def _fitted_transform(train, others):
     scaler = MaxAbsScaler().fit(train[NUMERIC])
     encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False, dtype=np.float32)
@@ -257,6 +309,7 @@ def train(args):
                  "model_features": data["model_features"]}, tmp_model, compress=3)
     tmp_model.replace(model_file)
     bundle = {
+        **save_lime_background(out, data["x_train"], args.seed),
         "schema_version": BUNDLE_SCHEMA, "dataset": DATASET, "source_schema": "public-LABEL",
         "archive_sha256": data["manifest"]["archive_sha256"], "model_file": model_file.name,
         "model_sha256": _sha256(model_file), "input_features": list(TOP_FEATURES),
@@ -365,6 +418,14 @@ def detect(args):
                 "raw_margin": float(raw[position]), "base_margin": base,
                 "additivity_error": float(errors[position]), "top_contributions": ranked,
             }
+    lime_ms = None
+    lime_status = "disabled"
+    if args.stage1_lime:
+        background = load_lime_background(args.bundle, manifest, model_features)
+        lime_status = "unavailable: bundle has no LIME background, train a new bundle" if background is None else "included"
+        if background is not None and explanations:
+            lime_ms = add_lime(explanations, transformed, scores, model, background, (PROTO,), args.top_k,
+                               manifest.get("training_seed", 42))
     records = []
     for i, (row_id, score) in enumerate(zip(ids, scores)):
         record = {
@@ -382,6 +443,7 @@ def detect(args):
         "bundle_model_sha256": manifest["model_sha256"], "input_rows": len(records),
         "alerts": int(len(alerts)), "explained_alerts": len(explanations),
         "inference_ms": elapsed_ms, "max_tree_shap_additivity_error": max_additivity_error,
+        "stage1_lime": lime_status, "stage1_lime_ms": lime_ms,
         "records": records,
         "limitations": ["Feature CSV inference only; no labels are read or required.",
                         "The threshold is selected on SIMARGL2021 public part 3; this is not a deployment SLA.",
@@ -405,7 +467,7 @@ def detect(args):
             parts = record["tree_shap"]["top_contributions"]
             body.append("<ul>" + "".join(
                 f"<li>{html.escape(part['feature'])}: {part['weight']:+.6g}</li>" for part in parts
-            ) + "</ul>")
+            ) + "</ul>" + lime_html(record["tree_shap"]))
         body.append("</section>")
     body.append("</html>")
     out_html.parent.mkdir(parents=True, exist_ok=True)
@@ -437,6 +499,8 @@ def parser():
     detect_p.add_argument("--id-column")
     detect_p.add_argument("--max-explained", type=int, help="Default: explain every alert")
     detect_p.add_argument("--top-k", type=int, default=5)
+    detect_p.add_argument("--stage1-lime", action=argparse.BooleanOptionalAction, default=True,
+                          help="Also explain P(Attack) with LIME (default: on)")
     return p
 
 

@@ -25,7 +25,10 @@ from experiment_identity import SIMARGL2022_CAPTURE_DAYS, simargl2022_inventory 
 from simargl_preprocessing import (  # noqa: E402
     CAPTURE_DAY, CATEGORICAL, TOP_FEATURES, load_simargl, strict_capture_split,
 )
-from simargl_core import _fitted_transform, _read_input, _sha256, _json_write  # noqa: E402
+from simargl_core import (  # noqa: E402
+    _fitted_transform, _json_write, _read_input, _sha256, add_lime, lime_html, load_lime_background,
+    save_lime_background,
+)
 from threshold_audit import operating_point, select_threshold, wilson_95  # noqa: E402
 
 DATASET = "SIMARGL2022 sensor v1"
@@ -182,6 +185,7 @@ def train(args):
                  "model_features": model_features}, temp_model, compress=3)
     temp_model.replace(model_file)
     bundle = {
+        **save_lime_background(out, x_train, args.seed),
         "schema_version": BUNDLE_SCHEMA, "dataset": DATASET, "source_schema": "ALERT",
         "source_identity": identity, "source_files_sha256": identity["source_files_sha256"],
         "model_file": model_file.name, "model_sha256": _sha256(model_file),
@@ -255,6 +259,14 @@ def detect(args):
                 "raw_margin": float(raw[position]), "base_margin": base,
                 "additivity_error": float(errors[position]), "top_contributions": ranked,
             }
+    lime_ms = None
+    lime_status = "disabled"
+    if args.stage1_lime:
+        background = load_lime_background(args.bundle, manifest, model_features)
+        lime_status = "unavailable: bundle has no LIME background, train a new bundle" if background is None else "included"
+        if background is not None and explanations:
+            lime_ms = add_lime(explanations, transformed, scores, model, background, CATEGORICAL, args.top_k,
+                               manifest.get("training_seed", 42))
     records = []
     for i, (row_id, score) in enumerate(zip(ids, scores)):
         records.append({
@@ -270,6 +282,7 @@ def detect(args):
         "bundle_model_sha256": manifest["model_sha256"], "input_rows": len(records),
         "alerts": len(alerts), "explained_alerts": len(explanations),
         "inference_ms": inference_ms, "max_tree_shap_additivity_error": max_additivity_error,
+        "stage1_lime": lime_status, "stage1_lime_ms": lime_ms,
         "records": records,
         "limitations": ["Feature CSV inference only; labels are not read or required.",
                         "SIMARGL2022 is reported separately from the primary SIMARGL2021 LABEL results.",
@@ -293,7 +306,7 @@ def detect(args):
             body.append("<ul>" + "".join(
                 f"<li>{html.escape(part['feature'])}: {part['weight']:+.6g}</li>"
                 for part in record["tree_shap"]["top_contributions"]
-            ) + "</ul>")
+            ) + "</ul>" + lime_html(record["tree_shap"]))
         body.append("</section>")
     body.append("</html>")
     out_html.parent.mkdir(parents=True, exist_ok=True)
@@ -320,6 +333,8 @@ def parser():
     detect_p.add_argument("--id-column")
     detect_p.add_argument("--max-explained", type=int, help="Default: explain every alert")
     detect_p.add_argument("--top-k", type=int, default=5)
+    detect_p.add_argument("--stage1-lime", action=argparse.BooleanOptionalAction, default=True,
+                          help="Also explain P(Attack) with LIME (default: on)")
     return p
 
 
