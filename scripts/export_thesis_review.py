@@ -20,7 +20,7 @@ from reportlab.platypus.tableofcontents import TableOfContents
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(os.environ.get("THESIS_REVIEW_SRC", ROOT / "docs" / "thesis-draft.md"))
 DEFAULT_OUT_NAME = "thesis-extract-review.pdf" if SRC.name == "thesis-extract.md" else "thesis-draft-review.pdf"
-DEFAULT_OUT = ROOT / ".local" / "runs" / "final-delivery-colab-20261221" / DEFAULT_OUT_NAME
+DEFAULT_OUT = ROOT / ".local" / "runs" / "final-delivery-20261222" / DEFAULT_OUT_NAME
 OUT = Path(os.environ.get("THESIS_REVIEW_OUT", DEFAULT_OUT))
 FONT_DIR = Path("/System/Library/Fonts/Supplemental")
 PTIT_LOGO = ROOT / "docs" / "assets" / "ptit-logo-official.jpg"
@@ -225,7 +225,7 @@ class ReviewDoc(BaseDocTemplate):
         canvas.line(35*mm, h-22*mm, w-20*mm, h-22*mm)
         canvas.line(35*mm, 20*mm, w-20*mm, 20*mm)
         canvas.setFont("Review", 8)
-        canvas.drawString(35*mm, 14*mm, "Số liệu nghiên cứu chốt 20/12/2026; suite cập nhật 21/12/2026.")
+        canvas.drawString(35*mm, 14*mm, "Số liệu nghiên cứu và suite cập nhật 22/12/2026.")
         canvas.drawRightString(w-20*mm, 14*mm, str(doc.page))
         canvas.restoreState()
 
