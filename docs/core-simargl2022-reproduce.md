@@ -86,3 +86,9 @@ scripts/local.sh run python Framework/simargl2022_core.py train \
 không nhãn vào `--input-csv`, rồi chỉ định `--out-json` và `--out-html` mới.
 Schema phải khớp chính xác 12 raw feature đã khóa. Artifact model nằm ngoài Git;
 không chạy lại vào thư mục bundle đã có dữ liệu.
+
+## LIME Stage 1 (từ 22/12/2026)
+
+`detect-and-explain` mặc định thêm LIME Stage 1 cạnh TreeSHAP cho mỗi cảnh báo; tắt bằng `--no-stage1-lime`. LIME cần các dòng nền lấy từ train, được `train` lưu trong bundle (`lime-background.npy`, có hash). Bundle tạo trước ngày này không có file đó: kết quả ghi `stage1_lime` là `unavailable` và vẫn có TreeSHAP. Muốn có LIME thì train lại bundle.
+
+Phần này dùng chung mã với Core SIMARGL2021 và có test tự động. Chưa train lại bundle SIMARGL2022 từ dữ liệu sensor gốc sau thay đổi này.

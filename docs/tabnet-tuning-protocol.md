@@ -78,3 +78,13 @@ Ghi chú:
 - TabNet được cố định theo cấu hình tuning với `resample=none`, không tuning lại cùng lúc với bộ lấy mẫu. Đây là hạn chế của giao thức này.
 - Validation NSL tiếp tục rất sát 1.
 - E2/E3 đã chạy lại với bộ lấy mẫu và cấu hình TabNet này: [kết quả](e2-e3-tuned-tabnet.md).
+
+## Chạy lại có gắn định danh (22/12/2026)
+
+Receipt ngày 21/12 không ghi hash dữ liệu, hash code và phiên bản gói, dù giao thức ở trên đã hứa ghi phiên bản môi trường. Script tuning nay ghi các thông tin đó vào `trials.json` và `best.json` (khóa `identity`), và từ chối `--resume` khi chúng khác đi.
+
+Cả 60 lượt được chạy lại từ đầu với code này: NSL-KDD trong Docker `xai-ids:core` trên CPU, CICIDS-2017 trên Colab T4. Macro-F1 validation của từng cấu hình trùng với receipt ngày 21/12 (chênh lệch lớn nhất 0,0000 khi làm tròn bốn chữ số), và cấu hình được chọn không đổi ở cả bốn lượt tìm kiếm. Vì vậy các lượt E2/E3 đã chạy với cấu hình đã chọn vẫn dùng được.
+
+Receipt mới: `docs/results/*-bound-20261222.json`. Định danh chỉ chứng minh lượt chạy lại; receipt ngày 21/12 vẫn được giữ và không được bổ sung hash sau.
+
+Giới hạn không đổi: một seed; TabNet được chọn trước rồi mới chọn bộ lấy mẫu; `gamma`, `batch_size` và `virtual_batch_size` không được tìm kiếm.

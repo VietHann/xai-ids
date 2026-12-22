@@ -141,3 +141,9 @@ Trên source ZIP hiện hành commit `3c00c34`, bundle SIMARGL2021 public v1
 Receipt chung gồm hash archive, code, bundle, input và JSON/HTML ở
 [biên nhận E2E ba benchmark](results/core-three-benchmark-source-zip-e2e-20261221.json).
 Đây là kiểm thử offline Stage 1, không đổi mẫu số E1 và không phải holdout mới.
+
+## LIME Stage 1 (từ 22/12/2026)
+
+`detect-and-explain` mặc định thêm LIME Stage 1 cạnh TreeSHAP cho mỗi cảnh báo; tắt bằng `--no-stage1-lime`. LIME cần các dòng nền lấy từ train, được `train` lưu trong bundle (`lime-background.npy`, có hash). Bundle tạo trước ngày này không có file đó: kết quả ghi `stage1_lime` là `unavailable` và vẫn có TreeSHAP. Muốn có LIME thì train lại bundle.
+
+Đã kiểm bằng lượt train lại seed 42 từ archive public v1: ngưỡng và chỉ số strict-test trùng bundle đã công bố; trên 12 dòng thật có 7 cảnh báo, cả 7 có TreeSHAP và LIME. Con số này chỉ xác nhận chức năng, không đo độ trung thực của LIME.

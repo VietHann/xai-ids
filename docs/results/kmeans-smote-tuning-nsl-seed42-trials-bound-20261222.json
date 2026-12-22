@@ -1,0 +1,167 @@
+{
+  "seed": 42,
+  "data_dir": "/work/nsl-seed42/prepared",
+  "identity": {
+    "seed": 42,
+    "grid": {
+      "kmeans_clusters": [
+        50,
+        100,
+        200
+      ],
+      "k_neighbors": [
+        2,
+        5
+      ]
+    },
+    "fixed_settings": {
+      "tabnet": {
+        "n_d": 16,
+        "n_steps": 3,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.02,
+        "n_a": 16
+      }
+    },
+    "data_sha256": {
+      "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed",
+      "X_train.pkl": "0aaa6273a1a55ed7b2cc554a90e572f2e2e60c5dc57bc978b845ce183758d144",
+      "Y_train.pkl": "34ae81f22cb9121c175dda2659b1200fab532089432c520d364c81dedd785d52",
+      "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+      "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421"
+    },
+    "code_sha256": {
+      "kmeans_smote_tuning.py": "0f9a77879f3457093dae4c87d67035beea8b74d56cf1577d8f5dcb0335123449",
+      "tuning_identity.py": "e4f8c7b48feb010b782bed8d1c9b979dd339b79e7803d35661f463f73798c590",
+      "stage2.py": "7691d28b3ff0740a07434466a85185bfbbd9ceda8bf1b73b4893711835ff652e",
+      "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+      "prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+      "tabnet_model.py": "8d22e1c6c4222c98dde7899f31937a2d861dfa1c7648b7474e15e7aed15e14bf"
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "machine": "x86_64",
+      "device": "cpu",
+      "accelerator": "cpu",
+      "packages": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scikit-learn": "1.5.2",
+        "imbalanced-learn": "0.12.4",
+        "torch": "2.14.1+cpu",
+        "pytorch-tabnet": "4.1.0"
+      }
+    }
+  },
+  "tabnet": {
+    "n_d": 16,
+    "n_steps": 3,
+    "lambda_sparse": 0.0001,
+    "learning_rate": 0.02,
+    "n_a": 16
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "config": {
+        "kmeans_clusters": 50,
+        "k_neighbors": 2
+      },
+      "val_macro_f1": 0.9730206240763586,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 17,
+      "seconds": 274.62
+    },
+    {
+      "trial": 2,
+      "config": {
+        "kmeans_clusters": 50,
+        "k_neighbors": 5
+      },
+      "val_macro_f1": 0.9349561985895936,
+      "methods_used": [
+        "kmeans_smote",
+        "none",
+        "smote"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [
+        "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+      ],
+      "best_epoch": 20,
+      "seconds": 365.85
+    },
+    {
+      "trial": 3,
+      "config": {
+        "kmeans_clusters": 100,
+        "k_neighbors": 2
+      },
+      "val_macro_f1": 0.9672968530411156,
+      "methods_used": [
+        "kmeans_smote",
+        "none"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [],
+      "best_epoch": 14,
+      "seconds": 446.26
+    },
+    {
+      "trial": 4,
+      "config": {
+        "kmeans_clusters": 100,
+        "k_neighbors": 5
+      },
+      "val_macro_f1": 0.9955421534680668,
+      "methods_used": [
+        "kmeans_smote",
+        "none"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [],
+      "best_epoch": 8,
+      "seconds": 234.3
+    },
+    {
+      "trial": 5,
+      "config": {
+        "kmeans_clusters": 200,
+        "k_neighbors": 2
+      },
+      "val_macro_f1": 0.9983675376158694,
+      "methods_used": [
+        "kmeans_smote",
+        "none"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [],
+      "best_epoch": 14,
+      "seconds": 282.01
+    },
+    {
+      "trial": 6,
+      "config": {
+        "kmeans_clusters": 200,
+        "k_neighbors": 5
+      },
+      "val_macro_f1": 0.9725806466499299,
+      "methods_used": [
+        "kmeans_smote",
+        "none"
+      ],
+      "n_train_after_resampling": 165336,
+      "fallback_reasons": [],
+      "best_epoch": 21,
+      "seconds": 369.78
+    }
+  ]
+}

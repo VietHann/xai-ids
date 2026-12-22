@@ -125,7 +125,15 @@ XAI_IMAGE=xai-ids:benchmark scripts/local.sh run python Framework/study_report.p
   --work /work/study-local --out /work/study-local/report/manifest.json
 ```
 
-Thêm `--e2-root` nếu E2 nằm ngoài thư mục đó. E1 được kiểm qua `summary.csv` (đủ năm seed) và ghi hash, không có receipt theo từng báo cáo như E3–E6.
+Thêm `--e2-root` nếu E2 nằm ngoài thư mục đó. E1 phải có đủ bảy mô hình và JSON của từng seed; các file này được ghi hash, không có receipt theo từng báo cáo như E3–E6.
+
+`run_study.py` truyền `--expect GIAI_ĐOẠN=BỘ[,BỘ]` cho từng giai đoạn, nên báo cáo dừng khi thiếu một bộ dữ liệu mà lệnh phải tạo ra, kể cả E1, E5 và hai phần của E6. Khi chạy `study_report.py` riêng, lệnh so các giai đoạn với nhau; `--allow-partial` cho phép xuất báo cáo thiếu, có dòng "Incomplete study" ở đầu. Nếu E2 dùng cấu hình đã tuning, báo cáo ghi rõ bộ nào dùng cấu hình đó.
+
+### Lưu đầy đủ lời giải thích của census E5
+
+`run_study.py` chạy E5 NSL/CICIDS với `--save-alerts`. Mỗi shard có thêm `alerts-<dòng đầu>.jsonl.gz`, mỗi dòng là một cảnh báo với TreeSHAP, LIME Stage 1, xác suất Stage 2, masks, LIME Stage 2 và ghi chú cho analyst. Hash của file nằm trong checkpoint của shard, và `study_report.py` kiểm lại hash cùng số cảnh báo. Không có tùy chọn này, census chỉ lưu số tổng hợp như trước.
+
+Runner cũng kiểm symlink và hard link trong mọi input trước lệnh đầu tiên. Nếu bị từ chối, hãy dùng bản sao thật (`cp -R`).
 
 ### Báo cáo từ kết quả đã công bố
 

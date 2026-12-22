@@ -1,0 +1,370 @@
+{
+  "seed": 42,
+  "data_dir": "/work/nsl-seed42/prepared",
+  "identity": {
+    "seed": 42,
+    "grid": {
+      "n_d": [
+        8,
+        16,
+        32
+      ],
+      "n_steps": [
+        3,
+        5
+      ],
+      "lambda_sparse": [
+        0.001,
+        0.0001
+      ],
+      "learning_rate": [
+        0.02,
+        0.01
+      ]
+    },
+    "fixed_settings": {},
+    "data_sha256": {
+      "meta.json": "8c106d79414bc0307e941a2085b47f855795c74e5e843e56174d7b7d9686e5ed",
+      "X_train.pkl": "0aaa6273a1a55ed7b2cc554a90e572f2e2e60c5dc57bc978b845ce183758d144",
+      "Y_train.pkl": "34ae81f22cb9121c175dda2659b1200fab532089432c520d364c81dedd785d52",
+      "X_val.pkl": "349e9e1ec8881ac0bf1852eb5548ce90d17164ed25086a5c7c484bd7768f32cc",
+      "Y_val.pkl": "6a6b23275e497b0583c79b50df9d7cc6bfe0ba8d51cc744b7437af52968e4421"
+    },
+    "code_sha256": {
+      "tabnet_tuning.py": "fd043b800a4c5819c581b907f5e40b4e1c4a222ee8429fea87fec9d4705bcfc5",
+      "tuning_identity.py": "e4f8c7b48feb010b782bed8d1c9b979dd339b79e7803d35661f463f73798c590",
+      "stage2.py": "7691d28b3ff0740a07434466a85185bfbbd9ceda8bf1b73b4893711835ff652e",
+      "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+      "prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+      "tabnet_model.py": "8d22e1c6c4222c98dde7899f31937a2d861dfa1c7648b7474e15e7aed15e14bf"
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "machine": "x86_64",
+      "device": "cpu",
+      "accelerator": "cpu",
+      "packages": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scikit-learn": "1.5.2",
+        "imbalanced-learn": "0.12.4",
+        "torch": "2.14.1+cpu",
+        "pytorch-tabnet": "4.1.0"
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "config": {
+        "n_d": 8,
+        "n_steps": 3,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.02,
+        "n_a": 8
+      },
+      "val_macro_f1": 0.7420010725704648,
+      "best_epoch": 27,
+      "seconds": 111.6
+    },
+    {
+      "trial": 2,
+      "config": {
+        "n_d": 8,
+        "n_steps": 3,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.01,
+        "n_a": 8
+      },
+      "val_macro_f1": 0.8870773338206805,
+      "best_epoch": 17,
+      "seconds": 73.28
+    },
+    {
+      "trial": 3,
+      "config": {
+        "n_d": 8,
+        "n_steps": 3,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.02,
+        "n_a": 8
+      },
+      "val_macro_f1": 0.998085876316475,
+      "best_epoch": 15,
+      "seconds": 82.42
+    },
+    {
+      "trial": 4,
+      "config": {
+        "n_d": 8,
+        "n_steps": 3,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.01,
+        "n_a": 8
+      },
+      "val_macro_f1": 0.9648379023910089,
+      "best_epoch": 20,
+      "seconds": 85.66
+    },
+    {
+      "trial": 5,
+      "config": {
+        "n_d": 8,
+        "n_steps": 5,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.02,
+        "n_a": 8
+      },
+      "val_macro_f1": 0.9967221330364336,
+      "best_epoch": 37,
+      "seconds": 228.42
+    },
+    {
+      "trial": 6,
+      "config": {
+        "n_d": 8,
+        "n_steps": 5,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.01,
+        "n_a": 8
+      },
+      "val_macro_f1": 0.8106930922334536,
+      "best_epoch": 20,
+      "seconds": 140.56
+    },
+    {
+      "trial": 7,
+      "config": {
+        "n_d": 8,
+        "n_steps": 5,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.02,
+        "n_a": 8
+      },
+      "val_macro_f1": 0.96771271621342,
+      "best_epoch": 14,
+      "seconds": 118.4
+    },
+    {
+      "trial": 8,
+      "config": {
+        "n_d": 8,
+        "n_steps": 5,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.01,
+        "n_a": 8
+      },
+      "val_macro_f1": 0.9662571008307524,
+      "best_epoch": 23,
+      "seconds": 155.99
+    },
+    {
+      "trial": 9,
+      "config": {
+        "n_d": 16,
+        "n_steps": 3,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.02,
+        "n_a": 16
+      },
+      "val_macro_f1": 0.8741682557459381,
+      "best_epoch": 19,
+      "seconds": 110.16
+    },
+    {
+      "trial": 10,
+      "config": {
+        "n_d": 16,
+        "n_steps": 3,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.01,
+        "n_a": 16
+      },
+      "val_macro_f1": 0.8691076229447131,
+      "best_epoch": 18,
+      "seconds": 84.87
+    },
+    {
+      "trial": 11,
+      "config": {
+        "n_d": 16,
+        "n_steps": 3,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.02,
+        "n_a": 16
+      },
+      "val_macro_f1": 0.9997309889181821,
+      "best_epoch": 53,
+      "seconds": 204.22
+    },
+    {
+      "trial": 12,
+      "config": {
+        "n_d": 16,
+        "n_steps": 3,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.01,
+        "n_a": 16
+      },
+      "val_macro_f1": 0.975262748016615,
+      "best_epoch": 17,
+      "seconds": 112.49
+    },
+    {
+      "trial": 13,
+      "config": {
+        "n_d": 16,
+        "n_steps": 5,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.02,
+        "n_a": 16
+      },
+      "val_macro_f1": 0.7405462955686805,
+      "best_epoch": 32,
+      "seconds": 222.4
+    },
+    {
+      "trial": 14,
+      "config": {
+        "n_d": 16,
+        "n_steps": 5,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.01,
+        "n_a": 16
+      },
+      "val_macro_f1": 0.9449124146350123,
+      "best_epoch": 26,
+      "seconds": 248.15
+    },
+    {
+      "trial": 15,
+      "config": {
+        "n_d": 16,
+        "n_steps": 5,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.02,
+        "n_a": 16
+      },
+      "val_macro_f1": 0.9463726353997177,
+      "best_epoch": 18,
+      "seconds": 162.35
+    },
+    {
+      "trial": 16,
+      "config": {
+        "n_d": 16,
+        "n_steps": 5,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.01,
+        "n_a": 16
+      },
+      "val_macro_f1": 0.9355981936300032,
+      "best_epoch": 37,
+      "seconds": 264.18
+    },
+    {
+      "trial": 17,
+      "config": {
+        "n_d": 32,
+        "n_steps": 3,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.02,
+        "n_a": 32
+      },
+      "val_macro_f1": 0.9479638799424366,
+      "best_epoch": 9,
+      "seconds": 68.88
+    },
+    {
+      "trial": 18,
+      "config": {
+        "n_d": 32,
+        "n_steps": 3,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.01,
+        "n_a": 32
+      },
+      "val_macro_f1": 0.8842302179006036,
+      "best_epoch": 10,
+      "seconds": 76.1
+    },
+    {
+      "trial": 19,
+      "config": {
+        "n_d": 32,
+        "n_steps": 3,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.02,
+        "n_a": 32
+      },
+      "val_macro_f1": 0.9329893405631327,
+      "best_epoch": 25,
+      "seconds": 117.0
+    },
+    {
+      "trial": 20,
+      "config": {
+        "n_d": 32,
+        "n_steps": 3,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.01,
+        "n_a": 32
+      },
+      "val_macro_f1": 0.8859659250217615,
+      "best_epoch": 12,
+      "seconds": 74.19
+    },
+    {
+      "trial": 21,
+      "config": {
+        "n_d": 32,
+        "n_steps": 5,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.02,
+        "n_a": 32
+      },
+      "val_macro_f1": 0.9658228152511166,
+      "best_epoch": 12,
+      "seconds": 116.12
+    },
+    {
+      "trial": 22,
+      "config": {
+        "n_d": 32,
+        "n_steps": 5,
+        "lambda_sparse": 0.001,
+        "learning_rate": 0.01,
+        "n_a": 32
+      },
+      "val_macro_f1": 0.8883742410342883,
+      "best_epoch": 40,
+      "seconds": 327.51
+    },
+    {
+      "trial": 23,
+      "config": {
+        "n_d": 32,
+        "n_steps": 5,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.02,
+        "n_a": 32
+      },
+      "val_macro_f1": 0.9701583900260056,
+      "best_epoch": 31,
+      "seconds": 805.54
+    },
+    {
+      "trial": 24,
+      "config": {
+        "n_d": 32,
+        "n_steps": 5,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.01,
+        "n_a": 32
+      },
+      "val_macro_f1": 0.9953709227159246,
+      "best_epoch": 26,
+      "seconds": 205.81
+    }
+  ]
+}

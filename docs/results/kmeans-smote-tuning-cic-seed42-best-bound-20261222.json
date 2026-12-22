@@ -1,0 +1,83 @@
+{
+  "seed": 42,
+  "selected_on": "validation macro-F1",
+  "identity": {
+    "seed": 42,
+    "grid": {
+      "kmeans_clusters": [
+        50,
+        100,
+        200
+      ],
+      "k_neighbors": [
+        2,
+        5
+      ]
+    },
+    "fixed_settings": {
+      "tabnet": {
+        "n_d": 32,
+        "n_steps": 5,
+        "lambda_sparse": 0.0001,
+        "learning_rate": 0.02,
+        "n_a": 32
+      }
+    },
+    "data_sha256": {
+      "meta.json": "82e6294ce9e8700d597e851355a5b04a66fb810b4aaece941b2698528591658e",
+      "X_train.pkl": "a405a778ac771a804aab35e2fc8f50d8ee801837d9b3773777c81f54b4fa900e",
+      "Y_train.pkl": "dd52d1cc81c417faf7267e6dff18275688d1a459b659083e5f7f9fd0b94f715c",
+      "X_val.pkl": "12c6e18ea798be33896caac968e506bef18d4d0d883a754b2c1370226bfef107",
+      "Y_val.pkl": "b8b450c930d9a1d32f388b23a0a24b0f8bc17ea660886c0101b868e8cfce91f2"
+    },
+    "code_sha256": {
+      "kmeans_smote_tuning.py": "0f9a77879f3457093dae4c87d67035beea8b74d56cf1577d8f5dcb0335123449",
+      "tuning_identity.py": "e4f8c7b48feb010b782bed8d1c9b979dd339b79e7803d35661f463f73798c590",
+      "stage2.py": "7691d28b3ff0740a07434466a85185bfbbd9ceda8bf1b73b4893711835ff652e",
+      "All_models.py": "6ba73695fc1fb88ddfa4c58e28f8586a675a20393ad824010ec47c5bcc31d5a9",
+      "prep_utils.py": "d464f17524864c9ead780ab26ca75413b29471fe9780462fc3a6ed2d2069b5b5",
+      "tabnet_model.py": "8d22e1c6c4222c98dde7899f31937a2d861dfa1c7648b7474e15e7aed15e14bf"
+    },
+    "runtime": {
+      "python": "3.12.3",
+      "machine": "x86_64",
+      "device": "cuda",
+      "accelerator": "Tesla T4",
+      "packages": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scikit-learn": "1.5.2",
+        "imbalanced-learn": "0.12.4",
+        "torch": "2.14.1",
+        "pytorch-tabnet": "4.1.0"
+      }
+    }
+  },
+  "tabnet": {
+    "n_d": 32,
+    "n_steps": 5,
+    "lambda_sparse": 0.0001,
+    "learning_rate": 0.02,
+    "n_a": 32
+  },
+  "best": {
+    "trial": 5,
+    "config": {
+      "kmeans_clusters": 200,
+      "k_neighbors": 2
+    },
+    "val_macro_f1": 0.7874979206476705,
+    "methods_used": [
+      "kmeans_smote",
+      "none",
+      "smote"
+    ],
+    "n_train_after_resampling": 264222,
+    "fallback_reasons": [
+      "RuntimeError: No clusters found with sufficient samples of class 3. Try lowering the cluster_balance_threshold or increasing the number of clusters.",
+      "RuntimeError: No clusters found with sufficient samples of class 5. Try lowering the cluster_balance_threshold or increasing the number of clusters."
+    ],
+    "best_epoch": 14,
+    "seconds": 441.66
+  }
+}

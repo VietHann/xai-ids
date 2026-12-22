@@ -1,5 +1,7 @@
 # XAI-IDS: một chỗ theo dõi công việc
 
+**Chốt cấu hình báo cáo, 22/12/2026:** kết quả chính của Core và E2–E6 là cấu hình TabNet/k-Means SMOTE cố định (mặc định). Lượt E2/E3 dùng tham số tune trên validation ([báo cáo](e2-e3-tuned-tabnet.md)) là phép bổ sung về độ nhạy, không thay số liệu chính. Tuning đã chạy lại có gắn hash dữ liệu, mã nguồn và phiên bản thư viện; 60 trial trùng khớp lượt 21/12 ([protocol](tabnet-tuning-protocol.md)). E5 lưu được giải thích từng cảnh báo (`--save-alerts`), Core SIMARGL mới có LIME Stage 1, và báo cáo tự động từ chối khi E1/E5/E6 thiếu bộ dữ liệu.
+
 **Sổ đóng 21/12/2026:** xem [closeout-20261221.md](closeout-20261221.md) cho trạng thái đã đóng và bị chặn của từng mục. E7 CICIDS 15 nhãn đã chạy xong ([e7-fine15-cicids.md](e7-fine15-cicids.md)).
 
 **Suite source đã kiểm trên snapshot `d1675f6`:** 472 passed, 1 skipped,

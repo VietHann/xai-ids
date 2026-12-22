@@ -162,6 +162,8 @@ Do lỗi Stage 1 truyền sang toàn bộ hệ thống, báo cáo Stage 2 oracle
 
 Các thí nghiệm dùng prepared split và protocol có hash/provenance trong repo. Threshold/tuning chỉ dùng train/validation; test dùng cho báo cáo cuối. Encoder, scaler, resampler và model fit theo train partition. SMOTE/k-Means SMOTE chỉ áp dụng trên Stage 2 training rows. Validation/test và mẫu giải thích là dữ liệu thật; background SHAP lấy từ training records thật.
 
+Cấu hình chính của toàn đề án (Core, E2–E6) dùng siêu tham số TabNet cố định và k-Means SMOTE 100 cụm, k = 2. Siêu tham số chỉ được tìm kiếm trong một thí nghiệm bổ sung: 24 cấu hình TabNet và 6 cấu hình k-Means SMOTE cho mỗi bộ NSL-KDD và CICIDS-2017, chọn theo macro-F1 trên validation của seed 42, không đọc test [46]. Kết quả E2/E3 với cấu hình đã chọn được báo riêng ở mục 3.3 và không thay thế bảng chính.
+
 SIMARGL E1 grouped-vector giữ vector feature trùng cùng partition và giữ các nhóm có nhãn mâu thuẫn cùng partition. Cách này thay kết quả cũ đã curation dựa trên nhãn toàn archive trước khi split. Tuy vậy, grouped-vector vẫn là random split theo vector/hash, không phải holdout capture/session. Strict-forward chỉ có 39 vector attack mới, toàn Port Scanning; các phép part-2 file/date và SIMARGL2022 được báo riêng vì provenance hoặc class support chưa đủ để gọi là independent capture test [6–9].
 
 ### 2.3. Stage 1
@@ -231,6 +233,23 @@ E3 macro-F1 end-to-end: hai tầng + TabNet 0,6188 NSL/0,5283 CICIDS; hai tầng
 | NSL-KDD | 0,6188 | 0,6753 | 0,7106 |
 | CICIDS-2017 | 0,5283 | 0,6000 | 0,6447 |
 
+**Thí nghiệm bổ sung với siêu tham số chọn trên validation.** E2 và E3 được chạy lại trên cùng split, năm seed và cùng ngân sách cập nhật, dùng cấu hình chọn theo mục 2.2 [47].
+
+**Bảng 3.2a. Macro-F1 test trước và sau khi chọn siêu tham số (mean ± SD, 5 seed)**
+
+| Bộ dữ liệu | Phép đo | Cấu hình chính | Siêu tham số đã chọn |
+|---|---|---:|---:|
+| NSL-KDD | E2, không resample | 0,5939 ± 0,0395 | 0,5822 ± 0,0573 |
+| NSL-KDD | E2, SMOTE | 0,5760 ± 0,0454 | 0,5632 ± 0,0343 |
+| NSL-KDD | E2, k-Means SMOTE | 0,5882 ± 0,0721 | 0,6046 ± 0,0522 |
+| NSL-KDD | E3, hai tầng + TabNet | 0,6188 ± 0,0534 | 0,6392 ± 0,0328 |
+| CICIDS-2017 | E2, không resample | 0,6697 ± 0,1502 | 0,6524 ± 0,0904 |
+| CICIDS-2017 | E2, SMOTE | 0,7410 ± 0,0780 | 0,7726 ± 0,0734 |
+| CICIDS-2017 | E2, k-Means SMOTE | 0,6676 ± 0,0418 | 0,7158 ± 0,1021 |
+| CICIDS-2017 | E3, hai tầng + TabNet | 0,5283 ± 0,0309 | 0,5563 ± 0,0710 |
+
+Các mức tăng đều nhỏ hơn độ lệch chuẩn giữa seed của ít nhất một trong hai cấu hình, và một số cấu hình giảm. Vì vậy thí nghiệm này không đủ cơ sở để kết luận việc chọn siêu tham số cải thiện kiến trúc. Thứ hạng chính cũng không đổi: LightGBM một tầng (0,7106 NSL-KDD; 0,6447 CICIDS-2017) vẫn cao hơn hai tầng dùng TabNet. Đề án giữ cấu hình chính cho Core và E2–E6 để mọi thí nghiệm XAI mô tả cùng một mô hình; bảng 3.2a đóng vai trò kiểm tra độ nhạy. Việc tìm kiếm chỉ dùng một seed, chọn TabNet trước rồi mới chọn bộ lấy mẫu, và không đổi `gamma` hay `virtual_batch_size`.
+
 Các giá trị là mean qua năm seed; macro-F1 không làm mất đi lỗi gate: Stage 2 không thể khôi phục attack đã bị Stage 1 bỏ sót. Per-class/support và E2 oracle nằm trong [bảng E2](e2-matched-results.md) và [bảng E3](e3-matched-results.md).
 
 ### 3.4. E5 và hiệu năng
@@ -282,6 +301,8 @@ Top-5 feature name overlap với Tables 10–12 của XAI-IDS (2024) trên SIMAR
 Đây là so sánh theo tên đặc trưng, không phải tái lập cùng model, dữ liệu, aggregation hay phương pháp của bài gốc [1, 35].
 
 Các hạn chế chính: (i) construct validity: fidelity proxies chưa đồng nghĩa hữu ích cho analyst; (ii) internal validity: SIMARGL cũ có lỗi curation, đã loại khỏi kết luận chính; (iii) external validity: split chính chưa theo capture/session; transfer ngoài miền có recall thấp và join/extractor limitations; (iv) statistical validity: 5 seeds trên cùng test không phải 5 holdout độc lập, lớp hiếm có support nhỏ; (v) operational validity: Core nhận flow-feature CSV, chưa đánh giá packet ingest/live SLA và chưa có SOC ratings.
+
+**Dòng trùng trong CSV gốc CICIDS-2017.** Các kết quả CICIDS-2017 theo dòng được chấm sau khi bỏ dòng trùng, trong khi CSV gốc lặp lại rất nhiều: 7.938 dòng FTP-Patator chỉ có 571 vector 15 đặc trưng khác nhau. Trên một mẫu tối đa 200 dòng mỗi nhãn với mô hình seed 42, Stage 2 gán đúng loại FTP-Patator cho 99/200 dòng lấy từ CSV gốc, so với 199/200 vector khác nhau; với DDoS là 129/200 so với 185/200. Do đó, độ chính xác theo loại tấn công trên tập đã khử trùng không suy ra được cho lưu lượng gốc. Mẫu này gồm cả dòng thuộc tập train nên chỉ là chẩn đoán, không phải kết quả holdout [48].
 
 ### 3.7. Kiểm thử phần mềm
 
@@ -344,3 +365,6 @@ Pipeline hai giai đoạn và framework offline đã được triển khai; các
 43. I. Sharafaldin, A. H. Lashkari, and A. A. Ghorbani, “Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,” in *Proceedings of the 4th International Conference on Information Systems Security and Privacy (ICISSP)*, pp. 108–116, 2018. [DOI: 10.5220/0006639801080116](https://doi.org/10.5220/0006639801080116).
 44. H. Lawrence, U. Ezeobi, O. Tauil, J. Nosal, O. Redwood, Y. Zhuang, and G. Bloom, “CUPID: A labeled dataset with Pentesting for evaluation of network intrusion detection,” *Journal of Systems Architecture*, vol. 129, 102621, 2022. [DOI: 10.1016/j.sysarc.2022.102621](https://doi.org/10.1016/j.sysarc.2022.102621).
 45. Colorado University Pentesting Intrusion Dataset, [official project page and package listing](https://www.cupid.directory/) and [publisher data-processing notebook](https://cupid.directory/CUPID-Data-Processing.html), accessed 20 December 2026.
+46. XAI-IDS, [hyperparameter search protocol](tabnet-tuning-protocol.md).
+47. XAI-IDS, [E2/E3 with validation-selected settings](e2-e3-tuned-tabnet.md).
+48. XAI-IDS, [CICIDS-2017 duplicate-row diagnostic](results/cicids-raw-duplicates-stage2-20261222.json).

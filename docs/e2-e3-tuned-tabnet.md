@@ -1,7 +1,5 @@
 # E2/E3 chạy lại với TabNet và k-Means SMOTE đã tuning (21–22/12/2026)
 
-Viết cho: người đọc sổ đối chiếu E2/E3 cũ với bản chạy lại này.
-
 Hai bước tuning trên validation (seed 42) được đưa vào toàn bộ ma trận:
 - TabNet: cấu hình tốt nhất từ [giao thức tuning TabNet](tabnet-tuning-protocol.md)
   (NSL: n_d=n_a=16, n_steps=3, lambda=1e-4, lr=2e-2; CIC: n_d=n_a=32, n_steps=5, lambda=1e-4, lr=2e-2).
